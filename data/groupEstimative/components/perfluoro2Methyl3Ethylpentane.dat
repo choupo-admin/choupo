@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: perfluoro-2-methyl-3-ethylpentane  (C8F18)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        perfluoro2Methyl3Ethylpentane;
+formula     C8F18;
+reviewStatus interim;
+InChIKey    BJHXOADCFUOTIA-UHFFFAOYSA-N;
+MW          438.052;      // g/mol [origin=calculated method=formula-sum]
+Tc          507.12;      // K   [origin=measured]
+Pc          16.096;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4877;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          375.17;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35615.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (3.8634402  1125.9866  -83.2938);
+    Trange        (200.0  395.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2637.6374 -3.3988596 0.0016591249);
+    Trange        (200.0  375.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6907597  0.00141678  0);
+    Trange        (200.0  375.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.407032;
+        B     1367.11;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  375.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.1975276;
+        D     -0.00199387;
+        E     0;
+        Tmin  200.0;
+        Tmax  375.2;
+    }
+}

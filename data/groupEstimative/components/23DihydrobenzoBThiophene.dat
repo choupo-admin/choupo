@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3-dihydrobenzo[b]thiophene  (C8H8S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        23DihydrobenzoBThiophene;
+formula     C8H8S;
+reviewStatus interim;
+InChIKey    YJUFGFXVASPYFQ-UHFFFAOYSA-N;
+MW          136.212;      // g/mol [origin=calculated method=formula-sum]
+Tc          783.43;      // K   [origin=predictive method=Tb/0.65]
+Pc          51.453;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3447;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          509.23;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49737.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          269.80;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5051507  2020.7404  -60.1197);
+    Trange        (269.8  529.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1482.2796 -1.2162349 0.00038958456);
+    Trange        (269.8  509.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.9084646  0.00132848  0);
+    Trange        (269.8  509.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.581319;
+        B     1726.0663;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  269.8;
+        Tmax  509.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8314616;
+        D     -0.00061812;
+        E     0;
+        Tmin  269.8;
+        Tmax  509.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.063450057;
+    B     0;
+    Tc    783.43;
+    n     0.94943;
+    Tmin  269.8;
+    Tmax  509.2;
+}

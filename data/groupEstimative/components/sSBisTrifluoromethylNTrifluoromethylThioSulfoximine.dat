@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: S,S-bis(trifluoromethyl)-N -[(trifluoromethyl)thio]sulfoximine  (C3F9NOS2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        sSBisTrifluoromethylNTrifluoromethylThioSulfoximine;
+formula     C3F9NOS2;
+reviewStatus interim;
+InChIKey    BLBIMAGSESIMHR-UHFFFAOYSA-N;
+MW          301.141;      // g/mol [origin=calculated method=formula-sum]
+Tc          548.69;      // K   [origin=predictive method=Tb/0.65]
+Pc          29.366;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1493;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          356.65;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      30281.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.7766612  1143.5297  -53.3993);
+    Trange        (200.0  376.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (3103.3879 -5.7046773 0.0036882781);
+    Trange        (200.0  356.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2049125  0.00152949  0);
+    Trange        (200.0  356.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.095406;
+        B     1126.7798;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  356.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8097946;
+        D     -0.00294737;
+        E     0;
+        Tmin  200.0;
+        Tmax  356.6;
+    }
+}

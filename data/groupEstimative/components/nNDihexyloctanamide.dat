@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N-dihexyloctanamide  (C20H41NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nNDihexyloctanamide;
+formula     C20H41NO;
+reviewStatus interim;
+InChIKey    ZFDFITYPADKELQ-UHFFFAOYSA-N;
+MW          311.554;      // g/mol [origin=calculated method=formula-sum]
+Tc          1016.46;      // K   [origin=predictive method=Tb/0.65]
+Pc          54.825;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3516;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          660.70;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68990.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2349079  2166.6326  -148.396);
+    Trange        (290.0  680.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1131.7303 -1.0196479 0.00033678416);
+    Trange        (290.0  660.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.0877496  0.00128804  0);
+    Trange        (290.0  660.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.398777;
+        B     2691.502;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  660.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5004034;
+        D     -0.00120963;
+        E     0;
+        Tmin  290.0;
+        Tmax  660.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.053244981;
+    B     0;
+    Tc    1016.46;
+    n     1.87895;
+    Tmin  290.0;
+    Tmax  660.7;
+}

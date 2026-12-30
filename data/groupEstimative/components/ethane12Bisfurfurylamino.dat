@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethane, 1,2-bisfurfurylamino-  (C12H16N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethane12Bisfurfurylamino;
+formula     C12H16N2O2;
+reviewStatus interim;
+InChIKey    XQAWOCYMTJHYGC-UHFFFAOYSA-N;
+MW          220.272;      // g/mol [origin=calculated method=formula-sum]
+Tc          927.56;      // K   [origin=predictive method=Tb/0.65]
+Pc          53.426;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3493;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          602.91;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61176.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3477498  2144.6797  -108.978);
+    Trange        (200.0  622.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1480.4246 -1.4073377 0.00050267057);
+    Trange        (200.0  602.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6387211  0.00131354  0);
+    Trange        (200.0  602.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.574301;
+        B     3612.314;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  602.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.065854964;
+    B     0;
+    Tc    927.56;
+    n     1.24839;
+    Tmin  200.0;
+    Tmax  602.9;
+}

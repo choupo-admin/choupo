@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diacetamide  (C4H7NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diacetamide;
+formula     C4H7NO2;
+reviewStatus interim;
+InChIKey    ZSBDPRIWBYHIAF-UHFFFAOYSA-N;
+MW          101.105;      // g/mol [origin=calculated method=formula-sum]
+Tc          801.28;      // K   [origin=predictive method=Tb/0.65]
+Pc          95.950;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5499;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          520.83;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60419.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.0182336  2159.6362  -89.9857);
+    Trange        (360.0  540.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1504.3324 -1.3240283 0.00043752334);
+    Trange        (360.0  520.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.6654869  0.00207717  0);
+    Trange        (360.0  520.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.875074;
+        B     2774.2651;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  520.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.054723645;
+    B     0;
+    Tc    801.28;
+    n     0.69536;
+    Tmin  360.0;
+    Tmax  520.8;
+}

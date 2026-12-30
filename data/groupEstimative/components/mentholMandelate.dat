@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: menthol mandelate  (C18H26O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        mentholMandelate;
+formula     C18H26O3;
+reviewStatus interim;
+InChIKey    XEOQHVVLXIUVHB-UHFFFAOYSA-N;
+MW          290.403;      // g/mol [origin=calculated method=formula-sum]
+Tc          981.01;      // K   [origin=predictive method=Tb/0.65]
+Pc          42.881;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2749;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          637.65;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61033.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1152389  2153.9639  -113.515);
+    Trange        (200.0  657.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1320.8901 -0.97906395 0.00028446766);
+    Trange        (200.0  637.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.9929189  0.00086077  0);
+    Trange        (200.0  637.7);
+}
+surfaceTension   // network, screening only
+{
+    A     0.05240551;
+    B     0;
+    Tc    981.01;
+    n     1.29866;
+    Tmin  200.0;
+    Tmax  637.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-55.218068 1.713066 -0.0011286225 2.976039e-07);
+    Trange        (298.15  1000);
+}

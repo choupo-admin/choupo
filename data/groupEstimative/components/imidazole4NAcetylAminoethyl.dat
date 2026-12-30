@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: imidazole, 4-(N-acetyl)aminoethyl-  (C7H11N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        imidazole4NAcetylAminoethyl;
+formula     C7H11N3O;
+reviewStatus interim;
+InChIKey    XJWPISBUKWZALE-UHFFFAOYSA-N;
+MW          153.185;      // g/mol [origin=calculated method=formula-sum]
+Tc          1088.16;      // K   [origin=predictive method=Tb/0.65]
+Pc          23.227;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0675;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          707.30;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56281.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.4741095  2047.1692  -117.067);
+    Trange        (200.0  727.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4358727  0.00118077  0);
+    Trange        (200.0  707.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.93063;
+        B     5253.2031;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  707.3;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-12.975562 0.73148584 -0.00044648405 9.6234397e-08);
+    Trange        (298.15  1000);
+}

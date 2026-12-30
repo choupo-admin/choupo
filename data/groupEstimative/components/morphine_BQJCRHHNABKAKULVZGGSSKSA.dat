@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Morphine  (C17H19NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        morphine_BQJCRHHNABKAKULVZGGSSKSA;
+formula     C17H19NO3;
+reviewStatus interim;
+InChIKey    BQJCRHHNABKAKU-LVZGGSSKSA-N;
+MW          285.343;      // g/mol [origin=calculated method=formula-sum]

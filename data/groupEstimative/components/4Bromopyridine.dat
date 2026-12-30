@@ -1,25 +1,67 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-bromopyridine  (C5H4BrN, CAS 1120-87-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: pyridine, 4-bromo-  (C5H4BrN)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4Bromopyridine;
 formula     C5H4BrN;
+reviewStatus interim;
 CAS         1120-87-2;
 InChIKey    BSDGZUDFPKIYQG-UHFFFAOYSA-N;
 MW          157.998;      // g/mol [origin=calculated method=formula-sum]
-Tc          713.20;      // K   [origin=predictive method=joback]
-Pc          59.446;      // bar [origin=predictive method=joback]
-omega       0.3636;      // -   [origin=predictive method=lee-kesler]
-Tb          460.54;      // K   [origin=predictive method=joback]
-HvapTb      41645.0;      // J/mol [origin=predictive method=joback]
+Tc          691.25;      // K   [origin=predictive method=Tb/0.65]
+Pc          40.963;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2670;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          449.31;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      41283.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2530054  1688.8495  -51.6806);
+    Trange        (280.0  469.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (2135.7723 -2.0018164 0.00072306219);
+    Trange        (280.0  449.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7280881  0.0010714  0);
+    Trange        (280.0  449.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.856378;
+        B     1314.3977;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  449.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.071693644;
+    B     0;
+    Tc    691.25;
+    n     1.00243;
+    Tmin  280.0;
+    Tmax  449.3;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   160257.5;      // J/mol ideal gas [network, indicative only]
+    s_298     317.573;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 49375.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group dCH_ring; count 4; } { group dC_ring; count 1; } { group Br; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-bromanylpyridine" "pyridine, 4-bromo-" "4-bromopyridinehydrochloride" "4-pyridyl bromide" "4-bromo-pyridine" "pyridin-4-yl bromide;" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   149120.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     308.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=195000.0
-}

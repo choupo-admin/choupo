@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (-)-shikimic acid  (C7H10O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        shikimicAcid;
+formula     C7H10O5;
+reviewStatus interim;
+InChIKey    JXOHGGNKMLTUBP-HSUXUTPPSA-N;
+MW          174.152;      // g/mol [origin=calculated method=formula-sum]
+Tm          458.65;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (2113.9773 -2.4699263 0.000980542);
+    Trange        (458.6  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (26.998595 0.69744648 -0.00038925131 6.9711978e-08);
+    Trange        (298.15  1000);
+}

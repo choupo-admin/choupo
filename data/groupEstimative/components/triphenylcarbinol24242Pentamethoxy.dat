@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: triphenylcarbinol, 2,4,2',4',2"-pentamethoxy-  (C24H26O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        triphenylcarbinol24242Pentamethoxy;
+formula     C24H26O6;
+reviewStatus interim;
+InChIKey    GEPSNGQKRLULHW-UHFFFAOYSA-N;
+MW          410.466;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.5300616  0.00037591  0);
+    Trange        (200.0  550.0);
+}

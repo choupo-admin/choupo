@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine-2,4,6(1H,3H,5H)-trione, 5-(1-cyclohexen-1-yl)-1,5-dimethyl-  (C12H16N2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine2461H3H5HTrione51Cyclohexen1Yl15Dimethyl;
+formula     C12H16N2O3;
+reviewStatus interim;
+InChIKey    UYXAWHWODHRRMR-UHFFFAOYSA-N;
+MW          236.271;      // g/mol [origin=calculated method=formula-sum]
+Tc          1027.70;      // K   [origin=predictive method=Tb/0.65]
+Pc          78.044;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4722;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          668.00;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      75684.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.6302518  2413.9898  -146.008);
+    Trange        (420.0  688.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1540.3823 -1.311507 0.00040255095);
+    Trange        (420.0  668.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.564742  0.00147411  0);
+    Trange        (420.0  668.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.06535723;
+    B     0;
+    Tc    1027.70;
+    n     1.43035;
+    Tmin  420.0;
+    Tmax  668.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-17.562852 1.0511283 -0.00066769859 1.5827915e-07);
+    Trange        (298.15  1000);
+}

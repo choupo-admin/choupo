@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 1,4,5,6-tetrahydro-1,2,4-trimethyl-  (C8H15N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine1456Tetrahydro124Trimethyl;
+formula     C8H15N;
+reviewStatus interim;
+InChIKey    PKWAWWAGIYCBTA-UHFFFAOYSA-N;
+MW          125.215;      // g/mol [origin=calculated method=formula-sum]
+Tc          658.93;      // K   [origin=predictive method=Tb/0.65]
+Pc          42.618;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2776;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          428.30;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      40221.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2215864  1551.9354  -60.187);
+    Trange        (200.0  448.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1138.5302 -1.0647191 0.0003948605);
+    Trange        (200.0  428.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0106868  0.00152901  0);
+    Trange        (200.0  428.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.126705;
+        B     1237.8628;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  428.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4507386;
+        D     -0.00179352;
+        E     0;
+        Tmin  200.0;
+        Tmax  428.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.062745911;
+    B     0;
+    Tc    658.93;
+    n     1.24349;
+    Tmin  200.0;
+    Tmax  428.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-34.771587 0.84882462 -0.00054916477 1.4328872e-07);
+    Trange        (298.15  1000);
+}

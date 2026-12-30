@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Cycloheximide  (C15H23NO4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cycloheximide;
+formula     C15H23NO4;
+reviewStatus interim;
+InChIKey    YPHMISFOHDHNIV-FSZOTQKASA-N;
+MW          281.352;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.3048225  4.879e-05  0);
+    Trange        (200.0  550.0);
+}

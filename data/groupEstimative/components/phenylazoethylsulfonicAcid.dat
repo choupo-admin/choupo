@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenylazoethylsulfonic acid  (C8H10N2O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phenylazoethylsulfonicAcid;
+formula     C8H10N2O3S;
+reviewStatus interim;
+InChIKey    XTSGSUMUMHWKGS-UHFFFAOYSA-N;
+MW          214.239;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1948.098 -2.4346032 0.0010907843);
+    Trange        (200.0  550.0);
+}

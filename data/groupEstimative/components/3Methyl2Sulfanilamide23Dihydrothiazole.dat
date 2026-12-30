@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Methyl-2-sulfanilamide-2,3-dihydrothiazole  (C10H13N3O2S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Methyl2Sulfanilamide23Dihydrothiazole;
+formula     C10H13N3O2S2;
+reviewStatus interim;
+InChIKey    AJSZMQDUOYJOBT-UHFFFAOYSA-N;
+MW          271.353;      // g/mol [origin=calculated method=formula-sum]

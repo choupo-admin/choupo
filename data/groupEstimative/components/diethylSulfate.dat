@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diethyl sulfate  (C4H10O4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diethylSulfate;
+formula     C4H10O4S;
+reviewStatus interim;
+InChIKey    DENRZWYUOJLTMF-UHFFFAOYSA-N;
+MW          154.180;      // g/mol [origin=calculated method=formula-sum]
+Tc          734.13;      // K   [origin=predictive method=Tb/0.65]
+Pc          58.233;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3880;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          477.18;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47932.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6698  1978.4162  -53.0011);
+    Trange        (250.0  497.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1540.1299 -1.4081018 0.0004986874);
+    Trange        (250.0  477.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2067751  0.00117112  0);
+    Trange        (250.0  477.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.085487;
+        B     1744.9218;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  477.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.059655091;
+    B     0;
+    Tc    734.13;
+    n     1.1356;
+    Tmin  250.0;
+    Tmax  477.2;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -756300.0;      // J/mol ideal gas [measured]
+    s_298     426.799;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 56900.0; }
+}

@@ -1,31 +1,87 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: heptadecanoic acid  (C17H34O2, CAS 506-12-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: heptadecanoic acid  (C17H34O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        heptadecanoicAcid;
 formula     C17H34O2;
+reviewStatus interim;
 CAS         506-12-7;
 InChIKey    KEMQGTRYUADPNZ-UHFFFAOYSA-N;
 MW          270.457;      // g/mol [origin=calculated method=formula-sum]
-Tc          911.19;      // K   [origin=predictive method=joback]
-Pc          13.118;      // bar [origin=predictive method=joback]
-omega       1.0466;      // -   [origin=predictive method=lee-kesler]
-Tb          734.07;      // K   [origin=predictive method=joback]
-HvapTb      70600.0;      // J/mol [origin=predictive method=joback]
+Tc          792.00;      // K   [origin=measured]
+Pc          14.213;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       1.0615;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          633.62;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      74063.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          334.23;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.6215907  2211.0829  -154.598);
+    Trange        (334.2  653.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1157.9731 -1.0114259 0.00032510288);
+    Trange        (334.2  633.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8928358  0.00156695  0);
+    Trange        (334.2  633.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.136092;
+        B     2846.6577;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  334.2;
+        Tmax  633.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.3425344;
+        D     -0.00148923;
+        E     0;
+        Tmin  334.2;
+        Tmax  633.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.042817833;
+    B     0;
+    Tc    792.00;
+    n     0.918766;
+    Tmin  334.2;
+    Tmax  633.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-7.965 1.66962 -0.0009736 2.191e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-53.091934 1.8449538 -0.0011138266 2.6350516e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -738300.0;      // J/mol ideal gas [measured]
+    s_298     884.016;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 127300.0; }
 }
 groups
 {
@@ -33,9 +89,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 15; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-heptadecanoic acid" "margarinic acid" "n-heptadecylic acid" "n-heptadecoic acid" "heptadecylic acid" "fatty acids, c16-18" "margarate" "margarinate" "margaroate" "n-heptadecoate" "n-heptadecylate" "fatty acids, c14-22" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -744480.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     871.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-251650.0
-}

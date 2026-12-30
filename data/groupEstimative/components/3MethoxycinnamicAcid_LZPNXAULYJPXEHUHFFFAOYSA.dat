@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-methoxycinnamic acid  (C10H10O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3MethoxycinnamicAcid_LZPNXAULYJPXEHUHFFFAOYSA;
+formula     C10H10O3;
+reviewStatus interim;
+InChIKey    LZPNXAULYJPXEH-UHFFFAOYSA-N;
+MW          178.187;      // g/mol [origin=calculated method=formula-sum]
+Tc          924.47;      // K   [origin=predictive method=Tb/0.65]
+Pc          85.978;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5064;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          600.91;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69311.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          389.32;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7620815  2256.3812  -126.515);
+    Trange        (389.3  620.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1595.0109 -1.3922314 0.0004452684);
+    Trange        (389.3  600.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2472851  0.00162591  0);
+    Trange        (389.3  600.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.591802;
+        B     3239.8108;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  389.3;
+        Tmax  600.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.060100227;
+    B     0;
+    Tc    924.47;
+    n     0.860689;
+    Tmin  389.3;
+    Tmax  600.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-24.045221 0.9364127 -0.00066926796 1.911174e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -360125.0;      // J/mol ideal gas [network, indicative only]
+    s_298     535.650;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 102934.0; }
+}

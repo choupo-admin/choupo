@@ -1,31 +1,72 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-iodothiophene  (C4H3IS, CAS 3437-95-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-iodothiophene  (C4H3IS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Iodothiophene;
 formula     C4H3IS;
+reviewStatus interim;
 CAS         3437-95-4;
 InChIKey    ROIMNSWDOJCBFR-UHFFFAOYSA-N;
-MW          210.028;      // g/mol [origin=calculated method=formula-sum]
-Tc          725.45;      // K   [origin=predictive method=joback]
-Pc          54.066;      // bar [origin=predictive method=joback]
-omega       0.2331;      // -   [origin=predictive method=lee-kesler]
-Tb          455.34;      // K   [origin=predictive method=joback]
-HvapTb      41495.0;      // J/mol [origin=predictive method=joback]
+MW          210.032;      // g/mol [origin=calculated method=formula-sum]
+Tc          705.00;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.429;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2725;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          458.25;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      41981.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3084752  1772.92  -46.2061);
+    Trange        (240.0  478.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2816.5428 -2.5830543 0.00092444668);
+    Trange        (240.0  458.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.5686352  0.00134817  0);
+    Trange        (240.0  458.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.722343;
+        B     1316.1689;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  240.0;
+        Tmax  458.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.089803198;
+    B     0;
+    Tc    705.00;
+    n     1.26088;
+    Tmin  240.0;
+    Tmax  458.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-3.8 0.42391 -0.00038422 1.363e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-2.791156 0.42058493 -0.00037114656 1.2987861e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   181150.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     328.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=175330.0
 }
 groups
 {
@@ -33,9 +74,3 @@ groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 1; } { group I; count 1; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-iodanylthiophene" "thiophene, 2-iodo-" "2-thienyl iodide" ".alpha.-iodothiophene" "2-iodo thiophene" "2-iodo-thiophene" "alpha-iodothiophene" "sfpdavhhryszzp@" "u709" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   181150.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     328.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=175330.0
-}

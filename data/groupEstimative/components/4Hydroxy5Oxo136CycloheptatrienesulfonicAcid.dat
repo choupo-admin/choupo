@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-hydroxy-5-oxo-1,3,6-Cycloheptatrienesulfonic acid  (C7H6O5S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Hydroxy5Oxo136CycloheptatrienesulfonicAcid;
+formula     C7H6O5S;
+reviewStatus interim;
+InChIKey    NTQQJXFTWSMOEC-UHFFFAOYSA-N;
+MW          202.180;      // g/mol [origin=calculated method=formula-sum]
+Tc          1017.82;      // K   [origin=predictive method=Tb/0.65]
+Pc          65.945;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4165;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          661.58;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71717.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.4810508  2340.1445  -138.684);
+    Trange        (200.0  681.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2225.5255 -2.5155686 0.0010086227);
+    Trange        (200.0  661.6);
+}

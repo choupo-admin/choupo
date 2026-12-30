@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 9H-carbazole  (C12H9N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        9HCarbazole;
+formula     C12H9N;
+reviewStatus interim;
+InChIKey    UJOBWOGCFQCDNV-UHFFFAOYSA-N;
+MW          167.211;      // g/mol [origin=calculated method=formula-sum]
+Tc          961.78;      // K   [origin=predictive method=Tb/0.65]
+Pc          47.855;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3119;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          625.16;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61666.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          518.15;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2276487  2162.7051  -112.901);
+    Trange        (518.1  645.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.215676  0.00130461  0);
+    Trange        (518.1  625.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.467819;
+        B     2914.353;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  518.1;
+        Tmax  625.2;
+    }
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   214816.0;      // J/mol ideal gas [network, indicative only]
+    s_298     391.072;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 87300.0; }
+}

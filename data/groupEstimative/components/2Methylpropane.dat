@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-methylpropane  (C4H10)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Methylpropane;
+formula     C4H10;
+reviewStatus interim;
+InChIKey    NNPPMTNAJDCUHE-UHFFFAOYSA-N;
+MW          58.124;      // g/mol [origin=calculated method=formula-sum]
+Tc          407.84;      // K   [origin=measured]
+Pc          37.134;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1841;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          261.58;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      23009.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          113.70;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.0042641  910.27222  -33.934);
+    Trange        (200.0  281.6);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (657.6844 0.97987414 -0.0044899159);
+    Trange        (200.0  261.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.341416  0.00200992  0);
+    Trange        (200.0  261.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -11.312597;
+        B     775.85324;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  261.6;
+    }
+}
+surfaceTension   // measured-fit
+{
+    A     0.023541405;
+    B     0;
+    Tc    407.84;
+    n     0.473709;
+    Tmin  200.0;
+    Tmax  261.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (-19.520348 0.47270692 -0.00030303843 8.1909845e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    dHf_298   -134180.0;      // J/mol ideal gas [measured]
+    s_298     295.390;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 19230.0; }
+}

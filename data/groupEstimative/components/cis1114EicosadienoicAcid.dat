@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cis-11,14-eicosadienoic acid  (C20H36O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cis1114EicosadienoicAcid;
+formula     C20H36O2;
+reviewStatus interim;
+InChIKey    XSXIVVZCUAHUJO-CZTAHCJSSA-N;
+MW          308.506;      // g/mol [origin=calculated method=formula-sum]
+Tc          989.11;      // K   [origin=predictive method=Tb/0.65]
+Pc          90.591;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5118;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          642.92;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      77822.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          274.10;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5775241  2125.3746  -178.035);
+    Trange        (274.1  662.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1196.554 -1.0916167 0.00036701832);
+    Trange        (274.1  642.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.0717672  0.00130844  0);
+    Trange        (274.1  642.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.888495;
+        B     2756.2129;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  274.1;
+        Tmax  642.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.057892684;
+    B     0;
+    Tc    989.11;
+    n     1.72668;
+    Tmin  274.1;
+    Tmax  642.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-71.707564 2.1420055 -0.001342057 3.3503635e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -567977.0;      // J/mol ideal gas [network, indicative only]
+    s_298     978.602;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 144287.0; }
+}

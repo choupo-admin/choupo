@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (dimethylamino)difluorophosphine  (C2H6F2NP)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dimethylaminoDifluorophosphine;
+formula     C2H6F2NP;
+reviewStatus interim;
+InChIKey    GLCRDWZYRKGLLT-UHFFFAOYSA-N;
+MW          113.047;      // g/mol [origin=calculated method=formula-sum]
+Tc          508.33;      // K   [origin=predictive method=Tb/0.65]
+Pc          40.851;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2670;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          330.41;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      30229.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2746415  1259.9845  -35.2588);
+    Trange        (200.0  350.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.221685;
+        B     1009.7277;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  330.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.408053;
+        D     -0.00279415;
+        E     0;
+        Tmin  200.0;
+        Tmax  330.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.16461789;
+    B     0;
+    Tc    508.33;
+    n     2.36298;
+    Tmin  200.0;
+    Tmax  330.4;
+}

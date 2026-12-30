@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(Bromomethyl)phthalimide  (C9H6BrNO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nBromomethylPhthalimide;
+formula     C9H6BrNO2;
+reviewStatus interim;
+InChIKey    UUSLLECLCKTJQF-UHFFFAOYSA-N;
+MW          240.056;      // g/mol [origin=calculated method=formula-sum]
+Tc          982.11;      // K   [origin=predictive method=Tb/0.65]
+Pc          49.256;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3237;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          638.37;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63010.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.304045  2287.6008  -106.162);
+    Trange        (430.0  658.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2013506  0.00155482  0);
+    Trange        (430.0  638.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.872824;
+        B     2236.219;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  430.0;
+        Tmax  638.4;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-15.520957 0.71357145 -0.00055869139 1.7113239e-07);
+    Trange        (298.15  1000);
+}

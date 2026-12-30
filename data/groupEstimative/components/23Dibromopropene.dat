@@ -1,31 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,3-dibromopropene  (C3H4Br2, CAS 513-31-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,3-dibromopropylene  (C3H4Br2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        23Dibromopropene;
 formula     C3H4Br2;
+reviewStatus interim;
 CAS         513-31-5;
 InChIKey    YMFWYDYJHRGGPF-UHFFFAOYSA-N;
 MW          199.873;      // g/mol [origin=calculated method=formula-sum]
-Tc          615.30;      // K   [origin=predictive method=joback]
-Pc          57.305;      // bar [origin=predictive method=joback]
-omega       0.3499;      // -   [origin=predictive method=lee-kesler]
-Tb          397.12;      // K   [origin=predictive method=joback]
-HvapTb      34552.0;      // J/mol [origin=predictive method=joback]
+Tc          632.45;      // K   [origin=predictive method=Tb/0.65]
+Pc          39.678;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2559;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          411.09;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      37481.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.209903  1525.6928  -48.1915);
+    Trange        (200.0  431.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2712.2617 -2.3321385 0.00081138338);
+    Trange        (200.0  411.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.6515175  0.00099017  0);
+    Trange        (200.0  411.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.672112;
+        B     1193.137;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  411.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.0914564;
+    B     0;
+    Tc    632.45;
+    n     1.39267;
+    Tmin  200.0;
+    Tmax  411.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (13.861 0.3451 -0.0003074 1.119e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (3.6375405 0.39846819 -0.00033638241 1.1705409e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   70757.5;      // J/mol ideal gas [network, indicative only]
+    s_298     352.660;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 46021.0; }
 }
 groups
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group CH2; count 1; } { group dCH2; count 1; } { group dC; count 1; } { group Br; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3-bis(bromanyl)prop-1-ene" "2,3-dibromo-1-propene" "1-propene, 2,3-dibromo-" "2-bromoallyl bromide" "2,3-dibromopropylene" "2,3-dibromoprop-1-ene" "1,2-dibromo-2-propene" "propene, 2,3-dibromo-" "alpha-epidibromohydrin" "propene,3-dibromo-" "1-propene,3-dibromo-" ".alpha.-epidibromohydrin" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   63050.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     366.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=82310.0
-}

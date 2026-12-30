@@ -1,0 +1,65 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-octyloxy-N -(4-fluorobenzylidene) aniline  (C21H26FNO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4OctyloxyN4FluorobenzylideneAniline;
+formula     C21H26FNO;
+reviewStatus interim;
+InChIKey    NPTKAQPTQMNREN-UHFFFAOYSA-N;
+MW          327.443;      // g/mol [origin=calculated method=formula-sum]
+Tm          360.50;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1356.2132 -1.1101135 0.00034401037);
+    Trange        (360.5  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.0452101  0.00104743  0);
+    Trange        (360.5  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.662607;
+        B     3366.6689;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.5;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8948036;
+        D     -0.00012762;
+        E     0;
+        Tmin  360.5;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.067948086;
+    B     0;
+    Tc    1153.85;
+    n     2.14296;
+    Tmin  360.5;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-98.959162 2.1262407 -0.0015090316 4.3478915e-07);
+    Trange        (298.15  1000);
+}

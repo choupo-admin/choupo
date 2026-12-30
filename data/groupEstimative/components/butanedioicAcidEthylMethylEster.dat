@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: butanedioic acid, ethyl methyl ester  (C7H12O4, CAS 627-73-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Methyl ethyl succinate  (C7H12O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        butanedioicAcidEthylMethylEster;
 formula     C7H12O4;
+reviewStatus interim;
 CAS         627-73-6;
 InChIKey    HXXRQBBSGZDQNP-UHFFFAOYSA-N;
 MW          160.169;      // g/mol [origin=calculated method=formula-sum]
-Tc          655.96;      // K   [origin=predictive method=joback]
-Pc          28.293;      // bar [origin=predictive method=joback]
-omega       0.6550;      // -   [origin=predictive method=lee-kesler]
-Tb          476.20;      // K   [origin=predictive method=joback]
-HvapTb      45990.0;      // J/mol [origin=predictive method=joback]
+Tc          737.38;      // K   [origin=predictive method=Tb/0.65]
+Pc          73.252;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4618;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          479.30;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51658.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8130898  1967.5771  -70.0137);
+    Trange        (260.0  499.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1431.6475 -1.3464811 0.00048617437);
+    Trange        (260.0  479.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2801732  0.00134985  0);
+    Trange        (260.0  479.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.269857;
+        B     1867.5365;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  479.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4816548;
+        D     -0.00135951;
+        E     0;
+        Tmin  260.0;
+        Tmax  479.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.059738043;
+    B     0;
+    Tc    737.38;
+    n     1.16511;
+    Tmin  260.0;
+    Tmax  479.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (47.343 0.55924 -0.0001678 -4.21e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (12.782049 0.70085636 -0.00039479217 7.6444551e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -810531.0;      // J/mol ideal gas [network, indicative only]
+    s_298     539.113;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 64889.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 3; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "o4-ethyl o1-methyl butanedioate" "ethyl methyl ester of butanedioic acid" "butanedioic acid, 1-ethyl 4-methyl ester" "4-o-ethyl 1-o-methyl butanedioate" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -822370.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     531.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-612680.0
-}

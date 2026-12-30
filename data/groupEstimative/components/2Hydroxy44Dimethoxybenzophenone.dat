@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-hydroxy-4,4′-dimethoxybenzophenone  (C15H14O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Hydroxy44Dimethoxybenzophenone;
+formula     C15H14O4;
+reviewStatus interim;
+InChIKey    BDACRXKSBPLSJG-UHFFFAOYSA-N;
+MW          258.273;      // g/mol [origin=calculated method=formula-sum]
+Tc          1037.79;      // K   [origin=predictive method=Tb/0.65]
+Pc          63.451;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4055;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          674.56;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71974.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          390.40;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.4831029  2426.4024  -132.639);
+    Trange        (390.4  694.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1589.8886 -1.3267307 0.00040291062);
+    Trange        (390.4  674.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6988227  0.00124206  0);
+    Trange        (390.4  674.6);
+}
+surfaceTension   // network, screening only
+{
+    A     0.064452733;
+    B     0;
+    Tc    1037.79;
+    n     1.2785;
+    Tmin  390.4;
+    Tmax  674.6;
+}

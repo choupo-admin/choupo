@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-phenyl-2-propanol  (C9H12O, CAS 617-94-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: α, α-dimethylbenzyl alcohol  (C9H12O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Phenyl2Propanol;
 formula     C9H12O;
+reviewStatus interim;
 CAS         617-94-7;
 InChIKey    BDCFWIDZNLCTMF-UHFFFAOYSA-N;
 MW          136.194;      // g/mol [origin=calculated method=formula-sum]
-Tc          728.32;      // K   [origin=predictive method=joback]
-Pc          37.180;      // bar [origin=predictive method=joback]
-omega       0.6957;      // -   [origin=predictive method=lee-kesler]
-Tb          521.15;      // K   [origin=predictive method=joback]
-HvapTb      53287.0;      // J/mol [origin=predictive method=joback]
+Tc          734.44;      // K   [origin=predictive method=Tb/0.65]
+Pc          65.291;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4198;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          477.39;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50524.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6181311  1837.1691  -79.0774);
+    Trange        (320.0  497.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1277.5453 -1.0923193 0.00036016344);
+    Trange        (320.0  477.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0625425  0.00192138  0);
+    Trange        (320.0  477.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.334398;
+        B     3181.9524;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  477.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.8500174;
+        D     -0.00049843;
+        E     0;
+        Tmin  320.0;
+        Tmax  477.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.046005469;
+    B     0;
+    Tc    734.44;
+    n     0.751227;
+    Tmin  320.0;
+    Tmax  477.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-58.38 0.93974 -0.0006992 2.031e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-36.965335 0.83449404 -0.00059229625 1.7337948e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -145767.0;      // J/mol ideal gas [network, indicative only]
+    s_298     410.438;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 65000.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group C; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-phenylpropan-2-ol" "1-hydroxycumene" "dimethylphenylcarbinol" "alpha-cumyl alcohol" "alpha,alpha-dimethylbenzyl alcohol" "dimethylphenylmethanol" "2-propanol, 2-phenyl-" "phenyldimethylcarbinol" "benzenemethanol, .alpha.,.alpha.-dimethyl-" "2-phenylisopropanol" "alpha,alpha-dimethylbenzenemethanol" "benzyl alcohol, alpha,alpha-dimethyl-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -153540.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     412.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=3330.0
-}

@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: S-Butyl dihydrogen phosphorothioate  (C4H11O3PS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        sButylDihydrogenPhosphorothioate;
+formula     C4H11O3PS;
+reviewStatus interim;
+InChIKey    SJAKBWJQBPPBSI-UHFFFAOYSA-N;
+MW          170.163;      // g/mol [origin=calculated method=formula-sum]
+Tc          943.57;      // K   [origin=predictive method=Tb/0.65]
+Pc          88.356;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5158;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          613.32;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71148.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7941667  2320.8693  -128.643);
+    Trange        (200.0  633.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1654.9199 -1.5545257 0.00054849189);
+    Trange        (200.0  613.3);
+}

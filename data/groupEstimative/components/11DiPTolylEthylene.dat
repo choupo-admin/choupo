@@ -1,31 +1,87 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,1-di(p-tolyl)ethylene  (C16H16, CAS 2919-20-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,1-bis(4-methylphenyl)ethene  (C16H16)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        11DiPTolylEthylene;
 formula     C16H16;
+reviewStatus interim;
 CAS         2919-20-2;
 InChIKey    HEDMCKGHZIRQLS-UHFFFAOYSA-N;
 MW          208.304;      // g/mol [origin=calculated method=formula-sum]
-Tc          866.87;      // K   [origin=predictive method=joback]
-Pc          23.225;      // bar [origin=predictive method=joback]
-omega       0.5198;      // -   [origin=predictive method=lee-kesler]
-Tb          625.56;      // K   [origin=predictive method=joback]
-HvapTb      56496.0;      // J/mol [origin=predictive method=joback]
+Tc          919.66;      // K   [origin=predictive method=Tb/0.65]
+Pc          46.740;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3072;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          597.78;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57909.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          334.10;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2800941  2158.3927  -92.8209);
+    Trange        (334.1  617.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1289.0367 -0.98287255 0.00028645529);
+    Trange        (334.1  597.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4401581  0.00131451  0);
+    Trange        (334.1  597.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.476517;
+        B     2253.8403;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  334.1;
+        Tmax  597.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9328314;
+        D     -0.00029433;
+        E     0;
+        Tmin  334.1;
+        Tmax  597.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.050174064;
+    B     0;
+    Tc    919.66;
+    n     0.983295;
+    Tmin  334.1;
+    Tmax  597.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-53.55 1.22694 -0.00080012 1.996e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-93.942305 1.4817974 -0.0011384366 3.611561e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   184754.0;      // J/mol ideal gas [network, indicative only]
+    s_298     520.092;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 78701.0; }
 }
 groups
 {
@@ -33,9 +89,3 @@ groups
     joback ( { group CH3; count 2; } { group dCH2; count 1; } { group dC; count 1; } { group dCH_ring; count 8; } { group dC_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-methyl-4-[1-(4-methylphenyl)ethenyl]benzene" "1-methyl-4-[1-(4-methylphenyl)vinyl]benzene" "benzene, 1,1'-ethenylidenebis(4-methyl-" "benzene, 1,1'-ethenylidenebis-[4-methyl-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   192190.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     545.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=368690.0
-}

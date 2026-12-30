@@ -1,31 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-bromopropionic acid  (C3H5BrO2, CAS 590-92-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: propanoic acid, 3-bromo-  (C3H5BrO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3BromopropionicAcid;
 formula     C3H5BrO2;
+reviewStatus interim;
 CAS         590-92-1;
 InChIKey    DHXNZYCXMFBMHE-UHFFFAOYSA-N;
 MW          152.975;      // g/mol [origin=calculated method=formula-sum]
-Tc          692.82;      // K   [origin=predictive method=joback]
-Pc          55.033;      // bar [origin=predictive method=joback]
-omega       0.6717;      // -   [origin=predictive method=lee-kesler]
-Tb          479.91;      // K   [origin=predictive method=joback]
-HvapTb      45871.0;      // J/mol [origin=predictive method=joback]
+Tc          769.08;      // K   [origin=predictive method=Tb/0.65]
+Pc          82.576;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5033;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          499.90;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55296.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9605588  2124.111  -71.2052);
+    Trange        (340.0  519.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2130.8035 -1.6985737 0.00052407245);
+    Trange        (340.0  499.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.6235076  0.00193423  0);
+    Trange        (340.0  499.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.28044;
+        B     1882.4871;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  499.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.056884849;
+    B     0;
+    Tc    769.08;
+    n     0.778106;
+    Tmin  340.0;
+    Tmax  499.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (12.952 0.3778 -0.0002834 8.66e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (19.701235 0.32502837 -0.00020690579 5.0224131e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -427270.5;      // J/mol ideal gas [network, indicative only]
+    s_298     388.200;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 68849.0; }
 }
 groups
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group CH2; count 2; } { group Br; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-bromanylpropanoic acid" "3-bromopropanoic acid" "propanoic acid, 3-bromo-" "beta-bromopropionic acid" "propionic acid, 3-bromo-" "2-carboxyethyl bromide" "beta-propionic acid" "beta-bromopropanoic acid" "b-bromopropionic acid" "a-bromopropionic acid" "3 - bromopropionic acid" "propanoicacid, 3-bromo-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -429190.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     377.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-355210.0
-}

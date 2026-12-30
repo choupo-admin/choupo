@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-phenyl-1-cyclohexene  (C12H14, CAS 771-98-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-phenylcyclohexene  (C12H14)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Phenyl1Cyclohexene;
 formula     C12H14;
+reviewStatus interim;
 CAS         771-98-2;
 InChIKey    WCMSFBRREKZZFL-UHFFFAOYSA-N;
 MW          158.244;      // g/mol [origin=calculated method=formula-sum]
-Tc          773.91;      // K   [origin=predictive method=joback]
-Pc          31.562;      // bar [origin=predictive method=joback]
-omega       0.3792;      // -   [origin=predictive method=lee-kesler]
-Tb          529.20;      // K   [origin=predictive method=joback]
-HvapTb      46274.0;      // J/mol [origin=predictive method=joback]
+Tc          807.98;      // K   [origin=predictive method=Tb/0.65]
+Pc          50.831;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3377;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          525.19;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51657.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4183504  1990.4026  -74.1201);
+    Trange        (270.0  545.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1261.4721 -1.0278768 0.00032607312);
+    Trange        (270.0  525.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1091999  0.00155485  0);
+    Trange        (270.0  525.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.829282;
+        B     1841.1871;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  525.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.8301994;
+        D     -0.00066743;
+        E     0;
+        Tmin  270.0;
+        Tmax  525.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.056446434;
+    B     0;
+    Tc    807.98;
+    n     0.98509;
+    Tmin  270.0;
+    Tmax  525.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-91.39 1.098 -0.00071684 1.742e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-61.726788 1.0296916 -0.00077064264 2.3963987e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   95717.5;      // J/mol ideal gas [network, indicative only]
+    s_298     426.633;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 62600.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH2_ring; count 4; } { group dCH_ring; count 6; } { group dC_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "cyclohexen-1-ylbenzene" "1-phenylcyclohexene" "benzene, 1-cyclohexen-1-yl-" "benzene, cyclohexenyl-" "cyclohexene, 1-phenyl-" "phenylcyclohexene" "cyclohexenylbenzene" "1-cyclohexenylbenzene" "1-phenylcyclohex-1-ene" "trans-1-phenylcyclohexene" "cyclohex-1-enylbenzene" "1-cyclohexenyl-benzene" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   66490.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     485.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=215060.0
-}

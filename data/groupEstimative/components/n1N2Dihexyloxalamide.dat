@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N1,N2-dihexyloxalamide  (C14H28N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n1N2Dihexyloxalamide;
+formula     C14H28N2O2;
+reviewStatus interim;
+InChIKey    KICDIMSDVSXCPV-UHFFFAOYSA-N;
+MW          256.390;      // g/mol [origin=calculated method=formula-sum]
+Tc          946.78;      // K   [origin=predictive method=Tb/0.65]
+Pc          17.263;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.0330;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          615.41;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44192.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.1606788  1633.1348  -97.7686);
+    Trange        (380.0  635.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1338.8231 -1.252857 0.00042207336);
+    Trange        (380.0  615.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.9586738  0.00107778  0);
+    Trange        (380.0  615.4);
+}
+surfaceTension   // network, screening only
+{
+    A     0.057290584;
+    B     0;
+    Tc    946.78;
+    n     1.57206;
+    Tmin  380.0;
+    Tmax  615.4;
+}

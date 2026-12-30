@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: piperidine, 4-benzoxy-2,2,6-trimethyl-  (C15H23NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        piperidine4Benzoxy226Trimethyl;
+formula     C15H23NO;
+reviewStatus interim;
+InChIKey    MHINQFDHBTUNQW-UHFFFAOYSA-N;
+MW          233.355;      // g/mol [origin=calculated method=formula-sum]
+Tc          880.48;      // K   [origin=predictive method=Tb/0.65]
+Pc          55.026;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3624;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          572.31;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57900.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.450503  2139.6103  -90.9383);
+    Trange        (200.0  592.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1258.1645 -1.0039505 0.00031458606);
+    Trange        (200.0  572.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6684998  0.00123264  0);
+    Trange        (200.0  572.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.261121;
+        B     2946.0227;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  572.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8733312;
+        D     -0.00046119;
+        E     0;
+        Tmin  200.0;
+        Tmax  572.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.053663829;
+    B     0;
+    Tc    880.48;
+    n     1.232;
+    Tmin  200.0;
+    Tmax  572.3;
+}

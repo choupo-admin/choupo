@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenol, 2-methyl-6-methylsulfinyl-  (C8H10O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phenol2Methyl6Methylsulfinyl;
+formula     C8H10O2S;
+reviewStatus interim;
+InChIKey    OZJLJBYUXHJWSM-UHFFFAOYSA-N;
+MW          170.226;      // g/mol [origin=calculated method=formula-sum]
+Tc          909.29;      // K   [origin=predictive method=Tb/0.65]
+Pc          78.802;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4811;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          591.04;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65945.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7628741  2295.0712  -108.596);
+    Trange        (200.0  611.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1622.1815 -1.4976335 0.00052451973);
+    Trange        (200.0  591.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2714267  0.0015114  0);
+    Trange        (200.0  591.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.06963737;
+    B     0;
+    Tc    909.29;
+    n     1.13201;
+    Tmin  200.0;
+    Tmax  591.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -284187.5;      // J/mol ideal gas [network, indicative only]
+    s_298     443.500;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 86025.0; }
+}

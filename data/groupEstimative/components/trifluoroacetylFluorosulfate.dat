@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trifluoroacetyl fluorosulfate  (C2F4O4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        trifluoroacetylFluorosulfate;
+formula     C2F4O4S;
+reviewStatus interim;
+InChIKey    XZXYMRNSOOBARV-UHFFFAOYSA-N;
+MW          196.070;      // g/mol [origin=calculated method=formula-sum]
+Tc          496.67;      // K   [origin=predictive method=Tb/0.65]
+Pc          36.076;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2212;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          322.84;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      28905.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0471589  1127.4965  -43.8545);
+    Trange        (200.0  342.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (2860.4819 -4.5928577 0.0027196475);
+    Trange        (200.0  322.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0451903  0.00108071  0);
+    Trange        (200.0  322.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.989128;
+        B     1268.1265;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  322.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.1214529;
+    B     0;
+    Tc    496.67;
+    n     1.94413;
+    Tmin  200.0;
+    Tmax  322.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (84.261467 0.21782762 -0.00018388321 4.264464e-08);
+    Trange        (298.15  1000);
+}

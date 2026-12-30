@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3,5-Cyclohexanetrione, 2,2-dimethyl-  (C8H10O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        135Cyclohexanetrione22Dimethyl;
+formula     C8H10O3;
+reviewStatus interim;
+InChIKey    GMHAPDVDHWIVSN-UHFFFAOYSA-N;
+MW          154.165;      // g/mol [origin=calculated method=formula-sum]
+Tc          867.85;      // K   [origin=predictive method=Tb/0.65]
+Pc          48.319;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3219;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          564.10;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54478.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3982808  2157.5998  -72.9066);
+    Trange        (200.0  584.1);
+}

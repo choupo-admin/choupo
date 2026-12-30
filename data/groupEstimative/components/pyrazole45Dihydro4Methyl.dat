@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrazole, 4,5-dihydro-4-methyl-  (C4H8N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazole45Dihydro4Methyl;
+formula     C4H8N2;
+reviewStatus interim;
+InChIKey    NAFCTXVXMUDIFW-UHFFFAOYSA-N;
+MW          84.122;      // g/mol [origin=calculated method=formula-sum]
+Tc          652.98;      // K   [origin=predictive method=Tb/0.65]
+Pc          57.357;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3812;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          424.44;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      42703.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6116497  1713.3428  -52.4495);
+    Trange        (200.0  444.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1295.5205 -1.2856995 0.00050095792);
+    Trange        (200.0  424.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.654448  0.00164919  0);
+    Trange        (200.0  424.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.748741;
+        B     1566.3727;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  424.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.064375133;
+    B     0;
+    Tc    652.98;
+    n     0.947029;
+    Tmin  200.0;
+    Tmax  424.4;
+}

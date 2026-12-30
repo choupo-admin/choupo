@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,5-bis(biphenyl-4-yl)thiophene  (C28H20S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        25BisBiphenyl4YlThiophene;
+formula     C28H20S;
+reviewStatus interim;
+InChIKey    WBSMVAWETYTHTA-UHFFFAOYSA-N;
+MW          388.528;      // g/mol [origin=calculated method=formula-sum]
+Tm          595.20;      // K   [origin=measured]

@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,1,2,2,3,3,4,4-nonafluorononane  (C9H11F9)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        111223344Nonafluorononane;
+formula     C9H11F9;
+reviewStatus interim;
+InChIKey    GYDMBTYTWYNRGO-UHFFFAOYSA-N;
+MW          290.169;      // g/mol [origin=calculated method=formula-sum]
+Tc          628.57;      // K   [origin=predictive method=Tb/0.65]
+Pc          44.096;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2844;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          408.57;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      39397.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1461086  1390.6161  -72.7079);
+    Trange        (240.0  428.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1993.2326 -2.4979313 0.0011626801);
+    Trange        (240.0  408.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.461223  0.00148141  0);
+    Trange        (240.0  408.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.349051;
+        B     1317.7723;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  240.0;
+        Tmax  408.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.0199386;
+        D     -0.00178342;
+        E     0;
+        Tmin  240.0;
+        Tmax  408.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.074504101;
+    B     0;
+    Tc    628.57;
+    n     2.10211;
+    Tmin  240.0;
+    Tmax  408.6;
+}

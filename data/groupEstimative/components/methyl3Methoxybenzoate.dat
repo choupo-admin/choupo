@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: methyl 3-methoxybenzoate  (C9H10O3, CAS 5368-81-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Methyl 3-methoxybenzoate  (C9H10O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        methyl3Methoxybenzoate;
 formula     C9H10O3;
+reviewStatus interim;
 CAS         5368-81-0;
 InChIKey    DUKYPQBGYRJVAN-UHFFFAOYSA-N;
 MW          166.176;      // g/mol [origin=calculated method=formula-sum]
-Tc          730.12;      // K   [origin=predictive method=joback]
-Pc          31.633;      // bar [origin=predictive method=joback]
-omega       0.5664;      // -   [origin=predictive method=lee-kesler]
-Tb          517.82;      // K   [origin=predictive method=joback]
-HvapTb      48383.0;      // J/mol [origin=predictive method=joback]
+Tc          809.37;      // K   [origin=predictive method=Tb/0.65]
+Pc          66.364;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4284;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          526.09;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55343.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.709108  2118.0425  -75.7711);
+    Trange        (200.0  546.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1493.7929 -1.2902617 0.00043627419);
+    Trange        (200.0  526.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1882214  0.00145669  0);
+    Trange        (200.0  526.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.482557;
+        B     2127.1899;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  526.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6699308;
+        D     -0.00072281;
+        E     0;
+        Tmin  200.0;
+        Tmax  526.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.067920289;
+    B     0;
+    Tc    809.37;
+    n     1.12716;
+    Tmin  200.0;
+    Tmax  526.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (26.01 0.60244 -0.00022436 -1.54e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-17.248324 0.87720878 -0.00060767768 1.6726332e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -423531.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     473.775;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 69914.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group O; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl m-anisate" "m-anisic acid, methyl ester" "methyl m-methoxybenzoate" "3-methoxybenzoic acid methyl ester" "benzoic acid, 3-methoxy-, methyl ester" "3-methoxybenoic acid methyl ester" "m-methoxybenzoic acid methyl ester" "m-anisic acid methyl ester" "m-anisic acid, methyl ester (8ci)" "benzoic acid,3-methoxy-, methyl ester" "benzoic acid, 3-methoxy-, methyl ester (9ci)" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -453530.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     456.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-287690.0
-}

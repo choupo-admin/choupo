@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: diethyl adipate  (C10H18O4, CAS 141-28-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: diethyl hexanedioate  (C10H18O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        diethylAdipate;
 formula     C10H18O4;
+reviewStatus interim;
 CAS         141-28-6;
 InChIKey    VIZORQUEIQEFRT-UHFFFAOYSA-N;
-MW          202.25;      // g/mol [origin=calculated method=formula-sum]
-Tc          719.80;      // K   [origin=predictive method=joback]
-Pc          21.276;      // bar [origin=predictive method=joback]
-omega       0.7977;      // -   [origin=predictive method=lee-kesler]
-Tb          544.84;      // K   [origin=predictive method=joback]
-HvapTb      52668.0;      // J/mol [origin=predictive method=joback]
+MW          202.250;      // g/mol [origin=calculated method=formula-sum]
+Tc          696.00;      // K   [origin=measured]
+Pc          24.642;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.7574;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          518.38;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56817.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.7276232  2018.7806  -90.8399);
+    Trange        (260.0  538.4);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1232.1224 -0.62939002 -0.00046844425);
+    Trange        (260.0  518.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5359953  0.00133865  0);
+    Trange        (260.0  518.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -11.97427;
+        B     1848.7955;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  518.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5248998;
+        D     -0.00133661;
+        E     0;
+        Tmin  260.0;
+        Tmax  518.4;
+    }
+}
+surfaceTension   // measured-fit
+{
+    A     0.056100865;
+    B     0;
+    Tc    696.00;
+    n     1.03846;
+    Tmin  260.0;
+    Tmax  518.4;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -881661.5;      // J/mol ideal gas [network, indicative only]
+    s_298     649.799;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 73500.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 6; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "diethyl hexanedioate" "ethyl adipate" "hexanedioic acid, diethyl ester" "adipic acid, diethyl ester" "adipic acid diethyl ester" "1,6-diethyl hexanedioate" "hexanedioic acid, diethyl-" "diethylhexanedioic acid" "hexanedioic acid diethyl ester" "ethyl delta-carboethoxyvalerate" "hexanedioic acid, 1,6-diethyl ester" "diethyl hexane-1,6-dioate" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -884290.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     648.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-587420.0
-}

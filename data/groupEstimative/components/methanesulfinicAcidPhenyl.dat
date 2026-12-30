@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methanesulfinic acid, phenyl-  (C7H8O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methanesulfinicAcidPhenyl;
+formula     C7H8O2S;
+reviewStatus interim;
+InChIKey    NVSONFIVLCXXDH-UHFFFAOYSA-N;
+MW          156.199;      // g/mol [origin=calculated method=formula-sum]
+Tc          891.99;      // K   [origin=predictive method=Tb/0.65]
+Pc          76.454;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4719;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          579.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64036.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7528206  2264.7967  -102.705);
+    Trange        (200.0  599.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1704.2579 -1.5879996 0.00056197905);
+    Trange        (200.0  579.8);
+}

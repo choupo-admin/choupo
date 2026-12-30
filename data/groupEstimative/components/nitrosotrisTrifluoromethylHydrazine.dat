@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: nitrosotris(trifluoromethyl) hydrazine  (C3F9N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nitrosotrisTrifluoromethylHydrazine;
+formula     C3F9N3O;
+reviewStatus interim;
+InChIKey    DPSPAWDLMXSZSA-UHFFFAOYSA-N;
+MW          265.035;      // g/mol [origin=calculated method=formula-sum]
+Tc          500.34;      // K   [origin=predictive method=Tb/0.65]
+Pc          27.713;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1301;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          325.22;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      27073.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.7257806  1035.0518  -46.9845);
+    Trange        (200.0  345.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2882.914 -5.4976139 0.0037084937);
+    Trange        (200.0  325.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2762742  0.00123677  0);
+    Trange        (200.0  325.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.096602;
+        B     1099.4131;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  325.2;
+    }
+}

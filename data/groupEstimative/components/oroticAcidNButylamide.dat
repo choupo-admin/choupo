@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Orotic acid n-butylamide  (C9H13N3O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        oroticAcidNButylamide;
+formula     C9H13N3O3;
+reviewStatus interim;
+InChIKey    VDPUDVVYHYMGDO-UHFFFAOYSA-N;
+MW          211.221;      // g/mol [origin=calculated method=formula-sum]

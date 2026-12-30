@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 7-Quinolinesulfonic acid, 5-chloro-8-hydroxy-  (C9H6ClNO4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        7QuinolinesulfonicAcid5Chloro8Hydroxy;
+formula     C9H6ClNO4S;
+reviewStatus interim;
+InChIKey    AQJCWIKDHLDWIY-UHFFFAOYSA-N;
+MW          259.660;      // g/mol [origin=calculated method=formula-sum]

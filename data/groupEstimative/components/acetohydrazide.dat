@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Acetohydrazide  (C2H6N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        acetohydrazide;
+formula     C2H6N2O;
+reviewStatus interim;
+InChIKey    OFLXLNCGODUUOT-UHFFFAOYSA-N;
+MW          74.083;      // g/mol [origin=calculated method=formula-sum]
+Tc          847.57;      // K   [origin=predictive method=Tb/0.65]
+Pc          76.992;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4762;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          550.92;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60574.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8055604  2210.0127  -90.4855);
+    Trange        (350.0  570.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1553.4727 -1.6398081 0.00062013601);
+    Trange        (350.0  550.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.5243904  0.00196492  0);
+    Trange        (350.0  550.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.25172;
+        B     3267.8406;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  550.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.067048873;
+    B     0;
+    Tc    847.57;
+    n     0.92353;
+    Tmin  350.0;
+    Tmax  550.9;
+}

@@ -1,0 +1,33 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N ,N ′-1,2-ethanediylbis(tetradecanamide)  (C30H60N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nN12EthanediylbisTetradecanamide;
+formula     C30H60N2O2;
+reviewStatus interim;
+InChIKey    SZQRSDJOAHBRSI-UHFFFAOYSA-N;
+MW          480.822;      // g/mol [origin=calculated method=formula-sum]
+Tm          323.90;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1283.6281 -1.2891608 0.00047257511);
+    Trange        (323.9  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.8214273  0.00062918  0);
+    Trange        (323.9  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.11151384;
+    B     0;
+    Tc    1153.85;
+    n     3.88011;
+    Tmin  323.9;
+    Tmax  550.0;
+}

@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: imidazole, 1-methyl-4-phenyl-  (C10H10N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        imidazole1Methyl4Phenyl;
+formula     C10H10N2;
+reviewStatus interim;
+InChIKey    KTGYDKACJATEDM-UHFFFAOYSA-N;
+MW          158.204;      // g/mol [origin=calculated method=formula-sum]
+Tc          942.46;      // K   [origin=predictive method=Tb/0.65]
+Pc          38.956;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2461;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          612.60;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56308.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1013806  2140.3258  -90.0165);
+    Trange        (200.0  632.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1486.4504 -1.379584 0.00048230651);
+    Trange        (200.0  612.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1368331  0.00146105  0);
+    Trange        (200.0  612.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.143823;
+        B     2523.4976;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  612.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.071999728;
+    B     0;
+    Tc    942.46;
+    n     1.34854;
+    Tmin  200.0;
+    Tmax  612.6;
+}

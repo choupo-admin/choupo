@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: beta-artemether  (C16H26O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        betaArtemether;
+formula     C16H26O5;
+reviewStatus interim;
+InChIKey    SXYIRMFQILZOAM-HVNFFKDJSA-N;
+MW          298.379;      // g/mol [origin=calculated method=formula-sum]
+Tc          980.82;      // K   [origin=predictive method=Tb/0.65]
+Pc          29.312;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1481;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          637.53;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54215.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          357.13;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.7621428  2025.2687  -98.3842);
+    Trange        (357.1  657.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1401.6806 -0.99206906 0.00026890308);
+    Trange        (357.1  637.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.9308946  0.00093283  0);
+    Trange        (357.1  637.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.634346;
+        B     4229.9263;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  357.1;
+        Tmax  637.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.050440928;
+    B     0;
+    Tc    980.82;
+    n     1.29058;
+    Tmin  357.1;
+    Tmax  637.5;
+}

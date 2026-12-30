@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aniline, 3,5-diamino-2-hydroxy-  (C6H9N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        aniline35Diamino2Hydroxy;
+formula     C6H9N3O;
+reviewStatus interim;
+InChIKey    SUYLOMATYCPVFT-UHFFFAOYSA-N;
+MW          139.158;      // g/mol [origin=calculated method=formula-sum]
+Tc          1038.48;      // K   [origin=predictive method=Tb/0.65]
+Pc          56.312;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3634;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          675.01;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70291.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3221264  2312.1355  -139.348);
+    Trange        (200.0  695.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2369.7001 -3.707896 0.0018771192);
+    Trange        (200.0  675.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4664417  0.0011196  0);
+    Trange        (200.0  675.0);
+}

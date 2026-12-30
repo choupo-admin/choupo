@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-[[3-(trifluoromethyl)phenyl]amino]benzoic acid  (C14H10F3NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        23TrifluoromethylPhenylAminoBenzoicAcid;
+formula     C14H10F3NO2;
+reviewStatus interim;
+InChIKey    LPEPZBJOKDYZAD-UHFFFAOYSA-N;
+MW          281.233;      // g/mol [origin=calculated method=formula-sum]
+Tc          1002.66;      // K   [origin=predictive method=Tb/0.65]
+Pc          83.853;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4935;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          651.73;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      75742.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          409.15;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.646104  2311.8244  -153.533);
+    Trange        (409.1  671.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1735.7304 -1.5875969 0.00051769491);
+    Trange        (409.1  651.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8081958  0.00113932  0);
+    Trange        (409.1  651.7);
+}
+surfaceTension   // network, screening only
+{
+    A     0.058651788;
+    B     0;
+    Tc    1002.66;
+    n     1.18024;
+    Tmin  409.1;
+    Tmax  651.7;
+}

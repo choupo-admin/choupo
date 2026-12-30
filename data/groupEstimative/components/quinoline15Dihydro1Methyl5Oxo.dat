@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinoline, 1,5-dihydro-1-methyl-5-oxo-  (C10H9NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinoline15Dihydro1Methyl5Oxo;
+formula     C10H9NO;
+reviewStatus interim;
+InChIKey    GBBVCUHEJCSCQA-UHFFFAOYSA-N;
+MW          159.188;      // g/mol [origin=calculated method=formula-sum]
+Tc          930.16;      // K   [origin=predictive method=Tb/0.65]
+Pc          49.995;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3303;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          604.60;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59576.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3577998  2224.9061  -93.3765);
+    Trange        (200.0  624.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0905844  0.00143931  0);
+    Trange        (200.0  604.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.198027;
+        B     2276.843;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  604.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.067131388;
+    B     0;
+    Tc    930.16;
+    n     1.04435;
+    Tmin  200.0;
+    Tmax  604.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-43.637858 0.87956961 -0.00066705574 2.0359689e-07);
+    Trange        (298.15  1000);
+}

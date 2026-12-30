@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1-difluoro-3,3,3-triphenylpropane  (C21H18F2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        11Difluoro333Triphenylpropane;
+formula     C21H18F2;
+reviewStatus interim;
+InChIKey    ULECXTQVLLIXRD-UHFFFAOYSA-N;
+MW          308.371;      // g/mol [origin=calculated method=formula-sum]
+Tc          1022.93;      // K   [origin=predictive method=Tb/0.65]
+Pc          36.289;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2179;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          664.90;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60849.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          370.20;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9276949  2139.5325  -119.38);
+    Trange        (370.2  684.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1417.7619 -1.0523376 0.00029366346);
+    Trange        (370.2  664.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8869973  0.00104255  0);
+    Trange        (370.2  664.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.758677;
+        B     3461.3433;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.2;
+        Tmax  664.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.050227662;
+    B     0;
+    Tc    1022.93;
+    n     1.04091;
+    Tmin  370.2;
+    Tmax  664.9;
+}

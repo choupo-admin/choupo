@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Azapentanedioic acid, 3-benzoylmethyl-  (C12H13NO5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3AzapentanedioicAcid3Benzoylmethyl;
+formula     C12H13NO5;
+reviewStatus interim;
+InChIKey    ALHOBCVMWGKLNK-UHFFFAOYSA-N;
+MW          251.238;      // g/mol [origin=calculated method=formula-sum]
+Tc          1068.84;      // K   [origin=predictive method=Tb/0.65]
+Pc          92.616;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5244;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          694.75;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      83226.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.6972113  2443.8198  -173.845);
+    Trange        (200.0  714.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8180954  0.00098085  0);
+    Trange        (200.0  694.7);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-0.98614577 1.0957479 -0.00070637639 1.6809468e-07);
+    Trange        (298.15  1000);
+}

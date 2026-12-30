@@ -1,0 +1,62 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: octafluorocyclobutane  (C4F8)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        octafluorocyclobutane;
+formula     C4F8;
+reviewStatus interim;
+InChIKey    BCCOBQSFUDVTJQ-UHFFFAOYSA-N;
+MW          200.028;      // g/mol [origin=calculated method=formula-sum]
+Tc          388.43;      // K   [origin=measured]
+Pc          25.449;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3355;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          268.21;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      24441.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          233.00;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.0769828  933.94944  -38.8078);
+    Trange        (233.0  288.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (3678.9867 -9.7717931 0.0085372986);
+    Trange        (233.0  268.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7173695  0.00219058  0);
+    Trange        (233.0  268.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.137175;
+        B     999.31189;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  233.0;
+        Tmax  268.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5380398;
+        D     -0.00424496;
+        E     0;
+        Tmin  233.0;
+        Tmax  268.2;
+    }
+}

@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-[4-(1-Pyrrolidinyl)-2-butynyl]-2-pyrrolidinone  (C12H18N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        141Pyrrolidinyl2Butynyl2Pyrrolidinone;
+formula     C12H18N2O;
+reviewStatus interim;
+InChIKey    RSDOPYMFZBJHRL-UHFFFAOYSA-N;
+MW          206.289;      // g/mol [origin=calculated method=formula-sum]
+Tc          950.50;      // K   [origin=predictive method=Tb/0.65]
+Pc          57.474;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3746;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          617.83;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63761.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4365144  2250.0394  -110.01);
+    Trange        (200.0  637.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1322.5536 -1.0327413 0.00031441301);
+    Trange        (200.0  617.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4846018  0.00151965  0);
+    Trange        (200.0  617.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.137875;
+        B     3118.8423;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  617.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.070175949;
+    B     0;
+    Tc    950.50;
+    n     1.52997;
+    Tmin  200.0;
+    Tmax  617.8;
+}

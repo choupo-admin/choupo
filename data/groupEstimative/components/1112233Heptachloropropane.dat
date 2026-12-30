@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,1,1,2,2,3,3-heptachloropropane  (C3HCl7, CAS 594-89-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,1,1,2,2,3,3-heptachloropropane  (C3HCl7)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1112233Heptachloropropane;
 formula     C3HCl7;
+reviewStatus interim;
 CAS         594-89-8;
 InChIKey    YFIIENAGGCUHIQ-UHFFFAOYSA-N;
 MW          285.191;      // g/mol [origin=calculated method=formula-sum]
-Tc          777.62;      // K   [origin=predictive method=joback]
-Pc          33.841;      // bar [origin=predictive method=joback]
-omega       0.3367;      // -   [origin=predictive method=lee-kesler]
-Tb          523.35;      // K   [origin=predictive method=joback]
-HvapTb      49987.0;      // J/mol [origin=predictive method=joback]
+Tc          784.47;      // K   [origin=predictive method=Tb/0.65]
+Pc          45.914;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3055;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          509.91;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48394.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3694992  1958.697  -61.0544);
+    Trange        (200.0  529.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1995.7935 -0.94693361 0.00019419298);
+    Trange        (200.0  509.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2226341  0.00103244  0);
+    Trange        (200.0  509.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.931553;
+        B     2063.9907;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  509.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -2.0080066;
+        D     -0.00112252;
+        E     0;
+        Tmin  200.0;
+        Tmax  509.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.058627798;
+    B     0;
+    Tc    784.47;
+    n     1.01085;
+    Tmin  200.0;
+    Tmax  509.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (39.77 0.5939 -0.000629 2.308e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (135.3509 0.18271742 -0.00022230225 9.4067077e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -238210.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     419.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-105890.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH; count 1; } { group C; count 2; } { group Cl; count 7; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,1,2,2,3,3-heptakis(chloranyl)propane" "asym-heptachloropropane" "propane, heptachloro-" "propane,1,1,2,2,3,3-heptachloro-" "1,1,1,2,2,3,3-heptachloro-propane" "propane, 1,1,1,2,2,3,3-heptachloro-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -238210.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     419.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-105890.0
-}

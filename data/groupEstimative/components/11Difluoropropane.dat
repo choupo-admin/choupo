@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1-difluoropropane  (C3H6F2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        11Difluoropropane;
+formula     C3H6F2;
+reviewStatus interim;
+InChIKey    CTJAKAQLCQKBTC-UHFFFAOYSA-N;
+MW          80.077;      // g/mol [origin=calculated method=formula-sum]
+Tc          424.39;      // K   [origin=predictive method=Tb/0.65]
+Pc          39.428;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2534;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          275.85;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      25134.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1953493  1017.3841  -33.0186);
+    Trange        (200.0  295.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1718.7547 -3.4209527 0.0024428073);
+    Trange        (200.0  275.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.4090736  0.00188299  0);
+    Trange        (200.0  275.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.324617;
+        B     939.54834;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  275.9;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-16.718212 0.45273421 -0.00035063831 1.1390718e-07);
+    Trange        (298.15  1000);
+}

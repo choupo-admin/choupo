@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: dodecane, 2-methyl-  (C13H28, CAS 1560-97-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-methyldodecane  (C13H28)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        dodecane2Methyl;
 formula     C13H28;
+reviewStatus interim;
 CAS         1560-97-0;
 InChIKey    HGEMCUOAMCILCP-UHFFFAOYSA-N;
 MW          184.367;      // g/mol [origin=calculated method=formula-sum]
-Tc          659.98;      // K   [origin=predictive method=joback]
-Pc          16.551;      // bar [origin=predictive method=joback]
-omega       0.6023;      // -   [origin=predictive method=lee-kesler]
-Tb          496.60;      // K   [origin=predictive method=joback]
-HvapTb      44144.0;      // J/mol [origin=predictive method=joback]
+Tc          769.73;      // K   [origin=predictive method=Tb/0.65]
+Pc          42.331;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2700;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          500.32;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47807.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.090128  1672.3042  -90.8879);
+    Trange        (200.0  520.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1043.0328 -1.1076176 0.00044477739);
+    Trange        (200.0  500.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5019659  0.00165416  0);
+    Trange        (200.0  500.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.722846;
+        B     1573.2864;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  500.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5011962;
+        D     -0.00178454;
+        E     0;
+        Tmin  200.0;
+        Tmax  500.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.055694697;
+    B     0;
+    Tc    769.73;
+    n     1.63063;
+    Tmin  200.0;
+    Tmax  500.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-10.611 1.24476 -0.0006866 1.43e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-57.883552 1.4694266 -0.00090878238 2.2773468e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -317259.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     651.493;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 64300.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 3; } { group CH2; count 9; } { group CH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-methyldodecane" "11-methyldodecane" "alkanes, c12-14-iso-" "2-methyl dodecane" "11-methyldodecane;2-methyl-n-dodecane; 2-methyldodecane" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -316930.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     652.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=56140.0
-}

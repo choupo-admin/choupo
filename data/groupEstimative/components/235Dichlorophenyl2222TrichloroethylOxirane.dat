@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(3,5-dichlorophenyl)-2-(2,2,2-trichloroethyl)oxirane  (C10H7Cl5O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        235Dichlorophenyl2222TrichloroethylOxirane;
+formula     C10H7Cl5O;
+reviewStatus interim;
+InChIKey    IBZHOAONZVJLOB-UHFFFAOYSA-N;
+MW          320.415;      // g/mol [origin=calculated method=formula-sum]
+Tc          987.13;      // K   [origin=predictive method=Tb/0.65]
+Pc          44.934;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2933;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          641.63;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61617.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          314.23;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2255436  2277.7821  -101.852);
+    Trange        (314.2  661.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1804.8177 -1.2571398 0.00033903548);
+    Trange        (314.2  641.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5647874  0.00119662  0);
+    Trange        (314.2  641.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.808607;
+        B     2981.6223;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  314.2;
+        Tmax  641.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.060146907;
+    B     0;
+    Tc    987.13;
+    n     1.4236;
+    Tmin  314.2;
+    Tmax  641.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (21.782562 0.97013463 -0.00078287391 2.5446146e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -58255.5;      // J/mol ideal gas [network, indicative only]
+    s_298     544.434;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 80406.0; }
+}

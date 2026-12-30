@@ -1,31 +1,72 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: nipecotamide  (C6H12N2O, CAS 4138-26-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-piperidinecarboxamide  (C6H12N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nipecotamide;
 formula     C6H12N2O;
+reviewStatus interim;
 CAS         4138-26-5;
 InChIKey    BVOCPVIXARZNQN-UHFFFAOYSA-N;
 MW          128.175;      // g/mol [origin=calculated method=formula-sum]
-Tc          769.24;      // K   [origin=predictive method=joback]
-Pc          47.959;      // bar [origin=predictive method=joback]
-omega       0.5991;      // -   [origin=predictive method=lee-kesler]
-Tb          531.38;      // K   [origin=predictive method=joback]
-HvapTb      53524.0;      // J/mol [origin=predictive method=joback]
+Tc          894.37;      // K   [origin=predictive method=Tb/0.65]
+Pc          83.428;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5005;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          581.34;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65716.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8248496  2286.5269  -106.871);
+    Trange        (480.0  601.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1484.1908 -1.241059 0.00037814353);
+    Trange        (480.0  581.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0229474  0.00161974  0);
+    Trange        (480.0  581.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.544561;
+        B     3710.0205;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  480.0;
+        Tmax  581.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.053758641;
+    B     0;
+    Tc    894.37;
+    n     0.646551;
+    Tmin  480.0;
+    Tmax  581.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-37.4 0.7164 -0.0003477 3.886e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-9.2985681 0.61360408 -0.0003583099 7.4325986e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -153830.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     431.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=49330.0
 }
 groups
 {
@@ -33,9 +74,3 @@ groups
     joback ( { group CH2_ring; count 4; } { group CH_ring; count 1; } { group CdO; count 1; } { group NH2; count 1; } { group NH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "piperidine-3-carboxamide" "3-piperidinecarboxamide" "nipecotic acid amide" "hexahydronicotinamide" "3-piperidinecarboxamide, (s)-" "3-carbamoylpiperidin" "3-carbamoylpiperidine" "i535" "piperidine-3-carboxylic acid amide" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -153830.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     431.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=49330.0
-}

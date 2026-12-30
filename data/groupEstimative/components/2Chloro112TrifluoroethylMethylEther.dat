@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-chloro-1,1,2-trifluoroethyl methyl ether  (C3H4ClF3O, CAS 425-87-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-chloro-1,1,2-trifluoroethyl methyl ether  (C3H4ClF3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Chloro112TrifluoroethylMethylEther;
 formula     C3H4ClF3O;
+reviewStatus interim;
 CAS         425-87-6;
 InChIKey    KKXBMWAROXAWSZ-UHFFFAOYSA-N;
 MW          148.508;      // g/mol [origin=calculated method=formula-sum]
-Tc          481.79;      // K   [origin=predictive method=joback]
-Pc          35.942;      // bar [origin=predictive method=joback]
-omega       0.3329;      // -   [origin=predictive method=lee-kesler]
-Tb          322.23;      // K   [origin=predictive method=joback]
-HvapTb      24932.0;      // J/mol [origin=predictive method=joback]
+Tc          523.45;      // K   [origin=predictive method=Tb/0.65]
+Pc          40.495;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2616;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          340.24;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      31332.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2029052  1246.0835  -43.3562);
+    Trange        (200.0  360.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2224.5207 -3.6466971 0.0021774432);
+    Trange        (200.0  340.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8055249  0.00147388  0);
+    Trange        (200.0  340.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.338675;
+        B     1179.0146;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  340.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6175586;
+        D     -0.00264257;
+        E     0;
+        Tmin  200.0;
+        Tmax  340.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.14777939;
+    B     0;
+    Tc    523.45;
+    n     2.3991;
+    Tmin  200.0;
+    Tmax  340.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (30.67 0.39952 -0.000273 6.69e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (13.157106 0.47859156 -0.00039746026 1.3192269e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -870737.0;      // J/mol ideal gas [network, indicative only]
+    s_298     389.920;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 34400.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH; count 1; } { group C; count 1; } { group F; count 3; } { group Cl; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-chloranyl-1,1,2-tris(fluoranyl)-1-methoxy-ethane" "2-chloro-1,1,2-trifluoro-1-methoxyethane" "ether, 2-chloro-1,1,2-trifluoroethyl methyl" "1-chloro-1,2,2-trifluoro-2-methoxyethane" "ethane, 2-chloro-1,1,2-trifluoro-1-methoxy-" "kkxbmwaroxawsz-uhfffaoysa-" "1-chloro-1,2,2-trifluoro-3-oxabutane" "ethane,2-chloro-1,1,2-trifluoro-1-methoxy-" "ether,2-chloro-1,1,2-trifluoroethyl methyl (6ci,7ci,8ci);1-chloro-1,2,2-trifluoro-2-methoxyethane; 2-chloro-1,1,2-trifluoroethyl methylether" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -855570.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     364.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-726580.0
-}

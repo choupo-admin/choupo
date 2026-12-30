@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,1,2-tetrafluoro-3-iodopropane  (C3H3F4I)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1112Tetrafluoro3Iodopropane;
+formula     C3H3F4I;
+reviewStatus interim;
+InChIKey    FXMJDVDIAQHAKI-UHFFFAOYSA-N;
+MW          241.953;      // g/mol [origin=calculated method=formula-sum]
+Tc          566.90;      // K   [origin=predictive method=Tb/0.65]
+Pc          42.180;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2752;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          368.48;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      34357.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2396204  1356.2844  -48.1441);
+    Trange        (200.0  388.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (3437.5842 -5.7612258 0.0034554435);
+    Trange        (200.0  368.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7604612  0.0017444  0);
+    Trange        (200.0  368.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.315413;
+        B     1317.9344;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  368.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.830615;
+        D     -0.0028329;
+        E     0;
+        Tmin  200.0;
+        Tmax  368.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.21287337;
+    B     0;
+    Tc    566.90;
+    n     3.12491;
+    Tmin  200.0;
+    Tmax  368.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-4.0017932 0.57887525 -0.00056217249 2.1104986e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -883894.0;      // J/mol ideal gas [network, indicative only]
+    s_298     407.929;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 38519.0; }
+}

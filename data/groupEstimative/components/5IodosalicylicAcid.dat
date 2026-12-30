@@ -1,25 +1,48 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 5-iodosalicylic acid  (C7H5IO3, CAS 119-30-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: benzoic acid, 2-hydroxy-5-iodo-  (C7H5IO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        5IodosalicylicAcid;
 formula     C7H5IO3;
+reviewStatus interim;
 CAS         119-30-2;
 InChIKey    SWDNKOFGNPGRPI-UHFFFAOYSA-N;
-MW          264.014;      // g/mol [origin=calculated method=formula-sum]
-Tc          982.00;      // K   [origin=predictive method=joback]
-Pc          54.225;      // bar [origin=predictive method=joback]
-omega       0.9595;      // -   [origin=predictive method=lee-kesler]
-Tb          710.69;      // K   [origin=predictive method=joback]
-HvapTb      73665.0;      // J/mol [origin=predictive method=joback]
+MW          264.018;      // g/mol [origin=calculated method=formula-sum]
+Tc          971.15;      // K   [origin=predictive method=Tb/0.65]
+Pc          72.111;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4487;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          631.25;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69497.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6154346  2332.5104  -125.247);
+    Trange        (200.0  651.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2419.172 -2.0227341 0.00064814134);
+    Trange        (200.0  631.2);
+}
+surfaceTension   // network, screening only
+{
+    A     0.080255705;
+    B     0;
+    Tc    971.15;
+    n     1.21044;
+    Tmin  200.0;
+    Tmax  631.2;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -375452.5;      // J/mol ideal gas [network, indicative only]
+    s_298     431.269;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 97393.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +56,3 @@ groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group I; count 1; } { group OH_phenol; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "5-iodanyl-2-oxidanyl-benzoic acid" "2-hydroxy-5-iodobenzoic acid" "salicylic acid, 5-iodo-" "benzoic acid, 2-hydroxy-5-iodo-" "5-iodo-2-hydroxybenzoic acid" "5-iodsalicylsaeure" "benzoic acid, 2-hydroxy-5-iodo- (9ci)" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -413460.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     451.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-329570.0
-}

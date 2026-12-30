@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (dl)-N -acetylvaline ethyl ester  (C9H17NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dlNAcetylvalineEthylEster;
+formula     C9H17NO3;
+reviewStatus interim;
+InChIKey    OYXHZNQUSFULPC-UHFFFAOYSA-N;
+MW          187.239;      // g/mol [origin=calculated method=formula-sum]
+Tc          832.26;      // K   [origin=predictive method=Tb/0.65]
+Pc          75.955;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4683;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          540.97;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59909.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.715291  2074.2261  -100.54);
+    Trange        (200.0  561.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1357.8011 -1.1520154 0.00038241469);
+    Trange        (200.0  541.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.392886  0.00167618  0);
+    Trange        (200.0  541.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.720172;
+        B     3179.5947;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  541.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.05725117;
+    B     0;
+    Tc    832.26;
+    n     1.26274;
+    Tmin  200.0;
+    Tmax  541.0;
+}

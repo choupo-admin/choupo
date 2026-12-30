@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4H-Pyran-4-one, 3,5-dihydroxy-  (C5H4O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4HPyran4One35Dihydroxy;
+formula     C5H4O4;
+reviewStatus interim;
+InChIKey    IGFDAUIQLNDPME-UHFFFAOYSA-N;
+MW          128.083;      // g/mol [origin=calculated method=formula-sum]
+Tc          824.01;      // K   [origin=predictive method=Tb/0.65]
+Pc          73.172;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4559;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          535.60;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58749.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6810082  2043.388  -98.5431);
+    Trange        (200.0  555.6);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (19.123912 0.39816229 -0.00026327932 6.2587882e-08);
+    Trange        (298.15  1000);
+}

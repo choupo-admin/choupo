@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: benzyl stearate  (C25H42O2, CAS 5531-65-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: benzyl octadecanoate  (C25H42O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        benzylStearate;
 formula     C25H42O2;
+reviewStatus interim;
 CAS         5531-65-7;
 InChIKey    BPSLVNCMKDXZPC-UHFFFAOYSA-N;
 MW          374.609;      // g/mol [origin=calculated method=formula-sum]
-Tc          1051.05;      // K   [origin=predictive method=joback]
-Pc          9.284;      // bar [origin=predictive method=joback]
-omega       0.8747;      // -   [origin=predictive method=lee-kesler]
-Tb          856.50;      // K   [origin=predictive method=joback]
-HvapTb      80927.0;      // J/mol [origin=predictive method=joback]
+Tc          1110.08;      // K   [origin=predictive method=Tb/0.65]
+Pc          44.923;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2859;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          721.55;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71123.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.061594  2305.3645  -153.15);
+    Trange        (320.0  741.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1177.719 -0.95371142 0.00028414763);
+    Trange        (320.0  721.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.2719847  0.00108404  0);
+    Trange        (320.0  721.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.950481;
+        B     2643.0623;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  721.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.7013014;
+        D     -0.00065753;
+        E     0;
+        Tmin  320.0;
+        Tmax  721.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.055165392;
+    B     0;
+    Tc    1110.08;
+    n     1.92755;
+    Tmin  320.0;
+    Tmax  721.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-28.333 2.24512 -0.0012728 2.547e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-93.936637 2.516768 -0.0016143493 4.1614351e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -630901.5;      // J/mol ideal gas [network, indicative only]
+    s_298     1061.420;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 124116.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 17; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(phenylmethyl) octadecanoate" "octadecanoic acid, phenylmethyl ester" "benzyl octadecanoate" "octadecanoic acid,phenylmethyl ester" "stearicacid, benzyl ester (7ci,8ci); benzyl octadecanoate; benzyl stearate" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -640080.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1074.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-38340.0
-}

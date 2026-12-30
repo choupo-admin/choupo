@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,1,2,2,3,4,5,5,5-decafluoro-3-methoxy-4-(trifluoromethyl)pentane  (C7H3F13O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1112234555Decafluoro3Methoxy4TrifluoromethylPentane;
+formula     C7H3F13O;
+reviewStatus interim;
+InChIKey    QKAGYSDHEJITFV-UHFFFAOYSA-N;
+MW          350.074;      // g/mol [origin=calculated method=formula-sum]
+Tc          572.10;      // K   [origin=predictive method=Tb/0.65]
+Pc          44.076;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2807;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          371.86;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      36315.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0665723  1202.1365  -75.832);
+    Trange        (240.0  391.9);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (2131.1612 -0.8712724 -0.0024099541);
+    Trange        (240.0  371.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5219227  0.00145368  0);
+    Trange        (240.0  371.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.448429;
+        B     1354.7998;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  240.0;
+        Tmax  371.9;
+    }
+}
+surfaceTension   // measured-fit
+{
+    A     0.043979993;
+    B     0;
+    Tc    572.10;
+    n     1.51634;
+    Tmin  240.0;
+    Tmax  371.9;
+}

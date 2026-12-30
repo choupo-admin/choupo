@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: alanine, lysyl-  (C9H19N3O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        alanineLysyl;
+formula     C9H19N3O3;
+reviewStatus interim;
+InChIKey    QOOWRKBDDXQRHC-BQBZGAKWSA-N;
+MW          217.269;      // g/mol [origin=calculated method=formula-sum]
+Tc          977.94;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.571;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2612;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          635.66;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61028.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0120293  2034.5078  -127.837);
+    Trange        (200.0  655.7);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (7.8711206 1.0308635 -0.00053108694 7.6255801e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -653915.0;      // J/mol ideal gas [network, indicative only]
+    s_298     681.537;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 127666.0; }
+}

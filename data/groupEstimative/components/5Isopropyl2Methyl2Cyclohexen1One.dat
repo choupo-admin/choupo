@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-isopropyl-2-methyl-2-cyclohexen-1-one  (C10H16O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        5Isopropyl2Methyl2Cyclohexen1One;
+formula     C10H16O;
+reviewStatus interim;
+InChIKey    WPGPCDVQHXOMQP-UHFFFAOYSA-N;
+MW          152.237;      // g/mol [origin=calculated method=formula-sum]
+Tc          755.27;      // K   [origin=predictive method=Tb/0.65]
+Pc          56.622;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3762;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          490.93;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49335.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5818232  1958.4573  -62.9508);
+    Trange        (200.0  510.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1182.9385 -0.88652139 0.00026940274);
+    Trange        (200.0  490.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1434038  0.00159377  0);
+    Trange        (200.0  490.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.92349;
+        B     1804.3398;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  490.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.054852035;
+    B     0;
+    Tc    755.27;
+    n     1.06539;
+    Tmin  200.0;
+    Tmax  490.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-40.732056 1.0267667 -0.0006886689 1.8939676e-07);
+    Trange        (298.15  1000);
+}

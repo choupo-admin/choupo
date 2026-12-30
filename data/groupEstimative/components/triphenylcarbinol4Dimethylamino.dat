@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: triphenylcarbinol, 4-dimethylamino-  (C21H21NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        triphenylcarbinol4Dimethylamino;
+formula     C21H21NO;
+reviewStatus interim;
+InChIKey    RINGMELOOTUDIA-UHFFFAOYSA-N;
+MW          303.405;      // g/mol [origin=calculated method=formula-sum]
+Tc          1152.43;      // K   [origin=predictive method=Tb/0.65]
+Pc          35.626;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2101;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          749.08;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68588.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8740578  2343.6924  -143.212);
+    Trange        (200.0  769.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1450.0973 -1.2157363 0.00037905386);
+    Trange        (200.0  749.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.0070627  0.00078068  0);
+    Trange        (200.0  749.1);
+}

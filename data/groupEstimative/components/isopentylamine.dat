@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: isopentylamine  (C5H13N, CAS 107-85-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-methyl-1-butanamine  (C5H13N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        isopentylamine;
 formula     C5H13N;
+reviewStatus interim;
 CAS         107-85-7;
 InChIKey    BMFVGAAISNGQNM-UHFFFAOYSA-N;
 MW          87.166;      // g/mol [origin=calculated method=formula-sum]
-Tc          571.49;      // K   [origin=predictive method=joback]
-Pc          37.500;      // bar [origin=predictive method=joback]
-omega       0.3917;      // -   [origin=predictive method=lee-kesler]
-Tb          386.09;      // K   [origin=predictive method=joback]
-HvapTb      36977.0;      // J/mol [origin=predictive method=joback]
+Tc          571.71;      // K   [origin=predictive method=Tb/0.65]
+Pc          45.833;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2985;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          371.61;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      36077.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2102013  1295.4249  -63.5052);
+    Trange        (200.0  391.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1108.9537 -1.3747477 0.00065171616);
+    Trange        (200.0  371.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8093029  0.00184106  0);
+    Trange        (200.0  371.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.551214;
+        B     1245.8547;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  371.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4340964;
+        D     -0.00178128;
+        E     0;
+        Tmin  200.0;
+        Tmax  371.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.065828137;
+    B     0;
+    Tc    571.71;
+    n     1.36305;
+    Tmin  200.0;
+    Tmax  371.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (3.152 0.54664 -0.0002948 5.88e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-19.977301 0.6540061 -0.00038634995 8.856742e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -119462.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     388.895;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 39325.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-methylbutan-1-amine" "isoamylamine" "monoisoamylamine" "1-butanamine, 3-methyl-" "3-methylbutylamine" "1-amino-3-methylbutane" "3-methylbutanamine" "leucamine" "butylamine, 3-methyl-" "len" "isovalerylamine" "monoisopentylamine" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -118020.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     392.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=55230.0
-}

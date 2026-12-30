@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -[(1,1,2,2-tetrachloroethyl)thio]-4-cyclohexene-1,2-dicarboximide  (C10H9Cl4NO2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n1122TetrachloroethylThio4Cyclohexene12Dicarboximide;
+formula     C10H9Cl4NO2S;
+reviewStatus interim;
+InChIKey    JHRWWRDRBPCWTF-UHFFFAOYSA-N;
+MW          349.047;      // g/mol [origin=calculated method=formula-sum]
+Tc          1043.75;      // K   [origin=predictive method=Tb/0.65]
+Pc          51.895;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3374;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          678.44;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68821.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          432.15;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.270058  2328.3583  -132.429);
+    Trange        (432.1  698.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1789.5671 -1.426344 0.00041424466);
+    Trange        (432.1  678.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8028761  0.00124161  0);
+    Trange        (432.1  678.4);
+}

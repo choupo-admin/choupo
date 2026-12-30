@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-methyl-3,5-bis(2-methylpropoxy)benzene  (C15H24O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Methyl35Bis2MethylpropoxyBenzene;
+formula     C15H24O2;
+reviewStatus interim;
+InChIKey    MVPLXYAJSPUOTN-UHFFFAOYSA-N;
+MW          236.355;      // g/mol [origin=calculated method=formula-sum]
+Tc          872.53;      // K   [origin=predictive method=Tb/0.65]
+Pc          64.725;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4176;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          567.14;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59752.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.6259258  2199.8969  -90.9964);
+    Trange        (260.0  587.1);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1209.0262 -1.022797 0.00033157524);
+    Trange        (260.0  567.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.709223  0.00126773  0);
+    Trange        (260.0  567.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.358109;
+        B     2506.0068;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  567.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.7606772;
+        D     -0.00075614;
+        E     0;
+        Tmin  260.0;
+        Tmax  567.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.04960871;
+    B     0;
+    Tc    872.53;
+    n     1.27644;
+    Tmin  260.0;
+    Tmax  567.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-54.149495 1.5902802 -0.0010341984 2.7063839e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyclohex-1-enecarbonitrile  (C7H9N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cyclohex1Enecarbonitrile;
+formula     C7H9N;
+reviewStatus interim;
+InChIKey    GTMWGXABXQTZRJ-UHFFFAOYSA-N;
+MW          107.156;      // g/mol [origin=calculated method=formula-sum]
+Tc          705.02;      // K   [origin=predictive method=Tb/0.65]
+Pc          48.433;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3240;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          458.26;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44080.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4341844  1788.7298  -54.3482);
+    Trange        (200.0  478.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1242.9929 -1.1372241 0.00041063945);
+    Trange        (200.0  458.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7368934  0.0016173  0);
+    Trange        (200.0  458.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.779212;
+        B     1267.5846;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  458.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4828188;
+        D     -0.00162111;
+        E     0;
+        Tmin  200.0;
+        Tmax  458.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.070083712;
+    B     0;
+    Tc    705.02;
+    n     1.23752;
+    Tmin  200.0;
+    Tmax  458.3;
+}

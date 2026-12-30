@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Sulfanilamido-5,6,7,8-tetrahydroquinazoline  (C14H16N4O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Sulfanilamido5678Tetrahydroquinazoline;
+formula     C14H16N4O2S;
+reviewStatus interim;
+InChIKey    WRJZJDXRFVCEKR-UHFFFAOYSA-N;
+MW          304.368;      // g/mol [origin=calculated method=formula-sum]

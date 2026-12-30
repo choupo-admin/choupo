@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-chlorophenol  (C6H5ClO, CAS 106-48-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 4-chlorophenol  (C6H5ClO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4Chlorophenol;
 formula     C6H5ClO;
+reviewStatus interim;
 CAS         106-48-9;
 InChIKey    WXNZTHHGJRFXKQ-UHFFFAOYSA-N;
 MW          128.555;      // g/mol [origin=calculated method=formula-sum]
-Tc          721.68;      // K   [origin=predictive method=joback]
-Pc          54.788;      // bar [origin=predictive method=joback]
-omega       0.4762;      // -   [origin=predictive method=lee-kesler]
-Tb          481.61;      // K   [origin=predictive method=joback]
-HvapTb      48625.0;      // J/mol [origin=predictive method=joback]
+Tc          764.00;      // K   [origin=predictive method=Tb/0.65]
+Pc          68.213;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4385;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          496.60;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52467.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          316.02;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7567127  2031.1262  -69.0814);
+    Trange        (316.0  516.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1609.9676 -1.2066689 0.00035648919);
+    Trange        (316.0  496.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  5.2549497  0.00059039  0);
+    Trange        (316.0  496.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.765293;
+        B     2467.8735;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  316.0;
+        Tmax  496.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8442336;
+        D     -0.00027807;
+        E     0;
+        Tmin  316.0;
+        Tmax  496.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.055290032;
+    B     0;
+    Tc    764.00;
+    n     0.569978;
+    Tmin  316.0;
+    Tmax  496.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-32.5 0.6563 -0.00061056 2.278e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-16.166821 0.57959448 -0.00046408768 1.5168023e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -123690.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     343.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-54500.0
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group dCH_ring; count 4; } { group dC_ring; count 2; } { group Cl; count 1; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-chloranylphenol" "p-chlorophenol" "parachlorophenol" "phenol, 4-chloro-" "4-hydroxychlorobenzene" "4-monochlorophenol" "phenol, p-chloro-" "applied 3-78" "p-chlorophenic acid" "4-chloro-1-hydroxybenzene" "p-chlorfenol" "parachlorophenol [usp]" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -123690.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     343.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-54500.0
-}

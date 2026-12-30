@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4,6-trifluoro-1,3,5-triazine  (C3F3N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        246Trifluoro135Triazine;
+formula     C3F3N3;
+reviewStatus interim;
+InChIKey    VMKJWLXVLHBJNK-UHFFFAOYSA-N;
+MW          135.048;      // g/mol [origin=calculated method=formula-sum]
+Tc          520.39;      // K   [origin=predictive method=Tb/0.65]
+Pc          35.735;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2203;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          338.25;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      29921.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0986211  1226.3307  -38.6276);
+    Trange        (200.0  358.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2267.2661 -3.2095935 0.0017115747);
+    Trange        (200.0  338.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8011726  0.00106172  0);
+    Trange        (200.0  338.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.44354;
+        B     1412.9196;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  338.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.11515177;
+    B     0;
+    Tc    520.39;
+    n     1.54422;
+    Tmin  200.0;
+    Tmax  338.3;
+}

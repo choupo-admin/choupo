@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4-Hexadiynoic acid  (C6H4O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        24HexadiynoicAcid;
+formula     C6H4O2;
+reviewStatus interim;
+InChIKey    AABRUXCBRONHEK-UHFFFAOYSA-N;
+MW          108.096;      // g/mol [origin=calculated method=formula-sum]
+Tc          816.16;      // K   [origin=predictive method=Tb/0.65]
+Pc          77.641;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4761;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          530.50;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58977.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7480559  2054.5827  -97.2595);
+    Trange        (200.0  550.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1473.5198 -1.4327239 0.00053180896);
+    Trange        (200.0  530.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7229756  0.00200849  0);
+    Trange        (200.0  530.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.28352;
+        B     2189.6379;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  530.5;
+    }
+}

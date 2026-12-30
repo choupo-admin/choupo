@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cis-2-Butenoic acid  (C4H6O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cis2ButenoicAcid;
+formula     C4H6O2;
+reviewStatus interim;
+InChIKey    LDHQCZJRKDOVOX-IHWYPQMZSA-N;
+MW          86.090;      // g/mol [origin=calculated method=formula-sum]
+Tc          697.57;      // K   [origin=predictive method=Tb/0.65]
+Pc          86.807;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5174;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          453.42;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51180.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          316.27;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9467005  1877.4591  -73.4422);
+    Trange        (316.3  473.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1404.5094 -1.3447672 0.00048867655);
+    Trange        (316.3  453.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  5.0726086  0.00035232  0);
+    Trange        (316.3  453.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.52779;
+        B     1578.0071;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  316.3;
+        Tmax  453.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.051042931;
+    B     0;
+    Tc    697.57;
+    n     0.968894;
+    Tmin  316.3;
+    Tmax  453.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-0.55225305 0.39803254 -0.00026078783 6.769552e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -286903.0;      // J/mol ideal gas [measured]
+    s_298     358.474;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 60369.0; }
+}

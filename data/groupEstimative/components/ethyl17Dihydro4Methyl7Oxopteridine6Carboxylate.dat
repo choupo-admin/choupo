@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethyl 1,7-dihydro-4-methyl-7-oxopteridine-6-carboxylate  (C10H10N4O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethyl17Dihydro4Methyl7Oxopteridine6Carboxylate;
+formula     C10H10N4O3;
+reviewStatus interim;
+InChIKey    RHGMAVXXRPJRJF-UHFFFAOYSA-N;
+MW          234.215;      // g/mol [origin=calculated method=formula-sum]
+Tc          1142.10;      // K   [origin=predictive method=Tb/0.65]
+Pc          21.431;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0407;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          742.37;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57406.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.3984593  2115.5655  -118.81);
+    Trange        (200.0  762.4);
+}

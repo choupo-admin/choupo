@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6,6'-(1-phenylethane-1,2-diyl)bis(dibenzo[c,e][1,2]oxaphosphinine 6-oxide)  (C32H24O4P2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        661Phenylethane12DiylBisDibenzoCE12Oxaphosphinine6Oxide;
+formula     C32H24O4P2;
+reviewStatus interim;
+InChIKey    FYBLUDBCAHYMHK-UHFFFAOYSA-N;
+MW          534.488;      // g/mol [origin=calculated method=formula-sum]
+Tm          460.05;      // K   [origin=measured]

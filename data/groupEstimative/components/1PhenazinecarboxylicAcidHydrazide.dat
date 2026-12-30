@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-phenazinecarboxylic acid hydrazide  (C13H10N4O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1PhenazinecarboxylicAcidHydrazide;
+formula     C13H10N4O;
+reviewStatus interim;
+InChIKey    HHMALMVKWZOZLO-UHFFFAOYSA-N;
+MW          238.250;      // g/mol [origin=calculated method=formula-sum]
+Tm          505.00;      // K   [origin=measured]

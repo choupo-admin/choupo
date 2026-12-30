@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Pteridine  (C6H4N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine;
+formula     C6H4N4;
+reviewStatus interim;
+InChIKey    CPNGPNLZQNNVQM-UHFFFAOYSA-N;
+MW          132.126;      // g/mol [origin=calculated method=formula-sum]
+Tc          806.03;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.238;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2693;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          523.92;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48230.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.259978  1971.9728  -60.3877);
+    Trange        (420.0  543.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1707.7077 -1.8620813 0.00071402661);
+    Trange        (420.0  523.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9860171  0.00138283  0);
+    Trange        (420.0  523.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.239523;
+        B     2493.0259;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  420.0;
+        Tmax  523.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.066623138;
+    B     0;
+    Tc    806.03;
+    n     0.952791;
+    Tmin  420.0;
+    Tmax  523.9;
+}

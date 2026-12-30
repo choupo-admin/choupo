@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-(4-ethylbenzoyl)-1,2,2-trimethylcyclopentanecarboxylic acid  (C18H24O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        34Ethylbenzoyl122TrimethylcyclopentanecarboxylicAcid;
+formula     C18H24O3;
+reviewStatus interim;
+InChIKey    NAFVHCDMTNTVCW-UHFFFAOYSA-N;
+MW          288.387;      // g/mol [origin=calculated method=formula-sum]
+Tc          1060.41;      // K   [origin=predictive method=Tb/0.65]
+Pc          53.430;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3456;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          689.27;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70834.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          387.60;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2659665  2330.502  -142.233);
+    Trange        (387.6  709.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1366.9095 -1.0138662 0.00028034669);
+    Trange        (387.6  689.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.0042488  0.00072056  0);
+    Trange        (387.6  689.3);
+}
+surfaceTension   // network, screening only
+{
+    A     0.046974972;
+    B     0;
+    Tc    1060.41;
+    n     1.26335;
+    Tmin  387.6;
+    Tmax  689.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-58.603694 1.7064788 -0.0011510721 3.1217635e-07);
+    Trange        (298.15  1000);
+}

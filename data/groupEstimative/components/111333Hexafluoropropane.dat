@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,1,1,3,3,3-hexafluoropropane  (C3H2F6, CAS 690-39-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,1,1,3,3,3-hexafluoropropane  (C3H2F6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        111333Hexafluoropropane;
 formula     C3H2F6;
+reviewStatus interim;
 CAS         690-39-1;
 InChIKey    NSGXIBWMJZWTPY-UHFFFAOYSA-N;
 MW          152.037;      // g/mol [origin=calculated method=formula-sum]
-Tc          384.38;      // K   [origin=predictive method=joback]
-Pc          33.106;      // bar [origin=predictive method=joback]
-omega       0.3080;      // -   [origin=predictive method=lee-kesler]
-Tb          257.40;      // K   [origin=predictive method=joback]
-HvapTb      14778.0;      // J/mol [origin=predictive method=joback]
+Tc          398.07;      // K   [origin=measured]
+Pc          28.691;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3323;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          271.66;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      24904.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.1737514  985.54099  -35.2058);
+    Trange        (200.0  291.7);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (3127.4379 -7.9412343 0.0068200788);
+    Trange        (200.0  271.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.5511954  0.00226971  0);
+    Trange        (200.0  271.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -11.904254;
+        B     1112.7283;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  271.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // measured-fit
+    {
+        A     0;
+        B     0;
+        C     -2.8290787;
+        D     0.005953828;
+        E     -1.74347e-05;
+        Tmin  200.0;
+        Tmax  271.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.4505391;
+    B     0;
+    Tc    398.07;
+    n     3.06057;
+    Tmin  200.0;
+    Tmax  271.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-12.239 0.6112 -0.0005814 2.019e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-18.001514 0.66083079 -0.0006666489 2.5462669e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1384084.5;      // J/mol ideal gas [network, indicative only]
+    s_298     367.353;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 24500.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH2; count 1; } { group C; count 2; } { group F; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,1,3,3,3-hexakis(fluoranyl)propane" "bistrifluoromethylmethane" "propane, 1,1,1,3,3,3-hexafluoro-" "2,2-dihydroperfluoropropane" "propane, hexafluoro-" "propane hexafluoride" "agn-pc-03eo41" "fe 36" "fe-36" "propane,1,1,1,3,3,3-hexafluoro-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -1299410.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     385.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1188800.0
-}

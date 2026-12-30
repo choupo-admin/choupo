@@ -1,31 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-bromo-4,6-dichlorophenol  (C6H3BrCl2O, CAS 4524-77-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-bromo-4,6-dichlorophenol  (C6H3BrCl2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Bromo46Dichlorophenol;
 formula     C6H3BrCl2O;
+reviewStatus interim;
 CAS         4524-77-0;
 InChIKey    FRPHJINKMDMSPH-UHFFFAOYSA-N;
 MW          241.893;      // g/mol [origin=calculated method=formula-sum]
-Tc          857.72;      // K   [origin=predictive method=joback]
-Pc          54.951;      // bar [origin=predictive method=joback]
-omega       0.6812;      // -   [origin=predictive method=lee-kesler]
-Tb          595.16;      // K   [origin=predictive method=joback]
-HvapTb      60769.0;      // J/mol [origin=predictive method=joback]
+Tc          858.75;      // K   [origin=predictive method=Tb/0.65]
+Pc          47.111;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3129;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          558.19;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53616.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.361384  2110.6589  -73.6093);
+    Trange        (200.0  578.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2283.86 -1.5392912 0.000421517);
+    Trange        (200.0  558.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9725162  0.0013232  0);
+    Trange        (200.0  558.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.966625;
+        B     2121.79;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  558.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.073665244;
+    B     0;
+    Tc    858.75;
+    n     1.18663;
+    Tmin  200.0;
+    Tmax  558.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (17.18 0.5823 -0.00056828 2.211e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (14.320136 0.5990862 -0.00053318825 1.8666327e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -129787.5;      // J/mol ideal gas [network, indicative only]
+    s_298     389.906;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 68740.0; }
 }
 groups
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group dCH_ring; count 2; } { group dC_ring; count 4; } { group Cl; count 2; } { group Br; count 1; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-bromanyl-4,6-bis(chloranyl)phenol" "6-bromo-2,4-dichlorophenol" "phenol,2-bromo-4,6-dichloro-" "phenol, 2-bromo-4,6-dichloro-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -136040.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     415.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-71370.0
-}

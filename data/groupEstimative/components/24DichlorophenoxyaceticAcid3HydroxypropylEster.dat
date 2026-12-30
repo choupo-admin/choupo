@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4-dichlorophenoxyacetic acid, 3-hydroxypropyl ester  (C11H12Cl2O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        24DichlorophenoxyaceticAcid3HydroxypropylEster;
+formula     C11H12Cl2O4;
+reviewStatus interim;
+InChIKey    WAAHFKXSJSYZKD-UHFFFAOYSA-N;
+MW          279.113;      // g/mol [origin=calculated method=formula-sum]
+Tc          1040.42;      // K   [origin=predictive method=Tb/0.65]
+Pc          61.986;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3970;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          676.27;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71886.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          438.80;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.4452207  2400.5719  -135.544);
+    Trange        (438.8  696.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1678.6664 -1.4101721 0.00042597668);
+    Trange        (438.8  676.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8046526  0.00129044  0);
+    Trange        (438.8  676.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.977215;
+        B     4084.186;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  438.8;
+        Tmax  676.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.063293756;
+    B     0;
+    Tc    1040.42;
+    n     1.49187;
+    Tmin  438.8;
+    Tmax  676.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (16.215936 1.0659601 -0.000711647 1.8358999e-07);
+    Trange        (298.15  1000);
+}

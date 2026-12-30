@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzene, 1-(1-hydroxy-2-isopropylamino)ethyl-4-sulphamoyl-  (C11H18N2O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzene11Hydroxy2IsopropylaminoEthyl4Sulphamoyl;
+formula     C11H18N2O3S;
+reviewStatus interim;
+InChIKey    GRENTFBLYFUOGI-UHFFFAOYSA-N;
+MW          258.336;      // g/mol [origin=calculated method=formula-sum]

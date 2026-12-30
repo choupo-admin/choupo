@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-hydroxy-3-(2-methoxyphenoxy)propyl carbamate  (C11H15NO5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Hydroxy32MethoxyphenoxyPropylCarbamate;
+formula     C11H15NO5;
+reviewStatus interim;
+InChIKey    GNXFOGHNGIVQEH-UHFFFAOYSA-N;
+MW          241.243;      // g/mol [origin=calculated method=formula-sum]
+Tc          1041.60;      // K   [origin=predictive method=Tb/0.65]
+Pc          71.677;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4428;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          677.04;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      75344.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          368.50;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5275998  2381.5929  -150.359);
+    Trange        (368.5  697.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1778.3204 -1.8210372 0.0006483451);
+    Trange        (368.5  677.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.080211268;
+    B     0;
+    Tc    1041.60;
+    n     1.64345;
+    Tmin  368.5;
+    Tmax  677.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (8.6102952 1.1334037 -0.00067578632 1.4116453e-07);
+    Trange        (298.15  1000);
+}

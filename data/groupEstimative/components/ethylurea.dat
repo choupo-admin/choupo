@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethylurea  (C3H8N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethylurea;
+formula     C3H8N2O;
+reviewStatus interim;
+InChIKey    RYECOJGRJDOGPP-UHFFFAOYSA-N;
+MW          88.110;      // g/mol [origin=calculated method=formula-sum]
+Tc          880.18;      // K   [origin=predictive method=Tb/0.65]
+Pc          106.867;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5826;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          572.12;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68739.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          367.15;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.046927  2316.7759  -112.552);
+    Trange        (367.1  592.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1578.3826 -1.6285919 0.00059931218);
+    Trange        (367.1  572.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.5855298  0.00202805  0);
+    Trange        (367.1  572.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.389819;
+        B     3058.519;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  367.1;
+        Tmax  572.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.066170502;
+    B     0;
+    Tc    880.18;
+    n     0.960583;
+    Tmin  367.1;
+    Tmax  572.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (3.8948832 0.37672332 -0.00019223312 2.6385791e-08);
+    Trange        (298.15  1000);
+}

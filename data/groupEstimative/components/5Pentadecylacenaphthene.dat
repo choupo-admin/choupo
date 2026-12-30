@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-pentadecylacenaphthene  (C27H40)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        5Pentadecylacenaphthene;
+formula     C27H40;
+reviewStatus interim;
+InChIKey    BTWSHSRQUSIAIC-UHFFFAOYSA-N;
+MW          364.617;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1215.7341 -1.0052415 0.00032604901);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.3102754  0.00081219  0);
+    Trange        (200.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.734638;
+        B     3829.0757;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.076897561;
+    B     0;
+    Tc    1153.85;
+    n     2.78114;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-141.61851 2.8182251 -0.0019264736 5.4205964e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -185161.5;      // J/mol ideal gas [network, indicative only]
+    s_298     1001.468;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 134342.0; }
+}

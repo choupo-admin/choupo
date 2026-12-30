@@ -1,25 +1,63 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: trimyristin  (C45H86O6, CAS 555-45-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,2,3-propanetriyl tri(tetradecanoate)  (C45H86O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        trimyristin;
 formula     C45H86O6;
+reviewStatus interim;
 CAS         555-45-3;
 InChIKey    DUXYWXYOBMKGIN-UHFFFAOYSA-N;
 MW          723.177;      // g/mol [origin=calculated method=formula-sum]
-Tc          2247.81;      // K   [origin=predictive method=joback]
-Pc          3.288;      // bar [origin=predictive method=joback]
-omega       -0.5834;      // -   [origin=predictive method=lee-kesler]
-Tb          1403.42;      // K   [origin=predictive method=joback]
-HvapTb      137597.0;      // J/mol [origin=predictive method=joback]
-
-vaporPressure
+Tc          925.00;      // K   [origin=measured]
+Tm          329.40;      // K   [origin=measured]
+liquidDensity
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         polynomial;   // network, screening only
+    coefficients  (1161.1606 -0.96589537 0.00030531163);
+    Trange        (329.4  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  6.8198357  0.00149675  0);
+    Trange        (329.4  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.259466;
+        B     3005.4741;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  329.4;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // measured-fit
+    {
+        A     0;
+        B     0;
+        C     -1.5530974;
+        D     -0.00060968;
+        E     0;
+        Tmin  329.4;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.083496521;
+    B     0;
+    Tc    925.00;
+    n     2.54555;
+    Tmin  329.4;
+    Tmax  550.0;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +65,15 @@ idealGasHeatCapacity
     coefficients  (36.528 4.12036 -0.0021436 3.525e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 3; } { group CH2; count 35; } { group CH; count 1; } { group CH2COO; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 3; } { group CH2; count 38; } { group CH; count 1; } { group COO; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "2,3-di(tetradecanoyloxy)propyl tetradecanoate" "glycerol trimyristate" "glyceryl trimyristate" "myristin" "myristic acid triglyceride" "propane-1,2,3-triyl tritetradecanoate" "1,2,3-tritetradecanoylglycerol" "tetradecanoic acid, 1,2,3-propanetriyl ester" "1,2,3-tritetradecanoyl-rac-glycerol" "tetradecanoic acid, 1,1',1''-(1,2,3-propanetriyl) ester" "myristin, tri-" "myristin, tri- (8ci)" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -1929250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     2053.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-605530.0
 }
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 35; } { group CH; count 1; } { group CH2COO; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2; count 38; } { group CH; count 1; } { group COO; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,3-di(tetradecanoyloxy)propyl tetradecanoate" "glycerol trimyristate" "glyceryl trimyristate" "myristin" "myristic acid triglyceride" "propane-1,2,3-triyl tritetradecanoate" "1,2,3-tritetradecanoylglycerol" "tetradecanoic acid, 1,2,3-propanetriyl ester" "1,2,3-tritetradecanoyl-rac-glycerol" "tetradecanoic acid, 1,1',1''-(1,2,3-propanetriyl) ester" "myristin, tri-" "myristin, tri- (8ci)" );

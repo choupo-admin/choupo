@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: L-alanyl-L-glutamine  (C8H15N3O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        lAlanylLGlutamine;
+formula     C8H15N3O4;
+reviewStatus interim;
+InChIKey    HJCMDXDYPOUFDY-WHFBIAKZSA-N;
+MW          217.225;      // g/mol [origin=calculated method=formula-sum]
+Tc          1025.70;      // K   [origin=predictive method=Tb/0.65]
+Pc          32.505;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1782;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          666.70;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59634.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.759289  2010.5194  -131.075);
+    Trange        (480.0  686.7);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (23.141229 0.83971374 -0.00041549961 4.5891993e-08);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl(trifluoromethyl)phosphine oxide  (C2H4F3OP)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methylTrifluoromethylPhosphineOxide;
+formula     C2H4F3OP;
+reviewStatus interim;
+InChIKey    KRAQXGJENPTAGL-UHFFFAOYSA-N;
+MW          132.021;      // g/mol [origin=calculated method=formula-sum]
+Tc          640.20;      // K   [origin=predictive method=Tb/0.65]
+Pc          51.228;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3415;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          416.13;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      40848.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4555143  1606.9683  -54.9967);
+    Trange        (200.0  436.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (2107.4764 -2.9348124 0.0014983174);
+    Trange        (200.0  416.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.6401395  0.00209346  0);
+    Trange        (200.0  416.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.101399;
+        B     1688.3098;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  416.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7021014;
+        D     -0.00188113;
+        E     0;
+        Tmin  200.0;
+        Tmax  416.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.11174509;
+    B     0;
+    Tc    640.20;
+    n     2.43002;
+    Tmin  200.0;
+    Tmax  416.1;
+}

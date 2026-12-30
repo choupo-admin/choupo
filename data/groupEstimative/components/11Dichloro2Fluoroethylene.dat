@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1-dichloro-2-fluoroethylene  (C2HCl2F)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        11Dichloro2Fluoroethylene;
+formula     C2HCl2F;
+reviewStatus interim;
+InChIKey    MSHXSYMNYJAOSS-UHFFFAOYSA-N;
+MW          114.928;      // g/mol [origin=calculated method=formula-sum]
+Tc          448.19;      // K   [origin=predictive method=Tb/0.65]
+Pc          35.900;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2213;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          291.32;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      25870.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0865212  1045.8865  -35.0294);
+    Trange        (200.0  311.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (2097.8634 -3.129156 0.001773472);
+    Trange        (200.0  291.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.6035552  0.00069482  0);
+    Trange        (200.0  291.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.523082;
+        B     761.45691;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  291.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4023326;
+        D     -0.00283292;
+        E     0;
+        Tmin  200.0;
+        Tmax  291.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.13811967;
+    B     0;
+    Tc    448.19;
+    n     1.80975;
+    Tmin  200.0;
+    Tmax  291.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (15.910397 0.28223927 -0.00030177461 1.2246435e-07);
+    Trange        (298.15  1000);
+}

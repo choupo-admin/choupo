@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: S,S-bis(pentafluoroethyl)sulfoximine  (C4HF10NOS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        sSBisPentafluoroethylSulfoximine;
+formula     C4HF10NOS;
+reviewStatus interim;
+InChIKey    LVXCWDIEHXUMHE-UHFFFAOYSA-N;
+MW          301.098;      // g/mol [origin=calculated method=formula-sum]
+Tc          577.78;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.459;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2614;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          375.56;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35877.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0346061  1221.6693  -72.3299);
+    Trange        (200.0  395.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2881.2648 -3.9646528 0.0020371985);
+    Trange        (200.0  375.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1428295  0.00195235  0);
+    Trange        (200.0  375.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.93134;
+        B     1692.2546;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  375.6;
+    }
+}

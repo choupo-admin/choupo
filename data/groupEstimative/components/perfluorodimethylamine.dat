@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: perfluorodimethylamine  (C2F7N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        perfluorodimethylamine;
+formula     C2F7N;
+reviewStatus interim;
+InChIKey    JWDVRIOQNXFNES-UHFFFAOYSA-N;
+MW          171.015;      // g/mol [origin=calculated method=formula-sum]
+Tc          358.27;      // K   [origin=predictive method=Tb/0.65]
+Pc          36.784;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2314;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          232.88;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      20677.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1616398  867.25348  -24.199);
+    Trange        (200.0  252.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.188181;
+        B     853.05597;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  232.9;
+    }
+}

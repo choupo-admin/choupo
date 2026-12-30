@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-methyl-4-propyl-1,8-diphenyl-2,3,5-trioxabicyclo[4.3.0]non-7-ene  (C22H24O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Methyl4Propyl18Diphenyl235Trioxabicyclo430Non7Ene;
+formula     C22H24O3;
+reviewStatus interim;
+InChIKey    APQZGVCBOKFRCV-UHFFFAOYSA-N;
+MW          336.431;      // g/mol [origin=calculated method=formula-sum]
+Tc          1099.08;      // K   [origin=predictive method=Tb/0.65]
+Pc          37.041;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2249;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          714.40;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65750.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          351.20;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9505136  2312.4943  -128.185);
+    Trange        (351.2  734.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1364.884 -0.98399992 0.00026660116);
+    Trange        (351.2  714.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.067946  0.00086124  0);
+    Trange        (351.2  714.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.894399;
+        B     4008.3296;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  351.2;
+        Tmax  714.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.052417882;
+    B     0;
+    Tc    1099.08;
+    n     1.44977;
+    Tmin  351.2;
+    Tmax  714.4;
+}

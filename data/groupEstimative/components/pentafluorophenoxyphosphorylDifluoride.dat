@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentafluorophenoxyphosphoryl difluoride  (C6F7O2P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pentafluorophenoxyphosphorylDifluoride;
+formula     C6F7O2P;
+reviewStatus interim;
+InChIKey    NZZQUTTYSMGDKK-UHFFFAOYSA-N;
+MW          268.024;      // g/mol [origin=calculated method=formula-sum]
+Tc          644.27;      // K   [origin=predictive method=Tb/0.65]
+Pc          42.511;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2753;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          418.77;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      39507.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.183649  1483.3718  -63.7243);
+    Trange        (200.0  438.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3623748  0.00118197  0);
+    Trange        (200.0  418.8);
+}
+surfaceTension   // network, screening only
+{
+    A     0.081816121;
+    B     0;
+    Tc    644.27;
+    n     1.55216;
+    Tmin  200.0;
+    Tmax  418.8;
+}

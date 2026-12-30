@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetrazole, 5-amino-1-benzyl-  (C8H9N5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tetrazole5Amino1Benzyl;
+formula     C8H9N5;
+reviewStatus interim;
+InChIKey    CGGBUAWMFFPBOD-UHFFFAOYSA-N;
+MW          175.195;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4512574  0.001252  0);
+    Trange        (200.0  550.0);
+}

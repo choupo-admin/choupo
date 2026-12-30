@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-hydroxy-2-methyl-N-2-pyridinyl-2H-1,2-benzothiazine-3-carboxamide 1,1-dioxide  (C15H13N3O4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Hydroxy2MethylN2Pyridinyl2H12Benzothiazine3Carboxamide11Dio;
+formula     C15H13N3O4S;
+reviewStatus interim;
+InChIKey    QYSPLQLAKJAUJT-UHFFFAOYSA-N;
+MW          331.346;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2134.086 -2.7602814 0.0011503071);
+    Trange        (540.0  570.0);
+}

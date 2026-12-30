@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Methyl-3-morpholinone  (C5H9NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Methyl3Morpholinone;
+formula     C5H9NO2;
+reviewStatus interim;
+InChIKey    FGQBGDBLZZPFCM-UHFFFAOYSA-N;
+MW          115.132;      // g/mol [origin=calculated method=formula-sum]
+Tc          791.02;      // K   [origin=predictive method=Tb/0.65]
+Pc          58.894;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3900;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          514.17;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52120.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6346386  2080.7034  -64.6655);
+    Trange        (200.0  534.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1429.7457 -1.0397259 0.00030640564);
+    Trange        (200.0  514.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.4757282  0.00273014  0);
+    Trange        (200.0  514.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.685659;
+        B     1791.1562;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  514.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.3591122;
+        D     -0.00122654;
+        E     0;
+        Tmin  200.0;
+        Tmax  514.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.073005033;
+    B     0;
+    Tc    791.02;
+    n     1.01065;
+    Tmin  200.0;
+    Tmax  514.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (0.74632705 0.48151085 -0.00028257615 5.894961e-08);
+    Trange        (298.15  1000);
+}

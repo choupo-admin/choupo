@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: butanoic acid, 4-sulfo-  (C4H8O5S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        butanoicAcid4Sulfo;
+formula     C4H8O5S;
+reviewStatus interim;
+InChIKey    ORQDJGSWJKNUKH-UHFFFAOYSA-N;
+MW          168.163;      // g/mol [origin=calculated method=formula-sum]
+Tc          1086.67;      // K   [origin=predictive method=Tb/0.65]
+Pc          61.852;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3916;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          706.33;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      76187.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3460482  2361.7502  -162.193);
+    Trange        (200.0  726.3);
+}

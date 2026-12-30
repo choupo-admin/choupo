@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methanesulfonic acid, trifluoro-  (CHF3O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methanesulfonicAcidTrifluoro;
+formula     CHF3O3S;
+reviewStatus interim;
+InChIKey    ITMCEJHCFYSIIV-UHFFFAOYSA-N;
+MW          150.070;      // g/mol [origin=calculated method=formula-sum]
+Tc          669.78;      // K   [origin=predictive method=Tb/0.65]
+Pc          65.587;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4233;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          435.36;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45828.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6701882  1722.7445  -66.0268);
+    Trange        (330.0  455.4);
+}

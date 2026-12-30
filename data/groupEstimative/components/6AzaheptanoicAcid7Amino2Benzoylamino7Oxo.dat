@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-Azaheptanoic acid, 7-amino-2-benzoylamino-7-oxo-  (C13H17N3O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        6AzaheptanoicAcid7Amino2Benzoylamino7Oxo;
+formula     C13H17N3O4;
+reviewStatus interim;
+InChIKey    AQVYVXPQZVSAKM-UHFFFAOYSA-N;
+MW          279.296;      // g/mol [origin=calculated method=formula-sum]
+Tc          675.41;      // K   [origin=predictive method=Tb/0.65]
+Pc          12.502;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.1000;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          439.01;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      27963.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (2.7976507  1028.5426  -70.6159);
+    Trange        (200.0  459.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2407.6846 -3.8721173 0.0021853196);
+    Trange        (200.0  439.0);
+}

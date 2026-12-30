@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-bis[5-(β-azastyryl)-2-thienyl]-trans-ethylene  (C24H18N2S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        12Bis5Azastyryl2ThienylTransEthylene;
+formula     C24H18N2S2;
+reviewStatus interim;
+InChIKey    BKLOJVVFCNYIGV-GLALDVAZSA-N;
+MW          398.542;      // g/mol [origin=calculated method=formula-sum]
+Tm          501.20;      // K   [origin=measured]

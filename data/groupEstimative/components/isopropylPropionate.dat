@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: isopropyl propionate  (C6H12O2, CAS 637-78-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-methylethyl propanoate  (C6H12O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        isopropylPropionate;
 formula     C6H12O2;
+reviewStatus interim;
 CAS         637-78-5;
 InChIKey    IJMWOMHMDSDKGK-UHFFFAOYSA-N;
-MW          116.16;      // g/mol [origin=calculated method=formula-sum]
-Tc          572.39;      // K   [origin=predictive method=joback]
-Pc          31.526;      // bar [origin=predictive method=joback]
-omega       0.4173;      // -   [origin=predictive method=lee-kesler]
-Tb          394.66;      // K   [origin=predictive method=joback]
-HvapTb      35969.0;      // J/mol [origin=predictive method=joback]
+MW          116.160;      // g/mol [origin=calculated method=formula-sum]
+Tc          584.14;      // K   [origin=predictive method=Tb/0.65]
+Pc          39.902;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2494;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          379.69;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35765.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.0152735  1240.6077  -70.2787);
+    Trange        (200.0  399.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1265.855 -1.5687651 0.0007412971);
+    Trange        (200.0  379.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9654645  0.00154514  0);
+    Trange        (200.0  379.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.159772;
+        B     1102.9758;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  379.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.3959474;
+        D     -0.00222138;
+        E     0;
+        Tmin  200.0;
+        Tmax  379.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.07716011;
+    B     0;
+    Tc    584.14;
+    n     1.64797;
+    Tmin  200.0;
+    Tmax  379.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (21.161 0.52496 -0.0002112 2.6e-09);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-7.02439 0.64979326 -0.00038898254 8.9856552e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -501471.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     432.158;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 41510.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "propan-2-yl propanoate" "propanoic acid, 1-methylethyl ester" "propionic acid isopropyl ester" "propionic acid, isopropyl ester" "methylethyl propanoate" "isopropyl propanoate" "1-methylethyl propanoate" "propionicacid, isopropyl ester (6ci,7ci,8ci);1-methylethyl propanoate;2-propylpropionate;isopropyl propionate;iso-propyl propionate;" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -489730.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     431.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-313170.0
-}

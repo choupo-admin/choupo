@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N'-dibutyloxalamide  (C10H20N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nNDibutyloxalamide;
+formula     C10H20N2O2;
+reviewStatus interim;
+InChIKey    YUUVWMFUVGZOHK-UHFFFAOYSA-N;
+MW          200.282;      // g/mol [origin=calculated method=formula-sum]
+Tc          902.66;      // K   [origin=predictive method=Tb/0.65]
+Pc          20.747;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0291;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          586.73;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44997.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.3498223  1637.9533  -96.9278);
+    Trange        (390.0  606.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1377.7113 -1.2734152 0.00042697601);
+    Trange        (390.0  586.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5942713  0.00135624  0);
+    Trange        (390.0  586.7);
+}
+surfaceTension   // network, screening only
+{
+    A     0.054764644;
+    B     0;
+    Tc    902.66;
+    n     1.31442;
+    Tmin  390.0;
+    Tmax  586.7;
+}

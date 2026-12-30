@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: n-propyl trichloroacetate  (C5H7Cl3O2, CAS 13313-91-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Propyl trichloroacetate  (C5H7Cl3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nPropylTrichloroacetate;
 formula     C5H7Cl3O2;
+reviewStatus interim;
 CAS         13313-91-2;
 InChIKey    QWWBZHDIGCDTLY-UHFFFAOYSA-N;
 MW          205.459;      // g/mol [origin=calculated method=formula-sum]
-Tc          689.25;      // K   [origin=predictive method=joback]
-Pc          31.385;      // bar [origin=predictive method=joback]
-omega       0.4781;      // -   [origin=predictive method=lee-kesler]
-Tb          481.28;      // K   [origin=predictive method=joback]
-HvapTb      45990.0;      // J/mol [origin=predictive method=joback]
+Tc          714.26;      // K   [origin=predictive method=Tb/0.65]
+Pc          49.222;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3280;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          464.27;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45082.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4145938  1779.2511  -60.7079);
+    Trange        (200.0  484.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1634.7732 -1.1994023 0.00036052141);
+    Trange        (200.0  464.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.253698  0.00100101  0);
+    Trange        (200.0  464.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.488677;
+        B     1569.9756;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  464.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.7823374;
+        D     -0.00137448;
+        E     0;
+        Tmin  200.0;
+        Tmax  464.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.059597673;
+    B     0;
+    Tc    714.26;
+    n     1.25756;
+    Tmin  200.0;
+    Tmax  464.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (37.952 0.57022 -0.0003866 9.01e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (44.074414 0.52695506 -0.00033358871 8.0999575e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -475495.5;      // J/mol ideal gas [network, indicative only]
+    s_298     489.079;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 54903.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group C; count 1; } { group Cl; count 3; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "propyl 2,2,2-tris(chloranyl)ethanoate" "propyl 2,2,2-trichloroacetate" "trichloroacetic acid propyl ester" "acetic acid, trichloro-, propyl ester" "propyl trichloroacetate" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -519780.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     463.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-352100.0
-}

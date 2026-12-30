@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: C8H7ClO3  (C8H7ClO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        c8H7ClO3;
+formula     C8H7ClO3;
+reviewStatus interim;
+InChIKey    ZOKLABLCKDZYOP-UHFFFAOYSA-N;
+MW          186.591;      // g/mol [origin=calculated method=formula-sum]
+Tc          858.11;      // K   [origin=predictive method=Tb/0.65]
+Pc          56.083;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3703;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          557.77;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56429.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5050638  2136.7365  -82.8716);
+    Trange        (200.0  577.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2278072  0.00136668  0);
+    Trange        (200.0  557.8);
+}
+surfaceTension   // network, screening only
+{
+    A     0.066264659;
+    B     0;
+    Tc    858.11;
+    n     0.788741;
+    Tmin  200.0;
+    Tmax  557.8;
+}

@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-[2-(dimethylamino)ethoxy]ethanol  (C6H15NO2, CAS 1704-62-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-(2-dimethylaminoethoxy)ethanol  (C6H15NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        22DimethylaminoEthoxyEthanol;
 formula     C6H15NO2;
+reviewStatus interim;
 CAS         1704-62-7;
 InChIKey    YSAANLSYLSUVHB-UHFFFAOYSA-N;
 MW          133.191;      // g/mol [origin=calculated method=formula-sum]
-Tc          624.04;      // K   [origin=predictive method=joback]
-Pc          33.763;      // bar [origin=predictive method=joback]
-omega       0.9222;      // -   [origin=predictive method=lee-kesler]
-Tb          463.92;      // K   [origin=predictive method=joback]
-HvapTb      50082.0;      // J/mol [origin=predictive method=joback]
+Tc          741.83;      // K   [origin=predictive method=Tb/0.65]
+Pc          61.822;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4057;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          482.19;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49607.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.6678378  1950.3427  -63.8543);
+    Trange        (240.0  502.2);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1219.4587 -1.0006197 0.00032513879);
+    Trange        (240.0  482.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1264289  0.00184485  0);
+    Trange        (240.0  482.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -14.237589;
+        B     2686.6938;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  240.0;
+        Tmax  482.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4826656;
+        D     -0.00102932;
+        E     0;
+        Tmin  240.0;
+        Tmax  482.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.05853237;
+    B     0;
+    Tc    741.83;
+    n     1.17566;
+    Tmin  240.0;
+    Tmax  482.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (17.534 0.66854 -0.0003346 5.26e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (0.56173857 0.74880342 -0.00039491488 6.7721285e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -384090.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     467.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-131400.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 4; } { group OH; count 1; } { group O; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dimethylaminoethoxyethanol" "2-(2-dimethylaminoethoxy)ethanol" "n,n-dimethyldiglycolamine" "2-(2-(dimethylamino)ethoxy)ethanol" "ethanol, 2-[2-(dimethylamino)ethoxy]-" "ethanol, 2-(2-(dimethylamino)ethoxy)-" "2-[2-(dimethylamino)ethoxy]ethan-1-ol" "ysaanlsylsuvhb-uhfffaoysa-" "2-(2-dimethylaminoethyloxy)ethanol" "ethanol,2-[2-(dimethylamino)ethoxy]-" "ethylene glycol mono[2-(dimethylamino)ethyl] ether" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -384090.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     467.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-131400.0
-}

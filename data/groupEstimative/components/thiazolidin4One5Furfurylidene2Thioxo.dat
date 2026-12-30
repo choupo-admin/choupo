@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: thiazolidin-4-one, 5-furfurylidene-2-thioxo-  (C8H5NO2S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        thiazolidin4One5Furfurylidene2Thioxo;
+formula     C8H5NO2S2;
+reviewStatus interim;
+InChIKey    ISSUVJNRFWFRIV-UHFFFAOYSA-N;
+MW          211.253;      // g/mol [origin=calculated method=formula-sum]
+Tc          1130.83;      // K   [origin=predictive method=Tb/0.65]
+Pc          27.302;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1218;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          735.04;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61719.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.6337384  2205.9335  -127.013);
+    Trange        (200.0  755.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1944.9562 -1.9988321 0.00073058769);
+    Trange        (200.0  735.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.296339  0.00170926  0);
+    Trange        (200.0  735.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.215139;
+        B     3127.6665;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  735.0;
+    }
+}

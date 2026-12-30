@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzimidazole  (C7H6N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzimidazole;
+formula     C7H6N2;
+reviewStatus interim;
+InChIKey    HYZJCKYKOHLVJF-UHFFFAOYSA-N;
+MW          118.139;      // g/mol [origin=calculated method=formula-sum]
+Tc          887.02;      // K   [origin=predictive method=Tb/0.65]
+Pc          64.538;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4155;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          576.56;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60917.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          444.67;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5974986  2202.7427  -96.847);
+    Trange        (444.7  596.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8720834  0.00159071  0);
+    Trange        (444.7  576.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.717922;
+        B     2792.6877;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  444.7;
+        Tmax  576.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.060633665;
+    B     0;
+    Tc    887.02;
+    n     0.906909;
+    Tmin  444.7;
+    Tmax  576.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-36.816707 0.66719682 -0.00051157671 1.5521603e-07);
+    Trange        (298.15  1000);
+}

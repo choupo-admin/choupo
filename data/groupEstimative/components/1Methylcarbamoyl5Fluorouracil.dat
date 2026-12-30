@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Methylcarbamoyl-5-fluorouracil  (C6H6FN3O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Methylcarbamoyl5Fluorouracil;
+formula     C6H6FN3O3;
+reviewStatus interim;
+InChIKey    CDACFMJJRHUMNA-UHFFFAOYSA-N;
+MW          187.130;      // g/mol [origin=calculated method=formula-sum]
+Tc          1020.19;      // K   [origin=predictive method=Tb/0.65]
+Pc          16.182;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.0537;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          663.12;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      46238.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.1195546  1765.3219  -96.1961);
+    Trange        (200.0  683.1);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (18.223266 0.63410348 -0.00039195455 7.5233778e-08);
+    Trange        (298.15  1000);
+}

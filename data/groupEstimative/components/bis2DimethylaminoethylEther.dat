@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: bis(2-dimethylaminoethyl) ether  (C8H20N2O, CAS 3033-62-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: ethane, 1-dimethylamino-2-dimethylaminoethoxy-  (C8H20N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        bis2DimethylaminoethylEther;
 formula     C8H20N2O;
+reviewStatus interim;
 CAS         3033-62-3;
 InChIKey    GTEXIOINCJRBIO-UHFFFAOYSA-N;
 MW          160.261;      // g/mol [origin=calculated method=formula-sum]
-Tc          591.50;      // K   [origin=predictive method=joback]
-Pc          24.826;      // bar [origin=predictive method=joback]
-omega       0.5967;      // -   [origin=predictive method=lee-kesler]
-Tb          429.94;      // K   [origin=predictive method=joback]
-HvapTb      39898.0;      // J/mol [origin=predictive method=joback]
+Tc          720.95;      // K   [origin=predictive method=Tb/0.65]
+Pc          46.372;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3085;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          468.62;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44669.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.36844  1791.4189  -58.0003);
+    Trange        (200.0  488.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1194.1566 -1.2268456 0.00048473069);
+    Trange        (200.0  468.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3959263  0.00137516  0);
+    Trange        (200.0  468.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.23583;
+        B     1713.1758;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  468.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4718496;
+        D     -0.00160957;
+        E     0;
+        Tmin  200.0;
+        Tmax  468.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.063430957;
+    B     0;
+    Tc    720.95;
+    n     1.56298;
+    Tmin  200.0;
+    Tmax  468.6;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +75,15 @@ idealGasHeatCapacity
     coefficients  (-0.266 0.94848 -0.0005256 1.04e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 2; } { group CH2; count 3; } { group CH2O; count 1; } { group CH3N; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 4; } { group CH2; count 4; } { group O; count 1; } { group N; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "2-[2-(dimethylamino)ethoxy]-n,n-dimethyl-ethanamine" "niax catalyst al" "kalpur pc" "niax a 1" "toyocat ets" "texacat zf 20" "dabco bl 19i" "bis(2-dimethylaminoethyl)ether" "dabco bl 11" "dabco bl 19" "niax a 4" "niax a 99" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -205610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     511.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=133040.0
 }
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 3; } { group CH2O; count 1; } { group CH3N; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 4; } { group CH2; count 4; } { group O; count 1; } { group N; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-[2-(dimethylamino)ethoxy]-n,n-dimethyl-ethanamine" "niax catalyst al" "kalpur pc" "niax a 1" "toyocat ets" "texacat zf 20" "dabco bl 19i" "bis(2-dimethylaminoethyl)ether" "dabco bl 11" "dabco bl 19" "niax a 4" "niax a 99" );

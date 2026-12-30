@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -2-pyridyl-N -(4-chlorophenyl) thiourea  (C12H10ClN3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n2PyridylN4ChlorophenylThiourea;
+formula     C12H10ClN3S;
+reviewStatus interim;
+InChIKey    YEQYKUOKSZTGFD-UHFFFAOYSA-N;
+MW          263.743;      // g/mol [origin=calculated method=formula-sum]
+Tc          1129.09;      // K   [origin=predictive method=Tb/0.65]
+Pc          33.381;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1901;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          733.91;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65430.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          462.20;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8510163  2330.2948  -127.895);
+    Trange        (462.2  753.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.839231;
+        B     3219.3374;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  462.2;
+        Tmax  733.9;
+    }
+}

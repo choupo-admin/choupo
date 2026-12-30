@@ -1,30 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: benzaldehyde  (C7H6O, CAS 100-52-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
-  WARNING: Joback fragmentation INCOMPLETE -- group atoms do not close the
-  formula C7H6O (delta C+1H+1O+1; Joback lacks these groups).  The `joback`
-  block AND every property estimate below are therefore UNRELIABLE for this
-  compound.  Identity and UNIFAC groups are still valid.
+  Component: benzaldehyde  (C7H6O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        benzaldehyde;
 formula     C7H6O;
+reviewStatus interim;
 CAS         100-52-7;
 InChIKey    HUMNYLRZRPPJDN-UHFFFAOYSA-N;
-jobackIncomplete   true;   // group atoms do not close the formula
 MW          106.124;      // g/mol [origin=calculated method=formula-sum]
-Tc          572.06;      // K   [origin=predictive method=joback]
-Pc          43.569;      // bar [origin=predictive method=joback]
-omega       0.2033;      // -   [origin=predictive method=lee-kesler]
-Tb          362.86;      // K   [origin=predictive method=joback]
-HvapTb      31079.0;      // J/mol [origin=predictive method=joback]
+Tc          692.50;      // K   [origin=measured]
+Pc          45.725;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3184;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          451.90;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      43335.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          216.02;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.3639303  1713.6211  -58.7112);
+    Trange        (216.0  471.9);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1288.5856 -0.72879212 -0.00032137105);
+    Trange        (216.0  451.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.795438  0.001012342  5.702e-07);
+    Trange        (216.0  451.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -10.615515;
+        B     1210.8078;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  216.0;
+        Tmax  451.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6440872;
+        D     -0.00083749;
+        E     0;
+        Tmin  216.0;
+        Tmax  451.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.067272316;
+    B     0;
+    Tc    692.50;
+    n     0.936432;
+    Tmin  216.0;
+    Tmax  451.9;
+}
+standardThermochemistry
+{
+    dHf_298   -36800.0;      // J/mol ideal gas [measured]
+    s_298     336.700;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 49100.0; }
 }
 idealGasHeatCapacity
 {
@@ -38,9 +88,3 @@ groups
     joback ( { group dCH_ring; count 5; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "benzoic aldehyde" "benzenecarbonal" "artificial almond oil" "phenylmethanal" "benzenecarboxaldehyde" "benzenemethylal" "benzene carboxaldehyde" "oil of bitter almond" "benzaldehyde ffc" "benzene carbaldehyde" "benzanoaldehyde" "benzoyl hydride" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   125170.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     403.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=164430.0
-}

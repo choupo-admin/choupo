@@ -1,25 +1,49 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,3,4,5,6-pentabromoethylbenzene  (C8H5Br5, CAS 85-22-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: pentabromoethylbenzene  (C8H5Br5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        23456Pentabromoethylbenzene;
 formula     C8H5Br5;
+reviewStatus interim;
 CAS         85-22-3;
 InChIKey    FIAXCDIQXHJNIX-UHFFFAOYSA-N;
 MW          500.648;      // g/mol [origin=calculated method=formula-sum]
-Tc          1050.16;      // K   [origin=predictive method=joback]
-Pc          52.132;      // bar [origin=predictive method=joback]
-omega       0.9911;      // -   [origin=predictive method=lee-kesler]
-Tb          765.02;      // K   [origin=predictive method=joback]
-HvapTb      71163.0;      // J/mol [origin=predictive method=joback]
+Tc          1025.30;      // K   [origin=predictive method=Tb/0.65]
+Pc          36.906;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2284;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          666.44;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60177.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          408.90;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0592093  2321.6844  -93.6809);
+    Trange        (408.9  686.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.328748;
+        B     2859.8337;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  408.9;
+        Tmax  666.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.082190907;
+    B     0;
+    Tc    1025.30;
+    n     2.16677;
+    Tmin  408.9;
+    Tmax  666.4;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +51,15 @@ idealGasHeatCapacity
     coefficients  (74.161 0.57842 -0.0004644 1.555e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 1; } { group AC; count 5; } { group ACCH2; count 1; } { group Br; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 1; } { group CH2; count 1; } { group dC_ring; count 6; } { group Br; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "1,2,3,4,5-pentakis(bromanyl)-6-ethyl-benzene" "pentabromoethylbenzene" "1,2,3,4,5-pentabromo-6-ethylbenzene" "benzene, pentabromoethyl-" "eb 80" "benzene, 1,2,3,4,5-pentabromo-6-ethyl-" "benzene,1,2,3,4,5-pentabromo-6-ethyl-" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   102380.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     585.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=152340.0
 }
+groups
+{
+    unifac ( { group CH3; count 1; } { group AC; count 5; } { group ACCH2; count 1; } { group Br; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group dC_ring; count 6; } { group Br; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2,3,4,5-pentakis(bromanyl)-6-ethyl-benzene" "pentabromoethylbenzene" "1,2,3,4,5-pentabromo-6-ethylbenzene" "benzene, pentabromoethyl-" "eb 80" "benzene, 1,2,3,4,5-pentabromo-6-ethyl-" "benzene,1,2,3,4,5-pentabromo-6-ethyl-" );

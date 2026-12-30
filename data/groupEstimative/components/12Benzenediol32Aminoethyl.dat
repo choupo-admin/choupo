@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-Benzenediol, 3-(2-aminoethyl)-  (C8H11NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        12Benzenediol32Aminoethyl;
+formula     C8H11NO2;
+reviewStatus interim;
+InChIKey    SYHVBRQKMHIAJQ-UHFFFAOYSA-N;
+MW          153.181;      // g/mol [origin=calculated method=formula-sum]
+Tc          927.84;      // K   [origin=predictive method=Tb/0.65]
+Pc          83.495;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4978;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          603.09;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68817.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7597667  2286.9112  -122.05);
+    Trange        (200.0  623.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3084717  0.00144251  0);
+    Trange        (200.0  603.1);
+}

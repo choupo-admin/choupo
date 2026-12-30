@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3-Benzotriazin  (C7H5N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        123Benzotriazin;
+formula     C7H5N3;
+reviewStatus interim;
+InChIKey    OWQPOVKKUWUEKE-UHFFFAOYSA-N;
+MW          131.138;      // g/mol [origin=calculated method=formula-sum]
+Tc          877.25;      // K   [origin=predictive method=Tb/0.65]
+Pc          54.600;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3617;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          570.21;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57193.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4885989  2187.1821  -82.3129);
+    Trange        (350.0  590.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1572.1575 -1.462527 0.00049952678);
+    Trange        (350.0  570.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9217047  0.00140001  0);
+    Trange        (350.0  570.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.50989;
+        B     2174.1729;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  570.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.067553482;
+    B     0;
+    Tc    877.25;
+    n     1.13254;
+    Tmin  350.0;
+    Tmax  570.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-33.02774 0.65013102 -0.00049569503 1.4493155e-07);
+    Trange        (298.15  1000);
+}

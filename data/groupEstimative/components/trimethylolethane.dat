@@ -1,25 +1,33 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: trimethylolethane  (C5H12O3, CAS 77-85-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,1,1-trimethylolethane  (C5H12O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        trimethylolethane;
 formula     C5H12O3;
+reviewStatus interim;
 CAS         77-85-0;
 InChIKey    QXJQHYBHAIHNGG-UHFFFAOYSA-N;
 MW          120.148;      // g/mol [origin=calculated method=formula-sum]
-Tc          749.67;      // K   [origin=predictive method=joback]
-Pc          50.802;      // bar [origin=predictive method=joback]
-omega       1.7448;      // -   [origin=predictive method=lee-kesler]
-Tb          587.31;      // K   [origin=predictive method=joback]
-HvapTb      75465.0;      // J/mol [origin=predictive method=joback]
+Tc          866.98;      // K   [origin=predictive method=Tb/0.65]
+Pc          78.059;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4732;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          563.53;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63664.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          473.05;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6502055  2060.0027  -119.997);
+    Trange        (473.0  583.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3578052  0.00128034  0);
+    Trange        (473.0  563.5);
 }
 idealGasHeatCapacity
 {
@@ -27,15 +35,15 @@ idealGasHeatCapacity
     coefficients  (-10.257 0.70662 -0.0005112 1.496e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group C; count 1; } { group OH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 1; } { group CH2; count 3; } { group C; count 1; } { group OH; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "2-(hydroxymethyl)-2-methyl-propane-1,3-diol" "1,1,1-tris(hydroxymethyl)ethane" "pentaglycerol" "methriol" "metriol" "trimet" "pentaglycerine" "methyltrimethanolmethane" "methyltrimethylolmethane" "tris(hydroxymethyl)ethane" "1,3-propanediol, 2-(hydroxymethyl)-2-methyl-" "ethane, 1,1,1-tris(hydroxymethyl)-" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -611970.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     464.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-416400.0
 }
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group C; count 1; } { group OH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 1; } { group CH2; count 3; } { group C; count 1; } { group OH; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-(hydroxymethyl)-2-methyl-propane-1,3-diol" "1,1,1-tris(hydroxymethyl)ethane" "pentaglycerol" "methriol" "metriol" "trimet" "pentaglycerine" "methyltrimethanolmethane" "methyltrimethylolmethane" "tris(hydroxymethyl)ethane" "1,3-propanediol, 2-(hydroxymethyl)-2-methyl-" "ethane, 1,1,1-tris(hydroxymethyl)-" );

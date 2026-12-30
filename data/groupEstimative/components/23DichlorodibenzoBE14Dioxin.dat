@@ -1,0 +1,59 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3-dichlorodibenzo[b,e][1,4]dioxin  (C12H6Cl2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        23DichlorodibenzoBE14Dioxin;
+formula     C12H6Cl2O2;
+reviewStatus interim;
+InChIKey    YCIYTXRUZSDMRZ-UHFFFAOYSA-N;
+MW          253.078;      // g/mol [origin=calculated method=formula-sum]
+Tc          932.14;      // K   [origin=predictive method=Tb/0.65]
+Pc          43.690;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2858;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          605.89;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57316.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          431.60;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2447759  2203.4003  -86.1026);
+    Trange        (431.6  625.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.839663;
+        B     2208.6013;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  431.6;
+        Tmax  605.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.1622066;
+        D     0.00012908;
+        E     0;
+        Tmin  431.6;
+        Tmax  605.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.056640299;
+    B     0;
+    Tc    932.14;
+    n     0.977644;
+    Tmin  431.6;
+    Tmax  605.9;
+}

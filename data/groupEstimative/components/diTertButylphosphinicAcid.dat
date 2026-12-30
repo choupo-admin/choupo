@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: di-tert-butylphosphinic acid  (C8H19O2P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diTertButylphosphinicAcid;
+formula     C8H19O2P;
+reviewStatus interim;
+InChIKey    GZWFFPNAVPOUBD-UHFFFAOYSA-N;
+MW          178.212;      // g/mol [origin=calculated method=formula-sum]
+Tc          840.56;      // K   [origin=predictive method=Tb/0.65]
+Pc          72.963;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4577;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          546.36;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59349.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7432683  2161.255  -90.1671);
+    Trange        (200.0  566.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1230.9997 -0.93910506 0.00028558228);
+    Trange        (200.0  546.4);
+}

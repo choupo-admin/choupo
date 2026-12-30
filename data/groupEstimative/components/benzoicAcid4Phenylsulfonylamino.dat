@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzoic acid, 4-phenylsulfonylamino-  (C13H11NO4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzoicAcid4Phenylsulfonylamino;
+formula     C13H11NO4S;
+reviewStatus interim;
+InChIKey    YAGOYAVZOJQMRT-UHFFFAOYSA-N;
+MW          277.294;      // g/mol [origin=calculated method=formula-sum]

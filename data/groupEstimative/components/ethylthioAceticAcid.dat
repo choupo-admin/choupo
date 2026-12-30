@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: (ethylthio)acetic acid  (C4H8O2S, CAS 627-04-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-Thiapentanoic acid  (C4H8O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        ethylthioAceticAcid;
 formula     C4H8O2S;
+reviewStatus interim;
 CAS         627-04-3;
 InChIKey    VJIKFWJCVWFZIN-UHFFFAOYSA-N;
 MW          120.166;      // g/mol [origin=calculated method=formula-sum]
-Tc          720.49;      // K   [origin=predictive method=joback]
-Pc          44.682;      // bar [origin=predictive method=joback]
-omega       0.6569;      // -   [origin=predictive method=lee-kesler]
-Tb          505.41;      // K   [origin=predictive method=joback]
-HvapTb      48479.0;      // J/mol [origin=predictive method=joback]
+Tc          820.30;      // K   [origin=predictive method=Tb/0.65]
+Pc          95.133;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5486;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          533.20;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61431.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.0475241  2252.2117  -86.4891);
+    Trange        (270.0  553.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1547.6619 -1.4100945 0.00048791517);
+    Trange        (270.0  533.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7601458  0.0020431  0);
+    Trange        (270.0  533.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.6011;
+        B     2322.4072;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  533.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4497616;
+        D     -0.00115987;
+        E     0;
+        Tmin  270.0;
+        Tmax  533.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.059894759;
+    B     0;
+    Tc    820.30;
+    n     1.05719;
+    Tmin  270.0;
+    Tmax  533.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (23.452 0.42901 -0.0002262 3.68e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (17.65982 0.43642713 -0.00023491131 4.0390868e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -424392.0;      // J/mol ideal gas [network, indicative only]
+    s_298     433.897;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 72763.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group COOH; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-ethylsulfanylethanoic acid" "acetic acid, (ethylthio)-" "ethylthioacetic acid" "(ethylmercapto)acetic acid" "acetic acid,(ethylthio)-" "carboxymethyl ethyl sulfide" "acetic acid, 2-(ethylthio)-" "s-(carboxymethyl)ethyl mercaptan" "2-ethylthioacetic acid" "2-(ethylthio)acetic acid" "(ethylsulfanyl)acetic acid" "(ethyl thio)acetic acid" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -434290.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     426.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-327990.0
-}

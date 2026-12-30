@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(Cyclohexylaminothio)-benzothiazole  (C13H16N2S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2CyclohexylaminothioBenzothiazole;
+formula     C13H16N2S2;
+reviewStatus interim;
+InChIKey    DEQZTKGFXNUBJL-UHFFFAOYSA-N;
+MW          264.405;      // g/mol [origin=calculated method=formula-sum]
+Tc          1120.09;      // K   [origin=predictive method=Tb/0.65]
+Pc          25.406;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0990;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          728.06;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59358.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.5951574  2202.6793  -114.402);
+    Trange        (380.0  748.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1523.9008 -1.3136325 0.00040492246);
+    Trange        (380.0  728.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7467099  0.00120159  0);
+    Trange        (380.0  728.1);
+}
+surfaceTension   // network, screening only
+{
+    A     0.060841353;
+    B     0;
+    Tc    1120.09;
+    n     1.74966;
+    Tmin  380.0;
+    Tmax  728.1;
+}

@@ -1,25 +1,68 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: sorbic acid  (C6H8O2, CAS 110-44-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,4-hexadienoic acid  (C6H8O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        sorbicAcid;
 formula     C6H8O2;
+reviewStatus interim;
 CAS         110-44-1;
 InChIKey    WSWCOQWTEOXDQX-MQQKCMAXSA-N;
 MW          112.128;      // g/mol [origin=calculated method=formula-sum]
-Tc          698.26;      // K   [origin=predictive method=joback]
-Pc          39.014;      // bar [origin=predictive method=joback]
-omega       0.6080;      // -   [origin=predictive method=lee-kesler]
-Tb          490.71;      // K   [origin=predictive method=joback]
-HvapTb      46030.0;      // J/mol [origin=predictive method=joback]
+Tc          782.04;      // K   [origin=predictive method=Tb/0.65]
+Pc          107.764;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5859;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          508.32;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61091.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          406.48;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.0675303  2074.7566  -98.4405);
+    Trange        (406.5  528.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1368.9938 -1.1951936 0.00038933966);
+    Trange        (406.5  508.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7185536  0.00216251  0);
+    Trange        (406.5  508.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.357698;
+        B     2130.6792;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  406.5;
+        Tmax  508.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.046596825;
+    B     0;
+    Tc    782.04;
+    n     0.791451;
+    Tmin  406.5;
+    Tmax  508.3;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -289725.0;      // J/mol ideal gas [network, indicative only]
+    s_298     424.427;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 74544.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +76,3 @@ groups
     joback ( { group CH3; count 1; } { group dCH; count 4; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2e,4e)-hexa-2,4-dienoic acid" "2,4-hexadienoic acid" "panosorb" "sorbistat" "hexadienoic acid" "2-propenylacrylic acid" "trans,trans-sorbic acid" "hexa-2,4-dienoic acid" "2e,4e-hexadienoic acid" "2,4-hexadienoic acid, (e,e)-" "(e,e)-2,4-hexadienoic acid" "alpha-trans-gamma-trans-sorbic acid" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -283000.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     429.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-183830.0
-}

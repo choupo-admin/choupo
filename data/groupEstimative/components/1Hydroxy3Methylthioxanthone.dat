@@ -1,0 +1,33 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-hydroxy3-methylthioxanthone  (C14H10O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Hydroxy3Methylthioxanthone;
+formula     C14H10O2S;
+reviewStatus interim;
+InChIKey    FCOPOAMRCSFFOW-UHFFFAOYSA-N;
+MW          242.292;      // g/mol [origin=calculated method=formula-sum]
+Tm          422.00;      // K   [origin=measured]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6917111  0.00101036  0);
+    Trange        (422.0  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.073858363;
+    B     0;
+    Tc    1153.85;
+    n     1.79872;
+    Tmin  422.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-50.458548 1.2237788 -0.00095405016 2.9745734e-07);
+    Trange        (298.15  1000);
+}

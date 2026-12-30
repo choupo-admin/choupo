@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-octanol  (C8H18O, CAS 589-98-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-octanol  (C8H18O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3Octanol;
 formula     C8H18O;
+reviewStatus interim;
 CAS         589-98-0;
 InChIKey    NMRPBPVERJPACX-UHFFFAOYSA-N;
 MW          130.231;      // g/mol [origin=calculated method=formula-sum]
-Tc          637.36;      // K   [origin=predictive method=joback]
-Pc          28.114;      // bar [origin=predictive method=joback]
-omega       0.8284;      // -   [origin=predictive method=lee-kesler]
-Tb          474.38;      // K   [origin=predictive method=joback]
-HvapTb      49693.0;      // J/mol [origin=predictive method=joback]
+Tc          688.59;      // K   [origin=predictive method=Tb/0.65]
+Pc          72.123;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4453;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          447.58;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49819.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5423719  1584.4129  -98.3349);
+    Trange        (230.0  467.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1127.9492 -1.2095384 0.00049334083);
+    Trange        (230.0  447.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  5.0129339  0.00273588  0);
+    Trange        (230.0  447.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -15.757965;
+        B     3131.2285;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  447.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.456665;
+        D     -0.00156065;
+        E     0;
+        Tmin  230.0;
+        Tmax  447.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.052191968;
+    B     0;
+    Tc    688.59;
+    n     1.27348;
+    Tmin  230.0;
+    Tmax  447.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-0.775 0.80374 -0.000445 9.33e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-25.61206 0.92460766 -0.00055561143 1.3249116e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -377533.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     505.564;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 66609.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 5; } { group CH; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "octan-3-ol" "amyl ethyl carbinol" "ethyl-n-amylcarbinol" "amylethylcarbinol" "ethylamylcarbinol" "1-ethylhexanol" "d-n-octanol" "octanol-3" "dl-3-octanol" "ethyl amyl carbinol" "n-octan-3-ol" "3-octanol (natural)" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -365960.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     508.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-122780.0
-}

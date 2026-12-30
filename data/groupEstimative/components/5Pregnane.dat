@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5α-Pregnane  (C21H36)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        5Pregnane;
+formula     C21H36;
+reviewStatus interim;
+InChIKey    JWMFYGXQPXQEEM-GCOKGBOCSA-N;
+MW          288.519;      // g/mol [origin=calculated method=formula-sum]
+Tc          1009.59;      // K   [origin=predictive method=Tb/0.65]
+Pc          32.372;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1773;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          656.23;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58527.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7645757  1990.3033  -126.735);
+    Trange        (360.0  676.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1151.2478 -0.7391792 0.00018455036);
+    Trange        (360.0  656.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.9208471  0.00100413  0);
+    Trange        (360.0  656.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.472441;
+        B     4057.6794;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  656.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.043143154;
+    B     0;
+    Tc    1009.59;
+    n     1.28638;
+    Tmin  360.0;
+    Tmax  656.2;
+}

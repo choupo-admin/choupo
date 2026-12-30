@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-methyl-N-(4-(trifluoromethyl)phenyl)-4-isoxazolecarboxamide  (C12H9F3N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        5MethylN4TrifluoromethylPhenyl4Isoxazolecarboxamide;
+formula     C12H9F3N2O2;
+reviewStatus interim;
+InChIKey    VHOGYURTWQBHIL-UHFFFAOYSA-N;
+MW          270.210;      // g/mol [origin=calculated method=formula-sum]
+Tc          1088.89;      // K   [origin=predictive method=Tb/0.65]
+Pc          43.121;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2739;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          707.78;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68562.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          441.12;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0567551  2295.5797  -141.117);
+    Trange        (441.1  727.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1716.5175 -1.5725183 0.0005033747);
+    Trange        (441.1  707.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7560116  0.00126498  0);
+    Trange        (441.1  707.8);
+}

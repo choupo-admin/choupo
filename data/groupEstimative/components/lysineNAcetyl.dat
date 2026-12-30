@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: lysine, α-N-acetyl-  (C8H16N2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        lysineNAcetyl;
+formula     C8H16N2O3;
+reviewStatus interim;
+InChIKey    VEYYWZRYIYDQJM-ZETCQYMHSA-N;
+MW          188.227;      // g/mol [origin=calculated method=formula-sum]
+Tc          987.62;      // K   [origin=predictive method=Tb/0.65]
+Pc          64.260;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4064;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          641.95;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69453.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4257604  2219.3033  -139.854);
+    Trange        (200.0  662.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1697.7567 -1.8982813 0.00075938063);
+    Trange        (200.0  642.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6208672  0.00107671  0);
+    Trange        (200.0  642.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.527779;
+        B     5333.8945;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  642.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (6.3415091 0.86405508 -0.00046108983 7.5247294e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -658167.0;      // J/mol ideal gas [network, indicative only]
+    s_298     605.663;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 118263.0; }
+}

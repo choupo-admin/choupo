@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Benzoin ethyl ether  (C16H16O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzoinEthylEther;
+formula     C16H16O2;
+reviewStatus interim;
+InChIKey    KMNCBSZOIQAUFX-UHFFFAOYSA-N;
+MW          240.302;      // g/mol [origin=calculated method=formula-sum]
+Tc          942.96;      // K   [origin=predictive method=Tb/0.65]
+Pc          55.115;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3612;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          612.92;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62399.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4119702  2237.7829  -105.058);
+    Trange        (340.0  632.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1372.3238 -1.0442796 0.00030245347);
+    Trange        (340.0  612.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6136572  0.0012487  0);
+    Trange        (340.0  612.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.76331;
+        B     2877.1646;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  612.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.0007362;
+        D     4.536e-05;
+        E     0;
+        Tmin  340.0;
+        Tmax  612.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.052685766;
+    B     0;
+    Tc    942.96;
+    n     1.04308;
+    Tmin  340.0;
+    Tmax  612.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-66.671957 1.4046366 -0.0010398769 3.1364678e-07);
+    Trange        (298.15  1000);
+}

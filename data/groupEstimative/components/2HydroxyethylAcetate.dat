@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-hydroxyethyl acetate  (C4H8O3, CAS 542-59-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-hydroxyethyl acetate  (C4H8O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2HydroxyethylAcetate;
 formula     C4H8O3;
+reviewStatus interim;
 CAS         542-59-6;
 InChIKey    HXDLWJWIAHWIKI-UHFFFAOYSA-N;
 MW          104.105;      // g/mol [origin=calculated method=formula-sum]
-Tc          611.78;      // K   [origin=predictive method=joback]
-Pc          44.150;      // bar [origin=predictive method=joback]
-omega       0.8368;      // -   [origin=predictive method=lee-kesler]
-Tb          441.52;      // K   [origin=predictive method=joback]
-HvapTb      48584.0;      // J/mol [origin=predictive method=joback]
+Tc          708.43;      // K   [origin=predictive method=Tb/0.65]
+Pc          74.578;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4694;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          460.48;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49606.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.8693196  1935.7315  -62.4733);
+    Trange        (250.0  480.5);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1436.9335 -1.2425696 0.00042270633);
+    Trange        (250.0  460.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8020785  0.00182176  0);
+    Trange        (250.0  460.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.88995;
+        B     2280.4182;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  460.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4605466;
+        D     -0.00072577;
+        E     0;
+        Tmin  250.0;
+        Tmax  460.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.058838772;
+    B     0;
+    Tc    708.43;
+    n     0.768319;
+    Tmin  250.0;
+    Tmax  460.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (29.952 0.36302 -0.0001296 -1.09e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (14.703074 0.41931511 -0.00022446397 3.8806e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -596030.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     411.034;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 63900.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group OH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-hydroxyethyl ethanoate" "2-acetoxyethanol" "ethylene glycol, monoacetate" "1,2-ethanediol, monoacetate" "ethylene glycol monoacetate" "ethylenediol, monoacetate" "glycol monoacetate" "acetic acid 2-hydroxyethyl ester" "beta-hydroxyethyl acetate" "1,2-ethanediol, 1-acetate" "ethylene glycol acetate" "laneth-9 acetate" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -595400.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     413.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-464390.0
-}

@@ -1,0 +1,74 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Tetrahydrofurfuryl oleate  (C23H42O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tetrahydrofurfurylOleate;
+formula     C23H42O3;
+reviewStatus interim;
+InChIKey    GIPDEPRRXIBGNF-KTKRTIGZSA-N;
+MW          366.586;      // g/mol [origin=calculated method=formula-sum]
+Tc          1092.89;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.530;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2588;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          710.38;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68697.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.967039  2206.8403  -153.282);
+    Trange        (200.0  730.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1196.3857 -0.96635234 0.00029544269);
+    Trange        (200.0  710.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.2386981  0.00112394  0);
+    Trange        (200.0  710.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.891028;
+        B     2616.2249;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  710.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6573568;
+        D     -0.00075051;
+        E     0;
+        Tmin  200.0;
+        Tmax  710.4;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-69.022815 2.3583317 -0.0014485316 3.4920344e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -781149.5;      // J/mol ideal gas [network, indicative only]
+    s_298     1072.949;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 123041.0; }
+}

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Leptophos oxon  (C13H10BrCl2O3P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        leptophosOxon;
+formula     C13H10BrCl2O3P;
+reviewStatus interim;
+InChIKey    MAKUYRKZFGSMMG-UHFFFAOYSA-N;
+MW          395.998;      // g/mol [origin=calculated method=formula-sum]
+Tc          1085.90;      // K   [origin=predictive method=Tb/0.65]
+Pc          44.542;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2872;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          705.83;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68394.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1430416  2387.1007  -128.867);
+    Trange        (200.0  725.8);
+}

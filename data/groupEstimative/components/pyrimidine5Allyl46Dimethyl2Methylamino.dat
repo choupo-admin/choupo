@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 5-allyl-4,6-dimethyl-2-methylamino-  (C10H15N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine5Allyl46Dimethyl2Methylamino;
+formula     C10H15N3;
+reviewStatus interim;
+InChIKey    BUMDERKPYCRYBH-UHFFFAOYSA-N;
+MW          177.251;      // g/mol [origin=calculated method=formula-sum]
+Tc          934.61;      // K   [origin=predictive method=Tb/0.65]
+Pc          63.354;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4077;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          607.49;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64223.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5415802  2263.3774  -108.498);
+    Trange        (200.0  627.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1395.1451 -1.3644433 0.00049760309);
+    Trange        (200.0  607.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4102903  0.00145126  0);
+    Trange        (200.0  607.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.546476;
+        B     3455.3894;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  607.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.066813301;
+    B     0;
+    Tc    934.61;
+    n     1.56644;
+    Tmin  200.0;
+    Tmax  607.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-41.034037 1.0650568 -0.00069669305 1.7551534e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-bromopyrazole  (C3H3BrN2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Bromopyrazole;
+formula     C3H3BrN2;
+reviewStatus interim;
+InChIKey    WVGCPEDBFHEHEZ-UHFFFAOYSA-N;
+MW          146.975;      // g/mol [origin=calculated method=formula-sum]
+Tc          802.96;      // K   [origin=predictive method=Tb/0.65]
+Pc          50.860;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3398;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          521.93;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50994.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4678969  2036.2983  -65.5791);
+    Trange        (390.0  541.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.314279;
+        B     2212.1875;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  390.0;
+        Tmax  521.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.069963537;
+    B     0;
+    Tc    802.96;
+    n     0.839076;
+    Tmin  390.0;
+    Tmax  521.9;
+}

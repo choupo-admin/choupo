@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-o-Tolylazo-2-naphthol  (C17H14N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1OTolylazo2Naphthol;
+formula     C17H14N2O;
+reviewStatus interim;
+InChIKey    BQFCCCIRTOLPEF-UHFFFAOYSA-N;
+MW          262.312;      // g/mol [origin=calculated method=formula-sum]
+Tc          1117.38;      // K   [origin=predictive method=Tb/0.65]
+Pc          29.371;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1483;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          726.30;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61936.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.75147  2287.7613  -115.539);
+    Trange        (200.0  746.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6784326  0.00111209  0);
+    Trange        (200.0  726.3);
+}
+surfaceTension   // network, screening only
+{
+    A     0.065361225;
+    B     0;
+    Tc    1117.38;
+    n     1.48252;
+    Tmin  200.0;
+    Tmax  726.3;
+}

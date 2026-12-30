@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Phthalonic anhydride  (C9H4O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phthalonicAnhydride;
+formula     C9H4O4;
+reviewStatus interim;
+InChIKey    AOLRWAIABWHYDS-UHFFFAOYSA-N;
+MW          176.127;      // g/mol [origin=calculated method=formula-sum]
+Tc          925.68;      // K   [origin=predictive method=Tb/0.65]
+Pc          49.618;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3268;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          601.69;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59361.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3279976  2181.3166  -97.0236);
+    Trange        (460.0  621.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0702958  0.00165941  0);
+    Trange        (460.0  601.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.418098;
+        B     2092.823;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  460.0;
+        Tmax  601.7;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-9.6220139 0.6863386 -0.00054669875 1.6873509e-07);
+    Trange        (298.15  1000);
+}

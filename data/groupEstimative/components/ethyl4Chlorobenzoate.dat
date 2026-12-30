@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: ethyl 4-chlorobenzoate  (C9H9ClO2, CAS 7335-27-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Ethyl 4-chlorobenzoate  (C9H9ClO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        ethyl4Chlorobenzoate;
 formula     C9H9ClO2;
+reviewStatus interim;
 CAS         7335-27-5;
 InChIKey    RWBYCMPOFNRISR-UHFFFAOYSA-N;
 MW          184.619;      // g/mol [origin=calculated method=formula-sum]
-Tc          752.33;      // K   [origin=predictive method=joback]
-Pc          30.933;      // bar [origin=predictive method=joback]
-omega       0.5482;      // -   [origin=predictive method=lee-kesler]
-Tb          532.83;      // K   [origin=predictive method=joback]
-HvapTb      50358.0;      // J/mol [origin=predictive method=joback]
+Tc          797.18;      // K   [origin=predictive method=Tb/0.65]
+Pc          55.877;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3713;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          518.17;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51979.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5557343  2047.3223  -68.2094);
+    Trange        (200.0  538.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1555.8875 -1.3146385 0.00043762423);
+    Trange        (200.0  518.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1713178  0.00133991  0);
+    Trange        (200.0  518.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.883127;
+        B     1821.6913;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  518.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.7689084;
+        D     -0.00084188;
+        E     0;
+        Tmin  200.0;
+        Tmax  518.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.067045439;
+    B     0;
+    Tc    797.18;
+    n     1.24602;
+    Tmin  200.0;
+    Tmax  518.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (13.401 0.67242 -0.00035576 4.84e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-18.079406 0.86014462 -0.00063108748 1.8736392e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -341171.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     446.485;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 65344.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group Cl; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl 4-chloranylbenzoate" "ethyl p-chlorobenzoate" "benzoic acid, 4-chloro-, ethyl ester" "ethyl-4-chlorobenzoate" "p-(ethoxycarbonyl)phenyl chloride" "4-chlorobenzoic acid ethyl ester" "ethyl-p-chlorobenzoate" "p-chlorobenzoic acid ethyl ester" "benzoic acid, p-chloro-, ethyl ester (8ci)" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -337050.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     478.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-194620.0
-}

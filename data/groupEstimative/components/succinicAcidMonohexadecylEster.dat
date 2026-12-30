@@ -1,0 +1,84 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: succinic acid monohexadecyl ester  (C20H38O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        succinicAcidMonohexadecylEster;
+formula     C20H38O4;
+reviewStatus interim;
+InChIKey    XGIPGWJHNHEEAL-UHFFFAOYSA-N;
+MW          342.520;      // g/mol [origin=calculated method=formula-sum]
+Tc          1068.06;      // K   [origin=predictive method=Tb/0.65]
+Pc          54.094;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3474;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          694.24;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72164.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          337.35;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2277151  2279.162  -154.406);
+    Trange        (337.4  714.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1234.2635 -1.0323213 0.0003161484);
+    Trange        (337.4  694.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.1487922  0.00134148  0);
+    Trange        (337.4  694.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.183983;
+        B     3008.6685;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  337.4;
+        Tmax  694.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4208438;
+        D     -0.00120586;
+        E     0;
+        Tmin  337.4;
+        Tmax  694.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.055167811;
+    B     0;
+    Tc    1068.06;
+    n     1.75501;
+    Tmin  337.4;
+    Tmax  694.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-43.473999 2.1147945 -0.0012537705 2.8309215e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1112321.5;      // J/mol ideal gas [network, indicative only]
+    s_298     1051.104;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 140805.0; }
+}

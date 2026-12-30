@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Acetyl-5-fluoro-2,4(1H,3H)-pyrimidinedi-one  (C6H5FN2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Acetyl5Fluoro241H3HPyrimidinediOne;
+formula     C6H5FN2O3;
+reviewStatus interim;
+InChIKey    JUZNVIUTDSYVKA-UHFFFAOYSA-N;
+MW          172.115;      // g/mol [origin=calculated method=formula-sum]
+Tc          1086.59;      // K   [origin=predictive method=Tb/0.65]
+Pc          37.997;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2325;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          706.29;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65717.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9552227  2266.8017  -132.341);
+    Trange        (200.0  726.3);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (12.103234 0.62285656 -0.0004212732 9.9439375e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -497653.0;      // J/mol ideal gas [network, indicative only]
+    s_298     428.427;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 76798.0; }
+}

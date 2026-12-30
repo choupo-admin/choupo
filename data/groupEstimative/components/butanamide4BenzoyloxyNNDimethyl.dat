@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Butanamide, 4-(benzoyloxy)-N,N-dimethyl-  (C13H17NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        butanamide4BenzoyloxyNNDimethyl;
+formula     C13H17NO3;
+reviewStatus interim;
+InChIKey    FNROXVCRPXYLRT-UHFFFAOYSA-N;
+MW          235.283;      // g/mol [origin=calculated method=formula-sum]
+Tc          1020.54;      // K   [origin=predictive method=Tb/0.65]
+Pc          53.187;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3458;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          663.35;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67702.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2974932  2291.931  -129.321);
+    Trange        (200.0  683.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1466.8451 -1.3044368 0.00043509946);
+    Trange        (200.0  663.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5978664  0.00143062  0);
+    Trange        (200.0  663.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.971987;
+        B     3464.7651;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  663.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.701324;
+        D     -0.00052065;
+        E     0;
+        Tmin  200.0;
+        Tmax  663.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.070936605;
+    B     0;
+    Tc    1020.54;
+    n     1.68469;
+    Tmin  200.0;
+    Tmax  663.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-29.629363 1.2426078 -0.00081703994 2.0900267e-07);
+    Trange        (298.15  1000);
+}

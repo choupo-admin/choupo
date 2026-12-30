@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(4-Morpholinyldithio)-benzothiazole  (C11H12N2OS3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        24MorpholinyldithioBenzothiazole;
+formula     C11H12N2OS3;
+reviewStatus interim;
+InChIKey    QRYFCNPYGUORTK-UHFFFAOYSA-N;
+MW          284.410;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1665.8603 -1.426342 0.00045274211);
+    Trange        (410.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7067748  0.00124489  0);
+    Trange        (410.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.191687;
+        B     3625.4062;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  410.0;
+        Tmax  550.0;
+    }
+}

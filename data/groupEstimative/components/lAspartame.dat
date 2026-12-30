@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: L-Aspartame  (C14H18N2O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        lAspartame;
+formula     C14H18N2O5;
+reviewStatus interim;
+InChIKey    IAOZJIPTCAWIRG-QWRGUYRKSA-N;
+MW          294.307;      // g/mol [origin=calculated method=formula-sum]
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-3.9834255 1.2993136 -0.00079706086 1.7460043e-07);
+    Trange        (298.15  1000);
+}

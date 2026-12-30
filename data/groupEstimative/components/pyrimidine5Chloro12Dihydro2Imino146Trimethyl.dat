@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 5-chloro-1,2-dihydro-2-imino-1,4,6-trimethyl-  (C7H10ClN3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine5Chloro12Dihydro2Imino146Trimethyl;
+formula     C7H10ClN3;
+reviewStatus interim;
+InChIKey    PHVZSBHKCCVSIA-UHFFFAOYSA-N;
+MW          171.628;      // g/mol [origin=calculated method=formula-sum]
+Tc          1061.66;      // K   [origin=predictive method=Tb/0.65]
+Pc          29.648;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1529;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          690.08;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58668.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7965402  2233.1028  -100.998);
+    Trange        (200.0  710.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1564.18 -1.3716932 0.00044945565);
+    Trange        (200.0  690.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2682315  0.00141218  0);
+    Trange        (200.0  690.1);
+}

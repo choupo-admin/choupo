@@ -1,0 +1,25 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -(4-bromophenyl)-4H -3,1-benzothiazin-2-amine  (C14H11BrN2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n4Bromophenyl4H31Benzothiazin2Amine;
+formula     C14H11BrN2S;
+reviewStatus interim;
+InChIKey    APFBSZMTLHRDRS-UHFFFAOYSA-N;
+MW          319.220;      // g/mol [origin=calculated method=formula-sum]
+Tm          478.30;      // K   [origin=measured]
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.821198;
+        B     3726.1707;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  478.3;
+        Tmax  550.0;
+    }
+}

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2,3,4,4,5,6,6,7,8,8,9,10,10-tetradecafluoro-3,5,7,9,10- pentachlorodecanoic acid  (C10HCl5F14O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2234456678891010Tetradecafluoro357910PentachlorodecanoicAcid;
+formula     C10HCl5F14O2;
+reviewStatus interim;
+InChIKey    ADMOCDJEQJUWJY-UHFFFAOYSA-N;
+MW          596.338;      // g/mol [origin=calculated method=formula-sum]
+Tc          901.26;      // K   [origin=predictive method=Tb/0.65]
+Pc          63.376;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4053;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          585.82;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62441.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4868213  2112.8694  -114.31);
+    Trange        (200.0  605.8);
+}

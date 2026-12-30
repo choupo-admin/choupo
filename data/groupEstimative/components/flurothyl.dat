@@ -1,31 +1,63 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: flurothyl  (C4H4F6O, CAS 333-36-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,1,1-trifluoro-2-(2,2,2-trifluoroethoxy)ethane  (C4H4F6O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        flurothyl;
 formula     C4H4F6O;
+reviewStatus interim;
 CAS         333-36-8;
 InChIKey    KGPPDNUWZNWPSI-UHFFFAOYSA-N;
 MW          182.063;      // g/mol [origin=calculated method=formula-sum]
-Tc          435.06;      // K   [origin=predictive method=joback]
-Pc          29.187;      // bar [origin=predictive method=joback]
-omega       0.4291;      // -   [origin=predictive method=lee-kesler]
-Tb          302.70;      // K   [origin=predictive method=joback]
-HvapTb      19414.0;      // J/mol [origin=predictive method=joback]
+Tc          476.31;      // K   [origin=measured]
+Pc          24.780;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4289;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          336.13;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      32028.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.1983316  1187.1024  -52.9856);
+    Trange        (210.0  356.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (2603.0124 -5.2843967 0.0036993954);
+    Trange        (210.0  336.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9138645  0.00185035  0);
+    Trange        (210.0  336.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.380246;
+        B     1133.9276;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  336.1;
+    }
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (12.352 0.643 -0.0005248 1.59e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-5.2122227 0.74618889 -0.00067170164 2.3543482e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1452270.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     435.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1285380.0
 }
 groups
 {
@@ -33,9 +65,3 @@ groups
     joback ( { group CH2; count 2; } { group C; count 2; } { group F; count 6; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,1-tris(fluoranyl)-2-[2,2,2-tris(fluoranyl)ethoxy]ethane" "flurotyl" "indoklon" "bis(2,2,2-trifluoroethyl) ether" "2,2,2-trifluoroethyl ether" "hexafluorodiethyl ether" "bis(trifluoroethyl) ether" "bis(2,2,2-trifluoroethyl)ether" "bis(trifluoroethyl)ether" "flurotylum [inn-latin]" "1,1,1-trifluoro-2-(2,2,2-trifluoroethoxy)ethane" "ethane, 1,1'-oxybis(2,2,2-trifluoro-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -1452270.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     435.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1285380.0
-}

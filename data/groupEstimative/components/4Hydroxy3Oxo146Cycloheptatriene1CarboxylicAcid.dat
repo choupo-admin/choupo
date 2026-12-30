@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-hydroxy-3-oxo-1,4,6- Cycloheptatriene-1-carboxylic acid  (C8H6O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Hydroxy3Oxo146Cycloheptatriene1CarboxylicAcid;
+formula     C8H6O4;
+reviewStatus interim;
+InChIKey    ZAVOSVSKRQDBON-UHFFFAOYSA-N;
+MW          166.132;      // g/mol [origin=calculated method=formula-sum]
+Tc          981.29;      // K   [origin=predictive method=Tb/0.65]
+Pc          92.253;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5278;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          637.84;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      75278.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7871932  2365.5219  -143.115);
+    Trange        (200.0  657.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1882.3099 -1.840229 0.00066521961);
+    Trange        (200.0  637.8);
+}

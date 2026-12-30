@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyclobutenedione, 3-hydroxy-4-(p-methoxyphenyl)-  (C11H8O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cyclobutenedione3Hydroxy4PMethoxyphenyl;
+formula     C11H8O4;
+reviewStatus interim;
+InChIKey    SEBCWZKMQUDFJU-UHFFFAOYSA-N;
+MW          204.181;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3959094  0.00141341  0);
+    Trange        (200.0  550.0);
+}

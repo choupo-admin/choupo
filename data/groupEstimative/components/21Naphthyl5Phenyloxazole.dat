@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(1-naphthyl)-5-phenyloxazole  (C19H13NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        21Naphthyl5Phenyloxazole;
+formula     C19H13NO;
+reviewStatus interim;
+InChIKey    WWVFJJKBBZXWFV-UHFFFAOYSA-N;
+MW          271.319;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7604702  0.00101474  0);
+    Trange        (200.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.926765;
+        B     3371.3164;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.08425973;
+    B     0;
+    Tc    1153.85;
+    n     2.11294;
+    Tmin  200.0;
+    Tmax  550.0;
+}

@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Rutecarpine  (C18H13N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        rutecarpine;
+formula     C18H13N3O;
+reviewStatus interim;
+InChIKey    ACVGWSKVRYFWRP-UHFFFAOYSA-N;
+MW          287.322;      // g/mol [origin=calculated method=formula-sum]
+Tm          532.20;      // K   [origin=measured]

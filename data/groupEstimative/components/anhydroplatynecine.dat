@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Anhydroplatynecine  (C8H13NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        anhydroplatynecine;
+formula     C8H13NO;
+reviewStatus interim;
+InChIKey    OVTJHGIWYOOHFS-GVHYBUMESA-N;
+MW          139.198;      // g/mol [origin=calculated method=formula-sum]
+Tc          762.16;      // K   [origin=predictive method=Tb/0.65]
+Pc          55.785;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3687;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          495.40;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50023.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5033171  1899.9803  -72.9585);
+    Trange        (200.0  515.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1309.3555 -1.0546089 0.00033969853);
+    Trange        (200.0  495.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0364097  0.00193072  0);
+    Trange        (200.0  495.4);
+}
+surfaceTension   // network, screening only
+{
+    A     0.060130979;
+    B     0;
+    Tc    762.16;
+    n     1.05849;
+    Tmin  200.0;
+    Tmax  495.4;
+}

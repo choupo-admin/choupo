@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-tetrapentacontene  (C54H108)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Tetrapentacontene;
+formula     C54H108;
+reviewStatus interim;
+InChIKey    SSTCWPUIOHLWPB-UHFFFAOYSA-N;
+MW          757.458;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  7.1871584  0.00099742  0);
+    Trange        (200.0  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-232.37022 5.9173075 -0.0036298317 8.8788634e-07);
+    Trange        (298.15  1000);
+}

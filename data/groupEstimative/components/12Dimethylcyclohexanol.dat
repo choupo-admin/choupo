@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-Dimethylcyclohexanol  (C8H16O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        12Dimethylcyclohexanol;
+formula     C8H16O;
+reviewStatus interim;
+InChIKey    RAZWADXTNBRANC-UHFFFAOYSA-N;
+MW          128.215;      // g/mol [origin=calculated method=formula-sum]
+Tc          683.15;      // K   [origin=predictive method=Tb/0.65]
+Pc          55.819;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3631;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          444.05;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45732.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3699279  1572.152  -83.8085);
+    Trange        (200.0  464.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1165.2331 -0.9990117 0.00034349679);
+    Trange        (200.0  444.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9239485  0.00240824  0);
+    Trange        (200.0  444.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7052738;
+        D     -0.00122506;
+        E     0;
+        Tmin  200.0;
+        Tmax  444.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.049688792;
+    B     0;
+    Tc    683.15;
+    n     0.990731;
+    Tmin  200.0;
+    Tmax  444.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-25.782672 0.82173554 -0.0005152355 1.3048301e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -359897.0;      // J/mol ideal gas [network, indicative only]
+    s_298     411.789;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 64176.0; }
+}

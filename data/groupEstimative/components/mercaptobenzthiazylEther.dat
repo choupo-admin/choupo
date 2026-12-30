@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Mercaptobenzthiazyl ether  (C14H8N2S4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        mercaptobenzthiazylEther;
+formula     C14H8N2S4;
+reviewStatus interim;
+InChIKey    AFZSMODLJJCVPP-UHFFFAOYSA-N;
+MW          332.472;      // g/mol [origin=calculated method=formula-sum]
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.11454;
+        B     3267.7578;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  460.0;
+        Tmax  550.0;
+    }
+}

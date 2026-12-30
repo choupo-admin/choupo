@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: octane, 1-(bis-2-hydroxybutyl)amino-  (C16H35NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        octane1Bis2HydroxybutylAmino;
+formula     C16H35NO2;
+reviewStatus interim;
+InChIKey    UNSHGPXUKXAIDF-UHFFFAOYSA-N;
+MW          273.461;      // g/mol [origin=calculated method=formula-sum]
+Tc          925.95;      // K   [origin=predictive method=Tb/0.65]
+Pc          60.695;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3865;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          601.87;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64355.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3517874  2035.4619  -133.525);
+    Trange        (200.0  621.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1236.2738 -1.2337398 0.00045778334);
+    Trange        (200.0  601.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.0368843  0.00152007  0);
+    Trange        (200.0  601.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -19.693092;
+        B     5145.0576;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  601.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.40734;
+        D     -0.00115335;
+        E     0;
+        Tmin  200.0;
+        Tmax  601.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.060022866;
+    B     0;
+    Tc    925.95;
+    n     1.7589;
+    Tmin  200.0;
+    Tmax  601.9;
+}

@@ -1,25 +1,55 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4,4'-di-tert-butylbiphenyl  (C20H26, CAS 1625-91-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 4,4'-bis(1,1-dimethylethyl)-1,1'-biphenyl  (C20H26)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        44DiTertButylbiphenyl;
 formula     C20H26;
+reviewStatus interim;
 CAS         1625-91-8;
 InChIKey    CDKCEZNPAYWORX-UHFFFAOYSA-N;
 MW          266.428;      // g/mol [origin=calculated method=formula-sum]
-Tc          954.22;      // K   [origin=predictive method=joback]
-Pc          16.418;      // bar [origin=predictive method=joback]
-omega       0.5602;      // -   [origin=predictive method=lee-kesler]
-Tb          714.06;      // K   [origin=predictive method=joback]
-HvapTb      63398.0;      // J/mol [origin=predictive method=joback]
+Tc          965.74;      // K   [origin=predictive method=Tb/0.65]
+Pc          46.409;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3043;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          627.73;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60805.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          400.80;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.260322  2245.8123  -99.8787);
+    Trange        (400.8  647.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8333478  0.0010194  0);
+    Trange        (400.8  627.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.536017;
+        B     3276.6123;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  400.8;
+        Tmax  627.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.040486858;
+    B     0;
+    Tc    965.74;
+    n     0.817966;
+    Tmin  400.8;
+    Tmax  627.7;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +57,15 @@ idealGasHeatCapacity
     coefficients  (-103.45 1.87872 -0.00133612 3.718e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 6; } { group C; count 2; } { group ACH; count 8; } { group AC; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 6; } { group C; count 2; } { group dCH_ring; count 8; } { group dC_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "1-tert-butyl-4-(4-tert-butylphenyl)benzene" "4,4'-di-t-butylbiphenyl" "4,4'-di-tert-butyl-1,1'-biphenyl" "1-(tert-butyl)-4-[4-(tert-butyl)phenyl]benzene" "cdkceznpayworx-uhfffaoysa-" "1-tert-butyl-4-(4-tert-butyl-phenyl)-benzene" "1,1'-biphenyl,4,4'-bis(1,1-dimethylethyl)-" "4,4 inverted exclamation marka-di-tert-butylbiphenyl" "biphenyl,4,4'-di-tert-butyl- (6ci,7ci,8ci);4,4'-bis(1,1-dimethylethyl)-1,1'-biphenyl;4,4'-di-tert-butyl-1,1'-biphenyl;4,4'-di-tert-butylbiphenyl;p,p'-di-tert-butylbiphenyl;" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -23510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     632.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=328760.0
 }
+groups
+{
+    unifac ( { group CH3; count 6; } { group C; count 2; } { group ACH; count 8; } { group AC; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 6; } { group C; count 2; } { group dCH_ring; count 8; } { group dC_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-tert-butyl-4-(4-tert-butylphenyl)benzene" "4,4'-di-t-butylbiphenyl" "4,4'-di-tert-butyl-1,1'-biphenyl" "1-(tert-butyl)-4-[4-(tert-butyl)phenyl]benzene" "cdkceznpayworx-uhfffaoysa-" "1-tert-butyl-4-(4-tert-butyl-phenyl)-benzene" "1,1'-biphenyl,4,4'-bis(1,1-dimethylethyl)-" "4,4 inverted exclamation marka-di-tert-butylbiphenyl" "biphenyl,4,4'-di-tert-butyl- (6ci,7ci,8ci);4,4'-bis(1,1-dimethylethyl)-1,1'-biphenyl;4,4'-di-tert-butyl-1,1'-biphenyl;4,4'-di-tert-butylbiphenyl;p,p'-di-tert-butylbiphenyl;" );

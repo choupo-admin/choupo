@@ -1,25 +1,74 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-ethyladamantane  (C12H20, CAS 770-69-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-ethyladamantane  (C12H20)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Ethyladamantane;
 formula     C12H20;
+reviewStatus interim;
 CAS         770-69-4;
 InChIKey    LXTHCCWEYOKFSR-UHFFFAOYSA-N;
 MW          164.292;      // g/mol [origin=calculated method=formula-sum]
-Tc          710.89;      // K   [origin=predictive method=joback]
-Pc          26.488;      // bar [origin=predictive method=joback]
-omega       0.3842;      // -   [origin=predictive method=lee-kesler]
-Tb          494.22;      // K   [origin=predictive method=joback]
-HvapTb      40757.0;      // J/mol [origin=predictive method=joback]
+Tc          755.70;      // K   [origin=predictive method=Tb/0.65]
+Pc          32.941;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1867;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          491.20;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      43427.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          225.58;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8635796  1583.0842  -80.8517);
+    Trange        (225.6  511.2);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1174.2668 -0.88765298 0.00027001605);
+    Trange        (225.6  491.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.6892971  0.003158362  -8.658e-07);
+    Trange        (225.6  491.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -12.578992;
+        B     2202.3633;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  225.6;
+        Tmax  491.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8360304;
+        D     -0.00114608;
+        E     0;
+        Tmin  225.6;
+        Tmax  491.2;
+    }
+}
+surfaceTension   // measured-fit
+{
+    A     0.054618146;
+    B     0;
+    Tc    755.70;
+    n     1.19023;
+    Tmin  225.6;
+    Tmax  491.2;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +76,15 @@ idealGasHeatCapacity
     coefficients  (-207.919 1.85232 -0.0017204 6.694e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 1; } { group CH2; count 7; } { group CH; count 3; } { group C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH2_ring; count 6; } { group CH_ring; count 3; } { group C_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "1-ethyl-adamantane" "1-ethyladamantane;" "ambap770-69-4" "lxthccweyokfsr-uhfffaoysa-" "tricyclo[3.3.1.13,7]decane,1-ethyl-" "tricyclo[3.3.1.13,7]decane, 1-ethyl-" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -83870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     399.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=207110.0
 }
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 7; } { group CH; count 3; } { group C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH2_ring; count 6; } { group CH_ring; count 3; } { group C_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-ethyl-adamantane" "1-ethyladamantane;" "ambap770-69-4" "lxthccweyokfsr-uhfffaoysa-" "tricyclo[3.3.1.13,7]decane,1-ethyl-" "tricyclo[3.3.1.13,7]decane, 1-ethyl-" );

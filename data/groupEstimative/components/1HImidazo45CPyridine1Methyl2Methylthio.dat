@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1H-Imidazo[4,5-c]pyridine, 1-methyl-2-methylthio-  (C8H9N3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1HImidazo45CPyridine1Methyl2Methylthio;
+formula     C8H9N3S;
+reviewStatus interim;
+InChIKey    UIFMVOCSENMRMF-UHFFFAOYSA-N;
+MW          179.241;      // g/mol [origin=calculated method=formula-sum]
+Tc          969.20;      // K   [origin=predictive method=Tb/0.65]
+Pc          45.061;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2940;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          629.98;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60599.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2224728  2229.4075  -101.278);
+    Trange        (200.0  650.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1609.8275 -1.5415047 0.00054955402);
+    Trange        (200.0  630.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2839374  0.00139578  0);
+    Trange        (200.0  630.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.516506;
+        B     3154.9163;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  630.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.081295383;
+    B     0;
+    Tc    969.20;
+    n     1.67138;
+    Tmin  200.0;
+    Tmax  630.0;
+}

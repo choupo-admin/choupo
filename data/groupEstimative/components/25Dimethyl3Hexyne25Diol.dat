@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,5-dimethyl-3-hexyne-2,5-diol  (C8H14O2, CAS 142-30-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,5-dimethyl-3-hexyne-2,5-diol  (C8H14O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        25Dimethyl3Hexyne25Diol;
 formula     C8H14O2;
+reviewStatus interim;
 CAS         142-30-3;
 InChIKey    IHJUECRFYCQBMW-UHFFFAOYSA-N;
 MW          142.198;      // g/mol [origin=calculated method=formula-sum]
-Tc          760.46;      // K   [origin=predictive method=joback]
-Pc          38.868;      // bar [origin=predictive method=joback]
-omega       1.0660;      // -   [origin=predictive method=lee-kesler]
-Tb          569.54;      // K   [origin=predictive method=joback]
-HvapTb      66320.0;      // J/mol [origin=predictive method=joback]
+Tc          734.27;      // K   [origin=predictive method=Tb/0.65]
+Pc          97.988;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5514;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          477.28;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56551.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9174959  1860.483  -98.4964);
+    Trange        (370.0  497.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1230.4296 -1.1095842 0.00037693428);
+    Trange        (370.0  477.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.197374  0.00220226  0);
+    Trange        (370.0  477.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -19.22543;
+        B     4861.3833;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  477.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6522498;
+        D     -0.00101516;
+        E     0;
+        Tmin  370.0;
+        Tmax  477.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.043187891;
+    B     0;
+    Tc    734.27;
+    n     0.952062;
+    Tmin  370.0;
+    Tmax  477.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-25.19 0.93368 -0.00072366 2.2638e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-18.914362 0.89030614 -0.00056002043 1.3955548e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -277602.0;      // J/mol ideal gas [network, indicative only]
+    s_298     476.466;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 82800.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 4; } { group C; count 2; } { group tC; count 2; } { group OH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,5-dimethylhex-3-yne-2,5-diol" "dimethylhexynediol" "kemitracin-50" "3-hexyne-2,5-diol, 2,5-dimethyl-" "tetramethylbutynediol" "d 43" "acetylenepinacol" "olfine y" "tetramethyl-2-butynediol" "2,5-dimethylhexyne-2,5-diol" "d 43 (van)" "2,5-dihydroxy-2,5-dimethyl-3-hexyne" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -258110.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     463.39;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-48680.0
-}

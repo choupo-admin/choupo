@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2-difluoroethylbis(trifluoromethyl)amine  (C4H3F8N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        22DifluoroethylbisTrifluoromethylAmine;
+formula     C4H3F8N;
+reviewStatus interim;
+InChIKey    RGSHFEUKGLNKEN-UHFFFAOYSA-N;
+MW          217.059;      // g/mol [origin=calculated method=formula-sum]
+Tc          460.20;      // K   [origin=measured]
+Pc          23.794;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4019;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          324.17;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      30542.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.0830729  1095.1291  -55.5861);
+    Trange        (200.0  344.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2857.6351 -5.8304219 0.0041397309);
+    Trange        (200.0  324.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9996167  0.00186466  0);
+    Trange        (200.0  324.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.485645;
+        B     1203.0052;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  324.2;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-12.712716 0.84800776 -0.00080403314 2.8820495e-07);
+    Trange        (298.15  1000);
+}

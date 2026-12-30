@@ -1,0 +1,82 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propyl nitrate  (C3H7NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        propylNitrate;
+formula     C3H7NO3;
+reviewStatus interim;
+InChIKey    JNTOKFNBDFMTIV-UHFFFAOYSA-N;
+MW          105.093;      // g/mol [origin=calculated method=formula-sum]
+Tc          643.59;      // K   [origin=predictive method=Tb/0.65]
+Pc          29.248;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1536;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          418.33;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      34659.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: boiling point within 25 K for half of the compounds
+    coefficients  (3.9178217  1479.4263  -40.1654);
+    Trange        (200.0  438.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1419.4529 -1.3058024 0.00047925045);
+    Trange        (200.0  418.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9832812  0.00092716  0);
+    Trange        (200.0  418.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.019412;
+        B     1243.877;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  418.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.272047;
+        D     -0.00197795;
+        E     0;
+        Tmin  200.0;
+        Tmax  418.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.067136153;
+    B     0;
+    Tc    643.59;
+    n     1.29866;
+    Tmin  200.0;
+    Tmax  418.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (26.834673 0.3627439 -0.00015553854 4.8894261e-09);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    dHf_298   -173890.0;      // J/mol ideal gas [measured]
+    s_298     385.350;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 39445.0; }
+}

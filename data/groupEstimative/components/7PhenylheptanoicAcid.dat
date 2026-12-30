@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 7-phenylheptanoic acid  (C13H18O2, CAS 40228-90-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 7-phenylheptanoic acid  (C13H18O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        7PhenylheptanoicAcid;
 formula     C13H18O2;
+reviewStatus interim;
 CAS         40228-90-8;
 InChIKey    ZVSXKFNTWOIGJI-UHFFFAOYSA-N;
 MW          206.285;      // g/mol [origin=calculated method=formula-sum]
-Tc          878.57;      // K   [origin=predictive method=joback]
-Pc          23.888;      // bar [origin=predictive method=joback]
-omega       0.9224;      // -   [origin=predictive method=lee-kesler]
-Tb          669.23;      // K   [origin=predictive method=joback]
-HvapTb      63972.0;      // J/mol [origin=predictive method=joback]
+Tc          798.00;      // K   [origin=measured]
+Pc          34.645;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.9466;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          593.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      73231.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9854947  2285.2414  -134.814);
+    Trange        (340.0  613.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1337.2455 -1.1555661 0.00037145507);
+    Trange        (340.0  593.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4894712  0.00157656  0);
+    Trange        (340.0  593.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.713534;
+        B     3019.4932;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  593.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5885832;
+        D     -0.00087009;
+        E     0;
+        Tmin  340.0;
+        Tmax  593.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.048767542;
+    B     0;
+    Tc    798.00;
+    n     0.812931;
+    Tmin  340.0;
+    Tmax  593.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-38.234 1.2107 -0.0007872 1.97e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-44.817517 1.2383914 -0.0008409244 2.3150739e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -424850.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     623.004;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 103159.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH2; count 6; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "phenylheptanoic acid" "benzeneheptanoic acid" "7-phenylheptanoic acid +" "heptanoicacid, 7-phenyl- (6ci,7ci);7-phenylheptanoic acid;" "xxc" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -425390.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     609.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-172920.0
-}

@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetramethylsulfoxylic diamide  (C4H12N2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tetramethylsulfoxylicDiamide;
+formula     C4H12N2S;
+reviewStatus interim;
+InChIKey    KOCBDXPTBPQDIB-UHFFFAOYSA-N;
+MW          120.214;      // g/mol [origin=calculated method=formula-sum]
+Tc          625.07;      // K   [origin=predictive method=Tb/0.65]
+Pc          35.630;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2186;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          406.30;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      36016.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0756009  1453.4321  -49.1769);
+    Trange        (200.0  426.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1272.837 -1.4025275 0.00059795939);
+    Trange        (200.0  406.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0358808  0.00116987  0);
+    Trange        (200.0  406.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.16398;
+        B     1132.0803;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  406.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.074610007;
+    B     0;
+    Tc    625.07;
+    n     1.53258;
+    Tmin  200.0;
+    Tmax  406.3;
+}

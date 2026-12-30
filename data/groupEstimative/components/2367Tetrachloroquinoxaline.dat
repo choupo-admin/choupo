@@ -1,0 +1,62 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3,6,7-tetrachloroquinoxaline  (C8H2Cl4N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2367Tetrachloroquinoxaline;
+formula     C8H2Cl4N2;
+reviewStatus interim;
+InChIKey    GQWLQHHUPKCOJH-UHFFFAOYSA-N;
+MW          267.918;      // g/mol [origin=calculated method=formula-sum]
+Tc          1001.47;      // K   [origin=predictive method=Tb/0.65]
+Pc          28.943;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1445;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          650.95;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54999.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          446.00;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7638999  2083.2775  -96.6214);
+    Trange        (446.0  671.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1961.0711 -1.5961643 0.00047254644);
+    Trange        (446.0  651.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3640251  0.00116833  0);
+    Trange        (446.0  651.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.30649;
+        B     2795.2715;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  446.0;
+        Tmax  651.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (10.111767 0.79221438 -0.00070654413 2.3867126e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   160082.0;      // J/mol ideal gas [network, indicative only]
+    s_298     454.980;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 89931.0; }
+}

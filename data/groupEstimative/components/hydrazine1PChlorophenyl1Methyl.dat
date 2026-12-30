@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hydrazine, 1-(p-chlorophenyl)-1-methyl-  (C7H9ClN2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        hydrazine1PChlorophenyl1Methyl;
+formula     C7H9ClN2;
+reviewStatus interim;
+InChIKey    RRNWXJAWRPITPU-UHFFFAOYSA-N;
+MW          156.613;      // g/mol [origin=calculated method=formula-sum]
+Tc          846.91;      // K   [origin=predictive method=Tb/0.65]
+Pc          66.621;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4295;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          550.49;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58009.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.707528  2210.9724  -80.2525);
+    Trange        (200.0  570.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1513.0977 -1.2966245 0.00043276961);
+    Trange        (200.0  550.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0836123  0.00142046  0);
+    Trange        (200.0  550.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.568004;
+        B     2210.4685;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.069207818;
+    B     0;
+    Tc    846.91;
+    n     1.11713;
+    Tmin  200.0;
+    Tmax  550.5;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   194051.5;      // J/mol ideal gas [network, indicative only]
+    s_298     411.625;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 64266.0; }
+}

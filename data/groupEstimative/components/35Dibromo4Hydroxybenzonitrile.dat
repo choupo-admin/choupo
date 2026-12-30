@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,5-dibromo-4-hydroxybenzonitrile  (C7H3Br2NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        35Dibromo4Hydroxybenzonitrile;
+formula     C7H3Br2NO;
+reviewStatus interim;
+InChIKey    UPMXNNIRAGDFEH-UHFFFAOYSA-N;
+MW          276.915;      // g/mol [origin=calculated method=formula-sum]
+Tc          1014.91;      // K   [origin=predictive method=Tb/0.65]
+Pc          38.397;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2391;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          659.69;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60868.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          463.82;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.035611  2222.9049  -108.085);
+    Trange        (463.8  679.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2540.0508 -1.908549 0.00052838825);
+    Trange        (463.8  659.7);
+}
+surfaceTension   // network, screening only
+{
+    A     0.069679426;
+    B     0;
+    Tc    1014.91;
+    n     1.18694;
+    Tmin  463.8;
+    Tmax  659.7;
+}

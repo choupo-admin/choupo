@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: azoxystrobin  (C22H17N3O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        azoxystrobin;
+formula     C22H17N3O5;
+reviewStatus interim;
+InChIKey    WFDXOXNFNRHQEC-GHRIWEEISA-N;
+MW          403.394;      // g/mol [origin=calculated method=formula-sum]
+Tm          387.69;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1670.0845 -1.6204511 0.000569429);
+    Trange        (387.7  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.4107705  0.00073345  0);
+    Trange        (387.7  550.0);
+}

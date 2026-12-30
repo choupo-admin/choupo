@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,1-diacetoxyethane  (C6H10O4, CAS 542-10-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: ethylidene diethanoate  (C6H10O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        11Diacetoxyethane;
 formula     C6H10O4;
+reviewStatus interim;
 CAS         542-10-9;
 InChIKey    ACKALUBLCWJVNB-UHFFFAOYSA-N;
 MW          146.142;      // g/mol [origin=calculated method=formula-sum]
-Tc          638.32;      // K   [origin=predictive method=joback]
-Pc          31.704;      // bar [origin=predictive method=joback]
-omega       0.5695;      // -   [origin=predictive method=lee-kesler]
-Tb          452.88;      // K   [origin=predictive method=joback]
-HvapTb      43376.0;      // J/mol [origin=predictive method=joback]
+Tc          618.20;      // K   [origin=measured]
+Pc          31.410;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5904;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          440.65;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45601.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.7363361  1824.3225  -55.0108);
+    Trange        (300.0  460.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1450.7123 -1.3963775 0.00051363912);
+    Trange        (300.0  440.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1564517  0.00144954  0);
+    Trange        (300.0  440.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.035131;
+        B     1735.896;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  440.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5203092;
+        D     -0.00133339;
+        E     0;
+        Tmin  300.0;
+        Tmax  440.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.050763971;
+    B     0;
+    Tc    618.20;
+    n     0.805897;
+    Tmin  300.0;
+    Tmax  440.7;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +75,15 @@ idealGasHeatCapacity
     coefficients  (46.57 0.47016 -0.0001166 -5.45e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 1; } { group CH; count 1; } { group CH3COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 3; } { group CH; count 1; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "1-acetyloxyethyl ethanoate" "ethylidene diacetate" "1,1-ethanediol, diacetate" "ethylidene acetate" "ethane-1,1-diyl diacetate" "1,1-ethanediol, 1,1-diacetate" "polyoxymethylenes" "delrin" "ethylidene di(acetate)" "1-acetyloxyethyl acetate" "1,1-ethanediol,1,1-diacetate" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -807010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     482.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-623540.0
 }
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH; count 1; } { group CH3COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH; count 1; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-acetyloxyethyl ethanoate" "ethylidene diacetate" "1,1-ethanediol, diacetate" "ethylidene acetate" "ethane-1,1-diyl diacetate" "1,1-ethanediol, 1,1-diacetate" "polyoxymethylenes" "delrin" "ethylidene di(acetate)" "1-acetyloxyethyl acetate" "1,1-ethanediol,1,1-diacetate" );

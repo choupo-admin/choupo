@@ -1,31 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-hydroxyphenylacetic acid  (C8H8O3, CAS 156-38-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 4-hydroxyphenylacetic acid  (C8H8O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4HydroxyphenylaceticAcid;
 formula     C8H8O3;
+reviewStatus interim;
 CAS         156-38-7;
 InChIKey    XQXPVVBIMDBYFF-UHFFFAOYSA-N;
 MW          152.149;      // g/mol [origin=calculated method=formula-sum]
-Tc          873.66;      // K   [origin=predictive method=joback]
-Pc          49.804;      // bar [origin=predictive method=joback]
-omega       0.9555;      // -   [origin=predictive method=lee-kesler]
-Tb          635.45;      // K   [origin=predictive method=joback]
-HvapTb      65856.0;      // J/mol [origin=predictive method=joback]
+Tc          939.46;      // K   [origin=predictive method=Tb/0.65]
+Pc          97.587;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5485;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          610.65;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72626.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          423.15;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8797501  2335.1603  -131.548);
+    Trange        (423.1  630.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1686.7014 -1.4963993 0.00047986845);
+    Trange        (423.1  610.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.103842  0.0016001  0);
+    Trange        (423.1  610.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.585234;
+        B     3672.8545;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  423.1;
+        Tmax  610.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.058893636;
+    B     0;
+    Tc    939.46;
+    n     0.760543;
+    Tmin  423.1;
+    Tmax  610.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-42.609 0.8903 -0.00077156 2.706e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-12.195106 0.73884412 -0.00052258243 1.4654145e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -499500.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     440.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-369640.0
 }
 groups
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group CH2; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group OH_phenol; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(4-hydroxyphenyl)ethanoic acid" "4-hydroxyphenylacetate" "(4-hydroxyphenyl)acetic acid" "p-hydroxyphenylacetic acid" "4-hydroxybenzeneacetic acid" "benzeneacetic acid, 4-hydroxy-" "(p-hydroxyphenyl)acetic acid" "4-carboxymethylphenol" "acetic acid, (p-hydroxyphenyl)-" "parahydroxy phenylacetic acid" "2-(4-hydroxyphenyl)acetic acid" "4-hydroxyphenyl acetic acid" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -499500.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     440.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-369640.0
-}

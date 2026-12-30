@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Fluoropropane  (C3H7F)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Fluoropropane;
+formula     C3H7F;
+reviewStatus interim;
+InChIKey    PRNZBCYBKGCOFI-UHFFFAOYSA-N;
+MW          62.087;      // g/mol [origin=calculated method=formula-sum]
+Tc          411.64;      // K   [origin=predictive method=Tb/0.65]
+Pc          38.938;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2490;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          267.56;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      24304.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1786603  981.97174  -32.2441);
+    Trange        (200.0  287.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1369.7542 -2.8505289 0.0021146385);
+    Trange        (200.0  267.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.3049255  0.00179274  0);
+    Trange        (200.0  267.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.152397;
+        B     754.99323;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  267.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.17194213;
+    B     0;
+    Tc    411.64;
+    n     2.38844;
+    Tmin  200.0;
+    Tmax  267.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (-16.101121 0.40793127 -0.00029084544 8.8314908e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -293500.0;      // J/mol ideal gas [measured]
+    s_298     295.579;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 19921.0; }
+}

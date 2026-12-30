@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4,5-Tetrazine, 1,4-dihydro-  (C2H4N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1245Tetrazine14Dihydro;
+formula     C2H4N4;
+reviewStatus interim;
+InChIKey    MVSWPVFMSKKBAW-UHFFFAOYSA-N;
+MW          84.082;      // g/mol [origin=calculated method=formula-sum]
+Tc          980.52;      // K   [origin=predictive method=Tb/0.65]
+Pc          50.156;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3298;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          637.34;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63196.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3246318  2295.3138  -105.879);
+    Trange        (200.0  657.3);
+}

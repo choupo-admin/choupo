@@ -674,7 +674,7 @@ void announceThermoDifference(const ThermoPackage& thermo,
             if (idx == thermo.n()) { missing = kv.first + " (not in the run)"; break; }
             const Component& run = thermo.comp(idx);
             if (!run.hasGibbsData()) { missing = kv.first + " (no standardThermochemistry in this run)"; break; }
-            const fs::path base = fs::path(Database::currentRoot()) / "standards" / "thermoTables" / home;
+            const fs::path base = Database::tableHome(Database::currentRoot(), home);
             fs::path f = base / (kv.first + ".dat");
             if (!fs::exists(f)) f = base / (run.formula() + ".dat");
             if (!fs::exists(f)) { missing = kv.first + " (no record in " + home + ")"; break; }

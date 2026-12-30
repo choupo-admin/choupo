@@ -1,0 +1,65 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: collinin  (C20H24O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        collinin;
+formula     C20H24O4;
+reviewStatus interim;
+InChIKey    MJWGWXGEAHRWOV-NTCAYCPXSA-N;
+MW          328.408;      // g/mol [origin=calculated method=formula-sum]
+Tc          1129.18;      // K   [origin=predictive method=Tb/0.65]
+Pc          46.171;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2965;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          733.97;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72553.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          318.75;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1172619  2403.0341  -149.51);
+    Trange        (318.8  754.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1428.4374 -1.1823399 0.00035733206);
+    Trange        (318.8  734.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.1008259  0.00096533  0);
+    Trange        (318.8  734.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.722183;
+        B     4327.5757;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  318.8;
+        Tmax  734.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.061160812;
+    B     0;
+    Tc    1129.18;
+    n     1.8034;
+    Tmin  318.8;
+    Tmax  734.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -301566.5;      // J/mol ideal gas [network, indicative only]
+    s_298     829.469;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 131685.0; }
+}

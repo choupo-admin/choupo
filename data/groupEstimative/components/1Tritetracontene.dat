@@ -1,0 +1,62 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-tritetracontene  (C43H86)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Tritetracontene;
+formula     C43H86;
+reviewStatus interim;
+InChIKey    MDJGEODRKKEELW-UHFFFAOYSA-N;
+MW          603.161;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1083.6732 -1.0442706 0.00038270696);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.8974411  0.00107569  0);
+    Trange        (200.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.617069;
+        B     2431.2476;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.3274338;
+        D     -0.00141191;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-186.27394 4.7163577 -0.0029015019 7.1342549e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -800686.5;      // J/mol ideal gas [network, indicative only]
+    s_298     1821.812;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 214809.0; }
+}

@@ -1,31 +1,68 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-biphenylcarboxylic acid  (C13H10O2, CAS 92-92-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 4-biphenylcarboxylic acid  (C13H10O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4BiphenylcarboxylicAcid;
 formula     C13H10O2;
+reviewStatus interim;
 CAS         92-92-2;
 InChIKey    NNJMFJSKMRYHSR-UHFFFAOYSA-N;
 MW          198.221;      // g/mol [origin=calculated method=formula-sum]
-Tc          954.10;      // K   [origin=predictive method=joback]
-Pc          33.412;      // bar [origin=predictive method=joback]
-omega       0.8236;      // -   [origin=predictive method=lee-kesler]
-Tb          700.89;      // K   [origin=predictive method=joback]
-HvapTb      66910.0;      // J/mol [origin=predictive method=joback]
+Tc          984.56;      // K   [origin=predictive method=Tb/0.65]
+Pc          65.079;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4125;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          639.96;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69045.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          499.15;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4772034  2270.51  -132.186);
+    Trange        (499.1  660.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3042743  0.001475  0);
+    Trange        (499.1  640.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9349296;
+        D     8.443e-05;
+        E     0;
+        Tmin  499.1;
+        Tmax  640.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.053502822;
+    B     0;
+    Tc    984.56;
+    n     0.838564;
+    Tmin  499.1;
+    Tmax  640.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-57.84 1.0723 -0.00075136 1.976e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-57.428762 1.1406407 -0.0008928793 2.8293667e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -194187.0;      // J/mol ideal gas [network, indicative only]
+    s_298     455.268;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 110435.0; }
 }
 groups
 {
@@ -33,9 +70,3 @@ groups
     joback ( { group dCH_ring; count 9; } { group dC_ring; count 3; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-phenylbenzoic acid" "biphenyl-4-carboxylic acid" "4-carboxybiphenyl" "p-phenylbenzoic acid" "[1,1'-biphenyl]-4-carboxylic acid" "para phenyl benzoic acid" "4-diphenylcarboxylic acid" "4-carboxy-(1,1'-biphenyl)" "(1,1'-biphenyl)-4-carboxylic acid" "4-phenyl-menzoic acid" "4-carboxydiphenyl" "diphenyl-4-carboxylic acid" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -200330.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     496.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-70140.0
-}

@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Bromo-2-ethoxypentane  (C7H15BrO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Bromo2Ethoxypentane;
+formula     C7H15BrO;
+reviewStatus interim;
+InChIKey    UBLVUSVQNPNFEZ-UHFFFAOYSA-N;
+MW          195.100;      // g/mol [origin=calculated method=formula-sum]
+Tc          693.31;      // K   [origin=predictive method=Tb/0.65]
+Pc          46.974;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3114;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          450.65;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      43320.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3473372  1691.7611  -60.9909);
+    Trange        (200.0  470.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1490.6105 -1.2705154 0.00043394761);
+    Trange        (200.0  450.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3623056  0.00090827  0);
+    Trange        (200.0  450.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.467857;
+        B     1444.0382;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  450.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.757463;
+        D     -0.001489;
+        E     0;
+        Tmin  200.0;
+        Tmax  450.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.060110363;
+    B     0;
+    Tc    693.31;
+    n     1.35859;
+    Tmin  200.0;
+    Tmax  450.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-11.361132 0.83408138 -0.00051446432 1.2667205e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -307559.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     503.956;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 50842.0; }
+}

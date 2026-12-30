@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propyl 3-(3,4-dihydroxyphenyl)-2-propenoate  (C12H14O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        propyl334Dihydroxyphenyl2Propenoate;
+formula     C12H14O4;
+reviewStatus interim;
+InChIKey    BPJXSLLUNRTWHM-XQRVVYSFSA-N;
+MW          222.240;      // g/mol [origin=calculated method=formula-sum]
+Tc          1012.25;      // K   [origin=predictive method=Tb/0.65]
+Pc          67.751;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4246;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          657.97;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72033.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.4874914  2311.1028  -142.298);
+    Trange        (420.0  678.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1658.028 -1.5919428 0.00053639009);
+    Trange        (420.0  658.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7100764  0.00108871  0);
+    Trange        (420.0  658.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.06207445;
+    B     0;
+    Tc    1012.25;
+    n     1.20484;
+    Tmin  420.0;
+    Tmax  658.0;
+}

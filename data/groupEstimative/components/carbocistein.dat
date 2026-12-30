@@ -1,31 +1,51 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: carbocistein  (C5H9NO4S, CAS 638-23-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: L-Cysteine, S-carboxymethyl-  (C5H9NO4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        carbocistein;
 formula     C5H9NO4S;
+reviewStatus interim;
 CAS         638-23-3;
 InChIKey    GBFLZEXEOZUWRN-VKHMYHEASA-N;
-MW          179.19;      // g/mol [origin=calculated method=formula-sum]
-Tc          978.73;      // K   [origin=predictive method=joback]
-Pc          48.360;      // bar [origin=predictive method=joback]
-omega       1.3710;      // -   [origin=predictive method=lee-kesler]
-Tb          745.89;      // K   [origin=predictive method=joback]
-HvapTb      78122.0;      // J/mol [origin=predictive method=joback]
+MW          179.190;      // g/mol [origin=calculated method=formula-sum]
+Tc          1023.06;      // K   [origin=predictive method=Tb/0.65]
+Pc          105.331;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5678;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          664.99;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      81934.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.8305749  2405.3644  -166.451);
+    Trange        (200.0  685.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.644917;
+        B     4983.7935;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  665.0;
+    }
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (31.952 0.64259 -0.0003998 8.72e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (48.721748 0.52419471 -0.00022293881 2.278689e-09);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -776690.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     560.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-599470.0
 }
 groups
 {
@@ -33,9 +53,3 @@ groups
     joback ( { group CH2; count 2; } { group CH; count 1; } { group COOH; count 2; } { group NH2; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2r)-2-azanyl-3-(2-hydroxy-2-oxoethylsulfanyl)propanoic acid" "carbocysteine" "s-carboxymethyl-l-cysteine" "s-(carboxymethyl)-l-cysteine" "carbocisteine" "mucodyne" "carbocisteina" "carbocisteinum" "carboxymethylenecysteine" "rhinathiol" "transbronchin" "lisomucil" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -776690.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     560.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-599470.0
-}

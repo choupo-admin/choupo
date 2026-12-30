@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridin-4(1H)-one, 6,7-dimethyl-  (C8H8N4O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridin41HOne67Dimethyl;
+formula     C8H8N4O;
+reviewStatus interim;
+InChIKey    YZZHLQUXFAOLAA-UHFFFAOYSA-N;
+MW          176.179;      // g/mol [origin=calculated method=formula-sum]
+Tc          1100.07;      // K   [origin=predictive method=Tb/0.65]
+Pc          25.716;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1024;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          715.05;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58702.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.5909352  2143.355  -117.216);
+    Trange        (200.0  735.0);
+}

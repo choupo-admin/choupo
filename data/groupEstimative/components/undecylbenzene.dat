@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: undecylbenzene  (C17H28, CAS 6742-54-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: undecylbenzene  (C17H28)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        undecylbenzene;
 formula     C17H28;
+reviewStatus interim;
 CAS         6742-54-7;
 InChIKey    XBEADGFTLHRJRB-UHFFFAOYSA-N;
 MW          232.411;      // g/mol [origin=calculated method=formula-sum]
-Tc          802.57;      // K   [origin=predictive method=joback]
-Pc          15.760;      // bar [origin=predictive method=joback]
-omega       0.7101;      // -   [origin=predictive method=lee-kesler]
-Tb          615.24;      // K   [origin=predictive method=joback]
-HvapTb      55712.0;      // J/mol [origin=predictive method=joback]
+Tc          763.00;      // K   [origin=measured]
+Pc          15.873;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.6788;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          581.85;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59072.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.331297  2052.9219  -107.246);
+    Trange        (260.0  601.8);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1090.2599 -0.87606271 0.00027160894);
+    Trange        (260.0  581.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7460639  0.00126006  0);
+    Trange        (260.0  581.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.31346;
+        B     2040.5906;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  581.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6453046;
+        D     -0.00106947;
+        E     0;
+        Tmin  260.0;
+        Tmax  581.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.048072436;
+    B     0;
+    Tc    763.00;
+    n     1.01168;
+    Tmin  260.0;
+    Tmax  581.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-46.47 1.53992 -0.0009322 2.166e-07);
-    Trange        (200 1000);
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (-81.901997 1.7130762 -0.0011478477 3.1710561e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    dHf_298   -158070.0;      // J/mol ideal gas [measured]
+    s_298     712.620;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 82400.0; }
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 10; } { group dCH_ring; count 5; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "benzene, undecyl-" "undecane, 1-phenyl-" "undecanylbenzene" "n-undecylbenzene" "undecyl-benzene" "benzene, c10-13-alkyl derivs." "benzene, mono-c10-13-alkyl derivs." "undecane, 1-phenyl- (8ci)" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -157680.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     711.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=204670.0
-}

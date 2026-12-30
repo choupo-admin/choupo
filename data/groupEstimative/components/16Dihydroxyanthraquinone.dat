@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,6-Dihydroxyanthraquinone  (C14H8O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        16Dihydroxyanthraquinone;
+formula     C14H8O4;
+reviewStatus interim;
+InChIKey    YGSFPSZUXJSSLF-UHFFFAOYSA-N;
+MW          240.214;      // g/mol [origin=calculated method=formula-sum]
+surfaceTension   // network, screening only
+{
+    A     0.093543236;
+    B     0;
+    Tc    1153.85;
+    n     2.24497;
+    Tmin  550.0;
+    Tmax  580.0;
+}

@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: dodecyl methacrylate  (C16H30O2, CAS 142-90-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Dodecyl methacrylate  (C16H30O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        dodecylMethacrylate;
 formula     C16H30O2;
+reviewStatus interim;
 CAS         142-90-5;
 InChIKey    GMSCBRSQMRDRCD-UHFFFAOYSA-N;
 MW          254.414;      // g/mol [origin=calculated method=formula-sum]
-Tc          789.31;      // K   [origin=predictive method=joback]
-Pc          13.697;      // bar [origin=predictive method=joback]
-omega       0.8281;      // -   [origin=predictive method=lee-kesler]
-Tb          620.46;      // K   [origin=predictive method=joback]
-HvapTb      58027.0;      // J/mol [origin=predictive method=joback]
+Tc          902.70;      // K   [origin=predictive method=Tb/0.65]
+Pc          52.279;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3420;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          586.76;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59210.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3241528  2075.9942  -106.03);
+    Trange        (200.0  606.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1142.6998 -0.99181613 0.00033119921);
+    Trange        (200.0  586.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8617274  0.00118716  0);
+    Trange        (200.0  586.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.13205;
+        B     1976.806;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  586.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5457174;
+        D     -0.00131198;
+        E     0;
+        Tmin  200.0;
+        Tmax  586.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.055926683;
+    B     0;
+    Tc    902.70;
+    n     1.68099;
+    Tmin  200.0;
+    Tmax  586.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (11.071 1.44894 -0.0007772 1.413e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-52.011036 1.7270008 -0.0010661245 2.6042595e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -570494.5;      // J/mol ideal gas [network, indicative only]
+    s_298     830.339;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 82671.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 11; } { group dCH2; count 1; } { group dC; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dodecyl 2-methylprop-2-enoate" "lauryl methacrylate" "dodecyl 2-methylacrylate" "metazene" "methacrylic acid, dodecyl ester" "2-propenoic acid, 2-methyl-, dodecyl ester" "sipomer lma" "methacrylic acid, lauryl ester" "dodecyl 2-methyl-2-propenoate" "lama" "n-dodecyl methacrylate" "dodecyl-2-methylacrylate" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -575210.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     821.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-147240.0
-}

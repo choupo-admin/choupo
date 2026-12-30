@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentanedioic acid, 3-ethyl-3-phenyl-  (C13H16O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pentanedioicAcid3Ethyl3Phenyl;
+formula     C13H16O4;
+reviewStatus interim;
+InChIKey    QGUKASLBZHWGCO-UHFFFAOYSA-N;
+MW          236.267;      // g/mol [origin=calculated method=formula-sum]
+Tc          1001.11;      // K   [origin=predictive method=Tb/0.65]
+Pc          111.994;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5888;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          650.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      81170.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.8998123  2392.1712  -161.937);
+    Trange        (200.0  670.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1632.1076 -1.5621765 0.00055356068);
+    Trange        (200.0  650.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.808677  0.00083636  0);
+    Trange        (200.0  650.7);
+}
+surfaceTension   // network, screening only
+{
+    A     0.066074749;
+    B     0;
+    Tc    1001.11;
+    n     1.43297;
+    Tmin  200.0;
+    Tmax  650.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-22.31309 1.1843473 -0.00078739328 2.0555782e-07);
+    Trange        (298.15  1000);
+}

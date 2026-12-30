@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridoxal, 3-methoxy-  (C9H13NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridoxal3Methoxy;
+formula     C9H13NO3;
+reviewStatus interim;
+InChIKey    YFIFLOVJKIMCGP-UHFFFAOYSA-N;
+MW          183.207;      // g/mol [origin=calculated method=formula-sum]
+Tc          958.17;      // K   [origin=predictive method=Tb/0.65]
+Pc          59.975;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3891;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          622.81;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64944.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4842268  2293.4366  -110.712);
+    Trange        (200.0  642.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1496.6576 -1.161152 0.00035124403);
+    Trange        (200.0  622.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3881442  0.00146076  0);
+    Trange        (200.0  622.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.918079;
+        B     3437.0144;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  622.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.578586;
+        D     -0.00045695;
+        E     0;
+        Tmin  200.0;
+        Tmax  622.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.073407079;
+    B     0;
+    Tc    958.17;
+    n     1.33932;
+    Tmin  200.0;
+    Tmax  622.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-8.450974 0.95369882 -0.00059366308 1.3780832e-07);
+    Trange        (298.15  1000);
+}

@@ -1,25 +1,67 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: n,n-dimethyl-o-toluidine  (C9H13N, CAS 609-72-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: N,N-2-trimethylbenzenamine  (C9H13N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nNDimethylOToluidine;
 formula     C9H13N;
+reviewStatus interim;
 CAS         609-72-3;
 InChIKey    JDEJGVSZUIJWBM-UHFFFAOYSA-N;
-MW          135.21;      // g/mol [origin=calculated method=formula-sum]
-Tc          655.58;      // K   [origin=predictive method=joback]
-Pc          31.992;      // bar [origin=predictive method=joback]
-omega       0.3982;      // -   [origin=predictive method=lee-kesler]
-Tb          449.62;      // K   [origin=predictive method=joback]
-HvapTb      40609.0;      // J/mol [origin=predictive method=joback]
+MW          135.210;      // g/mol [origin=calculated method=formula-sum]
+Tc          668.00;      // K   [origin=measured]
+Pc          30.871;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4064;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          460.34;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44090.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3380437  1727.0406  -61.7001);
+    Trange        (220.0  480.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1209.3027 -1.0424329 0.00035649711);
+    Trange        (220.0  460.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0774694  0.00130172  0);
+    Trange        (220.0  460.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.050776;
+        B     1276.4006;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  220.0;
+        Tmax  460.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.05716602;
+    B     0;
+    Tc    668.00;
+    n     0.960624;
+    Tmin  220.0;
+    Tmax  460.3;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   45028.0;      // J/mol ideal gas [network, indicative only]
+    s_298     427.526;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 54637.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group CH3; count 3; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n,n,2-trimethylaniline" "benzenamine, n,n,2-trimethyl-" "dimethyl-o-toluidine" "o-toluidine, n,n-dimethyl-" "o-methyldimethylaniline" "2-methyl-n,n-dimethylaniline" "n,n-dimethyl-2-methylaniline" "n,n,2-trimethylbenzamine" "n,n,2-trimethylbenzenamine" "benzene, 1-(dimethylamino)-2-methyl-" "n,2-trimethylaniline" "2-dimethylaminotoluene" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   63500.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     410.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=238460.0
-}

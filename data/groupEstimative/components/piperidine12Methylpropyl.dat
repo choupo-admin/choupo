@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: piperidine, 1-(2-methylpropyl)-  (C9H19N, CAS 10315-89-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: piperidine, 1-isobutyl-  (C9H19N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        piperidine12Methylpropyl;
 formula     C9H19N;
+reviewStatus interim;
 CAS         10315-89-6;
 InChIKey    BNBLWPUWMNURAX-UHFFFAOYSA-N;
 MW          141.258;      // g/mol [origin=calculated method=formula-sum]
-Tc          631.42;      // K   [origin=predictive method=joback]
-Pc          28.812;      // bar [origin=predictive method=joback]
-omega       0.4031;      // -   [origin=predictive method=lee-kesler]
-Tb          437.47;      // K   [origin=predictive method=joback]
-HvapTb      37849.0;      // J/mol [origin=predictive method=joback]
+Tc          680.02;      // K   [origin=predictive method=Tb/0.65]
+Pc          31.296;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1667;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          442.01;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      38901.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.7473146  1346.0428  -82.2592);
+    Trange        (200.0  462.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1128.6866 -1.1484174 0.00045402847);
+    Trange        (200.0  442.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1173549  0.00168809  0);
+    Trange        (200.0  442.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.759188;
+        B     1547.0562;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  442.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5704562;
+        D     -0.00179269;
+        E     0;
+        Tmin  200.0;
+        Tmax  442.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.061188912;
+    B     0;
+    Tc    680.02;
+    n     1.40562;
+    Tmin  200.0;
+    Tmax  442.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-84.089 1.14684 -0.0007644 2.005e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-35.637235 0.96279044 -0.00059573901 1.4652911e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -86020.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     505.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=177500.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group CH2_ring; count 5; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-(2-methylpropyl)piperidine" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -86020.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     505.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=177500.0
-}

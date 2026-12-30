@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2,3-trifluoro-3-(trifluoromethyl)oxirane  (C3F6O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        223Trifluoro3TrifluoromethylOxirane;
+formula     C3F6O;
+reviewStatus interim;
+InChIKey    PGFXOWRDDHCDTE-UHFFFAOYSA-N;
+MW          166.020;      // g/mol [origin=calculated method=formula-sum]
+Tc          359.48;      // K   [origin=measured]
+Pc          31.255;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3538;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          244.64;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      22898.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.2465848  899.9063  -32.4395);
+    Trange        (200.0  264.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.6680642  0.00199874  0);
+    Trange        (200.0  244.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.070683;
+        B     879.59875;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  244.6;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-2.2409269 0.57828523 -0.00062996461 2.4630244e-07);
+    Trange        (298.15  1000);
+}

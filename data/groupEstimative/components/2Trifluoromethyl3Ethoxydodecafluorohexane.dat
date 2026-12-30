@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-trifluoromethyl-3-ethoxydodecafluorohexane  (C9H5F15O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Trifluoromethyl3Ethoxydodecafluorohexane;
+formula     C9H5F15O;
+reviewStatus interim;
+InChIKey    HHBBIOLEJRWIGU-UHFFFAOYSA-N;
+MW          414.108;      // g/mol [origin=calculated method=formula-sum]
+Tc          617.15;      // K   [origin=predictive method=Tb/0.65]
+Pc          42.716;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2701;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          401.15;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      38838.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0346812  1287.6013  -81.56);
+    Trange        (260.0  421.1);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (2008.693 -0.59895817 -0.0023651127);
+    Trange        (260.0  401.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  -0.04703951  0.036009994  -5.11371e-05);
+    Trange        (260.0  401.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -11.72318;
+        B     1504.7241;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  401.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.2191674;
+        D     -0.00151408;
+        E     0;
+        Tmin  260.0;
+        Tmax  401.1;
+    }
+}
+surfaceTension   // measured-fit
+{
+    A     0.044739894;
+    B     0;
+    Tc    617.15;
+    n     1.648;
+    Tmin  260.0;
+    Tmax  401.1;
+}

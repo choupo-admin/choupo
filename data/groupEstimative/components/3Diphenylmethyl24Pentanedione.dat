@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-diphenylmethyl-2,4-pentanedione  (C18H18O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Diphenylmethyl24Pentanedione;
+formula     C18H18O2;
+reviewStatus interim;
+InChIKey    KIIKSWKBDKWIAT-UHFFFAOYSA-N;
+MW          266.340;      // g/mol [origin=calculated method=formula-sum]
+Tc          1001.24;      // K   [origin=predictive method=Tb/0.65]
+Pc          46.376;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3009;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          650.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63736.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          387.20;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1870109  2224.2324  -118.855);
+    Trange        (387.2  670.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1402.8646 -1.0595531 0.0002996106);
+    Trange        (387.2  650.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7602928  0.00115268  0);
+    Trange        (387.2  650.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.90389;
+        B     3581.1289;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  387.2;
+        Tmax  650.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.051666061;
+    B     0;
+    Tc    1001.24;
+    n     0.968148;
+    Tmin  387.2;
+    Tmax  650.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-79.382221 1.6233546 -0.0012022284 3.6294151e-07);
+    Trange        (298.15  1000);
+}

@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-ethylhexyl palmitate  (C24H48O2, CAS 29806-73-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-ethylhexyl palmitate  (C24H48O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2EthylhexylPalmitate;
 formula     C24H48O2;
+reviewStatus interim;
 CAS         29806-73-3;
 InChIKey    SFAAOBGYWOUHLU-UHFFFAOYSA-N;
 MW          368.646;      // g/mol [origin=calculated method=formula-sum]
-Tc          987.72;      // K   [origin=predictive method=joback]
-Pc          8.121;      // bar [origin=predictive method=joback]
-omega       0.7754;      // -   [origin=predictive method=lee-kesler]
-Tb          806.50;      // K   [origin=predictive method=joback]
-HvapTb      76037.0;      // J/mol [origin=predictive method=joback]
+Tc          1042.16;      // K   [origin=predictive method=Tb/0.65]
+Pc          46.753;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2975;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          677.40;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67954.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0624274  2127.5207  -152.96);
+    Trange        (290.0  697.4);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1096.5429 -0.91521776 0.00034913592);
+    Trange        (290.0  677.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.2758038  0.00117189  0);
+    Trange        (290.0  677.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -13.000841;
+        B     2532.8436;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  677.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.585647;
+        D     -0.0010223;
+        E     0;
+        Tmin  290.0;
+        Tmax  677.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.052511252;
+    B     0;
+    Tc    1042.16;
+    n     1.90104;
+    Tmin  290.0;
+    Tmax  677.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (4.799 2.23496 -0.0011904 2.168e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-82.259716 2.6038252 -0.0015740454 3.73743e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -853515.0;      // J/mol ideal gas [network, indicative only]
+    s_298     1136.148;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 117425.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 3; } { group CH2; count 19; } { group CH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-ethylhexyl hexadecanoate" "ethylhexyl palmitate" "elfacos ehp" "hexadecanoic acid, 2-ethylhexyl ester" "palmitic acid, 2-ethylhexyl ester" "hexadecanoic acid,2-ethylhexyl ester" "o206" "palmiticacid, 2-ethylhexyl ester (8ci);2-ethylhexyl palmitate;cegesoft c 24;ceraphyl368;crodamol op;dermol 816;exceparl eh-p;jeechem op;kessco op;kesscooctyl palmitate;lexol ehp;octyl palmitate;palmitic acid-2-ethylhexylmonoester;saboderm op;salacos p 8;tegosoft o;tegosoft op;wickenol 155;" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -861250.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1132.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-161610.0
-}

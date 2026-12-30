@@ -1,31 +1,60 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 5-amino-2-chlorobenzoic acid  (C7H6ClNO2, CAS 89-54-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 5-Amino-2-chlorobenzoic acid  (C7H6ClNO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        5Amino2ChlorobenzoicAcid;
 formula     C7H6ClNO2;
+reviewStatus interim;
 CAS         89-54-3;
 InChIKey    GVCFFVPEOLCYNN-UHFFFAOYSA-N;
-MW          171.58;      // g/mol [origin=calculated method=formula-sum]
-Tc          897.71;      // K   [origin=predictive method=joback]
-Pc          45.654;      // bar [origin=predictive method=joback]
-omega       0.8986;      // -   [origin=predictive method=lee-kesler]
-Tb          651.87;      // K   [origin=predictive method=joback]
-HvapTb      66966.0;      // J/mol [origin=predictive method=joback]
+MW          171.580;      // g/mol [origin=calculated method=formula-sum]
+Tc          1001.55;      // K   [origin=predictive method=Tb/0.65]
+Pc          79.261;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4778;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          651.00;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      73933.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.6547877  2371.981  -140.799);
+    Trange        (470.0  671.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1891.8096 -1.9076655 0.000660451);
+    Trange        (470.0  651.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1614926  0.00159844  0);
+    Trange        (470.0  651.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.067081113;
+    B     0;
+    Tc    1001.55;
+    n     1.1531;
+    Tmin  470.0;
+    Tmax  651.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (15.2 0.5904 -0.00039052 9.58e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-2.0275416 0.7048322 -0.00051109703 1.4379141e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -321918.5;      // J/mol ideal gas [network, indicative only]
+    s_298     396.296;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 99867.0; }
 }
 groups
 {
@@ -33,9 +62,3 @@ groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Cl; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "5-azanyl-2-chloranyl-benzoic acid" "2-chloro-5-aminobenzoic acid" "3-amino-6-chlorobenzoic acid" "benzoic acid, 5-amino-2-chloro-" "3-carboxy-4-chloroaniline" "5-amino-2-chlorobenzoicacid" "2-chloro-5-amino benzoic acid" "5-amino-2-chloro benzoic acid" "5-amino-2-chloro-benzoic acid" "benzoicacid, 5-amino-2-chloro-" "wt051" "2-amino-4-carboxy-5-chlorobenzene" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -306440.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     448.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-188180.0
-}

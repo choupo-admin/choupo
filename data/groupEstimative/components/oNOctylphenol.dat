@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: o-n-Octylphenol  (C14H22O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        oNOctylphenol;
+formula     C14H22O;
+reviewStatus interim;
+InChIKey    DUIOKRXOKLLURE-UHFFFAOYSA-N;
+MW          206.329;      // g/mol [origin=calculated method=formula-sum]
+Tc          870.28;      // K   [origin=predictive method=Tb/0.65]
+Pc          71.557;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4482;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          565.68;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61737.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6552277  2145.1531  -104.308);
+    Trange        (200.0  585.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1213.9519 -1.0943271 0.00037875199);
+    Trange        (200.0  565.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5835447  0.0015814  0);
+    Trange        (200.0  565.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.819731;
+        B     3132.3193;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  565.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6081748;
+        D     -0.00094546;
+        E     0;
+        Tmin  200.0;
+        Tmax  565.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.054209447;
+    B     0;
+    Tc    870.28;
+    n     1.28243;
+    Tmin  200.0;
+    Tmax  565.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-60.563265 1.4422612 -0.0009656162 2.6453113e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -276825.0;      // J/mol ideal gas [network, indicative only]
+    s_298     629.978;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 85897.0; }
+}

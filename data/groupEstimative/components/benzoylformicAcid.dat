@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Benzoylformic acid  (C8H6O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzoylformicAcid;
+formula     C8H6O3;
+reviewStatus interim;
+InChIKey    FAQJJMHZNSSFSM-UHFFFAOYSA-N;
+MW          150.133;      // g/mol [origin=calculated method=formula-sum]
+Tc          837.45;      // K   [origin=predictive method=Tb/0.65]
+Pc          64.875;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4179;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          544.34;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57469.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6175587  2099.4398  -89.1126);
+    Trange        (340.0  564.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1581.2984 -1.2615263 0.00038536018);
+    Trange        (340.0  544.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8327419  0.00197962  0);
+    Trange        (340.0  544.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.488718;
+        B     1989.4735;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  544.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.7766326;
+        D     -0.00048822;
+        E     0;
+        Tmin  340.0;
+        Tmax  544.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.056716665;
+    B     0;
+    Tc    837.45;
+    n     0.770024;
+    Tmin  340.0;
+    Tmax  544.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-13.964033 0.66306407 -0.00050000525 1.4951416e-07);
+    Trange        (298.15  1000);
+}

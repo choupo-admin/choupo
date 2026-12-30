@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3-Dibromobenzoic acid  (C7H4Br2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        23DibromobenzoicAcid;
+formula     C7H4Br2O2;
+reviewStatus interim;
+InChIKey    YNVNFMCYBIBHLH-UHFFFAOYSA-N;
+MW          279.915;      // g/mol [origin=calculated method=formula-sum]
+Tc          968.18;      // K   [origin=predictive method=Tb/0.65]
+Pc          72.526;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4514;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          629.32;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69207.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6386789  2351.5515  -121.75);
+    Trange        (430.0  649.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2486.4357 -1.9131122 0.00054661103);
+    Trange        (430.0  629.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.906879;
+        B     2900.8108;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  430.0;
+        Tmax  629.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.066900005;
+    B     0;
+    Tc    968.18;
+    n     1.20297;
+    Tmin  430.0;
+    Tmax  629.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (3.9628287 0.64325621 -0.00054313274 1.7968365e-07);
+    Trange        (298.15  1000);
+}

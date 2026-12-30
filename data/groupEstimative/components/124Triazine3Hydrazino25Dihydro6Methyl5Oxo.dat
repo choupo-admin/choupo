@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4-Triazine, 3-hydrazino-2,5-dihydro-6-methyl-5-oxo-  (C4H7N5O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        124Triazine3Hydrazino25Dihydro6Methyl5Oxo;
+formula     C4H7N5O;
+reviewStatus interim;
+InChIKey    HPMIPGOOYMVAPL-UHFFFAOYSA-N;
+MW          141.134;      // g/mol [origin=calculated method=formula-sum]

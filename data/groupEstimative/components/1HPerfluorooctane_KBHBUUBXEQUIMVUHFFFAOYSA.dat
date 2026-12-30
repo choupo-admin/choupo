@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1H-perfluorooctane  (C8HF17)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1HPerfluorooctane_KBHBUUBXEQUIMVUHFFFAOYSA;
+formula     C8HF17;
+reviewStatus interim;
+InChIKey    KBHBUUBXEQUIMV-UHFFFAOYSA-N;
+MW          420.062;      // g/mol [origin=calculated method=formula-sum]
+Tc          599.29;      // K   [origin=predictive method=Tb/0.65]
+Pc          40.650;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2513;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          389.54;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      37482.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          254.30;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (3.9398157  1199.5561  -84.6269);
+    Trange        (254.3  409.5);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (2610.756 -3.3666159 0.0016052972);
+    Trange        (254.3  389.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  5.7386672  0.00142924  0);
+    Trange        (254.3  389.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.77434;
+        B     1584.0723;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  254.3;
+        Tmax  389.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.2200226;
+        D     -0.00170332;
+        E     0;
+        Tmin  254.3;
+        Tmax  389.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.065003475;
+    B     0;
+    Tc    599.29;
+    n     1.93487;
+    Tmin  254.3;
+    Tmax  389.5;
+}

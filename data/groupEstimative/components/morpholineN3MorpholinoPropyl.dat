@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: morpholine, N-(3-morpholino)propyl-  (C11H22N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        morpholineN3MorpholinoPropyl;
+formula     C11H22N2O2;
+reviewStatus interim;
+InChIKey    PENRYFPQHOTBJV-UHFFFAOYSA-N;
+MW          214.309;      // g/mol [origin=calculated method=formula-sum]
+Tc          876.23;      // K   [origin=predictive method=Tb/0.65]
+Pc          38.198;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2397;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          569.55;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52010.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0866776  1988.6018  -82.2621);
+    Trange        (200.0  589.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1312.8919 -0.96378204 0.00028240067);
+    Trange        (200.0  569.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5349382  0.00150662  0);
+    Trange        (200.0  569.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.004554;
+        B     3366.5474;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  569.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.063194819;
+    B     0;
+    Tc    876.23;
+    n     1.25977;
+    Tmin  200.0;
+    Tmax  569.5;
+}

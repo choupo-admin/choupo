@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: imidazole, 2-amino-1-methyl-  (C4H7N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        imidazole2Amino1Methyl;
+formula     C4H7N3;
+reviewStatus interim;
+InChIKey    NQCJWEXYVVFKBT-UHFFFAOYSA-N;
+MW          97.121;      // g/mol [origin=calculated method=formula-sum]
+Tc          1030.51;      // K   [origin=predictive method=Tb/0.65]
+Pc          70.657;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4394;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          669.83;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      73940.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5434681  2392.1178  -142.675);
+    Trange        (200.0  689.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7759789  0.00165147  0);
+    Trange        (200.0  669.8);
+}
+surfaceTension   // network, screening only
+{
+    A     0.098744508;
+    B     0;
+    Tc    1030.51;
+    n     1.77531;
+    Tmin  200.0;
+    Tmax  669.8;
+}

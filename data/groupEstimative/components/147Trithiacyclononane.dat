@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4,7-trithiacyclononane  (C6H12S3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        147Trithiacyclononane;
+formula     C6H12S3;
+reviewStatus interim;
+InChIKey    PQNPKQVPJAHPSB-UHFFFAOYSA-N;
+MW          180.342;      // g/mol [origin=calculated method=formula-sum]
+Tc          915.00;      // K   [origin=predictive method=Tb/0.65]
+Pc          58.795;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3868;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          594.75;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60810.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          354.20;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5661482  2316.0757  -86.8891);
+    Trange        (354.2  614.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1510.1832 -0.9492035 0.00023606269);
+    Trange        (354.2  594.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1017362  0.00172593  0);
+    Trange        (354.2  594.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.026129;
+        B     2866.6123;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  354.2;
+        Tmax  594.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.060268765;
+    B     0;
+    Tc    915.00;
+    n     0.772825;
+    Tmin  354.2;
+    Tmax  594.8;
+}

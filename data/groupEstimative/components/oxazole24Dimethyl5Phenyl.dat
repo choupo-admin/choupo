@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: oxazole, 2,4-dimethyl-5-phenyl-  (C11H11NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        oxazole24Dimethyl5Phenyl;
+formula     C11H11NO;
+reviewStatus interim;
+InChIKey    LGRBPONYKYJGGL-UHFFFAOYSA-N;
+MW          173.215;      // g/mol [origin=calculated method=formula-sum]
+Tc          877.01;      // K   [origin=predictive method=Tb/0.65]
+Pc          29.374;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1512;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          570.06;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48038.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8230387  1887.2114  -75.6784);
+    Trange        (200.0  590.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1426.1321 -1.1801073 0.00038099361);
+    Trange        (200.0  570.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2976835  0.00139839  0);
+    Trange        (200.0  570.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.576286;
+        B     2633.446;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  570.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.061360135;
+    B     0;
+    Tc    877.01;
+    n     1.13018;
+    Tmin  200.0;
+    Tmax  570.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-52.127713 1.0783116 -0.00079924287 2.3908225e-07);
+    Trange        (298.15  1000);
+}

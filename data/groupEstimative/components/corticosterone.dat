@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Corticosterone  (C21H30O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        corticosterone;
+formula     C21H30O4;
+reviewStatus interim;
+InChIKey    OMFXVFTZEKFJBZ-HJTSIMOOSA-N;
+MW          346.467;      // g/mol [origin=calculated method=formula-sum]
+Tc          795.60;      // K   [origin=predictive method=Tb/0.65]
+Pc          5.000;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.1000;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          517.14;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      18785.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (1.8470261  924.06446  -15.2868);
+    Trange        (200.0  537.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.8253149  -0.00071293  0);
+    Trange        (200.0  517.1);
+}
+surfaceTension   // network, screening only
+{
+    A     0.089690244;
+    B     0;
+    Tc    795.60;
+    n     1.60427;
+    Tmin  200.0;
+    Tmax  517.1;
+}

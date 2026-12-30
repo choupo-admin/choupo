@@ -1,25 +1,60 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-methylcyclopentadecanone  (C16H30O, CAS 541-91-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-methylcyclopentadecanone  (C16H30O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3Methylcyclopentadecanone;
 formula     C16H30O;
+reviewStatus interim;
 CAS         541-91-3;
 InChIKey    ALHUZKCOMYUFRB-UHFFFAOYSA-N;
 MW          238.415;      // g/mol [origin=calculated method=formula-sum]
-Tc          949.68;      // K   [origin=predictive method=joback]
-Pc          19.086;      // bar [origin=predictive method=joback]
-omega       0.4730;      // -   [origin=predictive method=lee-kesler]
-Tb          691.48;      // K   [origin=predictive method=joback]
-HvapTb      57434.0;      // J/mol [origin=predictive method=joback]
+Tc          920.29;      // K   [origin=predictive method=Tb/0.65]
+Pc          38.765;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2418;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          598.19;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55439.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0348376  2005.9829  -100.318);
+    Trange        (200.0  618.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1098.958 -0.64340477 0.00015531072);
+    Trange        (200.0  598.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.680784  0.00155808  0);
+    Trange        (200.0  598.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -14.165016;
+        B     3259.5972;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  598.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.051512331;
+    B     0;
+    Tc    920.29;
+    n     1.07541;
+    Tmin  200.0;
+    Tmax  598.2;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +62,15 @@ idealGasHeatCapacity
     coefficients  (-86.92 1.39122 -0.000266 -1.933e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 1; } { group CH2; count 12; } { group CH; count 1; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 1; } { group CH2_ring; count 13; } { group CH_ring; count 1; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "3-methylcyclopentadecan-1-one" "muscone" "cyclopentadecanone, 3-methyl-" "muskone" "methylexaltone" "moschus ketone" "3-methyl-1-cyclopentadecanone" "5-methyl-1-cyclopentadecanone" "3-methylcyclopentadecanone, dl-" "dl-muscone or 3-methylcyclopentadecanone" "3-methyl-cyclopentadecan-1-one" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -512390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     849.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-123200.0
 }
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 12; } { group CH; count 1; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 1; } { group CH2_ring; count 13; } { group CH_ring; count 1; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-methylcyclopentadecan-1-one" "muscone" "cyclopentadecanone, 3-methyl-" "muskone" "methylexaltone" "moschus ketone" "3-methyl-1-cyclopentadecanone" "5-methyl-1-cyclopentadecanone" "3-methylcyclopentadecanone, dl-" "dl-muscone or 3-methylcyclopentadecanone" "3-methyl-cyclopentadecan-1-one" );

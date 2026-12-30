@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 5-amino-2,4-dichloro-  (C5H4Cl2N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine5Amino24Dichloro;
+formula     C5H4Cl2N2;
+reviewStatus interim;
+InChIKey    FBGVTWONYOCYGA-UHFFFAOYSA-N;
+MW          163.001;      // g/mol [origin=calculated method=formula-sum]
+Tc          841.93;      // K   [origin=predictive method=Tb/0.65]
+Pc          45.956;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3048;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          547.25;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52139.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3448739  2070.4591  -70.0946);
+    Trange        (200.0  567.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1794.2407 -1.5647546 0.00053012496);
+    Trange        (200.0  547.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0431769  0.00142941  0);
+    Trange        (200.0  547.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.0818;
+        B     2591.5942;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  547.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7134494;
+        D     -0.00050238;
+        E     0;
+        Tmin  200.0;
+        Tmax  547.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.077670475;
+    B     0;
+    Tc    841.93;
+    n     1.10253;
+    Tmin  200.0;
+    Tmax  547.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (1.5533825 0.54367797 -0.00041483411 1.2198555e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   71182.5;      // J/mol ideal gas [network, indicative only]
+    s_298     355.577;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 71449.0; }
+}

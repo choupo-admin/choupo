@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (Hydroxymethyl)urea  (C2H6N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        hydroxymethylUrea;
+formula     C2H6N2O2;
+reviewStatus interim;
+InChIKey    VGGLHLAESQEWCR-UHFFFAOYSA-N;
+MW          90.082;      // g/mol [origin=calculated method=formula-sum]
+Tc          960.41;      // K   [origin=predictive method=Tb/0.65]
+Pc          93.139;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5317;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          624.27;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      73688.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8108979  2337.8203  -137.745);
+    Trange        (390.0  644.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.6944523  0.00182094  0);
+    Trange        (390.0  624.3);
+}
+surfaceTension   // network, screening only
+{
+    A     0.10089139;
+    B     0;
+    Tc    960.41;
+    n     1.33693;
+    Tmin  390.0;
+    Tmax  624.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (19.548006 0.25112925 -9.4148367e-05 -7.3959976e-09);
+    Trange        (298.15  1000);
+}

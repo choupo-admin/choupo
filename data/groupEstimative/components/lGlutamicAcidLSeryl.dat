@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: L-Glutamic acid, L-seryl-  (C8H14N2O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        lGlutamicAcidLSeryl;
+formula     C8H14N2O6;
+reviewStatus interim;
+InChIKey    LAFKUZYWNCHOHT-WHFBIAKZSA-N;
+MW          234.208;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2658.6951 -4.2442293 0.0022807618);
+    Trange        (200.0  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (45.81525 0.7954074 -0.00036358158 2.2225091e-08);
+    Trange        (298.15  1000);
+}

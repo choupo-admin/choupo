@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-(methylthio)propionic acid  (C4H8O2S, CAS 646-01-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-(Methylthio)propanoic acid  (C4H8O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3MethylthioPropionicAcid;
 formula     C4H8O2S;
+reviewStatus interim;
 CAS         646-01-5;
 InChIKey    CAOMCZAIALVUPA-UHFFFAOYSA-N;
 MW          120.166;      // g/mol [origin=calculated method=formula-sum]
-Tc          720.49;      // K   [origin=predictive method=joback]
-Pc          44.682;      // bar [origin=predictive method=joback]
-omega       0.6569;      // -   [origin=predictive method=lee-kesler]
-Tb          505.41;      // K   [origin=predictive method=joback]
-HvapTb      48479.0;      // J/mol [origin=predictive method=joback]
+Tc          795.71;      // K   [origin=predictive method=Tb/0.65]
+Pc          93.463;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5437;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          517.21;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59156.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.0544125  2206.6609  -80.1331);
+    Trange        (300.0  537.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1503.9104 -1.3299481 0.00044801351);
+    Trange        (300.0  517.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7474402  0.00209238  0);
+    Trange        (300.0  517.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.160164;
+        B     2131.5464;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  517.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4747746;
+        D     -0.00117912;
+        E     0;
+        Tmin  300.0;
+        Tmax  517.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.056696454;
+    B     0;
+    Tc    795.71;
+    n     0.954612;
+    Tmin  300.0;
+    Tmax  517.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (23.452 0.42901 -0.0002262 3.68e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (17.872203 0.44167575 -0.00023773643 4.0876623e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -426295.5;      // J/mol ideal gas [network, indicative only]
+    s_298     432.104;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 74197.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group COOH; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-methylsulfanylpropanoic acid" "3-methylthiopropionate" "4-thiapentanoic acid" "3-methylmercaptopropionic acid" "3-(methylsulfanyl)propanoic acid" "3-methylthiopropionic acid" "propanoic acid, 3-(methylthio)-" "propionic acid, 3-(methylthio)-" "3-(methylsulfanyl)propanoate" "4-thiapentanoate" "3-(methylthio)propionate" "3-methyl-thiopropionic acid" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -434290.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     426.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-327990.0
-}

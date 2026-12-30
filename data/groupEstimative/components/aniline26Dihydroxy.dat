@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aniline, 2,6-dihydroxy-  (C6H7NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        aniline26Dihydroxy;
+formula     C6H7NO2;
+reviewStatus interim;
+InChIKey    JEPCLNGRAIMPQV-UHFFFAOYSA-N;
+MW          125.127;      // g/mol [origin=calculated method=formula-sum]
+Tc          889.18;      // K   [origin=predictive method=Tb/0.65]
+Pc          82.047;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4946;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          577.97;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65139.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8007888  2257.3639  -107.2);
+    Trange        (200.0  598.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1796.8909 -1.9040134 0.00074527481);
+    Trange        (200.0  578.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0576689  0.00160055  0);
+    Trange        (200.0  578.0);
+}

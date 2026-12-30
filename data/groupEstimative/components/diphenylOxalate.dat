@@ -1,31 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: diphenyl oxalate  (C14H10O4, CAS 3155-16-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Diphenyl oxalate  (C14H10O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        diphenylOxalate;
 formula     C14H10O4;
+reviewStatus interim;
 CAS         3155-16-6;
 InChIKey    ULOZDEVJRTYKFE-UHFFFAOYSA-N;
-MW          242.23;      // g/mol [origin=calculated method=formula-sum]
-Tc          931.05;      // K   [origin=predictive method=joback]
-Pc          27.995;      // bar [origin=predictive method=joback]
-omega       0.7903;      // -   [origin=predictive method=lee-kesler]
-Tb          689.72;      // K   [origin=predictive method=joback]
-HvapTb      66124.0;      // J/mol [origin=predictive method=joback]
+MW          242.230;      // g/mol [origin=calculated method=formula-sum]
+Tc          928.75;      // K   [origin=predictive method=Tb/0.65]
+Pc          52.534;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3445;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          603.68;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60815.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          406.07;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3488438  2164.0313  -105.419);
+    Trange        (406.1  623.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5394418  0.00147093  0);
+    Trange        (406.1  603.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.529251;
+        B     2918.7393;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  406.1;
+        Tmax  603.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.048608;
+        D     0.0004107;
+        E     0;
+        Tmin  406.1;
+        Tmax  603.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.058052795;
+    B     0;
+    Tc    928.75;
+    n     0.88326;
+    Tmin  406.1;
+    Tmax  603.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-26.83 1.0664 -0.000611 9.22e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-36.171982 1.137583 -0.00086331625 2.6018149e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -493790.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     591.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-328920.0
 }
 groups
 {
@@ -33,9 +82,3 @@ groups
     joback ( { group dCH_ring; count 10; } { group dC_ring; count 2; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "diphenyl ethanedioate" "oxalic acid diphenyl ester" "ethanedioic acid, diphenyl ester" "oxalic acid, diphenyl ester" "cyalume" "diphenylethandioate" "oxalic acid diphenyl estee" "diphenyl ethanedioat" "ethanedioic acid, diphenyl ester (9ci)" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -493790.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     591.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-328920.0
-}

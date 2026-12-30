@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Tripentacontane  (C53H108)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tripentacontane;
+formula     C53H108;
+reviewStatus interim;
+InChIKey    QRDHNELNZUIDDZ-UHFFFAOYSA-N;
+MW          745.447;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  7.1715484  0.00100672  0);
+    Trange        (200.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.1688492;
+        D     -0.00166304;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-225.1404 5.8267192 -0.0035514901 8.6087176e-07);
+    Trange        (298.15  1000);
+}

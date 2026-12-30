@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: bromoacetone  (C3H5BrO, CAS 598-31-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-Bromo-2-propanone  (C3H5BrO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        bromoacetone;
 formula     C3H5BrO;
+reviewStatus interim;
 CAS         598-31-2;
 InChIKey    VQFAIAKCILWQPZ-UHFFFAOYSA-N;
 MW          136.976;      // g/mol [origin=calculated method=formula-sum]
-Tc          589.86;      // K   [origin=predictive method=joback]
-Pc          52.970;      // bar [origin=predictive method=joback]
-omega       0.4035;      // -   [origin=predictive method=lee-kesler]
-Tb          388.27;      // K   [origin=predictive method=joback]
-HvapTb      35453.0;      // J/mol [origin=predictive method=joback]
+Tc          615.43;      // K   [origin=predictive method=Tb/0.65]
+Pc          43.116;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2837;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          400.03;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      37378.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2902757  1504.5918  -48.8609);
+    Trange        (240.0  420.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2017.4652 -1.7052003 0.00058043995);
+    Trange        (240.0  400.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.776711  0.00087422  0);
+    Trange        (240.0  400.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.768021;
+        B     1173.9692;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  240.0;
+        Tmax  400.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6225354;
+        D     -0.00146373;
+        E     0;
+        Tmin  240.0;
+        Tmax  400.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.064891907;
+    B     0;
+    Tc    615.43;
+    n     0.891795;
+    Tmin  240.0;
+    Tmax  400.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (15.711 0.29902 -0.0001921 4.956e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (4.932178 0.35928943 -0.00025559198 7.4938011e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -199037.0;      // J/mol ideal gas [network, indicative only]
+    s_298     357.614;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 41516.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group Br; count 1; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-bromanylpropan-2-one" "martonite" "monobromoacetone" "acetonyl bromide" "1-bromopropan-2-one" "1-bromo-2-propanone" "2-propanone, 1-bromo-" "1-bromoacetone" "bromomethyl methyl ketone" "bromo-2-propanone" "acetyl methyl bromide" "b-stoff" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -191500.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     350.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-140220.0
-}

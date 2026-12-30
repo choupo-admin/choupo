@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Iopronic acid  (C15H18I3NO5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        iopronicAcid;
+formula     C15H18I3NO5;
+reviewStatus interim;
+InChIKey    YMFIJXDFAPHJIN-UHFFFAOYSA-N;
+MW          673.023;      // g/mol [origin=calculated method=formula-sum]

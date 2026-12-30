@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3,4-Tetrachloroanthraquinone  (C14H4Cl4O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1234Tetrachloroanthraquinone;
+formula     C14H4Cl4O2;
+reviewStatus interim;
+InChIKey    FEXPLBGUHRVUIU-UHFFFAOYSA-N;
+MW          345.984;      // g/mol [origin=calculated method=formula-sum]
+surfaceTension   // network, screening only
+{
+    A     0.085737722;
+    B     0;
+    Tc    1153.85;
+    n     2.45153;
+    Tmin  470.0;
+    Tmax  550.0;
+}

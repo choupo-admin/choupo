@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1H-Naphtho[2,3-d]imidazole-2(3H)-thione, 5,6,7,8-tetrahydro-3-methyl-  (C12H14N2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1HNaphtho23DImidazole23HThione5678Tetrahydro3Methyl;
+formula     C12H14N2S;
+reviewStatus interim;
+InChIKey    PFINJAXCPFKIBL-UHFFFAOYSA-N;
+MW          218.318;      // g/mol [origin=calculated method=formula-sum]
+Tc          1148.74;      // K   [origin=predictive method=Tb/0.65]
+Pc          20.278;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0239;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          746.68;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56156.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.3873735  2173.5764  -103.924);
+    Trange        (200.0  766.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5345582  0.00120726  0);
+    Trange        (200.0  746.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.403154;
+        B     3750.6494;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  746.7;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-48.70908 1.231192 -0.00086228814 2.3822877e-07);
+    Trange        (298.15  1000);
+}

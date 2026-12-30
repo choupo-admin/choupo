@@ -1,0 +1,21 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(p-terphenyl-4-yl)-5-phenyloxazole  (C27H19NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2PTerphenyl4Yl5Phenyloxazole;
+formula     C27H19NO;
+reviewStatus interim;
+InChIKey    LABDHYHFLKQCAB-UHFFFAOYSA-N;
+MW          373.455;      // g/mol [origin=calculated method=formula-sum]
+Tm          485.20;      // K   [origin=measured]
+surfaceTension   // network, screening only
+{
+    A     0.084641061;
+    B     0;
+    Tc    1153.85;
+    n     2.50103;
+    Tmin  485.2;
+    Tmax  550.0;
+}

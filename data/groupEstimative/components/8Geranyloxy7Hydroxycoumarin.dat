@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 8-geranyloxy-7-hydroxycoumarin  (C19H22O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        8Geranyloxy7Hydroxycoumarin;
+formula     C19H22O4;
+reviewStatus interim;
+InChIKey    DHSIDRKPBYDKHG-SDNWHVSQSA-N;
+MW          314.381;      // g/mol [origin=calculated method=formula-sum]
+Tc          1117.65;      // K   [origin=predictive method=Tb/0.65]
+Pc          51.288;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3310;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          726.47;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      74073.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          378.77;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2064568  2407.0106  -153.477);
+    Trange        (378.8  746.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1467.7791 -1.2631429 0.00038910271);
+    Trange        (378.8  726.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.1227279  0.00083097  0);
+    Trange        (378.8  726.5);
+}
+surfaceTension   // network, screening only
+{
+    A     0.059654212;
+    B     0;
+    Tc    1117.65;
+    n     1.73573;
+    Tmin  378.8;
+    Tmax  726.5;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -332819.0;      // J/mol ideal gas [network, indicative only]
+    s_298     777.290;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 134129.0; }
+}

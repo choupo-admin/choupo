@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-(4-methylbenzoyl)-1,2,2-trimethylcyclopentanecarboxylic acid  (C17H22O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        34Methylbenzoyl122TrimethylcyclopentanecarboxylicAcid;
+formula     C17H22O3;
+reviewStatus interim;
+InChIKey    IWGBCZHTRNKENB-UHFFFAOYSA-N;
+MW          274.360;      // g/mol [origin=calculated method=formula-sum]
+Tc          1049.57;      // K   [origin=predictive method=Tb/0.65]
+Pc          48.930;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3169;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          682.22;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68285.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          468.20;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1957645  2290.8932  -135.471);
+    Trange        (468.2  702.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.9221044  0.00078167  0);
+    Trange        (468.2  682.2);
+}
+surfaceTension   // network, screening only
+{
+    A     0.043539819;
+    B     0;
+    Tc    1049.57;
+    n     1.09656;
+    Tmin  468.2;
+    Tmax  682.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-54.128336 1.5894411 -0.0010798174 2.9502213e-07);
+    Trange        (298.15  1000);
+}

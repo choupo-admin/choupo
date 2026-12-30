@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-Methyl-N'-phenylthiourea  (C8H10N2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nMethylNPhenylthiourea;
+formula     C8H10N2S;
+reviewStatus interim;
+InChIKey    IGEQFPWPMCIYDF-UHFFFAOYSA-N;
+MW          166.242;      // g/mol [origin=calculated method=formula-sum]
+Tc          912.98;      // K   [origin=predictive method=Tb/0.65]
+Pc          60.108;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3900;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          593.44;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61884.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4901132  2190.9512  -104.868);
+    Trange        (390.0  613.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1540.5931 -1.3559302 0.00043714683);
+    Trange        (390.0  593.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1854667  0.00151453  0);
+    Trange        (390.0  593.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.618713;
+        B     2822.5911;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  390.0;
+        Tmax  593.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7590902;
+        D     -0.00030489;
+        E     0;
+        Tmin  390.0;
+        Tmax  593.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.059764221;
+    B     0;
+    Tc    912.98;
+    n     0.904292;
+    Tmin  390.0;
+    Tmax  593.4;
+}

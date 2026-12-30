@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: triisovalerin  (C18H32O6, CAS 620-63-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Glycerol tri(3-methylbutanoate)  (C18H32O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        triisovalerin;
 formula     C18H32O6;
+reviewStatus interim;
 CAS         620-63-3;
 InChIKey    HZGMZSCMYSGJTL-UHFFFAOYSA-N;
 MW          344.448;      // g/mol [origin=calculated method=formula-sum]
-Tc          970.64;      // K   [origin=predictive method=joback]
-Pc          11.899;      // bar [origin=predictive method=joback]
-omega       0.9984;      // -   [origin=predictive method=lee-kesler]
-Tb          784.34;      // K   [origin=predictive method=joback]
-HvapTb      76331.0;      // J/mol [origin=predictive method=joback]
+Tc          940.22;      // K   [origin=predictive method=Tb/0.65]
+Pc          71.679;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4457;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          611.14;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67380.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5895645  2229.7518  -124.703);
+    Trange        (200.0  631.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1343.3406 -1.1661392 0.00038694571);
+    Trange        (200.0  611.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.0862247  0.00121531  0);
+    Trange        (200.0  611.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -14.466357;
+        B     3133.6719;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  611.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.7753174;
+        D     -0.00059298;
+        E     0;
+        Tmin  200.0;
+        Tmax  611.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.053869623;
+    B     0;
+    Tc    940.22;
+    n     1.49335;
+    Tmin  200.0;
+    Tmax  611.1;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +75,15 @@ idealGasHeatCapacity
     coefficients  (56.025 1.57312 -0.0006844 2.97e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 6; } { group CH2; count 2; } { group CH; count 4; } { group CH2COO; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 6; } { group CH2; count 5; } { group CH; count 4; } { group COO; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "2,3-bis(3-methylbutanoyloxy)propyl 3-methylbutanoate" "glycerol triisovalerate" "glycerol triisopentanoate" "propane-1,2,3-triyl tris(3-methylbutanoate)" "butanoic acid, 3-methyl-, 1,2,3-propanetriyl ester" "1,2,3-propanetriyl 3-methylbutanoate" "butanoic acid, 3-methyl-, 1,1',1''-(1,2,3-propanetriyl) ester" "isovalerin, tri" "isovalerin, tri (6ci)" "isovaleric acid,2,3-propanetriyl ester" "isovaleric acid, 1,2,3-propanetriyl ester" "isovaleric acid, 1,2,3-propanetriyl ester (8ci)" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -1387810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     972.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-840190.0
 }
+groups
+{
+    unifac ( { group CH3; count 6; } { group CH2; count 2; } { group CH; count 4; } { group CH2COO; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 6; } { group CH2; count 5; } { group CH; count 4; } { group COO; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,3-bis(3-methylbutanoyloxy)propyl 3-methylbutanoate" "glycerol triisovalerate" "glycerol triisopentanoate" "propane-1,2,3-triyl tris(3-methylbutanoate)" "butanoic acid, 3-methyl-, 1,2,3-propanetriyl ester" "1,2,3-propanetriyl 3-methylbutanoate" "butanoic acid, 3-methyl-, 1,1',1''-(1,2,3-propanetriyl) ester" "isovalerin, tri" "isovalerin, tri (6ci)" "isovaleric acid,2,3-propanetriyl ester" "isovaleric acid, 1,2,3-propanetriyl ester" "isovaleric acid, 1,2,3-propanetriyl ester (8ci)" );

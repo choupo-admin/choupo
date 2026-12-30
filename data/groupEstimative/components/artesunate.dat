@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: artesunate  (C19H28O8)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        artesunate;
+formula     C19H28O8;
+reviewStatus interim;
+InChIKey    FIHJKUPKCHIPAT-AHIGJZGOSA-N;
+MW          384.425;      // g/mol [origin=calculated method=formula-sum]
+Tc          1003.49;      // K   [origin=predictive method=Tb/0.65]
+Pc          18.679;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.0051;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          652.27;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47923.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          412.81;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.2715607  1812.7833  -97.1942);
+    Trange        (412.8  672.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.4541762  0.00034406  0);
+    Trange        (412.8  652.3);
+}

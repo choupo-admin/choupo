@@ -1,31 +1,44 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,5-pyridinedicarboxylic acid  (C7H5NO4, CAS 100-26-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,5-pyridinedicarboxylic acid  (C7H5NO4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        25PyridinedicarboxylicAcid;
 formula     C7H5NO4;
+reviewStatus interim;
 CAS         100-26-5;
 InChIKey    LVPMIMZXDYBCDF-UHFFFAOYSA-N;
-MW          167.12;      // g/mol [origin=calculated method=formula-sum]
-Tc          984.35;      // K   [origin=predictive method=joback]
-Pc          51.387;      // bar [origin=predictive method=joback]
-omega       1.2139;      // -   [origin=predictive method=lee-kesler]
-Tb          736.14;      // K   [origin=predictive method=joback]
-HvapTb      74652.0;      // J/mol [origin=predictive method=joback]
+MW          167.120;      // g/mol [origin=calculated method=formula-sum]
+Tc          1069.16;      // K   [origin=predictive method=Tb/0.65]
+Pc          83.508;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4902;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          694.95;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      81169.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.6032283  2407.764  -171.243);
+    Trange        (520.0  715.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2027.9249 -2.2501157 0.00081801748);
+    Trange        (520.0  695.0);
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-3.82 0.66576 -0.00047562 1.305e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (12.196578 0.63418276 -0.00043173904 1.0559309e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -630500.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     435.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-499930.0
 }
 groups
 {
@@ -33,9 +46,3 @@ groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 2; } { group COOH; count 2; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "pyridine-2,5-dicarboxylic acid" "isocinchomeronic acid" "2,5-pyridinedicarboxylicacid" "pyridine carboxylate, 6b" "pyridine 2,5-dicarboxylate" "pyridinedicarboxylic acid-(2,5)" "l105" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -630500.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     435.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-499930.0
-}

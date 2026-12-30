@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2-(1,4-dimethylpentyl)amino-4,6-dimethyl-  (C13H23N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine214DimethylpentylAmino46Dimethyl;
+formula     C13H23N3;
+reviewStatus interim;
+InChIKey    VXUCIIDWTFPYJS-UHFFFAOYSA-N;
+MW          221.348;      // g/mol [origin=calculated method=formula-sum]
+Tc          970.23;      // K   [origin=predictive method=Tb/0.65]
+Pc          54.187;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3537;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          630.65;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64307.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3541652  2238.8901  -115.776);
+    Trange        (200.0  650.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1293.245 -1.2168357 0.00042785894);
+    Trange        (200.0  630.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7137798  0.00127845  0);
+    Trange        (200.0  630.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.611725;
+        B     3924.9631;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  630.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.058441372;
+    B     0;
+    Tc    970.23;
+    n     1.65231;
+    Tmin  200.0;
+    Tmax  630.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-48.652979 1.3579379 -0.00084862837 2.0345517e-07);
+    Trange        (298.15  1000);
+}

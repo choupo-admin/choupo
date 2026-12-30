@@ -1,0 +1,46 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-bis(diphenylphosphino)butane  (C28H28P2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        14BisDiphenylphosphinoButane;
+formula     C28H28P2;
+reviewStatus interim;
+InChIKey    BCJVBDBJSMFBRW-UHFFFAOYSA-N;
+MW          426.480;      // g/mol [origin=calculated method=formula-sum]
+Tm          405.90;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1432.0567 -1.2505339 0.00040342988);
+    Trange        (405.9  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.3530604  0.00079129  0);
+    Trange        (405.9  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.257795;
+        B     4178.6587;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  405.9;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.071719325;
+    B     0;
+    Tc    1153.85;
+    n     2.41686;
+    Tmin  405.9;
+    Tmax  550.0;
+}

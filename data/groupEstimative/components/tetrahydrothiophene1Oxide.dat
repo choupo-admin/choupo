@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetrahydrothiophene 1-oxide  (C4H8OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tetrahydrothiophene1Oxide;
+formula     C4H8OS;
+reviewStatus interim;
+InChIKey    ISXOBTBCNRIIQO-UHFFFAOYSA-N;
+MW          104.167;      // g/mol [origin=calculated method=formula-sum]
+Tc          771.56;      // K   [origin=predictive method=Tb/0.65]
+Pc          52.221;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3507;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          501.51;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49015.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5453168  2024.4941  -55.5491);
+    Trange        (200.0  521.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1439.9115 -0.74806353 0.00016626068);
+    Trange        (200.0  501.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.6297823  0.00188549  0);
+    Trange        (200.0  501.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.658977;
+        B     2457.8279;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  501.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.04946233;
+    B     0;
+    Tc    771.56;
+    n     0.152986;
+    Tmin  200.0;
+    Tmax  501.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (2.8719668 0.36194899 -0.00021657336 4.9008038e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -161726.0;      // J/mol ideal gas [network, indicative only]
+    s_298     326.154;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 62374.0; }
+}

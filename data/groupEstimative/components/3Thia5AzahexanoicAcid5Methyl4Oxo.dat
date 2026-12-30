@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Thia-5-azahexanoic acid, 5-methyl-4-oxo-  (C5H9NO3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Thia5AzahexanoicAcid5Methyl4Oxo;
+formula     C5H9NO3S;
+reviewStatus interim;
+InChIKey    JWRWATGQSNLQAP-UHFFFAOYSA-N;
+MW          163.191;      // g/mol [origin=calculated method=formula-sum]
+Tc          899.81;      // K   [origin=predictive method=Tb/0.65]
+Pc          50.318;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3313;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          584.88;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57972.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3362705  2118.5678  -95.6624);
+    Trange        (200.0  604.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1719.3712 -1.6919214 0.00062401916);
+    Trange        (200.0  584.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0344092  0.00189269  0);
+    Trange        (200.0  584.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.209035;
+        B     2810.5298;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  584.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.3974596;
+        D     -0.00116902;
+        E     0;
+        Tmin  200.0;
+        Tmax  584.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.075151111;
+    B     0;
+    Tc    899.81;
+    n     1.35564;
+    Tmin  200.0;
+    Tmax  584.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (32.452314 0.5376035 -0.00026149047 2.5995929e-08);
+    Trange        (298.15  1000);
+}

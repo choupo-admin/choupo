@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: xanthohumol  (C21H22O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        xanthohumol;
+formula     C21H22O5;
+reviewStatus interim;
+InChIKey    ORXQGKIUCDPEAJ-YRNVUSSQSA-N;
+MW          354.402;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (2031.2155 -2.6508199 0.0011378857);
+    Trange        (470.0  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.11745156;
+    B     0;
+    Tc    1153.85;
+    n     3.20373;
+    Tmin  470.0;
+    Tmax  550.0;
+}

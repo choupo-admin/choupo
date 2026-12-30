@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N, N -diethyl ethanesulfonamide  (C6H15NO2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nNDiethylEthanesulfonamide;
+formula     C6H15NO2S;
+reviewStatus interim;
+InChIKey    PJKYCCUNKLHUMZ-UHFFFAOYSA-N;
+MW          165.251;      // g/mol [origin=calculated method=formula-sum]
+Tc          812.16;      // K   [origin=predictive method=Tb/0.65]
+Pc          57.120;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3785;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          527.90;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53305.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5726014  2087.5081  -70.8066);
+    Trange        (200.0  547.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1414.8711 -1.2148731 0.00040862419);
+    Trange        (200.0  527.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2087451  0.00146986  0);
+    Trange        (200.0  527.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.037535;
+        B     2263.3469;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  527.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.542959;
+        D     -0.00121335;
+        E     0;
+        Tmin  200.0;
+        Tmax  527.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.064557687;
+    B     0;
+    Tc    812.16;
+    n     1.38709;
+    Tmin  200.0;
+    Tmax  527.9;
+}

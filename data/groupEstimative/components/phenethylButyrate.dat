@@ -1,31 +1,87 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: phenethyl butyrate  (C12H16O2, CAS 103-52-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: phenethyl butyrate  (C12H16O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        phenethylButyrate;
 formula     C12H16O2;
+reviewStatus interim;
 CAS         103-52-6;
 InChIKey    WFNDDSQUKATKNX-UHFFFAOYSA-N;
 MW          192.258;      // g/mol [origin=calculated method=formula-sum]
-Tc          762.65;      // K   [origin=predictive method=joback]
-Pc          24.171;      // bar [origin=predictive method=joback]
-omega       0.6373;      // -   [origin=predictive method=lee-kesler]
-Tb          559.06;      // K   [origin=predictive method=joback]
-HvapTb      51989.0;      // J/mol [origin=predictive method=joback]
+Tc          821.38;      // K   [origin=predictive method=Tb/0.65]
+Pc          62.472;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4066;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          533.90;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55573.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          307.60;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.6120818  2083.6313  -81.5626);
+    Trange        (307.6  553.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1297.9414 -1.1214229 0.00036861323);
+    Trange        (307.6  533.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4354947  0.00129176  0);
+    Trange        (307.6  533.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.161003;
+        B     1900.7449;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  307.6;
+        Tmax  533.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6957472;
+        D     -0.00092759;
+        E     0;
+        Tmin  307.6;
+        Tmax  533.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.054220029;
+    B     0;
+    Tc    821.38;
+    n     1.19505;
+    Tmin  307.6;
+    Tmax  533.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-16.516 1.01012 -0.0005656 1e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-40.534004 1.1267348 -0.00077315031 2.1525378e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -361924.0;      // J/mol ideal gas [network, indicative only]
+    s_298     572.610;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 69700.0; }
 }
 groups
 {
@@ -33,9 +89,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 4; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-phenylethyl butanoate" "butanoic acid, 2-phenylethyl ester" "phenethyl butanoate" "phenylethyl butyrate" "benzylcarbinyl butyrate" "2-phenylethyl butyrate" "2-phenethyl butanoate" "butyric acid, phenethyl ester" "beta-phenethyl n-butanoate" ".beta.-phenylethyl butyrate" "phenethyl butyrate (natural)" "beta-phenylethyl butyrate" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -371760.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     568.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-147800.0
-}

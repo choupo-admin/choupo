@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aspartic acid, hydroxy-  (C4H7NO5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        asparticAcidHydroxy;
+formula     C4H7NO5;
+reviewStatus interim;
+InChIKey    YDBVAWZTOAZPTJ-REOHCLBHSA-N;
+MW          149.102;      // g/mol [origin=calculated method=formula-sum]
+Tc          1038.60;      // K   [origin=predictive method=Tb/0.65]
+Pc          98.923;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5454;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          675.09;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      82343.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.7422069  2377.155  -173.211);
+    Trange        (200.0  695.1);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (46.671386 0.3623076 -0.00013193263 -1.4656673e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -874626.0;      // J/mol ideal gas [network, indicative only]
+    s_298     470.064;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 120763.0; }
+}

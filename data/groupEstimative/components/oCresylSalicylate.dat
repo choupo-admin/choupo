@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: o-Cresyl salicylate  (C14H12O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        oCresylSalicylate;
+formula     C14H12O3;
+reviewStatus interim;
+InChIKey    KITKATPLNVHGFC-UHFFFAOYSA-N;
+MW          228.247;      // g/mol [origin=calculated method=formula-sum]
+Tc          907.16;      // K   [origin=predictive method=Tb/0.65]
+Pc          56.594;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3714;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          589.65;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60190.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4683351  2202.3947  -96.1323);
+    Trange        (310.0  609.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1486.2674 -1.1080552 0.000319436);
+    Trange        (310.0  589.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4947933  0.00135069  0);
+    Trange        (310.0  589.7);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.0145256;
+        D     0.00019683;
+        E     0;
+        Tmin  310.0;
+        Tmax  589.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.056093826;
+    B     0;
+    Tc    907.16;
+    n     0.869266;
+    Tmin  310.0;
+    Tmax  589.7;
+}

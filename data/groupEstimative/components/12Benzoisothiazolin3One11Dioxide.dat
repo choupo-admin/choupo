@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-benzoisothiazolin-3-one 1,1-dioxide  (C7H5NO3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        12Benzoisothiazolin3One11Dioxide;
+formula     C7H5NO3S;
+reviewStatus interim;
+InChIKey    CVHZOJJKTDOEJC-UHFFFAOYSA-N;
+MW          183.181;      // g/mol [origin=calculated method=formula-sum]
+Tc          1137.18;      // K   [origin=predictive method=Tb/0.65]
+Pc          24.779;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0895;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          739.17;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60059.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          500.70;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.5431042  2179.2986  -123.092);
+    Trange        (500.7  759.2);
+}

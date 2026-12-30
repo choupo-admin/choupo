@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinoline, 4-amino-8-hydroxy-  (C9H8N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinoline4Amino8Hydroxy;
+formula     C9H8N2O;
+reviewStatus interim;
+InChIKey    BSAWDWUYBRFYFY-UHFFFAOYSA-N;
+MW          160.176;      // g/mol [origin=calculated method=formula-sum]
+Tc          1010.48;      // K   [origin=predictive method=Tb/0.65]
+Pc          48.899;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3187;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          656.81;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65272.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2394719  2268.08  -121.1);
+    Trange        (200.0  676.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2972917  0.00137711  0);
+    Trange        (200.0  656.8);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-37.233979 0.88437139 -0.0006517408 1.8828101e-07);
+    Trange        (298.15  1000);
+}

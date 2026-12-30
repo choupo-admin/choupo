@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trifluoroacetic acid, 1-(chlorodifluoromethyl)-2,2,2-trifluoroethyl ester  (C5HClF8O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        trifluoroaceticAcid1Chlorodifluoromethyl222TrifluoroethylEst;
+formula     C5HClF8O2;
+reviewStatus interim;
+InChIKey    HRNZYVIYHBQYLB-UHFFFAOYSA-N;
+MW          280.495;      // g/mol [origin=calculated method=formula-sum]
+Tc          542.13;      // K   [origin=predictive method=Tb/0.65]
+Pc          39.918;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2497;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          352.39;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      33177.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0193754  1154.3145  -64.7896);
+    Trange        (200.0  372.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2794.0871 -4.651984 0.0027958607);
+    Trange        (200.0  352.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.227846  0.00165903  0);
+    Trange        (200.0  352.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.46144;
+        B     1350.6787;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  352.4;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (27.910525 0.88463834 -0.00089600974 3.3093374e-07);
+    Trange        (298.15  1000);
+}

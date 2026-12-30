@@ -1,31 +1,74 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,15-pentadecanediol  (C15H32O2, CAS 14722-40-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,15-pentadecanediol  (C15H32O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        115Pentadecanediol;
 formula     C15H32O2;
+reviewStatus interim;
 CAS         14722-40-8;
 InChIKey    ZBPYFGWSQQFVCJ-UHFFFAOYSA-N;
 MW          244.419;      // g/mol [origin=calculated method=formula-sum]
-Tc          893.07;      // K   [origin=predictive method=joback]
-Pc          16.338;      // bar [origin=predictive method=joback]
-omega       1.3707;      // -   [origin=predictive method=lee-kesler]
-Tb          727.16;      // K   [origin=predictive method=joback]
-HvapTb      82342.0;      // J/mol [origin=predictive method=joback]
+Tc          950.29;      // K   [origin=predictive method=Tb/0.65]
+Pc          63.969;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3974;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          617.69;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68396.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          361.30;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2722056  1943.9973  -162.047);
+    Trange        (361.3  637.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1200.9671 -1.0264564 0.00032372481);
+    Trange        (361.3  617.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8781619  0.00166434  0);
+    Trange        (361.3  617.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.49592;
+        B     4823.8589;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  361.3;
+        Tmax  617.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.059898027;
+    B     0;
+    Tc    950.29;
+    n     1.56192;
+    Tmin  361.3;
+    Tmax  617.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-0.165 1.4968 -0.000853 1.869e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-42.752904 1.6737898 -0.00098660122 2.2479359e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -649105.0;      // J/mol ideal gas [network, indicative only]
+    s_298     834.393;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 139100.0; }
 }
 groups
 {
@@ -33,9 +76,3 @@ groups
     joback ( { group CH2; count 15; } { group OH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "pentadecane-1,15-diol" "pentadeca methylene glycol" "1,15-dihydroxypentadecane;a,w-pentadecanediol;" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -657390.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     842.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-198220.0
-}

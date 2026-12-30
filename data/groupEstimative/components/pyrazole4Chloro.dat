@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrazole, 4-chloro-  (C3H3ClN2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazole4Chloro;
+formula     C3H3ClN2;
+reviewStatus interim;
+InChIKey    BADSZRMNXWLUKO-UHFFFAOYSA-N;
+MW          102.521;      // g/mol [origin=calculated method=formula-sum]
+Tc          763.66;      // K   [origin=predictive method=Tb/0.65]
+Pc          50.740;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3391;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          496.38;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48457.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4668581  1937.3406  -62.1094);
+    Trange        (200.0  516.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1699.4577 -1.7553313 0.00069049122);
+    Trange        (200.0  496.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.6696514  0.0015123  0);
+    Trange        (200.0  496.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.241913;
+        B     2066.2646;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  496.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.073272662;
+    B     0;
+    Tc    763.66;
+    n     0.931792;
+    Tmin  200.0;
+    Tmax  496.4;
+}

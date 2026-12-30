@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2-amino-5-(p-tolyl)-  (C11H11N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine2Amino5PTolyl;
+formula     C11H11N3;
+reviewStatus interim;
+InChIKey    MROOHWCFDJDKDP-UHFFFAOYSA-N;
+MW          185.230;      // g/mol [origin=calculated method=formula-sum]
+Tc          1121.67;      // K   [origin=predictive method=Tb/0.65]
+Pc          37.840;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2302;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          729.09;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67988.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9309969  2306.3189  -141.533);
+    Trange        (200.0  749.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4715348  0.00116661  0);
+    Trange        (200.0  729.1);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-49.960664 1.004807 -0.00072874784 2.075704e-07);
+    Trange        (298.15  1000);
+}

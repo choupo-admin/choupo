@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Methyl benzene-sulfonate  (C7H8O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methylBenzeneSulfonate;
+formula     C7H8O3S;
+reviewStatus interim;
+InChIKey    CZXGXYBOQYQXQD-UHFFFAOYSA-N;
+MW          172.198;      // g/mol [origin=calculated method=formula-sum]
+Tc          849.18;      // K   [origin=predictive method=Tb/0.65]
+Pc          55.234;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3662;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          551.97;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55412.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5160966  2141.3903  -77.1962);
+    Trange        (280.0  572.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1690.1483 -1.5339127 0.00052518532);
+    Trange        (280.0  552.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0689851  0.00157993  0);
+    Trange        (280.0  552.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.635374;
+        B     2244.3567;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  552.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7839742;
+        D     -0.00046009;
+        E     0;
+        Tmin  280.0;
+        Tmax  552.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.06849352;
+    B     0;
+    Tc    849.18;
+    n     1.09814;
+    Tmin  280.0;
+    Tmax  552.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (11.044345 0.61997706 -0.00039878319 9.5032386e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -347039.5;      // J/mol ideal gas [network, indicative only]
+    s_298     413.916;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 74092.0; }
+}

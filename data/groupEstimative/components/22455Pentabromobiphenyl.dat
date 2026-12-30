@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2ʹ,4,5,5ʹ-Pentabromobiphenyl  (C12H5Br5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        22455Pentabromobiphenyl;
+formula     C12H5Br5;
+reviewStatus interim;
+InChIKey    OELBLPCWLAWABI-UHFFFAOYSA-N;
+MW          548.692;      // g/mol [origin=calculated method=formula-sum]
+Tc          1093.63;      // K   [origin=predictive method=Tb/0.65]
+Pc          40.675;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2592;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          710.86;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66505.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.111464  2452.1286  -113.614);
+    Trange        (200.0  730.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.265201;
+        B     3038.396;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  710.9;
+    }
+}

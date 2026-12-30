@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: sorafenib  (C21H16ClF3N4O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        sorafenib;
+formula     C21H16ClF3N4O3;
+reviewStatus interim;
+InChIKey    MLDQJTXFUGDVEO-UHFFFAOYSA-N;
+MW          464.828;      // g/mol [origin=calculated method=formula-sum]
+Tm          479.99;      // K   [origin=measured]

@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Camphoranilic acid  (C16H21NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        camphoranilicAcid;
+formula     C16H21NO3;
+reviewStatus interim;
+InChIKey    OUERZMHYXITZFA-UHFFFAOYSA-N;
+MW          275.348;      // g/mol [origin=calculated method=formula-sum]
+Tc          1093.69;      // K   [origin=predictive method=Tb/0.65]
+Pc          64.782;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4066;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          710.90;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      77711.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3812869  2383.6753  -166.129);
+    Trange        (480.0  730.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.0961065  0.0003929  0);
+    Trange        (480.0  710.9);
+}
+surfaceTension   // network, screening only
+{
+    A     0.049881246;
+    B     0;
+    Tc    1093.69;
+    n     1.33158;
+    Tmin  480.0;
+    Tmax  710.9;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -582514.0;      // J/mol ideal gas [network, indicative only]
+    s_298     663.813;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 144215.0; }
+}

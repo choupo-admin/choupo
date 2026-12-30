@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: fluorocyclopentane  (C5H9F)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        fluorocyclopentane;
+formula     C5H9F;
+reviewStatus interim;
+InChIKey    YHYNFMGKZFOMAG-UHFFFAOYSA-N;
+MW          88.125;      // g/mol [origin=calculated method=formula-sum]
+Tc          530.85;      // K   [origin=predictive method=Tb/0.65]
+Pc          39.371;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2507;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          345.05;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      31685.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1388142  1228.9101  -47.7195);
+    Trange        (200.0  365.1);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1299.3614 -1.5125124 0.0006884685);
+    Trange        (200.0  345.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.3730428  0.00207451  0);
+    Trange        (200.0  345.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.125384;
+        B     1067.8916;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  345.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.417511;
+        D     -0.0026141;
+        E     0;
+        Tmin  200.0;
+        Tmax  345.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.11276425;
+    B     0;
+    Tc    530.85;
+    n     1.90851;
+    Tmin  200.0;
+    Tmax  345.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-20.830875 0.45753801 -0.0003301736 1.0029508e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -286723.0;      // J/mol ideal gas [network, indicative only]
+    s_298     323.479;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 31791.0; }
+}

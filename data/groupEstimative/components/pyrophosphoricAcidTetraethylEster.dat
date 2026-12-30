@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrophosphoric acid, tetraethyl ester  (C8H20O7P2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrophosphoricAcidTetraethylEster;
+formula     C8H20O7P2;
+reviewStatus interim;
+InChIKey    IDCBOTIENDVCBQ-UHFFFAOYSA-N;
+MW          290.189;      // g/mol [origin=calculated method=formula-sum]
+Tc          1002.97;      // K   [origin=predictive method=Tb/0.65]
+Pc          61.680;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3965;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          651.93;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68944.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.4659734  2347.8814  -125.533);
+    Trange        (200.0  671.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1573.3526 -1.5504439 0.0005616899);
+    Trange        (200.0  651.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8476986  0.00118128  0);
+    Trange        (200.0  651.9);
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.06248643;
+    B     0;
+    Tc    1002.97;
+    n     1.78942;
+    Tmin  200.0;
+    Tmax  651.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (76.668531 0.7126578 -0.00018724909 -6.149448e-08);
+    Trange        (298.15  1000);
+}

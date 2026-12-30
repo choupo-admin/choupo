@@ -1,0 +1,72 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 20-methylnonatriacontane  (C40H82)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        20Methylnonatriacontane;
+formula     C40H82;
+reviewStatus interim;
+InChIKey    SJDWTCNGKFILFW-UHFFFAOYSA-N;
+MW          563.096;      // g/mol [origin=calculated method=formula-sum]
+Tm          331.40;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1078.2102 -0.999464 0.00034373288);
+    Trange        (331.4  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.8161116  0.00106211  0);
+    Trange        (331.4  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.40488;
+        B     2657.1194;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  331.4;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4060656;
+        D     -0.00128232;
+        E     0;
+        Tmin  331.4;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.089952325;
+    B     0;
+    Tc    1153.85;
+    n     3.68245;
+    Tmin  331.4;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-171.00643 4.4162617 -0.0026961294 6.5599372e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -870661.5;      // J/mol ideal gas [network, indicative only]
+    s_298     1704.553;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 198174.0; }
+}

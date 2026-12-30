@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Acetyl dihydrogen phosphate  (C2H5O5P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        acetylDihydrogenPhosphate;
+formula     C2H5O5P;
+reviewStatus interim;
+InChIKey    LIPOUNRJVLNBCD-UHFFFAOYSA-N;
+MW          140.031;      // g/mol [origin=calculated method=formula-sum]
+Tc          864.21;      // K   [origin=predictive method=Tb/0.65]
+Pc          68.620;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4355;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          561.73;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60394.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6454348  2153.277  -97.6371);
+    Trange        (200.0  581.7);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (55.863357 0.09797683 5.6472928e-05 -6.5550096e-08);
+    Trange        (298.15  1000);
+}

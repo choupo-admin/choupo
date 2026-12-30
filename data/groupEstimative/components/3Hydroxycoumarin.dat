@@ -1,0 +1,43 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-hydroxycoumarin  (C9H6O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Hydroxycoumarin;
+formula     C9H6O3;
+reviewStatus interim;
+InChIKey    MJKVTPMWOKAVMS-UHFFFAOYSA-N;
+MW          162.144;      // g/mol [origin=calculated method=formula-sum]
+Tc          874.73;      // K   [origin=predictive method=Tb/0.65]
+Pc          61.174;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3976;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          568.57;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59240.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          425.61;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5453077  2152.9776  -94.3057);
+    Trange        (425.6  588.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.088061  0.00157193  0);
+    Trange        (425.6  568.6);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-21.148825 0.7457876 -0.00057831655 1.7808131e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -202464.0;      // J/mol ideal gas [network, indicative only]
+    s_298     368.609;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 78605.0; }
+}

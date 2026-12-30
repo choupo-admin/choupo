@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N-dimethylurea  (C3H8N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nNDimethylurea;
+formula     C3H8N2O;
+reviewStatus interim;
+InChIKey    YBBLOADPFWKNGS-UHFFFAOYSA-N;
+MW          88.110;      // g/mol [origin=calculated method=formula-sum]
+Tc          854.73;      // K   [origin=predictive method=Tb/0.65]
+Pc          81.411;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4943;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          555.58;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62052.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          454.75;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8457635  2230.9057  -94.6505);
+    Trange        (454.8  575.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1507.7591 -1.3849328 0.00045872042);
+    Trange        (454.8  555.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.5744358  0.0019273  0);
+    Trange        (454.8  555.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.261171;
+        B     2291.9165;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  454.8;
+        Tmax  555.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.062248794;
+    B     0;
+    Tc    854.73;
+    n     0.872027;
+    Tmin  454.8;
+    Tmax  555.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (4.335499 0.41934084 -0.00021397984 2.9370733e-08);
+    Trange        (298.15  1000);
+}

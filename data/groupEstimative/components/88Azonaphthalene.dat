@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 8,8’-Azonaphthalene  (C20H14N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        88Azonaphthalene;
+formula     C20H14N2;
+reviewStatus interim;
+InChIKey    ICIDZHMCYAIUIJ-UHFFFAOYSA-N;
+MW          282.346;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7388588  0.00108181  0);
+    Trange        (480.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.172497;
+        B     3045.7925;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  480.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.069062978;
+    B     0;
+    Tc    1153.85;
+    n     1.8251;
+    Tmin  480.0;
+    Tmax  550.0;
+}

@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Phosphoacetic acid  (C2H5O5P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phosphoaceticAcid;
+formula     C2H5O5P;
+reviewStatus interim;
+InChIKey    XUYJLQHKOGNDPB-UHFFFAOYSA-N;
+MW          140.031;      // g/mol [origin=calculated method=formula-sum]
+Tc          1091.46;      // K   [origin=predictive method=Tb/0.65]
+Pc          51.628;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3329;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          709.45;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72546.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2061342  2343.4704  -151.536);
+    Trange        (200.0  729.5);
+}
+surfaceTension   // network, screening only
+{
+    A     0.1005928;
+    B     0;
+    Tc    1091.46;
+    n     1.72554;
+    Tmin  200.0;
+    Tmax  709.5;
+}

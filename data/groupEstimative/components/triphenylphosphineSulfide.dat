@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: triphenylphosphine sulfide  (C18H15PS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        triphenylphosphineSulfide;
+formula     C18H15PS;
+reviewStatus interim;
+InChIKey    VYNGFCUGSYEOOZ-UHFFFAOYSA-N;
+MW          294.352;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6907053  0.00121904  0);
+    Trange        (200.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.499838;
+        B     2980.4482;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.078665958;
+    B     0;
+    Tc    1153.85;
+    n     2.0991;
+    Tmin  200.0;
+    Tmax  550.0;
+}

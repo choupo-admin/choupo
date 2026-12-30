@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: n,n-dimethyl-p-toluidine  (C9H13N, CAS 99-97-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: N,N,4-trimethylaniline  (C9H13N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nNDimethylPToluidine;
 formula     C9H13N;
+reviewStatus interim;
 CAS         99-97-8;
 InChIKey    GYVGXEWAOAAJEU-UHFFFAOYSA-N;
-MW          135.21;      // g/mol [origin=calculated method=formula-sum]
-Tc          655.58;      // K   [origin=predictive method=joback]
-Pc          31.992;      // bar [origin=predictive method=joback]
-omega       0.3982;      // -   [origin=predictive method=lee-kesler]
-Tb          449.62;      // K   [origin=predictive method=joback]
-HvapTb      40609.0;      // J/mol [origin=predictive method=joback]
+MW          135.210;      // g/mol [origin=calculated method=formula-sum]
+Tc          744.10;      // K   [origin=predictive method=Tb/0.65]
+Pc          54.467;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3629;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          483.67;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48140.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5371812  1910.3431  -62.095);
+    Trange        (200.0  503.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1228.5928 -1.0694767 0.00036819773);
+    Trange        (200.0  483.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0483754  0.00136557  0);
+    Trange        (200.0  483.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.210699;
+        B     1401.4978;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  483.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.620416;
+        D     -0.00124305;
+        E     0;
+        Tmin  200.0;
+        Tmax  483.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.060891392;
+    B     0;
+    Tc    744.10;
+    n     1.13266;
+    Tmin  200.0;
+    Tmax  483.7;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   32180.5;      // J/mol ideal gas [network, indicative only]
+    s_298     430.509;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 62188.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 3; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n,n,4-trimethylaniline" "benzenamine, n,n,4-trimethyl-" "dimethyl-p-toluidine" "4-dimethylaminotoluene" "p-toluidine, n,n-dimethyl-" "p-n,n-trimethylaniline" "n,n-dimethyl-p-tolylamine" "p-methyl-n,n-dimethylaniline" "n,n-dimethyl-4-methylaniline" "p,n,n-trimethylaniline" "p-(dimethylamino)toluene" "n,n-dimethyl-para-toluidine" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   63500.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     410.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=238460.0
-}

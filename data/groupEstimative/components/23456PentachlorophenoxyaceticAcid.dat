@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3,4,5,6-Pentachlorophenoxyacetic acid  (C8H3Cl5O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        23456PentachlorophenoxyaceticAcid;
+formula     C8H3Cl5O3;
+reviewStatus interim;
+InChIKey    OBEUDXCKNSDQIL-UHFFFAOYSA-N;
+MW          324.359;      // g/mol [origin=calculated method=formula-sum]
+Tc          1029.78;      // K   [origin=predictive method=Tb/0.65]
+Pc          44.526;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2881;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          669.36;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64626.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1648905  2295.9656  -117.332);
+    Trange        (200.0  689.4);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (84.370285 0.71873178 -0.00059346013 1.8633479e-07);
+    Trange        (298.15  1000);
+}

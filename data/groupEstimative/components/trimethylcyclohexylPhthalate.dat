@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Trimethylcyclohexyl phthalate  (C26H38O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        trimethylcyclohexylPhthalate;
+formula     C26H38O4;
+reviewStatus interim;
+InChIKey    ATHBXDPWCKSOLE-ZRNYENFQSA-N;
+MW          414.586;      // g/mol [origin=calculated method=formula-sum]
+Tc          1116.47;      // K   [origin=predictive method=Tb/0.65]
+Pc          32.115;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1747;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          725.70;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64555.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7574745  2198.3826  -139.742);
+    Trange        (200.0  745.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1279.8064 -0.88433664 0.0002380372);
+    Trange        (200.0  725.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.4738318  0.00040987  0);
+    Trange        (200.0  725.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -19.436584;
+        B     5477.3174;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  725.7;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-83.797534 2.5781767 -0.0016817487 4.370565e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -917502.0;      // J/mol ideal gas [network, indicative only]
+    s_298     882.326;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 125093.0; }
+}

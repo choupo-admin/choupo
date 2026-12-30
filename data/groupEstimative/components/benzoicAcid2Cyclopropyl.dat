@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzoic acid, 2-cyclopropyl-  (C10H10O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzoicAcid2Cyclopropyl;
+formula     C10H10O2;
+reviewStatus interim;
+InChIKey    NEWMOJFYPOJQIR-UHFFFAOYSA-N;
+MW          162.188;      // g/mol [origin=calculated method=formula-sum]
+Tc          900.51;      // K   [origin=predictive method=Tb/0.65]
+Pc          74.362;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4605;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          585.33;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64631.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6784034  2215.8939  -111.111);
+    Trange        (200.0  605.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1477.3048 -1.1272025 0.000339533);
+    Trange        (200.0  585.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0596197  0.00165086  0);
+    Trange        (200.0  585.3);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8273026;
+        D     -0.00038132;
+        E     0;
+        Tmin  200.0;
+        Tmax  585.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.059147877;
+    B     0;
+    Tc    900.51;
+    n     0.979086;
+    Tmin  200.0;
+    Tmax  585.3;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -211309.0;      // J/mol ideal gas [network, indicative only]
+    s_298     436.690;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 88397.0; }
+}

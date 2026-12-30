@@ -1,31 +1,45 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-hydroxycoumarin  (C9H6O3, CAS 1076-38-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 4-hydroxycoumarin  (C9H6O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4Hydroxycoumarin;
 formula     C9H6O3;
+reviewStatus interim;
 CAS         1076-38-6;
 InChIKey    VXIXUWQIVKSKSA-UHFFFAOYSA-N;
 MW          162.144;      // g/mol [origin=calculated method=formula-sum]
-Tc          819.93;      // K   [origin=predictive method=joback]
-Pc          48.360;      // bar [origin=predictive method=joback]
-omega       0.7699;      // -   [origin=predictive method=lee-kesler]
-Tb          582.32;      // K   [origin=predictive method=joback]
-HvapTb      59329.0;      // J/mol [origin=predictive method=joback]
+Tc          900.07;      // K   [origin=predictive method=Tb/0.65]
+Pc          67.839;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4306;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          585.04;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62942.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          486.65;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6089028  2205.9706  -105.817);
+    Trange        (486.6  605.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1423314  0.00150811  0);
+    Trange        (486.6  585.0);
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-51.69 0.9512 -0.000901 3.341e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-21.58968 0.76133379 -0.00059037175 1.8179348e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -341540.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     366.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-226790.0
 }
 groups
 {
@@ -33,9 +47,3 @@ groups
     joback ( { group dCH_ring; count 5; } { group dC_ring; count 3; } { group OH_phenol; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-oxidanylchromen-2-one" "4-coumarinol" "benzotetronic acid" "coumarin, 4-hydroxy-" "4-hydroxy-2h-chromen-2-one" "2h-1-benzopyran-2-one, 4-hydroxy-" "4-hydroxy-2h-1-benzopyran-2-one" "4-hydroxy-1-benzopyran-2-one" "4-hydroxychromen-2-one" "4hc" "4-hydroxycoumarins" "2-hydroxychromone" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -341540.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     366.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-226790.0
-}

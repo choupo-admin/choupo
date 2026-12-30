@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,2-dimethylcyclohexanone  (C8H14O, CAS 1193-47-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,2-Dimethylcyclohexanone  (C8H14O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        22Dimethylcyclohexanone;
 formula     C8H14O;
+reviewStatus interim;
 CAS         1193-47-1;
 InChIKey    KNSPBSQWRKKAPI-UHFFFAOYSA-N;
 MW          126.199;      // g/mol [origin=calculated method=formula-sum]
-Tc          700.70;      // K   [origin=predictive method=joback]
-Pc          34.561;      // bar [origin=predictive method=joback]
-omega       0.3327;      // -   [origin=predictive method=lee-kesler]
-Tb          470.25;      // K   [origin=predictive method=joback]
-HvapTb      36927.0;      // J/mol [origin=predictive method=joback]
+Tc          695.96;      // K   [origin=predictive method=Tb/0.65]
+Pc          42.224;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2766;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          452.37;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      42032.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2667725  1692.3861  -55.1986);
+    Trange        (260.0  472.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1163.3027 -0.93367489 0.00029880478);
+    Trange        (260.0  452.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9085375  0.00173246  0);
+    Trange        (260.0  452.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.227425;
+        B     1481.8311;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  452.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6336088;
+        D     -0.00147741;
+        E     0;
+        Tmin  260.0;
+        Tmax  452.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.053423583;
+    B     0;
+    Tc    695.96;
+    n     1.02965;
+    Tmin  260.0;
+    Tmax  452.4;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +75,15 @@ idealGasHeatCapacity
     coefficients  (-83.55 1.00954 -0.000781 2.786e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 2; } { group CH2; count 3; } { group C; count 1; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 2; } { group CH2_ring; count 4; } { group C_ring; count 1; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "2,2-dimethylcyclohexan-1-one" "cyclohexanone, 2,2-dimethyl-" "dimethylcyclohexanone" "cyclohexanone, dimethyl-" "cyclohexanone,2-dimethyl-" "agn-pc-04y21n" "2,2-dimethyl-cyclohexan-1-one" "2,2-dimethyl cyclohexan-1-one" "2,2-dimethyl cyclohexanone" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -276590.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     427.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-87150.0
 }
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 3; } { group C; count 1; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 2; } { group CH2_ring; count 4; } { group C_ring; count 1; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2-dimethylcyclohexan-1-one" "cyclohexanone, 2,2-dimethyl-" "dimethylcyclohexanone" "cyclohexanone, dimethyl-" "cyclohexanone,2-dimethyl-" "agn-pc-04y21n" "2,2-dimethyl-cyclohexan-1-one" "2,2-dimethyl cyclohexan-1-one" "2,2-dimethyl cyclohexanone" );

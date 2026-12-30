@@ -1,25 +1,54 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-[(2-hydroxyethyl)amino]propan-2-ol  (C5H13NO2, CAS 6579-55-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: propane, 2-hydroxy-1-hydroxyethylamine-  (C5H13NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        12HydroxyethylAminoPropan2Ol;
 formula     C5H13NO2;
+reviewStatus interim;
 CAS         6579-55-1;
 InChIKey    GBAXGHVGQJHFQL-UHFFFAOYSA-N;
 MW          119.164;      // g/mol [origin=calculated method=formula-sum]
-Tc          712.31;      // K   [origin=predictive method=joback]
-Pc          44.862;      // bar [origin=predictive method=joback]
-omega       1.4307;      // -   [origin=predictive method=lee-kesler]
-Tb          548.09;      // K   [origin=predictive method=joback]
-HvapTb      66130.0;      // J/mol [origin=predictive method=joback]
+Tc          811.60;      // K   [origin=predictive method=Tb/0.65]
+Pc          97.016;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5412;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          527.54;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63646.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7661942  1897.1141  -129.028);
+    Trange        (200.0  547.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1506.5021 -1.6289244 0.00065778154);
+    Trange        (200.0  527.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1012448  0.00195593  0);
+    Trange        (200.0  527.5);
+}
+surfaceTension   // network, screening only
+{
+    A     0.078689819;
+    B     0;
+    Tc    811.60;
+    n     1.30149;
+    Tmin  200.0;
+    Tmax  527.5;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -413547.0;      // J/mol ideal gas [network, indicative only]
+    s_298     475.863;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 84691.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +62,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 3; } { group CH; count 1; } { group OH; count 2; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-(2-hydroxyethylamino)propan-2-ol" "1-((2-hydroxyethyl)amino)propan-2-ol" "1-(2-hydroxy-ethylamino)-propan-2-ol" "ethanolisopropanolamine" "2-propanol,1-[(2-hydroxyethyl)amino]-" "1-(2-hydroxyethylamino)-2-propanol" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -402800.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     483.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-195470.0
-}

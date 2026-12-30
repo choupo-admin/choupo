@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,3,3-tetramethylguanidine  (C5H13N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1133Tetramethylguanidine;
+formula     C5H13N3;
+reviewStatus interim;
+InChIKey    KYVBNYUBXIEUFW-UHFFFAOYSA-N;
+MW          115.180;      // g/mol [origin=calculated method=formula-sum]
+Tc          771.22;      // K   [origin=predictive method=Tb/0.65]
+Pc          71.778;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4553;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          501.29;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53699.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8005865  2059.7285  -71.7207);
+    Trange        (350.0  521.3);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1214.711 -1.1319319 0.00039405561);
+    Trange        (350.0  501.3);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-11.419569 0.69305247 -0.00037535808 6.4928591e-08);
+    Trange        (298.15  1000);
+}

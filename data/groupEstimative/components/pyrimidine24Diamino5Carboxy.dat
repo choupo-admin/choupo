@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2,4-diamino-5-carboxy-  (C5H6N4O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine24Diamino5Carboxy;
+formula     C5H6N4O2;
+reviewStatus interim;
+InChIKey    GGZRCTWHSWYCFR-UHFFFAOYSA-N;
+MW          154.129;      // g/mol [origin=calculated method=formula-sum]
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (10.875231 0.44745556 -0.00024715696 3.2883188e-08);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,8-Naphthyridine  (C8H6N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        18Naphthyridine;
+formula     C8H6N2;
+reviewStatus interim;
+InChIKey    FLBAYUMRQUHISI-UHFFFAOYSA-N;
+MW          130.150;      // g/mol [origin=calculated method=formula-sum]
+Tc          844.82;      // K   [origin=predictive method=Tb/0.65]
+Pc          54.061;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3585;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          549.13;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54912.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4813236  2105.8901  -78.6057);
+    Trange        (200.0  569.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1585.4695 -1.5257401 0.00055869644);
+    Trange        (200.0  549.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8802404  0.00139905  0);
+    Trange        (200.0  549.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.129644;
+        B     1974.045;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  549.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.075050079;
+    B     0;
+    Tc    844.82;
+    n     1.20597;
+    Tmin  200.0;
+    Tmax  549.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-41.780547 0.70723256 -0.00055588055 1.7304393e-07);
+    Trange        (298.15  1000);
+}

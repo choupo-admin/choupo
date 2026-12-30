@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Allyl chloroformate  (C4H5ClO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        allylChloroformate;
+formula     C4H5ClO2;
+reviewStatus interim;
+InChIKey    CAEWJEXPFKNBQL-UHFFFAOYSA-N;
+MW          120.532;      // g/mol [origin=calculated method=formula-sum]
+Tc          602.36;      // K   [origin=predictive method=Tb/0.65]
+Pc          46.200;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3038;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          391.54;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      37741.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2800606  1420.7341  -59.1501);
+    Trange        (200.0  411.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1561.7594 -1.6096939 0.00065354496);
+    Trange        (200.0  391.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.90335  0.00103325  0);
+    Trange        (200.0  391.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.014317;
+        B     1133.7277;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  391.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4628808;
+        D     -0.00183671;
+        E     0;
+        Tmin  200.0;
+        Tmax  391.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.074056938;
+    B     0;
+    Tc    602.36;
+    n     1.34542;
+    Tmin  200.0;
+    Tmax  391.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (14.829865 0.43111159 -0.00029214507 7.8215432e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -296965.5;      // J/mol ideal gas [network, indicative only]
+    s_298     368.860;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 37642.0; }
+}

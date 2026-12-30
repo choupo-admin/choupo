@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Cyclohexyl-3-ethyl-4H-1,2,4-triazole  (C10H17N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Cyclohexyl3Ethyl4H124Triazole;
+formula     C10H17N3;
+reviewStatus interim;
+InChIKey    DFIYTRTXUYWZSK-UHFFFAOYSA-N;
+MW          179.267;      // g/mol [origin=calculated method=formula-sum]
+Tc          953.45;      // K   [origin=predictive method=Tb/0.65]
+Pc          43.555;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2832;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          619.74;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58916.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2029894  2198.7371  -95.896);
+    Trange        (370.0  639.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1342.1131 -1.1999253 0.00039085175);
+    Trange        (370.0  619.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3625518  0.00150421  0);
+    Trange        (370.0  619.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.314063;
+        B     3437.0554;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  619.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.057382402;
+    B     0;
+    Tc    953.45;
+    n     1.43666;
+    Tmin  370.0;
+    Tmax  619.7;
+}

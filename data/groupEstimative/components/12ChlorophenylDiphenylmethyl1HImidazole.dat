@@ -1,0 +1,40 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-((2-chlorophenyl)diphenylmethyl)-1H-imidazole  (C22H17ClN2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        12ChlorophenylDiphenylmethyl1HImidazole;
+formula     C22H17ClN2;
+reviewStatus interim;
+InChIKey    VNFPBHJOKIVQEB-UHFFFAOYSA-N;
+MW          344.842;      // g/mol [origin=calculated method=formula-sum]
+Tm          418.65;      // K   [origin=measured]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.0244463  0.00092789  0);
+    Trange        (418.6  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.400883;
+        B     3958.0488;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  418.6;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.078333384;
+    B     0;
+    Tc    1153.85;
+    n     2.34067;
+    Tmin  418.6;
+    Tmax  550.0;
+}

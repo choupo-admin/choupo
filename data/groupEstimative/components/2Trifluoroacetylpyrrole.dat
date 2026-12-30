@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-trifluoroacetylpyrrole  (C6H4F3NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Trifluoroacetylpyrrole;
+formula     C6H4F3NO;
+reviewStatus interim;
+InChIKey    UMVVPYXSJKIFST-UHFFFAOYSA-N;
+MW          163.098;      // g/mol [origin=calculated method=formula-sum]
+Tc          680.64;      // K   [origin=predictive method=Tb/0.65]
+Pc          63.593;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4103;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          442.41;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      46607.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5766577  1679.8226  -74.9135);
+    Trange        (300.0  462.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1868.6021 -2.0316414 0.00082201042);
+    Trange        (300.0  442.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8959988  0.00179351  0);
+    Trange        (300.0  442.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.199398;
+        B     1887.9146;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  442.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.06841884;
+    B     0;
+    Tc    680.64;
+    n     1.36909;
+    Tmin  300.0;
+    Tmax  442.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-23.275749 0.7789514 -0.0006618137 2.188865e-07);
+    Trange        (298.15  1000);
+}

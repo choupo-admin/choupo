@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trifluoromethanesulfonyl isothiocyanate  (C2F3NO2S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        trifluoromethanesulfonylIsothiocyanate;
+formula     C2F3NO2S2;
+reviewStatus interim;
+InChIKey    CMNOASCORCQTIU-UHFFFAOYSA-N;
+MW          191.141;      // g/mol [origin=calculated method=formula-sum]
+Tc          577.84;      // K   [origin=predictive method=Tb/0.65]
+Pc          33.420;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1976;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          375.59;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      32577.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0261994  1340.0437  -42.2888);
+    Trange        (200.0  395.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (2479.1962 -3.0278461 0.0014163989);
+    Trange        (200.0  375.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9837193  0.00096889  0);
+    Trange        (200.0  375.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.85944;
+        B     1262.8752;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  375.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6706824;
+        D     -0.00178033;
+        E     0;
+        Tmin  200.0;
+        Tmax  375.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.093642813;
+    B     0;
+    Tc    577.84;
+    n     1.55367;
+    Tmin  200.0;
+    Tmax  375.6;
+}

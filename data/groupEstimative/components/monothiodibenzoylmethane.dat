@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: monothiodibenzoylmethane  (C15H12OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        monothiodibenzoylmethane;
+formula     C15H12OS;
+reviewStatus interim;
+InChIKey    BCISFAAIAMNOIC-PTNGSMBKSA-N;
+MW          240.320;      // g/mol [origin=calculated method=formula-sum]
+Tc          1039.09;      // K   [origin=predictive method=Tb/0.65]
+Pc          34.183;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1990;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          675.41;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60440.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8953669  2186.1617  -113.365);
+    Trange        (440.0  695.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1482.1971 -1.1072811 0.0003056234);
+    Trange        (440.0  675.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5202477  0.00132162  0);
+    Trange        (440.0  675.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.188944;
+        B     2876.3618;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  440.0;
+        Tmax  675.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.068485;
+        D     0.0002855;
+        E     0;
+        Tmin  440.0;
+        Tmax  675.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.054402977;
+    B     0;
+    Tc    1039.09;
+    n     1.0116;
+    Tmin  440.0;
+    Tmax  675.4;
+}

@@ -1,0 +1,49 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dipropyl tetrachlorophthalate  (C14H14Cl4O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dipropylTetrachlorophthalate;
+formula     C14H14Cl4O4;
+reviewStatus interim;
+InChIKey    QJRSPJSHRYYBJL-UHFFFAOYSA-N;
+MW          388.062;      // g/mol [origin=calculated method=formula-sum]
+Tc          1075.91;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.426;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2636;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          699.34;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66202.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0884851  2357.579  -121.898);
+    Trange        (200.0  719.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.013399  0.00097894  0);
+    Trange        (200.0  699.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.759226;
+        B     3882.9414;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  699.3;
+    }
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -801634.5;      // J/mol ideal gas [network, indicative only]
+    s_298     717.999;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 111705.0; }
+}

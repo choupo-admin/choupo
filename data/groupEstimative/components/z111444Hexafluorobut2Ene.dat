@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (Z)-1,1,1,4,4,4-hexafluorobut-2-ene  (C4H2F6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        z111444Hexafluorobut2Ene;
+formula     C4H2F6;
+reviewStatus interim;
+InChIKey    NLOLSXYRJFEOTA-UPHRSURJSA-N;
+MW          164.048;      // g/mol [origin=calculated method=formula-sum]
+Tc          444.46;      // K   [origin=measured]
+Pc          26.807;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3528;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          306.63;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      28413.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.1148663  1069.6639  -46.3139);
+    Trange        (210.0  326.6);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1290.395 3.0585993 -0.0094003169);
+    Trange        (210.0  306.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.635823  0.00226814  0);
+    Trange        (210.0  306.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -11.304653;
+        B     1006.7696;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  306.6;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-27.957338 0.77383064 -0.00077794097 2.9635878e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1295115.5;      // J/mol ideal gas [network, indicative only]
+    s_298     396.519;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 26987.0; }
+}

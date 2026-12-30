@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 2-hydroxy-  (C6H4N4O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine2Hydroxy;
+formula     C6H4N4O;
+reviewStatus interim;
+InChIKey    VWXIHLCLIOQWRA-UHFFFAOYSA-N;
+MW          148.125;      // g/mol [origin=calculated method=formula-sum]
+Tc          1029.52;      // K   [origin=predictive method=Tb/0.65]
+Pc          32.418;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1825;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          669.18;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58618.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8737886  2188.2648  -103.46);
+    Trange        (200.0  689.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1456172  0.00154295  0);
+    Trange        (200.0  669.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.20772;
+        B     3740.0181;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  669.2;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-9.7756496 0.54786968 -0.00037979643 9.0580605e-08);
+    Trange        (298.15  1000);
+}

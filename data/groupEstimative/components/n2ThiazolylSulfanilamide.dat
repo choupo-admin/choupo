@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(2-thiazolyl)sulfanilamide  (C9H9N3O2S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n2ThiazolylSulfanilamide;
+formula     C9H9N3O2S2;
+reviewStatus interim;
+InChIKey    JNMRHUJNCSQMMB-UHFFFAOYSA-N;
+MW          255.310;      // g/mol [origin=calculated method=formula-sum]
+Tm          473.27;      // K   [origin=measured]

@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: (dimethylamino)acetone  (C5H11NO, CAS 15364-56-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-(dimethylamino)-2-propanone  (C5H11NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        dimethylaminoAcetone;
 formula     C5H11NO;
+reviewStatus interim;
 CAS         15364-56-4;
 InChIKey    VFPKIWATTACVJR-UHFFFAOYSA-N;
 MW          101.149;      // g/mol [origin=calculated method=formula-sum]
-Tc          557.18;      // K   [origin=predictive method=joback]
-Pc          37.317;      // bar [origin=predictive method=joback]
-omega       0.4369;      // -   [origin=predictive method=lee-kesler]
-Tb          380.31;      // K   [origin=predictive method=joback]
-HvapTb      35513.0;      // J/mol [origin=predictive method=joback]
+Tc          603.66;      // K   [origin=predictive method=Tb/0.65]
+Pc          39.448;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2524;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          392.38;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35913.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1662915  1420.7442  -50.9044);
+    Trange        (200.0  412.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1237.186 -1.3862217 0.00060180962);
+    Trange        (200.0  392.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9207492  0.00135776  0);
+    Trange        (200.0  392.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.155068;
+        B     1115.1892;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  392.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.2747482;
+        D     -0.00211499;
+        E     0;
+        Tmin  200.0;
+        Tmax  392.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.074008544;
+    B     0;
+    Tc    603.66;
+    n     1.42343;
+    Tmin  200.0;
+    Tmax  392.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-4.989 0.57476 -0.0003421 7.666e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-10.236893 0.62119738 -0.00036590921 8.0586009e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -191580.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     393.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-26920.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH3; count 3; } { group CH2; count 1; } { group CdO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-(dimethylamino)propan-2-one" "1-dimethylaminoacetone" "1-(dimethylamino)-2-propanone" "2-propanone, 1-(dimethylamino)-" "n,n-dimethylaminoacetone" "1-(dimethylamino)acetone" "(dimethylamino)-acetone" "dimethylamino-2-propanone" "dimethylaminoacetone" "1-dimethylamino-2-propanone" "2-propanone,1-(dimethylamino)-" "2-propanone, 1-(dimethylamino)- (8ci)(9ci)" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -191580.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     393.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-26920.0
-}

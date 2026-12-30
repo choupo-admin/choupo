@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-methyl-2-cyclopenten-1-one  (C6H8O, CAS 2758-18-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-methyl-2-cyclopenten-1-one  (C6H8O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3Methyl2Cyclopenten1One;
 formula     C6H8O;
+reviewStatus interim;
 CAS         2758-18-1;
 InChIKey    CHCCBPDEADMNCI-UHFFFAOYSA-N;
 MW          96.129;      // g/mol [origin=calculated method=formula-sum]
-Tc          650.87;      // K   [origin=predictive method=joback]
-Pc          42.999;      // bar [origin=predictive method=joback]
-omega       0.3352;      // -   [origin=predictive method=lee-kesler]
-Tb          428.79;      // K   [origin=predictive method=joback]
-HvapTb      34717.0;      // J/mol [origin=predictive method=joback]
+Tc          699.19;      // K   [origin=predictive method=Tb/0.65]
+Pc          51.983;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3481;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          454.48;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44528.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5131061  1804.2141  -54.1972);
+    Trange        (260.0  474.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1274.407 -1.0232301 0.00032738696);
+    Trange        (260.0  454.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.6865906  0.00158786  0);
+    Trange        (260.0  454.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.951243;
+        B     1319.2496;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  454.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.3936864;
+        D     -0.00144093;
+        E     0;
+        Tmin  260.0;
+        Tmax  454.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.060816746;
+    B     0;
+    Tc    699.19;
+    n     0.900317;
+    Tmin  260.0;
+    Tmax  454.5;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +75,15 @@ idealGasHeatCapacity
     coefficients  (-10.48 0.44822 -0.00016164 -5.8e-09);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH=C; count 1; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 1; } { group CH2_ring; count 2; } { group dCH_ring; count 1; } { group dC_ring; count 1; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "3-methylcyclopent-2-en-1-one" "2-cyclopenten-1-one, 3-methyl-" "3-methyl-2-cyclopentenone" "1-methyl-1-cyclopenten-3-one" "3-methylcyclopent-2-enone" "3-methyl-1-cyclopent-2-enone" "3-methyl-1-oxocyclopent-2-ene" "3-methyl-cyclopent-2-en-1-one" "3-methyl-2-cyclopenten-1-one;3-methyl-2-cyclopentene-1-one;3-methyl-2-cyclopentenone;nussol;3-methyl-2cyclopentene-1-one;" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -177740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     259.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-58360.0
 }
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH=C; count 1; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 1; } { group CH2_ring; count 2; } { group dCH_ring; count 1; } { group dC_ring; count 1; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-methylcyclopent-2-en-1-one" "2-cyclopenten-1-one, 3-methyl-" "3-methyl-2-cyclopentenone" "1-methyl-1-cyclopenten-3-one" "3-methylcyclopent-2-enone" "3-methyl-1-cyclopent-2-enone" "3-methyl-1-oxocyclopent-2-ene" "3-methyl-cyclopent-2-en-1-one" "3-methyl-2-cyclopenten-1-one;3-methyl-2-cyclopentene-1-one;3-methyl-2-cyclopentenone;nussol;3-methyl-2cyclopentene-1-one;" );

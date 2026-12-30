@@ -1,31 +1,87 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: stearonitrile  (C18H35N, CAS 638-65-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Stearonitrile  (C18H35N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        stearonitrile;
 formula     C18H35N;
+reviewStatus interim;
 CAS         638-65-3;
 InChIKey    RHSBIGNQEIPSCT-UHFFFAOYSA-N;
 MW          265.485;      // g/mol [origin=calculated method=formula-sum]
-Tc          888.28;      // K   [origin=predictive method=joback]
-Pc          11.329;      // bar [origin=predictive method=joback]
-omega       0.8925;      // -   [origin=predictive method=lee-kesler]
-Tb          713.52;      // K   [origin=predictive method=joback]
-HvapTb      66140.0;      // J/mol [origin=predictive method=joback]
+Tc          983.21;      // K   [origin=predictive method=Tb/0.65]
+Pc          50.559;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3257;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          639.08;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65034.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          315.32;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1809342  2095.9667  -137.083);
+    Trange        (315.3  659.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1091.3214 -0.92950353 0.00029384699);
+    Trange        (315.3  639.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.9464647  0.00133657  0);
+    Trange        (315.3  639.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.215923;
+        B     2220.5747;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  315.3;
+        Tmax  639.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.481453;
+        D     -0.00122275;
+        E     0;
+        Tmin  315.3;
+        Tmax  639.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.053072466;
+    B     0;
+    Tc    983.21;
+    n     1.64179;
+    Tmin  315.3;
+    Tmax  639.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (3.526 1.64862 -0.0009244 1.967e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-79.452605 2.0091313 -0.0012551462 3.1317894e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -255182.5;      // J/mol ideal gas [network, indicative only]
+    s_298     872.712;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 105061.0; }
 }
 groups
 {
@@ -33,9 +89,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 16; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "octadecanenitrile" "heptadecyl cyanide" "1-cyanoheptadecane" "octadecanonitrile" "nitril kyseliny stearove" "octadecanoic acid, nitrile" "stearinsaeurenitril [german]" "oktadekannitril" "stearinsaeurenitril" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -249970.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     863.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=233860.0
-}

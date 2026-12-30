@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ketene  (C2H2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ketene;
+formula     C2H2O;
+reviewStatus interim;
+InChIKey    CCGKOQOJPYTBIH-UHFFFAOYSA-N;
+MW          42.037;      // g/mol [origin=calculated method=formula-sum]
+Tc          376.49;      // K   [origin=predictive method=Tb/0.65]
+Pc          48.629;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3246;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          244.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      23630.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4184816  944.79344  -30.616);
+    Trange        (200.0  264.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1433.9642 -2.9532588 0.0022000376);
+    Trange        (200.0  244.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.988672;
+        B     652.11212;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  244.7;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (-6.2870921 0.25046165 -0.00020834746 7.1411897e-08);
+    Trange        (298.15  1000);
+}

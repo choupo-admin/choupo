@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-amino-2-methyl-4-[(4-methylphenyl)amino]-9,10-anthraquinone  (C22H18N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Amino2Methyl44MethylphenylAmino910Anthraquinone;
+formula     C22H18N2O2;
+reviewStatus interim;
+InChIKey    BYGSHXHLDPUXIF-UHFFFAOYSA-N;
+MW          342.398;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.2337609  0.00049808  0);
+    Trange        (200.0  550.0);
+}

@@ -1,31 +1,72 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3,3'-thiodipropionic acid  (C6H10O4S, CAS 111-17-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 4-Thiaheptanedioio acid  (C6H10O4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        33ThiodipropionicAcid;
 formula     C6H10O4S;
+reviewStatus interim;
 CAS         111-17-1;
 InChIKey    ODJQKYXPKWQWNK-UHFFFAOYSA-N;
 MW          178.202;      // g/mol [origin=calculated method=formula-sum]
-Tc          915.80;      // K   [origin=predictive method=joback]
-Pc          39.111;      // bar [origin=predictive method=joback]
-omega       1.2190;      // -   [origin=predictive method=lee-kesler]
-Tb          696.68;      // K   [origin=predictive method=joback]
-HvapTb      70095.0;      // J/mol [origin=predictive method=joback]
+Tc          969.58;      // K   [origin=predictive method=Tb/0.65]
+Pc          125.297;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.6276;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          630.23;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      80294.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.0334439  2393.8498  -154.096);
+    Trange        (410.0  650.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1759.8773 -1.7922899 0.00063687259);
+    Trange        (410.0  630.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2730703  0.00164566  0);
+    Trange        (410.0  630.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.460488;
+        B     3692.9258;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  410.0;
+        Tmax  630.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.062909542;
+    B     0;
+    Tc    969.58;
+    n     1.15227;
+    Tmin  410.0;
+    Tmax  630.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (26.234 0.66979 -0.0004076 8.86e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (35.163714 0.58886632 -0.00029966013 3.967799e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -825840.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     557.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-655060.0
 }
 groups
 {
@@ -33,9 +74,3 @@ groups
     joback ( { group CH2; count 4; } { group COOH; count 2; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-(3-hydroxy-3-oxopropylsulfanyl)propanoic acid" "bis(2-carboxyethyl) sulfide" "propanoic acid, 3,3'-thiobis-" "tyox a" "thiodipropionic acid" "tdpa" "thiodihydracrylic acid" "4-thiaheptanedioic acid" "propionic acid, 3,3'-thiodi-" "thiahydracrylic acid" "sulfide, bis(2-carboxyethyl)" "diethyl sulfide 2,2'-dicarboxylic acid" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -825840.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     557.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-655060.0
-}

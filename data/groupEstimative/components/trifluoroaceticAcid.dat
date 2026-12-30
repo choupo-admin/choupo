@@ -1,31 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: trifluoroacetic acid  (C2HF3O2, CAS 76-05-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: trifluoroethanoic acid  (C2HF3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        trifluoroaceticAcid;
 formula     C2HF3O2;
+reviewStatus interim;
 CAS         76-05-1;
 InChIKey    DTQVDTLACAAQTR-UHFFFAOYSA-N;
 MW          114.022;      // g/mol [origin=calculated method=formula-sum]
-Tc          562.91;      // K   [origin=predictive method=joback]
-Pc          48.427;      // bar [origin=predictive method=joback]
-omega       0.5560;      // -   [origin=predictive method=lee-kesler]
-Tb          385.45;      // K   [origin=predictive method=joback]
-HvapTb      33463.0;      // J/mol [origin=predictive method=joback]
+Tc          534.66;      // K   [origin=predictive method=Tb/0.65]
+Pc          50.344;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3340;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          347.53;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      34141.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3987568  1307.0048  -50.0122);
+    Trange        (260.0  367.5);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (2570.7115 -4.492543 0.0027392);
+    Trange        (260.0  347.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.3999747  0.00228807  0);
+    Trange        (260.0  347.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.916924;
+        B     1194.8124;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  347.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.11907932;
+    B     0;
+    Tc    534.66;
+    n     2.49368;
+    Tmin  260.0;
+    Tmax  347.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-0.53 0.4058 -0.0003786 1.293e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (18.486486 0.32090385 -0.00030389803 1.0679943e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1072838.0;      // J/mol ideal gas [network, indicative only]
+    s_298     345.238;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 35900.0; }
 }
 groups
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group C; count 1; } { group F; count 3; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2,2-tris(fluoranyl)ethanoic acid" "perfluoroacetic acid" "acetic acid, trifluoro-" "trifluoracetic acid" "trifluoroethanoic acid" "2,2,2-trifluoroacetic acid" "tfa" "1,1,1-trifluoroacetic acid" "trifluoro acetic acid" "water-trifluoroacetic acid" "ipc-pffa-2" "peptide trifluoroacetic acid" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -1031960.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     343.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-959540.0
-}

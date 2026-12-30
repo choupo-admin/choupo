@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridazine, 3-chloro-6-methylamino-  (C5H6ClN3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridazine3Chloro6Methylamino;
+formula     C5H6ClN3;
+reviewStatus interim;
+InChIKey    IHSYIVAZIINDFR-UHFFFAOYSA-N;
+MW          143.574;      // g/mol [origin=calculated method=formula-sum]
+Tc          896.03;      // K   [origin=predictive method=Tb/0.65]
+Pc          51.629;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3417;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          582.42;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57781.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4035601  2173.7648  -88.1395);
+    Trange        (200.0  602.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1651.8765 -1.6857996 0.00064009159);
+    Trange        (200.0  582.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0459657  0.00153843  0);
+    Trange        (200.0  582.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.240229;
+        B     3010.075;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  582.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.081387841;
+    B     0;
+    Tc    896.03;
+    n     1.42939;
+    Tmin  200.0;
+    Tmax  582.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-5.3119807 0.50410929 -0.00033773781 8.2496955e-08);
+    Trange        (298.15  1000);
+}

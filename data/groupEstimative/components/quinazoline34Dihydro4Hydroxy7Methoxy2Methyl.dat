@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinazoline, 3,4-dihydro-4-hydroxy-7-methoxy-2-methyl-  (C10H12N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinazoline34Dihydro4Hydroxy7Methoxy2Methyl;
+formula     C10H12N2O2;
+reviewStatus interim;
+InChIKey    RVAOIEPHDMWWBK-UHFFFAOYSA-N;
+MW          192.218;      // g/mol [origin=calculated method=formula-sum]
+Tc          1035.92;      // K   [origin=predictive method=Tb/0.65]
+Pc          45.610;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2958;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          673.35;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65540.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1801217  2307.8578  -120.487);
+    Trange        (200.0  693.3);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-23.576229 0.95157071 -0.00063462859 1.6162841e-07);
+    Trange        (298.15  1000);
+}

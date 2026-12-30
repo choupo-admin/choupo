@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethane  (C2H6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethane_OTMSDBZUPAUEDDUHFFFAOYSA;
+formula     C2H6;
+reviewStatus interim;
+InChIKey    OTMSDBZUPAUEDD-UHFFFAOYSA-N;
+MW          30.070;      // g/mol [origin=calculated method=formula-sum]
+Tc          305.37;      // K   [origin=measured]
+Pc          55.841;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1370;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          184.59;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      15699.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          90.32;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.348594  783.70687  -4.13521);
+    Trange        (200.0  230.0);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (922.89549 -2.4214364 0.0021833972);
+    Trange        (200.0  230.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.0843341  0.00120453  0);
+    Trange        (200.0  230.0);
+}
+surfaceTension   // measured-fit
+{
+    A     38815.437;
+    B     0;
+    Tc    305.37;
+    n     8.50066;
+    Tmin  200.0;
+    Tmax  230.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (-11.360625 0.2618441 -0.00017436963 5.0639177e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    dHf_298   -84265.0;      // J/mol ideal gas [measured]
+    s_298     229.360;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 5160.0; }
+}

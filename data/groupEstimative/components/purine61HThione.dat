@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Purine-6(1H)-thione  (C5H4N4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        purine61HThione;
+formula     C5H4N4S;
+reviewStatus interim;
+InChIKey    GLVAUDGFNGKCSF-UHFFFAOYSA-N;
+MW          152.175;      // g/mol [origin=calculated method=formula-sum]
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-1.3147255 0.51241354 -0.00033707236 7.0788345e-08);
+    Trange        (298.15  1000);
+}

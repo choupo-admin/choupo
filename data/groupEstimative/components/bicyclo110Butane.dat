@@ -1,25 +1,51 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: bicyclo[1.1.0]butane  (C4H6, CAS 157-33-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: bicyclo[1.1.0]butane  (C4H6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        bicyclo110Butane;
 formula     C4H6;
+reviewStatus interim;
 CAS         157-33-5;
 InChIKey    LASLVGACQUUOEB-UHFFFAOYSA-N;
 MW          54.092;      // g/mol [origin=calculated method=formula-sum]
-Tc          473.79;      // K   [origin=predictive method=joback]
-Pc          51.609;      // bar [origin=predictive method=joback]
-omega       0.2054;      // -   [origin=predictive method=lee-kesler]
-Tb          296.06;      // K   [origin=predictive method=joback]
-HvapTb      23980.0;      // J/mol [origin=predictive method=joback]
+Tc          450.99;      // K   [origin=predictive method=Tb/0.65]
+Pc          36.070;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2202;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          293.14;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      26339.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0238642  1008.426  -42.1727);
+    Trange        (200.0  313.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1300.0026 -2.0757071 0.001240113);
+    Trange        (200.0  293.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.008422  0.0018459  0);
+    Trange        (200.0  293.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.095325;
+        B     922.21551;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  293.1;
+    }
 }
 idealGasHeatCapacity
 {
@@ -27,15 +53,15 @@ idealGasHeatCapacity
     coefficients  (-90.99 0.7048 -0.000727 2.948e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2; count 2; } { group CH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH2_ring; count 2; } { group CH_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "bicyclo[1,0,1]butan" "bicyclo(1.1.0)butane" "bicyclo[1.1.0]butan" "bicyclobutadiene;bicyclobutane" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   32030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     91.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=128500.0
 }
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2_ring; count 2; } { group CH_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "bicyclo[1,0,1]butan" "bicyclo(1.1.0)butane" "bicyclo[1.1.0]butan" "bicyclobutadiene;bicyclobutane" );

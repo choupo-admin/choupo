@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: m-Toluenesulfonamide  (C7H9NO2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        mToluenesulfonamide;
+formula     C7H9NO2S;
+reviewStatus interim;
+InChIKey    NVZINPVISUVPHW-UHFFFAOYSA-N;
+MW          171.214;      // g/mol [origin=calculated method=formula-sum]
+Tc          970.04;      // K   [origin=predictive method=Tb/0.65]
+Pc          67.415;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4267;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          630.52;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68118.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.562937  2320.534  -121.324);
+    Trange        (200.0  650.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1972.1638 -2.1314158 0.00083379891);
+    Trange        (200.0  630.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9146442  0.00196854  0);
+    Trange        (200.0  630.5);
+}
+surfaceTension   // network, screening only
+{
+    A     0.089212496;
+    B     0;
+    Tc    970.04;
+    n     1.60671;
+    Tmin  200.0;
+    Tmax  630.5;
+}

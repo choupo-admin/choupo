@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Benzoic acid, 2-(acetyloxy)-, 2-[bis(1-methylethyl)amino]-2-oxoethyl ester  (C17H23NO5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzoicAcid2Acetyloxy2Bis1MethylethylAmino2OxoethylEster;
+formula     C17H23NO5;
+reviewStatus interim;
+InChIKey    WRGWFXXPBRCSIH-UHFFFAOYSA-N;
+MW          321.373;      // g/mol [origin=calculated method=formula-sum]
+Tc          1089.84;      // K   [origin=predictive method=Tb/0.65]
+Pc          50.348;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3255;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          708.39;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71702.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2026993  2360.1392  -146.052);
+    Trange        (200.0  728.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1480.7157 -1.2601399 0.00040151251);
+    Trange        (200.0  708.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.0744226  0.00091873  0);
+    Trange        (200.0  708.4);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-23.460748 1.6291545 -0.0010278113 2.4513701e-07);
+    Trange        (298.15  1000);
+}

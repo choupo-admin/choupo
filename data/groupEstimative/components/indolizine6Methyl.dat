@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: indolizine, 6-methyl-  (C9H9N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        indolizine6Methyl;
+formula     C9H9N;
+reviewStatus interim;
+InChIKey    ODONRXLJBJTMBP-UHFFFAOYSA-N;
+MW          131.178;      // g/mol [origin=calculated method=formula-sum]
+Tc          794.02;      // K   [origin=predictive method=Tb/0.65]
+Pc          49.004;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3268;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          516.12;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50000.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4179999  1985.633  -66.0916);
+    Trange        (200.0  536.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1394.5041 -1.2464101 0.00043440545);
+    Trange        (200.0  516.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9414953  0.00150753  0);
+    Trange        (200.0  516.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.938011;
+        B     1856.2451;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  516.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.063638736;
+    B     0;
+    Tc    794.02;
+    n     0.96532;
+    Tmin  200.0;
+    Tmax  516.1;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   166552.5;      // J/mol ideal gas [network, indicative only]
+    s_298     403.520;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 69282.0; }
+}

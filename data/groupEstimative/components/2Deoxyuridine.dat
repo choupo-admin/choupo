@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2'-deoxyuridine  (C9H12N2O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Deoxyuridine;
+formula     C9H12N2O5;
+reviewStatus interim;
+InChIKey    MXHRCPNRJAMMIM-SHYZEUOFSA-N;
+MW          228.204;      // g/mol [origin=calculated method=formula-sum]

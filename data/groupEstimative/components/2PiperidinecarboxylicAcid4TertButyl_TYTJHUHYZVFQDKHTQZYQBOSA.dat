@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Piperidinecarboxylic acid, 4-tert-butyl-  (C10H19NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2PiperidinecarboxylicAcid4TertButyl_TYTJHUHYZVFQDKHTQZYQBOSA;
+formula     C10H19NO2;
+reviewStatus interim;
+InChIKey    TYTJHUHYZVFQDK-HTQZYQBOSA-N;
+MW          185.267;      // g/mol [origin=calculated method=formula-sum]
+Tc          885.09;      // K   [origin=predictive method=Tb/0.65]
+Pc          82.121;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4943;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          575.31;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64964.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7893851  2232.0283  -108.718);
+    Trange        (200.0  595.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1340.9308 -0.9657916 0.00027822741);
+    Trange        (200.0  575.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4926153  0.00124087  0);
+    Trange        (200.0  575.3);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -520083.0;      // J/mol ideal gas [network, indicative only]
+    s_298     550.498;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 92422.0; }
+}

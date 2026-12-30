@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Benzoic acid, 2-(acetyloxy)-, 2-(dimethylamino)-2-oxoethyl ester  (C13H15NO5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzoicAcid2Acetyloxy2Dimethylamino2OxoethylEster;
+formula     C13H15NO5;
+reviewStatus interim;
+InChIKey    FDTMXYKUFIZEMG-UHFFFAOYSA-N;
+MW          265.265;      // g/mol [origin=calculated method=formula-sum]
+Tc          1083.47;      // K   [origin=predictive method=Tb/0.65]
+Pc          52.599;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3403;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          704.26;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72097.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2483693  2370.641  -145.494);
+    Trange        (200.0  724.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1645.4088 -1.5991575 0.0005650423);
+    Trange        (200.0  704.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7689446  0.00128957  0);
+    Trange        (200.0  704.3);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.661132;
+        D     -0.000415;
+        E     0;
+        Tmin  200.0;
+        Tmax  704.3;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-5.6969628 1.2138851 -0.00077783877 1.8521581e-07);
+    Trange        (298.15  1000);
+}

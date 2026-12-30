@@ -1,31 +1,39 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: alanylglycine  (C5H10N2O3, CAS 1188-01-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: DL-Alanylglycine  (C5H10N2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        alanylglycine;
 formula     C5H10N2O3;
+reviewStatus interim;
 CAS         1188-01-8;
 InChIKey    CXISPYVYMQWFLE-UHFFFAOYSA-N;
 MW          146.146;      // g/mol [origin=calculated method=formula-sum]
-Tc          849.72;      // K   [origin=predictive method=joback]
-Pc          46.403;      // bar [origin=predictive method=joback]
-omega       1.1577;      // -   [origin=predictive method=lee-kesler]
-Tb          635.64;      // K   [origin=predictive method=joback]
-HvapTb      67323.0;      // J/mol [origin=predictive method=joback]
+Tc          986.35;      // K   [origin=predictive method=Tb/0.65]
+Pc          37.889;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2323;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          641.13;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59433.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9697477  2080.5925  -116.262);
+    Trange        (550.0  661.1);
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (13.901 0.64562 -0.0003973 8.826e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (19.339257 0.53725698 -0.00026218281 2.7200209e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -589812.5;      // J/mol ideal gas [network, indicative only]
+    s_298     483.797;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 102039.0; }
 }
 groups
 {
@@ -33,9 +41,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group CdO; count 1; } { group COOH; count 1; } { group NH2; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(2-azanylpropanoylamino)ethanoic acid" "dl-alanylglycine" "l-alanylglycine" "n-l-alanylglycine" "n-dl-alanylglycine" "ala-gly" "glycine, n-l-alanyl-" "dl-ala-gly" "glycine, n-dl-alanyl-" "2-[(2-aminopropanoyl)amino]acetic acid" "2-(2-aminopropanoylamino)acetic acid" "d-alanylglycine" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -527400.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     513.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-328210.0
-}

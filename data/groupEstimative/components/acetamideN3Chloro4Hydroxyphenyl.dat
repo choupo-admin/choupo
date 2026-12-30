@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetamide, N-(3-chloro-4-hydroxyphenyl)-  (C8H8ClNO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        acetamideN3Chloro4Hydroxyphenyl;
+formula     C8H8ClNO2;
+reviewStatus interim;
+InChIKey    JULKJDRBSRRBHT-UHFFFAOYSA-N;
+MW          185.607;      // g/mol [origin=calculated method=formula-sum]
+Tc          972.88;      // K   [origin=predictive method=Tb/0.65]
+Pc          88.520;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5162;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          632.37;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      73440.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7912339  2387.3532  -133.501);
+    Trange        (200.0  652.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1801.4168 -1.7497587 0.00063031564);
+    Trange        (200.0  632.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4029459  0.00133927  0);
+    Trange        (200.0  632.4);
+}
+surfaceTension   // network, screening only
+{
+    A     0.077323635;
+    B     0;
+    Tc    972.88;
+    n     1.22181;
+    Tmin  200.0;
+    Tmax  632.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-6.8706159 0.7839876 -0.00055306477 1.5230148e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -322866.0;      // J/mol ideal gas [network, indicative only]
+    s_298     442.482;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 107863.0; }
+}

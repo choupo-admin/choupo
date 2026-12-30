@@ -1,25 +1,53 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: (s)-(-)-indoline-2-carboxylic acid  (C9H9NO2, CAS 79815-20-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: (S)-indoline-2-carboxylic acid  (C9H9NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        sIndoline2CarboxylicAcid;
 formula     C9H9NO2;
+reviewStatus interim;
 CAS         79815-20-6;
 InChIKey    QNRXNRGSOJZINA-QMMMGPOBSA-N;
 MW          163.176;      // g/mol [origin=calculated method=formula-sum]
-Tc          882.80;      // K   [origin=predictive method=joback]
-Pc          43.169;      // bar [origin=predictive method=joback]
-omega       0.8354;      // -   [origin=predictive method=lee-kesler]
-Tb          637.98;      // K   [origin=predictive method=joback]
-HvapTb      62401.0;      // J/mol [origin=predictive method=joback]
+Tc          928.13;      // K   [origin=predictive method=Tb/0.65]
+Pc          64.283;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4120;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          603.29;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64137.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          450.15;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5430815  2236.6238  -110.353);
+    Trange        (450.1  623.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1107321  0.0015659  0);
+    Trange        (450.1  603.3);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.698037;
+        D     -0.0004263;
+        E     0;
+        Tmin  450.1;
+        Tmax  603.3;
+    }
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -257779.5;      // J/mol ideal gas [network, indicative only]
+    s_298     444.989;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 99551.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +61,3 @@ groups
     joback ( { group CH2_ring; count 1; } { group CH_ring; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group COOH; count 1; } { group NH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2s)-2,3-dihydro-1h-indole-2-carboxylic acid" "(s)-indoline-2-carboxylic acid" "(s)-(-)-indolin-2-carboxylic acid" "s-(-)-indoline-2-carboxylic acid" "l-(-)-indoline-2-carboxylic acid" "l-indoline-2-carboxylic acid" "s-dic" "h-idc-oh" "(s)-2-carboxyindoline" "(s)-indoline-2-carboxylic" "s-indoline-2-carboxylic acid" "(s)-indole-2-carboxylic acid" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -243690.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     350.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-67770.0
-}

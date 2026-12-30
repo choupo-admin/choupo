@@ -1,25 +1,26 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: biphenyl-4,4'-dicarboxylic acid  (C14H10O4, CAS 787-70-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 4,4′-biphenyldicarboxylic acid  (C14H10O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        biphenyl44DicarboxylicAcid;
 formula     C14H10O4;
+reviewStatus interim;
 CAS         787-70-2;
 InChIKey    NEQFBGHQPUXOFH-UHFFFAOYSA-N;
-MW          242.23;      // g/mol [origin=calculated method=formula-sum]
-Tc          1126.33;      // K   [origin=predictive method=joback]
-Pc          32.579;      // bar [origin=predictive method=joback]
-omega       1.3147;      // -   [origin=predictive method=lee-kesler]
-Tb          874.26;      // K   [origin=predictive method=joback]
-HvapTb      86962.0;      // J/mol [origin=predictive method=joback]
+MW          242.230;      // g/mol [origin=calculated method=formula-sum]
+Tc          1110.54;      // K   [origin=predictive method=Tb/0.65]
+Pc          71.967;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4410;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          721.85;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      81196.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.4691511  2447.6137  -173.479);
+    Trange        (200.0  741.8);
 }
 idealGasHeatCapacity
 {
@@ -27,15 +28,15 @@ idealGasHeatCapacity
     coefficients  (-39.85 1.1586 -0.00081132 2.126e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group ACH; count 8; } { group AC; count 4; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group dCH_ring; count 8; } { group dC_ring; count 4; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "4-(4-carboxyphenyl)benzoic acid" "4,4'-biphenyldicarboxylic acid" "4,4'-bibenzoic acid" "4,4'-diphenic acid" "p,p'-diphenic acid" "4,4'-dicarboxybiphenyl" "[1,1'-biphenyl]-4,4'-dicarboxylic acid" "usaf do-69" "bibenzoic acid" "4,4'-dibenzoic acid" "4,4'-biphenyl dicarboxylic acid" "(1,1'-biphenyl)-4,4'-dicarboxylic acid" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -582710.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     582.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-415260.0
 }
+groups
+{
+    unifac ( { group ACH; count 8; } { group AC; count 4; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group dCH_ring; count 8; } { group dC_ring; count 4; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-(4-carboxyphenyl)benzoic acid" "4,4'-biphenyldicarboxylic acid" "4,4'-bibenzoic acid" "4,4'-diphenic acid" "p,p'-diphenic acid" "4,4'-dicarboxybiphenyl" "[1,1'-biphenyl]-4,4'-dicarboxylic acid" "usaf do-69" "bibenzoic acid" "4,4'-dibenzoic acid" "4,4'-biphenyl dicarboxylic acid" "(1,1'-biphenyl)-4,4'-dicarboxylic acid" );

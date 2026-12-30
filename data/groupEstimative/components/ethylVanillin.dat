@@ -1,30 +1,74 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: ethyl vanillin  (C9H10O3, CAS 121-32-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
-  WARNING: Joback fragmentation INCOMPLETE -- group atoms do not close the
-  formula C9H10O3 (delta C+1H+1O+1; Joback lacks these groups).  The `joback`
-  block AND every property estimate below are therefore UNRELIABLE for this
-  compound.  Identity and UNIFAC groups are still valid.
+  Component: 3-ethoxy-4-hydroxybenzaldehyde  (C9H10O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        ethylVanillin;
 formula     C9H10O3;
+reviewStatus interim;
 CAS         121-32-4;
 InChIKey    CBOQJANXLMLOSS-UHFFFAOYSA-N;
-jobackIncomplete   true;   // group atoms do not close the formula
 MW          166.176;      // g/mol [origin=calculated method=formula-sum]
-Tc          737.65;      // K   [origin=predictive method=joback]
-Pc          39.555;      // bar [origin=predictive method=joback]
-omega       0.5947;      // -   [origin=predictive method=lee-kesler]
-Tb          516.64;      // K   [origin=predictive method=joback]
-HvapTb      51617.0;      // J/mol [origin=predictive method=joback]
+Tc          867.54;      // K   [origin=predictive method=Tb/0.65]
+Pc          68.581;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4350;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          563.90;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60691.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          351.00;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6362998  2150.7987  -99.4241);
+    Trange        (351.0  583.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1493.8335 -1.1080212 0.00031718471);
+    Trange        (351.0  563.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2244916  0.00155893  0);
+    Trange        (351.0  563.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.924081;
+        B     2664.1487;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  351.0;
+        Tmax  563.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.740723;
+        D     -0.00017365;
+        E     0;
+        Tmin  351.0;
+        Tmax  563.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.056945016;
+    B     0;
+    Tc    867.54;
+    n     0.669459;
+    Tmin  351.0;
+    Tmax  563.9;
 }
 idealGasHeatCapacity
 {
@@ -32,15 +76,15 @@ idealGasHeatCapacity
     coefficients  (-27.819 0.81992 -0.00072832 2.715e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 1; } { group ACH; count 3; } { group AC; count 2; } { group ACOH; count 1; } { group CHO; count 1; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "3-ethoxy-4-oxidanyl-benzaldehyde" "3-ethoxy-4-hydroxybenzaldehyde" "ethylvanillin" "ethylprotal" "bourbonal" "ethavan" "ethovan" "vanirom" "benzaldehyde, 3-ethoxy-4-hydroxy-" "4-hydroxy-3-ethoxybenzaldehyde" "quantrovanil" "vanilal" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -237110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     512.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-87980.0
 }
+groups
+{
+    unifac ( { group CH3; count 1; } { group ACH; count 3; } { group AC; count 2; } { group ACOH; count 1; } { group CHO; count 1; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-ethoxy-4-oxidanyl-benzaldehyde" "3-ethoxy-4-hydroxybenzaldehyde" "ethylvanillin" "ethylprotal" "bourbonal" "ethavan" "ethovan" "vanirom" "benzaldehyde, 3-ethoxy-4-hydroxy-" "4-hydroxy-3-ethoxybenzaldehyde" "quantrovanil" "vanilal" );

@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -cyclopropylmethylimidazole  (C7H10N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nCyclopropylmethylimidazole;
+formula     C7H10N2;
+reviewStatus interim;
+InChIKey    BSRRKSSFRABLLB-UHFFFAOYSA-N;
+MW          122.171;      // g/mol [origin=calculated method=formula-sum]
+Tc          848.51;      // K   [origin=predictive method=Tb/0.65]
+Pc          40.783;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2635;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          551.53;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50989.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1974908  2006.822  -72.7797);
+    Trange        (200.0  571.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1421.1131 -1.3017593 0.00045811116);
+    Trange        (200.0  551.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9065066  0.00163694  0);
+    Trange        (200.0  551.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.582195;
+        B     2628.6982;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  551.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.068453251;
+    B     0;
+    Tc    848.51;
+    n     1.13747;
+    Tmin  200.0;
+    Tmax  551.5;
+}

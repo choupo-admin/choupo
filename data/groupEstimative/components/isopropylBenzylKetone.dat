@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Isopropyl benzyl ketone  (C11H14O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        isopropylBenzylKetone;
+formula     C11H14O;
+reviewStatus interim;
+InChIKey    ZATIMOAGKJEVGN-UHFFFAOYSA-N;
+MW          162.232;      // g/mol [origin=calculated method=formula-sum]
+Tc          786.45;      // K   [origin=predictive method=Tb/0.65]
+Pc          58.003;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3839;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          511.19;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51781.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5946028  2034.4826  -67.8403);
+    Trange        (200.0  531.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1260.547 -1.0862844 0.00036811968);
+    Trange        (200.0  511.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2429371  0.00137165  0);
+    Trange        (200.0  511.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.852951;
+        B     1734.5011;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  511.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.7133696;
+        D     -0.00098542;
+        E     0;
+        Tmin  200.0;
+        Tmax  511.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.057376746;
+    B     0;
+    Tc    786.45;
+    n     1.17631;
+    Tmin  200.0;
+    Tmax  511.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-50.052057 1.0657214 -0.00076227651 2.2463292e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -149260.0;      // J/mol ideal gas [network, indicative only]
+    s_298     495.307;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 61796.0; }
+}

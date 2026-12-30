@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-deoxy-D-glucose  (C6H12O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2DeoxyDGlucose;
+formula     C6H12O5;
+reviewStatus interim;
+InChIKey    PMMURAAUARKVCB-CERMHHMHSA-N;
+MW          164.157;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1976.7843 -2.1668703 0.00082223152);
+    Trange        (450.0  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.11025511;
+    B     0;
+    Tc    1153.85;
+    n     2.18379;
+    Tmin  450.0;
+    Tmax  550.0;
+}

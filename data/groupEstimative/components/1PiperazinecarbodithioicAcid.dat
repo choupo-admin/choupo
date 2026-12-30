@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Piperazinecarbodithioic acid  (C5H10N2S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1PiperazinecarbodithioicAcid;
+formula     C5H10N2S2;
+reviewStatus interim;
+InChIKey    IDIICHZCEIGXGB-UHFFFAOYSA-N;
+MW          162.269;      // g/mol [origin=calculated method=formula-sum]
+Tc          929.33;      // K   [origin=predictive method=Tb/0.65]
+Pc          53.533;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3528;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          604.07;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60739.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4145564  2235.6305  -96.9881);
+    Trange        (200.0  624.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.894611;
+        B     3272.2678;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  604.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.070936776;
+    B     0;
+    Tc    929.33;
+    n     1.05494;
+    Tmin  200.0;
+    Tmax  604.1;
+}

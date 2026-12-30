@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: tetrahydrofurfuryl propionate  (C8H14O3, CAS 637-65-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Tetrahydro-2-furanmethanol propanoate  (C8H14O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        tetrahydrofurfurylPropionate;
 formula     C8H14O3;
+reviewStatus interim;
 CAS         637-65-0;
 InChIKey    FMKCDSXOYLTWBR-UHFFFAOYSA-N;
 MW          158.197;      // g/mol [origin=calculated method=formula-sum]
-Tc          682.74;      // K   [origin=predictive method=joback]
-Pc          30.524;      // bar [origin=predictive method=joback]
-omega       0.5369;      // -   [origin=predictive method=lee-kesler]
-Tb          483.09;      // K   [origin=predictive method=joback]
-HvapTb      45576.0;      // J/mol [origin=predictive method=joback]
+Tc          741.56;      // K   [origin=predictive method=Tb/0.65]
+Pc          56.027;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3707;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          482.01;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48632.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5217034  1865.2956  -68.9708);
+    Trange        (200.0  502.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1333.1255 -1.0873098 0.00035511807);
+    Trange        (200.0  482.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.239561  0.00130844  0);
+    Trange        (200.0  482.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.387211;
+        B     1949.0475;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  482.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5686632;
+        D     -0.00130239;
+        E     0;
+        Tmin  200.0;
+        Tmax  482.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.062695217;
+    B     0;
+    Tc    741.56;
+    n     1.24263;
+    Tmin  200.0;
+    Tmax  482.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-22.138 0.83772 -0.0004303 5.77e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-4.535359 0.74536833 -0.00044740163 1.01528e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -595624.0;      // J/mol ideal gas [network, indicative only]
+    s_298     496.308;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 60582.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group CH2_ring; count 3; } { group CH_ring; count 1; } { group O_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "oxolan-2-ylmethyl propanoate" "2-furanmethanol, tetrahydro-, propanoate" "(tetrahydrofuran-2-yl)methyl propionate" "dl-tetrahydrofurfuryl propionate" "(+/-)-tetrahydrofurfuryl propionate" "n-butyric acid tetrahydrofurfuryl ester" "n-propionic acid tetrahydrofurfuryl ester" "2-furanmethanol, tetrahydro-, 2-propanoate" "tetrahydrofurfuryl propanoate" "2-tetrahydrofurylmethyl propionate" "tetrahydro-2-furanmethyl propanoate" "propanoic acid 2-oxolanylmethyl ester" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -597250.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     417.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-343460.0
-}

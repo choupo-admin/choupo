@@ -1,36 +1,72 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-pyridinecarboxaldehyde  (C6H5NO, CAS 1121-60-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
-  WARNING: Joback fragmentation INCOMPLETE -- group atoms do not close the
-  formula C6H5NO (delta C+1H+1O+1; Joback lacks these groups).  The `joback`
-  block AND every property estimate below are therefore UNRELIABLE for this
-  compound.  Identity and UNIFAC groups are still valid.
+  Component: pyridine, 2-formyl-  (C6H5NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Pyridinecarboxaldehyde;
 formula     C6H5NO;
+reviewStatus interim;
 CAS         1121-60-4;
 InChIKey    CSDSSGBPEUDDEE-UHFFFAOYSA-N;
-jobackIncomplete   true;   // group atoms do not close the formula
 MW          107.112;      // g/mol [origin=calculated method=formula-sum]
-Tc          620.40;      // K   [origin=predictive method=joback]
-Pc          49.733;      // bar [origin=predictive method=joback]
-omega       0.2445;      // -   [origin=predictive method=lee-kesler]
-Tb          393.68;      // K   [origin=predictive method=joback]
-HvapTb      35063.0;      // J/mol [origin=predictive method=joback]
+Tc          741.64;      // K   [origin=predictive method=Tb/0.65]
+Pc          55.384;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3674;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          482.06;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48382.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5259391  1878.8707  -66.406);
+    Trange        (200.0  502.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1499.6921 -1.346968 0.0004758647);
+    Trange        (200.0  482.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7693887  0.00145585  0);
+    Trange        (200.0  482.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.659906;
+        B     1704.8701;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  482.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.070890606;
+    B     0;
+    Tc    741.64;
+    n     0.898461;
+    Tmin  200.0;
+    Tmax  482.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-45.91 0.53676 -0.00049606 1.842e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-22.880589 0.53864755 -0.00041416937 1.2672835e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   178600.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     376.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=233060.0
 }
 groups
 {
@@ -38,9 +74,3 @@ groups
     joback ( { group dCH_ring; count 4; } { group dC_ring; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "pyridine-2-carbaldehyde" "picolinaldehyde" "pyridine-2-aldehyde" "picolinal" "2-formylpyridine" "2-pyridaldehyde" "o-nicotinaldehyde" "picolinic aldehyde" "pyridine-2-carboxaldehyde" "2-picolinaldehyde" "2-pyridylaldehyde" "2-picolinealdehyde" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   178600.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     376.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=233060.0
-}

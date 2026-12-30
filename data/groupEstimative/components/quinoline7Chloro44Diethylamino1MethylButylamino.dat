@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinoline, 7-chloro-4-(4-diethylamino-1-methyl)butylamino-  (C18H26ClN3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinoline7Chloro44Diethylamino1MethylButylamino;
+formula     C18H26ClN3;
+reviewStatus interim;
+InChIKey    WHTVZRBIWZFKQO-UHFFFAOYSA-N;
+MW          319.877;      // g/mol [origin=calculated method=formula-sum]
+Tc          1152.92;      // K   [origin=predictive method=Tb/0.65]
+Pc          30.599;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1603;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          749.40;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65177.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7527212  2316.0541  -131.292);
+    Trange        (200.0  769.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1374.9071 -1.179495 0.00037431641);
+    Trange        (200.0  749.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.0616165  0.00094719  0);
+    Trange        (200.0  749.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.28587;
+        B     4332.9722;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  749.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8704626;
+        D     -0.00024317;
+        E     0;
+        Tmin  200.0;
+        Tmax  749.4;
+    }
+}

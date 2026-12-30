@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Butanone oxime, 3-isopropylamino-3-methyl-  (C8H18N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2ButanoneOxime3Isopropylamino3Methyl;
+formula     C8H18N2O;
+reviewStatus interim;
+InChIKey    SAJMEQWZYZZZOJ-UHFFFAOYSA-N;
+MW          158.245;      // g/mol [origin=calculated method=formula-sum]
+Tc          772.28;      // K   [origin=predictive method=Tb/0.65]
+Pc          90.541;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5317;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          501.98;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57221.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9903523  2094.7745  -81.7372);
+    Trange        (200.0  522.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1234.1633 -1.1592728 0.00042215457);
+    Trange        (200.0  502.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.369816  0.00178766  0);
+    Trange        (200.0  502.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.172853;
+        B     3649.9871;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  502.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5837818;
+        D     -0.00103506;
+        E     0;
+        Tmin  200.0;
+        Tmax  502.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.050556244;
+    B     0;
+    Tc    772.28;
+    n     1.11265;
+    Tmin  200.0;
+    Tmax  502.0;
+}

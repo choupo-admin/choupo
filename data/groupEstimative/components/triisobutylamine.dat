@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: triisobutylamine  (C12H27N, CAS 1116-40-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: triisobutylamine  (C12H27N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        triisobutylamine;
 formula     C12H27N;
+reviewStatus interim;
 CAS         1116-40-1;
 InChIKey    IIFFFBSAXDNJHX-UHFFFAOYSA-N;
 MW          185.355;      // g/mol [origin=calculated method=formula-sum]
-Tc          654.79;      // K   [origin=predictive method=joback]
-Pc          18.139;      // bar [origin=predictive method=joback]
-omega       0.5535;      // -   [origin=predictive method=lee-kesler]
-Tb          485.28;      // K   [origin=predictive method=joback]
-HvapTb      43185.0;      // J/mol [origin=predictive method=joback]
+Tc          698.65;      // K   [origin=predictive method=Tb/0.65]
+Pc          32.910;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1848;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          454.12;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      40394.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8248675  1425.6143  -80.8418);
+    Trange        (260.0  474.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1074.4341 -1.150388 0.00046359879);
+    Trange        (260.0  454.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5662376  0.00132325  0);
+    Trange        (260.0  454.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.159126;
+        B     1250.1981;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  454.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6484128;
+        D     -0.00174121;
+        E     0;
+        Tmin  260.0;
+        Tmax  454.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.05145034;
+    B     0;
+    Tc    698.65;
+    n     1.52492;
+    Tmin  260.0;
+    Tmax  454.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-23.757 1.28552 -0.0007512 1.675e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-48.571738 1.3981287 -0.00083768282 1.9669628e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -239320.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     610.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=153620.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH3; count 6; } { group CH2; count 3; } { group CH; count 3; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-methyl-n,n-bis(2-methylpropyl)propan-1-amine" "1-propanamine, 2-methyl-n,n-bis(2-methylpropyl)-" "tris(2-methylpropyl)amine" "triisobutylamine(6ci,7ci,8ci)" "n,n-diisobutyl-2-methylpropan-1-amine" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -239320.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     610.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=153620.0
-}

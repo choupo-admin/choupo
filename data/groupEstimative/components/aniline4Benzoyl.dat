@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aniline, 4-benzoyl-  (C13H11NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        aniline4Benzoyl;
+formula     C13H11NO;
+reviewStatus interim;
+InChIKey    RBKHNGHPZZZJCI-UHFFFAOYSA-N;
+MW          197.237;      // g/mol [origin=calculated method=formula-sum]
+Tc          993.21;      // K   [origin=predictive method=Tb/0.65]
+Pc          42.195;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2704;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          645.59;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61308.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          396.15;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1199315  2203.0122  -110.126);
+    Trange        (396.1  665.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3866556  0.00140771  0);
+    Trange        (396.1  645.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.706198;
+        B     3205.8772;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  396.1;
+        Tmax  645.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.065128037;
+    B     0;
+    Tc    993.21;
+    n     1.11923;
+    Tmin  396.1;
+    Tmax  645.6;
+}

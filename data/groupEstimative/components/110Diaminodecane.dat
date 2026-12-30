@@ -1,31 +1,87 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,10-diaminodecane  (C10H24N2, CAS 646-25-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,10-diaminodecane  (C10H24N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        110Diaminodecane;
 formula     C10H24N2;
+reviewStatus interim;
 CAS         646-25-3;
 InChIKey    YQLZOAVZWJBZSY-UHFFFAOYSA-N;
 MW          172.316;      // g/mol [origin=calculated method=formula-sum]
-Tc          757.71;      // K   [origin=predictive method=joback]
-Pc          23.474;      // bar [origin=predictive method=joback]
-omega       0.8566;      // -   [origin=predictive method=lee-kesler]
-Tb          573.46;      // K   [origin=predictive method=joback]
-HvapTb      59136.0;      // J/mol [origin=predictive method=joback]
+Tc          736.00;      // K   [origin=measured]
+Pc          19.065;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5986;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          546.64;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54821.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          332.90;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2877893  1913.4239  -99.7932);
+    Trange        (332.9  566.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1156.5217 -1.0939675 0.00038238242);
+    Trange        (332.9  546.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5266213  0.00163282  0);
+    Trange        (332.9  546.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.277826;
+        B     2502.5288;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  332.9;
+        Tmax  546.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4493442;
+        D     -0.00099819;
+        E     0;
+        Tmin  332.9;
+        Tmax  546.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.046962327;
+    B     0;
+    Tc    736.00;
+    n     0.744003;
+    Tmin  332.9;
+    Tmax  546.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (6.78 1.0776 -0.000607 1.298e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-35.945388 1.249163 -0.0007183498 1.5356475e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -181476.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     638.929;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 80200.0; }
 }
 groups
 {
@@ -33,9 +89,3 @@ groups
     joback ( { group CH2; count 10; } { group NH2; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "decane-1,10-diamine" "1,10-decanediamine" "decamethylenediamine" "decyldiamine" "1,10-decamethylenediamine" "10-amino-decyl-amine" "da10; decamethylenediamine" "k834" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -182150.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     648.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=166220.0
-}

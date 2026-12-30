@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(4-Formylphenyl)acetamide  (C9H9NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n4FormylphenylAcetamide;
+formula     C9H9NO2;
+reviewStatus interim;
+InChIKey    SKLUWKYNZNXSLX-UHFFFAOYSA-N;
+MW          163.176;      // g/mol [origin=calculated method=formula-sum]
+Tc          1025.90;      // K   [origin=predictive method=Tb/0.65]
+Pc          61.030;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3903;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          666.83;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70948.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3978791  2314.7438  -139.818);
+    Trange        (440.0  686.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1671.6983 -1.5476306 0.00050411841);
+    Trange        (440.0  666.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1695807  0.00165917  0);
+    Trange        (440.0  666.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.528588;
+        B     3452.7014;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  440.0;
+        Tmax  666.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.067690143;
+    B     0;
+    Tc    1025.90;
+    n     1.05597;
+    Tmin  440.0;
+    Tmax  666.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-25.692988 0.82772684 -0.00059195558 1.6715435e-07);
+    Trange        (298.15  1000);
+}

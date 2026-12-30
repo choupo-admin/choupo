@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,4'-bis(N-carbazole)biphenyl  (C36H24N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        44BisNCarbazoleBiphenyl;
+formula     C36H24N2;
+reviewStatus interim;
+InChIKey    VFUDMQLBKNMONU-UHFFFAOYSA-N;
+MW          484.602;      // g/mol [origin=calculated method=formula-sum]
+Tm          554.42;      // K   [origin=measured]

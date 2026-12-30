@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Isazophos  (C9H17ClN3O3PS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        isazophos;
+formula     C9H17ClN3O3PS;
+reviewStatus interim;
+InChIKey    XRHGWAGWAHHFLF-UHFFFAOYSA-N;
+MW          313.737;      // g/mol [origin=calculated method=formula-sum]
+Tc          776.97;      // K   [origin=predictive method=Tb/0.65]
+Pc          23.714;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0780;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          505.03;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      39862.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.5790329  1564.1037  -67.3149);
+    Trange        (200.0  525.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1688.4575 -1.6940586 0.00064953903);
+    Trange        (200.0  505.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.073608723;
+    B     0;
+    Tc    776.97;
+    n     1.50019;
+    Tmin  200.0;
+    Tmax  505.0;
+}

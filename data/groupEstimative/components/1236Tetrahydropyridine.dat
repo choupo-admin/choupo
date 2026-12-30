@@ -1,25 +1,67 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,2,3,6-tetrahydropyridine  (C5H9N, CAS 694-05-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,2,5,6-Tetrahydropyridine  (C5H9N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1236Tetrahydropyridine;
 formula     C5H9N;
+reviewStatus interim;
 CAS         694-05-3;
 InChIKey    FTAHXMZRJCZXDL-UHFFFAOYSA-N;
 MW          83.134;      // g/mol [origin=calculated method=formula-sum]
-Tc          605.10;      // K   [origin=predictive method=joback]
-Pc          51.093;      // bar [origin=predictive method=joback]
-omega       0.2702;      // -   [origin=predictive method=lee-kesler]
-Tb          385.93;      // K   [origin=predictive method=joback]
-HvapTb      34512.0;      // J/mol [origin=predictive method=joback]
+Tc          598.93;      // K   [origin=predictive method=Tb/0.65]
+Pc          40.979;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2611;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          389.30;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      36582.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1045375  1332.5131  -64.2074);
+    Trange        (230.0  409.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1271.8926 -1.4120848 0.00060337468);
+    Trange        (230.0  389.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.6084473  0.00166636  0);
+    Trange        (230.0  389.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.206139;
+        B     1275.3097;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  389.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.064212532;
+    B     0;
+    Tc    598.93;
+    n     0.999952;
+    Tmin  230.0;
+    Tmax  389.3;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   73059.5;      // J/mol ideal gas [network, indicative only]
+    s_298     314.249;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 41516.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group CH2_ring; count 3; } { group dCH_ring; count 2; } { group NH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "pyridine, 1,2,3,6-tetrahydro-" "1,2,5,6-tetrahydropyridine" "3-piperideine" "delta3-piperidine" "delta(3)-piperideine" ".delta.3-piperidine" "1,3,6-tetrahydropyridine" "1,5,6-tetrahydropyridine" "pyridine, 1,2,3,6-tetrahydro- (8ci)(9ci)" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   23720.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     319.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=141050.0
-}

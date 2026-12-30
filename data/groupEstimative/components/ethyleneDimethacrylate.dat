@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: ethylene dimethacrylate  (C10H14O4, CAS 97-90-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: ethane-1,2-diyl bis(2-methylacrylate)  (C10H14O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        ethyleneDimethacrylate;
 formula     C10H14O4;
+reviewStatus interim;
 CAS         97-90-5;
 InChIKey    STVZJERGLQHEKB-UHFFFAOYSA-N;
 MW          198.218;      // g/mol [origin=calculated method=formula-sum]
-Tc          725.44;      // K   [origin=predictive method=joback]
-Pc          23.248;      // bar [origin=predictive method=joback]
-omega       0.6950;      // -   [origin=predictive method=lee-kesler]
-Tb          537.96;      // K   [origin=predictive method=joback]
-HvapTb      51488.0;      // J/mol [origin=predictive method=joback]
+Tc          820.26;      // K   [origin=predictive method=Tb/0.65]
+Pc          62.125;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4044;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          533.17;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55475.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.59895  2069.7517  -82.5596);
+    Trange        (270.0  553.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1412.7285 -1.2597698 0.00042855707);
+    Trange        (270.0  533.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4457456  0.00143933  0);
+    Trange        (270.0  533.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.9764;
+        B     2252.6133;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  533.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5217868;
+        D     -0.00128056;
+        E     0;
+        Tmin  270.0;
+        Tmax  533.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.058978981;
+    B     0;
+    Tc    820.26;
+    n     1.32851;
+    Tmin  270.0;
+    Tmax  533.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (39.252 0.80404 -0.0003814 3.2e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-5.2071908 1.0015739 -0.00062846632 1.5007228e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -623946.5;      // J/mol ideal gas [network, indicative only]
+    s_298     633.526;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 70303.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group dCH2; count 2; } { group dC; count 2; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(2-methylprop-2-enoyloxy)ethyl 2-methylprop-2-enoate" "ethylene glycol dimethacrylate" "glycol dimethacrylate" "diglycol dimethacrylate" "ethanediol dimethacrylate" "ethylenedimethyacrylate" "ethylene methacrylate" "1,2-bis(methacryloyloxy)ethane" "ethyldiol metacrylate" "methacrylic acid, ethylene ester" "ethyldiol methacrylate" "ethylene glycol bis(methacrylate)" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -653010.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     630.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-428840.0
-}

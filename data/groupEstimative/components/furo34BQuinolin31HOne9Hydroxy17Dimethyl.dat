@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Furo[3,4-b]quinolin-3(1H)-one, 9-hydroxy-1,7-dimethyl-  (C13H11NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        furo34BQuinolin31HOne9Hydroxy17Dimethyl;
+formula     C13H11NO3;
+reviewStatus interim;
+InChIKey    ICOKVFLDKYWISG-UHFFFAOYSA-N;
+MW          229.235;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5897734  0.0011771  0);
+    Trange        (200.0  550.0);
+}

@@ -1,25 +1,60 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: n-phenylpiperidine  (C11H15N, CAS 4096-20-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: N -phenylpiperidine  (C11H15N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nPhenylpiperidine;
 formula     C11H15N;
+reviewStatus interim;
 CAS         4096-20-2;
 InChIKey    LLSKXGRDUPMXLC-UHFFFAOYSA-N;
 MW          161.248;      // g/mol [origin=calculated method=formula-sum]
-Tc          742.88;      // K   [origin=predictive method=joback]
-Pc          33.335;      // bar [origin=predictive method=joback]
-omega       0.4226;      // -   [origin=predictive method=lee-kesler]
-Tb          510.35;      // K   [origin=predictive method=joback]
-HvapTb      44965.0;      // J/mol [origin=predictive method=joback]
+Tc          819.85;      // K   [origin=predictive method=Tb/0.65]
+Pc          48.553;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3226;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          532.90;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51689.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3819374  2014.3609  -72.6024);
+    Trange        (280.0  552.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1260.6352 -0.97885454 0.00029743889);
+    Trange        (280.0  532.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1731095  0.00152639  0);
+    Trange        (280.0  532.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.388985;
+        B     2131.5256;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  532.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.055395696;
+    B     0;
+    Tc    819.85;
+    n     0.898363;
+    Tmin  280.0;
+    Tmax  532.9;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +62,15 @@ idealGasHeatCapacity
     coefficients  (-118.13 1.252 -0.0009012 2.503e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2; count 4; } { group ACH; count 5; } { group AC; count 1; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH2_ring; count 5; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "1-phenylpiperidine" "piperidine, 1-phenyl-" "1-phenyl-piperidine" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   114510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     486.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=309190.0
 }
+groups
+{
+    unifac ( { group CH2; count 4; } { group ACH; count 5; } { group AC; count 1; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2_ring; count 5; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-phenylpiperidine" "piperidine, 1-phenyl-" "1-phenyl-piperidine" );

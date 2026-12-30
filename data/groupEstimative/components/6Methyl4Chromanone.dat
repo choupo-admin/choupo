@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 6-methyl-4-chromanone  (C10H10O2, CAS 39513-75-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 6-methyl-4-chromanone  (C10H10O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        6Methyl4Chromanone;
 formula     C10H10O2;
+reviewStatus interim;
 CAS         39513-75-2;
 InChIKey    RJHXEPLSJAVTFW-UHFFFAOYSA-N;
 MW          162.188;      // g/mol [origin=calculated method=formula-sum]
-Tc          822.88;      // K   [origin=predictive method=joback]
-Pc          36.159;      // bar [origin=predictive method=joback]
-omega       0.5475;      // -   [origin=predictive method=lee-kesler]
-Tb          575.49;      // K   [origin=predictive method=joback]
-HvapTb      50605.0;      // J/mol [origin=predictive method=joback]
+Tc          876.68;      // K   [origin=predictive method=Tb/0.65]
+Pc          59.226;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3890;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          569.84;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58411.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          307.80;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5690254  2216.2552  -84.1747);
+    Trange        (307.8  589.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1431.8154 -1.0330578 0.00029152325);
+    Trange        (307.8  569.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1225023  0.00147903  0);
+    Trange        (307.8  569.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.224023;
+        B     2211.1084;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  307.8;
+        Tmax  569.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.78597;
+        D     -0.0003719;
+        E     0;
+        Tmin  307.8;
+        Tmax  569.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.060527687;
+    B     0;
+    Tc    876.68;
+    n     0.950876;
+    Tmin  307.8;
+    Tmax  569.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-19.06 0.75242 -0.00038862 5.94e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-35.911692 0.90535714 -0.00066894538 2.0077687e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -218860.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     268.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-25880.0
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2_ring; count 2; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group O_ring; count 1; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "6-methyl-2,3-dihydrochromen-4-one" "6-methylchroman-4-one" "6-methyl-2,3-dihydro-4h-chromen-4-one" "6-methyl-2,3-dihydro-1-benzopyran-4-one" "4h-1-benzopyran-4-one, 2,3-dihydro-6-methyl-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -218860.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     268.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-25880.0
-}

@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Azapentanoic acid, 3-carboxymethyl-2-(p-tolyl)-  (C13H17NO4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3AzapentanoicAcid3Carboxymethyl2PTolyl;
+formula     C13H17NO4;
+reviewStatus interim;
+InChIKey    CSJCXOYCVKSSGR-UHFFFAOYSA-N;
+MW          251.282;      // g/mol [origin=calculated method=formula-sum]
+Tc          1018.81;      // K   [origin=predictive method=Tb/0.65]
+Pc          92.235;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5260;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          662.22;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      78575.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.7502604  2405.2575  -155.272);
+    Trange        (200.0  682.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1648.6983 -1.649209 0.00060263824);
+    Trange        (200.0  662.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8047685  0.0009623  0);
+    Trange        (200.0  662.2);
+}
+surfaceTension   // network, screening only
+{
+    A     0.068557877;
+    B     0;
+    Tc    1018.81;
+    n     1.65157;
+    Tmin  200.0;
+    Tmax  662.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-16.661186 1.2306595 -0.00078576639 1.9003185e-07);
+    Trange        (298.15  1000);
+}

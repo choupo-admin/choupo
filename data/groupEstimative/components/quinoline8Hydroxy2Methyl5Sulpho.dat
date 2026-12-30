@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinoline, 8-hydroxy-2-methyl-5-sulpho-  (C10H9NO4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinoline8Hydroxy2Methyl5Sulpho;
+formula     C10H9NO4S;
+reviewStatus interim;
+InChIKey    RDYCCKHYFOQHOD-UHFFFAOYSA-N;
+MW          239.245;      // g/mol [origin=calculated method=formula-sum]
+Tc          1126.11;      // K   [origin=predictive method=Tb/0.65]
+Pc          45.725;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2922;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          731.97;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72413.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0866628  2359.0802  -153.899);
+    Trange        (200.0  752.0);
+}

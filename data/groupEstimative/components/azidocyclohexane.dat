@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: azidocyclohexane  (C6H11N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        azidocyclohexane;
+formula     C6H11N3;
+reviewStatus interim;
+InChIKey    ODSNIGPBQIINLA-UHFFFAOYSA-N;
+MW          125.175;      // g/mol [origin=calculated method=formula-sum]
+Tc          697.45;      // K   [origin=predictive method=Tb/0.65]
+Pc          34.595;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2109;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          453.34;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      39484.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: boiling point within 25 K for half of the compounds
+    coefficients  (4.1046348  1674.23  -44.8831);
+    Trange        (250.0  473.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1256.0129 -1.0499656 0.00034816479);
+    Trange        (250.0  453.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9439163  0.00128181  0);
+    Trange        (250.0  453.3);
+}
+surfaceTension   // network, screening only
+{
+    A     0.065558294;
+    B     0;
+    Tc    697.45;
+    n     1.25913;
+    Tmin  250.0;
+    Tmax  453.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-15.229347 0.54806739 -0.00033453401 7.3798622e-08);
+    Trange        (298.15  1000);
+}

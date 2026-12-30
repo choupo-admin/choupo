@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrazolo[3,4-d]pyrimidine, 1-methyl-4-methylamino-  (C7H9N5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazolo34DPyrimidine1Methyl4Methylamino;
+formula     C7H9N5;
+reviewStatus interim;
+InChIKey    KOTSAGHCUMHESG-UHFFFAOYSA-N;
+MW          163.184;      // g/mol [origin=calculated method=formula-sum]
+Tc          1001.41;      // K   [origin=predictive method=Tb/0.65]
+Pc          36.024;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2189;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          650.92;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58648.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0026663  2209.5355  -98.1108);
+    Trange        (200.0  670.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3062447  0.00142732  0);
+    Trange        (200.0  650.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.703346;
+        B     3609.4866;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  650.9;
+    }
+}

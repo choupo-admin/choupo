@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 1,2-dihydro-2-imino-1,4,6-trimethyl-5-phenyl-  (C13H15N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine12Dihydro2Imino146Trimethyl5Phenyl;
+formula     C13H15N3;
+reviewStatus interim;
+InChIKey    UVJLEUDNZAVRMI-UHFFFAOYSA-N;
+MW          213.284;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7474901  0.00084516  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.092610335;
+    B     0;
+    Tc    1153.85;
+    n     2.542;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-60.430252 1.2668569 -0.00089198218 2.4786198e-07);
+    Trange        (298.15  1000);
+}

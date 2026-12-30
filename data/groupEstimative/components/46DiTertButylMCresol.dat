@@ -1,25 +1,54 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4,6-di-tert-butyl-m-cresol  (C15H24O, CAS 497-39-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,4-di-tert-butyl-5-methylphenol  (C15H24O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        46DiTertButylMCresol;
 formula     C15H24O;
+reviewStatus interim;
 CAS         497-39-2;
 InChIKey    WYSSJDOPILWQDC-UHFFFAOYSA-N;
 MW          220.356;      // g/mol [origin=calculated method=formula-sum]
-Tc          880.40;      // K   [origin=predictive method=joback]
-Pc          21.236;      // bar [origin=predictive method=joback]
-omega       0.6524;      // -   [origin=predictive method=lee-kesler]
-Tb          653.60;      // K   [origin=predictive method=joback]
-HvapTb      63006.0;      // J/mol [origin=predictive method=joback]
+Tc          851.23;      // K   [origin=predictive method=Tb/0.65]
+Pc          65.864;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4247;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          553.30;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58309.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6739379  2190.4677  -84.0706);
+    Trange        (340.0  573.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1151.1831 -0.77353086 0.00020542805);
+    Trange        (340.0  553.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7914023  0.00111184  0);
+    Trange        (340.0  553.3);
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.037697896;
+    B     0;
+    Tc    851.23;
+    n     0.715449;
+    Tmin  340.0;
+    Tmax  553.3;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -305962.0;      // J/mol ideal gas [network, indicative only]
+    s_298     622.847;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 77734.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +62,3 @@ groups
     joback ( { group CH3; count 7; } { group C; count 2; } { group dCH_ring; count 2; } { group dC_ring; count 4; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,4-ditert-butyl-5-methyl-phenol" "dbmc" "di-tert-butyl-m-cresol" "phenol, 2,4-bis(1,1-dimethylethyl)-5-methyl-" "4,6-di-t-butyl-m-cresol" "4,6-di-tert-butyl-3-methylphenol" "2,4-di-t-butyl-5-methylphenol" "m-cresol, 4,6-di-tert-butyl-" "2,4-ditert-butyl-5-methylphenol" "2,4-di-tert-butyl-5-methylphenol" "3-methyl-4,6-di-tert-butylphenol" "2,4-bis(1,1-dimethylethyl)-5-methylphenol" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -334150.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     570.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=19630.0
-}

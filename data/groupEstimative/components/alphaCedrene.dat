@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: alpha-cedrene  (C15H24)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        alphaCedrene;
+formula     C15H24;
+reviewStatus interim;
+InChIKey    IRAQOCYXUMOFCW-OSFYFWSMSA-N;
+MW          204.357;      // g/mol [origin=calculated method=formula-sum]
+Tc          820.33;      // K   [origin=predictive method=Tb/0.65]
+Pc          36.378;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2216;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          533.21;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48296.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (3.9977579  1796.0719  -83.2989);
+    Trange        (300.0  553.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1141.8647 -0.82295788 0.0002343579);
+    Trange        (300.0  533.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4176838  0.00147072  0);
+    Trange        (300.0  533.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.734755;
+        B     2287.9248;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  533.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.044517538;
+    B     0;
+    Tc    820.33;
+    n     1.01319;
+    Tmin  300.0;
+    Tmax  533.2;
+}

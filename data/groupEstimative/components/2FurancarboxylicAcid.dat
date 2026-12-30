@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-furancarboxylic acid  (C5H4O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2FurancarboxylicAcid;
+formula     C5H4O3;
+reviewStatus interim;
+InChIKey    SMNDYUVBFMFKNZ-UHFFFAOYSA-N;
+MW          112.084;      // g/mol [origin=calculated method=formula-sum]
+Tc          813.20;      // K   [origin=predictive method=Tb/0.65]
+Pc          90.558;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5248;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          528.58;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61519.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          403.35;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8362533  2028.8398  -108.577);
+    Trange        (403.4  548.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1728.3119 -1.5237696 0.00049810013);
+    Trange        (403.4  528.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.5924721  0.00197666  0);
+    Trange        (403.4  528.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.801219;
+        B     2165.6331;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  403.4;
+        Tmax  528.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.057537024;
+    B     0;
+    Tc    813.20;
+    n     0.697267;
+    Tmin  403.4;
+    Tmax  528.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (4.7477795 0.45175563 -0.00032561245 9.0934347e-08);
+    Trange        (298.15  1000);
+}

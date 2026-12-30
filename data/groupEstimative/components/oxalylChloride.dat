@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: oxalyl chloride  (C2Cl2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        oxalylChloride;
+formula     C2Cl2O2;
+reviewStatus interim;
+InChIKey    CTSLXHKWHWQRSH-UHFFFAOYSA-N;
+MW          126.920;      // g/mol [origin=calculated method=formula-sum]
+Tc          586.60;      // K   [origin=predictive method=Tb/0.65]
+Pc          40.596;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2626;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          381.29;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35117.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2094057  1400.5363  -48.1193);
+    Trange        (260.0  401.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1970.5877 -1.4646691 0.00044793033);
+    Trange        (260.0  381.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8677769  0.00019729  0);
+    Trange        (260.0  381.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -9.988274;
+        B     923.89667;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  381.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.510072;
+        D     -0.00158665;
+        E     0;
+        Tmin  260.0;
+        Tmax  381.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.053495004;
+    B     0;
+    Tc    586.60;
+    n     0.69884;
+    Tmin  260.0;
+    Tmax  381.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (62.759608 0.13045878 -0.00013604344 4.7822734e-08);
+    Trange        (298.15  1000);
+}

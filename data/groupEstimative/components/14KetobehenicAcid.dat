@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 14-Ketobehenic acid  (C22H42O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        14KetobehenicAcid;
+formula     C22H42O3;
+reviewStatus interim;
+InChIKey    VJZKKIZVRSPFOB-UHFFFAOYSA-N;
+MW          354.575;      // g/mol [origin=calculated method=formula-sum]
+Tc          1122.85;      // K   [origin=predictive method=Tb/0.65]
+Pc          48.282;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3086;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          729.85;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      73775.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1009676  2318.3059  -163.756);
+    Trange        (360.0  749.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1214.8101 -1.0337154 0.00031669043);
+    Trange        (360.0  729.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.2375446  0.00124225  0);
+    Trange        (360.0  729.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.391058;
+        B     3176.4397;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  729.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.3234736;
+        D     -0.00139062;
+        E     0;
+        Tmin  360.0;
+        Tmax  729.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.056154069;
+    B     0;
+    Tc    1122.85;
+    n     1.99022;
+    Tmin  360.0;
+    Tmax  729.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-64.950067 2.3704697 -0.001432546 3.3702859e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -959964.5;      // J/mol ideal gas [network, indicative only]
+    s_298     1099.290;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 158994.0; }
+}

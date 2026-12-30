@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: thiazolidine, 3-methyl-2-phenylimino-  (C10H12N2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        thiazolidine3Methyl2Phenylimino;
+formula     C10H12N2S;
+reviewStatus interim;
+InChIKey    GACCHRZLNADJNW-UHFFFAOYSA-N;
+MW          192.280;      // g/mol [origin=calculated method=formula-sum]
+Tc          935.28;      // K   [origin=predictive method=Tb/0.65]
+Pc          55.619;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3652;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          607.94;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61848.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4424112  2251.9333  -100.365);
+    Trange        (200.0  627.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1495.7397 -1.2242251 0.00038797605);
+    Trange        (200.0  607.9);
+}

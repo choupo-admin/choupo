@@ -1,31 +1,64 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3,3,4,4,5,5,5-heptafluoropentan-2-one  (C5H3F7O, CAS 355-17-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,1,1,2,2,3,3-heptafluoropentan-4-one  (C5H3F7O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3344555Heptafluoropentan2One;
 formula     C5H3F7O;
+reviewStatus interim;
 CAS         355-17-9;
 InChIKey    XJYXROGTQYHLTH-UHFFFAOYSA-N;
 MW          212.064;      // g/mol [origin=calculated method=formula-sum]
-Tc          499.97;      // K   [origin=predictive method=joback]
-Pc          27.906;      // bar [origin=predictive method=joback]
-omega       0.4857;      // -   [origin=predictive method=lee-kesler]
-Tb          353.07;      // K   [origin=predictive method=joback]
-HvapTb      23863.0;      // J/mol [origin=predictive method=joback]
+Tc          476.55;      // K   [origin=measured]
+Pc          23.027;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4163;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          337.59;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      32113.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.0339655  1102.4968  -63.8973);
+    Trange        (230.0  357.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (2563.0122 -4.7127111 0.0030354068);
+    Trange        (230.0  337.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.973143  0.00195299  0);
+    Trange        (230.0  337.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.245661;
+        B     1142.0026;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  337.6;
+    }
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-25.08 0.91082 -0.0008597 2.9416e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-13.185356 0.87237601 -0.00083008089 3.0132464e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1670771.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     499.796;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 36684.0; }
 }
 groups
 {
@@ -33,9 +66,3 @@ groups
     joback ( { group CH3; count 1; } { group C; count 3; } { group F; count 7; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3,3,4,4,5,5,5-heptakis(fluoranyl)pentan-2-one" "methyl heptafluoropropyl ketone" "methyl heptafluoropropylketone" "3,3,4,4,5,5,5-heptafluoro-2-pentanone" "2-pentanone,3,3,4,4,5,5,5-heptafluoro-" "2-pentanone, 3,3,4,4,5,5,5-heptafluoro-" "3,3,4,4,5,5,5-heptafluoropentan-2-one;hfk 447mcc;heptafluoropropyl methyl ketone;methyl heptafluoropropyl ketone;3,3,4,4,5,5,5-heptafluoropentan-2-one;1,1,1,2,2,3,3-heptafluoro-4-pentanone;" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -1658130.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     482.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1492850.0
-}

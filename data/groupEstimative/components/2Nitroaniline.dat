@@ -1,0 +1,78 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-nitroaniline  (C6H6N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Nitroaniline;
+formula     C6H6N2O2;
+reviewStatus interim;
+InChIKey    DPJCXCZTLWNFOH-UHFFFAOYSA-N;
+MW          138.126;      // g/mol [origin=calculated method=formula-sum]
+Tc          871.57;      // K   [origin=predictive method=Tb/0.65]
+Pc          30.714;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1717;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          566.52;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47362.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          344.15;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: boiling point within 25 K for half of the compounds
+    coefficients  (4.0112793  2081.4901  -46.8701);
+    Trange        (344.1  586.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1543.2094 -0.94979993 0.00023395392);
+    Trange        (344.1  566.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.84568  0.0016282  0);
+    Trange        (344.1  566.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.433835;
+        B     1451.5261;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  344.1;
+        Tmax  566.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6482806;
+        D     -0.00063627;
+        E     0;
+        Tmin  344.1;
+        Tmax  566.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.06152694;
+    B     0;
+    Tc    871.57;
+    n     0.615344;
+    Tmin  344.1;
+    Tmax  566.5;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   63800.0;      // J/mol ideal gas [measured]
+    s_298     366.899;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 70070.0; }
+}

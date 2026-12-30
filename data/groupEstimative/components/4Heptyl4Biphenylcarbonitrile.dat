@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4'-heptyl-4-biphenylcarbonitrile  (C20H23N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Heptyl4Biphenylcarbonitrile;
+formula     C20H23N;
+reviewStatus interim;
+InChIKey    ZGOWXOZNUNZPAV-UHFFFAOYSA-N;
+MW          277.411;      // g/mol [origin=calculated method=formula-sum]
+Tc          1103.00;      // K   [origin=predictive method=Tb/0.65]
+Pc          37.239;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2268;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          716.95;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66042.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          316.15;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9600473  2329.9636  -127.729);
+    Trange        (316.1  736.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1295.5241 -1.023447 0.00029968522);
+    Trange        (316.1  716.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8310035  0.00115432  0);
+    Trange        (316.1  716.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.781908;
+        B     2954.5874;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  316.1;
+        Tmax  716.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.057492151;
+    B     0;
+    Tc    1103.00;
+    n     1.63999;
+    Tmin  316.1;
+    Tmax  716.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-111.59436 1.9915412 -0.0014504424 4.3236223e-07);
+    Trange        (298.15  1000);
+}

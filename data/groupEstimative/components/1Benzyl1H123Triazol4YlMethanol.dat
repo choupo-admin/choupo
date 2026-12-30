@@ -1,0 +1,33 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (1-benzyl-1H-1,2,3-triazol-4-yl)methanol  (C10H11N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Benzyl1H123Triazol4YlMethanol;
+formula     C10H11N3O;
+reviewStatus interim;
+InChIKey    SXNXKULRKDCYLM-UHFFFAOYSA-N;
+MW          189.218;      // g/mol [origin=calculated method=formula-sum]
+Tm          351.85;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1573.8027 -1.5786969 0.00057412475);
+    Trange        (351.9  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5737453  0.00121016  0);
+    Trange        (351.9  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.087636189;
+    B     0;
+    Tc    1153.85;
+    n     2.33828;
+    Tmin  351.9;
+    Tmax  550.0;
+}

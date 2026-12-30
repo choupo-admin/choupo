@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: n,n-dimethyl-n'-ethylethylenediamine  (C6H16N2, CAS 123-83-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: N'-Ethyl-N,N-dimethyl-1,2-ethanediamine  (C6H16N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nNDimethylNEthylethylenediamine;
 formula     C6H16N2;
+reviewStatus interim;
 CAS         123-83-1;
 InChIKey    WLNSKTSWPYTNLY-UHFFFAOYSA-N;
 MW          116.208;      // g/mol [origin=calculated method=formula-sum]
-Tc          568.13;      // K   [origin=predictive method=joback]
-Pc          31.456;      // bar [origin=predictive method=joback]
-omega       0.5161;      // -   [origin=predictive method=lee-kesler]
-Tb          399.49;      // K   [origin=predictive method=joback]
-HvapTb      37429.0;      // J/mol [origin=predictive method=joback]
+Tc          632.71;      // K   [origin=predictive method=Tb/0.65]
+Pc          39.508;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2499;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          411.26;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      38094.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.092227  1419.4887  -63.905);
+    Trange        (200.0  431.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1179.3174 -1.4336894 0.00065967923);
+    Trange        (200.0  411.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1363054  0.00158615  0);
+    Trange        (200.0  411.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.780202;
+        B     1391.6506;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  411.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4504272;
+        D     -0.00156914;
+        E     0;
+        Tmin  200.0;
+        Tmax  411.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.065488636;
+    B     0;
+    Tc    632.71;
+    n     1.41943;
+    Tmin  200.0;
+    Tmax  411.3;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +75,15 @@ idealGasHeatCapacity
     coefficients  (-14.467 0.77396 -0.0004638 1.081e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH2NH; count 1; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 3; } { group CH2; count 3; } { group NH; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "n-ethyl-n',n'-dimethyl-ethane-1,2-diamine" "ethylenediamine, n'-ethyl-n,n-dimethyl-" "1,2-ethanediamine, n'-ethyl-n,n-dimethyl-" "n1-ethyl-n2,n2-dimethyl-1,2-ethanediamine" "[2-(dimethylamino)ethyl](ethyl)amine" "1,2-ethanediamine, n2-ethyl-n1,n1-dimethyl-" "2-ethylaminoethyldimethylamine" "n,n-diethyl-n'-erhylenediamine" "n'-ethyl-n,n-dimethylethane-1,2-diamine" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -46170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     446.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=199810.0
 }
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH2NH; count 1; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2; count 3; } { group NH; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-ethyl-n',n'-dimethyl-ethane-1,2-diamine" "ethylenediamine, n'-ethyl-n,n-dimethyl-" "1,2-ethanediamine, n'-ethyl-n,n-dimethyl-" "n1-ethyl-n2,n2-dimethyl-1,2-ethanediamine" "[2-(dimethylamino)ethyl](ethyl)amine" "1,2-ethanediamine, n2-ethyl-n1,n1-dimethyl-" "2-ethylaminoethyldimethylamine" "n,n-diethyl-n'-erhylenediamine" "n'-ethyl-n,n-dimethylethane-1,2-diamine" );

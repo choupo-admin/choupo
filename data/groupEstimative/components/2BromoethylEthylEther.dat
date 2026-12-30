@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-bromoethyl ethyl ether  (C4H9BrO, CAS 592-55-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-Bromoethyl ethyl ether  (C4H9BrO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2BromoethylEthylEther;
 formula     C4H9BrO;
+reviewStatus interim;
 CAS         592-55-2;
 InChIKey    MMYKTRPLXXWLBC-UHFFFAOYSA-N;
 MW          153.019;      // g/mol [origin=calculated method=formula-sum]
-Tc          565.71;      // K   [origin=predictive method=joback]
-Pc          41.623;      // bar [origin=predictive method=joback]
-omega       0.4018;      // -   [origin=predictive method=lee-kesler]
-Tb          379.70;      // K   [origin=predictive method=joback]
-HvapTb      33343.0;      // J/mol [origin=predictive method=joback]
+Tc          617.80;      // K   [origin=predictive method=Tb/0.65]
+Pc          40.476;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2608;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          401.57;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      37066.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1858639  1455.3952  -53.4021);
+    Trange        (200.0  421.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1725.7788 -1.628369 0.00061327655);
+    Trange        (200.0  401.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0258022  0.00089783  0);
+    Trange        (200.0  401.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.153601;
+        B     1238.6384;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  401.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6941958;
+        D     -0.00155471;
+        E     0;
+        Tmin  200.0;
+        Tmax  401.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.071153815;
+    B     0;
+    Tc    617.80;
+    n     1.30244;
+    Tmin  200.0;
+    Tmax  401.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (32.943 0.35882 -0.0001542 1.57e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (2.061682 0.49601941 -0.00030963905 7.7687843e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -242187.0;      // J/mol ideal gas [network, indicative only]
+    s_298     397.157;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 44026.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 3; } { group Br; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-bromanyl-2-ethoxy-ethane" "1-bromo-2-ethoxyethane" "2-ethoxyethyl bromide" "2-bromoethoxyethane" "ethane, 1-bromo-2-ethoxy-" "ether, 2-bromoethyl ethyl" "2-bromodiethyl ether" "1-ethoxy-2-bromoethane" "2-bromo-1-ethoxyethane" "1-bromo-2-ethoxy-ethane" "(2-bromoethyl) ethyl ether" "mmyktrplxxwlbc-uhfffaoysa-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -231780.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     374.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-107880.0
-}

@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-ethyl-6-methylnaphthalene  (C13H14, CAS 7372-86-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-Ethyl-6-methylnaphthalene  (C13H14)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Ethyl6Methylnaphthalene;
 formula     C13H14;
+reviewStatus interim;
 CAS         7372-86-3;
 InChIKey    ZOYUJOHRFWIQTH-UHFFFAOYSA-N;
 MW          170.255;      // g/mol [origin=calculated method=formula-sum]
-Tc          779.97;      // K   [origin=predictive method=joback]
-Pc          27.127;      // bar [origin=predictive method=joback]
-omega       0.4909;      // -   [origin=predictive method=lee-kesler]
-Tb          552.66;      // K   [origin=predictive method=joback]
-HvapTb      49772.0;      // J/mol [origin=predictive method=joback]
+Tc          848.85;      // K   [origin=predictive method=Tb/0.65]
+Pc          48.822;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3235;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          551.76;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53792.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3625301  2056.6494  -79.7019);
+    Trange        (350.0  571.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1288.2906 -1.065167 0.00033336172);
+    Trange        (350.0  551.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2208642  0.00139794  0);
+    Trange        (350.0  551.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.716533;
+        B     1795.7661;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  551.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.8287682;
+        D     -0.00063054;
+        E     0;
+        Tmin  350.0;
+        Tmax  551.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.051144148;
+    B     0;
+    Tc    848.85;
+    n     0.967138;
+    Tmin  350.0;
+    Tmax  551.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-45.679 1.03724 -0.00071724 2.003e-07);
-    Trange        (200 1000);
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (-75.043269 1.2105356 -0.00092090505 2.9031842e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    dHf_298   61300.0;      // J/mol ideal gas [measured]
+    s_298     455.180;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 70980.0; }
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group dCH_ring; count 6; } { group dC_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-ethyl-6-methyl-naphthalene" "naphthalene, 2-ethyl-6-methyl-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   93010.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     434.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=258380.0
-}

@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzoic acid, 4-isopropenyl-  (C10H10O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzoicAcid4Isopropenyl;
+formula     C10H10O2;
+reviewStatus interim;
+InChIKey    YUCOVHFIYPJDDN-UHFFFAOYSA-N;
+MW          162.188;      // g/mol [origin=calculated method=formula-sum]
+Tc          898.83;      // K   [origin=predictive method=Tb/0.65]
+Pc          95.929;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5447;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          584.24;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68805.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9049587  2279.6393  -118.934);
+    Trange        (200.0  604.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1482.3491 -1.2504605 0.00040846176);
+    Trange        (200.0  584.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0771199  0.0017459  0);
+    Trange        (200.0  584.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.749134;
+        B     2632.0825;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  584.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6734616;
+        D     -0.00067252;
+        E     0;
+        Tmin  200.0;
+        Tmax  584.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.060677851;
+    B     0;
+    Tc    898.83;
+    n     1.02619;
+    Tmin  200.0;
+    Tmax  584.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-38.431821 0.96889124 -0.00071588911 2.1486653e-07);
+    Trange        (298.15  1000);
+}

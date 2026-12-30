@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,6-Dihydroxypyridine  (C5H5NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        26Dihydroxypyridine;
+formula     C5H5NO2;
+reviewStatus interim;
+InChIKey    WLFXSECCHULRRO-UHFFFAOYSA-N;
+MW          111.100;      // g/mol [origin=calculated method=formula-sum]
+Tc          869.89;      // K   [origin=predictive method=Tb/0.65]
+Pc          91.147;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5284;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          565.43;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65632.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8728539  2209.1763  -111.53);
+    Trange        (470.0  585.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7218648  0.00190663  0);
+    Trange        (470.0  565.4);
+}

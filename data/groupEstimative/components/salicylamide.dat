@@ -1,25 +1,55 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: salicylamide  (C7H7NO2, CAS 65-45-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-hydroxybenzamide  (C7H7NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        salicylamide;
 formula     C7H7NO2;
+reviewStatus interim;
 CAS         65-45-2;
 InChIKey    SKZKKFZAGNVIMN-UHFFFAOYSA-N;
 MW          137.138;      // g/mol [origin=calculated method=formula-sum]
-Tc          842.13;      // K   [origin=predictive method=joback]
-Pc          60.093;      // bar [origin=predictive method=joback]
-omega       0.8169;      // -   [origin=predictive method=lee-kesler]
-Tb          593.46;      // K   [origin=predictive method=joback]
-HvapTb      63853.0;      // J/mol [origin=predictive method=joback]
+Tc          920.36;      // K   [origin=predictive method=Tb/0.65]
+Pc          80.315;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4866;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          598.23;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67247.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          413.17;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7613801  2304.3076  -113.694);
+    Trange        (413.2  618.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1727.7192 -1.6914668 0.0005876769);
+    Trange        (413.2  598.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9424714  0.00179885  0);
+    Trange        (413.2  598.2);
+}
+surfaceTension   // network, screening only
+{
+    A     0.064700906;
+    B     0;
+    Tc    920.36;
+    n     0.800388;
+    Tmin  413.2;
+    Tmax  598.2;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -208879.5;      // J/mol ideal gas [network, indicative only]
+    s_298     393.451;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 87335.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +63,3 @@ groups
     joback ( { group dCH_ring; count 4; } { group dC_ring; count 2; } { group OH_phenol; count 1; } { group CdO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-oxidanylbenzamide" "2-hydroxybenzamide" "benzamide, 2-hydroxy-" "o-hydroxybenzamide" "2-carbamoylphenol" "salicylic acid amide" "algamon" "algiamida" "allevin" "amidosal" "andasol" "dolomide" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -207380.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     427.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-96620.0
-}

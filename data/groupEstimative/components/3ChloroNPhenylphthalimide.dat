@@ -1,0 +1,43 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-chloro-N-phenylphthalimide  (C14H8ClNO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3ChloroNPhenylphthalimide;
+formula     C14H8ClNO2;
+reviewStatus interim;
+InChIKey    VVQTYZKVZLDUND-UHFFFAOYSA-N;
+MW          257.673;      // g/mol [origin=calculated method=formula-sum]
+Tc          1053.40;      // K   [origin=predictive method=Tb/0.65]
+Pc          34.471;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2017;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          684.71;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61435.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          466.05;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9029614  2219.0217  -115.328);
+    Trange        (466.1  704.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4090833  0.00136094  0);
+    Trange        (466.1  684.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.871058;
+        B     2310.595;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  466.1;
+        Tmax  684.7;
+    }
+}

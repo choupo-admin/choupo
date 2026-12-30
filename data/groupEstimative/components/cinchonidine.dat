@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Cinchonidine  (C19H22N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cinchonidine;
+formula     C19H22N2O;
+reviewStatus interim;
+InChIKey    KMPWYEUPVWOPIM-KODHJQJWSA-N;
+MW          294.398;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.2188841  0.00026736  0);
+    Trange        (490.0  550.0);
+}

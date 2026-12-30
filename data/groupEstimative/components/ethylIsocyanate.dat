@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: ethyl isocyanate  (C3H5NO, CAS 109-90-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Ethyl isocyanate  (C3H5NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        ethylIsocyanate;
 formula     C3H5NO;
+reviewStatus interim;
 CAS         109-90-0;
 InChIKey    WUDNUHPRLBTKOJ-UHFFFAOYSA-N;
 MW          71.079;      // g/mol [origin=calculated method=formula-sum]
-Tc          514.39;      // K   [origin=predictive method=joback]
-Pc          48.766;      // bar [origin=predictive method=joback]
-omega       0.3313;      // -   [origin=predictive method=lee-kesler]
-Tb          334.91;      // K   [origin=predictive method=joback]
-HvapTb      31804.0;      // J/mol [origin=predictive method=joback]
+Tc          523.71;      // K   [origin=predictive method=Tb/0.65]
+Pc          45.949;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3045;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          340.41;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      32467.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3370362  1281.9086  -44.4497);
+    Trange        (200.0  360.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1454.9697 -2.2253597 0.0012594345);
+    Trange        (200.0  340.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.6029251  0.00097218  0);
+    Trange        (200.0  340.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.835597;
+        B     835.6023;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  340.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.098829871;
+    B     0;
+    Tc    523.71;
+    n     1.71818;
+    Tmin  200.0;
+    Tmax  340.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-3.6763033 0.36111725 -0.00023356344 5.763183e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -113940.5;      // J/mol ideal gas [network, indicative only]
+    s_298     331.346;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 30196.0; }
 }
 groups
 {
@@ -28,4 +76,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCd; count 1; } { group dO_oth; count 1; } { group Nd; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "isocyanatoethane" "ethane, isocyanato-" "ethylisocyanate" "isocyanic acid, ethyl ester" "isocyanic acid ethyl ester" "ethane, isocyanato" "agn-pc-02zz28" );
-// formation datum unavailable (element entropy missing): dHf_298=-110660.0 dGf_298=None

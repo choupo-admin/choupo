@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diformylhydrazine  (C2H4N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diformylhydrazine;
+formula     C2H4N2O2;
+reviewStatus interim;
+InChIKey    POVXOWVFLAAVBH-UHFFFAOYSA-N;
+MW          88.066;      // g/mol [origin=calculated method=formula-sum]
+Tc          973.38;      // K   [origin=predictive method=Tb/0.65]
+Pc          43.905;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2822;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          632.70;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61101.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.124591  2127.8983  -116.077);
+    Trange        (440.0  652.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.6106153  0.0019143  0);
+    Trange        (440.0  632.7);
+}
+surfaceTension   // network, screening only
+{
+    A     0.085913835;
+    B     0;
+    Tc    973.38;
+    n     1.33409;
+    Tmin  440.0;
+    Tmax  632.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (20.65744 0.24189861 -0.00010443932 -9.2602362e-10);
+    Trange        (298.15  1000);
+}

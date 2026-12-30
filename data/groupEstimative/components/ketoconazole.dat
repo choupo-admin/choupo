@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ketoconazole  (C26H28Cl2N4O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ketoconazole;
+formula     C26H28Cl2N4O4;
+reviewStatus interim;
+InChIKey    XMAYWYJOQHXEEK-OZXSUGGESA-N;
+MW          531.434;      // g/mol [origin=calculated method=formula-sum]

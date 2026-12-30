@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2H,6H-1,5-Methanobenzo[b][1,5]diazocine, 3,4-dihydro-11-methyl-  (C12H16N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2H6H15MethanobenzoB15Diazocine34Dihydro11Methyl;
+formula     C12H16N2;
+reviewStatus interim;
+InChIKey    LBTGEPLGQWZAOB-UHFFFAOYSA-N;
+MW          188.274;      // g/mol [origin=calculated method=formula-sum]
+Tc          909.73;      // K   [origin=predictive method=Tb/0.65]
+Pc          42.985;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2796;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          591.33;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55831.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2103516  2119.7507  -87.1805);
+    Trange        (200.0  611.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1318.7849 -0.98980597 0.00029375743);
+    Trange        (200.0  591.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3288745  0.00137948  0);
+    Trange        (200.0  591.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.410612;
+        B     2637.094;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  591.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.061933968;
+    B     0;
+    Tc    909.73;
+    n     1.22613;
+    Tmin  200.0;
+    Tmax  591.3;
+}

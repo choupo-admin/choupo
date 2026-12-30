@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: succinic anhydride  (C4H4O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        succinicAnhydride;
+formula     C4H4O3;
+reviewStatus interim;
+InChIKey    RINCXYDBBGOEEQ-UHFFFAOYSA-N;
+MW          100.073;      // g/mol [origin=calculated method=formula-sum]
+Tc          824.77;      // K   [origin=predictive method=Tb/0.65]
+Pc          61.097;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4006;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          536.10;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55193.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          392.75;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.6276882  2129.6275  -75.3356);
+    Trange        (392.8  556.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1657.5052 -1.3287493 0.00040343673);
+    Trange        (392.8  536.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.6795788  0.00146519  0);
+    Trange        (392.8  536.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.86294;
+        B     1574.2255;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  392.8;
+        Tmax  536.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.062872566;
+    B     0;
+    Tc    824.77;
+    n     0.614546;
+    Tmin  392.8;
+    Tmax  536.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (8.4571736 0.25693077 -0.00017145788 4.299021e-08);
+    Trange        (298.15  1000);
+}

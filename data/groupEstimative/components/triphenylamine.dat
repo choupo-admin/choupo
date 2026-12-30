@@ -1,0 +1,65 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: triphenylamine  (C18H15N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        triphenylamine;
+formula     C18H15N;
+reviewStatus interim;
+InChIKey    ODHXBMXNKOYIBV-UHFFFAOYSA-N;
+MW          245.325;      // g/mol [origin=calculated method=formula-sum]
+Tc          968.46;      // K   [origin=predictive method=Tb/0.65]
+Pc          29.811;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1539;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          629.50;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53808.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          399.65;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (3.7801482  2008.6082  -97.3374);
+    Trange        (399.6  649.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5082152  0.00121232  0);
+    Trange        (399.6  629.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.88657;
+        B     2203.7898;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  399.6;
+        Tmax  629.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.277085;
+        D     0.00060325;
+        E     0;
+        Tmin  399.6;
+        Tmax  629.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.053078328;
+    B     0;
+    Tc    968.46;
+    n     0.870277;
+    Tmin  399.6;
+    Tmax  629.5;
+}

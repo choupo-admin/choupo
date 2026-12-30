@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aniline, 3-amino-2-hydroxy-  (C6H8N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        aniline3Amino2Hydroxy;
+formula     C6H8N2O;
+reviewStatus interim;
+InChIKey    XBQYRNRIHZDZPK-UHFFFAOYSA-N;
+MW          124.143;      // g/mol [origin=calculated method=formula-sum]
+Tc          900.82;      // K   [origin=predictive method=Tb/0.65]
+Pc          74.273;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4619;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          585.54;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64264.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7180253  2268.0576  -104.231);
+    Trange        (200.0  605.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1875.6786 -2.3422841 0.0010365271);
+    Trange        (200.0  585.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1055932  0.00159103  0);
+    Trange        (200.0  585.5);
+}
+surfaceTension   // network, screening only
+{
+    A     0.093646619;
+    B     0;
+    Tc    900.82;
+    n     1.13074;
+    Tmin  200.0;
+    Tmax  585.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-16.014005 0.6616861 -0.00043643433 1.0860558e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -95264.0;      // J/mol ideal gas [network, indicative only]
+    s_298     351.462;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 80433.0; }
+}

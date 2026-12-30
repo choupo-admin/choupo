@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Imidazoline, 2-ethyl-  (C5H10N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Imidazoline2Ethyl;
+formula     C5H10N2;
+reviewStatus interim;
+InChIKey    QUPKCFBHJFNUEW-UHFFFAOYSA-N;
+MW          98.149;      // g/mol [origin=calculated method=formula-sum]
+Tc          727.65;      // K   [origin=predictive method=Tb/0.65]
+Pc          56.587;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3762;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          472.97;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47496.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5853288  1891.0815  -60.0358);
+    Trange        (200.0  493.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1283.8087 -1.1425156 0.00040167995);
+    Trange        (200.0  473.0);
+}

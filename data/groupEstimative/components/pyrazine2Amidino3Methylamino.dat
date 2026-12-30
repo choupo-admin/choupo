@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrazine, 2-amidino-3-methylamino-  (C6H9N5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazine2Amidino3Methylamino;
+formula     C6H9N5;
+reviewStatus interim;
+InChIKey    DNRRCMOUVPFSTE-UHFFFAOYSA-N;
+MW          151.173;      // g/mol [origin=calculated method=formula-sum]
+Tc          1099.71;      // K   [origin=predictive method=Tb/0.65]
+Pc          52.744;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3400;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          714.81;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      73527.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2260883  2369.6326  -153.334);
+    Trange        (200.0  734.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3648576  0.0012869  0);
+    Trange        (200.0  714.8);
+}

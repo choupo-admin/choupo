@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -(pentafluorophenyl)imidosulfuryl fluoride  (C6F7NOS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nPentafluorophenylImidosulfurylFluoride;
+formula     C6F7NOS;
+reviewStatus interim;
+InChIKey    JCMLIFFPERVCNN-UHFFFAOYSA-N;
+MW          267.118;      // g/mol [origin=calculated method=formula-sum]
+Tc          624.17;      // K   [origin=predictive method=Tb/0.65]
+Pc          36.043;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2177;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          405.71;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      36759.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9694289  1346.857  -65.9148);
+    Trange        (200.0  425.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2495.9223 -2.6100056 0.0010671839);
+    Trange        (200.0  405.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2466842  0.0011689  0);
+    Trange        (200.0  405.7);
+}
+surfaceTension   // network, screening only
+{
+    A     0.09444604;
+    B     0;
+    Tc    624.17;
+    n     1.78928;
+    Tmin  200.0;
+    Tmax  405.7;
+}

@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 4-(4-chloro)anilino-6-(2-diethylamino)ethylamino-2-methyl-  (C17H24ClN5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine44ChloroAnilino62DiethylaminoEthylamino2Methyl;
+formula     C17H24ClN5;
+reviewStatus interim;
+InChIKey    ZGHOULVHFJMWNN-UHFFFAOYSA-N;
+MW          333.864;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1482.7773 -1.4762378 0.00055507647);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.2529344  0.00077195  0);
+    Trange        (200.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -19.56341;
+        B     5374.0557;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6800666;
+        D     -0.00043802;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.091232685;
+    B     0;
+    Tc    1153.85;
+    n     2.93489;
+    Tmin  200.0;
+    Tmax  550.0;
+}

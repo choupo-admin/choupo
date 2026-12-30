@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-ethyl-9,10-anthracenedione  (C16H12O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Ethyl910Anthracenedione;
+formula     C16H12O2;
+reviewStatus interim;
+InChIKey    SJEBAWHUJDUKQK-UHFFFAOYSA-N;
+MW          236.270;      // g/mol [origin=calculated method=formula-sum]
+Tc          1013.79;      // K   [origin=predictive method=Tb/0.65]
+Pc          50.047;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3282;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          658.96;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65504.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          382.65;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3018479  2342.3505  -113.738);
+    Trange        (382.6  679.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4897975  0.00132717  0);
+    Trange        (382.6  659.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.569479;
+        B     2702.8545;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  382.6;
+        Tmax  659.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.058191152;
+    B     0;
+    Tc    1013.79;
+    n     1.17847;
+    Tmin  382.6;
+    Tmax  659.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-76.168151 1.4087587 -0.0011088609 3.5343137e-07);
+    Trange        (298.15  1000);
+}

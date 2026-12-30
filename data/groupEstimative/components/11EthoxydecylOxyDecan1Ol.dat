@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-((1-ethoxydecyl)oxy)decan-1-ol  (C22H46O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        11EthoxydecylOxyDecan1Ol;
+formula     C22H46O3;
+reviewStatus interim;
+InChIKey    WGSHNRXXJUFNRL-UHFFFAOYSA-N;
+MW          358.607;      // g/mol [origin=calculated method=formula-sum]
+Tc          1024.81;      // K   [origin=predictive method=Tb/0.65]
+Pc          42.409;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2661;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          666.13;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64738.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9932756  2086.4936  -142.876);
+    Trange        (300.0  686.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1157.9988 -1.0234539 0.00033188491);
+    Trange        (300.0  666.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.2806782  0.00127823  0);
+    Trange        (300.0  666.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -14.326075;
+        B     3132.0718;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  666.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5164122;
+        D     -0.00102914;
+        E     0;
+        Tmin  300.0;
+        Tmax  666.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.053145473;
+    B     0;
+    Tc    1024.81;
+    n     1.84489;
+    Tmin  300.0;
+    Tmax  666.1;
+}

@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-chlorobenzylamine  (C7H8ClN, CAS 104-86-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: benzylamine, 4-chloro-  (C7H8ClN)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4Chlorobenzylamine;
 formula     C7H8ClN;
+reviewStatus interim;
 CAS         104-86-9;
 InChIKey    YMVFJGSXZNNUDW-UHFFFAOYSA-N;
 MW          141.598;      // g/mol [origin=calculated method=formula-sum]
-Tc          735.35;      // K   [origin=predictive method=joback]
-Pc          41.409;      // bar [origin=predictive method=joback]
-omega       0.4726;      // -   [origin=predictive method=lee-kesler]
-Tb          501.38;      // K   [origin=predictive method=joback]
-HvapTb      49140.0;      // J/mol [origin=predictive method=joback]
+Tc          772.80;      // K   [origin=predictive method=Tb/0.65]
+Pc          57.309;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3812;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          502.32;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50486.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6169489  2034.5231  -61.1069);
+    Trange        (200.0  522.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1521.2633 -1.4137862 0.00051040758);
+    Trange        (200.0  502.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0057214  0.00135832  0);
+    Trange        (200.0  502.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.980819;
+        B     1829.5792;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  502.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7204302;
+        D     -0.00071724;
+        E     0;
+        Tmin  200.0;
+        Tmax  502.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.068854305;
+    B     0;
+    Tc    772.80;
+    n     1.06493;
+    Tmin  200.0;
+    Tmax  502.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-3.699 0.5991 -0.00038496 9.27e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-26.867856 0.70800688 -0.00052580383 1.5896377e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   60210.0;      // J/mol ideal gas [network, indicative only]
+    s_298     387.696;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 60675.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH2; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group Cl; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(4-chlorophenyl)methanamine" "p-chlorobenzylamine" "benzenemethanamine, 4-chloro-" "benzylamine, p-chloro-" "1-(4-chlorophenyl)methanamine" "(4-chlorophenyl)methylamine" "p-chlorobenzyl amine" "4-chloro-benzylamine" "para-chlorobenzylamine" "benzylamine, p-chloro- (8ci)" "benzylamine, p-chloro- (8ci);benzenemethanamine, 4-chloro-;(4-chlorophenyl)methanamine;(4-chlorophenyl)methylazanium;benzylamine, p-chloro-;p-chlorobenzylamine;p-chlorobenzyl amine;" "c2b" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   55300.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     401.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=165360.0
-}

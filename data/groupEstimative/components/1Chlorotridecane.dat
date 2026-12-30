@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-chlorotridecane  (C13H27Cl, CAS 822-13-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-chlorotridecane  (C13H27Cl)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Chlorotridecane;
 formula     C13H27Cl;
+reviewStatus interim;
 CAS         822-13-9;
 InChIKey    ASZMYJSJEOGSBR-UHFFFAOYSA-N;
 MW          218.809;      // g/mol [origin=calculated method=formula-sum]
-Tc          700.12;      // K   [origin=predictive method=joback]
-Pc          15.962;      // bar [origin=predictive method=joback]
-omega       0.6857;      // -   [origin=predictive method=lee-kesler]
-Tb          534.47;      // K   [origin=predictive method=joback]
-HvapTb      48917.0;      // J/mol [origin=predictive method=joback]
+Tc          852.86;      // K   [origin=predictive method=Tb/0.65]
+Pc          50.150;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3276;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          554.36;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55386.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2744899  1935.7065  -100.903);
+    Trange        (200.0  574.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1120.8414 -0.96258021 0.00032150377);
+    Trange        (200.0  554.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6779055  0.00129437  0);
+    Trange        (200.0  554.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.93959;
+        B     1859.7639;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  554.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5754386;
+        D     -0.00131922;
+        E     0;
+        Tmin  200.0;
+        Tmax  554.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.054747995;
+    B     0;
+    Tc    852.86;
+    n     1.47395;
+    Tmin  200.0;
+    Tmax  554.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (3.962 1.24562 -0.0007038 1.525e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-47.631168 1.4659138 -0.00091235854 2.3025705e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -335326.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     706.767;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 81300.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 12; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-chloranyltridecane" "tridecylchloride" "tridecyl chloride" "tridecane, 1-chloro-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -327390.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     695.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=46650.0
-}

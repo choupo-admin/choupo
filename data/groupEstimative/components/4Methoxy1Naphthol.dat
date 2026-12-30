@@ -1,25 +1,54 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-methoxy-1-naphthol  (C11H10O2, CAS 84-85-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 4-Methoxy-1-naphthol  (C11H10O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4Methoxy1Naphthol;
 formula     C11H10O2;
+reviewStatus interim;
 CAS         84-85-5;
 InChIKey    BOTGCZBEERTTDQ-UHFFFAOYSA-N;
 MW          174.199;      // g/mol [origin=calculated method=formula-sum]
-Tc          847.71;      // K   [origin=predictive method=joback]
-Pc          40.007;      // bar [origin=predictive method=joback]
-omega       0.7131;      // -   [origin=predictive method=lee-kesler]
-Tb          604.96;      // K   [origin=predictive method=joback]
-HvapTb      60082.0;      // J/mol [origin=predictive method=joback]
+Tc          918.91;      // K   [origin=predictive method=Tb/0.65]
+Pc          57.035;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3725;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          597.29;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61414.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4402749  2187.0188  -104.116);
+    Trange        (410.0  617.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1468.2581 -1.0575312 0.00029003148);
+    Trange        (410.0  597.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.320341  0.001292  0);
+    Trange        (410.0  597.3);
+}
+surfaceTension   // network, screening only
+{
+    A     0.052703141;
+    B     0;
+    Tc    918.91;
+    n     0.665789;
+    Tmin  410.0;
+    Tmax  597.3;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -187727.0;      // J/mol ideal gas [network, indicative only]
+    s_298     463.346;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 85621.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +62,3 @@ groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 6; } { group dC_ring; count 4; } { group OH_phenol; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-methoxynaphthalen-1-ol" "1-naphthalenol, 4-methoxy-" "1-hydroxy-4-methoxynaphthalene" "4-methoxynaphthol" "4-methoxy-1-naphthalenol" "1-naphthol, 4-methoxy-" "1-naphthol,4-methoxy- (7ci,8ci);1-hydroxy-4-methoxynaphthalene;4-methoxy-1-naphthalenol;4-methoxy-1-naphthol;4-methoxy-a-naphthol;c.i. 76620;et 2111;ursol grounding blue bl;" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -163770.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     400.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-8450.0
-}

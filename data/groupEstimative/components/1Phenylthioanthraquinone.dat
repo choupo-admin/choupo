@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-phenylthioanthraquinone  (C20H12O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Phenylthioanthraquinone;
+formula     C20H12O2S;
+reviewStatus interim;
+InChIKey    FPRGJFFNVANESG-UHFFFAOYSA-N;
+MW          316.374;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8400416  0.00105006  0);
+    Trange        (430.0  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.078475193;
+    B     0;
+    Tc    1153.85;
+    n     2.11103;
+    Tmin  430.0;
+    Tmax  550.0;
+}

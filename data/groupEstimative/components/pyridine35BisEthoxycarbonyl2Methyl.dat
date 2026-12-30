@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 3,5-bis(ethoxycarbonyl)-2-methyl-  (C12H15NO4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine35BisEthoxycarbonyl2Methyl;
+formula     C12H15NO4;
+reviewStatus interim;
+InChIKey    MZRQYDOKBVAAOV-UHFFFAOYSA-N;
+MW          237.255;      // g/mol [origin=calculated method=formula-sum]
+Tc          990.97;      // K   [origin=predictive method=Tb/0.65]
+Pc          36.157;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2186;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          644.13;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58442.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9697933  2135.7462  -105.353);
+    Trange        (200.0  664.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1475.4246 -1.2399783 0.00039762691);
+    Trange        (200.0  644.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5539852  0.00142785  0);
+    Trange        (200.0  644.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.544425;
+        B     3197.603;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  644.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.066483076;
+    B     0;
+    Tc    990.97;
+    n     1.66645;
+    Tmin  200.0;
+    Tmax  644.1;
+}

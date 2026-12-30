@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(4′-methoxybenzylidene)-2-phenazinoylhydrazine  (C21H16N4O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        14Methoxybenzylidene2Phenazinoylhydrazine;
+formula     C21H16N4O2;
+reviewStatus interim;
+InChIKey    SKYPICGUAIZFFW-UHFFFAOYSA-N;
+MW          356.385;      // g/mol [origin=calculated method=formula-sum]
+Tm          534.30;      // K   [origin=measured]

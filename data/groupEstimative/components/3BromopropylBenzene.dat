@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: (3-bromopropyl)benzene  (C9H11Br, CAS 637-59-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-Bromo-3-phenyl-propane  (C9H11Br)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3BromopropylBenzene;
 formula     C9H11Br;
+reviewStatus interim;
 CAS         637-59-2;
 InChIKey    XMZQWZJMTBCUFT-UHFFFAOYSA-N;
 MW          199.091;      // g/mol [origin=calculated method=formula-sum]
-Tc          723.08;      // K   [origin=predictive method=joback]
-Pc          35.347;      // bar [origin=predictive method=joback]
-omega       0.4621;      // -   [origin=predictive method=lee-kesler]
-Tb          498.36;      // K   [origin=predictive method=joback]
-HvapTb      44339.0;      // J/mol [origin=predictive method=joback]
+Tc          787.23;      // K   [origin=predictive method=Tb/0.65]
+Pc          54.672;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3637;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          511.70;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51077.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.527301  2006.4543  -67.9467);
+    Trange        (200.0  531.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1671.4209 -1.4216004 0.00047660086);
+    Trange        (200.0  511.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1314929  0.00127319  0);
+    Trange        (200.0  511.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.659163;
+        B     1695.9238;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  511.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.9511516;
+        D     -0.00071992;
+        E     0;
+        Tmin  200.0;
+        Tmax  511.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.065946852;
+    B     0;
+    Tc    787.23;
+    n     1.1921;
+    Tmin  200.0;
+    Tmax  511.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-31.007 0.8181 -0.0005684 1.555e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-41.044451 0.87639727 -0.0006616012 2.0746637e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   21412.0;      // J/mol ideal gas [network, indicative only]
+    s_298     459.019;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 60546.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH2; count 3; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-bromanylpropylbenzene" "1-bromo-3-phenylpropane" "3-phenylpropyl bromide" "benzene, (3-bromopropyl)-" "3-bromo-1-phenylpropane" "(.gamma.-bromopropyl)benzene" "3-bromopropylbenzene" "4-bromopropylbenzene" "hydrocinnamyl bromide" "(3-bromoprop-1-yl)benzene" "propylbromide, g-phenyl" "(gamma-bromopropyl)benzene" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   33770.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     451.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=151630.0
-}

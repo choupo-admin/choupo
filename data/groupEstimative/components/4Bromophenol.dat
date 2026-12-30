@@ -1,31 +1,87 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-bromophenol  (C6H5BrO, CAS 106-41-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 4-bromophenol  (C6H5BrO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4Bromophenol;
 formula     C6H5BrO;
+reviewStatus interim;
 CAS         106-41-2;
 InChIKey    GZFGOTFRPZRKDS-UHFFFAOYSA-N;
 MW          173.009;      // g/mol [origin=calculated method=formula-sum]
-Tc          762.27;      // K   [origin=predictive method=joback]
-Pc          64.515;      // bar [origin=predictive method=joback]
-omega       0.5510;      // -   [origin=predictive method=lee-kesler]
-Tb          510.34;      // K   [origin=predictive method=joback]
-HvapTb      50675.0;      // J/mol [origin=predictive method=joback]
+Tc          782.51;      // K   [origin=predictive method=Tb/0.65]
+Pc          63.739;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4150;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          508.63;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52923.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          336.92;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6730507  2038.6563  -71.836);
+    Trange        (336.9  528.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2031.2446 -1.408655 0.00038782279);
+    Trange        (336.9  508.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7522695  0.00185489  0);
+    Trange        (336.9  508.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.262903;
+        B     2335.186;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  336.9;
+        Tmax  508.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.039241;
+        D     -0.0001386;
+        E     0;
+        Tmin  336.9;
+        Tmax  508.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.059434593;
+    B     0;
+    Tc    782.51;
+    n     0.593739;
+    Tmin  336.9;
+    Tmax  508.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-37.2 0.6877 -0.00066156 2.529e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-16.646391 0.56607433 -0.00046130366 1.5243947e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -74163.5;      // J/mol ideal gas [network, indicative only]
+    s_298     333.143;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 68700.0; }
 }
 groups
 {
@@ -33,9 +89,3 @@ groups
     joback ( { group dCH_ring; count 4; } { group dC_ring; count 2; } { group Br; count 1; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-bromanylphenol" "p-bromophenol" "phenol, 4-bromo-" "phenol, p-bromo-" "p-bromophenic acid" "p-bromohydroxybenzene" "4-bromo-phenol" "bml" "bromophenol-4" "4-bromo phenol" "4-bromohydroxybenzene" "1-bromo-4-hydroxybenzene" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -81620.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     360.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-28250.0
-}

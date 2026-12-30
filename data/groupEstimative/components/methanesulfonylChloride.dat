@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Methanesulfonyl chloride  (CH3ClO2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methanesulfonylChloride;
+formula     CH3ClO2S;
+reviewStatus interim;
+InChIKey    QARBMVPHQWIHKH-UHFFFAOYSA-N;
+MW          114.543;      // g/mol [origin=calculated method=formula-sum]
+Tc          672.44;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.261;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2703;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          437.09;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      40117.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2825648  1667.5991  -47.172);
+    Trange        (250.0  457.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1868.0899 -1.3949286 0.00042330379);
+    Trange        (250.0  437.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.6663872  0.00113594  0);
+    Trange        (250.0  437.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.707609;
+        B     1378.6978;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  437.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5049438;
+        D     -0.00092361;
+        E     0;
+        Tmin  250.0;
+        Tmax  437.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.056464629;
+    B     0;
+    Tc    672.44;
+    n     0.515528;
+    Tmin  250.0;
+    Tmax  437.1;
+}

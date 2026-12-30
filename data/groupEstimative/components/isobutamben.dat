@@ -1,25 +1,81 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: isobutamben  (C11H15NO2, CAS 94-14-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 4-aminobenzoic acid, 2-methylpropyl ester  (C11H15NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        isobutamben;
 formula     C11H15NO2;
+reviewStatus interim;
 CAS         94-14-4;
 InChIKey    PUYOAVGNCWPANW-UHFFFAOYSA-N;
 MW          193.246;      // g/mol [origin=calculated method=formula-sum]
-Tc          833.82;      // K   [origin=predictive method=joback]
-Pc          28.054;      // bar [origin=predictive method=joback]
-omega       0.7388;      // -   [origin=predictive method=lee-kesler]
-Tb          613.25;      // K   [origin=predictive method=joback]
-HvapTb      60678.0;      // J/mol [origin=predictive method=joback]
+Tc          913.01;      // K   [origin=predictive method=Tb/0.65]
+Pc          68.171;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4340;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          593.45;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63567.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          337.65;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6536086  2291.3894  -100.458);
+    Trange        (337.6  613.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1430.1577 -1.2271272 0.00039252179);
+    Trange        (337.6  593.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3985925  0.00151881  0);
+    Trange        (337.6  593.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.353344;
+        B     3136.3835;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  337.6;
+        Tmax  593.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7170182;
+        D     -0.00045289;
+        E     0;
+        Tmin  337.6;
+        Tmax  593.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.057663724;
+    B     0;
+    Tc    913.01;
+    n     1.09401;
+    Tmin  337.6;
+    Tmax  593.5;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -355693.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     506.972;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 85595.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +89,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group COO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-methylpropyl 4-azanylbenzoate" "isobutyl 4-aminobenzoate" "isocaine" "isobutyl p-aminobenzoate" "isobutylcaine" "benzamelid" "cicloforme" "cyclocaine" "cyclogesin" "isobutyl keloform" "cycloform" "2-methylpropyl 4-aminobenzoate" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -334080.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     565.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-101840.0
-}

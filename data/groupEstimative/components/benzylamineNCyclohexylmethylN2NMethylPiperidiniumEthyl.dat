@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzylamine, N-cyclohexylmethyl-N-[2-(N-methyl)piperidinium]ethyl-  (C21H34N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzylamineNCyclohexylmethylN2NMethylPiperidiniumEthyl;
+formula     C21H34N2O;
+reviewStatus interim;
+InChIKey    WOLDXHCBVZOZOP-UHFFFAOYSA-N;
+MW          330.516;      // g/mol [origin=calculated method=formula-sum]
+Tc          1118.50;      // K   [origin=predictive method=Tb/0.65]
+Pc          31.369;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1680;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          727.02;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63886.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.762574  2235.5783  -131.957);
+    Trange        (200.0  747.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1280.5219 -0.98316656 0.00028768566);
+    Trange        (200.0  727.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.0598142  0.00104928  0);
+    Trange        (200.0  727.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.025425;
+        B     3857.9839;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  727.0;
+    }
+}

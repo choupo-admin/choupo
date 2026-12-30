@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2',4,4'-tetrahydroxybenzophenone  (C13H10O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2244Tetrahydroxybenzophenone;
+formula     C13H10O5;
+reviewStatus interim;
+InChIKey    WXNRYSGJLQFHBR-UHFFFAOYSA-N;
+MW          246.218;      // g/mol [origin=calculated method=formula-sum]
+Tc          1139.71;      // K   [origin=predictive method=Tb/0.65]
+Pc          60.947;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3860;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          740.81;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      79786.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          473.32;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3176032  2448.3224  -173.001);
+    Trange        (473.3  760.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2213.9453 -2.662506 0.0010251301);
+    Trange        (473.3  740.8);
+}
+surfaceTension   // network, screening only
+{
+    A     0.09212976;
+    B     0;
+    Tc    1139.71;
+    n     1.93573;
+    Tmin  473.3;
+    Tmax  740.8;
+}

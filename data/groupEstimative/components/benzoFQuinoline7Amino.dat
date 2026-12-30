@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzo[f]quinoline, 7-amino-  (C13H10N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzoFQuinoline7Amino;
+formula     C13H10N2;
+reviewStatus interim;
+InChIKey    KQUCUUMTUKZYAI-UHFFFAOYSA-N;
+MW          194.237;      // g/mol [origin=calculated method=formula-sum]
+Tc          1134.08;      // K   [origin=predictive method=Tb/0.65]
+Pc          24.736;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0897;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          737.15;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59655.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.5604221  2203.5487  -117.254);
+    Trange        (200.0  757.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4333398  0.00119905  0);
+    Trange        (200.0  737.2);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-73.404247 1.1899784 -0.00093239922 2.9238828e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   263971.5;      // J/mol ideal gas [network, indicative only]
+    s_298     428.266;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 101002.0; }
+}

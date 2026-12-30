@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 8-ethyl-6-hydroxy-2-propionamido-  (C10H13N5O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        purine8Ethyl6Hydroxy2Propionamido;
+formula     C10H13N5O2;
+reviewStatus interim;
+InChIKey    UAMGRBJVGJHCDX-UHFFFAOYSA-N;
+MW          235.247;      // g/mol [origin=calculated method=formula-sum]

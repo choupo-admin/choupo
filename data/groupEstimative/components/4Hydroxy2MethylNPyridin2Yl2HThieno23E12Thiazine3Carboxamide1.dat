@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-hydroxy-2-methyl-N-(pyridin-2-yl)-2H-thieno[2,3-e][1,2]thiazine-3-carboxamide 1,1-dioxide  (C13H11N3O4S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Hydroxy2MethylNPyridin2Yl2HThieno23E12Thiazine3Carboxamide1;
+formula     C13H11N3O4S2;
+reviewStatus interim;
+InChIKey    LZNWYQJJBLGYLT-UHFFFAOYSA-N;
+MW          337.368;      // g/mol [origin=calculated method=formula-sum]

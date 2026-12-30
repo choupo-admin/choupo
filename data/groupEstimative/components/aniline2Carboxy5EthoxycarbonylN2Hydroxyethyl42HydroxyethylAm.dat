@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aniline, 2-carboxy-5-ethoxycarbonyl-N-(2-hydroxyethyl)-4-(2-hydroxyethyl)amino-  (C14H20N2O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        aniline2Carboxy5EthoxycarbonylN2Hydroxyethyl42HydroxyethylAm;
+formula     C14H20N2O6;
+reviewStatus interim;
+InChIKey    XUTKOWDDAPBQID-UHFFFAOYSA-N;
+MW          312.322;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2396.6357 -3.7862286 0.002019235);
+    Trange        (200.0  550.0);
+}

@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 2-methoxy-  (C6H6N4O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        purine2Methoxy;
+formula     C6H6N4O;
+reviewStatus interim;
+InChIKey    HKCXKNGHGLCFHK-UHFFFAOYSA-N;
+MW          150.141;      // g/mol [origin=calculated method=formula-sum]
+Tc          955.95;      // K   [origin=predictive method=Tb/0.65]
+Pc          42.023;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2708;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          621.37;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58555.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1578619  2176.3468  -97.2184);
+    Trange        (200.0  641.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1618344  0.00146896  0);
+    Trange        (200.0  621.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.225046;
+        B     3504.3901;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  621.4;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-8.2934501 0.64557669 -0.00041589031 8.9711384e-08);
+    Trange        (298.15  1000);
+}

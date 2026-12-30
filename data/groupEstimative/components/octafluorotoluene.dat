@@ -1,25 +1,55 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: octafluorotoluene  (C7F8, CAS 434-64-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: octafluorotoluene  (C7F8)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        octafluorotoluene;
 formula     C7F8;
+reviewStatus interim;
 CAS         434-64-0;
 InChIKey    USPWUOFNOTUBAD-UHFFFAOYSA-N;
 MW          236.061;      // g/mol [origin=calculated method=formula-sum]
-Tc          554.03;      // K   [origin=predictive method=joback]
-Pc          25.637;      // bar [origin=predictive method=joback]
-omega       0.6062;      // -   [origin=predictive method=lee-kesler]
-Tb          402.27;      // K   [origin=predictive method=joback]
-HvapTb      28930.0;      // J/mol [origin=predictive method=joback]
+Tc          534.41;      // K   [origin=measured]
+Pc          25.266;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4284;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          376.41;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      36568.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          207.65;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.0633907  1221.2936  -75.4286);
+    Trange        (207.6  396.4);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (2424.8502 -2.9760618 0.0013935335);
+    Trange        (207.6  376.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0966724  0.00153718  0);
+    Trange        (207.6  376.4);
+}
+surfaceTension   // measured-fit
+{
+    A     0.063724321;
+    B     0;
+    Tc    534.41;
+    n     1.28256;
+    Tmin  207.6;
+    Tmax  376.4;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1268600.0;      // J/mol ideal gas [measured]
+    s_298     448.124;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 40520.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +63,3 @@ groups
     joback ( { group C; count 1; } { group dC_ring; count 6; } { group F; count 8; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2,3,4,5-pentakis(fluoranyl)-6-(trifluoromethyl)benzene" "perfluorotoluene" "toluene, octafluoro-" "benzene, pentafluoro(trifluoromethyl)-" "(trifluoromethyl)pentafluorobenzene" "pentafluorobenzotrifluoride" "1,2,3,4,5-pentafluoro-6-(trifluoromethyl)benzene" "benzene, 1,2,3,4,5-pentafluoro-6-(trifluoromethyl)-" "pentafluoro-benzotrifluoride" "1,2,3,4,5-pentafluoro-6-trifluoromethyl-benzene" "2,3,4,5,6-pentafluoro-1-(trifluoromethyl)benzene" "benzene,1,2,3,4,5-pentafluoro-6-(trifluoromethyl)-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -1586260.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     506.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1483320.0
-}

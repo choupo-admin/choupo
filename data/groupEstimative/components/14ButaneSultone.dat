@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-Butane sultone  (C4H8O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        14ButaneSultone;
+formula     C4H8O3S;
+reviewStatus interim;
+InChIKey    MHYFEEDKONKGEB-UHFFFAOYSA-N;
+MW          136.165;      // g/mol [origin=calculated method=formula-sum]
+Tc          837.65;      // K   [origin=predictive method=Tb/0.65]
+Pc          55.486;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3700;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          544.47;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54304.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5773765  2184.3032  -66.6788);
+    Trange        (290.0  564.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1707.6665 -1.3115522 0.00039304846);
+    Trange        (290.0  544.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7871305  0.00180688  0);
+    Trange        (290.0  544.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.799681;
+        B     2207.7651;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  544.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.067282791;
+    B     0;
+    Tc    837.65;
+    n     0.726663;
+    Tmin  290.0;
+    Tmax  544.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (28.520277 0.36721037 -0.00017241784 1.5988948e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -503945.0;      // J/mol ideal gas [network, indicative only]
+    s_298     339.203;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 71050.0; }
+}

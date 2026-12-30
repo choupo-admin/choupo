@@ -1,25 +1,39 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,1-cyclopropanedicarboxylic acid  (C5H6O4, CAS 598-10-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,1-cyclopropanedicarboxylic acid  (C5H6O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        11CyclopropanedicarboxylicAcid;
 formula     C5H6O4;
+reviewStatus interim;
 CAS         598-10-7;
 InChIKey    FDKLLWKMYAMLIF-UHFFFAOYSA-N;
 MW          130.099;      // g/mol [origin=calculated method=formula-sum]
-Tc          842.11;      // K   [origin=predictive method=joback]
-Pc          55.278;      // bar [origin=predictive method=joback]
-omega       1.0020;      // -   [origin=predictive method=lee-kesler]
-Tb          612.00;      // K   [origin=predictive method=joback]
-HvapTb      59814.0;      // J/mol [origin=predictive method=joback]
+Tc          906.74;      // K   [origin=predictive method=Tb/0.65]
+Pc          125.079;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.6306;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          589.38;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      74328.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          413.32;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.1023925  2324.1293  -133.372);
+    Trange        (413.3  609.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1741.7699 -1.4553712 0.00044883161);
+    Trange        (413.3  589.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7716416  0.00189744  0);
+    Trange        (413.3  589.4);
 }
 idealGasHeatCapacity
 {
@@ -27,15 +41,15 @@ idealGasHeatCapacity
     coefficients  (-92.69 1.0232 -0.0011462 5.016e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2; count 2; } { group C; count 1; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH2_ring; count 2; } { group C_ring; count 1; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "cyclopropane-1,1-dicarboxylic acid" "cyclopropane-1,1-dicarboxylicacid" "1,1-cyclopropanedicarboxylate" "cyclopropane, 3" "1,1-dicarboxycyclopropane" "agn-pc-0d5ugv" "cyclopropanedicarboxylic acid" "cycloprpopane-1,1-dicarboxylic acid;1,1-cyclopropane dicarboxylic acid;cyclopropane-1,1-dicarboxylate;cyclopropane-1,1-dicarboxylic acid;" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -759030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     436.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-641340.0
 }
+groups
+{
+    unifac ( { group CH2; count 2; } { group C; count 1; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2_ring; count 2; } { group C_ring; count 1; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "cyclopropane-1,1-dicarboxylic acid" "cyclopropane-1,1-dicarboxylicacid" "1,1-cyclopropanedicarboxylate" "cyclopropane, 3" "1,1-dicarboxycyclopropane" "agn-pc-0d5ugv" "cyclopropanedicarboxylic acid" "cycloprpopane-1,1-dicarboxylic acid;1,1-cyclopropane dicarboxylic acid;cyclopropane-1,1-dicarboxylate;cyclopropane-1,1-dicarboxylic acid;" );

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 3,4,5-tricarboxy-  (C8H5NO6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine345Tricarboxy;
+formula     C8H5NO6;
+reviewStatus interim;
+InChIKey    LMPAEFPOWZGJDY-UHFFFAOYSA-N;
+MW          211.129;      // g/mol [origin=calculated method=formula-sum]
+Tc          1151.31;      // K   [origin=predictive method=Tb/0.65]
+Pc          60.887;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3838;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          748.35;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      81052.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2810773  2417.943  -182.801);
+    Trange        (540.0  768.4);
+}

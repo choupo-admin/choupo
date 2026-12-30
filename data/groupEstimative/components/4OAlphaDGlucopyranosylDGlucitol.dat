@@ -1,0 +1,18 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-O-.alpha.-D-glucopyranosyl-D-glucitol  (C12H24O11)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4OAlphaDGlucopyranosylDGlucitol;
+formula     C12H24O11;
+reviewStatus interim;
+InChIKey    VQHSOMBJVWLPSR-WUJBLJFYSA-N;
+MW          344.313;      // g/mol [origin=calculated method=formula-sum]
+Tm          420.00;      // K   [origin=measured]
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (98.696646 1.3038068 -0.0005274989 1.7939646e-09);
+    Trange        (298.15  1000);
+}

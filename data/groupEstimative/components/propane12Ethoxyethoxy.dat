@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: propane, 1-(2-ethoxyethoxy)-  (C7H16O2, CAS 18854-31-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-propoxy-2-ethoxyethane  (C7H16O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        propane12Ethoxyethoxy;
 formula     C7H16O2;
+reviewStatus interim;
 CAS         18854-31-4;
 InChIKey    MZBACIJSSOHXQA-UHFFFAOYSA-N;
 MW          132.203;      // g/mol [origin=calculated method=formula-sum]
-Tc          569.54;      // K   [origin=predictive method=joback]
-Pc          27.014;      // bar [origin=predictive method=joback]
-omega       0.5031;      // -   [origin=predictive method=lee-kesler]
-Tb          404.60;      // K   [origin=predictive method=joback]
-HvapTb      35996.0;      // J/mol [origin=predictive method=joback]
+Tc          638.92;      // K   [origin=predictive method=Tb/0.65]
+Pc          39.589;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2499;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          415.30;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      38584.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0787777  1419.6879  -66.7403);
+    Trange        (200.0  435.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1195.5061 -1.3697529 0.0006005826);
+    Trange        (200.0  415.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2226757  0.00138713  0);
+    Trange        (200.0  415.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.489227;
+        B     1285.1543;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  415.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.392217;
+        D     -0.0020373;
+        E     0;
+        Tmin  200.0;
+        Tmax  415.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.070268864;
+    B     0;
+    Tc    638.92;
+    n     1.67524;
+    Tmin  200.0;
+    Tmax  415.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (47.525 0.54244 -0.000135 -3.75e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-9.3059279 0.81004341 -0.00046240201 9.9080352e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -442543.5;      // J/mol ideal gas [network, indicative only]
+    s_298     491.037;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 46800.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 5; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-(2-ethoxyethoxy)propane" "agn-pc-01xr31" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -452250.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     451.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-201940.0
-}

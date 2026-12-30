@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1'-hydroxy-[1,1'-bicyclohexyl]-2-one  (C12H20O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Hydroxy11Bicyclohexyl2One;
+formula     C12H20O2;
+reviewStatus interim;
+InChIKey    AERVJOBGBMEFDV-UHFFFAOYSA-N;
+MW          196.290;      // g/mol [origin=calculated method=formula-sum]
+Tc          891.05;      // K   [origin=predictive method=Tb/0.65]
+Pc          43.882;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2866;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          579.19;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55009.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          306.80;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2306735  2083.9627  -85.9349);
+    Trange        (306.8  599.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1247.4612 -0.72330413 0.00017037729);
+    Trange        (306.8  579.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  6.3128192  -0.004833348  1.09192e-05);
+    Trange        (306.8  579.2);
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.049847757;
+    B     0;
+    Tc    891.05;
+    n     0.794445;
+    Tmin  306.8;
+    Tmax  579.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-34.424 1.1505855 -0.00073767894 1.8928516e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -509249.0;      // J/mol ideal gas [network, indicative only]
+    s_298     527.894;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 94690.0; }
+}

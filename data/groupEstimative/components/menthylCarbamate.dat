@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Menthyl carbamate  (C11H21NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        menthylCarbamate;
+formula     C11H21NO2;
+reviewStatus interim;
+InChIKey    SLIAVDGEVKKHIC-UHFFFAOYSA-N;
+MW          199.294;      // g/mol [origin=calculated method=formula-sum]
+Tc          868.73;      // K   [origin=predictive method=Tb/0.65]
+Pc          52.314;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3438;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          564.67;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56665.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3630031  2045.3158  -95.2726);
+    Trange        (440.0  584.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1281.7458 -0.96948784 0.00027656252);
+    Trange        (440.0  564.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4302894  0.00157967  0);
+    Trange        (440.0  564.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.520353;
+        B     3560.6895;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  440.0;
+        Tmax  564.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.042801987;
+    B     0;
+    Tc    868.73;
+    n     0.978943;
+    Tmin  440.0;
+    Tmax  564.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-24.851657 1.1971012 -0.00071562046 1.6182327e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -473425.5;      // J/mol ideal gas [network, indicative only]
+    s_298     541.675;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 92990.0; }
+}

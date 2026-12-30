@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propanone, 1,3-bis(hydroxyimino)-  (C3H4N2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        propanone13BisHydroxyimino;
+formula     C3H4N2O3;
+reviewStatus interim;
+InChIKey    ISKCMAJAPALGKY-UHFFFAOYSA-N;
+MW          116.076;      // g/mol [origin=calculated method=formula-sum]
+Tc          779.39;      // K   [origin=predictive method=Tb/0.65]
+Pc          112.205;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.6004;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          506.60;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61281.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.1275429  2103.3204  -95.9443);
+    Trange        (200.0  526.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7418039  0.00213225  0);
+    Trange        (200.0  506.6);
+}

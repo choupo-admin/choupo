@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,5-Diaminophenol  (C6H8N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        35Diaminophenol;
+formula     C6H8N2O;
+reviewStatus interim;
+InChIKey    WFNVGXBEWXBZPL-UHFFFAOYSA-N;
+MW          124.143;      // g/mol [origin=calculated method=formula-sum]
+Tc          1008.92;      // K   [origin=predictive method=Tb/0.65]
+Pc          81.641;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4855;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          655.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      75531.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.637363  2338.4788  -150.907);
+    Trange        (450.0  675.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (2133.2514 -2.8515636 0.0012167253);
+    Trange        (450.0  655.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2894174  0.00123387  0);
+    Trange        (450.0  655.8);
+}
+surfaceTension   // network, screening only
+{
+    A     0.10259336;
+    B     0;
+    Tc    1008.92;
+    n     1.45882;
+    Tmin  450.0;
+    Tmax  655.8;
+}

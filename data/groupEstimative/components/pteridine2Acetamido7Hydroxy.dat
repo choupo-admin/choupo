@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 2-acetamido-7-hydroxy-  (C8H7N5O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine2Acetamido7Hydroxy;
+formula     C8H7N5O2;
+reviewStatus interim;
+InChIKey    AWDHIKKEIUTTRF-UHFFFAOYSA-N;
+MW          205.177;      // g/mol [origin=calculated method=formula-sum]
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-1.5538445 0.71760659 -0.00045200107 9.0190204e-08);
+    Trange        (298.15  1000);
+}

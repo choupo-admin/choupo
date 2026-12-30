@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzimidazole, 1-(2-hydroxyethyl)-  (C9H10N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzimidazole12Hydroxyethyl;
+formula     C9H10N2O;
+reviewStatus interim;
+InChIKey    DJRLXHBFATVHJX-UHFFFAOYSA-N;
+MW          162.192;      // g/mol [origin=calculated method=formula-sum]
+Tc          1083.97;      // K   [origin=predictive method=Tb/0.65]
+Pc          34.276;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1987;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          704.58;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63394.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8705396  2239.3326  -125.165);
+    Trange        (200.0  724.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1562.1567 -1.501102 0.00052577214);
+    Trange        (200.0  704.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3931659  0.00130428  0);
+    Trange        (200.0  704.6);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-32.966969 0.88297022 -0.00061914425 1.6979783e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   9876.5;      // J/mol ideal gas [network, indicative only]
+    s_298     493.437;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 99612.0; }
+}

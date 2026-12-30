@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4-Nonadiynoic acid  (C9H10O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        24NonadiynoicAcid;
+formula     C9H10O2;
+reviewStatus interim;
+InChIKey    JNZQNHYKPZYESI-UHFFFAOYSA-N;
+MW          150.177;      // g/mol [origin=calculated method=formula-sum]
+Tc          851.25;      // K   [origin=predictive method=Tb/0.65]
+Pc          75.401;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4662;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          553.31;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61092.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7167403  2129.2843  -101.333);
+    Trange        (200.0  573.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1359.0343 -1.3032696 0.00047534401);
+    Trange        (200.0  553.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1065865  0.00191624  0);
+    Trange        (200.0  553.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.686934;
+        B     2317.7285;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  553.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.45576;
+        D     -0.00133255;
+        E     0;
+        Tmin  200.0;
+        Tmax  553.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.06280667;
+    B     0;
+    Tc    851.25;
+    n     1.44249;
+    Tmin  200.0;
+    Tmax  553.3;
+}

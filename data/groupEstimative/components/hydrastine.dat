@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Hydrastine  (C21H21NO6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        hydrastine;
+formula     C21H21NO6;
+reviewStatus interim;
+InChIKey    JZUTXVTYJDCMDU-MOPGFXCFSA-N;
+MW          383.400;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.4121272  0.00043437  0);
+    Trange        (410.0  550.0);
+}

@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methylphosphonic acid  (CH5O3P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methylphosphonicAcid;
+formula     CH5O3P;
+reviewStatus interim;
+InChIKey    YACKEPLHDIMKIO-UHFFFAOYSA-N;
+MW          96.022;      // g/mol [origin=calculated method=formula-sum]
+Tc          901.35;      // K   [origin=predictive method=Tb/0.65]
+Pc          81.514;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4906;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          585.88;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66286.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          382.10;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7553794  2236.4669  -115.007);
+    Trange        (382.1  605.9);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -413557.5;      // J/mol ideal gas [network, indicative only]
+    s_298     248.195;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 71592.0; }
+}

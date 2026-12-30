@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyanogen fluoride  (CFN)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cyanogenFluoride;
+formula     CFN;
+reviewStatus interim;
+InChIKey    CPPKAGUPTKIMNP-UHFFFAOYSA-N;
+MW          45.016;      // g/mol [origin=calculated method=formula-sum]
+Tc          255.19;      // K   [origin=predictive method=Tb/0.65]
+Pc          45.371;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3113;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          165.88;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      15135.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.635234  745.93756  -4.74908);
+    Trange        (200.0  230.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7735351  -0.00114242  0);
+    Trange        (200.0  230.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.712904;
+        B     495.41727;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  230.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -0.985889;
+        D     -0.0031498;
+        E     0;
+        Tmin  200.0;
+        Tmax  230.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (-11.89465 0.25041709 -0.00026643987 1.0253515e-07);
+    Trange        (298.15  1000);
+}

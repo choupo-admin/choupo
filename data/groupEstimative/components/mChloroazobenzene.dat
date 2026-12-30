@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: m-Chloroazobenzene  (C12H9ClN2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        mChloroazobenzene;
+formula     C12H9ClN2;
+reviewStatus interim;
+InChIKey    RVQOEFBQFQPVHP-UHFFFAOYSA-N;
+MW          216.668;      // g/mol [origin=calculated method=formula-sum]
+Tc          953.81;      // K   [origin=predictive method=Tb/0.65]
+Pc          33.902;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1986;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          619.98;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54814.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9456204  2083.8948  -91.0565);
+    Trange        (350.0  640.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1566.4425 -1.2256754 0.00036152848);
+    Trange        (350.0  620.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2795173  0.00101918  0);
+    Trange        (350.0  620.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.04921;
+        B     1545.4608;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  620.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.059900043;
+    B     0;
+    Tc    953.81;
+    n     1.25705;
+    Tmin  350.0;
+    Tmax  620.0;
+}

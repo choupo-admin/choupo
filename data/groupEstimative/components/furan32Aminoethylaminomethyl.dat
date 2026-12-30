@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: furan, 3-(2-aminoethylaminomethyl)-  (C7H12N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        furan32Aminoethylaminomethyl;
+formula     C7H12N2O;
+reviewStatus interim;
+InChIKey    MVZOCQCWSANBLU-UHFFFAOYSA-N;
+MW          140.186;      // g/mol [origin=calculated method=formula-sum]
+Tc          775.63;      // K   [origin=predictive method=Tb/0.65]
+Pc          70.846;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4496;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          504.16;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54060.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7552457  2030.5061  -76.6396);
+    Trange        (200.0  524.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1432.2152 -1.4839377 0.00058377111);
+    Trange        (200.0  504.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2113464  0.00147312  0);
+    Trange        (200.0  504.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.355982;
+        B     2437.6553;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  504.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.065128941;
+    B     0;
+    Tc    775.63;
+    n     0.961989;
+    Tmin  200.0;
+    Tmax  504.2;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   3974.0;      // J/mol ideal gas [network, indicative only]
+    s_298     443.049;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 65981.0; }
+}

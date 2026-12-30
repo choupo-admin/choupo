@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3,4,7,8-Pentachlorodibenzofuran  (C12H3Cl5O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        23478Pentachlorodibenzofuran;
+formula     C12H3Cl5O;
+reviewStatus interim;
+InChIKey    OGBQILNBLMPPDP-UHFFFAOYSA-N;
+MW          340.405;      // g/mol [origin=calculated method=formula-sum]
+Tc          1091.43;      // K   [origin=predictive method=Tb/0.65]
+Pc          28.198;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1355;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          709.43;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59484.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7336044  2251.0594  -105.584);
+    Trange        (200.0  729.4);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-1.4114946 1.2193838 -0.0011322085 4.0753378e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzenethiol  (C6H6S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzenethiol;
+formula     C6H6S;
+reviewStatus interim;
+InChIKey    RMVRSNDYEFQCLF-UHFFFAOYSA-N;
+MW          110.174;      // g/mol [origin=calculated method=formula-sum]
+Tc          685.00;      // K   [origin=measured]
+Pc          44.846;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2767;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          443.04;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      41673.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          258.21;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2637194  1634.8932  -59.0832);
+    Trange        (258.2  463.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1447.0016 -1.3964616 0.00052033175);
+    Trange        (258.2  443.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.7277599  0.00143129  0);
+    Trange        (258.2  443.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.062853;
+        B     1272.2544;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  258.2;
+        Tmax  443.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7225984;
+        D     -0.00089673;
+        E     0;
+        Tmin  258.2;
+        Tmax  443.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.066187427;
+    B     0;
+    Tc    685.00;
+    n     1.0106;
+    Tmin  258.2;
+    Tmax  443.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (-24.802413 0.55079225 -0.0004292161 1.3693217e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    dHf_298   112400.0;      // J/mol ideal gas [measured]
+    s_298     336.850;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 47500.0; }
+}

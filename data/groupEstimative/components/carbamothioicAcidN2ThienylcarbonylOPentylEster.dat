@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: carbamothioic acid, N-(2-thienylcarbonyl)-, o-pentyl ester  (C11H15NO2S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        carbamothioicAcidN2ThienylcarbonylOPentylEster;
+formula     C11H15NO2S2;
+reviewStatus interim;
+InChIKey    JGWHYGISBNHLFR-UHFFFAOYSA-N;
+MW          257.366;      // g/mol [origin=calculated method=formula-sum]
+Tc          1040.54;      // K   [origin=predictive method=Tb/0.65]
+Pc          70.390;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4378;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          676.35;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      74672.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          354.30;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.53244  2403.2733  -145.445);
+    Trange        (354.3  696.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1576.4966 -1.4350352 0.00046913497);
+    Trange        (354.3  676.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6651143  0.00145283  0);
+    Trange        (354.3  676.4);
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.063190389;
+    B     0;
+    Tc    1040.54;
+    n     1.57522;
+    Tmin  354.3;
+    Tmax  676.4;
+}

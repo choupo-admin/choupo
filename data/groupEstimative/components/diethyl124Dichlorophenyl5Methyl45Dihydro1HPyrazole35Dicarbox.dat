@@ -1,0 +1,33 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diethyl 1-(2,4-dichlorophenyl)-5-methyl-4,5-dihydro-1H-pyrazole-3,5-dicarboxylate  (C16H18Cl2N2O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diethyl124Dichlorophenyl5Methyl45Dihydro1HPyrazole35Dicarbox;
+formula     C16H18Cl2N2O4;
+reviewStatus interim;
+InChIKey    OPGCOAPTHCZZIW-UHFFFAOYSA-N;
+MW          373.230;      // g/mol [origin=calculated method=formula-sum]
+Tm          322.30;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1576.2352 -1.3708635 0.00044953223);
+    Trange        (322.3  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.2085682  0.00086357  0);
+    Trange        (322.3  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.08433403;
+    B     0;
+    Tc    1153.85;
+    n     2.72408;
+    Tmin  322.3;
+    Tmax  550.0;
+}

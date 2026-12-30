@@ -1,0 +1,74 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 9-(4-tolyl)octadecane  (C25H44)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        94TolylOctadecane;
+formula     C25H44;
+reviewStatus interim;
+InChIKey    OBLQAUDPGLBENI-UHFFFAOYSA-N;
+MW          344.627;      // g/mol [origin=calculated method=formula-sum]
+Tc          1058.45;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.926;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2629;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          687.99;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66485.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9961384  2170.3375  -144.106);
+    Trange        (200.0  708.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1125.2701 -0.97574474 0.00031709607);
+    Trange        (200.0  688.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.2180142  0.00109246  0);
+    Trange        (200.0  688.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -14.067356;
+        B     2989.7791;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  688.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.643738;
+        D     -0.0008806;
+        E     0;
+        Tmin  200.0;
+        Tmax  688.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-116.08975 2.5984577 -0.0016861704 4.4658297e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -336406.5;      // J/mol ideal gas [network, indicative only]
+    s_298     1006.227;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 116207.0; }
+}

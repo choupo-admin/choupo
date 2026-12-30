@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acridine, 9-amino-3-chloro-7-methoxy-  (C14H11ClN2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        acridine9Amino3Chloro7Methoxy;
+formula     C14H11ClN2O;
+reviewStatus interim;
+InChIKey    IHHSSHCBRVYGJX-UHFFFAOYSA-N;
+MW          258.705;      // g/mol [origin=calculated method=formula-sum]

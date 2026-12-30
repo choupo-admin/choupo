@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-dichloroethane  (C2H4Cl2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        12Dichloroethane;
+formula     C2H4Cl2;
+reviewStatus interim;
+InChIKey    WSLDOOZREJYCGB-UHFFFAOYSA-N;
+MW          98.954;      // g/mol [origin=calculated method=formula-sum]
+Tc          561.60;      // K   [origin=measured]
+Pc          47.013;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2300;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          357.02;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      32922.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          237.49;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.2120818  1311.5046  -45.2326);
+    Trange        (237.5  377.0);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1768.7737 -2.0185969 0.00088924315);
+    Trange        (237.5  357.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.6821048  0.00059245  0);
+    Trange        (237.5  357.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -11.56388;
+        B     1310.1906;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  237.5;
+        Tmax  357.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.521447;
+        D     -0.0016336;
+        E     0;
+        Tmin  237.5;
+        Tmax  357.0;
+    }
+}
+surfaceTension   // measured-fit
+{
+    A     0.057554692;
+    B     0;
+    Tc    561.60;
+    n     0.962159;
+    Tmin  237.5;
+    Tmax  357.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (13.518368 0.27017229 -0.00020015272 6.4596001e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    dHf_298   -129100.0;      // J/mol ideal gas [measured]
+    s_298     308.190;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 35100.0; }
+}

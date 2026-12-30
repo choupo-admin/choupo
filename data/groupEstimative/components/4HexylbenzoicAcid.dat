@@ -1,31 +1,87 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-hexylbenzoic acid  (C13H18O2, CAS 21643-38-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 4-hexylbenzoic acid  (C13H18O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4HexylbenzoicAcid;
 formula     C13H18O2;
+reviewStatus interim;
 CAS         21643-38-9;
 InChIKey    CPEPWESLFZVUEP-UHFFFAOYSA-N;
 MW          206.285;      // g/mol [origin=calculated method=formula-sum]
-Tc          884.41;      // K   [origin=predictive method=joback]
-Pc          23.542;      // bar [origin=predictive method=joback]
-omega       0.9202;      // -   [origin=predictive method=lee-kesler]
-Tb          674.21;      // K   [origin=predictive method=joback]
-HvapTb      64634.0;      // J/mol [origin=predictive method=joback]
+Tc          926.04;      // K   [origin=predictive method=Tb/0.65]
+Pc          92.698;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5331;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          601.92;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70342.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          385.87;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8692979  2332.532  -122.333);
+    Trange        (385.9  621.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1332.1935 -1.1329157 0.000355299);
+    Trange        (385.9  601.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4461344  0.0015639  0);
+    Trange        (385.9  601.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.691246;
+        B     2909.6709;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  385.9;
+        Tmax  601.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6403784;
+        D     -0.00086483;
+        E     0;
+        Tmin  385.9;
+        Tmax  601.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.049125992;
+    B     0;
+    Tc    926.04;
+    n     1.12743;
+    Tmin  385.9;
+    Tmax  601.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-23.935 1.15122 -0.00072016 1.721e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-46.833141 1.2940869 -0.00087874417 2.4191921e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -429892.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     587.558;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 101369.0; }
 }
 groups
 {
@@ -33,9 +89,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 5; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "benzoic acid, 4-hexyl-" "p-hexylbenzoic acid" "4-n-hexylbenzoic acid" "benzoic acid, p-hexyl-" "p-n-hexylbenzoic acid" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -436860.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     602.92;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-182550.0
-}

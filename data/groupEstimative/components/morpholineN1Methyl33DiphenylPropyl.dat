@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: morpholine, N-(1-methyl-3,3-diphenyl)propyl-  (C20H25NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        morpholineN1Methyl33DiphenylPropyl;
+formula     C20H25NO;
+reviewStatus interim;
+InChIKey    VWWFWWPIVDCWBX-UHFFFAOYSA-N;
+MW          295.426;      // g/mol [origin=calculated method=formula-sum]
+Tc          1084.94;      // K   [origin=predictive method=Tb/0.65]
+Pc          35.184;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2078;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          705.21;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63862.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9048302  2266.5914  -123.899);
+    Trange        (200.0  725.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1361.2478 -1.0541205 0.0003121346);
+    Trange        (200.0  705.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.9621039  0.00088951  0);
+    Trange        (200.0  705.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.697603;
+        B     4235.626;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  705.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.060043101;
+    B     0;
+    Tc    1084.94;
+    n     1.57337;
+    Tmin  200.0;
+    Tmax  705.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-85.959207 1.8052284 -0.0012669091 3.6097918e-07);
+    Trange        (298.15  1000);
+}

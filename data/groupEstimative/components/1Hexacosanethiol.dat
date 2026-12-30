@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-hexacosanethiol  (C26H54S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Hexacosanethiol;
+formula     C26H54S;
+reviewStatus interim;
+InChIKey    XPBKZLKKMZSNNU-UHFFFAOYSA-N;
+MW          398.778;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1105.2319 -0.9797981 0.00033607429);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.4041414  0.00119801  0);
+    Trange        (200.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.398548;
+        B     2525.0776;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.483728;
+        D     -0.0011476;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.081406244;
+    B     0;
+    Tc    1153.85;
+    n     3.02388;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-100.02695 2.9093634 -0.0017608162 4.2112203e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -540027.5;      // J/mol ideal gas [network, indicative only]
+    s_298     1233.121;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 146484.0; }
+}

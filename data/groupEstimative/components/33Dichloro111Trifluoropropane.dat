@@ -1,31 +1,87 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3,3-dichloro-1,1,1-trifluoropropane  (C3H3Cl2F3, CAS 460-69-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3,3-dichloro-1,1,1-trifluoropropane  (C3H3Cl2F3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        33Dichloro111Trifluoropropane;
 formula     C3H3Cl2F3;
+reviewStatus interim;
 CAS         460-69-5;
 InChIKey    PLTIOZOVDUUXDQ-UHFFFAOYSA-N;
 MW          166.951;      // g/mol [origin=calculated method=formula-sum]
-Tc          505.11;      // K   [origin=predictive method=joback]
-Pc          35.096;      // bar [origin=predictive method=joback]
-omega       0.3172;      // -   [origin=predictive method=lee-kesler]
-Tb          337.24;      // K   [origin=predictive method=joback]
-HvapTb      26907.0;      // J/mol [origin=predictive method=joback]
+Tc          536.57;      // K   [origin=predictive method=Tb/0.65]
+Pc          42.046;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2737;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          348.77;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      32538.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          182.20;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.226153  1274.8106  -46.7123);
+    Trange        (200.0  368.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2294.8514 -3.3687502 0.0018402085);
+    Trange        (200.0  348.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.8515469  0.00134901  0);
+    Trange        (200.0  348.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.167734;
+        B     1180.2816;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  348.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6890938;
+        D     -0.00248351;
+        E     0;
+        Tmin  200.0;
+        Tmax  348.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.13402361;
+    B     0;
+    Tc    536.57;
+    n     2.23496;
+    Tmin  200.0;
+    Tmax  348.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (18.061 0.4695 -0.0004044 1.307e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (13.588769 0.49680487 -0.00046169108 1.6930389e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -803500.0;      // J/mol ideal gas [measured]
+    s_298     387.335;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 34100.0; }
 }
 groups
 {
@@ -33,9 +89,3 @@ groups
     joback ( { group CH2; count 1; } { group CH; count 1; } { group C; count 1; } { group F; count 3; } { group Cl; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3,3-bis(chloranyl)-1,1,1-tris(fluoranyl)propane" "dichlorotrifluoropropane" "propane, 3,3-dichloro-1,1,1-trifluoro-" "propane,3,3-dichloro-1,1,1-trifluoro-" "1,1,1-trifluoro-3,3-dichloropropane;1,1-dichloro-3,3,3-trifluoropropane; 3,3-dichloro-1,1,1-trifluoropropane" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -739090.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     386.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-633510.0
-}

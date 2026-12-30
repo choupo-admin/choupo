@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: isopropenyl methyl ketone  (C5H8O, CAS 814-78-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-methyl-3-buten-2-one  (C5H8O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        isopropenylMethylKetone;
 formula     C5H8O;
+reviewStatus interim;
 CAS         814-78-8;
 InChIKey    ZGHFDIIVVIFNPS-UHFFFAOYSA-N;
 MW          84.118;      // g/mol [origin=calculated method=formula-sum]
-Tc          550.40;      // K   [origin=predictive method=joback]
-Pc          39.655;      // bar [origin=predictive method=joback]
-omega       0.3272;      // -   [origin=predictive method=lee-kesler]
-Tb          364.43;      // K   [origin=predictive method=joback]
-HvapTb      32880.0;      // J/mol [origin=predictive method=joback]
+Tc          556.21;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.439;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2673;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          361.54;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      33773.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1747403  1287.8051  -52.6409);
+    Trange        (220.0  381.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1204.9868 -1.3556426 0.00059287877);
+    Trange        (220.0  361.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7438325  0.00127059  0);
+    Trange        (220.0  361.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.679414;
+        B     845.98816;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  220.0;
+        Tmax  361.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.2921248;
+        D     -0.00216861;
+        E     0;
+        Tmin  220.0;
+        Tmax  361.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.069473816;
+    B     0;
+    Tc    556.21;
+    n     1.28196;
+    Tmin  220.0;
+    Tmax  361.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (3.02 0.43074 -0.0002547 5.846e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-18.225909 0.54255081 -0.00037311372 1.0616461e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -137706.5;      // J/mol ideal gas [network, indicative only]
+    s_298     363.357;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 34873.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group dCH2; count 1; } { group dC; count 1; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-methylbut-3-en-2-one" "3-buten-2-one, 3-methyl-" "3-methyl-3-buten-2-one" "methyl isopropenyl ketone" "methyl butenone" "ketone, methyl isopropenyl" "2-methyl-1-buten-3-one" "3-methylene-2-butanone" "3-methyl-3-buten-2-on" "propen-2-yl methyl ketone" "2-methyl-1-butene-3-one" "3-methyl-3-butene-2-one" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -143470.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     368.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-58410.0
-}

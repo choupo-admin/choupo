@@ -1,31 +1,45 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: l-homocysteine  (C4H9NO2S, CAS 6027-13-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Homocysteine  (C4H9NO2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        lHomocysteine;
 formula     C4H9NO2S;
+reviewStatus interim;
 CAS         6027-13-0;
 InChIKey    FFFHZYDWPBMWHY-VKHMYHEASA-N;
 MW          135.181;      // g/mol [origin=calculated method=formula-sum]
-Tc          801.37;      // K   [origin=predictive method=joback]
-Pc          52.207;      // bar [origin=predictive method=joback]
-omega       0.8344;      // -   [origin=predictive method=lee-kesler]
-Tb          571.58;      // K   [origin=predictive method=joback]
-HvapTb      58652.0;      // J/mol [origin=predictive method=joback]
+Tc          868.86;      // K   [origin=predictive method=Tb/0.65]
+Pc          106.078;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5807;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          564.76;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67616.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.053576  2301.149  -108.895);
+    Trange        (510.0  584.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9667905  0.00177899  0);
+    Trange        (510.0  564.8);
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (23.552 0.5297 -0.0003354 8.05e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (25.143358 0.49755884 -0.00023670946 2.3030387e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -400226.0;      // J/mol ideal gas [network, indicative only]
+    s_298     473.529;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 81725.0; }
 }
 groups
 {
@@ -33,9 +47,3 @@ groups
     joback ( { group CH2; count 2; } { group CH; count 1; } { group COOH; count 1; } { group NH2; count 1; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2s)-2-azanyl-4-sulfanyl-butanoic acid" "homocysteine" "(2s)-2-amino-4-sulfanylbutanoic acid" "2-amino-4-mercapto-butyric acid" "l-2-amino-4-mercaptobutyric acid" "hcs" "butyric acid, 2-amino-4-mercapto-" "hcy" "homocysteine (van)" "2-amino-4-mercaptobutyric acid (van)" "butyric acid, 2-amino-4-mercapto- (8ci)" "butanoic acid, 2-amino-4-mercapto- (van)" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -409170.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     469.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-267710.0
-}

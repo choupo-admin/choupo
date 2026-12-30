@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinazoline, 4-methyl-2-methylamino-  (C10H11N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinazoline4Methyl2Methylamino;
+formula     C10H11N3;
+reviewStatus interim;
+InChIKey    BMQYUHSBQUHBQM-UHFFFAOYSA-N;
+MW          173.219;      // g/mol [origin=calculated method=formula-sum]
+Tc          1046.76;      // K   [origin=predictive method=Tb/0.65]
+Pc          43.489;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2794;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          680.39;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65442.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1236087  2296.478  -122.712);
+    Trange        (200.0  700.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1527.7473 -1.4750775 0.00052195812);
+    Trange        (200.0  680.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3435474  0.00134535  0);
+    Trange        (200.0  680.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.685068;
+        B     3721.0566;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  680.4;
+    }
+}

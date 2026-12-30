@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-propanesulfonyl chloride  (C3H7ClO2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1PropanesulfonylChloride;
+formula     C3H7ClO2S;
+reviewStatus interim;
+InChIKey    KPBSJEBFALFJTO-UHFFFAOYSA-N;
+MW          142.597;      // g/mol [origin=calculated method=formula-sum]
+Tc          716.11;      // K   [origin=predictive method=Tb/0.65]
+Pc          49.187;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3305;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          465.47;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44755.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.484163  1858.8661  -50.4034);
+    Trange        (200.0  485.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1671.7061 -1.3825016 0.00045874925);
+    Trange        (200.0  465.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8688404  0.00144184  0);
+    Trange        (200.0  465.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.482325;
+        B     1609.0663;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  465.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5845534;
+        D     -0.00116298;
+        E     0;
+        Tmin  200.0;
+        Tmax  465.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.06561865;
+    B     0;
+    Tc    716.11;
+    n     1.0357;
+    Tmin  200.0;
+    Tmax  465.5;
+}

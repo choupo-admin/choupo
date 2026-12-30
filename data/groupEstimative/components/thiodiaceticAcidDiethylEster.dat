@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: thiodiacetic acid, diethyl ester  (C8H14O4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        thiodiaceticAcidDiethylEster;
+formula     C8H14O4S;
+reviewStatus interim;
+InChIKey    TVCSSJHLVLMADJ-UHFFFAOYSA-N;
+MW          206.256;      // g/mol [origin=calculated method=formula-sum]
+Tc          838.12;      // K   [origin=predictive method=Tb/0.65]
+Pc          81.775;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4970;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          544.78;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60686.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8780533  2222.6632  -88.6009);
+    Trange        (200.0  564.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1528.4691 -1.3961209 0.00049113698);
+    Trange        (200.0  544.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4808826  0.00137186  0);
+    Trange        (200.0  544.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.450696;
+        B     2510.7632;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  544.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5776492;
+        D     -0.00098479;
+        E     0;
+        Tmin  200.0;
+        Tmax  544.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.066021127;
+    B     0;
+    Tc    838.12;
+    n     1.34727;
+    Tmin  200.0;
+    Tmax  544.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (24.511902 0.80907951 -0.00043539336 7.3410753e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -783242.5;      // J/mol ideal gas [network, indicative only]
+    s_298     626.533;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 75327.0; }
+}

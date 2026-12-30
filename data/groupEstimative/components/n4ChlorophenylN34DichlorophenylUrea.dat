@@ -1,0 +1,21 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(4-chlorophenyl)-N'-(3,4-dichlorophenyl)urea  (C13H9Cl3N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n4ChlorophenylN34DichlorophenylUrea;
+formula     C13H9Cl3N2O;
+reviewStatus interim;
+InChIKey    ICUTUKXCWQYESQ-UHFFFAOYSA-N;
+MW          315.578;      // g/mol [origin=calculated method=formula-sum]
+Tm          527.88;      // K   [origin=measured]
+surfaceTension   // network, screening only
+{
+    A     0.098408238;
+    B     0;
+    Tc    1153.85;
+    n     2.71994;
+    Tmin  527.9;
+    Tmax  557.9;
+}

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Azapenta-1,4-diene-1,1,2,4,5,5-hexacarbonitrile  (C10HN7)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Azapenta14Diene112455Hexacarbonitrile;
+formula     C10HN7;
+reviewStatus interim;
+InChIKey    MMEUMYCZLRMNRC-UHFFFAOYSA-N;
+MW          219.167;      // g/mol [origin=calculated method=formula-sum]
+Tc          850.75;      // K   [origin=predictive method=Tb/0.65]
+Pc          6.196;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.1000;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          552.99;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      24228.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (2.1789313  1141.1814  -27.8731);
+    Trange        (200.0  573.0);
+}

@@ -1,31 +1,77 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-octacosene  (C28H56, CAS 18835-34-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-octacosene  (C28H56)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Octacosene;
 formula     C28H56;
+reviewStatus interim;
 CAS         18835-34-2;
 InChIKey    QEXZDYLACYKGOM-UHFFFAOYSA-N;
 MW          392.756;      // g/mol [origin=calculated method=formula-sum]
-Tc          1025.63;      // K   [origin=predictive method=joback]
-Pc          6.698;      // bar [origin=predictive method=joback]
-omega       0.5943;      // -   [origin=predictive method=lee-kesler]
-Tb          836.92;      // K   [origin=predictive method=joback]
-HvapTb      77252.0;      // J/mol [origin=predictive method=joback]
+Tc          1143.37;      // K   [origin=predictive method=Tb/0.65]
+Pc          32.046;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1672;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          743.19;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67808.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.6163718  2033.0116  -180.131);
+    Trange        (200.0  763.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1069.4739 -0.95899639 0.0003153734);
+    Trange        (200.0  743.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.3963795  0.00122389  0);
+    Trange        (200.0  743.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.032694;
+        B     2297.9663;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  743.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4569802;
+        D     -0.00127709;
+        E     0;
+        Tmin  200.0;
+        Tmax  743.2;
+    }
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-25.555 2.64382 -0.0015223 3.394e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-123.33847 3.0769027 -0.0019071728 4.752204e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -494154.5;      // J/mol ideal gas [network, indicative only]
+    s_298     1239.864;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 140039.0; }
 }
 groups
 {
@@ -33,9 +79,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 25; } { group dCH2; count 1; } { group dCH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "octacos-1-ene" "octacosene" "octacos-1-ene;1-octacosene;octacosene" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -495820.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1242.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=272720.0
-}

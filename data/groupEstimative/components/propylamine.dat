@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: propylamine  (C3H9N, CAS 107-10-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: propan-1-amine  (C3H9N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        propylamine;
 formula     C3H9N;
+reviewStatus interim;
 CAS         107-10-8;
 InChIKey    WGYKZJWCGVVSQN-UHFFFAOYSA-N;
 MW          59.112;      // g/mol [origin=calculated method=formula-sum]
-Tc          522.87;      // K   [origin=predictive method=joback]
-Pc          47.628;      // bar [origin=predictive method=joback]
-omega       0.3273;      // -   [origin=predictive method=lee-kesler]
-Tb          340.77;      // K   [origin=predictive method=joback]
-HvapTb      32913.0;      // J/mol [origin=predictive method=joback]
+Tc          497.00;      // K   [origin=measured]
+Pc          49.562;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2881;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          319.93;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      31056.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          190.15;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2510254  1137.2202  -52.0572);
+    Trange        (200.0  339.9);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1117.7368 -1.6268623 0.00089343598);
+    Trange        (200.0  319.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.5431455  0.00183726  0);
+    Trange        (200.0  319.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -10.505087;
+        B     768.67849;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  319.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.2808592;
+        D     -0.00176589;
+        E     0;
+        Tmin  200.0;
+        Tmax  319.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.078307627;
+    B     0;
+    Tc    497.00;
+    n     1.38319;
+    Tmin  200.0;
+    Tmax  319.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (6.652 0.35072 -0.0001828 3.55e-08);
-    Trange        (200 1000);
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (-11.462313 0.42930199 -0.00025029995 5.6065757e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    dHf_298   -70100.0;      // J/mol ideal gas [measured]
+    s_298     324.180;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 31300.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "propan-1-amine" "1-propanamine" "1-aminopropane" "n-propylamine" "monopropylamine" "propanamine" "mono-n-propylamine" "1-propylamine" "propyl amine" "propyl amines" "n-propyl amine" "3-aminopropyl" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -71460.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     324.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=40830.0
-}

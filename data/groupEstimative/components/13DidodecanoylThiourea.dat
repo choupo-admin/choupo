@@ -1,0 +1,33 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3-didodecanoyl thiourea  (C25H48N2O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        13DidodecanoylThiourea;
+formula     C25H48N2O2S;
+reviewStatus interim;
+InChIKey    LILDTIOAYZVBHU-UHFFFAOYSA-N;
+MW          440.731;      // g/mol [origin=calculated method=formula-sum]
+Tm          315.70;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1343.7469 -1.3174352 0.00047504536);
+    Trange        (315.7  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.6365564  0.00072765  0);
+    Trange        (315.7  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.096516457;
+    B     0;
+    Tc    1153.85;
+    n     3.33916;
+    Tmin  315.7;
+    Tmax  550.0;
+}

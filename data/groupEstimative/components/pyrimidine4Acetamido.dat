@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 4-acetamido-  (C6H7N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine4Acetamido;
+formula     C6H7N3O;
+reviewStatus interim;
+InChIKey    MVCZKPMTGFFULA-UHFFFAOYSA-N;
+MW          137.142;      // g/mol [origin=calculated method=formula-sum]
+Tc          972.69;      // K   [origin=predictive method=Tb/0.65]
+Pc          61.516;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3964;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          632.25;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66644.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4806743  2299.5261  -118.382);
+    Trange        (200.0  652.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1686.139 -1.8360381 0.00072199417);
+    Trange        (200.0  632.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0706402  0.00165032  0);
+    Trange        (200.0  632.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.250683;
+        B     3792.7061;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  632.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.084769925;
+    B     0;
+    Tc    972.69;
+    n     1.52649;
+    Tmin  200.0;
+    Tmax  632.2;
+}

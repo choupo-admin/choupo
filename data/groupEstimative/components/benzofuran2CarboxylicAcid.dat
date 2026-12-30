@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzofuran-2-carboxylic acid  (C9H6O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzofuran2CarboxylicAcid;
+formula     C9H6O3;
+reviewStatus interim;
+InChIKey    OFFSPAZVIVZPHU-UHFFFAOYSA-N;
+MW          162.144;      // g/mol [origin=calculated method=formula-sum]
+Tc          940.39;      // K   [origin=predictive method=Tb/0.65]
+Pc          68.940;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4327;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          611.25;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66741.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          467.73;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5511507  2214.3363  -124.095);
+    Trange        (467.7  631.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.045007  0.00166983  0);
+    Trange        (467.7  611.3);
+}
+surfaceTension   // network, screening only
+{
+    A     0.057319112;
+    B     0;
+    Tc    940.39;
+    n     0.828039;
+    Tmin  467.7;
+    Tmax  611.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-23.383619 0.82459486 -0.00063942718 1.9689914e-07);
+    Trange        (298.15  1000);
+}

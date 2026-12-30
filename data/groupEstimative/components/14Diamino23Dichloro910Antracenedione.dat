@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-diamino-2,3-dichloro-9,10-antracenedione  (C14H8Cl2N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        14Diamino23Dichloro910Antracenedione;
+formula     C14H8Cl2N2O2;
+reviewStatus interim;
+InChIKey    KZYAYVSWIPZDKL-UHFFFAOYSA-N;
+MW          307.130;      // g/mol [origin=calculated method=formula-sum]
+Tc          532.56;      // K   [origin=predictive method=Tb/0.65]
+Pc          10.363;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.1000;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          346.17;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      19277.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (2.8474469  960.99858  -7.99133);
+    Trange        (200.0  366.2);
+}

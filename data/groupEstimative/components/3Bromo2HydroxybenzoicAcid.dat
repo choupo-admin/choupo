@@ -1,25 +1,39 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-bromo-2-hydroxybenzoic acid  (C7H5BrO3, CAS 3883-95-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: benzoic acid, 3-bromo-2-hydroxy-  (C7H5BrO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3Bromo2HydroxybenzoicAcid;
 formula     C7H5BrO3;
+reviewStatus interim;
 CAS         3883-95-2;
 InChIKey    BHPSQWRVKOPSOQ-UHFFFAOYSA-N;
 MW          217.018;      // g/mol [origin=calculated method=formula-sum]
-Tc          939.62;      // K   [origin=predictive method=joback]
-Pc          62.294;      // bar [origin=predictive method=joback]
-omega       1.0729;      // -   [origin=predictive method=lee-kesler]
-Tb          683.71;      // K   [origin=predictive method=joback]
-HvapTb      70727.0;      // J/mol [origin=predictive method=joback]
+Tc          923.58;      // K   [origin=predictive method=Tb/0.65]
+Pc          85.515;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5060;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          600.33;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68863.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7864528  2289.9383  -121.334);
+    Trange        (500.0  620.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2108.9141 -1.733053 0.00051671031);
+    Trange        (500.0  600.3);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -444665.0;      // J/mol ideal gas [network, indicative only]
+    s_298     401.660;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 91072.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +47,3 @@ groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Br; count 1; } { group OH_phenol; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-bromanyl-2-oxidanyl-benzoic acid" "3-bromosalicylic acid" "3-bromo-2-hydroxybenzoicacid" "3-bromo-2-hydroxy-benzoic acid" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -464000.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     446.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-373370.0
-}

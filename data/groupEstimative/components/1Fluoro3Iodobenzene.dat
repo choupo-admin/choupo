@@ -1,31 +1,72 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-fluoro-3-iodobenzene  (C6H4FI, CAS 1121-86-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,3-fluoroiodobenzene  (C6H4FI)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Fluoro3Iodobenzene;
 formula     C6H4FI;
+reviewStatus interim;
 CAS         1121-86-4;
 InChIKey    VSKSBSORLCDRHS-UHFFFAOYSA-N;
-MW          221.996;      // g/mol [origin=calculated method=formula-sum]
-Tc          704.56;      // K   [origin=predictive method=joback]
-Pc          41.893;      // bar [origin=predictive method=joback]
-omega       0.2992;      // -   [origin=predictive method=lee-kesler]
-Tb          460.95;      // K   [origin=predictive method=joback]
-HvapTb      40444.0;      // J/mol [origin=predictive method=joback]
+MW          222.000;      // g/mol [origin=calculated method=formula-sum]
+Tc          712.26;      // K   [origin=predictive method=Tb/0.65]
+Pc          38.460;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2453;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          462.97;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      41833.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1772892  1706.965  -53.779);
+    Trange        (260.0  483.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (2609.795 -2.5672512 0.00096512453);
+    Trange        (260.0  463.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7341223  0.00132899  0);
+    Trange        (260.0  463.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.865232;
+        B     1319.1916;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  463.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.088152594;
+    B     0;
+    Tc    712.26;
+    n     1.51944;
+    Tmin  260.0;
+    Tmax  463.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-4.39 0.4862 -0.00036456 1.063e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-32.920667 0.66136869 -0.00060107682 2.180599e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -61350.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     364.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-34270.0
 }
 groups
 {
@@ -33,9 +74,3 @@ groups
     joback ( { group dCH_ring; count 4; } { group dC_ring; count 2; } { group F; count 1; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-fluoranyl-3-iodanyl-benzene" "3-fluoroiodobenzene" "m-fluoroiodobenzene" "3-iodofluorobenzene" "benzene, 1-fluoro-3-iodo-" "m-iodofluorobenzene" "1-fluoro-3-iodo-benzene" "3-fluoro-1-iodobenzene" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -61350.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     364.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-34270.0
-}

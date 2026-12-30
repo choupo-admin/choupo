@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-p-Tolyl-4-thiazolidinecarboxylic acid  (C11H13NO2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2PTolyl4ThiazolidinecarboxylicAcid;
+formula     C11H13NO2S;
+reviewStatus interim;
+InChIKey    HTRWLFRKMUVNPG-UHFFFAOYSA-N;
+MW          223.290;      // g/mol [origin=calculated method=formula-sum]
+Tc          1039.28;      // K   [origin=predictive method=Tb/0.65]
+Pc          58.445;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3764;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          675.53;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70918.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3691262  2345.4667  -138);
+    Trange        (200.0  695.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1762.0046 -1.6906603 0.00059616769);
+    Trange        (200.0  675.5);
+}

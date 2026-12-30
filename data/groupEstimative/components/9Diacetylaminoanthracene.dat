@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 9-diacetylaminoanthracene  (C18H15NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        9Diacetylaminoanthracene;
+formula     C18H15NO2;
+reviewStatus interim;
+InChIKey    DBUAUQKEYDBBQL-UHFFFAOYSA-N;
+MW          277.323;      // g/mol [origin=calculated method=formula-sum]
+Tc          1122.55;      // K   [origin=predictive method=Tb/0.65]
+Pc          38.920;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2418;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          729.66;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68061.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0062058  2396.688  -130.559);
+    Trange        (200.0  749.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6685178  0.00120584  0);
+    Trange        (200.0  729.7);
+}
+surfaceTension   // network, screening only
+{
+    A     0.068903227;
+    B     0;
+    Tc    1122.55;
+    n     1.60717;
+    Tmin  200.0;
+    Tmax  729.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-75.876458 1.521004 -0.0011539549 3.5180627e-07);
+    Trange        (298.15  1000);
+}

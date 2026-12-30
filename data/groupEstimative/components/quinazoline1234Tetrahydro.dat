@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinazoline, 1,2,3,4-tetrahydro-  (C8H10N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinazoline1234Tetrahydro;
+formula     C8H10N2;
+reviewStatus interim;
+InChIKey    PKORYTIUMAOPED-UHFFFAOYSA-N;
+MW          134.182;      // g/mol [origin=calculated method=formula-sum]
+Tc          837.51;      // K   [origin=predictive method=Tb/0.65]
+Pc          54.385;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3600;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          544.38;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54615.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4756082  2075.5773  -80.0364);
+    Trange        (200.0  564.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1470.6678 -1.3430881 0.00047246734);
+    Trange        (200.0  544.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.041467  0.00149294  0);
+    Trange        (200.0  544.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.474576;
+        B     2717.0569;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  544.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7700868;
+        D     -0.00022066;
+        E     0;
+        Tmin  200.0;
+        Tmax  544.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.06249595;
+    B     0;
+    Tc    837.51;
+    n     0.794897;
+    Tmin  200.0;
+    Tmax  544.4;
+}

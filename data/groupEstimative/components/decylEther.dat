@@ -1,31 +1,77 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: decyl ether  (C20H42O, CAS 2456-28-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: decane, 1,1'-oxybis-  (C20H42O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        decylEther;
 formula     C20H42O;
+reviewStatus interim;
 CAS         2456-28-2;
 InChIKey    LTSWUFKUZPPYEG-UHFFFAOYSA-N;
 MW          298.555;      // g/mol [origin=calculated method=formula-sum]
-Tc          841.80;      // K   [origin=predictive method=joback]
-Pc          10.046;      // bar [origin=predictive method=joback]
-omega       0.8444;      // -   [origin=predictive method=lee-kesler]
-Tb          679.62;      // K   [origin=predictive method=joback]
-HvapTb      62524.0;      // J/mol [origin=predictive method=joback]
+Tc          768.00;      // K   [origin=measured]
+Pc          7.140;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.8040;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          633.76;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61675.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9979521  1987.1275  -136.015);
+    Trange        (290.0  653.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1071.6208 -0.95141226 0.00031280096);
+    Trange        (290.0  633.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.0931419  0.00123095  0);
+    Trange        (290.0  633.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.192432;
+        B     2103.4397;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  633.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.524984;
+        D     -0.0012452;
+        E     0;
+        Tmin  290.0;
+        Tmax  633.8;
+    }
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (10.208 1.84064 -0.0009532 1.72e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-75.41966 2.2223049 -0.0013425826 3.2098388e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -578704.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     968.802;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 101894.0; }
 }
 groups
 {
@@ -33,9 +79,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 18; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-decoxydecane" "didecyl ether" "decane, 1,1'-oxybis-" "capric ether" "di-n-decyl ether" "n-decyl ether" "1,1'-oxybisdecane" "decane,1'-oxybis-" "decyl ether (8ci)" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -588350.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     946.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=12520.0
-}

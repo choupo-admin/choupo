@@ -1,25 +1,62 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-fluorobenzamide  (C7H6FNO, CAS 445-28-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: o-fluorobenzamide  (C7H6FNO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Fluorobenzamide;
 formula     C7H6FNO;
+reviewStatus interim;
 CAS         445-28-3;
 InChIKey    KGGHWIKBOIQEAJ-UHFFFAOYSA-N;
 MW          139.129;      // g/mol [origin=calculated method=formula-sum]
-Tc          743.04;      // K   [origin=predictive method=joback]
-Pc          44.504;      // bar [origin=predictive method=joback]
-omega       0.6090;      // -   [origin=predictive method=lee-kesler]
-Tb          517.09;      // K   [origin=predictive method=joback]
-HvapTb      50684.0;      // J/mol [origin=predictive method=joback]
+Tc          838.03;      // K   [origin=predictive method=Tb/0.65]
+Pc          71.361;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4497;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          544.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58953.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          388.50;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.7075992  2130.2594  -91.6541);
+    Trange        (388.5  564.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8523115  0.00184369  0);
+    Trange        (388.5  544.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.574656;
+        B     2479.0945;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  388.5;
+        Tmax  544.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.062029458;
+    B     0;
+    Tc    838.03;
+    n     0.790967;
+    Tmin  388.5;
+    Tmax  544.7;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -210755.0;      // J/mol ideal gas [network, indicative only]
+    s_298     378.784;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 73600.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +70,3 @@ groups
     joback ( { group dCH_ring; count 4; } { group dC_ring; count 2; } { group F; count 1; } { group CdO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-fluoranylbenzamide" "o-fluorobenzamide" "benzamide, 2-fluoro-" "ortho-fluorobenzamide" "benzamide, o-fluoro-" "o-fluorobenzoic acid amide" "kgghwikboiqeaj-uhfffaoysa-" "r426" "benzamide,o-fluoro- (6ci,7ci,8ci);2-carbamoyl-1-fluorobenzene;2-fluorobenzamide;o-fluorobenzamide;o-fluorobenzoic acid amide;" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -237650.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     426.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-146440.0
-}

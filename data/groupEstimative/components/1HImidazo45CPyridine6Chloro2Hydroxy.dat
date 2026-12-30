@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1H-Imidazo[4,5-c]pyridine, 6-chloro-2-hydroxy-  (C6H4ClN3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1HImidazo45CPyridine6Chloro2Hydroxy;
+formula     C6H4ClN3O;
+reviewStatus interim;
+InChIKey    IYWFFILFKLFVPF-UHFFFAOYSA-N;
+MW          169.568;      // g/mol [origin=calculated method=formula-sum]
+Tc          1120.98;      // K   [origin=predictive method=Tb/0.65]
+Pc          30.568;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1599;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          728.64;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63378.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7493458  2247.5923  -128.259);
+    Trange        (200.0  748.6);
+}

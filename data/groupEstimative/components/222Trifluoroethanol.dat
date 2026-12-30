@@ -1,31 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,2,2-trifluoroethanol  (C2H3F3O, CAS 75-89-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,2,2-trifluoroethanol  (C2H3F3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        222Trifluoroethanol;
 formula     C2H3F3O;
+reviewStatus interim;
 CAS         75-89-8;
 InChIKey    RHQDFWAXVIIEBN-UHFFFAOYSA-N;
 MW          100.039;      // g/mol [origin=calculated method=formula-sum]
-Tc          478.11;      // K   [origin=predictive method=joback]
-Pc          48.630;      // bar [origin=predictive method=joback]
-omega       0.6363;      // -   [origin=predictive method=lee-kesler]
-Tb          332.12;      // K   [origin=predictive method=joback]
-HvapTb      32978.0;      // J/mol [origin=predictive method=joback]
+Tc          533.87;      // K   [origin=predictive method=Tb/0.65]
+Pc          76.686;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4672;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          347.02;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      39037.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.6321966  1264.0484  -73.7955);
+    Trange        (230.0  367.0);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1644.1028 -0.043124413 -0.0027927879);
+    Trange        (230.0  347.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.320636  0.00288019  0);
+    Trange        (230.0  347.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -14.125098;
+        B     2327.3618;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  347.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.1345627;
+    B     0;
+    Tc    533.87;
+    n     2.33982;
+    Tmin  230.0;
+    Tmax  347.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (0.161 0.389 -0.0003364 1.111e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (2.6703125 0.38505066 -0.00033158277 1.1354548e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -888400.0;      // J/mol ideal gas [measured]
+    s_298     329.087;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 43374.0; }
 }
 groups
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group CH2; count 1; } { group C; count 1; } { group F; count 3; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2,2-tris(fluoranyl)ethanol" "trifluoroethanol" "ethanol, 2,2,2-trifluoro-" "trifluoroethyl alcohol" "fluorinol 85" "tfetoh" "2,2,2-trifluoroethan-1-ol" "trifluoro ethanol" "perfluoro-1,1-dihydroethanol" "2,2,2-trifluoroethyl alcohol" "tfe" "1h,1h-trifluoroethanol" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -833920.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     341.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-752450.0
-}

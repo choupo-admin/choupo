@@ -1,0 +1,72 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dioctadecyl carbonate  (C37H74O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dioctadecylCarbonate;
+formula     C37H74O3;
+reviewStatus interim;
+InChIKey    XZMJPSTVHZJNLE-UHFFFAOYSA-N;
+MW          566.996;      // g/mol [origin=calculated method=formula-sum]
+Tm          323.15;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1113.9644 -0.9270432 0.00029355638);
+    Trange        (323.1  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.796324  0.00105295  0);
+    Trange        (323.1  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.155166;
+        B     2578.4268;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  323.1;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4959432;
+        D     -0.00099424;
+        E     0;
+        Tmin  323.1;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.088030072;
+    B     0;
+    Tc    1153.85;
+    n     3.36636;
+    Tmin  323.1;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-125.82346 4.0478601 -0.002426167 5.6676381e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1282843.5;      // J/mol ideal gas [network, indicative only]
+    s_298     1634.565;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 191119.0; }
+}

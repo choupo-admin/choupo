@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: n-ethylacetamide  (C4H9NO, CAS 625-50-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: N-Ethylethanamide  (C4H9NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nEthylacetamide;
 formula     C4H9NO;
+reviewStatus interim;
 CAS         625-50-3;
 InChIKey    PMDCZENCAXMSOU-UHFFFAOYSA-N;
 MW          87.122;      // g/mol [origin=calculated method=formula-sum]
-Tc          579.88;      // K   [origin=predictive method=joback]
-Pc          42.943;      // bar [origin=predictive method=joback]
-omega       0.4842;      // -   [origin=predictive method=lee-kesler]
-Tb          395.16;      // K   [origin=predictive method=joback]
-HvapTb      37680.0;      // J/mol [origin=predictive method=joback]
+Tc          742.22;      // K   [origin=predictive method=Tb/0.65]
+Pc          77.937;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4813;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          482.44;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53036.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8413224  1964.5451  -76.1739);
+    Trange        (340.0  502.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1272.0799 -1.1459417 0.00039136711);
+    Trange        (340.0  482.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.580993  0.00205086  0);
+    Trange        (340.0  482.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.727594;
+        B     2208.6228;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  482.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.3128638;
+        D     -0.00136166;
+        E     0;
+        Tmin  340.0;
+        Tmax  482.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.050536115;
+    B     0;
+    Tc    742.22;
+    n     0.860858;
+    Tmin  340.0;
+    Tmax  482.4;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +75,15 @@ idealGasHeatCapacity
     coefficients  (5.401 0.43204 -0.0002237 3.786e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 2; } { group CONHCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 2; } { group CH2; count 1; } { group CdO; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "n-ethylethanamide" "acetamidoethane" "acetamide, n-ethyl-" "acetoethylamide" "ethylacetamide" "n-acetylethylamine" "n-aethylacetamid [german]" "n-aethylacetamid" "n-acetyl-2-arylethylamine" "n-acetyl-2-arylethylamines" "m760" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -185000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     379.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-56730.0
 }
+groups
+{
+    unifac ( { group CH3; count 2; } { group CONHCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 2; } { group CH2; count 1; } { group CdO; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-ethylethanamide" "acetamidoethane" "acetamide, n-ethyl-" "acetoethylamide" "ethylacetamide" "n-acetylethylamine" "n-aethylacetamid [german]" "n-aethylacetamid" "n-acetyl-2-arylethylamine" "n-acetyl-2-arylethylamines" "m760" );

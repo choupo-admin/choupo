@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2’,3,4,6,6’-hexachlorobiphenyl  (C12H4Cl6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        223466Hexachlorobiphenyl;
+formula     C12H4Cl6;
+reviewStatus interim;
+InChIKey    JZFZCLFEPXCRCA-UHFFFAOYSA-N;
+MW          360.864;      // g/mol [origin=calculated method=formula-sum]
+Tc          1077.48;      // K   [origin=predictive method=Tb/0.65]
+Pc          26.795;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1151;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          700.36;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58558.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.6049125  2077.3696  -123.187);
+    Trange        (200.0  720.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.010379;
+        B     2748.7158;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  700.4;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (0.8675591 1.2137418 -0.0011212423 4.0603505e-07);
+    Trange        (298.15  1000);
+}

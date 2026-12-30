@@ -1,0 +1,59 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3-propanediol, distearate  (C39H76O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        13PropanediolDistearate;
+formula     C39H76O4;
+reviewStatus interim;
+InChIKey    UFASAALQMYZBEM-UHFFFAOYSA-N;
+MW          609.033;      // g/mol [origin=calculated method=formula-sum]
+Tm          329.80;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1125.8017 -0.90457705 0.00027816131);
+    Trange        (329.8  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.8541764  0.00103029  0);
+    Trange        (329.8  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.251547;
+        B     2615.4731;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  329.8;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5349444;
+        D     -0.00087273;
+        E     0;
+        Tmin  329.8;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.088478761;
+    B     0;
+    Tc    1153.85;
+    n     3.37409;
+    Tmin  329.8;
+    Tmax  550.0;
+}

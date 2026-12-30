@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: allyl methacrylate  (C7H10O2, CAS 96-05-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-propenyl 2-methylpropenoate  (C7H10O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        allylMethacrylate;
 formula     C7H10O2;
+reviewStatus interim;
 CAS         96-05-9;
 InChIKey    FBCQUCJYYPMKRO-UHFFFAOYSA-N;
 MW          126.155;      // g/mol [origin=calculated method=formula-sum]
-Tc          594.81;      // K   [origin=predictive method=joback]
-Pc          31.002;      // bar [origin=predictive method=joback]
-omega       0.4233;      // -   [origin=predictive method=lee-kesler]
-Tb          411.22;      // K   [origin=predictive method=joback]
-HvapTb      37323.0;      // J/mol [origin=predictive method=joback]
+Tc          638.89;      // K   [origin=predictive method=Tb/0.65]
+Pc          45.079;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2952;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          415.28;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      39808.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2466204  1491.6637  -63.5454);
+    Trange        (200.0  435.3);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1295.3643 -1.4094484 0.00059308752);
+    Trange        (200.0  415.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.041473  0.0013898  0);
+    Trange        (200.0  415.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.237994;
+        B     1195.7356;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  415.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.3882532;
+        D     -0.00201264;
+        E     0;
+        Tmin  200.0;
+        Tmax  415.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.073899687;
+    B     0;
+    Tc    638.89;
+    n     1.54471;
+    Tmin  200.0;
+    Tmax  415.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (16.261 0.57392 -0.0003105 5.16e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-16.780911 0.73293228 -0.00049101608 1.3229354e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -255458.0;      // J/mol ideal gas [network, indicative only]
+    s_298     468.234;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 44228.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH2; count 2; } { group dCH; count 1; } { group dC; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "prop-2-enyl 2-methylprop-2-enoate" "methacrylic acid, allyl ester" "ageflex ama" "2-propenoic acid, 2-methyl-, 2-propenyl ester" "prop-2-en-1-yl 2-methylprop-2-enoate" "2-propenoic acid, 2-methyl-, 2-propen-1-yl ester" "allyl 2-methylacrylate" "methacrylic acid allyl ester" "allylester kyseliny methakrylove" "methacrylic acid, allyl ester (8ci)" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -264020.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     466.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-135180.0
-}

@@ -1,31 +1,87 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-dimethylaminopyridine  (C7H10N2, CAS 1122-58-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 4-(dimethylamino)pyridine  (C7H10N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4Dimethylaminopyridine;
 formula     C7H10N2;
+reviewStatus interim;
 CAS         1122-58-3;
 InChIKey    VHYFNPMBLIVWCW-UHFFFAOYSA-N;
 MW          122.171;      // g/mol [origin=calculated method=formula-sum]
-Tc          674.45;      // K   [origin=predictive method=joback]
-Pc          41.091;      // bar [origin=predictive method=joback]
-omega       0.3961;      // -   [origin=predictive method=lee-kesler]
-Tb          452.58;      // K   [origin=predictive method=joback]
-HvapTb      41705.0;      // J/mol [origin=predictive method=joback]
+Tc          759.93;      // K   [origin=predictive method=Tb/0.65]
+Pc          61.581;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4052;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          493.95;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50638.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          387.07;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6828905  2017.9417  -62.5083);
+    Trange        (387.1  514.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1347.4244 -1.1942137 0.00039685836);
+    Trange        (387.1  494.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.8945368  0.00143228  0);
+    Trange        (387.1  494.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.928804;
+        B     1777.3613;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  387.1;
+        Tmax  494.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5673222;
+        D     -0.00095959;
+        E     0;
+        Tmin  387.1;
+        Tmax  494.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.055498281;
+    B     0;
+    Tc    759.93;
+    n     0.829745;
+    Tmin  387.1;
+    Tmax  494.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-38.01 0.7476 -0.00051006 1.368e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-30.99221 0.72632474 -0.00049513396 1.3313834e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   119904.5;      // J/mol ideal gas [network, indicative only]
+    s_298     407.806;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 65975.0; }
 }
 groups
 {
@@ -33,9 +89,3 @@ groups
     joback ( { group CH3; count 2; } { group dCH_ring; count 4; } { group dC_ring; count 1; } { group N; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n,n-dimethylpyridin-4-amine" "dmap" "4-(dimethylamino)pyridine" "4-pyridinamine, n,n-dimethyl-" "pyridine, 4-(dimethylamino)-" "4-dimethylamino pyridine" "n,n-dimethyl-4-pyridinamine" "p-dimethylaminopyridine" "4-(dimethylamino)-pyridine" "n-(4-pyridyl)dimethylamine" "gamma-(dimethylamino)pyridine" "4-(n,n-dimethylamino)pyridine" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   149040.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     351.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=308300.0
-}

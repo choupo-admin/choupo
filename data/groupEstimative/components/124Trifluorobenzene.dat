@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,2,4-trifluorobenzene  (C6H3F3, CAS 367-23-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,2,4-trifluorobenzene  (C6H3F3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        124Trifluorobenzene;
 formula     C6H3F3;
+reviewStatus interim;
 CAS         367-23-7;
 InChIKey    PEBWOGPSYUIOBP-UHFFFAOYSA-N;
 MW          132.084;      // g/mol [origin=calculated method=formula-sum]
-Tc          553.31;      // K   [origin=predictive method=joback]
-Pc          37.730;      // bar [origin=predictive method=joback]
-omega       0.3651;      // -   [origin=predictive method=lee-kesler]
-Tb          371.33;      // K   [origin=predictive method=joback]
-HvapTb      30099.0;      // J/mol [origin=predictive method=joback]
+Tc          551.10;      // K   [origin=measured]
+Pc          38.666;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2702;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          360.84;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      33698.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1132777  1248.082  -56.9947);
+    Trange        (220.0  380.8);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (2058.3758 -3.0565591 0.001663527);
+    Trange        (220.0  360.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.6861102  0.00146258  0);
+    Trange        (220.0  360.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.983738;
+        B     1104.3423;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  220.0;
+        Tmax  360.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.63982;
+        D     -0.00197135;
+        E     0;
+        Tmin  220.0;
+        Tmax  360.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.12025964;
+    B     0;
+    Tc    551.10;
+    n     1.9735;
+    Tmin  220.0;
+    Tmax  360.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (10.4 0.4113 -0.00024892 5.27e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-46.03619 0.74333374 -0.00070109437 2.5916937e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -541910.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     366.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-491640.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group F; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2,4-tris(fluoranyl)benzene" "benzene, 1,2,4-trifluoro-" "1,4-trifluorobenzene" "1,3,4-trifluorobenzene" "benzene,2,4-trifluoro-" "1,2,4-trifluoro-benzene" "1,2,4- trifluorobenzene" "1,4-trifluorobenzene, misnomer" "h566" "1,3, 4-trifluorobenzene;benzene, 1,2,4-trifluoro-;1,3,4-trifluorobenzene, misnomer;" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -541910.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     366.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-491640.0
-}

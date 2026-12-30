@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetic acid, 2-(2-hydroxyphenoxy)-  (C8H8O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        aceticAcid22Hydroxyphenoxy;
+formula     C8H8O4;
+reviewStatus interim;
+InChIKey    LPXHPAYRONCQIF-UHFFFAOYSA-N;
+MW          168.148;      // g/mol [origin=calculated method=formula-sum]
+Tc          885.90;      // K   [origin=predictive method=Tb/0.65]
+Pc          98.648;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5531;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          575.83;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68457.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9111856  2231.4402  -120.945);
+    Trange        (200.0  595.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1724.544 -1.601457 0.00056585347);
+    Trange        (200.0  575.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1915691  0.00166121  0);
+    Trange        (200.0  575.8);
+}
+surfaceTension   // network, screening only
+{
+    A     0.068934997;
+    B     0;
+    Tc    885.90;
+    n     0.891328;
+    Tmin  200.0;
+    Tmax  575.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (2.1470235 0.73715537 -0.00049692583 1.2830499e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 17.alpha.-acetoxy-6.alpha.-methylprogesterone  (C24H34O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        17AlphaAcetoxy6AlphaMethylprogesterone;
+formula     C24H34O4;
+reviewStatus interim;
+InChIKey    PSGAAPLEWMOORI-PEINSRQWSA-N;
+MW          386.532;      // g/mol [origin=calculated method=formula-sum]
+Tc          1112.63;      // K   [origin=predictive method=Tb/0.65]
+Pc          17.436;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.0310;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          723.21;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52483.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.137553  1871.3516  -125.686);
+    Trange        (460.0  743.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.4421158  0.00028513  0);
+    Trange        (460.0  723.2);
+}

@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: S-Propyl hydrogen thylphosphonothioate  (C5H13O2PS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        sPropylHydrogenThylphosphonothioate;
+formula     C5H13O2PS;
+reviewStatus interim;
+InChIKey    GAUZNBVNWHOFPT-UHFFFAOYSA-N;
+MW          168.191;      // g/mol [origin=calculated method=formula-sum]
+Tc          900.81;      // K   [origin=predictive method=Tb/0.65]
+Pc          82.950;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4983;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          585.52;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66151.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8132605  2293.2445  -108.515);
+    Trange        (200.0  605.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1505.7097 -1.335925 0.00045410753);
+    Trange        (200.0  585.5);
+}

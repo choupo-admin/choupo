@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-benzylbenzoic acid  (C14H12O2, CAS 612-35-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: o-Benzylbenzoic acid  (C14H12O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2BenzylbenzoicAcid;
 formula     C14H12O2;
+reviewStatus interim;
 CAS         612-35-1;
 InChIKey    FESDHLLVLYZNFY-UHFFFAOYSA-N;
 MW          212.248;      // g/mol [origin=calculated method=formula-sum]
-Tc          971.39;      // K   [origin=predictive method=joback]
-Pc          29.992;      // bar [origin=predictive method=joback]
-omega       0.8735;      // -   [origin=predictive method=lee-kesler]
-Tb          723.77;      // K   [origin=predictive method=joback]
-HvapTb      69136.0;      // J/mol [origin=predictive method=joback]
+Tc          979.50;      // K   [origin=predictive method=Tb/0.65]
+Pc          76.282;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4656;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          636.68;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71502.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6297641  2320.6695  -134.808);
+    Trange        (390.0  656.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1501.3582 -1.250351 0.00038242008);
+    Trange        (390.0  636.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4684229  0.00131576  0);
+    Trange        (390.0  636.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.370583;
+        B     3459.542;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  390.0;
+        Tmax  636.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.879182;
+        D     -7.735e-05;
+        E     0;
+        Tmin  390.0;
+        Tmax  636.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.055361808;
+    B     0;
+    Tc    979.50;
+    n     1.03809;
+    Tmin  390.0;
+    Tmax  636.7;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -219790.0;      // J/mol ideal gas [network, indicative only]
+    s_298     513.778;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 106479.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH2; count 1; } { group dCH_ring; count 9; } { group dC_ring; count 3; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(phenylmethyl)benzoic acid" "alpha-phenyl-o-toluic acid" "o-benzylbenzoic acid" "2-benzyl-benzoic acid" "2-carboxydiphenylmethane" "benzoic acid,2-(phenylmethyl)-" "17d" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -220970.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     535.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-61720.0
-}

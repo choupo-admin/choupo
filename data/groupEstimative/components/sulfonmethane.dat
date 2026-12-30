@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Sulfonmethane  (C7H16O4S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        sulfonmethane;
+formula     C7H16O4S2;
+reviewStatus interim;
+InChIKey    CESKLHVYGRFMFP-UHFFFAOYSA-N;
+MW          228.321;      // g/mol [origin=calculated method=formula-sum]
+Tc          1009.02;      // K   [origin=predictive method=Tb/0.65]
+Pc          26.055;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1081;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          655.87;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53776.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.6354447  2017.596  -100.013);
+    Trange        (400.0  675.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1641.3076 -1.5426173 0.00051401467);
+    Trange        (400.0  655.9);
+}
+surfaceTension   // network, screening only
+{
+    A     0.064391405;
+    B     0;
+    Tc    1009.02;
+    n     1.44675;
+    Tmin  400.0;
+    Tmax  655.9;
+}

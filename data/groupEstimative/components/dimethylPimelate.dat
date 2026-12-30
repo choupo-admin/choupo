@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: dimethyl pimelate  (C9H16O4, CAS 1732-08-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: dimethyl 1,7-heptanedioate  (C9H16O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        dimethylPimelate;
 formula     C9H16O4;
+reviewStatus interim;
 CAS         1732-08-7;
 InChIKey    SHWINQXIGSEZAP-UHFFFAOYSA-N;
 MW          188.223;      // g/mol [origin=calculated method=formula-sum]
-Tc          698.44;      // K   [origin=predictive method=joback]
-Pc          23.293;      // bar [origin=predictive method=joback]
-omega       0.7524;      // -   [origin=predictive method=lee-kesler]
-Tb          521.96;      // K   [origin=predictive method=joback]
-HvapTb      50442.0;      // J/mol [origin=predictive method=joback]
+Tc          711.00;      // K   [origin=measured]
+Pc          31.968;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.6830;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          513.67;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56040.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7604303  2037.8132  -85.0807);
+    Trange        (260.0  533.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1371.7477 -1.2010867 0.00040580588);
+    Trange        (260.0  513.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4511842  0.0013379  0);
+    Trange        (260.0  513.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.457577;
+        B     2051.3193;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  513.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.508273;
+        D     -0.0013097;
+        E     0;
+        Tmin  260.0;
+        Tmax  513.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.055857829;
+    B     0;
+    Tc    711.00;
+    n     0.983222;
+    Tmin  260.0;
+    Tmax  513.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (45.525 0.74924 -0.0002766 -1.83e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (3.735697 0.92599085 -0.00053163089 1.094049e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -836600.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     623.990;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 73500.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 5; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dimethyl heptanedioate" "heptanedioic acid, dimethyl ester" "pimelic acid, dimethyl ester" "pimelic acid dimethyl ester" "heptanedioic acid, 1,7-dimethyl ester" "dimethylpimelate" "1,7-dimethyl heptanedioate" "pimelic acid, dimethyl ester (8ci)" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -863650.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     609.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-595840.0
-}

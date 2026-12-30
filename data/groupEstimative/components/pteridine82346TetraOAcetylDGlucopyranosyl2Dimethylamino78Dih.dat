@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 8-(2,3,4,6-tetra-O-acetyl-β-D-glucopyranosyl)-2-dimethylamino-7,8-dihydro-6-methyl-7-oxo-  (C23H29N5O10)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine82346TetraOAcetylDGlucopyranosyl2Dimethylamino78Dih;
+formula     C23H29N5O10;
+reviewStatus interim;
+InChIKey    VCJFXSJLWBYCGL-NFSXTHTRSA-N;
+MW          535.510;      // g/mol [origin=calculated method=formula-sum]
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (31.38358 2.1854896 -0.0012390518 2.1564116e-07);
+    Trange        (298.15  1000);
+}

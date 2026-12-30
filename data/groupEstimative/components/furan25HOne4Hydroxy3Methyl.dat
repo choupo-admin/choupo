@@ -1,0 +1,68 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: furan-2(5H)-one, 4-hydroxy-3-methyl-  (C5H6O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        furan25HOne4Hydroxy3Methyl;
+formula     C5H6O3;
+reviewStatus interim;
+InChIKey    AFKQLNRCQPXHOF-UHFFFAOYSA-N;
+MW          114.100;      // g/mol [origin=calculated method=formula-sum]
+Tc          807.62;      // K   [origin=predictive method=Tb/0.65]
+Pc          75.487;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4725;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          524.95;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56903.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8567095  2181.7721  -75.1933);
+    Trange        (200.0  545.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7865606  0.00162802  0);
+    Trange        (200.0  525.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.013126;
+        B     1662.6475;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  525.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4667964;
+        D     -0.00074083;
+        E     0;
+        Tmin  200.0;
+        Tmax  525.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (5.8190621 0.41340998 -0.00026922876 6.6761506e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -468053.0;      // J/mol ideal gas [network, indicative only]
+    s_298     365.598;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 77647.0; }
+}

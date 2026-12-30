@@ -1,25 +1,61 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: quadricyclane  (C7H8, CAS 278-06-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: quadricyclane  (C7H8)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        quadricyclane;
 formula     C7H8;
+reviewStatus interim;
 CAS         278-06-8;
 InChIKey    DGZUEIPKRRSMGK-UHFFFAOYSA-N;
 MW          92.141;      // g/mol [origin=calculated method=formula-sum]
-Tc          541.60;      // K   [origin=predictive method=joback]
-Pc          41.039;      // bar [origin=predictive method=joback]
-omega       0.3106;      // -   [origin=predictive method=lee-kesler]
-Tb          356.03;      // K   [origin=predictive method=joback]
-HvapTb      29350.0;      // J/mol [origin=predictive method=joback]
+Tc          579.45;      // K   [origin=predictive method=Tb/0.65]
+Pc          28.560;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1351;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          376.65;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      32324.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.6374347  1108.1721  -71.5081);
+    Trange        (230.0  396.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1368.1817 -1.4535362 0.00060207207);
+    Trange        (230.0  376.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.119756;
+        B     1681.2223;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  376.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.076834136;
+    B     0;
+    Tc    579.45;
+    n     1.25903;
+    Tmin  230.0;
+    Tmax  376.6;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   339100.0;      // J/mol ideal gas [measured]
+    s_298     239.743;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 31273.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +69,3 @@ groups
     joback ( { group CH2_ring; count 1; } { group CH_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tetracyclo[3.2.0.02,7.04,6]heptane" "[2.2.1.02,6.03,5]quadricycloheptane" "quadricyclo[2.2.1.02.6.03.5]heptane" "tetracyclo(2.2.1.02,6.03,5)heptane" "tetracyclo[3.2.0.0(2,7).0(4,6)]heptane" "tetracyclo(2.2.1.0(sup 2,6).0(sup 3,5))heptane" "tetracyclo(3.2.0.0(sup 2,7).0(sup 4,6))heptane" "agn-pc-04y224" "quadricyclo[2.2.1.02,6.03,5]heptane" "tetracyclo[3.2.0.0^{2,7}.0^{4,6}]heptane" "quadricyclane;tetracyclo[2.2.1.02,6.03,5]heptane; [2.2.1.02,6.03,5]quadricycloheptane" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   93510.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     -116.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=296140.0
-}

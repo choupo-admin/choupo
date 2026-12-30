@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: chlorosuccinic acid  (C4H5ClO4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        chlorosuccinicAcid;
+formula     C4H5ClO4;
+reviewStatus interim;
+InChIKey    QEGKXSHUKXMDRW-UHFFFAOYSA-N;
+MW          152.530;      // g/mol [origin=calculated method=formula-sum]
+Tc          911.97;      // K   [origin=predictive method=Tb/0.65]
+Pc          121.589;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.6212;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          592.78;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      74267.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.077388  2329.9174  -133.381);
+    Trange        (200.0  612.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1930.6036 -1.7853344 0.00062579748);
+    Trange        (200.0  592.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9120026  0.00179222  0);
+    Trange        (200.0  592.8);
+}
+surfaceTension   // network, screening only
+{
+    A     0.064280136;
+    B     0;
+    Tc    911.97;
+    n     0.85767;
+    Tmin  200.0;
+    Tmax  592.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (45.845117 0.35077847 -0.00018376589 2.4482013e-08);
+    Trange        (298.15  1000);
+}

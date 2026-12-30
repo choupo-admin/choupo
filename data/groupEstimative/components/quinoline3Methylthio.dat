@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinoline, 3-methylthio-  (C10H9NS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinoline3Methylthio;
+formula     C10H9NS;
+reviewStatus interim;
+InChIKey    GYORPPNTMWUJCH-UHFFFAOYSA-N;
+MW          175.249;      // g/mol [origin=calculated method=formula-sum]
+Tc          923.89;      // K   [origin=predictive method=Tb/0.65]
+Pc          47.069;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3110;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          600.53;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58000.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3206806  2216.3341  -86.8884);
+    Trange        (200.0  620.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1545.7402 -1.3469324 0.00044954048);
+    Trange        (200.0  600.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1860431  0.00132837  0);
+    Trange        (200.0  600.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.641042;
+        B     2291.0681;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  600.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.070824299;
+    B     0;
+    Tc    923.89;
+    n     1.2897;
+    Tmin  200.0;
+    Tmax  600.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-44.731532 0.93534008 -0.0007123315 2.1757331e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   218596.0;      // J/mol ideal gas [network, indicative only]
+    s_298     439.688;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 79504.0; }
+}

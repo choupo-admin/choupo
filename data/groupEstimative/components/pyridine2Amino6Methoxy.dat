@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 2-amino-6-methoxy-  (C6H8N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine2Amino6Methoxy;
+formula     C6H8N2O;
+reviewStatus interim;
+InChIKey    DEUALFRBMNMGDS-UHFFFAOYSA-N;
+MW          124.143;      // g/mol [origin=calculated method=formula-sum]
+Tc          954.23;      // K   [origin=predictive method=Tb/0.65]
+Pc          77.184;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4724;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          620.25;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69240.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7025592  2346.5637  -120.643);
+    Trange        (200.0  640.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1709.931 -1.9022762 0.00076306381);
+    Trange        (200.0  620.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9785558  0.00168005  0);
+    Trange        (200.0  620.2);
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.082745826;
+    B     0;
+    Tc    954.23;
+    n     1.24753;
+    Tmin  200.0;
+    Tmax  620.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-13.482173 0.55707278 -0.00036743356 9.1434911e-08);
+    Trange        (298.15  1000);
+}

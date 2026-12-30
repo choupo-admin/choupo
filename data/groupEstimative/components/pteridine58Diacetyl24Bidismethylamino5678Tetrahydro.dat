@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 5,8-diacetyl-2,4-bidismethylamino-5,6,7,8-tetrahydro-  (C14H22N6O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine58Diacetyl24Bidismethylamino5678Tetrahydro;
+formula     C14H22N6O2;
+reviewStatus interim;
+InChIKey    KNCRZFKAJKVZAN-UHFFFAOYSA-N;
+MW          306.370;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.0334386  0.00104023  0);
+    Trange        (200.0  550.0);
+}

@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-(1,1-dimethylethyl)-1,1'-biphenyl  (C16H18)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        311Dimethylethyl11Biphenyl;
+formula     C16H18;
+reviewStatus interim;
+InChIKey    GBGBXUYACWXKPV-UHFFFAOYSA-N;
+MW          210.320;      // g/mol [origin=calculated method=formula-sum]
+Tc          883.90;      // K   [origin=predictive method=Tb/0.65]
+Pc          51.115;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3381;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          574.54;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56892.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.3877296  2132.9379  -87.7883);
+    Trange        (320.0  594.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1225.6946 -0.84436661 0.00022871191);
+    Trange        (320.0  574.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4869665  0.00128422  0);
+    Trange        (320.0  574.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.802727;
+        B     2415.175;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  574.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.074618;
+        D     1.755e-05;
+        E     0;
+        Tmin  320.0;
+        Tmax  574.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.045783445;
+    B     0;
+    Tc    883.90;
+    n     0.761406;
+    Tmin  320.0;
+    Tmax  574.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-88.02012 1.4664653 -0.0010955542 3.3889988e-07);
+    Trange        (298.15  1000);
+}

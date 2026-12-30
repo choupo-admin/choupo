@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Indanone, 7-hydroxy-  (C9H8O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Indanone7Hydroxy;
+formula     C9H8O2;
+reviewStatus interim;
+InChIKey    HFMZPBSZKCDKOR-UHFFFAOYSA-N;
+MW          148.161;      // g/mol [origin=calculated method=formula-sum]
+Tc          888.21;      // K   [origin=predictive method=Tb/0.65]
+Pc          61.775;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4008;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          577.34;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60315.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5538929  2188.5263  -96.1487);
+    Trange        (200.0  597.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0179134  0.00165024  0);
+    Trange        (200.0  577.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.857209;
+        B     2637.0466;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  577.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7853508;
+        D     -0.00023901;
+        E     0;
+        Tmin  200.0;
+        Tmax  577.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.063286563;
+    B     0;
+    Tc    888.21;
+    n     0.866656;
+    Tmin  200.0;
+    Tmax  577.3;
+}

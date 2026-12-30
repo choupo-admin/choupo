@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N, N -dimethyl-2-methylcarbamoyloxyimino-2-(methylthio)acetamide  (C7H13N3O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nNDimethyl2Methylcarbamoyloxyimino2MethylthioAcetamide;
+formula     C7H13N3O3S;
+reviewStatus interim;
+InChIKey    KZAUOCCYDRDERY-UHFFFAOYSA-N;
+MW          219.259;      // g/mol [origin=calculated method=formula-sum]
+Tc          840.13;      // K   [origin=predictive method=Tb/0.65]
+Pc          16.088;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.0549;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          546.08;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      37839.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          372.62;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.1339093  1476.4299  -74.1069);
+    Trange        (372.6  566.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1676.5548 -1.7457515 0.00065049041);
+    Trange        (372.6  546.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5467878  0.00151453  0);
+    Trange        (372.6  546.1);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.3969248;
+        D     -0.00102621;
+        E     0;
+        Tmin  372.6;
+        Tmax  546.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.07067516;
+    B     0;
+    Tc    840.13;
+    n     1.33889;
+    Tmin  372.6;
+    Tmax  546.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (31.199628 0.76236329 -0.00036476481 3.0484544e-08);
+    Trange        (298.15  1000);
+}

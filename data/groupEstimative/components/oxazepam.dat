@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Oxazepam  (C15H11ClN2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        oxazepam;
+formula     C15H11ClN2O2;
+reviewStatus interim;
+InChIKey    ADIMAYPTOBDMTL-UHFFFAOYSA-N;
+MW          286.715;      // g/mol [origin=calculated method=formula-sum]

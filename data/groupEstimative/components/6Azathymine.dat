@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-azathymine  (C4H5N3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        6Azathymine;
+formula     C4H5N3O2;
+reviewStatus interim;
+InChIKey    XZWMZFQOHTWGQE-UHFFFAOYSA-N;
+MW          127.103;      // g/mol [origin=calculated method=formula-sum]

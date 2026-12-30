@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: chloromethane  (CH3Cl)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        chloromethane;
+formula     CH3Cl;
+reviewStatus interim;
+InChIKey    NEHMKBQYUWJMIP-UHFFFAOYSA-N;
+MW          50.485;      // g/mol [origin=calculated method=formula-sum]
+Tc          416.25;      // K   [origin=measured]
+Pc          66.368;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1378;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          248.83;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      22506.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          175.50;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.2429888  945.61537  -25.6612);
+    Trange        (200.0  268.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1384.2235 -1.9813394 0.0011068914);
+    Trange        (200.0  248.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.2408306  0.00030977  0);
+    Trange        (200.0  248.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.56904;
+        B     578.46466;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  248.8;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (3.0776764 0.15878198 -0.00012113297 4.1481209e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    dHf_298   -81365.0;      // J/mol ideal gas [measured]
+    s_298     234.475;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 19510.0; }
+}

@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Benz[a]anthracene-7,12-dione  (C18H10O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzAAnthracene712Dione;
+formula     C18H10O2;
+reviewStatus interim;
+InChIKey    LHMRXAIRPKSGDE-UHFFFAOYSA-N;
+MW          258.276;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5843461  0.00118032  0);
+    Trange        (450.0  550.0);
+}

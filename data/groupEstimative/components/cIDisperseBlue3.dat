@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: C.I. Disperse blue 3  (C17H16N2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cIDisperseBlue3;
+formula     C17H16N2O3;
+reviewStatus interim;
+InChIKey    NLXFWUZKOOWWFD-UHFFFAOYSA-N;
+MW          296.326;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.3955519  2.725e-05  0);
+    Trange        (200.0  550.0);
+}

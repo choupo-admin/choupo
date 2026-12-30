@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-.beta.-xylobiose  (C10H18O9)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        14BetaXylobiose;
+formula     C10H18O9;
+reviewStatus interim;
+InChIKey    SQNRKWHRVIAKLP-RSZZQXBVSA-N;
+MW          282.245;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (3000.1016 -5.2174914 0.0029831909);
+    Trange        (200.0  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (76.79795 1.0550045 -0.00046033235 2.1543652e-08);
+    Trange        (298.15  1000);
+}

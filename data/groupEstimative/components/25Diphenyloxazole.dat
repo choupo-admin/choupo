@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,5-diphenyloxazole  (C15H11NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        25Diphenyloxazole;
+formula     C15H11NO;
+reviewStatus interim;
+InChIKey    CNRNYORZJGVOSY-UHFFFAOYSA-N;
+MW          221.259;      // g/mol [origin=calculated method=formula-sum]
+Tc          1053.47;      // K   [origin=predictive method=Tb/0.65]
+Pc          20.796;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0323;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          684.76;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51996.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          344.20;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.4091994  1999.8358  -97.1731);
+    Trange        (344.2  704.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1523.1179 -1.2176115 0.00036035973);
+    Trange        (344.2  684.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4619105  0.00126436  0);
+    Trange        (344.2  684.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.012263;
+        B     2697.8801;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  344.2;
+        Tmax  684.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.06260759;
+    B     0;
+    Tc    1053.47;
+    n     1.2489;
+    Tmin  344.2;
+    Tmax  684.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-79.58285 1.3566491 -0.0010724018 3.4121428e-07);
+    Trange        (298.15  1000);
+}

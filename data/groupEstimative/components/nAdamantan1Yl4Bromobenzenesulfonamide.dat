@@ -1,0 +1,18 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-adamantan-1-yl-4-bromobenzenesulfonamide  (C16H20BrNO2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nAdamantan1Yl4Bromobenzenesulfonamide;
+formula     C16H20BrNO2S;
+reviewStatus interim;
+InChIKey    WWEXAMUHKMCDHP-UHFFFAOYSA-N;
+MW          370.305;      // g/mol [origin=calculated method=formula-sum]
+Tm          490.90;      // K   [origin=measured]
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-28.388146 1.3458112 -0.00091004879 2.4147234e-07);
+    Trange        (298.15  1000);
+}

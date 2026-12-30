@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dipentyl sulfoxide  (C10H22OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dipentylSulfoxide;
+formula     C10H22OS;
+reviewStatus interim;
+InChIKey    LAAFGFCPKSXKEM-UHFFFAOYSA-N;
+MW          190.345;      // g/mol [origin=calculated method=formula-sum]
+Tc          844.73;      // K   [origin=predictive method=Tb/0.65]
+Pc          74.137;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4630;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          549.08;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59906.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7560543  2174.1554  -91.3913);
+    Trange        (340.0  569.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1206.0547 -1.0629537 0.00035082214);
+    Trange        (340.0  549.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5037569  0.0015056  0);
+    Trange        (340.0  549.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.265843;
+        B     2444.5515;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  549.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5223106;
+        D     -0.00120717;
+        E     0;
+        Tmin  340.0;
+        Tmax  549.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.049668309;
+    B     0;
+    Tc    844.73;
+    n     1.27487;
+    Tmin  340.0;
+    Tmax  549.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-20.44082 1.1503869 -0.00067011526 1.486514e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -344668.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     615.698;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 81912.0; }
+}

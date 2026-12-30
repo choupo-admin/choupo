@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 3,4-diamino-2-hydroxy-  (C5H7N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine34Diamino2Hydroxy;
+formula     C5H7N3O;
+reviewStatus interim;
+InChIKey    BHTKBUHNIZPKSG-UHFFFAOYSA-N;
+MW          125.131;      // g/mol [origin=calculated method=formula-sum]
+Tc          1026.17;      // K   [origin=predictive method=Tb/0.65]
+Pc          68.950;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4316;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          667.01;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      73088.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5278595  2383.1888  -140.009);
+    Trange        (200.0  687.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1535523  0.00146183  0);
+    Trange        (200.0  667.0);
+}

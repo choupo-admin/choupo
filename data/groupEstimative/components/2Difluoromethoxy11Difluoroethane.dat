@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-difluoromethoxy-1,1-difluoroethane  (C3H4F4O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Difluoromethoxy11Difluoroethane;
+formula     C3H4F4O;
+reviewStatus interim;
+InChIKey    RPVUQXHGCXIWHO-UHFFFAOYSA-N;
+MW          132.056;      // g/mol [origin=calculated method=formula-sum]
+Tc          501.40;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.893;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2727;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          325.91;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      30348.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2280539  1194.5603  -42.9932);
+    Trange        (200.0  345.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2241.8372 -3.9470752 0.002505314);
+    Trange        (200.0  325.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.868553  0.00140364  0);
+    Trange        (200.0  325.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.617978;
+        B     1298.3671;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  325.9;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-1.6454715 0.52447071 -0.00044841909 1.5224504e-07);
+    Trange        (298.15  1000);
+}

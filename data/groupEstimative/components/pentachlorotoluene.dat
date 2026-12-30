@@ -1,31 +1,61 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: pentachlorotoluene  (C7H3Cl5, CAS 877-11-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,3,4,5,6-Pentachlorotoluene  (C7H3Cl5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        pentachlorotoluene;
 formula     C7H3Cl5;
+reviewStatus interim;
 CAS         877-11-2;
 InChIKey    AVSIMRGRHWKCAY-UHFFFAOYSA-N;
 MW          264.351;      // g/mol [origin=calculated method=formula-sum]
-Tc          845.52;      // K   [origin=predictive method=joback]
-Pc          30.223;      // bar [origin=predictive method=joback]
-omega       0.5345;      // -   [origin=predictive method=lee-kesler]
-Tb          598.49;      // K   [origin=predictive method=joback]
-HvapTb      58687.0;      // J/mol [origin=predictive method=joback]
+Tc          904.34;      // K   [origin=predictive method=Tb/0.65]
+Pc          34.162;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2034;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          587.82;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51653.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0071548  2050.5598  -75.3623);
+    Trange        (200.0  607.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.347832;
+        B     2318.446;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  587.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.065109455;
+    B     0;
+    Tc    904.34;
+    n     1.23028;
+    Tmin  200.0;
+    Tmax  587.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (98.57 0.32642 -0.000155 1.81e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (30.259153 0.74829735 -0.00069218361 2.5255318e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -70468.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     438.686;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 72647.0; }
 }
 groups
 {
@@ -33,9 +63,3 @@ groups
     joback ( { group CH3; count 1; } { group dC_ring; count 6; } { group Cl; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2,3,4,5-pentakis(chloranyl)-6-methyl-benzene" "benzene, pentachloromethyl-" "2,3,4,5,6-pentachlorotoluene" "toluene, 2,3,4,5,6-pentachloro-" "2,4,5,6-pentachlorotoluene" "toluene,3,4,5,6-pentachloro-" "benzene, pentachloromethyl- (9ci)" "1,2,3,4,5-pentachloro-6-methylbenzene" "benzene,1,2,3,4,5-pentachloro-6-methyl-" "toluene, 2,3,4,5,6-pentachloro- (8ci)" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -87330.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     458.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=12670.0
-}

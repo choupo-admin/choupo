@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: koolizer 1  (C10H24N2, CAS 111-18-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: N,N,N',N'-tetramethyl-1,6-hexanediamine  (C10H24N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        koolizer1;
 formula     C10H24N2;
+reviewStatus interim;
 CAS         111-18-2;
 InChIKey    TXXWBTOATXBWDR-UHFFFAOYSA-N;
 MW          172.316;      // g/mol [origin=calculated method=formula-sum]
-Tc          613.35;      // K   [origin=predictive method=joback]
-Pc          21.003;      // bar [origin=predictive method=joback]
-omega       0.6155;      // -   [origin=predictive method=lee-kesler]
-Tb          453.28;      // K   [origin=predictive method=joback]
-HvapTb      41940.0;      // J/mol [origin=predictive method=joback]
+Tc          739.97;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.016;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2643;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          480.98;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44738.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1734717  1719.6171  -68.3815);
+    Trange        (220.0  501.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1130.5983 -1.2041004 0.00048478199);
+    Trange        (220.0  481.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4672093  0.00141657  0);
+    Trange        (220.0  481.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.882865;
+        B     1595.6841;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  220.0;
+        Tmax  481.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5075984;
+        D     -0.00161108;
+        E     0;
+        Tmin  220.0;
+        Tmax  481.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.059099869;
+    B     0;
+    Tc    739.97;
+    n     1.55253;
+    Tmin  220.0;
+    Tmax  481.0;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +75,15 @@ idealGasHeatCapacity
     coefficients  (-27.584 1.20168 -0.0007454 1.826e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 2; } { group CH2; count 6; } { group CH3N; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 4; } { group CH2; count 6; } { group N; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "n,n,n',n'-tetramethylhexane-1,6-diamine" "n,n,n',n'-tetramethyl-1,6-hexanediamine" "1,6-bis(dimethylamino)hexane" "hexamethylenebis(dimethylamine)" "toyocat mr" "minico tmhd" "n,n,n',n`-tetramethylhexanediamine" "u 1000 (amine)" "1,6-hexanediamine, n,n,n',n'-tetramethyl-" "n,n,n',n'-tetramethylhexamethylenediamine" "n,n,n',n'-tetramethyl-1,6-diaminohexane" "n,n,n',n'-tetramethylhexamethylene diamine" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -114670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     577.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=254880.0
 }
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 6; } { group CH3N; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 4; } { group CH2; count 6; } { group N; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n,n,n',n'-tetramethylhexane-1,6-diamine" "n,n,n',n'-tetramethyl-1,6-hexanediamine" "1,6-bis(dimethylamino)hexane" "hexamethylenebis(dimethylamine)" "toyocat mr" "minico tmhd" "n,n,n',n`-tetramethylhexanediamine" "u 1000 (amine)" "1,6-hexanediamine, n,n,n',n'-tetramethyl-" "n,n,n',n'-tetramethylhexamethylenediamine" "n,n,n',n'-tetramethyl-1,6-diaminohexane" "n,n,n',n'-tetramethylhexamethylene diamine" );

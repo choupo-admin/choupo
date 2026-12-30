@@ -1,0 +1,69 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (E)-2-butene  (C4H8)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        e2Butene;
+formula     C4H8;
+reviewStatus interim;
+InChIKey    IAQRGUVFOMOMEM-ONEGZZNKSA-N;
+MW          56.108;      // g/mol [origin=calculated method=formula-sum]
+Tc          428.60;      // K   [origin=measured]
+Pc          37.647;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1770;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          273.96;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      24029.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.0011424  954.51481  -35.0531);
+    Trange        (200.0  294.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1102.2048 -2.0742551 0.0014204199);
+    Trange        (200.0  274.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.2915555  0.00175693  0);
+    Trange        (200.0  274.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.094281;
+        B     677.7641;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  274.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.12953192;
+    B     0;
+    Tc    428.60;
+    n     2.03963;
+    Tmin  200.0;
+    Tmax  274.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (-21.431334 0.43317227 -0.00030045496 8.8836729e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    dHf_298   -9270.0;      // J/mol ideal gas [measured]
+    s_298     298.655;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 21750.0; }
+}

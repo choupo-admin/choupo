@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzenesulfonamide, 4-amino-N(S)-(p-tolyl)-  (C13H14N2O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzenesulfonamide4AminoNSPTolyl;
+formula     C13H14N2O2S;
+reviewStatus interim;
+InChIKey    QXIZWXNTAVXJNC-UHFFFAOYSA-N;
+MW          262.327;      // g/mol [origin=calculated method=formula-sum]

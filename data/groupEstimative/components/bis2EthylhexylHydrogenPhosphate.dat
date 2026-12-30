@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bis(2-ethylhexyl) hydrogen phosphate  (C16H35O4P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        bis2EthylhexylHydrogenPhosphate;
+formula     C16H35O4P;
+reviewStatus interim;
+InChIKey    SEGLCEQVOFDUPX-UHFFFAOYSA-N;
+MW          322.426;      // g/mol [origin=calculated method=formula-sum]
+Tc          987.64;      // K   [origin=predictive method=Tb/0.65]
+Pc          53.704;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3481;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          641.97;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65902.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2863874  2193.7868  -129.479);
+    Trange        (220.0  662.0);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1222.1963 -0.93262073 0.00027589085);
+    Trange        (220.0  642.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -17.31601;
+        B     4055.6064;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  220.0;
+        Tmax  642.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-6.3278961 1.6665035 -0.00088384018 1.5744679e-07);
+    Trange        (298.15  1000);
+}

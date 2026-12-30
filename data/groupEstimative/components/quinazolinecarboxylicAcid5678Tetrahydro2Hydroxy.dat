@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinazolinecarboxylic acid, 5,6,7,8-tetrahydro-2-hydroxy-  (C9H10N2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinazolinecarboxylicAcid5678Tetrahydro2Hydroxy;
+formula     C9H10N2O3;
+reviewStatus interim;
+InChIKey    STARWXDKVTUOKH-UHFFFAOYSA-N;
+MW          194.190;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1902.2665 -2.3332996 0.0010306835);
+    Trange        (200.0  550.0);
+}

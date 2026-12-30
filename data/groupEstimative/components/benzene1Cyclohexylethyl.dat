@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: benzene, (1-cyclohexylethyl)-  (C14H20, CAS 4413-16-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-cyclohexyl-1-phenylethane  (C14H20)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        benzene1Cyclohexylethyl;
 formula     C14H20;
+reviewStatus interim;
 CAS         4413-16-5;
 InChIKey    HNBJZFPJDFJMLP-UHFFFAOYSA-N;
 MW          188.314;      // g/mol [origin=calculated method=formula-sum]
-Tc          802.52;      // K   [origin=predictive method=joback]
-Pc          24.556;      // bar [origin=predictive method=joback]
-omega       0.4190;      // -   [origin=predictive method=lee-kesler]
-Tb          565.71;      // K   [origin=predictive method=joback]
-HvapTb      49075.0;      // J/mol [origin=predictive method=joback]
+Tc          828.02;      // K   [origin=predictive method=Tb/0.65]
+Pc          48.767;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3234;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          538.21;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52410.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3674568  2013.0947  -76.6791);
+    Trange        (200.0  558.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1192.6504 -0.95063145 0.00030022802);
+    Trange        (200.0  538.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3386771  0.00150152  0);
+    Trange        (200.0  538.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.884546;
+        B     2286.4978;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  538.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8782982;
+        D     -0.00071004;
+        E     0;
+        Tmin  200.0;
+        Tmax  538.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.053765931;
+    B     0;
+    Tc    828.02;
+    n     1.14297;
+    Tmin  200.0;
+    Tmax  538.2;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -62263.5;      // J/mol ideal gas [network, indicative only]
+    s_298     509.030;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 67003.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH; count 1; } { group CH2_ring; count 5; } { group CH_ring; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-cyclohexylethylbenzene" "ethane, 1-cyclohexyl-1-phenyl-" "1-phenyl-1-cyclohexylethane" "(.alpha.-methylbenzyl)cyclohexane" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -46720.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     554.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=201420.0
-}

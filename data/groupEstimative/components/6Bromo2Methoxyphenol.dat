@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-Bromo-2-methoxyphenol  (C7H7BrO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        6Bromo2Methoxyphenol;
+formula     C7H7BrO2;
+reviewStatus interim;
+InChIKey    WEUFQISIJPSTBM-UHFFFAOYSA-N;
+MW          203.035;      // g/mol [origin=calculated method=formula-sum]
+Tc          830.92;      // K   [origin=predictive method=Tb/0.65]
+Pc          60.672;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3969;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          540.10;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55750.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5883606  2103.6987  -81.043);
+    Trange        (340.0  560.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1940.9076 -1.429729 0.00041017433);
+    Trange        (340.0  540.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0923441  0.00140195  0);
+    Trange        (340.0  540.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.66374;
+        B     2353.186;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  540.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.060660838;
+    B     0;
+    Tc    830.92;
+    n     0.825182;
+    Tmin  340.0;
+    Tmax  540.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-7.4906988 0.70791175 -0.00052658158 1.5742973e-07);
+    Trange        (298.15  1000);
+}

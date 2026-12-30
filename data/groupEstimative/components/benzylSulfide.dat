@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: benzyl sulfide  (C14H14S, CAS 538-74-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Dibenzyl sulfide  (C14H14S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        benzylSulfide;
 formula     C14H14S;
+reviewStatus interim;
 CAS         538-74-9;
 InChIKey    LUFPJJNWMYZRQE-UHFFFAOYSA-N;
 MW          214.326;      // g/mol [origin=calculated method=formula-sum]
-Tc          900.51;      // K   [origin=predictive method=joback]
-Pc          28.203;      // bar [origin=predictive method=joback]
-omega       0.5436;      // -   [origin=predictive method=lee-kesler]
-Tb          642.06;      // K   [origin=predictive method=joback]
-HvapTb      58127.0;      // J/mol [origin=predictive method=joback]
+Tc          944.65;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.944;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2704;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          614.02;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57772.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1626843  2158.9903  -94.6537);
+    Trange        (330.0  634.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1410.9002 -1.1566761 0.00035590607);
+    Trange        (330.0  614.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4518421  0.00123349  0);
+    Trange        (330.0  614.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.520248;
+        B     2223.574;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  614.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.009646;
+        D     -5.14e-05;
+        E     0;
+        Tmin  330.0;
+        Tmax  614.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.056947153;
+    B     0;
+    Tc    944.65;
+    n     1.10175;
+    Tmin  330.0;
+    Tmax  614.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-58.048 1.17039 -0.00076 1.788e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-64.472724 1.2007672 -0.0009107448 2.8295116e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   202915.0;      // J/mol ideal gas [network, indicative only]
+    s_298     518.619;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 83111.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH2; count 2; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(phenylmethylsulfanyl)methylbenzene" "dibenzyl sulfide" "dibenzyl sulphide" "benzyl thioether" "benzyl monosulfide" "dibenzyl monosulfide" "dibenzyl thioether" "benzene, 1,1'-[thiobis(methylene)]bis-" "sulfide, dibenzyl" "1,3-diphenyl-2-thiapropane" "1,1'-[thiobis(methylene)]dibenzene" "1,1'-(thiobis(methylene))bisbenzene" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   182640.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     549.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=324940.0
-}

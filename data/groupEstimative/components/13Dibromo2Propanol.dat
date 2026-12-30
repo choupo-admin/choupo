@@ -1,31 +1,67 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,3-dibromo-2-propanol  (C3H6Br2O, CAS 96-21-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,3-Dibromo-2-propanol  (C3H6Br2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        13Dibromo2Propanol;
 formula     C3H6Br2O;
+reviewStatus interim;
 CAS         96-21-9;
 InChIKey    KIHQZLPHVZKELA-UHFFFAOYSA-N;
 MW          217.888;      // g/mol [origin=calculated method=formula-sum]
-Tc          693.88;      // K   [origin=predictive method=joback]
-Pc          62.196;      // bar [origin=predictive method=joback]
-omega       0.8786;      // -   [origin=predictive method=lee-kesler]
-Tb          492.30;      // K   [origin=predictive method=joback]
-HvapTb      51433.0;      // J/mol [origin=predictive method=joback]
+Tc          749.39;      // K   [origin=predictive method=Tb/0.65]
+Pc          65.197;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4228;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          487.10;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50949.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7000243  1964.6829  -68.5792);
+    Trange        (200.0  507.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2578.5252 -1.7417425 0.00048579803);
+    Trange        (200.0  487.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.639142;
+        B     2762.2749;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  487.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.077443896;
+    B     0;
+    Tc    749.39;
+    n     0.973449;
+    Tmin  200.0;
+    Tmax  487.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (20.152 0.4051 -0.0003158 1.02e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (22.18189 0.39857915 -0.00026952343 7.3748402e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -228840.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     415.189;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 68080.0; }
 }
 groups
 {
@@ -33,9 +69,3 @@ groups
     joback ( { group CH2; count 2; } { group CH; count 1; } { group Br; count 2; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,3-bis(bromanyl)propan-2-ol" "1,3-dibromopropan-2-ol" "2-propanol, 1,3-dibromo-" "1,3-dibromohydrin" ".alpha.-dibromohydrin" "glycerol 1,3-dibromohydrin" "alpha-dibromohydrin" "2-hydroxy-1,3-dibromopropane" "1,3-dibromo-2-hydroxypropane" "glycerol alpha,gamma-dibromohydrin" "glycerol alpha,gamma-dibromohydrine" "glycerol-alpha,gamma-dibromohydrine" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -210100.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     416.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-136240.0
-}

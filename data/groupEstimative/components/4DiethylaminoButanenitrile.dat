@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-(diethylamino)butanenitrile  (C8H16N2, CAS 5336-75-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: propane, 1-cyano-3-diethylamino-  (C8H16N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4DiethylaminoButanenitrile;
 formula     C8H16N2;
+reviewStatus interim;
 CAS         5336-75-4;
 InChIKey    NUVVGLXJJPTXRJ-UHFFFAOYSA-N;
-MW          140.23;      // g/mol [origin=calculated method=formula-sum]
-Tc          680.31;      // K   [origin=predictive method=joback]
-Pc          24.678;      // bar [origin=predictive method=joback]
-omega       0.6278;      // -   [origin=predictive method=lee-kesler]
-Tb          497.16;      // K   [origin=predictive method=joback]
-HvapTb      45923.0;      // J/mol [origin=predictive method=joback]
+MW          140.230;      // g/mol [origin=calculated method=formula-sum]
+Tc          758.58;      // K   [origin=predictive method=Tb/0.65]
+Pc          54.155;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3615;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          493.07;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48918.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5437807  1959.4903  -61.2845);
+    Trange        (200.0  513.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1178.227 -1.1193913 0.00041243394);
+    Trange        (200.0  493.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2683999  0.00139419  0);
+    Trange        (200.0  493.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.287902;
+        B     1808.2117;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  493.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4381186;
+        D     -0.00151372;
+        E     0;
+        Tmin  200.0;
+        Tmax  493.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.062570688;
+    B     0;
+    Tc    758.58;
+    n     1.46021;
+    Tmin  200.0;
+    Tmax  493.1;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +75,15 @@ idealGasHeatCapacity
     coefficients  (1.925 0.82254 -0.000493 1.151e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 2; } { group CH2; count 3; } { group CH2N; count 1; } { group CH2CN; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 2; } { group CH2; count 5; } { group N; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "4-diethylaminobutyronitrile" "gamma-diethylaminobutyronitrile" "butanenitrile,4-(diethylamino)-" "butanenitrile, 4-(diethylamino)-" "4-(diethylamino)butyronitrile" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   23960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     489.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=260440.0
 }
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 3; } { group CH2N; count 1; } { group CH2CN; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 2; } { group CH2; count 5; } { group N; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-diethylaminobutyronitrile" "gamma-diethylaminobutyronitrile" "butanenitrile,4-(diethylamino)-" "butanenitrile, 4-(diethylamino)-" "4-(diethylamino)butyronitrile" );

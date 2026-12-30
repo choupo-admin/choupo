@@ -1,31 +1,54 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-chlorophthalic acid  (C8H5ClO4, CAS 89-20-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 4-chlorophthalic acid  (C8H5ClO4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4ChlorophthalicAcid;
 formula     C8H5ClO4;
+reviewStatus interim;
 CAS         89-20-3;
 InChIKey    DVIPPHSQIBKWSA-UHFFFAOYSA-N;
 MW          200.574;      // g/mol [origin=calculated method=formula-sum]
-Tc          988.87;      // K   [origin=predictive method=joback]
-Pc          41.947;      // bar [origin=predictive method=joback]
-omega       1.2015;      // -   [origin=predictive method=lee-kesler]
-Tb          747.73;      // K   [origin=predictive method=joback]
-HvapTb      75715.0;      // J/mol [origin=predictive method=joback]
+Tc          991.59;      // K   [origin=predictive method=Tb/0.65]
+Pc          101.259;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5581;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          644.53;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      77923.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8603901  2405.4197  -149.047);
+    Trange        (540.0  664.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1932.2815 -1.8532966 0.00060974682);
+    Trange        (540.0  644.5);
+}
+surfaceTension   // network, screening only
+{
+    A     0.056643574;
+    B     0;
+    Tc    991.59;
+    n     1.04577;
+    Tmin  540.0;
+    Tmax  644.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (12.4 0.6743 -0.00047412 1.247e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (16.114888 0.72506682 -0.0005366282 1.5243824e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -679073.0;      // J/mol ideal gas [network, indicative only]
+    s_298     443.206;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 111440.0; }
 }
 groups
 {
@@ -33,9 +56,3 @@ groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Cl; count 1; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-chloranylphthalic acid" "1,2-benzenedicarboxylic acid, 4-chloro-" "phthalic acid, 4-chloro-" "phthalic acid, 4-chloro- (8ci)" "p-chlorophthalic acid, 55%" "4-chlorobenzene-1,2-dicarboxylic acid" "1,2-benzenedicarboxylicacid, 4-chloro-" "k587" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -711140.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     488.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-590120.0
-}

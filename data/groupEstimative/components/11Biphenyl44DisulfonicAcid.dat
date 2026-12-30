@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: [1,1'-Biphenyl]-4,4'-disulfonic acid  (C12H10O6S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        11Biphenyl44DisulfonicAcid;
+formula     C12H10O6S2;
+reviewStatus interim;
+InChIKey    ABSXMLODUTXQDJ-UHFFFAOYSA-N;
+MW          314.326;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2431.8454 -3.1934462 0.0014223998);
+    Trange        (350.0  550.0);
+}

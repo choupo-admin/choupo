@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Terbuthylazine  (C9H16ClN5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        terbuthylazine;
+formula     C9H16ClN5;
+reviewStatus interim;
+InChIKey    FZXISNSWEXTPMF-UHFFFAOYSA-N;
+MW          229.712;      // g/mol [origin=calculated method=formula-sum]
+Tc          1081.16;      // K   [origin=predictive method=Tb/0.65]
+Pc          24.854;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0912;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          702.75;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56981.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.5631638  2099.8861  -112.473);
+    Trange        (450.0  722.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1509.4427 -1.4582169 0.00048528684);
+    Trange        (450.0  702.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7384009  0.00121046  0);
+    Trange        (450.0  702.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -18.657923;
+        B     4980.2803;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  450.0;
+        Tmax  702.8;
+    }
+}

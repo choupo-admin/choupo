@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(4-nitrophenyl)pyrrole  (C10H8N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        14NitrophenylPyrrole;
+formula     C10H8N2O2;
+reviewStatus interim;
+InChIKey    PWCFKNYSCGRNRW-UHFFFAOYSA-N;
+MW          188.186;      // g/mol [origin=calculated method=formula-sum]
+Tc          949.62;      // K   [origin=predictive method=Tb/0.65]
+Pc          34.901;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2156;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          617.25;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53531.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: boiling point within 25 K for half of the compounds
+    coefficients  (4.1619807  2353.8112  -50.923);
+    Trange        (200.0  637.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0366376  0.0017485  0);
+    Trange        (200.0  617.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.75093;
+        B     1670.261;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  617.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8785888;
+        D     -0.00026141;
+        E     0;
+        Tmin  200.0;
+        Tmax  617.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.068488509;
+    B     0;
+    Tc    949.62;
+    n     0.926718;
+    Tmin  200.0;
+    Tmax  617.3;
+}

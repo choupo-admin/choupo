@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-amino-(4-chlorophenyl)-2-methylbenzene sulfonamide  (C13H13ClN2O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Amino4Chlorophenyl2MethylbenzeneSulfonamide;
+formula     C13H13ClN2O2S;
+reviewStatus interim;
+InChIKey    FYIYAXWQLJZEMA-UHFFFAOYSA-N;
+MW          296.769;      // g/mol [origin=calculated method=formula-sum]
+Tm          446.50;      // K   [origin=measured]

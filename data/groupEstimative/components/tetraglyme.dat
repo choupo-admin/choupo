@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: tetraglyme  (C10H22O5, CAS 143-24-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,5,8,11,14-pentaoxapentadecane  (C10H22O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        tetraglyme;
 formula     C10H22O5;
+reviewStatus interim;
 CAS         143-24-8;
 InChIKey    ZUHZGEOKBKGPSW-UHFFFAOYSA-N;
 MW          222.281;      // g/mol [origin=calculated method=formula-sum]
-Tc          703.04;      // K   [origin=predictive method=joback]
-Pc          19.527;      // bar [origin=predictive method=joback]
-omega       0.8741;      // -   [origin=predictive method=lee-kesler]
-Tb          540.50;      // K   [origin=predictive method=joback]
-HvapTb      49904.0;      // J/mol [origin=predictive method=joback]
+Tc          726.60;      // K   [origin=measured]
+Pc          19.718;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.8006;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          553.76;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60064.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7628906  2211.9326  -88.792);
+    Trange        (250.0  573.8);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1302.5197 -1.0567489 0.00021775354);
+    Trange        (250.0  553.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  5.9018911  0.0007606  0);
+    Trange        (250.0  553.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -12.222942;
+        B     1946.9311;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  553.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // measured-fit
+    {
+        A     0;
+        B     0;
+        C     -1.4358744;
+        D     -0.00158453;
+        E     0;
+        Tmin  250.0;
+        Tmax  553.8;
+    }
+}
+surfaceTension   // measured-fit
+{
+    A     0.050541118;
+    B     0;
+    Tc    726.60;
+    n     0.815447;
+    Tmin  250.0;
+    Tmax  553.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (121.298 0.63784 3.48e-05 -1.662e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (16.849925 1.1204783 -0.00057444117 9.0271298e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -910830.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     601.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-491680.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 8; } { group O; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-methoxy-2-[2-[2-(2-methoxyethoxy)ethoxy]ethoxy]ethane" "tetraethylene glycol dimethyl ether" "2,5,8,11,14-pentaoxapentadecane" "glyme 5" "dimethoxytetraethylene glycol" "dimethoxytetraglycol" "bis[2-(2-methoxyethoxy)ethyl] ether" "dimethyltetraglycol" "e181 (ether)" "bis(2-(2-methoxyethoxy)ethyl) ether" "ether, bis(2-(2-methoxyethoxy)ethyl)" "ether, bis[2-(2-methoxyethoxy)ethyl]" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -910830.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     601.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-491680.0
-}

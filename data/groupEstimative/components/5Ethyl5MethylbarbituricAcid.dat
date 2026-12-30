@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-Ethyl-5-methylbarbituric acid  (C7H10N2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        5Ethyl5MethylbarbituricAcid;
+formula     C7H10N2O3;
+reviewStatus interim;
+InChIKey    RCFRTWDBBMGLGK-UHFFFAOYSA-N;
+MW          170.168;      // g/mol [origin=calculated method=formula-sum]
+Tc          1018.37;      // K   [origin=predictive method=Tb/0.65]
+Pc          68.063;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4267;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          661.94;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72434.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5026761  2341.9637  -141.151);
+    Trange        (490.0  681.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1716.7997 -1.6508199 0.00054789231);
+    Trange        (490.0  661.9);
+}

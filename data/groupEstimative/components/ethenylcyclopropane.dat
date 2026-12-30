@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: ethenylcyclopropane  (C5H8, CAS 693-86-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: vinylcyclopropane  (C5H8)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        ethenylcyclopropane;
 formula     C5H8;
+reviewStatus interim;
 CAS         693-86-7;
 InChIKey    YIWFBNMYFYINAD-UHFFFAOYSA-N;
 MW          68.119;      // g/mol [origin=calculated method=formula-sum]
-Tc          499.68;      // K   [origin=predictive method=joback]
-Pc          42.943;      // bar [origin=predictive method=joback]
-omega       0.2037;      // -   [origin=predictive method=lee-kesler]
-Tb          317.42;      // K   [origin=predictive method=joback]
-HvapTb      25967.0;      // J/mol [origin=predictive method=joback]
+Tc          477.37;      // K   [origin=predictive method=Tb/0.65]
+Pc          37.523;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2325;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          310.29;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      28313.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0400183  1059.576  -47.6497);
+    Trange        (200.0  330.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1205.2149 -1.9678529 0.0011871173);
+    Trange        (200.0  310.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.3024739  0.00188665  0);
+    Trange        (200.0  310.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.995396;
+        B     816.98627;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  310.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.1751878;
+        D     -0.00319286;
+        E     0;
+        Tmin  200.0;
+        Tmax  310.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.11927419;
+    B     0;
+    Tc    477.37;
+    n     1.89119;
+    Tmin  200.0;
+    Tmax  310.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-54.89 0.6097 -0.0004913 1.65e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-28.904915 0.52396203 -0.00038088962 1.1727536e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   143404.0;      // J/mol ideal gas [network, indicative only]
+    s_298     314.386;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 28900.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group dCH2; count 1; } { group dCH; count 1; } { group CH2_ring; count 2; } { group CH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "vinylcyclopropane" "cyclopropane,ethenyl-" "cyclopropane, ethenyl-" "yiwfbnmyfyinad-uhfffaoysa-" "cyclopropane,ethenyl-;cyclopropyl-;" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   51700.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     255.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=139810.0
-}

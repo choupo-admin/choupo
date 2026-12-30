@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Acetamide, N-acetyl-2-(benzoyloxy)-  (C11H11NO4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        acetamideNAcetyl2Benzoyloxy;
+formula     C11H11NO4;
+reviewStatus interim;
+InChIKey    NZDAAPUTURAWII-UHFFFAOYSA-N;
+MW          221.212;      // g/mol [origin=calculated method=formula-sum]
+Tc          1020.21;      // K   [origin=predictive method=Tb/0.65]
+Pc          67.958;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4265;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          663.14;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72448.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5091961  2356.7982  -139.808);
+    Trange        (200.0  683.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1704.6911 -1.6770318 0.00060487146);
+    Trange        (200.0  663.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4923732  0.00156865  0);
+    Trange        (200.0  663.1);
+}
+surfaceTension   // network, screening only
+{
+    A     0.078508142;
+    B     0;
+    Tc    1020.21;
+    n     1.4971;
+    Tmin  200.0;
+    Tmax  663.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-9.3800763 0.90638296 -0.0006113148 1.5657736e-07);
+    Trange        (298.15  1000);
+}

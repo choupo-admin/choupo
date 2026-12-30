@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Orotic acid ethylamide  (C7H9N3O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        oroticAcidEthylamide;
+formula     C7H9N3O3;
+reviewStatus interim;
+InChIKey    AUOOYBFIURXCAF-UHFFFAOYSA-N;
+MW          183.167;      // g/mol [origin=calculated method=formula-sum]

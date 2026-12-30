@@ -1,31 +1,60 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-quinuclidinol  (C7H13NO, CAS 1619-34-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-quinuclidinol  (C7H13NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3Quinuclidinol;
 formula     C7H13NO;
+reviewStatus interim;
 CAS         1619-34-7;
 InChIKey    IVLICPVPXWEGCA-UHFFFAOYSA-N;
 MW          127.187;      // g/mol [origin=calculated method=formula-sum]
-Tc          673.13;      // K   [origin=predictive method=joback]
-Pc          43.569;      // bar [origin=predictive method=joback]
-omega       0.7776;      // -   [origin=predictive method=lee-kesler]
-Tb          482.13;      // K   [origin=predictive method=joback]
-HvapTb      49896.0;      // J/mol [origin=predictive method=joback]
+Tc          734.93;      // K   [origin=predictive method=Tb/0.65]
+Pc          53.297;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3526;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          477.70;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47768.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4403005  1798.5967  -72.1189);
+    Trange        (200.0  497.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.224859;
+        B     4041.7188;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  477.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.058838196;
+    B     0;
+    Tc    734.93;
+    n     0.948649;
+    Tmin  200.0;
+    Tmax  477.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-114.48 1.1189 -0.000894 2.88e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-15.707106 0.59622347 -0.0003718376 9.0251809e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -133070.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     335.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=91420.0
 }
 groups
 {
@@ -33,9 +62,3 @@ groups
     joback ( { group CH2_ring; count 5; } { group CH_ring; count 2; } { group OH; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-azabicyclo[2.2.2]octan-3-ol" "3-hydroxyquinuclidine" "quinuclidin-3-ol" "quinuclidinol" "quinuclidine-3-ol" "3-quinuclidinol dl-form" "1-azabicyclo(2.2.2)octan-3-ol" "3-hydroxychinuclidin" "3-hydroxy quinuclidine" "(+-)-3-quinuclidinol" "ambap1619-34-7" "1-azabicyclo 2.2.2 octan-3-ol" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -133070.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     335.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=91420.0
-}

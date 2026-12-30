@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: oxepane  (C6H12O, CAS 592-90-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Oxepane  (C6H12O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        oxepane;
 formula     C6H12O;
+reviewStatus interim;
 CAS         592-90-5;
 InChIKey    UHHKSVZZTYJVEG-UHFFFAOYSA-N;
 MW          100.161;      // g/mol [origin=calculated method=formula-sum]
-Tc          606.85;      // K   [origin=predictive method=joback]
-Pc          42.166;      // bar [origin=predictive method=joback]
-omega       0.2575;      // -   [origin=predictive method=lee-kesler]
-Tb          392.32;      // K   [origin=predictive method=joback]
-HvapTb      34370.0;      // J/mol [origin=predictive method=joback]
+Tc          598.24;      // K   [origin=predictive method=Tb/0.65]
+Pc          35.794;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2138;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          388.85;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35368.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9263647  1258.1104  -67.9614);
+    Trange        (200.0  408.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1231.2037 -1.2490196 0.00050105729);
+    Trange        (200.0  388.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.643379  0.00172608  0);
+    Trange        (200.0  388.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.854979;
+        B     1183.9565;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  388.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5090414;
+        D     -0.00196373;
+        E     0;
+        Tmin  200.0;
+        Tmax  388.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.074419668;
+    B     0;
+    Tc    598.24;
+    n     1.29699;
+    Tmin  200.0;
+    Tmax  388.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-61.91 0.7098 -0.0003787 5.94e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-15.894204 0.54644359 -0.00034629941 8.9187484e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -229043.0;      // J/mol ideal gas [network, indicative only]
+    s_298     334.064;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 39184.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH2_ring; count 6; } { group O_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "oxacycloheptane" "hexahydrooxepin" "perhydrooxepine" "perhydrooxepin" "hexahydrooxepin;hexamethylene oxide; hexane, 1,6-epoxy-; oxacycloheptane; oxepin, hexahydro-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -230670.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     370.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-66420.0
-}

@@ -1,31 +1,54 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: l-malic acid  (C4H6O5, CAS 97-67-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: l-hydroxysuccinic acid  (C4H6O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        lMalicAcid;
 formula     C4H6O5;
+reviewStatus interim;
 CAS         97-67-6;
 InChIKey    BJEPYKJPYRNKOW-REOHCLBHSA-N;
 MW          134.087;      // g/mol [origin=calculated method=formula-sum]
-Tc          874.46;      // K   [origin=predictive method=joback]
-Pc          57.046;      // bar [origin=predictive method=joback]
-omega       1.6081;      // -   [origin=predictive method=lee-kesler]
-Tb          673.88;      // K   [origin=predictive method=joback]
-HvapTb      75117.0;      // J/mol [origin=predictive method=joback]
+Tc          952.14;      // K   [origin=predictive method=Tb/0.65]
+Pc          119.316;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.6114;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          618.89;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      77982.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          373.15;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9884735  2334.6352  -150.347);
+    Trange        (373.1  638.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1963.7663 -1.9289983 0.00067473204);
+    Trange        (373.1  618.9);
+}
+surfaceTension   // network, screening only
+{
+    A     0.066645933;
+    B     0;
+    Tc    952.14;
+    n     0.862906;
+    Tmin  373.1;
+    Tmax  618.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (12.061 0.5253 -0.0003726 1.017e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (44.655962 0.36052152 -0.00015655034 3.9557526e-09);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -983940.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     459.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-844280.0
 }
 groups
 {
@@ -33,9 +56,3 @@ groups
     joback ( { group CH2; count 1; } { group CH; count 1; } { group OH; count 1; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2s)-2-oxidanylbutanedioic acid" "l-(-)-malic acid" "(-)-malic acid" "(2s)-2-hydroxybutanedioic acid" "(s)-2-hydroxysuccinic acid" "apple acid" "l-apple acid" "s-(-)-malic acid" "l-hydroxybutanedioic acid" "(-)-hydroxysuccinic acid" "s-2-hydroxybutanedioic acid" "(s)-malic acid" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -983940.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     459.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-844280.0
-}

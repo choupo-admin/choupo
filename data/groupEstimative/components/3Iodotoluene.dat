@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-iodotoluene  (C7H7I, CAS 625-95-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-iodo-3-methylbenzene  (C7H7I)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3Iodotoluene;
 formula     C7H7I;
+reviewStatus interim;
 CAS         625-95-6;
 InChIKey    VLCPISYURGTGLP-UHFFFAOYSA-N;
-MW          218.033;      // g/mol [origin=calculated method=formula-sum]
-Tc          737.93;      // K   [origin=predictive method=joback]
-Pc          39.259;      // bar [origin=predictive method=joback]
-omega       0.2913;      // -   [origin=predictive method=lee-kesler]
-Tb          484.56;      // K   [origin=predictive method=joback]
-HvapTb      43487.0;      // J/mol [origin=predictive method=joback]
+MW          218.037;      // g/mol [origin=calculated method=formula-sum]
+Tc          750.11;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.462;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2707;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          487.57;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45020.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2553619  1825.6917  -57.9623);
+    Trange        (250.0  507.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2212.2919 -1.8965802 0.00063602723);
+    Trange        (250.0  487.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8336279  0.00129763  0);
+    Trange        (250.0  487.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.926903;
+        B     1371.1836;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  487.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.055691;
+        D     -0.0009922;
+        E     0;
+        Tmin  250.0;
+        Tmax  487.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.073081102;
+    B     0;
+    Tc    750.11;
+    n     1.23265;
+    Tmin  250.0;
+    Tmax  487.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-11.39 0.56942 -0.00040256 1.126e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-34.75014 0.70102234 -0.00057184031 1.9243338e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   133600.0;      // J/mol ideal gas [measured]
+    s_298     374.097;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 52950.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-iodanyl-3-methyl-benzene" "m-iodotoluene" "1-iodo-3-methylbenzene" "benzene, 1-iodo-3-methyl-" "m-tolyl iodide" "m-methyliodobenzene" "toluene, m-iodo-" "3-methylphenyl iodide" "toluene, m-iodo- (7ci,8ci)" "1-iodo-3-methyl-benzene" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   114120.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     371.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=168960.0
-}

@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Octacosylbenzene  (C34H62)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        octacosylbenzene;
+formula     C34H62;
+reviewStatus interim;
+InChIKey    FWYPRLRRSZYFDC-UHFFFAOYSA-N;
+MW          470.870;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1111.5608 -0.97258344 0.00033012402);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.6038264  0.00101247  0);
+    Trange        (200.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.606382;
+        B     2671.8469;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5534196;
+        D     -0.00093332;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.091059126;
+    B     0;
+    Tc    1153.85;
+    n     3.34612;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-153.45604 3.5718111 -0.002276508 5.8800229e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -508874.5;      // J/mol ideal gas [network, indicative only]
+    s_298     1374.564;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 168655.0; }
+}

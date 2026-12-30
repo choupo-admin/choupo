@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzene, 1,2-dihydroxy-4-(1-hydroxy-2-isopropylamino)ethyl-  (C11H17NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzene12Dihydroxy41Hydroxy2IsopropylaminoEthyl;
+formula     C11H17NO3;
+reviewStatus interim;
+InChIKey    XOQIKMQBHDHNPF-UHFFFAOYSA-N;
+MW          211.261;      // g/mol [origin=calculated method=formula-sum]
+Tc          1048.05;      // K   [origin=predictive method=Tb/0.65]
+Pc          64.076;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4044;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          681.23;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      73897.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.4014746  2323.1349  -152.735);
+    Trange        (200.0  701.2);
+}

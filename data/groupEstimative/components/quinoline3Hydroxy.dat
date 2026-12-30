@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinoline, 3-hydroxy-  (C9H7NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinoline3Hydroxy;
+formula     C9H7NO;
+reviewStatus interim;
+InChIKey    IQQDNMHUOLMLNJ-UHFFFAOYSA-N;
+MW          145.161;      // g/mol [origin=calculated method=formula-sum]
+Tc          890.66;      // K   [origin=predictive method=Tb/0.65]
+Pc          61.847;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4002;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          578.93;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60690.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5330211  2166.9812  -100.28);
+    Trange        (480.0  598.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1558.4818 -1.3105034 0.00040124019);
+    Trange        (480.0  578.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0454222  0.00162985  0);
+    Trange        (480.0  578.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.905939;
+        B     3121.8452;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  480.0;
+        Tmax  578.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.05548309;
+    B     0;
+    Tc    890.66;
+    n     0.693232;
+    Tmin  480.0;
+    Tmax  578.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-42.479969 0.82879488 -0.00064696228 2.0229219e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   24794.0;      // J/mol ideal gas [network, indicative only]
+    s_298     388.627;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 88501.0; }
+}

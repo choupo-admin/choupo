@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4-trichloro-5-((4-chlorophenyl)sulfonyl)benzene  (C12H6Cl4O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        124Trichloro54ChlorophenylSulfonylBenzene;
+formula     C12H6Cl4O2S;
+reviewStatus interim;
+InChIKey    MLGCXEBRWGEOQX-UHFFFAOYSA-N;
+MW          356.038;      // g/mol [origin=calculated method=formula-sum]
+Tc          1112.44;      // K   [origin=predictive method=Tb/0.65]
+Pc          32.821;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1846;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          723.09;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64087.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          419.97;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8384969  2294.4984  -124.438);
+    Trange        (420.0  743.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2046.6448 -1.8624918 0.00059379124);
+    Trange        (420.0  723.1);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.0259874;
+        D     -0.00042383;
+        E     0;
+        Tmin  420.0;
+        Tmax  723.1;
+    }
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -208413.0;      // J/mol ideal gas [network, indicative only]
+    s_298     558.688;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 127298.0; }
+}

@@ -1,31 +1,72 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: tropinone  (C8H13NO, CAS 532-24-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 8-Methyl-8-azabicyclo[3.2.1]-octan-3-one  (C8H13NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        tropinone;
 formula     C8H13NO;
+reviewStatus interim;
 CAS         532-24-1;
 InChIKey    QQXLDOJGLXJCSE-UHFFFAOYSA-N;
 MW          139.198;      // g/mol [origin=calculated method=formula-sum]
-Tc          698.48;      // K   [origin=predictive method=joback]
-Pc          35.942;      // bar [origin=predictive method=joback]
-omega       0.4612;      // -   [origin=predictive method=lee-kesler]
-Tb          480.65;      // K   [origin=predictive method=joback]
-HvapTb      39690.0;      // J/mol [origin=predictive method=joback]
+Tc          776.84;      // K   [origin=predictive method=Tb/0.65]
+Pc          42.091;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2761;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          504.95;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      46766.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.279675  1906.6446  -58.8399);
+    Trange        (320.0  524.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1297.0216 -0.88896599 0.00024347888);
+    Trange        (320.0  504.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9976723  0.00155569  0);
+    Trange        (320.0  504.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.429237;
+        B     2084.7749;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  504.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.055226118;
+    B     0;
+    Tc    776.84;
+    n     0.912212;
+    Tmin  320.0;
+    Tmax  504.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-84.25 1.01162 -0.000674 1.771e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-23.193303 0.72903672 -0.00047439891 1.2224574e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -139180.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     244.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=114070.0
 }
 groups
 {
@@ -33,9 +74,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 2; } { group CdO_ring; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "8-methyl-8-azabicyclo[3.2.1]octan-3-one" "3-tropanone" "tropanon" "tropanone" "tropinon" "1.alpha.h,5.alpha.h-tropan-3-one" "8-azabicyclo[3.2.1]octan-3-one, 8-methyl-" "3-tropinone" "8-methyl-8-azabicyclo(3.2.1)octan-3-one" "8-azabicyclo(3.2.1)octan-3-one, 8-methyl-" "tropionone" "4827-85-4 (hydrochloride)" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -139180.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     244.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=114070.0
-}

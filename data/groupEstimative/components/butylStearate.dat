@@ -1,31 +1,87 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: butyl stearate  (C22H44O2, CAS 123-95-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: butyl octadecanoate  (C22H44O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        butylStearate;
 formula     C22H44O2;
+reviewStatus interim;
 CAS         123-95-5;
 InChIKey    ULBTUVJTXULMLP-UHFFFAOYSA-N;
 MW          340.592;      // g/mol [origin=calculated method=formula-sum]
-Tc          934.44;      // K   [origin=predictive method=joback]
-Pc          9.045;      // bar [origin=predictive method=joback]
-omega       0.8473;      // -   [origin=predictive method=lee-kesler]
-Tb          761.18;      // K   [origin=predictive method=joback]
-HvapTb      71973.0;      // J/mol [origin=predictive method=joback]
+Tc          1024.09;      // K   [origin=predictive method=Tb/0.65]
+Pc          46.774;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2986;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          665.66;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66546.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          299.71;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0838394  2120.0564  -145.797);
+    Trange        (299.7  685.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1111.6753 -0.94510872 0.00029747973);
+    Trange        (299.7  665.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.1989268  0.00120001  0);
+    Trange        (299.7  665.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.253793;
+        B     2249.4785;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  299.7;
+        Tmax  665.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5534032;
+        D     -0.00109749;
+        E     0;
+        Tmin  299.7;
+        Tmax  665.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.052772508;
+    B     0;
+    Tc    1024.09;
+    n     1.82371;
+    Tmin  299.7;
+    Tmax  665.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (8.299 2.03904 -0.0010784 1.935e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-73.905772 2.3862602 -0.0014421051 3.4214042e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -808960.5;      // J/mol ideal gas [network, indicative only]
+    s_298     1067.971;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 112452.0; }
 }
 groups
 {
@@ -33,9 +89,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 19; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "butyl octadecanoate" "n-butyl stearate" "octadecanoic acid, butyl ester" "kesscoflex bs" "stearic acid, butyl ester" "kessco bsc" "n-butyl octadecanoate" "tegester butyl stearate" "rc plasticizer b-17" "stearic acid butyl ester" "apex 4" "uniflex bys" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -814690.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1064.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-176010.0
-}

@@ -1,0 +1,65 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-cis-dimethylacenaphthene  (C14H14)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        12CisDimethylacenaphthene;
+formula     C14H14;
+reviewStatus interim;
+InChIKey    VSQCXYIOSNKIDA-AOOOYVTPSA-N;
+MW          182.266;      // g/mol [origin=calculated method=formula-sum]
+Tc          886.97;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.916;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2691;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          576.53;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54444.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          337.70;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1369797  1994.835  -93.665);
+    Trange        (337.7  596.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1288.9165 -0.83842061 0.00021590491);
+    Trange        (337.7  576.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3111433  0.00129568  0);
+    Trange        (337.7  576.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.179601;
+        B     2614.9551;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  337.7;
+        Tmax  576.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.047088972;
+    B     0;
+    Tc    886.97;
+    n     0.752161;
+    Tmin  337.7;
+    Tmax  576.5;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   115323.0;      // J/mol ideal gas [network, indicative only]
+    s_298     429.643;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 70832.0; }
+}

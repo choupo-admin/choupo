@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Citramide  (C6H11N3O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        citramide;
+formula     C6H11N3O4;
+reviewStatus interim;
+InChIKey    MPQPXMRGNQJXGO-UHFFFAOYSA-N;
+MW          189.171;      // g/mol [origin=calculated method=formula-sum]

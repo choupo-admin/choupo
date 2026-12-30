@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,4-dimethylacenaphthene  (C14H14)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        34Dimethylacenaphthene;
+formula     C14H14;
+reviewStatus interim;
+InChIKey    ZDIBVEPRHDOAMK-UHFFFAOYSA-N;
+MW          182.266;      // g/mol [origin=calculated method=formula-sum]
+Tc          950.45;      // K   [origin=predictive method=Tb/0.65]
+Pc          38.676;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2440;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          617.79;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56593.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          357.20;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1024142  2166.8794  -88.8575);
+    Trange        (357.2  637.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1327.6152 -0.92811528 0.00025014424);
+    Trange        (357.2  617.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2861889  0.0013152  0);
+    Trange        (357.2  617.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.956024;
+        B     2535.7458;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  357.2;
+        Tmax  617.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.050122648;
+    B     0;
+    Tc    950.45;
+    n     0.922465;
+    Tmin  357.2;
+    Tmax  617.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-90.967567 1.4251365 -0.0010999517 3.508806e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   68523.5;      // J/mol ideal gas [network, indicative only]
+    s_298     483.221;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 75153.0; }
+}

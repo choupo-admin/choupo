@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,5-trichloro-1-(2,2-dichloro-1,1,2-trifluoroethoxy)-2,2,3,3,4,4,5,5-octafluoropentane  (C7Cl5F11O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        115Trichloro122Dichloro112Trifluoroethoxy22334455Octafluorop;
+formula     C7Cl5F11O;
+reviewStatus interim;
+InChIKey    UUGNXUDGTLTRAC-UHFFFAOYSA-N;
+MW          486.304;      // g/mol [origin=calculated method=formula-sum]
+Tc          743.70;      // K   [origin=predictive method=Tb/0.65]
+Pc          42.544;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2749;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          483.40;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45718.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1695752  1696.5634  -75.9531);
+    Trange        (200.0  503.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8326511  0.00110263  0);
+    Trange        (200.0  483.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.502577;
+        B     2136.481;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  483.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -2.2645166;
+        D     -0.00095322;
+        E     0;
+        Tmin  200.0;
+        Tmax  483.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.047107006;
+    B     0;
+    Tc    743.70;
+    n     1.25932;
+    Tmin  200.0;
+    Tmax  483.4;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -2591321.0;      // J/mol ideal gas [network, indicative only]
+    s_298     778.548;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 59200.0; }
+}

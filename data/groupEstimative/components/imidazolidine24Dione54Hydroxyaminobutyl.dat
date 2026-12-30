@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: imidazolidine-2,4-dione, 5-(4-hydroxyaminobutyl)-  (C7H13N3O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        imidazolidine24Dione54Hydroxyaminobutyl;
+formula     C7H13N3O3;
+reviewStatus interim;
+InChIKey    BEUYTYWOOMZGDC-UHFFFAOYSA-N;
+MW          187.199;      // g/mol [origin=calculated method=formula-sum]
+Tc          1120.48;      // K   [origin=predictive method=Tb/0.65]
+Pc          36.234;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2101;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          728.31;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68481.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7704686  2101.7535  -170.038);
+    Trange        (200.0  748.3);
+}

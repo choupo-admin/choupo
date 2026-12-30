@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cis-1,2-dibromoethylene  (C2H2Br2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cis12Dibromoethylene;
+formula     C2H2Br2;
+reviewStatus interim;
+InChIKey    UWTUEMKLYAGTNQ-UPHRSURJSA-N;
+MW          185.846;      // g/mol [origin=calculated method=formula-sum]
+Tc          598.53;      // K   [origin=predictive method=Tb/0.65]
+Pc          40.114;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2598;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          389.04;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35547.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2282563  1453.4068  -44.8403);
+    Trange        (230.0  409.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2931.7061 -2.3363194 0.00076166005);
+    Trange        (230.0  389.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.488676;
+        B     1107.0686;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  389.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.089105994;
+    B     0;
+    Tc    598.53;
+    n     1.18003;
+    Tmin  230.0;
+    Tmax  389.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (10.981282 0.28571627 -0.00028310057 1.1010555e-07);
+    Trange        (298.15  1000);
+}

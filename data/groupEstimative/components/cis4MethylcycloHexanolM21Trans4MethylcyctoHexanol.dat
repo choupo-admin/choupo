@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cis-4-Methylcyclo-hexanol m21) trans-4-Methylcycto-hexanol  (C7H14O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cis4MethylcycloHexanolM21Trans4MethylcyctoHexanol;
+formula     C7H14O;
+reviewStatus interim;
+InChIKey    MQWCXKGKQLNYQG-KNVOCYPGSA-N;
+MW          114.188;      // g/mol [origin=calculated method=formula-sum]
+Tc          690.54;      // K   [origin=predictive method=Tb/0.65]
+Pc          72.753;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4538;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          448.85;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49192.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6712809  1706.7534  -83.0335);
+    Trange        (230.0  468.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1189.5354 -1.0563275 0.00037030012);
+    Trange        (230.0  448.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7419749  0.00251375  0);
+    Trange        (230.0  448.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.186394;
+        B     3475.865;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  448.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6057252;
+        D     -0.00136079;
+        E     0;
+        Tmin  230.0;
+        Tmax  448.9;
+    }
+}
+surfaceTension   // measured-fit
+{
+    A     0.044588627;
+    B     0;
+    Tc    690.54;
+    n     0.855559;
+    Tmin  230.0;
+    Tmax  448.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-21.792849 0.71705791 -0.00045167388 1.152249e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -319417.0;      // J/mol ideal gas [network, indicative only]
+    s_298     390.878;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 65900.0; }
+}

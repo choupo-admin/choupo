@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(1-piperidiny l)cyclohexanecarbonitrile  (C12H20N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        11PiperidinyLCyclohexanecarbonitrile;
+formula     C12H20N2;
+reviewStatus interim;
+InChIKey    WWSAYKJWUZJLRT-UHFFFAOYSA-N;
+MW          192.306;      // g/mol [origin=calculated method=formula-sum]
+Tc          881.43;      // K   [origin=predictive method=Tb/0.65]
+Pc          38.069;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2386;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          572.93;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52250.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          339.20;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0853538  2001.7328  -82.265);
+    Trange        (339.2  592.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1173.553 -0.70259362 0.0001691179);
+    Trange        (339.2  572.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3539572  0.00156847  0);
+    Trange        (339.2  572.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.397807;
+        B     2377.6001;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  339.2;
+        Tmax  572.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.052155216;
+    B     0;
+    Tc    881.43;
+    n     0.941515;
+    Tmin  339.2;
+    Tmax  572.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-48.120485 1.1785966 -0.00076537494 1.9679242e-07);
+    Trange        (298.15  1000);
+}

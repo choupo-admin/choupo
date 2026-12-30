@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,8-Diaminoacridine  (C13H11N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        28Diaminoacridine;
+formula     C13H11N3;
+reviewStatus interim;
+InChIKey    PAOHOFLZJDJJLR-UHFFFAOYSA-N;
+MW          209.252;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6405378  0.00105946  0);
+    Trange        (560.0  590.0);
+}

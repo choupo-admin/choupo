@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-chloro-2,2-bis(chloromethyl)propionic acid  (C5H7Cl3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Chloro22BisChloromethylPropionicAcid;
+formula     C5H7Cl3O2;
+reviewStatus interim;
+InChIKey    RDRNKIGGASXJAX-UHFFFAOYSA-N;
+MW          205.459;      // g/mol [origin=calculated method=formula-sum]
+Tc          847.44;      // K   [origin=predictive method=Tb/0.65]
+Pc          91.117;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5322;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          550.83;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63179.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          383.90;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9606392  2257.2782  -95.2703);
+    Trange        (383.9  570.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1850.2399 -1.3674428 0.0003887232);
+    Trange        (383.9  550.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1813768  0.00163492  0);
+    Trange        (383.9  550.8);
+}
+surfaceTension   // network, screening only
+{
+    A     0.058496623;
+    B     0;
+    Tc    847.44;
+    n     0.825517;
+    Tmin  383.9;
+    Tmax  550.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (43.743498 0.52299862 -0.00033108409 8.0391422e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -550958.0;      // J/mol ideal gas [network, indicative only]
+    s_298     510.000;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 88435.0; }
+}

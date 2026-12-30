@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -adamantan-1-yl-4-chlorobenzenesulfonamide  (C16H20ClNO2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nAdamantan1Yl4Chlorobenzenesulfonamide;
+formula     C16H20ClNO2S;
+reviewStatus interim;
+InChIKey    RGIKVLYWGLARDH-UHFFFAOYSA-N;
+MW          325.851;      // g/mol [origin=calculated method=formula-sum]
+Tm          459.90;      // K   [origin=measured]

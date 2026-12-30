@@ -1,31 +1,87 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: hexadecyl decanoate  (C26H52O2, CAS 29710-34-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Hexadecyl decanoate  (C26H52O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        hexadecylDecanoate;
 formula     C26H52O2;
+reviewStatus interim;
 CAS         29710-34-7;
 InChIKey    QICHMCRJUKQZRE-UHFFFAOYSA-N;
-MW          396.7;      // g/mol [origin=calculated method=formula-sum]
-Tc          1044.98;      // K   [origin=predictive method=joback]
-Pc          7.269;      // bar [origin=predictive method=joback]
-omega       0.6682;      // -   [origin=predictive method=lee-kesler]
-Tb          852.70;      // K   [origin=predictive method=joback]
-HvapTb      80877.0;      // J/mol [origin=predictive method=joback]
+MW          396.700;      // g/mol [origin=calculated method=formula-sum]
+Tc          1107.18;      // K   [origin=predictive method=Tb/0.65]
+Pc          40.907;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2520;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          719.67;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69738.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          302.60;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.916111  2174.0939  -163.687);
+    Trange        (302.6  739.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1108.9482 -0.92838237 0.00028492608);
+    Trange        (302.6  719.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.3650374  0.00119933  0);
+    Trange        (302.6  719.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.243;
+        B     2374.1411;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  302.6;
+        Tmax  719.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5530928;
+        D     -0.00102861;
+        E     0;
+        Tmin  302.6;
+        Tmax  719.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.055713395;
+    B     0;
+    Tc    1107.18;
+    n     2.10368;
+    Tmin  302.6;
+    Tmax  719.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (4.663 2.41904 -0.001296 2.411e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-90.615061 2.8214521 -0.001706023 4.0535433e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -891607.5;      // J/mol ideal gas [network, indicative only]
+    s_298     1222.882;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 131261.0; }
 }
 groups
 {
@@ -33,9 +89,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 23; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "decanoic acid, hexadecyl ester" "decanoic acid,hexadecyl ester" "1-hexadecanol,decanoate (8ci); cetyl caprate; cetyl decanoate; hexadecyl caprate; hexadecyldecanoate" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -897250.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1220.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-142330.0
-}

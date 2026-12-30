@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetic acid, 2-(3-bromophenyl)sulfinyl-  (C8H7BrO3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        aceticAcid23BromophenylSulfinyl;
+formula     C8H7BrO3S;
+reviewStatus interim;
+InChIKey    UCFJYFOYHZDYTD-UHFFFAOYSA-N;
+MW          263.105;      // g/mol [origin=calculated method=formula-sum]
+Tc          1053.84;      // K   [origin=predictive method=Tb/0.65]
+Pc          65.556;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4136;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          685.00;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      74385.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.4541167  2389.7124  -147.789);
+    Trange        (200.0  705.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3431123  0.00184703  0);
+    Trange        (200.0  685.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (18.074119 0.7077137 -0.00049942265 1.3396044e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -413239.5;      // J/mol ideal gas [network, indicative only]
+    s_298     493.736;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 113805.0; }
+}

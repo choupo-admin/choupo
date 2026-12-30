@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: dichlorotetrafluoroethane  (C2Cl2F4, CAS 76-14-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,2-dichloro-1,1,2,2-tetrafluoroethane  (C2Cl2F4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        dichlorotetrafluoroethane;
 formula     C2Cl2F4;
+reviewStatus interim;
 CAS         76-14-2;
 InChIKey    DDMOUSALMHHKOS-UHFFFAOYSA-N;
 MW          170.914;      // g/mol [origin=calculated method=formula-sum]
-Tc          475.41;      // K   [origin=predictive method=joback]
-Pc          37.823;      // bar [origin=predictive method=joback]
-omega       0.2626;      // -   [origin=predictive method=lee-kesler]
-Tb          310.84;      // K   [origin=predictive method=joback]
-HvapTb      22956.0;      // J/mol [origin=predictive method=joback]
+Tc          418.87;      // K   [origin=measured]
+Pc          31.964;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2309;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          275.99;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      24312.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          179.88;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0485491  980.33062  -33.502);
+    Trange        (200.0  296.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (3028.341 -6.6666544 0.0051367888);
+    Trange        (200.0  276.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.6025836  0.00166798  0);
+    Trange        (200.0  276.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.785555;
+        B     861.84058;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  276.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5995894;
+        D     -0.00368558;
+        E     0;
+        Tmin  200.0;
+        Tmax  276.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.31907985;
+    B     0;
+    Tc    418.87;
+    n     2.84582;
+    Tmin  200.0;
+    Tmax  276.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (2.27 0.5062 -0.000535 1.968e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (28.017648 0.44995445 -0.00053700641 2.2358379e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -918030.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     349.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-831460.0
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group C; count 2; } { group F; count 4; } { group Cl; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2-bis(chloranyl)-1,1,2,2-tetrakis(fluoranyl)ethane" "1,2-dichlorotetrafluoroethane" "cryofluorane" "ethane, 1,2-dichloro-1,1,2,2-tetrafluoro-" "1,2-dichloro-1,1,2,2-tetrafluoroethane" "frigiderm" "arcton 33" "cryofluoranum [latin]" "f 114 (halocarbon)" "r 114 (halocarbon)" "cryofluoranum [inn-latin]" "ethane, dichlorotetrafluoro-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -918030.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     349.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-831460.0
-}

@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,6-dichlorobenzoic acid  (C7H4Cl2O2, CAS 50-30-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: benzoic acid, 2,6-dichloro-  (C7H4Cl2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        26DichlorobenzoicAcid;
 formula     C7H4Cl2O2;
+reviewStatus interim;
 CAS         50-30-6;
 InChIKey    MRUDNSFOFOQZDA-UHFFFAOYSA-N;
 MW          191.007;      // g/mol [origin=calculated method=formula-sum]
-Tc          859.44;      // K   [origin=predictive method=joback]
-Pc          40.364;      // bar [origin=predictive method=joback]
-omega       0.7541;      // -   [origin=predictive method=lee-kesler]
-Tb          616.77;      // K   [origin=predictive method=joback]
-HvapTb      60710.0;      // J/mol [origin=predictive method=joback]
+Tc          877.25;      // K   [origin=predictive method=Tb/0.65]
+Pc          71.558;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4509;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          570.22;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61695.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7173144  2239.796  -94.8364);
+    Trange        (420.0  590.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1841.3733 -1.3689394 0.00038638474);
+    Trange        (420.0  570.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9911858  0.0016008  0);
+    Trange        (420.0  570.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.549229;
+        B     2553.957;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  420.0;
+        Tmax  570.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8600694;
+        D     -0.00061133;
+        E     0;
+        Tmin  420.0;
+        Tmax  570.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.056508971;
+    B     0;
+    Tc    877.25;
+    n     0.891832;
+    Tmin  420.0;
+    Tmax  570.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (21.6 0.5353 -0.00036752 9.38e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (6.7348992 0.66213859 -0.00054036613 1.7486229e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -338056.5;      // J/mol ideal gas [network, indicative only]
+    s_298     408.760;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 84346.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Cl; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,6-bis(chloranyl)benzoic acid" "benzoic acid, 2,6-dichloro-" "2,6-dichloro-benzoic acid" "2,6-dichloro-benzoicacid" "qvr bg fg" "2,6 dichlorobenzoic acid" "benzoic acid,6-dichloro-" "benzoic acid,2,6-dichloro  mfc7 h4 o2 cl2" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -355970.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     429.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-266560.0
-}

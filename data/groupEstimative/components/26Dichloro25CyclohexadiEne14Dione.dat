@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,6-Dichloro-2,5-cyclohexadi-ene-1,4-dione  (C6H2Cl2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        26Dichloro25CyclohexadiEne14Dione;
+formula     C6H2Cl2O2;
+reviewStatus interim;
+InChIKey    JCARTGJGWCGSSU-UHFFFAOYSA-N;
+MW          176.980;      // g/mol [origin=calculated method=formula-sum]
+Tc          754.04;      // K   [origin=predictive method=Tb/0.65]
+Pc          44.323;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2906;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          490.12;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      46572.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2566569  1784.4486  -70.3455);
+    Trange        (400.0  510.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.152605;
+        B     1268.3389;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  400.0;
+        Tmax  490.1;
+    }
+}

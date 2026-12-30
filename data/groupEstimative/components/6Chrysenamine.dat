@@ -1,31 +1,33 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 6-chrysenamine  (C18H13N, CAS 2642-98-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 6-Chrysenamine  (C18H13N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        6Chrysenamine;
 formula     C18H13N;
+reviewStatus interim;
 CAS         2642-98-0;
 InChIKey    KIVUHCNVDWYUNP-UHFFFAOYSA-N;
 MW          243.309;      // g/mol [origin=calculated method=formula-sum]
-Tc          1050.33;      // K   [origin=predictive method=joback]
-Pc          28.658;      // bar [origin=predictive method=joback]
-omega       0.8471;      // -   [origin=predictive method=lee-kesler]
-Tb          782.53;      // K   [origin=predictive method=joback]
-HvapTb      75485.0;      // J/mol [origin=predictive method=joback]
-
-vaporPressure
+liquidHeatCapacity
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7446718  0.00081756  0);
+    Trange        (490.0  550.0);
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-92.32 1.5072 -0.00123904 4.081e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-109.5488 1.6118748 -0.0012983219 4.233991e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   274352.5;      // J/mol ideal gas [network, indicative only]
+    s_298     471.093;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 120464.0; }
 }
 groups
 {
@@ -33,9 +35,3 @@ groups
     joback ( { group dCH_ring; count 11; } { group dC_ring; count 7; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "chrysen-6-amine" "chrysenex" "6-aminochrysene" "chrysonex" "6-amc" "chrysen-6-ylamine" "chrysene-6-ylamine" "6-chrysylamine" "6-chrysenylamine" "brd-k00656370-001-01-4" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   394270.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     457.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=570600.0
-}

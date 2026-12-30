@@ -1,31 +1,60 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-amino-4,5-dimethylphenol  (C8H11NO, CAS 6623-41-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: aniline, 2-hydroxy-4,5-dimethyl-  (C8H11NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Amino45Dimethylphenol;
 formula     C8H11NO;
+reviewStatus interim;
 CAS         6623-41-2;
 InChIKey    JEASLLCHQHBBGM-UHFFFAOYSA-N;
 MW          137.182;      // g/mol [origin=calculated method=formula-sum]
-Tc          810.44;      // K   [origin=predictive method=joback]
-Pc          45.716;      // bar [origin=predictive method=joback]
-omega       0.7090;      // -   [origin=predictive method=lee-kesler]
-Tb          572.43;      // K   [origin=predictive method=joback]
-HvapTb      60657.0;      // J/mol [origin=predictive method=joback]
+Tc          833.74;      // K   [origin=predictive method=Tb/0.65]
+Pc          68.087;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4357;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          541.93;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57633.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7023512  2151.9822  -83.7335);
+    Trange        (200.0  561.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1478.2312 -1.3935584 0.00050309593);
+    Trange        (200.0  541.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1816506  0.00154943  0);
+    Trange        (200.0  541.9);
+}
+surfaceTension   // network, screening only
+{
+    A     0.05965369;
+    B     0;
+    Tc    833.74;
+    n     0.769761;
+    Tmin  200.0;
+    Tmax  541.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-12.12 0.78244 -0.00060828 2.038e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-31.428098 0.86697802 -0.00059253971 1.6195866e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -159112.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     403.543;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 81014.0; }
 }
 groups
 {
@@ -33,9 +62,3 @@ groups
     joback ( { group CH3; count 2; } { group dCH_ring; count 2; } { group dC_ring; count 4; } { group OH_phenol; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-azanyl-4,5-dimethyl-phenol" "2-amino-4,5-xylenol" "4,5-dimethyl-2-aminophenol" "2-amino-4,5-dimethyl-phenol" "phenol, 2-amino-4,5-dimethyl-" "4,5-xylenol, 2-amino-" "3, 6-amino-" "3,4-xylenol, 6-amino-" "4,5-dimethyl-2-hydroxyaniline" "phenol,2-amino-4,5-dimethyl-" "3,4-xylenol, 6-amino- (8ci)" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -138380.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     426.92;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=21460.0
-}

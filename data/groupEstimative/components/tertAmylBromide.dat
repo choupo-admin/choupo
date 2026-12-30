@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: tert-amyl bromide  (C5H11Br, CAS 507-36-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-bromo-2-methylbutane  (C5H11Br)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        tertAmylBromide;
 formula     C5H11Br;
+reviewStatus interim;
 CAS         507-36-8;
 InChIKey    JOUWCKCVTDSMHF-UHFFFAOYSA-N;
 MW          151.047;      // g/mol [origin=calculated method=formula-sum]
-Tc          574.79;      // K   [origin=predictive method=joback]
-Pc          38.579;      // bar [origin=predictive method=joback]
-omega       0.2803;      // -   [origin=predictive method=lee-kesler]
-Tb          376.93;      // K   [origin=predictive method=joback]
-HvapTb      31863.0;      // J/mol [origin=predictive method=joback]
+Tc          582.02;      // K   [origin=predictive method=Tb/0.65]
+Pc          34.179;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2010;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          378.31;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      33581.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9444014  1265.778  -56.943);
+    Trange        (200.0  398.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1533.3006 -1.3906734 0.00051058948);
+    Trange        (200.0  378.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8534912  0.00130533  0);
+    Trange        (200.0  378.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.639942;
+        B     1049.5857;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  378.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9394764;
+        D     -0.00164863;
+        E     0;
+        Tmin  200.0;
+        Tmax  378.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.066205263;
+    B     0;
+    Tc    582.02;
+    n     1.3416;
+    Tmin  200.0;
+    Tmax  378.3;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +75,15 @@ idealGasHeatCapacity
     coefficients  (-17.939 0.64286 -0.0004914 1.543e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 3; } { group CH2; count 1; } { group C; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 3; } { group CH2; count 1; } { group C; count 1; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "2-bromanyl-2-methyl-butane" "2-bromo-2-methylbutane" "butane, 2-bromo-2-methyl-" "tert-pentyl bromide" "2-methyl-2-bromobutane" "3-pyridinecarboxamide,4-methyl-" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -128950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     362.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=8380.0
 }
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 1; } { group C; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2; count 1; } { group C; count 1; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-bromanyl-2-methyl-butane" "2-bromo-2-methylbutane" "butane, 2-bromo-2-methyl-" "tert-pentyl bromide" "2-methyl-2-bromobutane" "3-pyridinecarboxamide,4-methyl-" );

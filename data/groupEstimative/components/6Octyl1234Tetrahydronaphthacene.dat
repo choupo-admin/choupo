@@ -1,0 +1,53 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-octyl-1,2,3,4-tetrahydronaphthacene  (C26H32)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        6Octyl1234Tetrahydronaphthacene;
+formula     C26H32;
+reviewStatus interim;
+InChIKey    NVSNJQWFJSCYCC-UHFFFAOYSA-N;
+MW          344.542;      // g/mol [origin=calculated method=formula-sum]
+Tm          473.90;      // K   [origin=measured]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.2443677  0.00062835  0);
+    Trange        (473.9  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.139767;
+        B     4487.5605;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  473.9;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.05941304;
+    B     0;
+    Tc    1153.85;
+    n     2.15069;
+    Tmin  473.9;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-139.62559 2.4864953 -0.0017919125 5.3314579e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -17866.0;      // J/mol ideal gas [network, indicative only]
+    s_298     847.745;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 134082.0; }
+}

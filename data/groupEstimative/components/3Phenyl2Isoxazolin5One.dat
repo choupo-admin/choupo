@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Phenyl-2-isoxazolin-5-one  (C9H7NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Phenyl2Isoxazolin5One;
+formula     C9H7NO2;
+reviewStatus interim;
+InChIKey    IHKNLPPRTQQACK-UHFFFAOYSA-N;
+MW          161.160;      // g/mol [origin=calculated method=formula-sum]
+Tc          924.14;      // K   [origin=predictive method=Tb/0.65]
+Pc          53.551;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3535;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          600.69;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60288.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4283084  2241.1678  -93.9366);
+    Trange        (430.0  620.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.088286  0.00144907  0);
+    Trange        (430.0  600.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.93017;
+        B     2059.332;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  430.0;
+        Tmax  600.7;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-24.256837 0.6779739 -0.00051164178 1.5241367e-07);
+    Trange        (298.15  1000);
+}

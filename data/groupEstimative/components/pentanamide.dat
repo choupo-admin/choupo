@@ -1,25 +1,68 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: pentanamide  (C5H11NO, CAS 626-97-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: pentanamide  (C5H11NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        pentanamide;
 formula     C5H11NO;
+reviewStatus interim;
 CAS         626-97-1;
 InChIKey    IPWFJLQDVFKJDU-UHFFFAOYSA-N;
 MW          101.149;      // g/mol [origin=calculated method=formula-sum]
-Tc          633.92;      // K   [origin=predictive method=joback]
-Pc          40.159;      // bar [origin=predictive method=joback]
-omega       0.5562;      // -   [origin=predictive method=lee-kesler]
-Tb          440.40;      // K   [origin=predictive method=joback]
-HvapTb      44111.0;      // J/mol [origin=predictive method=joback]
+Tc          796.35;      // K   [origin=predictive method=Tb/0.65]
+Pc          85.775;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5159;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          517.63;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57823.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          377.20;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9934592  2206.9083  -75.1604);
+    Trange        (377.2  537.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1305.5189 -1.2068533 0.00041298445);
+    Trange        (377.2  517.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.737106  0.00211532  0);
+    Trange        (377.2  517.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.442869;
+        B     2253.3865;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  377.2;
+        Tmax  517.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.051057191;
+    B     0;
+    Tc    796.35;
+    n     0.858531;
+    Tmin  377.2;
+    Tmax  517.6;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -290200.0;      // J/mol ideal gas [measured]
+    s_298     386.406;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 75900.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +76,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 3; } { group CdO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "valeramide" "n-valeramide" "pentanimidic acid" "ipwfjlqdvfkjdu-uhfffaoysa-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -225320.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     429.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-71250.0
-}

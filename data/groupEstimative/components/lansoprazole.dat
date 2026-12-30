@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: lansoprazole  (C16H14F3N3O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        lansoprazole;
+formula     C16H14F3N3O2S;
+reviewStatus interim;
+InChIKey    MJIHNNLFOKEZEW-UHFFFAOYSA-N;
+MW          369.361;      // g/mol [origin=calculated method=formula-sum]

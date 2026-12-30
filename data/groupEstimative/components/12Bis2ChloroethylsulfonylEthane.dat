@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-Bis(2-chloroethylsulfonyl)-ethane  (C6H12Cl2O4S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        12Bis2ChloroethylsulfonylEthane;
+formula     C6H12Cl2O4S2;
+reviewStatus interim;
+InChIKey    FQMRVYDYXSOKHL-UHFFFAOYSA-N;
+MW          283.178;      // g/mol [origin=calculated method=formula-sum]
+Tc          1127.64;      // K   [origin=predictive method=Tb/0.65]
+Pc          11.835;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.1000;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          732.97;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44776.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (2.8242925  1824.8439  -85.532);
+    Trange        (480.0  753.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (95.164673 0.62646726 -0.00023844954 -1.1707561e-08);
+    Trange        (298.15  1000);
+}

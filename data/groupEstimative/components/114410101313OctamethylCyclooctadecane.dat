@@ -1,25 +1,46 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,1,4,4,10,10,13,13-octamethyl-cyclooctadecane  (C26H52, CAS 23014-57-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,1,4,4,10,10,13,13-octamethylcyclooctadecane  (C26H52)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        114410101313OctamethylCyclooctadecane;
 formula     C26H52;
+reviewStatus interim;
 CAS         23014-57-5;
 InChIKey    JNSFDAQIIASDIH-UHFFFAOYSA-N;
 MW          364.702;      // g/mol [origin=calculated method=formula-sum]
-Tc          1104.66;      // K   [origin=predictive method=joback]
-Pc          10.220;      // bar [origin=predictive method=joback]
-omega       0.4722;      // -   [origin=predictive method=lee-kesler]
-Tb          852.22;      // K   [origin=predictive method=joback]
-HvapTb      70432.0;      // J/mol [origin=predictive method=joback]
+Tc          1000.46;      // K   [origin=predictive method=Tb/0.65]
+Pc          38.561;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2366;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          650.30;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60971.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          438.20;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9501284  2065.9516  -126.534);
+    Trange        (438.2  670.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.2775077  0.00100118  0);
+    Trange        (438.2  650.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.802518;
+        B     3845.4141;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  438.2;
+        Tmax  650.3;
+    }
 }
 idealGasHeatCapacity
 {
@@ -27,15 +48,15 @@ idealGasHeatCapacity
     coefficients  (-329.95 3.56896 -0.002879 1.0564e-06);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 8; } { group CH2; count 14; } { group C; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 8; } { group CH2_ring; count 14; } { group C_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "1,1,4,4,10,10,13,13-octamethylcyclooctadecane" "cyclooctadecane, 1,1,4,4,10,10,13,13-octamethyl-" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -599630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1528.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=2200.0
 }
+groups
+{
+    unifac ( { group CH3; count 8; } { group CH2; count 14; } { group C; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 8; } { group CH2_ring; count 14; } { group C_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,4,4,10,10,13,13-octamethylcyclooctadecane" "cyclooctadecane, 1,1,4,4,10,10,13,13-octamethyl-" );

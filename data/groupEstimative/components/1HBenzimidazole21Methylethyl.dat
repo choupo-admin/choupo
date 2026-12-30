@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1H-benzimidazole, 2-(1-methylethyl)-  (C10H12N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1HBenzimidazole21Methylethyl;
+formula     C10H12N2;
+reviewStatus interim;
+InChIKey    RITUGMAIQCZEOG-UHFFFAOYSA-N;
+MW          160.220;      // g/mol [origin=calculated method=formula-sum]
+Tc          872.59;      // K   [origin=predictive method=Tb/0.65]
+Pc          68.263;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4344;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          567.18;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60778.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6544364  2189.8262  -96.1219);
+    Trange        (431.9  587.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1385.2221 -1.2079925 0.00038544194);
+    Trange        (431.9  567.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2306802  0.00143462  0);
+    Trange        (431.9  567.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.410286;
+        B     2994.854;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  431.9;
+        Tmax  567.2;
+    }
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   103640.5;      // J/mol ideal gas [network, indicative only]
+    s_298     459.118;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 88296.0; }
+}

@@ -1,0 +1,53 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,5-di-n-hexadecyloxy-1,4-benzoquinone  (C38H68O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        25DiNHexadecyloxy14Benzoquinone;
+formula     C38H68O4;
+reviewStatus interim;
+InChIKey    XJMORBWKDPGQOH-UHFFFAOYSA-N;
+MW          588.958;      // g/mol [origin=calculated method=formula-sum]
+Tm          394.20;      // K   [origin=measured]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.8966492  0.00073322  0);
+    Trange        (394.2  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.678745;
+        B     3585.8462;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  394.2;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5972736;
+        D     -0.00062367;
+        E     0;
+        Tmin  394.2;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.083664064;
+    B     0;
+    Tc    1153.85;
+    n     3.27605;
+    Tmin  394.2;
+    Tmax  550.0;
+}

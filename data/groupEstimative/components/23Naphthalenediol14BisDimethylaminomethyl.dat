@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3-Naphthalenediol, 1,4-bis(dimethylaminomethyl)-  (C16H22N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        23Naphthalenediol14BisDimethylaminomethyl;
+formula     C16H22N2O2;
+reviewStatus interim;
+InChIKey    DBSKSNYMAIAABU-UHFFFAOYSA-N;
+MW          274.364;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.074993  0.00058182  0);
+    Trange        (200.0  550.0);
+}

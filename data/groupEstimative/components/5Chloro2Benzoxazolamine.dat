@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-Chloro-2-benzoxazolamine  (C7H5ClN2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        5Chloro2Benzoxazolamine;
+formula     C7H5ClN2O;
+reviewStatus interim;
+InChIKey    YGCODSQDUUUKIV-UHFFFAOYSA-N;
+MW          168.580;      // g/mol [origin=calculated method=formula-sum]
+Tc          1115.13;      // K   [origin=predictive method=Tb/0.65]
+Pc          40.265;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2519;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          724.84;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68609.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0107199  2351.5367  -137.686);
+    Trange        (460.0  744.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1980021  0.00148915  0);
+    Trange        (460.0  724.8);
+}
+surfaceTension   // network, screening only
+{
+    A     0.070707766;
+    B     0;
+    Tc    1115.13;
+    n     1.55546;
+    Tmin  460.0;
+    Tmax  724.8;
+}

@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aniline, 2-trifluoromethoxy-  (C7H6F3NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        aniline2Trifluoromethoxy;
+formula     C7H6F3NO;
+reviewStatus interim;
+InChIKey    ZFCOUBUSGHLCDT-UHFFFAOYSA-N;
+MW          177.125;      // g/mol [origin=calculated method=formula-sum]
+Tc          663.23;      // K   [origin=predictive method=Tb/0.65]
+Pc          40.841;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2601;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          431.10;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      40456.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1033397  1476.6443  -70.7325);
+    Trange        (200.0  451.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1843.1492 -2.0070646 0.00084066831);
+    Trange        (200.0  431.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0920428  0.00159853  0);
+    Trange        (200.0  431.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.236409;
+        B     1853.4944;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  431.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8644048;
+        D     -0.00081056;
+        E     0;
+        Tmin  200.0;
+        Tmax  431.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.078090686;
+    B     0;
+    Tc    663.23;
+    n     1.43573;
+    Tmin  200.0;
+    Tmax  431.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-26.563126 0.85020011 -0.00068920236 2.2040499e-07);
+    Trange        (298.15  1000);
+}

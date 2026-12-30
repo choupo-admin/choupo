@@ -1,25 +1,55 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: p-terphenyl  (C18H14, CAS 92-94-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: p-terphenyl  (C18H14)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        pTerphenyl;
 formula     C18H14;
+reviewStatus interim;
 CAS         92-94-4;
 InChIKey    XJKSTNDFUHDPQJ-UHFFFAOYSA-N;
-MW          230.31;      // g/mol [origin=calculated method=formula-sum]
-Tc          966.77;      // K   [origin=predictive method=joback]
-Pc          25.820;      // bar [origin=predictive method=joback]
-omega       0.5616;      // -   [origin=predictive method=lee-kesler]
-Tb          696.46;      // K   [origin=predictive method=joback]
-HvapTb      63152.0;      // J/mol [origin=predictive method=joback]
+MW          230.310;      // g/mol [origin=calculated method=formula-sum]
+Tc          1039.99;      // K   [origin=predictive method=Tb/0.65]
+Pc          32.017;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1754;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          675.99;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59668.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          487.00;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (3.793405  2103.4744  -120.645);
+    Trange        (487.0  696.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5289103  0.00118143  0);
+    Trange        (487.0  676.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.294728;
+        B     2516.5679;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  487.0;
+        Tmax  676.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.049521113;
+    B     0;
+    Tc    1039.99;
+    n     0.780209;
+    Tmin  487.0;
+    Tmax  676.0;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +57,15 @@ idealGasHeatCapacity
     coefficients  (-100.89 1.4176 -0.00098196 2.546e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group ACH; count 14; } { group AC; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group dCH_ring; count 14; } { group dC_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "1,4-diphenylbenzene" "1,1':4',1''-terphenyl" "p-diphenylbenzene" "p-triphenyl" "santowax p" "4-phenylbiphenyl" "4-phenyldiphenyl" "pyrogallol tannin" "terphenyl" "biphenyl, 4-phenyl-" "tannin from pyrogallol" "1,1'-biphenyl, 4-phenyl-" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   283270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     531.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=428280.0
 }
+groups
+{
+    unifac ( { group ACH; count 14; } { group AC; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group dCH_ring; count 14; } { group dC_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,4-diphenylbenzene" "1,1':4',1''-terphenyl" "p-diphenylbenzene" "p-triphenyl" "santowax p" "4-phenylbiphenyl" "4-phenyldiphenyl" "pyrogallol tannin" "terphenyl" "biphenyl, 4-phenyl-" "tannin from pyrogallol" "1,1'-biphenyl, 4-phenyl-" );

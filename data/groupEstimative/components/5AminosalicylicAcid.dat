@@ -1,25 +1,40 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 5-aminosalicylic acid  (C7H7NO3, CAS 89-57-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 5-aminosalicylic acid  (C7H7NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        5AminosalicylicAcid;
 formula     C7H7NO3;
+reviewStatus interim;
 CAS         89-57-6;
 InChIKey    KBOPZPXVLCULAV-UHFFFAOYSA-N;
 MW          153.137;      // g/mol [origin=calculated method=formula-sum]
-Tc          940.05;      // K   [origin=predictive method=joback]
-Pc          61.131;      // bar [origin=predictive method=joback]
-omega       1.1388;      // -   [origin=predictive method=lee-kesler]
-Tb          690.08;      // K   [origin=predictive method=joback]
-HvapTb      74933.0;      // J/mol [origin=predictive method=joback]
+Tc          988.23;      // K   [origin=predictive method=Tb/0.65]
+Pc          97.103;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5434;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          642.35;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      77079.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          553.15;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8049598  2360.4902  -150.505);
+    Trange        (553.1  662.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1925.493 -2.074414 0.00074170743);
+    Trange        (553.1  642.4);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -465593.0;      // J/mol ideal gas [network, indicative only]
+    s_298     399.192;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 106457.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +48,3 @@ groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "5-azanyl-2-oxidanyl-benzoic acid" "mesalamine" "mesalazine" "5-amino-2-hydroxybenzoic acid" "claversal" "salofalk" "canasa" "pentasa" "rowasa" "asacol" "mesasal" "5-asa" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -456540.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     447.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-321240.0
-}

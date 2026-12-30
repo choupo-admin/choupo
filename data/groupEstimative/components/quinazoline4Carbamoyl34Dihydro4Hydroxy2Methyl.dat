@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinazoline, 4-carbamoyl-3,4-dihydro-4-hydroxy-2-methyl-  (C10H11N3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinazoline4Carbamoyl34Dihydro4Hydroxy2Methyl;
+formula     C10H11N3O2;
+reviewStatus interim;
+InChIKey    BSOWLNKNYSOBPY-UHFFFAOYSA-N;
+MW          205.217;      // g/mol [origin=calculated method=formula-sum]
+Tc          1113.72;      // K   [origin=predictive method=Tb/0.65]
+Pc          46.364;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2975;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          723.92;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71740.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1130088  2359.2458  -149.514);
+    Trange        (200.0  743.9);
+}

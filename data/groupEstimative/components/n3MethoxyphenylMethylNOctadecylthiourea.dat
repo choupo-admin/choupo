@@ -1,0 +1,18 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -[(3-methoxyphenyl)methyl]-N ′-octadecylthiourea  (C27H48N2OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n3MethoxyphenylMethylNOctadecylthiourea;
+formula     C27H48N2OS;
+reviewStatus interim;
+InChIKey    LCTOICSKKZWYLU-UHFFFAOYSA-N;
+MW          448.754;      // g/mol [origin=calculated method=formula-sum]
+Tm          375.20;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1250.174 -1.0650458 0.00033942445);
+    Trange        (375.2  550.0);
+}

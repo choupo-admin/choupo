@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dehydroabietic acid  (C20H28O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dehydroabieticAcid_NFWKVWVWBFBAOVMISYRCLQSA;
+formula     C20H28O2;
+reviewStatus interim;
+InChIKey    NFWKVWVWBFBAOV-MISYRCLQSA-N;
+MW          300.442;      // g/mol [origin=calculated method=formula-sum]
+Tc          1093.66;      // K   [origin=predictive method=Tb/0.65]
+Pc          36.825;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2215;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          710.88;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65654.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9137411  2250.539  -135.001);
+    Trange        (200.0  730.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.1265678  0.00049153  0);
+    Trange        (200.0  710.9);
+}
+surfaceTension   // network, screening only
+{
+    A     0.052942697;
+    B     0;
+    Tc    1093.66;
+    n     1.52593;
+    Tmin  200.0;
+    Tmax  710.9;
+}

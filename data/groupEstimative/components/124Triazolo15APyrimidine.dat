@@ -1,0 +1,49 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4-triazolo[1,5-a]pyrimidine  (C5H4N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        124Triazolo15APyrimidine;
+formula     C5H4N4;
+reviewStatus interim;
+InChIKey    SRNKZYRMFBGSGE-UHFFFAOYSA-N;
+MW          120.115;      // g/mol [origin=calculated method=formula-sum]
+Tc          901.74;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.814;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2720;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          586.13;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54566.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          419.50;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2242799  2145.1117  -77.6404);
+    Trange        (419.5  606.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1703.3197 -1.8010021 0.00066405087);
+    Trange        (419.5  586.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.9262217  0.00098993  0);
+    Trange        (419.5  586.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.669439;
+        B     2720.6958;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  419.5;
+        Tmax  586.1;
+    }
+}

@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine-4,7(3H,8H)-dione, 2-amino-3,6-dimethyl-  (C8H9N5O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine473H8HDione2Amino36Dimethyl;
+formula     C8H9N5O2;
+reviewStatus interim;
+InChIKey    XYRDZWWFMSGFHP-UHFFFAOYSA-N;
+MW          207.193;      // g/mol [origin=calculated method=formula-sum]
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (0.49597515 0.77735269 -0.00046380218 8.407486e-08);
+    Trange        (298.15  1000);
+}

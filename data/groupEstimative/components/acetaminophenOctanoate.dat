@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Acetaminophen octanoate  (C16H23NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        acetaminophenOctanoate;
+formula     C16H23NO3;
+reviewStatus interim;
+InChIKey    FMSIHPQFJSZQTA-UHFFFAOYSA-N;
+MW          277.364;      // g/mol [origin=calculated method=formula-sum]
+Tc          1029.56;      // K   [origin=predictive method=Tb/0.65]
+Pc          82.599;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4907;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          669.22;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      76977.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.6761177  2429.5731  -149.01);
+    Trange        (200.0  689.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1417.2383 -1.2525741 0.00041515961);
+    Trange        (200.0  669.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.893573  0.00123957  0);
+    Trange        (200.0  669.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.738914;
+        B     3990.1982;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  669.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6181992;
+        D     -0.00060424;
+        E     0;
+        Tmin  200.0;
+        Tmax  669.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.067896043;
+    B     0;
+    Tc    1029.56;
+    n     1.67976;
+    Tmin  200.0;
+    Tmax  669.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-42.115256 1.5594119 -0.0010080121 2.5450274e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -599248.0;      // J/mol ideal gas [network, indicative only]
+    s_298     756.408;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 128449.0; }
+}

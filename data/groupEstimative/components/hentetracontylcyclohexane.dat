@@ -1,0 +1,56 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Hentetracontylcyclohexane  (C47H94)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        hentetracontylcyclohexane;
+formula     C47H94;
+reviewStatus interim;
+InChIKey    JDTCWZNLKAHLCG-UHFFFAOYSA-N;
+MW          659.269;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  7.030805  0.00095357  0);
+    Trange        (200.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.435303;
+        B     2825.9333;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.31667;
+        D     -0.0013521;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-200.15288 5.0798822 -0.0031213818 7.6583377e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -963530.5;      // J/mol ideal gas [network, indicative only]
+    s_298     1915.743;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 234677.0; }
+}

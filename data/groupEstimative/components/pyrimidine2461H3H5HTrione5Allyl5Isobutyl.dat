@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine-2,4,6(1H,3H,5H)-trione, 5-allyl-5-isobutyl-  (C11H16N2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine2461H3H5HTrione5Allyl5Isobutyl;
+formula     C11H16N2O3;
+reviewStatus interim;
+InChIKey    UZVHFVZFNXBMQJ-UHFFFAOYSA-N;
+MW          224.260;      // g/mol [origin=calculated method=formula-sum]
+Tc          1008.68;      // K   [origin=predictive method=Tb/0.65]
+Pc          70.472;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4378;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          655.64;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72502.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5249015  2318.2135  -142.673);
+    Trange        (420.0  675.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1505.7432 -1.3269538 0.00041928978);
+    Trange        (420.0  655.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5655432  0.00145083  0);
+    Trange        (420.0  655.6);
+}

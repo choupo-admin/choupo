@@ -1,25 +1,38 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: hydrazine, 1,2-diethyl-  (C4H12N2, CAS 1615-80-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: hydrazine, N,N'-diethyl-  (C4H12N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        hydrazine12Diethyl;
 formula     C4H12N2;
+reviewStatus interim;
 CAS         1615-80-1;
 InChIKey    YCBOYOYVDOUXLH-UHFFFAOYSA-N;
 MW          88.154;      // g/mol [origin=calculated method=formula-sum]
-Tc          568.16;      // K   [origin=predictive method=joback]
-Pc          40.261;      // bar [origin=predictive method=joback]
-omega       0.5136;      // -   [origin=predictive method=lee-kesler]
-Tb          391.46;      // K   [origin=predictive method=joback]
-HvapTb      37370.0;      // J/mol [origin=predictive method=joback]
+Tc          560.00;      // K   [origin=predictive method=Tb/0.65]
+Pc          44.590;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2835;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          364.00;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35794.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0561106  1162.6068  -76.9644);
+    Trange        (200.0  384.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1185.4636 -1.6331157 0.0008437502);
+    Trange        (200.0  364.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9008276  0.00184872  0);
+    Trange        (200.0  364.0);
 }
 idealGasHeatCapacity
 {
@@ -27,15 +40,15 @@ idealGasHeatCapacity
     coefficients  (-3.168 0.53624 -0.000291 5.74e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 2; } { group CH2NH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 2; } { group CH2; count 2; } { group NH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "1,2-diethyldiazane" "n,n'-diethylhydrazine" "hydrazoethane" "1,2-diethylhydrazine" "hydroazoethane" "sym-diethylhydrazine" "sdeh" "n-n'-diethylhydrazine" "symmetrical-diethylhydrazine" "1,2-diaethylhydrazin [german]" "1,2-diaethylhydrazin" "1,2-diethyl-hydrazine" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -18950.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     393.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=161580.0
 }
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2NH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 2; } { group CH2; count 2; } { group NH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2-diethyldiazane" "n,n'-diethylhydrazine" "hydrazoethane" "1,2-diethylhydrazine" "hydroazoethane" "sym-diethylhydrazine" "sdeh" "n-n'-diethylhydrazine" "symmetrical-diethylhydrazine" "1,2-diaethylhydrazin [german]" "1,2-diaethylhydrazin" "1,2-diethyl-hydrazine" );

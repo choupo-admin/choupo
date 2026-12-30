@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 4-chloro-2-dimethylamino-6-methylamino-  (C7H11ClN4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine4Chloro2Dimethylamino6Methylamino;
+formula     C7H11ClN4;
+reviewStatus interim;
+InChIKey    AXNSLRXEYVFBJS-UHFFFAOYSA-N;
+MW          186.643;      // g/mol [origin=calculated method=formula-sum]
+Tc          1000.53;      // K   [origin=predictive method=Tb/0.65]
+Pc          38.652;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2415;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          650.34;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60085.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0461249  2199.9704  -105.851);
+    Trange        (200.0  670.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.349381  0.00145272  0);
+    Trange        (200.0  650.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.539368;
+        B     3592.2266;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  650.3;
+    }
+}

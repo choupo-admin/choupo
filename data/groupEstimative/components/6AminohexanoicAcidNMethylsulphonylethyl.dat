@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-Aminohexanoic acid, N-methylsulphonylethyl-  (C9H19NO4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        6AminohexanoicAcidNMethylsulphonylethyl;
+formula     C9H19NO4S;
+reviewStatus interim;
+InChIKey    CTCXYUROOCBROE-UHFFFAOYSA-N;
+MW          237.314;      // g/mol [origin=calculated method=formula-sum]
+Tc          1120.59;      // K   [origin=predictive method=Tb/0.65]
+Pc          35.737;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2099;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          728.39;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67066.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8503736  2238.6243  -146.117);
+    Trange        (200.0  748.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.364765;
+        B     5252.4575;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  728.4;
+    }
+}

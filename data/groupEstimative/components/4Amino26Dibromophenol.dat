@@ -1,25 +1,35 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-amino-2,6-dibromophenol  (C6H5Br2NO, CAS 609-21-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: aniline, 3,5-dibromo-4-hydroxy-  (C6H5Br2NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4Amino26Dibromophenol;
 formula     C6H5Br2NO;
+reviewStatus interim;
 CAS         609-21-2;
 InChIKey    HFYPXERYZGFDBD-UHFFFAOYSA-N;
-MW          266.92;      // g/mol [origin=calculated method=formula-sum]
-Tc          934.41;      // K   [origin=predictive method=joback]
-Pc          75.746;      // bar [origin=predictive method=joback]
-omega       0.9256;      // -   [origin=predictive method=lee-kesler]
-Tb          658.99;      // K   [origin=predictive method=joback]
-HvapTb      69075.0;      // J/mol [origin=predictive method=joback]
+MW          266.920;      // g/mol [origin=calculated method=formula-sum]
+Tc          1010.00;      // K   [origin=predictive method=Tb/0.65]
+Pc          48.728;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3189;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          656.50;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64874.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2662522  2308.7417  -114.613);
+    Trange        (200.0  676.5);
+}
+surfaceTension   // network, screening only
+{
+    A     0.093107692;
+    B     0;
+    Tc    1010.00;
+    n     1.47242;
+    Tmin  200.0;
+    Tmax  656.5;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +37,15 @@ idealGasHeatCapacity
     coefficients  (6.08 0.6688 -0.00064228 2.482e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group ACH; count 2; } { group AC; count 2; } { group ACOH; count 1; } { group ACNH2; count 1; } { group Br; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group dCH_ring; count 2; } { group dC_ring; count 4; } { group Br; count 2; } { group OH_phenol; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "4-azanyl-2,6-bis(bromanyl)phenol" "phenol, 4-amino-2,6-dibromo-" "2,6-dibromo-4-aminophenol" "3,5-dibromo-4-hydroxyaniline" "4-amino-2 6-dibromophenol" "4-amino-2,6-dibromo-phenol" "3',5'-dibromo-4-hydroxyaniline" "4-hydroxy-3,5-dibromoaniline" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -44440.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     451.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=33260.0
 }
+groups
+{
+    unifac ( { group ACH; count 2; } { group AC; count 2; } { group ACOH; count 1; } { group ACNH2; count 1; } { group Br; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group dCH_ring; count 2; } { group dC_ring; count 4; } { group Br; count 2; } { group OH_phenol; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-azanyl-2,6-bis(bromanyl)phenol" "phenol, 4-amino-2,6-dibromo-" "2,6-dibromo-4-aminophenol" "3,5-dibromo-4-hydroxyaniline" "4-amino-2 6-dibromophenol" "4-amino-2,6-dibromo-phenol" "3',5'-dibromo-4-hydroxyaniline" "4-hydroxy-3,5-dibromoaniline" );

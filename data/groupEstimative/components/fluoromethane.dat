@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: fluoromethane  (CH3F)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        fluoromethane;
+formula     CH3F;
+reviewStatus interim;
+InChIKey    NBVXSUQYWXRMNV-UHFFFAOYSA-N;
+MW          34.033;      // g/mol [origin=calculated method=formula-sum]
+Tc          317.42;      // K   [origin=measured]
+Pc          53.574;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2103;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          197.64;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      17686.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4055995  818.57178  -11.601);
+    Trange        (200.0  230.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1657.2902 -5.1632149 0.0052819969);
+    Trange        (200.0  230.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (-7.9596248 0.19573601 -0.00016241066 5.7659099e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    dHf_298   -247000.0;      // J/mol ideal gas [measured]
+    s_298     222.855;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 18600.0; }
+}

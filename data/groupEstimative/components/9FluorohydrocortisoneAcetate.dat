@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 9α-Fluorohydrocortisone acetate  (C23H31FO6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        9FluorohydrocortisoneAcetate;
+formula     C23H31FO6;
+reviewStatus interim;
+InChIKey    SYWHXTATXSMDSB-GSLJADNHSA-N;
+MW          422.493;      // g/mol [origin=calculated method=formula-sum]
+Tc          1142.08;      // K   [origin=predictive method=Tb/0.65]
+Pc          5.000;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.1000;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          742.35;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      22468.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (1.5375904  1101.9108  -23.0314);
+    Trange        (200.0  762.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  7.0384642  -0.00073518  0);
+    Trange        (200.0  742.4);
+}

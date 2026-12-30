@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: glycyl-L-threonylglycine  (C8H15N3O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        glycylLThreonylglycine;
+formula     C8H15N3O5;
+reviewStatus interim;
+InChIKey    JQFILXICXLDTRR-DRGSQQHPSA-N;
+MW          233.224;      // g/mol [origin=calculated method=formula-sum]
+Tc          901.42;      // K   [origin=predictive method=Tb/0.65]
+Pc          7.681;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.1000;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          585.92;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      29184.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (2.3701859  1259.0545  -53.4329);
+    Trange        (460.0  605.9);
+}

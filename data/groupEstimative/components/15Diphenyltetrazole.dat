@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,5-diphenyltetrazole  (C13H10N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        15Diphenyltetrazole;
+formula     C13H10N4;
+reviewStatus interim;
+InChIKey    FCERNNLMTCOKHX-UHFFFAOYSA-N;
+MW          222.251;      // g/mol [origin=calculated method=formula-sum]
+Tc          1008.97;      // K   [origin=predictive method=Tb/0.65]
+Pc          19.403;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0105;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          655.83;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48217.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.3800843  1944.5048  -79.5718);
+    Trange        (200.0  675.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1554.3354 -1.3460834 0.00044063992);
+    Trange        (200.0  655.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4045331  0.0012763  0);
+    Trange        (200.0  655.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.706944;
+        B     2440.0469;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  655.8;
+    }
+}

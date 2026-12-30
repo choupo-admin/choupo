@@ -1,0 +1,43 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Tetratetracontylbenzene  (C50H94)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tetratetracontylbenzene;
+formula     C50H94;
+reviewStatus interim;
+InChIKey    ASGCFDCKEOTEAE-UHFFFAOYSA-N;
+MW          695.302;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  7.0869844  0.00089863  0);
+    Trange        (200.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.481163;
+        B     2842.9609;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-220.60936 5.3198828 -0.0033370229 8.4217628e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -836071.0;      // J/mol ideal gas [network, indicative only]
+    s_298     1995.214;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 247500.0; }
+}

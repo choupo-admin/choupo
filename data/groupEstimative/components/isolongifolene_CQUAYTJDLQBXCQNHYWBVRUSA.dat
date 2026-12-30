@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (-)-isolongifolene  (C15H24)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        isolongifolene_CQUAYTJDLQBXCQNHYWBVRUSA;
+formula     C15H24;
+reviewStatus interim;
+InChIKey    CQUAYTJDLQBXCQ-NHYWBVRUSA-N;
+MW          204.357;      // g/mol [origin=calculated method=formula-sum]
+Tc          815.21;      // K   [origin=predictive method=Tb/0.65]
+Pc          37.905;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2366;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          529.89;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48375.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.0660295  1831.9148  -78.7104);
+    Trange        (420.0  549.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1120.7548 -0.75794835 0.00020006085);
+    Trange        (420.0  529.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.399039  0.00145961  0);
+    Trange        (420.0  529.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.130745;
+        B     2055.3647;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  420.0;
+        Tmax  529.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.039152041;
+    B     0;
+    Tc    815.21;
+    n     0.823518;
+    Tmin  420.0;
+    Tmax  529.9;
+}

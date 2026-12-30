@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-dimethyl-3-hydroxypyridin-4-one  (C7H9NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        12Dimethyl3Hydroxypyridin4One;
+formula     C7H9NO2;
+reviewStatus interim;
+InChIKey    TZXKOCQBRNJULO-UHFFFAOYSA-N;
+MW          139.154;      // g/mol [origin=calculated method=formula-sum]
+Tc          999.98;      // K   [origin=predictive method=Tb/0.65]
+Pc          56.105;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3650;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          649.99;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66977.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          554.05;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3803414  2311.0504  -121.701);
+    Trange        (554.0  670.0);
+}

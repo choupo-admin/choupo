@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Benzoic acid, 2-(acetyloxy)-, 2-amino-2-oxoethyl ester  (C11H11NO5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzoicAcid2Acetyloxy2Amino2OxoethylEster;
+formula     C11H11NO5;
+reviewStatus interim;
+InChIKey    KVNWJGCJKBJLRM-UHFFFAOYSA-N;
+MW          237.211;      // g/mol [origin=calculated method=formula-sum]
+Tc          1051.35;      // K   [origin=predictive method=Tb/0.65]
+Pc          62.395;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3975;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          683.38;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      73166.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.4158011  2376.6055  -144.476);
+    Trange        (200.0  703.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1883.9458 -2.1341965 0.00085158013);
+    Trange        (200.0  683.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6535706  0.00137011  0);
+    Trange        (200.0  683.4);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (3.8123692 0.98872344 -0.00064217739 1.5269955e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -795674.0;      // J/mol ideal gas [network, indicative only]
+    s_298     585.881;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 121510.0; }
+}

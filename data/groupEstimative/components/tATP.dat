@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: TATP  (C9H18O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tATP;
+formula     C9H18O6;
+reviewStatus interim;
+InChIKey    ZTLXICJMNFREPA-UHFFFAOYSA-N;
+MW          222.237;      // g/mol [origin=calculated method=formula-sum]
+Tc          725.15;      // K   [origin=predictive method=Tb/0.65]
+Pc          54.946;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3658;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          471.35;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47042.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          370.15;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.5432909  1861.6427  -61.0766);
+    Trange        (370.1  491.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1413.8847 -1.2503715 0.00041889852);
+    Trange        (370.1  471.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5633453  0.00121404  0);
+    Trange        (370.1  471.3);
+}

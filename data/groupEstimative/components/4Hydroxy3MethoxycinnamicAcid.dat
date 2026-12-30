@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-hydroxy-3-methoxycinnamic acid  (C10H10O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Hydroxy3MethoxycinnamicAcid;
+formula     C10H10O4;
+reviewStatus interim;
+InChIKey    KSEBMYQBYZTDHS-UHFFFAOYSA-N;
+MW          194.186;      // g/mol [origin=calculated method=formula-sum]
+Tc          979.77;      // K   [origin=predictive method=Tb/0.65]
+Pc          88.592;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5141;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          636.85;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      74501.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          445.40;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7429478  2338.8702  -143.128);
+    Trange        (445.4  656.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1797.2631 -1.7564656 0.00059935119);
+    Trange        (445.4  636.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.460085  0.00123161  0);
+    Trange        (445.4  636.8);
+}

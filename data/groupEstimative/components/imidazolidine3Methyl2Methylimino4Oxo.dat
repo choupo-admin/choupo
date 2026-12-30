@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: imidazolidine, 3-methyl-2-methylimino-4-oxo-  (C5H9N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        imidazolidine3Methyl2Methylimino4Oxo;
+formula     C5H9N3O;
+reviewStatus interim;
+InChIKey    KUINWQCTJSBMBA-UHFFFAOYSA-N;
+MW          127.147;      // g/mol [origin=calculated method=formula-sum]
+Tc          836.21;      // K   [origin=predictive method=Tb/0.65]
+Pc          64.609;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4191;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          543.54;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56830.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6765889  2171.3437  -78.6695);
+    Trange        (200.0  563.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1504.5094 -1.3200932 0.00044987826);
+    Trange        (200.0  543.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.956137  0.00149403  0);
+    Trange        (200.0  543.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.844305;
+        B     1870.1038;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  543.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.3220678;
+        D     -0.00114621;
+        E     0;
+        Tmin  200.0;
+        Tmax  543.5;
+    }
+}

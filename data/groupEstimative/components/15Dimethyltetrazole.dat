@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,5-dimethyltetrazole  (C3H6N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        15Dimethyltetrazole;
+formula     C3H6N4;
+reviewStatus interim;
+InChIKey    HWHNFJYQDMSYAF-UHFFFAOYSA-N;
+MW          98.109;      // g/mol [origin=calculated method=formula-sum]
+Tc          787.00;      // K   [origin=predictive method=Tb/0.65]
+Pc          48.649;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3253;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          511.55;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49298.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          349.00;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4338943  1992.6693  -61.5493);
+    Trange        (349.0  531.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1451.1768 -1.489699 0.00055760319);
+    Trange        (349.0  511.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.806598  0.00159864  0);
+    Trange        (349.0  511.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.438477;
+        B     2374.4258;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  349.0;
+        Tmax  511.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.066236906;
+    B     0;
+    Tc    787.00;
+    n     1.14504;
+    Tmin  349.0;
+    Tmax  511.5;
+}

@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 4-dimethylamino-7,8-dihydro-6-methyl-7-oxo-8-(2-pyridyl)-  (C14H14N6O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine4Dimethylamino78Dihydro6Methyl7Oxo82Pyridyl;
+formula     C14H14N6O;
+reviewStatus interim;
+InChIKey    AKNXRATZFDFGDS-UHFFFAOYSA-N;
+MW          282.307;      // g/mol [origin=calculated method=formula-sum]
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.790422;
+        B     4792.8506;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}

@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetrafluoropropyne  (C3F4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tetrafluoropropyne;
+formula     C3F4;
+reviewStatus interim;
+InChIKey    JOZGZOAPSZHDKX-UHFFFAOYSA-N;
+MW          112.025;      // g/mol [origin=calculated method=formula-sum]
+Tc          315.80;      // K   [origin=predictive method=Tb/0.65]
+Pc          40.138;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2632;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          205.27;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      18537.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3135417  807.54981  -17.8072);
+    Trange        (200.0  230.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.4817082  0.00193668  0);
+    Trange        (200.0  230.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.180073;
+        B     728.54602;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  230.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-31.955191 0.60832232 -0.00067680995 2.7391946e-07);
+    Trange        (298.15  1000);
+}

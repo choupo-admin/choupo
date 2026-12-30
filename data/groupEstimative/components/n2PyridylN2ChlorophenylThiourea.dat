@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -2-pyridyl-N ′-(2-chlorophenyl) thiourea  (C12H10ClN3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n2PyridylN2ChlorophenylThiourea;
+formula     C12H10ClN3S;
+reviewStatus interim;
+InChIKey    ZRDDWFAJQXEXAI-UHFFFAOYSA-N;
+MW          263.743;      // g/mol [origin=calculated method=formula-sum]
+Tc          1106.11;      // K   [origin=predictive method=Tb/0.65]
+Pc          44.567;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2862;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          718.97;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69966.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          429.70;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1179641  2391.8934  -137.318);
+    Trange        (429.7  739.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1680.2582 -1.5351896 0.0004903737);
+    Trange        (429.7  719.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6399943  0.00127813  0);
+    Trange        (429.7  719.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.232224;
+        B     3749.8623;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  429.7;
+        Tmax  719.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.064501987;
+    B     0;
+    Tc    1106.11;
+    n     1.67644;
+    Tmin  429.7;
+    Tmax  719.0;
+}

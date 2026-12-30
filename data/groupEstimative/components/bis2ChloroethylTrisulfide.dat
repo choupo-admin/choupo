@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bis(2-chloroethyl) trisulfide  (C4H8Cl2S3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        bis2ChloroethylTrisulfide;
+formula     C4H8Cl2S3;
+reviewStatus interim;
+InChIKey    XHODIRQQNWHUGV-UHFFFAOYSA-N;
+MW          223.188;      // g/mol [origin=calculated method=formula-sum]
+Tc          900.97;      // K   [origin=predictive method=Tb/0.65]
+Pc          64.423;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4170;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          585.63;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61432.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          354.00;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6441223  2299.5227  -89.8724);
+    Trange        (354.0  605.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1768.5367 -1.4568161 0.00045055832);
+    Trange        (354.0  585.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3415064  0.00136384  0);
+    Trange        (354.0  585.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.3972;
+        B     2652.9524;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  354.0;
+        Tmax  585.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.064731095;
+    B     0;
+    Tc    900.97;
+    n     1.15114;
+    Tmin  354.0;
+    Tmax  585.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (62.904593 0.45918824 -0.00022791415 2.7147337e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -96964.0;      // J/mol ideal gas [network, indicative only]
+    s_298     512.685;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 78848.0; }
+}

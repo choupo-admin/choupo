@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,4'-Dithiodimorpholine  (C8H16N2O2S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        44Dithiodimorpholine;
+formula     C8H16N2O2S2;
+reviewStatus interim;
+InChIKey    HLBZWYXLQJQBKU-UHFFFAOYSA-N;
+MW          236.348;      // g/mol [origin=calculated method=formula-sum]
+Tc          928.45;      // K   [origin=predictive method=Tb/0.65]
+Pc          44.470;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2918;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          603.50;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57367.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2636465  2203.5879  -85.9699);
+    Trange        (400.0  623.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1501.0576 -1.0937612 0.00030294766);
+    Trange        (400.0  603.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.538727  0.0014948  0);
+    Trange        (400.0  603.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.390737;
+        B     3634.2502;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  400.0;
+        Tmax  603.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.059303783;
+    B     0;
+    Tc    928.45;
+    n     1.15883;
+    Tmin  400.0;
+    Tmax  603.5;
+}

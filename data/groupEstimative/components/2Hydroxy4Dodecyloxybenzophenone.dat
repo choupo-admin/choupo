@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-hydroxy-4-dodecyloxybenzophenone  (C25H34O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Hydroxy4Dodecyloxybenzophenone;
+formula     C25H34O3;
+reviewStatus interim;
+InChIKey    ARVUDIQYNJVQIW-UHFFFAOYSA-N;
+MW          382.544;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1311.5741 -1.0755101 0.00033685974);
+    Trange        (320.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.3644676  0.00073599  0);
+    Trange        (320.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.61022;
+        B     4320.9702;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.071028898;
+    B     0;
+    Tc    1153.85;
+    n     2.43232;
+    Tmin  320.0;
+    Tmax  550.0;
+}

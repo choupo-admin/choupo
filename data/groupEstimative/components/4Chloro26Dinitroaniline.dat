@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-chloro-2,6-dinitroaniline  (C6H4ClN3O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Chloro26Dinitroaniline;
+formula     C6H4ClN3O4;
+reviewStatus interim;
+InChIKey    CLMQUEQFVUMDPC-UHFFFAOYSA-N;
+MW          217.565;      // g/mol [origin=calculated method=formula-sum]
+Tc          1074.46;      // K   [origin=predictive method=Tb/0.65]
+Pc          20.054;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0267;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          698.40;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50765.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: boiling point within 25 K for half of the compounds
+    coefficients  (3.5496707  2310.3088  -46.4983);
+    Trange        (430.0  718.4);
+}

@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Aspidospermine  (C22H30N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        aspidospermine;
+formula     C22H30N2O2;
+reviewStatus interim;
+InChIKey    ARQOGCYMPUOVHK-ZHHKINOHSA-N;
+MW          354.494;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.2533579  0.00055996  0);
+    Trange        (490.0  550.0);
+}

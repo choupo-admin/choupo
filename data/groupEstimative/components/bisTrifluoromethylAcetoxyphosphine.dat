@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bis(trifluoromethyl)acetoxyphosphine  (C4H3F6O2P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        bisTrifluoromethylAcetoxyphosphine;
+formula     C4H3F6O2P;
+reviewStatus interim;
+InChIKey    OERAFCNSSJFLPI-UHFFFAOYSA-N;
+MW          228.028;      // g/mol [origin=calculated method=formula-sum]
+Tc          573.64;      // K   [origin=predictive method=Tb/0.65]
+Pc          42.119;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2717;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          372.86;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35144.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1630265  1308.9444  -58.0107);
+    Trange        (200.0  392.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2538.9381 -4.3276096 0.0026239644);
+    Trange        (200.0  372.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1424625  0.00153883  0);
+    Trange        (200.0  372.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.309693;
+        B     1220.6759;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  372.9;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (28.407593 0.55071905 -0.00045897822 1.4438999e-07);
+    Trange        (298.15  1000);
+}

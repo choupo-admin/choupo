@@ -1,31 +1,60 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: citramalic acid  (C5H8O5, CAS 597-44-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-methyl-2-hydroxysuccinic acid  (C5H8O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        citramalicAcid;
 formula     C5H8O5;
+reviewStatus interim;
 CAS         597-44-4;
 InChIKey    XFTRTWQBIOMVPK-UHFFFAOYSA-N;
 MW          148.114;      // g/mol [origin=calculated method=formula-sum]
-Tc          898.35;      // K   [origin=predictive method=joback]
-Pc          50.371;      // bar [origin=predictive method=joback]
-omega       1.5550;      // -   [origin=predictive method=lee-kesler]
-Tb          693.97;      // K   [origin=predictive method=joback]
-HvapTb      76435.0;      // J/mol [origin=predictive method=joback]
+Tc          935.97;      // K   [origin=predictive method=Tb/0.65]
+Pc          135.260;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.6530;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          608.38;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      78846.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          379.00;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.1039407  2335.9229  -150.197);
+    Trange        (379.0  628.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1822.5274 -1.7075896 0.00057693104);
+    Trange        (379.0  608.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2751712  0.00108154  0);
+    Trange        (379.0  608.4);
+}
+surfaceTension   // network, screening only
+{
+    A     0.060255632;
+    B     0;
+    Tc    935.97;
+    n     0.891706;
+    Tmin  379.0;
+    Tmax  608.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-11.639 0.74022 -0.0005956 1.86e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (38.029925 0.47301313 -0.00022721959 2.2206005e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1008050.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     469.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-830580.0
 }
 groups
 {
@@ -33,9 +62,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group C; count 1; } { group OH; count 1; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-methyl-2-oxidanyl-butanedioic acid" "citramalate" "2-hydroxy-2-methylbutanedioic acid" "2-hydroxy-2-methylbutandis" "2-hydroxy-2-methylsuccinic acid" "2-hydroxy-2-methyl-butanedioic acid" "alpha-methylmalate" "malic acid, 2-methyl-" "(-)-citramalic acid" "dl-citramalate" "(b)-citramalate" "dl-citramalic acid" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -1008050.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     469.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-830580.0
-}

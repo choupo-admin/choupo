@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetrazole, 5-guanidino-  (C2H5N7)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tetrazole5Guanidino;
+formula     C2H5N7;
+reviewStatus interim;
+InChIKey    IPZQGRLGQRWVRV-UHFFFAOYSA-N;
+MW          127.111;      // g/mol [origin=calculated method=formula-sum]

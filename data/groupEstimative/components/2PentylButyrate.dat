@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-pentyl butyrate  (C9H18O2, CAS 60415-61-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-methylbutyl butanoate  (C9H18O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2PentylButyrate;
 formula     C9H18O2;
+reviewStatus interim;
 CAS         60415-61-4;
 InChIKey    DJOCFLQKCMWABC-UHFFFAOYSA-N;
 MW          158.241;      // g/mol [origin=calculated method=formula-sum]
-Tc          637.50;      // K   [origin=predictive method=joback]
-Pc          23.360;      // bar [origin=predictive method=joback]
-omega       0.5648;      // -   [origin=predictive method=lee-kesler]
-Tb          463.30;      // K   [origin=predictive method=joback]
-HvapTb      42647.0;      // J/mol [origin=predictive method=joback]
+Tc          683.19;      // K   [origin=predictive method=Tb/0.65]
+Pc          44.121;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2854;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          444.07;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      42698.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1658399  1530.2474  -76.2357);
+    Trange        (220.0  464.1);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1181.3159 -1.2487392 0.00050563723);
+    Trange        (220.0  444.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3087011  0.00146154  0);
+    Trange        (220.0  444.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.411594;
+        B     1349.1783;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  220.0;
+        Tmax  444.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4832472;
+        D     -0.00190329;
+        E     0;
+        Tmin  220.0;
+        Tmax  444.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.061951837;
+    B     0;
+    Tc    683.19;
+    n     1.58934;
+    Tmin  220.0;
+    Tmax  444.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (18.434 0.80996 -0.0003744 3.83e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-19.737799 0.9807663 -0.00058969948 1.3793355e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -555457.5;      // J/mol ideal gas [network, indicative only]
+    s_298     550.096;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 52806.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 3; } { group CH2; count 4; } { group CH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "pentan-2-yl butanoate" "butanoic acid, 1-methylbutyl ester" "butyric acid, sec-pentyl ester" "2-pentyl butanoate" "1-methylbutyl butanoate" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -551650.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     548.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-287910.0
-}

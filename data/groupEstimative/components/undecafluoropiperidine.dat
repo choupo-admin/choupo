@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: undecafluoropiperidine  (C5F11N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        undecafluoropiperidine;
+formula     C5F11N;
+reviewStatus interim;
+InChIKey    VCEAGMYKGZNUFL-UHFFFAOYSA-N;
+MW          283.040;      // g/mol [origin=calculated method=formula-sum]
+Tc          495.62;      // K   [origin=predictive method=Tb/0.65]
+Pc          39.150;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2447;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          322.15;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      29992.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          274.10;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.034408  1075.196  -55.2683);
+    Trange        (274.1  342.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (3202.5143 -5.8980867 0.0037588438);
+    Trange        (274.1  322.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0909208  0.00185736  0);
+    Trange        (274.1  322.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.532192;
+        B     1420.6201;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  274.1;
+        Tmax  322.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8144772;
+        D     -0.00304499;
+        E     0;
+        Tmin  274.1;
+        Tmax  322.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.14108032;
+    B     0;
+    Tc    495.62;
+    n     2.45977;
+    Tmin  274.1;
+    Tmax  322.2;
+}

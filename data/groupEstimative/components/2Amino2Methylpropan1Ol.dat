@@ -1,0 +1,78 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-amino-2-methylpropan-1-ol  (C4H11NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Amino2Methylpropan1Ol;
+formula     C4H11NO;
+reviewStatus interim;
+InChIKey    CBTVGIZVANVGBH-UHFFFAOYSA-N;
+MW          89.138;      // g/mol [origin=calculated method=formula-sum]
+Tc          672.20;      // K   [origin=predictive method=Tb/0.65]
+Pc          96.511;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5496;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          436.93;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51096.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          297.20;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.9732259  1765.0885  -81.6045);
+    Trange        (297.2  456.9);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1221.5091 -1.0841447 0.00037443608);
+    Trange        (297.2  436.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.2482662  0.005016404  -3.4396e-06);
+    Trange        (297.2  436.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -22.285183;
+        B     6018.9836;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  297.2;
+        Tmax  436.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4221154;
+        D     -0.00097163;
+        E     0;
+        Tmin  297.2;
+        Tmax  436.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.052706018;
+    B     0;
+    Tc    672.20;
+    n     0.764375;
+    Tmin  297.2;
+    Tmax  436.9;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -273616.5;      // J/mol ideal gas [network, indicative only]
+    s_298     386.584;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 62200.0; }
+}

@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(4ʹ-Methyl-1-piperizinyl)-3,5-bis(dimethylamino)-s-triazine  (C12H23N7)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        14Methyl1Piperizinyl35BisDimethylaminoSTriazine;
+formula     C12H23N7;
+reviewStatus interim;
+InChIKey    RQYIUYSHIJUIPT-UHFFFAOYSA-N;
+MW          265.365;      // g/mol [origin=calculated method=formula-sum]
+Tc          1121.69;      // K   [origin=predictive method=Tb/0.65]
+Pc          19.540;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0125;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          729.10;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53840.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.3771633  2148.5337  -91.8221);
+    Trange        (200.0  749.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7730424  0.00133868  0);
+    Trange        (200.0  729.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.263159;
+        B     3842.7095;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  729.1;
+    }
+}

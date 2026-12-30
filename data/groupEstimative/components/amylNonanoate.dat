@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: amyl nonanoate  (C14H28O2, CAS 61531-45-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Pentyl nonanoate  (C14H28O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        amylNonanoate;
 formula     C14H28O2;
+reviewStatus interim;
 CAS         61531-45-1;
 InChIKey    DZOQJRHASSOUOU-UHFFFAOYSA-N;
 MW          228.376;      // g/mol [origin=calculated method=formula-sum]
-Tc          743.60;      // K   [origin=predictive method=joback]
-Pc          15.295;      // bar [origin=predictive method=joback]
-omega       0.8078;      // -   [origin=predictive method=lee-kesler]
-Tb          578.14;      // K   [origin=predictive method=joback]
-HvapTb      54165.0;      // J/mol [origin=predictive method=joback]
+Tc          849.39;      // K   [origin=predictive method=Tb/0.65]
+Pc          50.881;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3311;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          552.10;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55637.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2586773  1897.1565  -106.022);
+    Trange        (250.0  572.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1127.9556 -1.0061146 0.0003423114);
+    Trange        (250.0  552.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7574401  0.00123795  0);
+    Trange        (250.0  552.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.871284;
+        B     1796.8922;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  552.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.514005;
+        D     -0.0014409;
+        E     0;
+        Tmin  250.0;
+        Tmax  552.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.052898319;
+    B     0;
+    Tc    849.39;
+    n     1.55848;
+    Tmin  250.0;
+    Tmax  552.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (15.571 1.27904 -0.0006432 9.83e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-40.46943 1.515643 -0.00091412542 2.1567647e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -642627.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     758.008;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 77305.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 11; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "pentyl nonanoate" "nonanoic acid, pentyl ester" "amyl pelargonate" "pentylnonanoate" "pentyl nonan-1-oate" "nonanoic acid, pentylester" "nonanoic acid pentyl ester" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -649570.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     752.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-243370.0
-}

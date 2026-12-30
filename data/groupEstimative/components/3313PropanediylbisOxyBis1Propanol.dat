@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,3’-[1,3-propanediylbis(oxy)]bis-1-propanol  (C9H20O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3313PropanediylbisOxyBis1Propanol;
+formula     C9H20O4;
+reviewStatus interim;
+InChIKey    SZXVPIADNSVGTK-UHFFFAOYSA-N;
+MW          192.255;      // g/mol [origin=calculated method=formula-sum]
+Tc          913.09;      // K   [origin=predictive method=Tb/0.65]
+Pc          67.539;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4257;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          593.51;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64478.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          263.10;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.53011  2140.9636  -120.305);
+    Trange        (263.1  613.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1311.2418 -0.98519028 0.00028844279);
+    Trange        (263.1  593.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5645721  0.00171026  0);
+    Trange        (263.1  593.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.785587;
+        B     3870.7495;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  263.1;
+        Tmax  593.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.06546877;
+    B     0;
+    Tc    913.09;
+    n     1.23816;
+    Tmin  263.1;
+    Tmax  593.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (7.7773955 1.0075396 -0.00053270874 9.2778584e-08);
+    Trange        (298.15  1000);
+}

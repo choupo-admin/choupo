@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: carbazole, 1,2,3,4,4a,9a-hexahydro-8-methoxy-  (C13H17NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        carbazole12344a9aHexahydro8Methoxy;
+formula     C13H17NO;
+reviewStatus interim;
+InChIKey    NJBFZAATFFVYFQ-UHFFFAOYSA-N;
+MW          203.285;      // g/mol [origin=calculated method=formula-sum]
+Tc          942.51;      // K   [origin=predictive method=Tb/0.65]
+Pc          45.299;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2958;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          612.63;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59018.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2276821  2170.1364  -98.6191);
+    Trange        (200.0  632.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1374.8853 -1.0232482 0.00030006821);
+    Trange        (200.0  612.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4577107  0.00128015  0);
+    Trange        (200.0  612.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.044802;
+        B     3453.3721;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  612.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.061110071;
+    B     0;
+    Tc    942.51;
+    n     1.22501;
+    Tmin  200.0;
+    Tmax  612.6;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -106675.0;      // J/mol ideal gas [network, indicative only]
+    s_298     555.831;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 91847.0; }
+}

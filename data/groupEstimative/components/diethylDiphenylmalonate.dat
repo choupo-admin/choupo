@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Diethyl diphenylmalonate  (C19H20O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diethylDiphenylmalonate;
+formula     C19H20O4;
+reviewStatus interim;
+InChIKey    ZHOJJKNZPQSYQP-UHFFFAOYSA-N;
+MW          312.365;      // g/mol [origin=calculated method=formula-sum]
+Tc          986.89;      // K   [origin=predictive method=Tb/0.65]
+Pc          50.521;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3320;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          641.48;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63797.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3251643  2303.942  -108.092);
+    Trange        (340.0  661.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1415.4444 -1.1063733 0.00032517955);
+    Trange        (340.0  641.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8560507  0.00125212  0);
+    Trange        (340.0  641.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.176491;
+        B     3105.2163;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  641.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.0420524;
+        D     0.00014897;
+        E     0;
+        Tmin  340.0;
+        Tmax  641.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.052924191;
+    B     0;
+    Tc    986.89;
+    n     1.19188;
+    Tmin  340.0;
+    Tmax  641.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-56.229418 1.6509266 -0.0011663954 3.3023972e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -565272.5;      // J/mol ideal gas [network, indicative only]
+    s_298     764.540;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 99843.0; }
+}

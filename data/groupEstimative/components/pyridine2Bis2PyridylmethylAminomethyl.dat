@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 2-[bis(2-pyridylmethyl)]aminomethyl-  (C18H18N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine2Bis2PyridylmethylAminomethyl;
+formula     C18H18N4;
+reviewStatus interim;
+InChIKey    VGUWFGWZSVLROP-UHFFFAOYSA-N;
+MW          290.370;      // g/mol [origin=calculated method=formula-sum]
+Tc          1141.55;      // K   [origin=predictive method=Tb/0.65]
+Pc          39.413;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2445;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          742.00;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69853.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9852125  2389.6409  -141.516);
+    Trange        (200.0  762.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1478.429 -1.3898574 0.00047401573);
+    Trange        (200.0  742.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.9432255  0.00103181  0);
+    Trange        (200.0  742.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.366869;
+        B     4017.0884;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  742.0;
+    }
+}

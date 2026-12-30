@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinoline, 4-mercapto-  (C9H7NS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinoline4Mercapto;
+formula     C9H7NS;
+reviewStatus interim;
+InChIKey    ROYCCMJSURLMLI-UHFFFAOYSA-N;
+MW          161.222;      // g/mol [origin=calculated method=formula-sum]
+Tc          1033.66;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.811;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2663;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          671.88;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63871.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0878019  2254.6882  -119.542);
+    Trange        (200.0  691.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1668.4693 -1.5620208 0.00054100215);
+    Trange        (200.0  671.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.118828  0.00147695  0);
+    Trange        (200.0  671.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.703562;
+        B     3138.2676;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  671.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.076941978;
+    B     0;
+    Tc    1033.66;
+    n     1.3411;
+    Tmin  200.0;
+    Tmax  671.9;
+}

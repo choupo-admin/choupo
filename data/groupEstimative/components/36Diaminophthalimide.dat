@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,6-diaminophthalimide  (C8H7N3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        36Diaminophthalimide;
+formula     C8H7N3O2;
+reviewStatus interim;
+InChIKey    GNDGADUBGMTBEC-UHFFFAOYSA-N;
+MW          177.163;      // g/mol [origin=calculated method=formula-sum]

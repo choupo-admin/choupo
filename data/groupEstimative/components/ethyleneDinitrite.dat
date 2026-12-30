@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethylene dinitrite  (C2H4N2O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethyleneDinitrite;
+formula     C2H4N2O4;
+reviewStatus interim;
+InChIKey    FAFQZAMHELSOOA-UHFFFAOYSA-N;
+MW          120.064;      // g/mol [origin=calculated method=formula-sum]
+Tc          576.92;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.643;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2713;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          375.00;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      34781.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.237366  1386.0513  -47.456);
+    Trange        (320.0  395.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1779.657 -2.0244732 0.0008612667);
+    Trange        (320.0  375.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2168381  0.00049628  0);
+    Trange        (320.0  375.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.173874;
+        B     1401.0806;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  375.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.05270213;
+    B     0;
+    Tc    576.92;
+    n     0.5383;
+    Tmin  320.0;
+    Tmax  375.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (56.061335 0.21575298 -2.2052031e-05 -5.2891159e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -111520.0;      // J/mol ideal gas [network, indicative only]
+    s_298     405.078;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 50233.0; }
+}

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: .alpha.-methyl mannopyranoside  (C7H14O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        alphaMethylMannopyranoside;
+formula     C7H14O6;
+reviewStatus interim;
+InChIKey    HOVAGTYPODGVJG-VEIUFWFVSA-N;
+MW          194.183;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  6.0284341  0.00045753  0);
+    Trange        (440.0  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (45.468361 0.7567138 -0.00034416156 2.7547937e-08);
+    Trange        (298.15  1000);
+}

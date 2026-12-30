@@ -1,31 +1,65 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-chlorobenzoic acid  (C7H5ClO2, CAS 74-11-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 4-chlorobenzoic acid  (C7H5ClO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4ChlorobenzoicAcid;
 formula     C7H5ClO2;
+reviewStatus interim;
 CAS         74-11-3;
 InChIKey    XRHGYUZYPHTUJZ-UHFFFAOYSA-N;
 MW          156.565;      // g/mol [origin=calculated method=formula-sum]
-Tc          812.49;      // K   [origin=predictive method=joback]
-Pc          43.169;      // bar [origin=predictive method=joback]
-omega       0.6884;      // -   [origin=predictive method=lee-kesler]
-Tb          574.36;      // K   [origin=predictive method=joback]
-HvapTb      55663.0;      // J/mol [origin=predictive method=joback]
+Tc          880.78;      // K   [origin=predictive method=Tb/0.65]
+Pc          86.168;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5111;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          572.51;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65275.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          512.77;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8507075  2256.5536  -106.756);
+    Trange        (512.8  592.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1734.3709 -1.4204521 0.00042379781);
+    Trange        (512.8  572.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8245842  0.00188309  0);
+    Trange        (512.8  572.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.98611;
+        B     2322.7776;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  512.8;
+        Tmax  572.5;
+    }
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-5.59 0.588 -0.00041416 1.097e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-8.8296525 0.64452754 -0.0005074723 1.6011867e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -341000.0;      // J/mol ideal gas [measured]
+    s_298     377.524;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 83194.0; }
 }
 groups
 {
@@ -33,9 +67,3 @@ groups
     joback ( { group dCH_ring; count 4; } { group dC_ring; count 2; } { group Cl; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-chloranylbenzoic acid" "p-chlorobenzoic acid" "benzoic acid, 4-chloro-" "p-chlorbenzoic acid" "benzoic acid, p-chloro-" "chlorodracylic acid" "p-carboxychlorobenzene" "4-chloro-benzoic acid" "para-chlorobenzoic acid" "pcba" "mycosid" "acido p-clorobenzoico" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -328760.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     402.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-245000.0
-}

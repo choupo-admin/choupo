@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: pentaethylbenzene  (C16H26, CAS 605-01-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: pentaethylbenzene  (C16H26)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        pentaethylbenzene;
 formula     C16H26;
+reviewStatus interim;
 CAS         605-01-6;
 InChIKey    JREJWHNDQOGSQT-UHFFFAOYSA-N;
 MW          218.384;      // g/mol [origin=calculated method=formula-sum]
-Tc          805.36;      // K   [origin=predictive method=joback]
-Pc          16.220;      // bar [origin=predictive method=joback]
-omega       0.6645;      // -   [origin=predictive method=lee-kesler]
-Tb          612.28;      // K   [origin=predictive method=joback]
-HvapTb      56134.0;      // J/mol [origin=predictive method=joback]
+Tc          820.50;      // K   [origin=predictive method=Tb/0.65]
+Pc          49.359;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3251;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          533.33;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52536.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3234067  1932.3301  -85.7895);
+    Trange        (260.0  553.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1122.7542 -0.90184188 0.00028290516);
+    Trange        (260.0  533.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6445409  0.00152484  0);
+    Trange        (260.0  533.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.773695;
+        B     2633.1416;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  533.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7231404;
+        D     -0.00083263;
+        E     0;
+        Tmin  260.0;
+        Tmax  533.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.045775449;
+    B     0;
+    Tc    820.50;
+    n     1.13496;
+    Tmin  260.0;
+    Tmax  533.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (11.635 1.207 -0.00060964 1.051e-07);
-    Trange        (200 1000);
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (-84.484216 1.7442652 -0.0011761063 3.2749059e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    dHf_298   -175180.0;      // J/mol ideal gas [measured]
+    s_298     647.890;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 76879.0; }
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH3; count 5; } { group CH2; count 5; } { group dCH_ring; count 1; } { group dC_ring; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2,3,4,5-pentaethylbenzene" "benzene, pentaethyl-" "benzene, 1,2,3,4,5-pentaethyl-" "benzene,1,2,3,4,5-pentaethyl-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -182920.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     648.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=157730.0
-}

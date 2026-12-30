@@ -1,0 +1,59 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,5-di-n-nonyloxy-1,4-benzoquinone  (C24H40O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        25DiNNonyloxy14Benzoquinone;
+formula     C24H40O4;
+reviewStatus interim;
+InChIKey    MZMKPFCEQKUMBX-UHFFFAOYSA-N;
+MW          392.580;      // g/mol [origin=calculated method=formula-sum]
+Tm          402.70;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1226.9332 -0.94475189 0.00027639002);
+    Trange        (402.7  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.3374873  0.00101144  0);
+    Trange        (402.7  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.110395;
+        B     3585.9941;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  402.7;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.7135672;
+        D     -0.00052059;
+        E     0;
+        Tmin  402.7;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.062821298;
+    B     0;
+    Tc    1153.85;
+    n     2.29792;
+    Tmin  402.7;
+    Tmax  550.0;
+}

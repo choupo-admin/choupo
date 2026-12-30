@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 5-amino-4-mercapto-2-methyl-6-methylamino-  (C6H10N4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine5Amino4Mercapto2Methyl6Methylamino;
+formula     C6H10N4S;
+reviewStatus interim;
+InChIKey    NFUYTOPSABJGGI-UHFFFAOYSA-N;
+MW          170.234;      // g/mol [origin=calculated method=formula-sum]
+Tc          1043.50;      // K   [origin=predictive method=Tb/0.65]
+Pc          27.341;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1260;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          678.28;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56106.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7239961  2170.3911  -94.568);
+    Trange        (200.0  698.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4048949  0.00144104  0);
+    Trange        (200.0  678.3);
+}

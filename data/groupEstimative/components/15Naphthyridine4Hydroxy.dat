@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,5-Naphthyridine, 4-hydroxy-  (C8H6N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        15Naphthyridine4Hydroxy;
+formula     C8H6N2O;
+reviewStatus interim;
+InChIKey    NSPLFNGUPLZYHV-UHFFFAOYSA-N;
+MW          146.149;      // g/mol [origin=calculated method=formula-sum]
+Tc          984.96;      // K   [origin=predictive method=Tb/0.65]
+Pc          50.345;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3298;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          640.22;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63828.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2991492  2266.2485  -112.384);
+    Trange        (200.0  660.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0441586  0.00157869  0);
+    Trange        (200.0  640.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.70783;
+        B     3077.4595;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  640.2;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-28.940366 0.67760531 -0.00051379935 1.5174279e-07);
+    Trange        (298.15  1000);
+}

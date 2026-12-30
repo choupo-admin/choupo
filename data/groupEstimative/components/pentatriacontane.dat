@@ -1,31 +1,75 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: pentatriacontane  (C35H72, CAS 630-07-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: pentatriacontane  (C35H72)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        pentatriacontane;
 formula     C35H72;
+reviewStatus interim;
 CAS         630-07-9;
 InChIKey    VHQQPFLOGSTQPC-UHFFFAOYSA-N;
 MW          492.961;      // g/mol [origin=calculated method=formula-sum]
-Tc          1269.37;      // K   [origin=predictive method=joback]
-Pc          4.771;      // bar [origin=predictive method=joback]
-omega       0.0660;      // -   [origin=predictive method=lee-kesler]
-Tb          1000.40;      // K   [origin=predictive method=joback]
-HvapTb      93504.0;      // J/mol [origin=predictive method=joback]
-
-vaporPressure
+Tm          347.52;      // K   [origin=measured]
+liquidDensity
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         polynomial;   // network, screening only
+    coefficients  (1070.7211 -0.97256632 0.00032796304);
+    Trange        (347.5  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.6539036  0.00117316  0);
+    Trange        (347.5  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.969061;
+        B     2442.0254;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  347.5;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4117612;
+        D     -0.00131364;
+        E     0;
+        Tmin  347.5;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.081359697;
+    B     0;
+    Tc    1153.85;
+    n     3.30618;
+    Tmin  347.5;
+    Tmax  550.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-28.927 3.32884 -0.0018802 4.053e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-149.71741 3.8617037 -0.0023597645 5.7539403e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -762370.5;      // J/mol ideal gas [network, indicative only]
+    s_298     1518.534;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 178000.0; }
 }
 groups
 {
@@ -33,9 +77,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 33; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-pentatriacontane" "pentatriacontane (8CI)(9CI)" "pentatriacontane (8CI)" "pentatriacontane, analytical standard" "N-c-35" "NSC125400" "HY-W343304" "AS-87643" "CS-0454353" "NS00010793" "P0062" "Q151158" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -765730.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1519.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=243820.0
-}

@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N-dimethyl-N ′-[3-(trifluoromethyl)-phenyl]urea  (C10H11F3N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nNDimethylN3TrifluoromethylPhenylUrea;
+formula     C10H11F3N2O;
+reviewStatus interim;
+InChIKey    RZILCCPWPBTYDO-UHFFFAOYSA-N;
+MW          232.205;      // g/mol [origin=calculated method=formula-sum]
+Tc          925.14;      // K   [origin=predictive method=Tb/0.65]
+Pc          82.938;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4923;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          601.34;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69192.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          434.12;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6845339  2190.3142  -133.206);
+    Trange        (434.1  621.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1640.9035 -1.4211228 0.00044727819);
+    Trange        (434.1  601.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4480651  0.00160886  0);
+    Trange        (434.1  601.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.180489;
+        B     3584.9529;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  434.1;
+        Tmax  601.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.05350602;
+    B     0;
+    Tc    925.14;
+    n     1.08344;
+    Tmin  434.1;
+    Tmax  601.3;
+}

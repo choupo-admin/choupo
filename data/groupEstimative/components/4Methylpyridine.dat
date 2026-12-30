@@ -1,25 +1,67 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-methylpyridine  (C6H7N, CAS 108-89-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 4-methylpyridine  (C6H7N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4Methylpyridine;
 formula     C6H7N;
+reviewStatus interim;
 CAS         108-89-4;
 InChIKey    FKNQCJSGGFJEIZ-UHFFFAOYSA-N;
 MW          93.129;      // g/mol [origin=calculated method=formula-sum]
-Tc          645.51;      // K   [origin=predictive method=joback]
-Pc          46.785;      // bar [origin=predictive method=joback]
-omega       0.2906;      // -   [origin=predictive method=lee-kesler]
-Tb          417.26;      // K   [origin=predictive method=joback]
-HvapTb      37436.0;      // J/mol [origin=predictive method=joback]
+Tc          645.80;      // K   [origin=measured]
+Pc          42.969;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2605;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          417.48;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      38794.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2116684  1521.5057  -55.7281);
+    Trange        (280.0  437.5);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1242.3182 -1.0938309 0.00037906581);
+    Trange        (280.0  417.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.3358643  0.0024421  0);
+    Trange        (280.0  417.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -11.587156;
+        B     1357.2561;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  417.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.066099854;
+    B     0;
+    Tc    645.80;
+    n     1.10704;
+    Tmin  280.0;
+    Tmax  417.5;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   103178.0;      // J/mol ideal gas [measured]
+    s_298     337.560;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 44800.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-picoline" "pyridine, 4-methyl-" "p-picoline" "p-methylpyridine" "gamma-picoline" "4-methyl-pyridine" "gamma-methylpyridine" "4-pyridylmethyl" ".gamma.-picoline" "4-mepy" ".gamma.-methylpyridine" "4-picoline (8ci)" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   102150.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     295.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=189100.0
-}

@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1-dihydroperfluoropropyl methyl ether  (C4H5F5O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        11DihydroperfluoropropylMethylEther;
+formula     C4H5F5O;
+reviewStatus interim;
+InChIKey    ZYAMKYAPIQPWQR-UHFFFAOYSA-N;
+MW          164.073;      // g/mol [origin=calculated method=formula-sum]
+Tc          494.19;      // K   [origin=predictive method=Tb/0.65]
+Pc          42.821;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2780;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          321.23;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      30331.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1987859  1145.0863  -48.1348);
+    Trange        (200.0  341.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (2457.398 -5.2519766 0.00386589);
+    Trange        (200.0  321.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8202162  0.0019511  0);
+    Trange        (200.0  321.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.274562;
+        B     1027.5831;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  321.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.24755395;
+    B     0;
+    Tc    494.19;
+    n     3.15403;
+    Tmin  200.0;
+    Tmax  321.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-6.1503885 0.69926245 -0.00059545029 2.011767e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1272119.0;      // J/mol ideal gas [network, indicative only]
+    s_298     436.042;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 31600.0; }
+}

@@ -1,31 +1,61 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: neopentyl glycol  (C5H12O2, CAS 126-30-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,2-dimethyl-1,3-propanediol  (C5H12O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        neopentylGlycol;
 formula     C5H12O2;
+reviewStatus interim;
 CAS         126-30-7;
 InChIKey    SLCVBVWXLSEKPL-UHFFFAOYSA-N;
 MW          104.149;      // g/mol [origin=calculated method=formula-sum]
-Tc          661.61;      // K   [origin=predictive method=joback]
-Pc          44.742;      // bar [origin=predictive method=joback]
-omega       1.1405;      // -   [origin=predictive method=lee-kesler]
-Tb          495.13;      // K   [origin=predictive method=joback]
-HvapTb      58786.0;      // J/mol [origin=predictive method=joback]
+Tc          687.00;      // K   [origin=measured]
+Pc          53.466;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.6976;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          478.96;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56182.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          401.80;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.8872569  1862.7658  -97.3645);
+    Trange        (401.8  499.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1321.0724 -1.1026808 0.00034959556);
+    Trange        (401.8  479.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.0022925  0.00441084  0);
+    Trange        (401.8  479.0);
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.046706475;
+    B     0;
+    Tc    687.00;
+    n     0.585574;
+    Tmin  401.8;
+    Tmax  479.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-15.548 0.67264 -0.0004808 1.398e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-0.81571156 0.60236358 -0.00033576982 6.8471488e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -470819.5;      // J/mol ideal gas [network, indicative only]
+    s_298     411.831;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 78340.0; }
 }
 groups
 {
@@ -33,9 +63,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group C; count 1; } { group OH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2-dimethylpropane-1,3-diol" "2,2-dimethyl-1,3-propanediol" "dimethylolpropane" "1,3-propanediol, 2,2-dimethyl-" "neopentanediol" "neopentylene glycol" "hydroxypivalyl alcohol" "neopentylglycol" "neol" "dimethyltrimethylene glycol" "2,2-dimethyltrimethylene glycol" "2,2-dimethyl-1,3 propanediol" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -459740.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     413.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-279580.0
-}

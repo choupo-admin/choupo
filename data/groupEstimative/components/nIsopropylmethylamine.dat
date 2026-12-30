@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: n-isopropylmethylamine  (C4H11N, CAS 4747-21-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: N -methyl isopropyl amine  (C4H11N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nIsopropylmethylamine;
 formula     C4H11N;
+reviewStatus interim;
 CAS         4747-21-1;
 InChIKey    XHFGWHUWQXTGAT-UHFFFAOYSA-N;
 MW          73.139;      // g/mol [origin=calculated method=formula-sum]
-Tc          515.40;      // K   [origin=predictive method=joback]
-Pc          40.007;      // bar [origin=predictive method=joback]
-omega       0.3255;      // -   [origin=predictive method=lee-kesler]
-Tb          340.85;      // K   [origin=predictive method=joback]
-HvapTb      30546.0;      // J/mol [origin=predictive method=joback]
+Tc          498.66;      // K   [origin=predictive method=Tb/0.65]
+Pc          42.402;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2708;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          324.13;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      30955.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.098053  1088.1709  -58.2249);
+    Trange        (200.0  344.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1126.2703 -1.6641071 0.00092310416);
+    Trange        (200.0  324.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.6955115  0.001796  0);
+    Trange        (200.0  324.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.170259;
+        B     929.55994;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  324.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.439907;
+        D     -0.002051;
+        E     0;
+        Tmin  200.0;
+        Tmax  324.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.075516741;
+    B     0;
+    Tc    498.66;
+    n     1.4975;
+    Tmin  200.0;
+    Tmax  324.1;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +75,15 @@ idealGasHeatCapacity
     coefficients  (-3.64 0.46596 -0.0002456 4.64e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 2; } { group CH; count 1; } { group CH3NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 3; } { group CH; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "n-methylpropan-2-amine" "n-methylisopropylamine" "2-propanamine, n-methyl-" "2-methylaminopropane" "methylisopropylamine" "n-methylisopropyylamine" "ethylamine, n,1-dimethyl-" "ethylamine,1-dimethyl-" "agn-pc-0d5wdx" "methyl(propan-2-yl)amine" "2-propanamine, n-methyl- (9ci)" "ethylamine, n,1-dimethyl- (8ci)" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -77700.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     342.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=69750.0
 }
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH; count 1; } { group CH3NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-methylpropan-2-amine" "n-methylisopropylamine" "2-propanamine, n-methyl-" "2-methylaminopropane" "methylisopropylamine" "n-methylisopropyylamine" "ethylamine, n,1-dimethyl-" "ethylamine,1-dimethyl-" "agn-pc-0d5wdx" "methyl(propan-2-yl)amine" "2-propanamine, n-methyl- (9ci)" "ethylamine, n,1-dimethyl- (8ci)" );

@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: urea, isobutyl-  (C5H12N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ureaIsobutyl;
+formula     C5H12N2O;
+reviewStatus interim;
+InChIKey    MQBITTBZTXUIPN-UHFFFAOYSA-N;
+MW          116.164;      // g/mol [origin=calculated method=formula-sum]
+Tc          902.25;      // K   [origin=predictive method=Tb/0.65]
+Pc          110.806;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5925;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          586.46;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71489.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.0357682  2330.3873  -123.168);
+    Trange        (460.0  606.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1465.5055 -1.3836822 0.00046403449);
+    Trange        (460.0  586.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9080741  0.00184573  0);
+    Trange        (460.0  586.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.136106;
+        B     3734.0151;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  460.0;
+        Tmax  586.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.053932338;
+    B     0;
+    Tc    902.25;
+    n     0.974547;
+    Tmin  460.0;
+    Tmax  586.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-4.0797449 0.60211078 -0.00032758242 5.8080467e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -314484.0;      // J/mol ideal gas [network, indicative only]
+    s_298     415.168;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 70384.0; }
+}

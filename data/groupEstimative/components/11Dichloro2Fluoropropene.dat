@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1-Dichloro-2-fluoropropene  (C3H3Cl2F)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        11Dichloro2Fluoropropene;
+formula     C3H3Cl2F;
+reviewStatus interim;
+InChIKey    BJSMMNZAHNXJCF-UHFFFAOYSA-N;
+MW          128.955;      // g/mol [origin=calculated method=formula-sum]
+Tc          538.06;      // K   [origin=predictive method=Tb/0.65]
+Pc          39.086;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2473;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          349.74;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      32169.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.106547  1224.1699  -51.2237);
+    Trange        (200.0  369.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1855.7047 -2.2566104 0.0010620458);
+    Trange        (200.0  349.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7605502  0.0007821  0);
+    Trange        (200.0  349.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.537109;
+        B     858.39636;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  349.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5341674;
+        D     -0.00244858;
+        E     0;
+        Tmin  200.0;
+        Tmax  349.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.1028289;
+    B     0;
+    Tc    538.06;
+    n     1.78663;
+    Tmin  200.0;
+    Tmax  349.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (7.7011948 0.40146583 -0.00035633241 1.2871374e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -219622.5;      // J/mol ideal gas [network, indicative only]
+    s_298     346.781;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 32946.0; }
+}

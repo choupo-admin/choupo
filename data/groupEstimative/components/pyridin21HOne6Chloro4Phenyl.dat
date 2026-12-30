@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridin-2(1H)-one, 6-chloro-4-phenyl-  (C11H8ClNO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridin21HOne6Chloro4Phenyl;
+formula     C11H8ClNO;
+reviewStatus interim;
+InChIKey    GFGDKLZHRLWMNN-UHFFFAOYSA-N;
+MW          205.641;      // g/mol [origin=calculated method=formula-sum]
+Tc          993.56;      // K   [origin=predictive method=Tb/0.65]
+Pc          49.460;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3235;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          645.82;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64157.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2731949  2266.5632  -114.692);
+    Trange        (200.0  665.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3121841  0.00138323  0);
+    Trange        (200.0  645.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.414515;
+        B     2956.4629;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  645.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.073223596;
+    B     0;
+    Tc    993.56;
+    n     1.3486;
+    Tmin  200.0;
+    Tmax  645.8;
+}

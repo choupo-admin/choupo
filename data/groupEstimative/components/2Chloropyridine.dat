@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-chloropyridine  (C5H4ClN)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Chloropyridine;
+formula     C5H4ClN;
+reviewStatus interim;
+InChIKey    OKDGRDCXVWSXDC-UHFFFAOYSA-N;
+MW          113.544;      // g/mol [origin=calculated method=formula-sum]
+Tc          680.85;      // K   [origin=predictive method=Tb/0.65]
+Pc          42.743;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2815;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          442.55;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      41143.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2995565  1680.2322  -51.2408);
+    Trange        (200.0  462.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1608.1772 -1.5146948 0.00056259119);
+    Trange        (200.0  442.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7148641  0.0011269  0);
+    Trange        (200.0  442.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.152206;
+        B     1354.4534;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  442.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.074027623;
+    B     0;
+    Tc    680.85;
+    n     1.12484;
+    Tmin  200.0;
+    Tmax  442.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-17.323745 0.45915635 -0.00037276055 1.2157751e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   99365.0;      // J/mol ideal gas [network, indicative only]
+    s_298     316.197;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 51000.0; }
+}

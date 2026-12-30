@@ -1,31 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-methylpyridine  (C6H7N, CAS 108-99-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-methylpyridine  (C6H7N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3Methylpyridine;
 formula     C6H7N;
+reviewStatus interim;
 CAS         108-99-6;
 InChIKey    ITQTTZVARXURQS-UHFFFAOYSA-N;
 MW          93.129;      // g/mol [origin=calculated method=formula-sum]
-Tc          645.51;      // K   [origin=predictive method=joback]
-Pc          46.785;      // bar [origin=predictive method=joback]
-omega       0.2906;      // -   [origin=predictive method=lee-kesler]
-Tb          417.26;      // K   [origin=predictive method=joback]
-HvapTb      37436.0;      // J/mol [origin=predictive method=joback]
+Tc          644.80;      // K   [origin=measured]
+Pc          44.578;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2736;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          416.85;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      39034.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          255.00;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2677549  1548.0647  -53.6276);
+    Trange        (255.0  436.8);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1276.8151 -1.2257358 0.00045871679);
+    Trange        (255.0  416.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.3675333  0.0023414  0);
+    Trange        (255.0  416.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -10.832789;
+        B     1133.6993;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  255.0;
+        Tmax  416.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.068300428;
+    B     0;
+    Tc    644.80;
+    n     1.14617;
+    Tmin  255.0;
+    Tmax  416.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-26.41 0.52868 -0.00034306 8.75e-08);
-    Trange        (200 1000);
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (-30.105172 0.54563835 -0.00040838311 1.2472542e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    dHf_298   108220.0;      // J/mol ideal gas [measured]
+    s_298     324.970;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 44500.0; }
 }
 groups
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-picoline" "pyridine, 3-methyl-" "beta-picoline" "m-picoline" "m-methylpyridine" "beta-methylpyridine" "3-methyl pyridine" "3-methylpyridin" ".beta.-picoline" ".beta.-methylpyridine" "3-pyridylmethyl radical" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   102150.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     295.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=189100.0
-}

@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3,4,5-Tetraiodo-1H-pyrrole  (C4HI4N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2345Tetraiodo1HPyrrole;
+formula     C4HI4N;
+reviewStatus interim;
+InChIKey    VJOVAKSZILJDBB-UHFFFAOYSA-N;
+MW          570.675;      // g/mol [origin=calculated method=formula-sum]

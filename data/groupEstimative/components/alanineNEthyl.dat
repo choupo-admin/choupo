@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: alanine, N-ethyl-  (C5H11NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        alanineNEthyl;
+formula     C5H11NO2;
+reviewStatus interim;
+InChIKey    DATPFTPVGIHCCM-BYPYZUCNSA-N;
+MW          117.148;      // g/mol [origin=calculated method=formula-sum]
+Tc          749.96;      // K   [origin=predictive method=Tb/0.65]
+Pc          105.844;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5843;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          487.47;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57597.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.1499794  2090.2434  -81.1485);
+    Trange        (200.0  507.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8891156  0.00195156  0);
+    Trange        (200.0  487.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.389256;
+        B     2583.271;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  487.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.520577;
+        D     -0.00120225;
+        E     0;
+        Tmin  200.0;
+        Tmax  487.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.052953233;
+    B     0;
+    Tc    749.96;
+    n     0.985035;
+    Tmin  200.0;
+    Tmax  487.5;
+}

@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetradecane, 1-(N-2-hydroxyethyl-N-2-hydroxypropyl)amino-  (C19H41NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tetradecane1N2HydroxyethylN2HydroxypropylAmino;
+formula     C19H41NO2;
+reviewStatus interim;
+InChIKey    IUONAHXIFONBJX-UHFFFAOYSA-N;
+MW          315.542;      // g/mol [origin=calculated method=formula-sum]
+Tc          1035.19;      // K   [origin=predictive method=Tb/0.65]
+Pc          32.087;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1736;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          672.87;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60014.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7404189  2014.5369  -133.462);
+    Trange        (200.0  692.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1205.2905 -1.0892424 0.0003669837);
+    Trange        (200.0  672.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.2111513  0.00130476  0);
+    Trange        (200.0  672.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.754526;
+        B     4611.3721;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  672.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.3822264;
+        D     -0.00113753;
+        E     0;
+        Tmin  200.0;
+        Tmax  672.9;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-54.774793 2.1726558 -0.0012597821 2.7550325e-07);
+    Trange        (298.15  1000);
+}

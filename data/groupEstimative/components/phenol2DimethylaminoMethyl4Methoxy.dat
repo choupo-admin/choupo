@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenol, 2-(dimethylamino)methyl-4-methoxy-  (C10H15NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phenol2DimethylaminoMethyl4Methoxy;
+formula     C10H15NO2;
+reviewStatus interim;
+InChIKey    DALDKLLZFGAGLB-UHFFFAOYSA-N;
+MW          181.235;      // g/mol [origin=calculated method=formula-sum]
+Tc          841.23;      // K   [origin=predictive method=Tb/0.65]
+Pc          71.204;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4513;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          546.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58711.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7597011  2203.4325  -83.31);
+    Trange        (200.0  566.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1378.3693 -1.1627014 0.00038356376);
+    Trange        (200.0  546.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3866107  0.00148488  0);
+    Trange        (200.0  546.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.272559;
+        B     2922.8384;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  546.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6747668;
+        D     -0.00064501;
+        E     0;
+        Tmin  200.0;
+        Tmax  546.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.060849245;
+    B     0;
+    Tc    841.23;
+    n     1.14834;
+    Tmin  200.0;
+    Tmax  546.8;
+}

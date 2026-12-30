@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrazole, 3(5)-ethyl-  (C5H8N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazole35Ethyl;
+formula     C5H8N2;
+reviewStatus interim;
+InChIKey    CBNLNXLAIMQSTR-UHFFFAOYSA-N;
+MW          96.133;      // g/mol [origin=calculated method=formula-sum]
+Tc          756.05;      // K   [origin=predictive method=Tb/0.65]
+Pc          70.770;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4512;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          491.43;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52346.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8025212  2032.3156  -67.7499);
+    Trange        (200.0  511.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1378.0254 -1.4538378 0.00058244094);
+    Trange        (200.0  491.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.770544  0.00172767  0);
+    Trange        (200.0  491.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.166471;
+        B     2280.7368;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  491.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.06633449;
+    B     0;
+    Tc    756.05;
+    n     1.08372;
+    Tmin  200.0;
+    Tmax  491.4;
+}

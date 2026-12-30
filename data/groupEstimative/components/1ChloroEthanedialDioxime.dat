@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-chloro- Ethanedial dioxime  (C2H3ClN2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1ChloroEthanedialDioxime;
+formula     C2H3ClN2O2;
+reviewStatus interim;
+InChIKey    HQAAPHTVVUGCKK-UHFFFAOYSA-N;
+MW          122.508;      // g/mol [origin=calculated method=formula-sum]
+Tc          715.52;      // K   [origin=predictive method=Tb/0.65]
+Pc          91.392;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5362;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          465.09;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52904.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.0335168  1978.7335  -71.5316);
+    Trange        (200.0  485.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7469353  0.00196084  0);
+    Trange        (200.0  465.1);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (35.322074 0.20061939 -8.3249034e-05 -5.7144956e-09);
+    Trange        (298.15  1000);
+}

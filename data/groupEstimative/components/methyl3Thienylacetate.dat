@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: methyl 3-thienylacetate  (C7H8O2S, CAS 58414-52-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: methyl 3-thiopheneacetate  (C7H8O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        methyl3Thienylacetate;
 formula     C7H8O2S;
+reviewStatus interim;
 CAS         58414-52-1;
 InChIKey    RZGRWVULDSXQSM-UHFFFAOYSA-N;
 MW          156.199;      // g/mol [origin=calculated method=formula-sum]
-Tc          712.11;      // K   [origin=predictive method=joback]
-Pc          38.057;      // bar [origin=predictive method=joback]
-omega       0.4745;      // -   [origin=predictive method=lee-kesler]
-Tb          489.06;      // K   [origin=predictive method=joback]
-HvapTb      46207.0;      // J/mol [origin=predictive method=joback]
+Tc          758.24;      // K   [origin=predictive method=Tb/0.65]
+Pc          64.968;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4236;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          492.86;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51167.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7464039  2042.5856  -61.9964);
+    Trange        (300.0  512.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1583.5857 -1.5070994 0.00054148074);
+    Trange        (300.0  492.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  5.1088218  0.00139189  0);
+    Trange        (300.0  492.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.037676;
+        B     1835.7288;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  492.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6164246;
+        D     -0.00090647;
+        E     0;
+        Tmin  300.0;
+        Tmax  492.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.065309765;
+    B     0;
+    Tc    758.24;
+    n     1.0385;
+    Tmin  300.0;
+    Tmax  492.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (7.191 0.61513 -0.00037142 7.5e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-3.0656962 0.66469026 -0.00045318136 1.2059269e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -292653.0;      // J/mol ideal gas [network, indicative only]
+    s_298     462.921;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 60900.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 1; } { group COO; count 1; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl 2-thiophen-3-ylethanoate" "methyl 2-(3-thienyl)acetate" "methyl thiophene-3-acetate" "3-thiopheneacetic acid, methyl ester" "methylthiophene-3-acetate" "methyl thiophen-3-acetate" "methyl 2-thiophen-3-ylacetate" "methyl 3-thiopheneacetate" "3-thiopheneacetic acid,methyl ester" "methyl 2-(thiophen-3-yl)acetate" "2-(3-thiophenyl)acetic acid methyl ester" "thiophene-3-acetic acid methyl ester" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -274920.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     441.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-167900.0
-}

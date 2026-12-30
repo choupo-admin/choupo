@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: imidazole, 4(5)-phenyl-  (C9H8N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        imidazole45Phenyl;
+formula     C9H8N2;
+reviewStatus interim;
+InChIKey    XHLKOHSAWQPOFO-UHFFFAOYSA-N;
+MW          144.177;      // g/mol [origin=calculated method=formula-sum]
+Tc          942.49;      // K   [origin=predictive method=Tb/0.65]
+Pc          51.483;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3378;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          612.62;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61343.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3326259  2192.8945  -105.816);
+    Trange        (200.0  632.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0762752  0.00151601  0);
+    Trange        (200.0  612.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.914307;
+        B     3020.5942;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  612.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.073948645;
+    B     0;
+    Tc    942.49;
+    n     1.17273;
+    Tmin  200.0;
+    Tmax  612.6;
+}

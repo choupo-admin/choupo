@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: geranyl acetate  (C12H20O2, CAS 105-87-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Geranyl acetate  (C12H20O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        geranylAcetate;
 formula     C12H20O2;
+reviewStatus interim;
 CAS         105-87-3;
 InChIKey    HIGQPQRQIQDZMP-DHZHZOJOSA-N;
-MW          196.29;      // g/mol [origin=calculated method=formula-sum]
-Tc          727.63;      // K   [origin=predictive method=joback]
-Pc          19.736;      // bar [origin=predictive method=joback]
-omega       0.6150;      // -   [origin=predictive method=lee-kesler]
-Tb          540.46;      // K   [origin=predictive method=joback]
-HvapTb      49789.0;      // J/mol [origin=predictive method=joback]
+MW          196.290;      // g/mol [origin=calculated method=formula-sum]
+Tc          793.53;      // K   [origin=predictive method=Tb/0.65]
+Pc          65.477;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4216;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          515.79;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54484.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6399327  2007.5979  -82.5796);
+    Trange        (200.0  535.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1197.371 -1.0846357 0.00038214231);
+    Trange        (200.0  515.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5843461  0.00123829  0);
+    Trange        (200.0  515.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.813821;
+        B     1688.8621;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  515.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4703502;
+        D     -0.00154809;
+        E     0;
+        Tmin  200.0;
+        Tmax  515.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.057323397;
+    B     0;
+    Tc    793.53;
+    n     1.42744;
+    Tmin  200.0;
+    Tmax  515.8;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -401237.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     655.284;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 70190.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 4; } { group CH2; count 3; } { group dCH; count 2; } { group dC; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "[(2e)-3,7-dimethylocta-2,6-dienyl] ethanoate" "geraniol acetate" "acetic acid, geraniol ester" "geranyl acetate, cis-" "bay pine (oyster) oil" "acetic acid, geranyl ester" "3,7-dimethylocta-2,6-dien-1-yl acetate" "neryl acetate" "2,6-octadien-1-ol, 3,7-dimethyl-, acetate" "trans-3,7-dimethyl-2,6-octadien-1-yl acetate" "2,6-octadien-1-ol, 3,7-dimethyl-, acetate, (e)-" "[(2e)-3,7-dimethylocta-2,6-dienyl] acetate" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -393430.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     653.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-116870.0
-}

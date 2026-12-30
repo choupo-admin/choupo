@@ -1,0 +1,65 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: xylitol  (C5H12O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        xylitol_HEBKCHPVOIAQTASCDXWVJYSA;
+formula     C5H12O5;
+reviewStatus interim;
+InChIKey    HEBKCHPVOIAQTA-SCDXWVJYSA-N;
+MW          152.146;      // g/mol [origin=calculated method=formula-sum]
+Tm          367.88;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1955.2947 -2.7833893 0.0029482482);
+    Trange        (367.9  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  5.7232971  0.00093316  0);
+    Trange        (367.9  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -27.804702;
+        B     9962.0226;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  367.9;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // measured-fit
+    {
+        A     0;
+        B     0;
+        C     -0.4694246;
+        D     -0.00122707;
+        E     0;
+        Tmin  367.9;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.1759977;
+    B     0;
+    Tc    1153.85;
+    n     3.02067;
+    Tmin  367.9;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (43.896872 0.59928008 -0.00024600513 6.0373364e-09);
+    Trange        (298.15  1000);
+}

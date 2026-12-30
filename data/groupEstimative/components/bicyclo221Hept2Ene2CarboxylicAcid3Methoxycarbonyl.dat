@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bicyclo[2.2.1]hept-2-ene-2-carboxylic acid, 3-methoxycarbonyl-  (C10H12O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        bicyclo221Hept2Ene2CarboxylicAcid3Methoxycarbonyl;
+formula     C10H12O4;
+reviewStatus interim;
+InChIKey    KONDLVQKCUJIEN-UHFFFAOYSA-N;
+MW          196.202;      // g/mol [origin=calculated method=formula-sum]
+Tc          951.22;      // K   [origin=predictive method=Tb/0.65]
+Pc          53.549;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3497;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          618.30;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62860.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3412006  2188.4718  -113.514);
+    Trange        (200.0  638.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1547.3631 -1.1785492 0.00035164327);
+    Trange        (200.0  618.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2990567  0.00153879  0);
+    Trange        (200.0  618.3);
+}
+surfaceTension   // network, screening only
+{
+    A     0.064260731;
+    B     0;
+    Tc    951.22;
+    n     1.25809;
+    Tmin  200.0;
+    Tmax  618.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-6.4010204 0.81769783 -0.0005368261 1.3619758e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -672826.5;      // J/mol ideal gas [network, indicative only]
+    s_298     571.976;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 96495.0; }
+}

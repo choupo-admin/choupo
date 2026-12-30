@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: pentyl acrylate  (C8H14O2, CAS 2998-23-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: pentyl 2-propenoate  (C8H14O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        pentylAcrylate;
 formula     C8H14O2;
+reviewStatus interim;
 CAS         2998-23-4;
 InChIKey    ULDDEWDFUNBUCM-UHFFFAOYSA-N;
 MW          142.198;      // g/mol [origin=calculated method=formula-sum]
-Tc          612.73;      // K   [origin=predictive method=joback]
-Pc          26.598;      // bar [origin=predictive method=joback]
-omega       0.5248;      // -   [origin=predictive method=lee-kesler]
-Tb          437.54;      // K   [origin=predictive method=joback]
-HvapTb      40139.0;      // J/mol [origin=predictive method=joback]
+Tc          685.36;      // K   [origin=predictive method=Tb/0.65]
+Pc          48.486;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3202;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          445.49;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      43497.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3321156  1634.9497  -67.5843);
+    Trange        (210.0  465.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1250.675 -1.3321182 0.00054402657);
+    Trange        (210.0  445.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1340224  0.00158429  0);
+    Trange        (210.0  445.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.501524;
+        B     1396.593;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  445.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4399028;
+        D     -0.00186071;
+        E     0;
+        Tmin  210.0;
+        Tmax  445.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.067644666;
+    B     0;
+    Tc    685.36;
+    n     1.57923;
+    Tmin  210.0;
+    Tmax  445.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (18.034 0.68902 -0.0003397 4.43e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-18.01765 0.84809758 -0.0005334704 1.3293929e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -408648.0;      // J/mol ideal gas [network, indicative only]
+    s_298     513.210;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 51629.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 4; } { group dCH2; count 1; } { group dCH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "pentyl prop-2-enoate" "n-amyl acrylate" "n-pentyl acrylate" "2-propenoic acid, pentyl ester" "amyl acrylate" "pentyl 2-propenoate" "acrylic acid, pentyl ester" "2-propenoic acid,pentyl ester" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -400300.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     514.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-206050.0
-}

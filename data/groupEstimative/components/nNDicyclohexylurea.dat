@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N'-Dicyclohexylurea  (C13H24N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nNDicyclohexylurea;
+formula     C13H24N2O;
+reviewStatus interim;
+InChIKey    ADFXKUOMJKEIND-UHFFFAOYSA-N;
+MW          224.348;      // g/mol [origin=calculated method=formula-sum]
+Tc          961.32;      // K   [origin=predictive method=Tb/0.65]
+Pc          35.263;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2070;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          624.86;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56967.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8713474  1960.7675  -117.627);
+    Trange        (510.0  644.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6639211  0.00138265  0);
+    Trange        (510.0  624.9);
+}
+surfaceTension   // network, screening only
+{
+    A     0.04449348;
+    B     0;
+    Tc    961.32;
+    n     0.856772;
+    Tmin  510.0;
+    Tmax  624.9;
+}

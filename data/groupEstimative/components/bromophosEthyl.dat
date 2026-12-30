@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Bromophos-ethyl  (C10H12BrCl2O3PS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        bromophosEthyl;
+formula     C10H12BrCl2O3PS;
+reviewStatus interim;
+InChIKey    KWGUFOITWDSNQY-UHFFFAOYSA-N;
+MW          394.041;      // g/mol [origin=calculated method=formula-sum]
+Tc          1010.14;      // K   [origin=predictive method=Tb/0.65]
+Pc          31.974;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1745;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          656.59;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58016.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7836012  2030.4086  -119.145);
+    Trange        (200.0  676.6);
+}

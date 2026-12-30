@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-acetamido-N-methylacetamide  (C5H10N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2AcetamidoNMethylacetamide;
+formula     C5H10N2O2;
+reviewStatus interim;
+InChIKey    FJMAXCRRCJSCIE-UHFFFAOYSA-N;
+MW          130.147;      // g/mol [origin=calculated method=formula-sum]
+Tc          931.35;      // K   [origin=predictive method=Tb/0.65]
+Pc          22.510;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0573;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          605.38;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47607.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          430.72;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.4485252  1746.8396  -97.9875);
+    Trange        (430.7  625.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1662.5277 -1.7946036 0.00066688603);
+    Trange        (430.7  605.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1457541  0.00143586  0);
+    Trange        (430.7  605.4);
+}
+surfaceTension   // network, screening only
+{
+    A     0.066885117;
+    B     0;
+    Tc    931.35;
+    n     1.29227;
+    Tmin  430.7;
+    Tmax  605.4;
+}

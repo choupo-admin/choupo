@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (Aminoiminomethyl)urea  (C2H6N4O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        aminoiminomethylUrea;
+formula     C2H6N4O;
+reviewStatus interim;
+InChIKey    SVJWTOSRACVBNV-UHFFFAOYSA-N;
+MW          102.097;      // g/mol [origin=calculated method=formula-sum]
+Tc          1040.40;      // K   [origin=predictive method=Tb/0.65]
+Pc          75.451;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4593;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          676.26;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      76355.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5656071  2384.2411  -153.389);
+    Trange        (380.0  696.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2057.049 -2.8083088 0.0012305521);
+    Trange        (380.0  676.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8938171  0.00167055  0);
+    Trange        (380.0  676.3);
+}
+surfaceTension   // network, screening only
+{
+    A     0.11512884;
+    B     0;
+    Tc    1040.40;
+    n     2.02647;
+    Tmin  380.0;
+    Tmax  676.3;
+}

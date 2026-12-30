@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aniline, 4-(1-hydroxy-2-isopropylamino)ethyl-  (C11H18N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        aniline41Hydroxy2IsopropylaminoEthyl;
+formula     C11H18N2O;
+reviewStatus interim;
+InChIKey    BHURBFXYVURCEV-UHFFFAOYSA-N;
+MW          194.278;      // g/mol [origin=calculated method=formula-sum]
+Tc          971.53;      // K   [origin=predictive method=Tb/0.65]
+Pc          83.554;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4954;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          631.49;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72657.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7042213  2319.6762  -137.788);
+    Trange        (200.0  651.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1568.0226 -1.7216501 0.00068144681);
+    Trange        (200.0  631.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7957664  0.00087547  0);
+    Trange        (200.0  631.5);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.3955096;
+        D     -0.00072337;
+        E     0;
+        Tmin  200.0;
+        Tmax  631.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.072578747;
+    B     0;
+    Tc    971.53;
+    n     1.45438;
+    Tmin  200.0;
+    Tmax  631.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-35.232778 1.1361109 -0.00072035531 1.7617075e-07);
+    Trange        (298.15  1000);
+}

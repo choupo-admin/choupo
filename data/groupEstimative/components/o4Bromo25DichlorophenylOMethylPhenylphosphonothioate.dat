@@ -1,0 +1,33 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: O-(4-bromo-2,5-dichlorophenyl) O-methyl phenylphosphonothioate  (C13H10BrCl2O2PS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        o4Bromo25DichlorophenylOMethylPhenylphosphonothioate;
+formula     C13H10BrCl2O2PS;
+reviewStatus interim;
+InChIKey    CVRALZAYCYJELZ-UHFFFAOYSA-N;
+MW          412.059;      // g/mol [origin=calculated method=formula-sum]
+Tc          1141.31;      // K   [origin=predictive method=Tb/0.65]
+Pc          23.303;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0683;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          741.85;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59182.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          346.38;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.4694947  2135.9741  -125.193);
+    Trange        (346.4  761.9);
+}
+surfaceTension   // network, screening only
+{
+    A     0.072817277;
+    B     0;
+    Tc    1141.31;
+    n     2.3222;
+    Tmin  346.4;
+    Tmax  741.9;
+}

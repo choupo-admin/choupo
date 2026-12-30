@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,5-Diazahexanoic acid, 5-methyl-4-thioxo-  (C5H10N2O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        35DiazahexanoicAcid5Methyl4Thioxo;
+formula     C5H10N2O2S;
+reviewStatus interim;
+InChIKey    BMXFKZASWACYST-UHFFFAOYSA-N;
+MW          162.207;      // g/mol [origin=calculated method=formula-sum]
+Tc          896.89;      // K   [origin=predictive method=Tb/0.65]
+Pc          54.064;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3562;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          582.98;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58768.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4251267  2162.4256  -93.6784);
+    Trange        (200.0  603.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1613.1712 -1.4790657 0.00051635484);
+    Trange        (200.0  583.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0865322  0.00172184  0);
+    Trange        (200.0  583.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.006812;
+        B     2591.842;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  583.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (23.734467 0.59191099 -0.0002897978 2.9633381e-08);
+    Trange        (298.15  1000);
+}

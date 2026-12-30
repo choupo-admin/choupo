@@ -1,31 +1,74 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 13-n-undecylpentacosane  (C36H74, CAS 55517-89-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 13-undecylpentacosane  (C36H74)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        13NUndecylpentacosane;
 formula     C36H74;
+reviewStatus interim;
 CAS         55517-89-0;
 InChIKey    ZBOLLHDWYFHOST-UHFFFAOYSA-N;
 MW          506.988;      // g/mol [origin=calculated method=formula-sum]
-Tc          1304.57;      // K   [origin=predictive method=joback]
-Pc          4.593;      // bar [origin=predictive method=joback]
-omega       0.0114;      // -   [origin=predictive method=lee-kesler]
-Tb          1022.84;      // K   [origin=predictive method=joback]
-HvapTb      95342.0;      // J/mol [origin=predictive method=joback]
-
-vaporPressure
+liquidDensity
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1081.4613 -1.0015229 0.00035567853);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.6877659  0.00111036  0);
+    Trange        (200.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.753978;
+        B     2710.5471;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4483014;
+        D     -0.00123223;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.091180044;
+    B     0;
+    Tc    1153.85;
+    n     3.58436;
+    Tmin  200.0;
+    Tmax  550.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-31.518 3.42976 -0.0019378 4.167e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-153.83878 3.9690923 -0.0024248865 5.9099048e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -788427.5;      // J/mol ideal gas [network, indicative only]
+    s_298     1548.879;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 174039.0; }
 }
 groups
 {
@@ -33,9 +76,3 @@ groups
     joback ( { group CH3; count 3; } { group CH2; count 32; } { group CH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "13-undecylpentacosane" "pentacosane, 13-undecyl-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -791650.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1548.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=249800.0
-}

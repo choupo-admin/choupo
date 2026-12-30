@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,6,9-triethyl-3,6,9-trimethyl-1,2,4,5,7,8-hexaoxacyclononane  (C12H24O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        369Triethyl369Trimethyl124578Hexaoxacyclononane;
+formula     C12H24O6;
+reviewStatus interim;
+InChIKey    KVWLLOIEGKLBPA-UHFFFAOYSA-N;
+MW          264.318;      // g/mol [origin=calculated method=formula-sum]
+Tc          789.18;      // K   [origin=predictive method=Tb/0.65]
+Pc          51.379;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3397;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          512.96;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50887.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3901308  1903.0106  -78.9247);
+    Trange        (200.0  533.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1365.1477 -1.1878378 0.00040548829);
+    Trange        (200.0  513.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7411598  0.00122434  0);
+    Trange        (200.0  513.0);
+}

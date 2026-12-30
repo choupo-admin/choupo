@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 2-amino-  (C6H5N5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine2Amino;
+formula     C6H5N5;
+reviewStatus interim;
+InChIKey    HYCZDWGCJOEHBO-UHFFFAOYSA-N;
+MW          147.141;      // g/mol [origin=calculated method=formula-sum]

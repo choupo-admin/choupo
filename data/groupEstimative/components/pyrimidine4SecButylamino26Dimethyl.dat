@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 4-sec-butylamino-2,6-dimethyl-  (C10H17N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine4SecButylamino26Dimethyl;
+formula     C10H17N3;
+reviewStatus interim;
+InChIKey    AJHFXFMTNDRQPU-UHFFFAOYSA-N;
+MW          179.267;      // g/mol [origin=calculated method=formula-sum]
+Tc          889.82;      // K   [origin=predictive method=Tb/0.65]
+Pc          61.340;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3992;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          578.38;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60159.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5650338  2212.9866  -93.008);
+    Trange        (200.0  598.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1329.8057 -1.2989289 0.00047720423);
+    Trange        (200.0  578.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.46481  0.00149575  0);
+    Trange        (200.0  578.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.078808;
+        B     3620.0918;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  578.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.060235298;
+    B     0;
+    Tc    889.82;
+    n     1.41498;
+    Tmin  200.0;
+    Tmax  578.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-36.650878 1.0454268 -0.00065916815 1.5807677e-07);
+    Trange        (298.15  1000);
+}

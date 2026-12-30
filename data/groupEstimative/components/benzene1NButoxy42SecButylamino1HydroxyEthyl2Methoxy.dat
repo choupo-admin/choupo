@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzene, 1-n-butoxy-4-(2-sec-butylamino-1-hydroxy)ethyl-2-methoxy-  (C16H27NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzene1NButoxy42SecButylamino1HydroxyEthyl2Methoxy;
+formula     C16H27NO3;
+reviewStatus interim;
+InChIKey    DZCQNVFLDVNVQS-UHFFFAOYSA-N;
+MW          281.396;      // g/mol [origin=calculated method=formula-sum]
+Tc          1004.93;      // K   [origin=predictive method=Tb/0.65]
+Pc          65.562;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4155;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          653.20;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70494.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.4950151  2335.3314  -133.004);
+    Trange        (200.0  673.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1378.3397 -1.2131289 0.00040245611);
+    Trange        (200.0  653.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.0569001  0.00089733  0);
+    Trange        (200.0  653.2);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6881828;
+        D     -0.00045786;
+        E     0;
+        Tmin  200.0;
+        Tmax  653.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.06152338;
+    B     0;
+    Tc    1004.93;
+    n     1.64777;
+    Tmin  200.0;
+    Tmax  653.2;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -513168.5;      // J/mol ideal gas [network, indicative only]
+    s_298     801.036;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 124293.0; }
+}

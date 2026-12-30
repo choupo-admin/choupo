@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,Nʹ-Dibutyl-1,4,5,8-naphthalenediimide  (C22H22N2O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nNDibutyl1458Naphthalenediimide;
+formula     C22H22N2O4;
+reviewStatus interim;
+InChIKey    MVDMWLANUKRBLO-UHFFFAOYSA-N;
+MW          378.428;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.1411942  0.00098187  0);
+    Trange        (200.0  550.0);
+}

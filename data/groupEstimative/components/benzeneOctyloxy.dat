@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: benzene, (octyloxy)-  (C14H22O, CAS 1818-07-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Octyl phenyl ether  (C14H22O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        benzeneOctyloxy;
 formula     C14H22O;
+reviewStatus interim;
 CAS         1818-07-1;
 InChIKey    ZPIRTVJRHUMMOI-UHFFFAOYSA-N;
 MW          206.329;      // g/mol [origin=calculated method=formula-sum]
-Tc          761.63;      // K   [origin=predictive method=joback]
-Pc          19.788;      // bar [origin=predictive method=joback]
-omega       0.6567;      // -   [origin=predictive method=lee-kesler]
-Tb          569.02;      // K   [origin=predictive method=joback]
-HvapTb      51444.0;      // J/mol [origin=predictive method=joback]
+Tc          856.08;      // K   [origin=predictive method=Tb/0.65]
+Pc          52.920;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3483;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          556.45;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55908.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3871967  2035.4827  -91.8841);
+    Trange        (290.0  576.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1186.038 -1.0146854 0.00033043546);
+    Trange        (290.0  556.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5857147  0.0012682  0);
+    Trange        (290.0  556.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.305943;
+        B     1994.9841;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  556.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6941466;
+        D     -0.00093297;
+        E     0;
+        Tmin  290.0;
+        Tmax  556.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.051728813;
+    B     0;
+    Tc    856.08;
+    n     1.27825;
+    Tmin  290.0;
+    Tmax  556.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-18.243 1.19172 -0.000658 1.261e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-59.198919 1.4097705 -0.00094386316 2.5857188e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -223925.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     642.595;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 76229.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 7; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "octoxybenzene" "n-octyl phenyl ether" "(octyloxy)benzene" "octyl phenyl ether" "ether, octyl phenyl" "n-octyloxybenzene" "ether,octyl phenyl (6ci,8ci); (octyloxy)benzene; 1-(octyloxy)benzene; 1-octyl phenylether; 1-phenoxyoctane; octyl phenyl ether; phenyl octyl ether; n-octyl phenylether; n-octyloxybenzene" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -227980.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     606.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=74410.0
-}

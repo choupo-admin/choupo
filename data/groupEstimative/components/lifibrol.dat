@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Lifibrol  (C21H26O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        lifibrol;
+formula     C21H26O4;
+reviewStatus interim;
+InChIKey    LNXBEIZREVRNTF-UHFFFAOYSA-N;
+MW          342.435;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1548.9766 -1.4678433 0.00053086579);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.4495872  0.00019977  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.087932984;
+    B     0;
+    Tc    1153.85;
+    n     2.60725;
+    Tmin  200.0;
+    Tmax  550.0;
+}

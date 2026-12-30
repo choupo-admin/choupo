@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-p-Aminobenzenesulphonamido-4,5,6-trimethylpyrimidine  (C13H16N4O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2PAminobenzenesulphonamido456Trimethylpyrimidine;
+formula     C13H16N4O2S;
+reviewStatus interim;
+InChIKey    OPYDAKQSRXYIRH-UHFFFAOYSA-N;
+MW          292.357;      // g/mol [origin=calculated method=formula-sum]

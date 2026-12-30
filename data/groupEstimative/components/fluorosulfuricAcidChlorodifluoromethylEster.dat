@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: fluorosulfuric acid, chlorodifluoromethyl ester  (CClF3O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        fluorosulfuricAcidChlorodifluoromethylEster;
+formula     CClF3O3S;
+reviewStatus interim;
+InChIKey    MCEREAPUKOUVLP-UHFFFAOYSA-N;
+MW          184.512;      // g/mol [origin=calculated method=formula-sum]
+Tc          484.33;      // K   [origin=predictive method=Tb/0.65]
+Pc          37.169;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2335;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          314.81;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      28193.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1346667  1147.3254  -36.9416);
+    Trange        (200.0  334.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2812.2258 -4.2097441 0.002368559);
+    Trange        (200.0  314.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.912659  0.00098571  0);
+    Trange        (200.0  314.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.792819;
+        B     1160.4741;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  314.8;
+    }
+}

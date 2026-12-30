@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: octane, 1-(N-2-hydroxybutyl-N-2-hydroxypropyl)amino-  (C15H33NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        octane1N2HydroxybutylN2HydroxypropylAmino;
+formula     C15H33NO2;
+reviewStatus interim;
+InChIKey    GINSEKTWQFIBNF-UHFFFAOYSA-N;
+MW          259.434;      // g/mol [origin=calculated method=formula-sum]
+Tc          906.56;      // K   [origin=predictive method=Tb/0.65]
+Pc          68.088;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4260;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          589.26;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64654.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4860978  2063.9379  -128.601);
+    Trange        (200.0  609.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1235.6056 -1.2221771 0.00045201421);
+    Trange        (200.0  589.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.9620341  0.0015797  0);
+    Trange        (200.0  589.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -19.424255;
+        B     5024.8926;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  589.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4307996;
+        D     -0.00112187;
+        E     0;
+        Tmin  200.0;
+        Tmax  589.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.059095173;
+    B     0;
+    Tc    906.56;
+    n     1.68382;
+    Tmin  200.0;
+    Tmax  589.3;
+}

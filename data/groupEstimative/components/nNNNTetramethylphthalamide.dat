@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N,Nʹ,Nʹ-Tetramethylphthalamide  (C12H16N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nNNNTetramethylphthalamide;
+formula     C12H16N2O2;
+reviewStatus interim;
+InChIKey    ZUMRZCLVLLRVIF-UHFFFAOYSA-N;
+MW          220.272;      // g/mol [origin=calculated method=formula-sum]
+Tc          997.18;      // K   [origin=predictive method=Tb/0.65]
+Pc          66.266;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4207;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          648.17;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69765.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5415741  2371.9243  -125.239);
+    Trange        (200.0  668.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1461.4594 -1.1930542 0.00037349906);
+    Trange        (200.0  648.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4742327  0.00137661  0);
+    Trange        (200.0  648.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.569277;
+        B     3338.2695;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  648.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7255904;
+        D     -0.00052208;
+        E     0;
+        Tmin  200.0;
+        Tmax  648.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.070875828;
+    B     0;
+    Tc    997.18;
+    n     1.63169;
+    Tmin  200.0;
+    Tmax  648.2;
+}

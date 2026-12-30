@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-bromo-2,3,3,3-tetrafluoropropionyl fluoride  (C3BrF5O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Bromo2333TetrafluoropropionylFluoride;
+formula     C3BrF5O;
+reviewStatus interim;
+InChIKey    GHRAJKIIZHDCNR-UHFFFAOYSA-N;
+MW          226.926;      // g/mol [origin=calculated method=formula-sum]
+Tc          470.51;      // K   [origin=predictive method=Tb/0.65]
+Pc          36.162;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2198;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          305.83;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      27630.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9966752  1032.2321  -47.1868);
+    Trange        (200.0  325.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (3443.8239 -6.7685076 0.004715444);
+    Trange        (200.0  305.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8260727  0.0016303  0);
+    Trange        (200.0  305.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.894943;
+        B     1044.1743;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  305.8;
+    }
+}

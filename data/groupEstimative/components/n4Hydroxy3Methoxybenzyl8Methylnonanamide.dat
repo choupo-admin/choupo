@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(4-hydroxy-3-methoxybenzyl)-8-methylnonanamide  (C18H29NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n4Hydroxy3Methoxybenzyl8Methylnonanamide;
+formula     C18H29NO3;
+reviewStatus interim;
+InChIKey    XJQPQKLURWNAAH-UHFFFAOYSA-N;
+MW          307.434;      // g/mol [origin=calculated method=formula-sum]
+Tc          1128.01;      // K   [origin=predictive method=Tb/0.65]
+Pc          40.862;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2537;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          733.20;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70492.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          332.50;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.958122  2280.7554  -156.15);
+    Trange        (332.5  753.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1440.3683 -1.357839 0.00045174271);
+    Trange        (332.5  733.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.2738554  0.00055724  0);
+    Trange        (332.5  733.2);
+}
+surfaceTension   // network, screening only
+{
+    A     0.063245112;
+    B     0;
+    Tc    1128.01;
+    n     2.03784;
+    Tmin  332.5;
+    Tmax  733.2;
+}

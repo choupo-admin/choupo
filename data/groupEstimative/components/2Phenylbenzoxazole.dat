@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-phenylbenzoxazole  (C13H9NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Phenylbenzoxazole;
+formula     C13H9NO;
+reviewStatus interim;
+InChIKey    FIISKTXZUZBTRC-UHFFFAOYSA-N;
+MW          195.221;      // g/mol [origin=calculated method=formula-sum]
+Tc          925.53;      // K   [origin=predictive method=Tb/0.65]
+Pc          38.571;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2430;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          601.60;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55087.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0971831  2105.5589  -86.9747);
+    Trange        (350.0  621.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1524.2095 -1.1883331 0.00035097941);
+    Trange        (350.0  601.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2815104  0.00125233  0);
+    Trange        (350.0  601.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.185421;
+        B     2184.4961;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  601.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.06010653;
+    B     0;
+    Tc    925.53;
+    n     1.03905;
+    Tmin  350.0;
+    Tmax  601.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-67.783283 1.1607257 -0.0009266556 2.9684693e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propane, 2-hydroxy-1-(2-hydroxypropyl-N-propyl)amino-  (C9H21NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        propane2Hydroxy12HydroxypropylNPropylAmino;
+formula     C9H21NO2;
+reviewStatus interim;
+InChIKey    LDEZBLNLSFIJGZ-UHFFFAOYSA-N;
+MW          175.272;      // g/mol [origin=calculated method=formula-sum]
+Tc          821.14;      // K   [origin=predictive method=Tb/0.65]
+Pc          82.626;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4929;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          533.74;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61015.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7191289  1985.8117  -112.43);
+    Trange        (200.0  553.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1288.1137 -1.2456372 0.00045993781);
+    Trange        (200.0  533.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4380784  0.00198272  0);
+    Trange        (200.0  533.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -19.349604;
+        B     4956.8975;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  533.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.063360583;
+    B     0;
+    Tc    821.14;
+    n     1.48473;
+    Tmin  200.0;
+    Tmax  533.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-12.434897 1.0826866 -0.00059776171 1.1647355e-07);
+    Trange        (298.15  1000);
+}

@@ -1,31 +1,59 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: methyl 4-amino-3-hydroxybenzoate  (C8H9NO3, CAS 63435-16-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Methyl 3-hydroxy-4-aminobenzoate  (C8H9NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        methyl4Amino3Hydroxybenzoate;
 formula     C8H9NO3;
+reviewStatus interim;
 CAS         63435-16-5;
 InChIKey    OCZXDVNSNDITBS-UHFFFAOYSA-N;
 MW          167.164;      // g/mol [origin=calculated method=formula-sum]
-Tc          864.08;      // K   [origin=predictive method=joback]
-Pc          46.977;      // bar [origin=predictive method=joback]
-omega       0.8917;      // -   [origin=predictive method=lee-kesler]
-Tb          625.67;      // K   [origin=predictive method=joback]
-HvapTb      67402.0;      // J/mol [origin=predictive method=joback]
+Tc          979.91;      // K   [origin=predictive method=Tb/0.65]
+Pc          61.171;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3944;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          636.94;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67059.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4734172  2311.8721  -119.481);
+    Trange        (400.0  656.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1811.5872 -1.9137778 0.00069934104);
+    Trange        (400.0  636.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2971825  0.00150168  0);
+    Trange        (400.0  636.9);
+}
+surfaceTension   // network, screening only
+{
+    A     0.074694586;
+    B     0;
+    Tc    979.91;
+    n     1.19672;
+    Tmin  400.0;
+    Tmax  636.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-1.01 0.78712 -0.00058072 1.716e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-6.2699494 0.82320316 -0.00054383641 1.3558201e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -444190.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     484.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-279280.0
 }
 groups
 {
@@ -33,9 +61,3 @@ groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 1; } { group COO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl 4-azanyl-3-oxidanyl-benzoate" "methyl-4-amino-3-hydroxybenzoate" "r465" "methyl 4-amino-3-hydroxybenzenecarboxylate" "3-hydroxy-4-aminobenzoic acid, methyl ester" "2-hydroxy-4-methoxycarbonylaniline;4-amino-3-hydroxybenzoic acid methyl ester;methyl 3-hydroxy-4-aminobenzoate;" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -444190.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     484.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-279280.0
-}

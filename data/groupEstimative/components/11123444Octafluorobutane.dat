@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,1,2,3,4,4,4-octafluorobutane  (C4H2F8)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        11123444Octafluorobutane;
+formula     C4H2F8;
+reviewStatus interim;
+InChIKey    CFSHSCBNZAKMAT-UHFFFAOYSA-N;
+MW          202.044;      // g/mol [origin=calculated method=formula-sum]
+Tc          421.85;      // K   [origin=measured]
+Pc          21.966;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4014;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          299.28;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      27723.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1060949  1039.9044  -45.6651);
+    Trange        (210.0  319.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (3098.4868 -7.0637413 0.0054900588);
+    Trange        (210.0  299.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8498392  0.0021929  0);
+    Trange        (210.0  299.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.453655;
+        B     1158.364;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  299.3;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-22.399656 0.86974744 -0.0008859825 3.3823642e-07);
+    Trange        (298.15  1000);
+}

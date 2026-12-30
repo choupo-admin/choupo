@@ -1,0 +1,59 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,1,2,3,3,4,4,5,5,6,6,7,7,8,8-hexadecafluoro-2-(trifluoromethyl)octadecane  (C19H21F19)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1112334455667788Hexadecafluoro2TrifluoromethylOctadecane;
+formula     C19H21F19;
+reviewStatus interim;
+InChIKey    XBGRRDRCCOSSAD-UHFFFAOYSA-N;
+MW          610.339;      // g/mol [origin=calculated method=formula-sum]
+Tc          859.04;      // K   [origin=predictive method=Tb/0.65]
+Pc          46.002;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2934;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          558.38;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55493.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          298.00;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.075213  1781.3231  -120.652);
+    Trange        (298.0  578.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.025485;
+        B     2024.9772;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  298.0;
+        Tmax  558.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -2.3635464;
+        D     -0.00010818;
+        E     0;
+        Tmin  298.0;
+        Tmax  558.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.030740399;
+    B     0;
+    Tc    859.04;
+    n     0.789343;
+    Tmin  298.0;
+    Tmax  558.4;
+}

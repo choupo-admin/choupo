@@ -1,31 +1,72 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,2-dichloro-1,2-difluoroethane  (C2H2Cl2F2, CAS 431-06-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,2-Dichloro-1,2-difluoroeth-ane  (C2H2Cl2F2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        12Dichloro12Difluoroethane;
 formula     C2H2Cl2F2;
+reviewStatus interim;
 CAS         431-06-1;
 InChIKey    IDSKMUOSMAUASS-UHFFFAOYSA-N;
 MW          134.934;      // g/mol [origin=calculated method=formula-sum]
-Tc          487.87;      // K   [origin=predictive method=joback]
-Pc          41.197;      // bar [origin=predictive method=joback]
-omega       0.2783;      // -   [origin=predictive method=lee-kesler]
-Tb          317.88;      // K   [origin=predictive method=joback]
-HvapTb      26406.0;      // J/mol [origin=predictive method=joback]
+Tc          509.25;      // K   [origin=predictive method=Tb/0.65]
+Pc          38.149;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2420;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          331.01;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      29902.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1545474  1207.4918  -39.9684);
+    Trange        (200.0  351.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2095.0527 -2.511796 0.0011769022);
+    Trange        (200.0  331.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8012057  0.00077744  0);
+    Trange        (200.0  331.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.023401;
+        B     1147.8885;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  331.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.10483175;
+    B     0;
+    Tc    509.25;
+    n     1.6578;
+    Tmin  200.0;
+    Tmax  331.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (35.67 0.2428 -0.000165 4.08e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (18.433751 0.32692805 -0.00031900538 1.2191298e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -518870.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     345.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-452400.0
 }
 groups
 {
@@ -33,9 +74,3 @@ groups
     joback ( { group CH; count 2; } { group F; count 2; } { group Cl; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2-bis(chloranyl)-1,2-bis(fluoranyl)ethane" "ethane, 1,2-dichloro-1,2-difluoro-" "agn-pc-03zwo8" "1,2-difluoro-1,2-dichloroethane" "ethane,1,2-dichloro-1,2-difluoro-" "1,2-dichloro-1,2-difluoroethane;1,2-difluoro-1,2-dichloroethane; freon 132; hcfc 132; r 132; r 132(refrigerant)" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -518870.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     345.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-452400.0
-}

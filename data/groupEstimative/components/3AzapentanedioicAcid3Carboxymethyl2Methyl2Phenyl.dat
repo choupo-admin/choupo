@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Azapentanedioic acid, 3-carboxymethyl-2-methyl-2-phenyl-  (C13H15NO6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3AzapentanedioicAcid3Carboxymethyl2Methyl2Phenyl;
+formula     C13H15NO6;
+reviewStatus interim;
+InChIKey    ZTWLAMNUUPTBDY-UHFFFAOYSA-N;
+MW          281.264;      // g/mol [origin=calculated method=formula-sum]
+Tc          1077.14;      // K   [origin=predictive method=Tb/0.65]
+Pc          116.013;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5963;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          700.14;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      89087.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.8531044  2475.2631  -189.503);
+    Trange        (200.0  720.1);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (8.1295996 1.151734 -0.00071355689 1.5791889e-07);
+    Trange        (298.15  1000);
+}

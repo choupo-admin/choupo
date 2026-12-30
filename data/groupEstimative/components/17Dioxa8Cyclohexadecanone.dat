@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,7-dioxa-8-cyclohexadecanone  (C14H26O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        17Dioxa8Cyclohexadecanone;
+formula     C14H26O3;
+reviewStatus interim;
+InChIKey    UGVVIHHTDIQHSH-UHFFFAOYSA-N;
+MW          242.359;      // g/mol [origin=calculated method=formula-sum]
+Tc          915.82;      // K   [origin=predictive method=Tb/0.65]
+Pc          45.695;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2969;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          595.28;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57868.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1933568  2055.85  -104.348);
+    Trange        (200.0  615.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1236.14 -0.76446226 0.00019329829);
+    Trange        (200.0  595.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.63441  0.00163664  0);
+    Trange        (200.0  595.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.676107;
+        B     3195.5645;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  595.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.061543891;
+    B     0;
+    Tc    915.82;
+    n     1.12786;
+    Tmin  200.0;
+    Tmax  595.3;
+}

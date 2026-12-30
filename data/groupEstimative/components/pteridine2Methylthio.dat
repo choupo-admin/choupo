@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 2-methylthio-  (C7H6N4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine2Methylthio;
+formula     C7H6N4S;
+reviewStatus interim;
+InChIKey    LNTLWEUAGAFRJR-UHFFFAOYSA-N;
+MW          178.213;      // g/mol [origin=calculated method=formula-sum]
+Tc          914.92;      // K   [origin=predictive method=Tb/0.65]
+Pc          40.757;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2628;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          594.70;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55076.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1837315  2145.9063  -81.0766);
+    Trange        (200.0  614.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1740.5796 -1.8642894 0.00073209948);
+    Trange        (200.0  594.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2599136  0.00136768  0);
+    Trange        (200.0  594.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -14.357151;
+        B     3025.1255;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  594.7;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-13.006725 0.69706822 -0.00047504166 1.1334e-07);
+    Trange        (298.15  1000);
+}

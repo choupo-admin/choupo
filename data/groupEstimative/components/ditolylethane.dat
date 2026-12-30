@@ -1,25 +1,67 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: ditolylethane  (C16H18, CAS 4613-11-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,3-diphenylbutane  (C16H18)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        ditolylethane;
 formula     C16H18;
+reviewStatus interim;
 CAS         4613-11-0;
 InChIKey    NGCFVIRRWORSML-UHFFFAOYSA-N;
-MW          210.32;      // g/mol [origin=calculated method=formula-sum]
-Tc          858.38;      // K   [origin=predictive method=joback]
-Pc          23.203;      // bar [origin=predictive method=joback]
-omega       0.5074;      // -   [origin=predictive method=lee-kesler]
-Tb          618.16;      // K   [origin=predictive method=joback]
-HvapTb      54986.0;      // J/mol [origin=predictive method=joback]
+MW          210.320;      // g/mol [origin=calculated method=formula-sum]
+Tc          858.73;      // K   [origin=predictive method=Tb/0.65]
+Pc          54.635;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3588;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          558.18;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56590.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4157225  2049.8965  -93.3482);
+    Trange        (200.0  578.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1239.4365 -0.91948755 0.00027250375);
+    Trange        (200.0  558.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5258999  0.0012246  0);
+    Trange        (200.0  558.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.073158;
+        B     2483.4514;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  558.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.049172541;
+    B     0;
+    Tc    858.73;
+    n     0.844354;
+    Tmin  200.0;
+    Tmax  558.2;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   92823.5;      // J/mol ideal gas [network, indicative only]
+    s_298     537.772;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 76292.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group CH3; count 2; } { group CH; count 2; } { group dCH_ring; count 10; } { group dC_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-phenylbutan-2-ylbenzene" "ethane, ditolyl-" "meso-2,3-diphenylbutane" "benzene, 1,1'-(1,2-dimethyl-1,2-ethanediyl)bis-" "bibenzyl, .alpha.,.alpha.'-dimethyl-" "bibenzyl, .alpha.,.alpha.'-dimethyl-, dl-" "bibenzyl, .alpha.,.alpha.'-dimethyl-, erythro-" "benzene, 1,1'-(1,2-dimethyl-1,2-ethanediyl)bis-, (r*,s*)-" "benzene, 1,1'-(1,2-dimethyl-1,2-ethanediyl)bis-, (r*,r*)-(.+/-.)-" "dl-2,3-diphenylbutane" "erythro-2,3-diphenylbutane" "agn-pc-03e9zl" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   88930.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     547.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=303780.0
-}

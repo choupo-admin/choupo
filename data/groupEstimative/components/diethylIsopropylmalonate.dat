@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: diethyl isopropylmalonate  (C10H18O4, CAS 759-36-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Diethyl isopropylmalonate  (C10H18O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        diethylIsopropylmalonate;
 formula     C10H18O4;
+reviewStatus interim;
 CAS         759-36-4;
 InChIKey    BYQFBFWERHXONI-UHFFFAOYSA-N;
-MW          202.25;      // g/mol [origin=calculated method=formula-sum]
-Tc          725.70;      // K   [origin=predictive method=joback]
-Pc          21.593;      // bar [origin=predictive method=joback]
-omega       0.7310;      // -   [origin=predictive method=lee-kesler]
-Tb          543.96;      // K   [origin=predictive method=joback]
-HvapTb      51892.0;      // J/mol [origin=predictive method=joback]
+MW          202.250;      // g/mol [origin=calculated method=formula-sum]
+Tc          759.03;      // K   [origin=predictive method=Tb/0.65]
+Pc          58.848;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3869;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          493.37;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50479.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5638517  1918.0255  -72.5758);
+    Trange        (200.0  513.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1291.9112 -1.1453893 0.00039914274);
+    Trange        (200.0  493.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5044395  0.00143659  0);
+    Trange        (200.0  493.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.520317;
+        B     1984.62;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  493.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5922692;
+        D     -0.00135189;
+        E     0;
+        Tmin  200.0;
+        Tmax  493.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.056454527;
+    B     0;
+    Tc    759.03;
+    n     1.39349;
+    Tmin  200.0;
+    Tmax  493.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (41.252 0.85608 -0.0003374 -7.4e-09);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-0.71705114 1.0348047 -0.00059783014 1.2538693e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -892333.0;      // J/mol ideal gas [network, indicative only]
+    s_298     630.184;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 66956.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 2; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "diethyl 2-propan-2-ylpropanedioate" "1,3-diethyl 2-(propan-2-yl)propanedioate" "propanedioic acid, (1-methylethyl)-, diethyl ester" "ethyl isopropylmalonate" "diethyl 2-isopropylmalonate" "isopropylmalonic acid diethyl ester" "1,3-diethyl 2-isopropylpropanedioate" "malonic acid, isopropyl-, diethyl ester" "m289" "diethyl 2-(methylethyl)propane-1,3-dioate" "2-propan-2-ylpropanedioic acid diethyl ester" "malonicacid, ethylmethyl-, diethyl ester (7ci,8ci);propanedioic acid, ethylmethyl-,diethyl ester (9ci);diethyl 2-ethyl-2-methylmalonate;diethylethylmethylmalonate;diethyl methylethylmalonate;" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -894850.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     629.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-592300.0
-}

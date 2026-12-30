@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,6,7-tetracarbomethoxynaphthalene  (C18H16O8)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1267Tetracarbomethoxynaphthalene;
+formula     C18H16O8;
+reviewStatus interim;
+InChIKey    PURZTEAUNHESBR-UHFFFAOYSA-N;
+MW          360.318;      // g/mol [origin=calculated method=formula-sum]
+Tc          1093.72;      // K   [origin=predictive method=Tb/0.65]
+Pc          59.192;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3796;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          710.92;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      75154.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          407.20;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3582449  2439.0188  -150.548);
+    Trange        (407.2  730.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.1662465  0.00089916  0);
+    Trange        (407.2  710.9);
+}

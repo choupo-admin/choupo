@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethanone, 1-(2-pyridinyl)-, O-(6-chloro-4-pyrimidinyl)oxime  (C11H9ClN4O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethanone12PyridinylO6Chloro4PyrimidinylOxime;
+formula     C11H9ClN4O;
+reviewStatus interim;
+InChIKey    CYIDKMRQCBBIDR-LZYBPNLTSA-N;
+MW          248.670;      // g/mol [origin=calculated method=formula-sum]
+Tc          1045.25;      // K   [origin=predictive method=Tb/0.65]
+Pc          49.578;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3242;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          679.41;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67568.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          370.50;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2727284  2381.3478  -121.33);
+    Trange        (370.5  699.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1642.3812 -1.5448826 0.00051553771);
+    Trange        (370.5  679.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6142422  0.00124611  0);
+    Trange        (370.5  679.4);
+}
+surfaceTension   // network, screening only
+{
+    A     0.067300446;
+    B     0;
+    Tc    1045.25;
+    n     1.7661;
+    Tmin  370.5;
+    Tmax  679.4;
+}

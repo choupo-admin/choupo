@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dodecane, 1-(bis-2-hydroxybutyl) amino-  (C20H43NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dodecane1Bis2HydroxybutylAmino;
+formula     C20H43NO2;
+reviewStatus interim;
+InChIKey    DRNVEKFTJZVGKV-UHFFFAOYSA-N;
+MW          329.569;      // g/mol [origin=calculated method=formula-sum]
+Tc          1023.00;      // K   [origin=predictive method=Tb/0.65]
+Pc          34.107;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1933;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          664.95;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60593.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7842479  1994.5379  -137.087);
+    Trange        (200.0  684.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1215.3072 -1.1686226 0.00041396464);
+    Trange        (200.0  664.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.2898407  0.00124559  0);
+    Trange        (200.0  664.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -19.207672;
+        B     5078.0503;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  664.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.3746878;
+        D     -0.00119551;
+        E     0;
+        Tmin  200.0;
+        Tmax  664.9;
+    }
+}

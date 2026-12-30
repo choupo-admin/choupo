@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-methyl-1-nonene  (C10H20, CAS 2980-71-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-Methyl-1-nonene  (C10H20)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Methyl1Nonene;
 formula     C10H20;
+reviewStatus interim;
 CAS         2980-71-4;
 InChIKey    YLZQHQUVNZVGOK-UHFFFAOYSA-N;
-MW          140.27;      // g/mol [origin=calculated method=formula-sum]
-Tc          593.73;      // K   [origin=predictive method=joback]
-Pc          22.021;      // bar [origin=predictive method=joback]
-omega       0.4482;      // -   [origin=predictive method=lee-kesler]
-Tb          424.96;      // K   [origin=predictive method=joback]
-HvapTb      37264.0;      // J/mol [origin=predictive method=joback]
+MW          140.270;      // g/mol [origin=calculated method=formula-sum]
+Tc          679.06;      // K   [origin=predictive method=Tb/0.65]
+Pc          40.537;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2570;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          441.39;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      41417.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0830173  1497.1123  -74.2067);
+    Trange        (210.0  461.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1090.415 -1.3311138 0.00060600266);
+    Trange        (210.0  441.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2024755  0.00166157  0);
+    Trange        (210.0  441.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.041495;
+        B     1132.4396;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  441.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4277616;
+        D     -0.00214627;
+        E     0;
+        Tmin  210.0;
+        Tmax  441.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.067124024;
+    B     0;
+    Tc    679.06;
+    n     1.75536;
+    Tmin  210.0;
+    Tmax  441.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-8.884 0.93374 -0.0005454 1.27e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-48.307327 1.1221576 -0.00072168097 1.9124671e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -137715.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     539.680;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 49033.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 6; } { group dCH2; count 1; } { group dC; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-methylnon-1-ene" "1-nonene, 2-methyl-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -134090.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     536.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=112610.0
-}

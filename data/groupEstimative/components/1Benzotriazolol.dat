@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-benzotriazolol  (C6H5N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Benzotriazolol;
+formula     C6H5N3O;
+reviewStatus interim;
+InChIKey    ASOKPJOREAFHNY-UHFFFAOYSA-N;
+MW          135.126;      // g/mol [origin=calculated method=formula-sum]
+Tc          1072.68;      // K   [origin=predictive method=Tb/0.65]
+Pc          35.599;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2119;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          697.24;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63331.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          424.30;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9194307  2251.0026  -122.086);
+    Trange        (424.3  717.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.990018  0.00156667  0);
+    Trange        (424.3  697.2);
+}

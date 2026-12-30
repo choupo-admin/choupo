@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: cyclopentylcyclohexane  (C11H20, CAS 1606-08-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: cyclopentylcyclohexane  (C11H20)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        cyclopentylcyclohexane;
 formula     C11H20;
+reviewStatus interim;
 CAS         1606-08-2;
 InChIKey    WVABZRMBCQFXBK-UHFFFAOYSA-N;
 MW          152.281;      // g/mol [origin=calculated method=formula-sum]
-Tc          713.49;      // K   [origin=predictive method=joback]
-Pc          28.024;      // bar [origin=predictive method=joback]
-omega       0.3165;      // -   [origin=predictive method=lee-kesler]
-Tb          486.11;      // K   [origin=predictive method=joback]
-HvapTb      40766.0;      // J/mol [origin=predictive method=joback]
+Tc          749.83;      // K   [origin=predictive method=Tb/0.65]
+Pc          34.133;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1991;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          487.39;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      43486.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9090081  1593.3405  -79.1855);
+    Trange        (260.0  507.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1155.3948 -1.0031501 0.00033902044);
+    Trange        (260.0  487.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0195848  0.00180772  0);
+    Trange        (260.0  487.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.954667;
+        B     1798.1766;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  487.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7204254;
+        D     -0.00142798;
+        E     0;
+        Tmin  260.0;
+        Tmax  487.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.056921699;
+    B     0;
+    Tc    749.83;
+    n     1.23461;
+    Tmin  260.0;
+    Tmax  487.4;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +75,15 @@ idealGasHeatCapacity
     coefficients  (-133.2 1.3026 -0.000783 1.688e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2; count 9; } { group CH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH2_ring; count 9; } { group CH_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "cyclohexylcyclopentane" "cyclopentyl cyclohexane" "cyclohexane,cyclopentyl-" "cyclohexane, cyclopentyl-" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -155570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     503.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=102740.0
 }
+groups
+{
+    unifac ( { group CH2; count 9; } { group CH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2_ring; count 9; } { group CH_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "cyclohexylcyclopentane" "cyclopentyl cyclohexane" "cyclohexane,cyclopentyl-" "cyclohexane, cyclopentyl-" );

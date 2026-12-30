@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-Methyl-5-(3-methylbut-2-enyl)barbituric acid  (C10H14N2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        5Methyl53Methylbut2EnylBarbituricAcid;
+formula     C10H14N2O3;
+reviewStatus interim;
+InChIKey    CVWHRDJDXCEZGH-UHFFFAOYSA-N;
+MW          210.233;      // g/mol [origin=calculated method=formula-sum]
+Tc          1028.54;      // K   [origin=predictive method=Tb/0.65]
+Pc          79.631;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4775;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          668.55;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      76448.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.6208928  2384.0884  -151.973);
+    Trange        (200.0  688.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1638.3581 -1.6176586 0.00058421116);
+    Trange        (200.0  668.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4926608  0.00148842  0);
+    Trange        (200.0  668.5);
+}

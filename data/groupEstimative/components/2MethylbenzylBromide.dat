@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-methylbenzyl bromide  (C8H9Br, CAS 89-92-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-(Bromomethyl)-2-methyl-benzene  (C8H9Br)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2MethylbenzylBromide;
 formula     C8H9Br;
+reviewStatus interim;
 CAS         89-92-9;
 InChIKey    WGVYCXYGPNNUQA-UHFFFAOYSA-N;
 MW          185.064;      // g/mol [origin=calculated method=formula-sum]
-Tc          710.39;      // K   [origin=predictive method=joback]
-Pc          39.014;      // bar [origin=predictive method=joback]
-omega       0.4117;      // -   [origin=predictive method=lee-kesler]
-Tb          480.46;      // K   [origin=predictive method=joback]
-HvapTb      42775.0;      // J/mol [origin=predictive method=joback]
+Tc          751.47;      // K   [origin=predictive method=Tb/0.65]
+Pc          51.342;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3434;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          488.46;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47784.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4868526  1919.4894  -60.1064);
+    Trange        (300.0  508.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1723.1502 -1.3512002 0.00041642901);
+    Trange        (300.0  488.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0201572  0.00118801  0);
+    Trange        (300.0  488.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.269684;
+        B     1516.8523;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  488.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.958665;
+        D     -0.0007669;
+        E     0;
+        Tmin  300.0;
+        Tmax  488.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.058711954;
+    B     0;
+    Tc    751.47;
+    n     0.955198;
+    Tmin  300.0;
+    Tmax  488.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-15.799 0.66362 -0.00044696 1.187e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-37.566422 0.78111064 -0.00060696108 1.9556355e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   43319.0;      // J/mol ideal gas [network, indicative only]
+    s_298     405.855;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 58192.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-(bromomethyl)-2-methyl-benzene" "alpha-bromo-o-xylene" "1-(bromomethyl)-2-methylbenzene" "o-methylbenzyl bromide" "2-xylyl bromide" "o-xylyl bromide" "benzene, 1-(bromomethyl)-2-methyl-" "a-bromo-o-xylene" "2-(bromomethyl)toluene" "o-xylene, .alpha.-bromo-" "o-xylene, alpha-bromo-" "alpha-bromo-ortho-xylene" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   42940.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     406.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=133580.0
-}

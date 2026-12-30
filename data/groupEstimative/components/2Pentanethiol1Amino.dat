@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Pentanethiol, 1-amino-  (C5H13NS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Pentanethiol1Amino;
+formula     C5H13NS;
+reviewStatus interim;
+InChIKey    QCRMUEMAFOAZPC-UHFFFAOYSA-N;
+MW          119.226;      // g/mol [origin=calculated method=formula-sum]
+Tc          688.28;      // K   [origin=predictive method=Tb/0.65]
+Pc          64.079;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4173;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          447.38;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      46532.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6915186  1808.0875  -61.5157);
+    Trange        (200.0  467.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1223.9126 -1.1353072 0.0004158894);
+    Trange        (200.0  447.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0931506  0.00154785  0);
+    Trange        (200.0  447.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.523724;
+        B     1861.7131;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  447.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5609272;
+        D     -0.00103699;
+        E     0;
+        Tmin  200.0;
+        Tmax  447.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.056909922;
+    B     0;
+    Tc    688.28;
+    n     0.994509;
+    Tmin  200.0;
+    Tmax  447.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-6.4634156 0.69033552 -0.00038356823 7.5483144e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -83784.0;      // J/mol ideal gas [network, indicative only]
+    s_298     445.015;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 53885.0; }
+}

@@ -1,0 +1,65 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrazine  (C4H4N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazine;
+formula     C4H4N2;
+reviewStatus interim;
+InChIKey    KYQCOXFCLRTKLS-UHFFFAOYSA-N;
+MW          80.090;      // g/mol [origin=calculated method=formula-sum]
+Tc          627.00;      // K   [origin=measured]
+Pc          54.542;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1757;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          386.77;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35168.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          326.32;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1948833  1429.0829  -45.6345);
+    Trange        (326.3  406.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1533.489 -1.8227859 0.00079785529);
+    Trange        (326.3  386.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.5964967  0.0012779  0);
+    Trange        (326.3  386.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.228682;
+        B     1336.1757;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  326.3;
+        Tmax  386.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.064755438;
+    B     0;
+    Tc    627.00;
+    n     0.775854;
+    Tmin  326.3;
+    Tmax  386.8;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   196081.0;      // J/mol ideal gas [measured]
+    s_298     312.293;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 40500.0; }
+}

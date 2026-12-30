@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Sulfathiourea  (C7H9N3O2S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        sulfathiourea;
+formula     C7H9N3O2S2;
+reviewStatus interim;
+InChIKey    UEMLYRZWLVXWRU-UHFFFAOYSA-N;
+MW          231.288;      // g/mol [origin=calculated method=formula-sum]

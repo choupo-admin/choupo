@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Thiazolidinecarboxylic acid, 2-(2-chlorophenyl)-  (C10H10ClNO2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4ThiazolidinecarboxylicAcid22Chlorophenyl;
+formula     C10H10ClNO2S;
+reviewStatus interim;
+InChIKey    JMNONJXMGLSVNV-UHFFFAOYSA-N;
+MW          243.705;      // g/mol [origin=calculated method=formula-sum]
+Tc          1067.67;      // K   [origin=predictive method=Tb/0.65]
+Pc          55.700;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3597;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          693.98;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72072.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3102771  2370.4921  -143.29);
+    Trange        (200.0  714.0);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -224520.0;      // J/mol ideal gas [network, indicative only]
+    s_298     542.237;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 122148.0; }
+}

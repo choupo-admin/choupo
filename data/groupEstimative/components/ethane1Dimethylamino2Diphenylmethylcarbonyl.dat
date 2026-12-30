@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethane, 1-dimethylamino-2-diphenylmethylcarbonyl-  (C18H21NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethane1Dimethylamino2Diphenylmethylcarbonyl;
+formula     C18H21NO;
+reviewStatus interim;
+InChIKey    YOODYJXXRKFIGD-UHFFFAOYSA-N;
+MW          267.372;      // g/mol [origin=calculated method=formula-sum]
+Tc          1010.72;      // K   [origin=predictive method=Tb/0.65]
+Pc          43.293;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2790;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          656.97;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62851.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1449881  2252.5557  -112.779);
+    Trange        (200.0  677.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1355.0755 -1.0897968 0.00033641573);
+    Trange        (200.0  657.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7654901  0.00115003  0);
+    Trange        (200.0  657.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.547451;
+        B     3232.4441;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  657.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9653438;
+        D     -4.846e-05;
+        E     0;
+        Tmin  200.0;
+        Tmax  657.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.059933014;
+    B     0;
+    Tc    1010.72;
+    n     1.41142;
+    Tmin  200.0;
+    Tmax  657.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-82.499952 1.6888522 -0.0012067336 3.5004152e-07);
+    Trange        (298.15  1000);
+}

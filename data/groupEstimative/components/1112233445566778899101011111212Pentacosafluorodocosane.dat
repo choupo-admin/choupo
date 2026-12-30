@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12-pentacosafluorodocosane  (C22H21F25)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1112233445566778899101011111212Pentacosafluorodocosane;
+formula     C22H21F25;
+reviewStatus interim;
+InChIKey    YRBYBKZFEDWCDZ-UHFFFAOYSA-N;
+MW          760.360;      // g/mol [origin=calculated method=formula-sum]
+Tc          899.29;      // K   [origin=predictive method=Tb/0.65]
+Pc          43.531;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2712;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          584.54;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57972.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          361.10;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9451801  1751.1764  -140.019);
+    Trange        (361.1  604.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.273365;
+        B     2223.9844;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  361.1;
+        Tmax  584.5;
+    }
+}

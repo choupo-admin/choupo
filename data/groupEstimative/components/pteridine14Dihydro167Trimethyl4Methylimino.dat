@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 1,4-dihydro-1,6,7-trimethyl-4-methylimino-  (C10H13N5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine14Dihydro167Trimethyl4Methylimino;
+formula     C10H13N5;
+reviewStatus interim;
+InChIKey    YOMHPTQUVUQAJZ-UHFFFAOYSA-N;
+MW          203.249;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7021479  0.00102298  0);
+    Trange        (200.0  550.0);
+}

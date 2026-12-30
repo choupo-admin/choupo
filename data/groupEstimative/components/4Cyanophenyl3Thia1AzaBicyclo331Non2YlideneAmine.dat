@@ -1,0 +1,27 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (4-cyanophenyl)-[3-thia-1-aza-bicyclo[3.3.1]non-2-ylidene]amine  (C14H15N3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Cyanophenyl3Thia1AzaBicyclo331Non2YlideneAmine;
+formula     C14H15N3S;
+reviewStatus interim;
+InChIKey    KOJOGXNCWSQGBP-UHFFFAOYSA-N;
+MW          257.355;      // g/mol [origin=calculated method=formula-sum]
+Tm          386.20;      // K   [origin=measured]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6736234  0.00129074  0);
+    Trange        (386.2  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.086473082;
+    B     0;
+    Tc    1153.85;
+    n     2.33232;
+    Tmin  386.2;
+    Tmax  550.0;
+}

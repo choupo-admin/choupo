@@ -1,31 +1,74 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,1-dicyclohexyldodecane  (C24H46, CAS 18254-57-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,1-dicyclohexyldodecane  (C24H46)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        11Dicyclohexyldodecane;
 formula     C24H46;
+reviewStatus interim;
 CAS         18254-57-4;
 InChIKey    ZNUYDMONISMCKK-UHFFFAOYSA-N;
 MW          334.632;      // g/mol [origin=calculated method=formula-sum]
-Tc          987.19;      // K   [origin=predictive method=joback]
-Pc          10.379;      // bar [origin=predictive method=joback]
-omega       0.7515;      // -   [origin=predictive method=lee-kesler]
-Tb          787.38;      // K   [origin=predictive method=joback]
-HvapTb      69488.0;      // J/mol [origin=predictive method=joback]
+Tc          1065.60;      // K   [origin=predictive method=Tb/0.65]
+Pc          36.811;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2183;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          692.64;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64718.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          300.60;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8459716  2092.9332  -147.64);
+    Trange        (300.6  712.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1098.3278 -0.84638332 0.00024519447);
+    Trange        (300.6  692.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.1756585  0.00112493  0);
+    Trange        (300.6  692.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.123952;
+        B     3502.9653;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.6;
+        Tmax  692.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.05124799;
+    B     0;
+    Tc    1065.60;
+    n     1.81006;
+    Tmin  300.6;
+    Tmax  692.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-151.82 2.53392 -0.001447 2.931e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-103.26036 2.4680605 -0.0015580021 3.9844665e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -465938.0;      // J/mol ideal gas [network, indicative only]
+    s_298     936.749;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 109862.0; }
 }
 groups
 {
@@ -33,9 +76,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 10; } { group CH; count 1; } { group CH2_ring; count 10; } { group CH_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-cyclohexyldodecylcyclohexane" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -435330.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1020.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=197660.0
-}

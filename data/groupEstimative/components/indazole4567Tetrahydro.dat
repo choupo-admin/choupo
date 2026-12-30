@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: indazole, 4,5,6,7-tetrahydro-  (C7H10N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        indazole4567Tetrahydro;
+formula     C7H10N2;
+reviewStatus interim;
+InChIKey    GDSQTWDUCDSZEY-UHFFFAOYSA-N;
+MW          122.171;      // g/mol [origin=calculated method=formula-sum]
+Tc          809.72;      // K   [origin=predictive method=Tb/0.65]
+Pc          54.062;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3599;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          526.32;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52378.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5159829  2059.6522  -69.6565);
+    Trange        (200.0  546.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1393.0725 -1.3045963 0.00047060768);
+    Trange        (200.0  526.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.910176  0.00168162  0);
+    Trange        (200.0  526.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.103328;
+        B     2470.7903;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  526.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.06688414;
+    B     0;
+    Tc    809.72;
+    n     1.07119;
+    Tmin  200.0;
+    Tmax  526.3;
+}

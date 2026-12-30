@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: dimethyl itaconate  (C7H10O4, CAS 617-52-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: dimethyl itaconate  (C7H10O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        dimethylItaconate;
 formula     C7H10O4;
+reviewStatus interim;
 CAS         617-52-7;
 InChIKey    ZWWQRMFIZFPUAA-UHFFFAOYSA-N;
 MW          158.153;      // g/mol [origin=calculated method=formula-sum]
-Tc          659.52;      // K   [origin=predictive method=joback]
-Pc          29.763;      // bar [origin=predictive method=joback]
-omega       0.6006;      // -   [origin=predictive method=lee-kesler]
-Tb          472.76;      // K   [origin=predictive method=joback]
-HvapTb      45400.0;      // J/mol [origin=predictive method=joback]
+Tc          739.91;      // K   [origin=predictive method=Tb/0.65]
+Pc          63.123;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4117;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          480.94;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49921.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6626432  1923.7621  -67.8465);
+    Trange        (320.0  500.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1498.4162 -1.4231832 0.00050953129);
+    Trange        (320.0  480.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2391724  0.00134626  0);
+    Trange        (320.0  480.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.38817;
+        B     1912.1492;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  480.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4386346;
+        D     -0.00149527;
+        E     0;
+        Tmin  320.0;
+        Tmax  480.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.057558029;
+    B     0;
+    Tc    739.91;
+    n     1.10224;
+    Tmin  320.0;
+    Tmax  480.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (44.661 0.53914 -0.000193 -2.29e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (11.382563 0.69405459 -0.00041546537 8.9618153e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -706730.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     522.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-533390.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group dCH2; count 1; } { group dC; count 1; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dimethyl 2-methylidenebutanedioate" "dimethylitaconate" "itaconic acid dimethyl ester" "itaconic acid, dimethyl ester" "dimethyl 2-methylenesuccinate" "butanedioic acid, methylene-, dimethyl ester" "succinic acid, methylene-, dimethyl ester" "dimethyl 2-methylenebutane-1,4-dioate" "itaconic acid, dimethylester" "methylenesuccinic acid, dimethyl ester" "1,4-dimethyl 2-methylidenebutanedioate" "2-methylene-succinic acid dimethyl ester" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -706730.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     522.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-533390.0
-}

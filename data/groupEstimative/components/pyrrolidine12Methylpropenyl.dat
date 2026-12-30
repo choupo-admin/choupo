@@ -1,25 +1,60 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: pyrrolidine, 1-(2-methylpropenyl)-  (C8H15N, CAS 2403-57-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: pyrrolidine, 1-(2-methylprop-1-enyl)-  (C8H15N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        pyrrolidine12Methylpropenyl;
 formula     C8H15N;
+reviewStatus interim;
 CAS         2403-57-8;
 InChIKey    PAXNHQZTZQFBPC-UHFFFAOYSA-N;
 MW          125.215;      // g/mol [origin=calculated method=formula-sum]
-Tc          611.96;      // K   [origin=predictive method=joback]
-Pc          32.916;      // bar [origin=predictive method=joback]
-omega       0.3567;      // -   [origin=predictive method=lee-kesler]
-Tb          414.80;      // K   [origin=predictive method=joback]
-HvapTb      35877.0;      // J/mol [origin=predictive method=joback]
+Tc          695.58;      // K   [origin=predictive method=Tb/0.65]
+Pc          42.002;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2710;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          452.13;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      42536.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1670789  1593.2184  -69.2659);
+    Trange        (200.0  472.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1153.7431 -1.0387946 0.00037090866);
+    Trange        (200.0  452.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.018143  0.00162585  0);
+    Trange        (200.0  452.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.680589;
+        B     1581.3514;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  452.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.05927919;
+    B     0;
+    Tc    695.58;
+    n     1.14506;
+    Tmin  200.0;
+    Tmax  452.1;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +62,15 @@ idealGasHeatCapacity
     coefficients  (-90.25 1.07544 -0.0008393 2.682e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 2; } { group CH2; count 3; } { group CH=C; count 1; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 2; } { group dCH; count 1; } { group dC; count 1; } { group CH2_ring; count 4; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "1-(2-methylprop-1-enyl)pyrrolidine" "pyrrolidine, 1-(2-methyl-1-propenyl)-" "1-(2-methyl-1-propenyl)pyrrolidine" "1-(2-methyl-prop-1-enyl)-pyrrolidine" "pyrrolidine,1-(2-methyl-1-propen-1-yl)-" "pyrrolidine,1-(2-methyl-1-propenyl)- (9ci); pyrrolidine, 1-(2-methylpropenyl)-(6ci,7ci,8ci); 1-(2-methyl-1-propen-1-yl)pyrrolidine;1-(2-methyl-1-propenyl)pyrrolidine; 1-(2-methylpropenyl)pyrrolidine;1-pyrrolidino-2-methylpropene; 1-pyrrolidinoisobutene;2-methyl-1-pyrrolidinopropene; isobutyraldehyde pyrrolidine enamine;n-(2-methyl-1-propenyl)pyrrolidine; n-isobutenylpyrrolidine" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   53490.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     444.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=255290.0
 }
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 3; } { group CH=C; count 1; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 2; } { group dCH; count 1; } { group dC; count 1; } { group CH2_ring; count 4; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-(2-methylprop-1-enyl)pyrrolidine" "pyrrolidine, 1-(2-methyl-1-propenyl)-" "1-(2-methyl-1-propenyl)pyrrolidine" "1-(2-methyl-prop-1-enyl)-pyrrolidine" "pyrrolidine,1-(2-methyl-1-propen-1-yl)-" "pyrrolidine,1-(2-methyl-1-propenyl)- (9ci); pyrrolidine, 1-(2-methylpropenyl)-(6ci,7ci,8ci); 1-(2-methyl-1-propen-1-yl)pyrrolidine;1-(2-methyl-1-propenyl)pyrrolidine; 1-(2-methylpropenyl)pyrrolidine;1-pyrrolidino-2-methylpropene; 1-pyrrolidinoisobutene;2-methyl-1-pyrrolidinopropene; isobutyraldehyde pyrrolidine enamine;n-(2-methyl-1-propenyl)pyrrolidine; n-isobutenylpyrrolidine" );

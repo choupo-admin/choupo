@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-[[4-(Phenylazo) phenyl] azo]-2-naphthol  (C22H16N4O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        14PhenylazoPhenylAzo2Naphthol;
+formula     C22H16N4O;
+reviewStatus interim;
+InChIKey    FHNINJWBTRXEBC-UHFFFAOYSA-N;
+MW          352.397;      // g/mol [origin=calculated method=formula-sum]

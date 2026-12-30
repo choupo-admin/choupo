@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-Ethanedione dioxime, 1,2-diphenyl-  (C14H12N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        12EthanedioneDioxime12Diphenyl;
+formula     C14H12N2O2;
+reviewStatus interim;
+InChIKey    JJZONEUCDUQVGR-UHFFFAOYSA-N;
+MW          240.262;      // g/mol [origin=calculated method=formula-sum]
+Tc          1122.47;      // K   [origin=predictive method=Tb/0.65]
+Pc          26.334;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1105;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          729.60;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60330.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.61798  2204.1741  -119.411);
+    Trange        (200.0  749.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6018347  0.00127695  0);
+    Trange        (200.0  729.6);
+}
+surfaceTension   // network, screening only
+{
+    A     0.07324312;
+    B     0;
+    Tc    1122.47;
+    n     1.68706;
+    Tmin  200.0;
+    Tmax  729.6;
+}

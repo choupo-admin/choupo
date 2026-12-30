@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,7-Naphthalenedisulfonic acid, 6-(4-acetylaminophenylazo)-4-amino-5-hydroxy-  (C18H16N4O8S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        27NaphthalenedisulfonicAcid64Acetylaminophenylazo4Amino5Hydr;
+formula     C18H16N4O8S2;
+reviewStatus interim;
+InChIKey    JYKUYJIRFWOPKB-UHFFFAOYSA-N;
+MW          480.466;      // g/mol [origin=calculated method=formula-sum]

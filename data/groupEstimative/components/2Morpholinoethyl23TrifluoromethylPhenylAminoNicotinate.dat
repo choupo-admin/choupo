@@ -1,0 +1,33 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-morpholinoethyl 2-((3-(trifluoromethyl)phenyl)amino)nicotinate  (C19H20F3N3O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Morpholinoethyl23TrifluoromethylPhenylAminoNicotinate;
+formula     C19H20F3N3O3;
+reviewStatus interim;
+InChIKey    LDXSPUSKBDTEKA-UHFFFAOYSA-N;
+MW          395.381;      // g/mol [origin=calculated method=formula-sum]
+Tm          298.75;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1588.8621 -1.1071611 0.0003056865);
+    Trange        (298.8  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.343726  0.00081473  0);
+    Trange        (298.8  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.087060758;
+    B     0;
+    Tc    1153.85;
+    n     2.67474;
+    Tmin  298.8;
+    Tmax  550.0;
+}

@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: chromone-3-carboxylic acid  (C10H6O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        chromone3CarboxylicAcid;
+formula     C10H6O4;
+reviewStatus interim;
+InChIKey    PCIITXGDSHXTSN-UHFFFAOYSA-N;
+MW          190.154;      // g/mol [origin=calculated method=formula-sum]
+Tc          986.67;      // K   [origin=predictive method=Tb/0.65]
+Pc          60.077;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3870;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          641.34;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67497.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          474.30;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4267462  2280.2362  -125.565);
+    Trange        (474.3  661.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1561224  0.00168398  0);
+    Trange        (474.3  641.3);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-14.264862 0.80039222 -0.00061379316 1.8420523e-07);
+    Trange        (298.15  1000);
+}

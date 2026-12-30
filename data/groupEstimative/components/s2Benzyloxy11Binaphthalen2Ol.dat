@@ -1,0 +1,33 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (S)-2'-(benzyloxy)-(1,1'-binaphthalen)-2-ol  (C27H20O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        s2Benzyloxy11Binaphthalen2Ol;
+formula     C27H20O2;
+reviewStatus interim;
+InChIKey    WLKLZUQBHZFLMA-UHFFFAOYSA-N;
+MW          376.455;      // g/mol [origin=calculated method=formula-sum]
+Tm          346.10;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1544.6786 -1.2919012 0.0004085331);
+    Trange        (346.1  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.3736442  0.0003378  0);
+    Trange        (346.1  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.092664145;
+    B     0;
+    Tc    1153.85;
+    n     2.6991;
+    Tmin  346.1;
+    Tmax  550.0;
+}

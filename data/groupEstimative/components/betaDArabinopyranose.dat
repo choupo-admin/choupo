@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: .beta.-D-arabinopyranose  (C5H10O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        betaDArabinopyranose;
+formula     C5H10O5;
+reviewStatus interim;
+InChIKey    SRBFZHDQGSBBOR-SQOUGZDYSA-N;
+MW          150.130;      // g/mol [origin=calculated method=formula-sum]

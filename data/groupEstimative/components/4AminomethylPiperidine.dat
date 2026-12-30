@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-(aminomethyl)piperidine  (C6H14N2, CAS 7144-05-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 4-Piperidinemethanamine  (C6H14N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4AminomethylPiperidine;
 formula     C6H14N2;
+reviewStatus interim;
 CAS         7144-05-0;
 InChIKey    LTEKQAPRXFBRNN-UHFFFAOYSA-N;
 MW          114.192;      // g/mol [origin=calculated method=formula-sum]
-Tc          705.48;      // K   [origin=predictive method=joback]
-Pc          44.033;      // bar [origin=predictive method=joback]
-omega       0.4613;      // -   [origin=predictive method=lee-kesler]
-Tb          477.51;      // K   [origin=predictive method=joback]
-HvapTb      46778.0;      // J/mol [origin=predictive method=joback]
+Tc          720.56;      // K   [origin=predictive method=Tb/0.65]
+Pc          52.403;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3453;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          468.37;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      46884.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3845232  1717.5135  -76.1333);
+    Trange        (300.0  488.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1270.9273 -1.1757043 0.00041583405);
+    Trange        (300.0  468.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0117654  0.00164453  0);
+    Trange        (300.0  468.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.522999;
+        B     2473.3345;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  468.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.601056;
+        D     -0.000766;
+        E     0;
+        Tmin  300.0;
+        Tmax  468.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.052679831;
+    B     0;
+    Tc    720.56;
+    n     0.732207;
+    Tmin  300.0;
+    Tmax  468.4;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +75,15 @@ idealGasHeatCapacity
     coefficients  (-44.759 0.7444 -0.0003664 4.79e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2; count 3; } { group CH; count 1; } { group CH2NH2; count 1; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH2; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 1; } { group NH2; count 1; } { group NH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "piperidin-4-ylmethanamine" "4-piperidinemethanamine" "4-aminomethylpiperidine" "4-piperidylmethylamine" "4-aminomethyl piperidine" "4-(amionomethyl)piperidine" "piperidine, 4-(aminomethyl)-" "4-(aminomethyl)-1-piperidine" "1-(piperidin-4-yl)methanamine" "(piperidin-4-yl)methanamine" "(piperidin-4-yl)methylamine" "4-amp" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -41250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     404.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=178250.0
 }
+groups
+{
+    unifac ( { group CH2; count 3; } { group CH; count 1; } { group CH2NH2; count 1; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 1; } { group NH2; count 1; } { group NH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "piperidin-4-ylmethanamine" "4-piperidinemethanamine" "4-aminomethylpiperidine" "4-piperidylmethylamine" "4-aminomethyl piperidine" "4-(amionomethyl)piperidine" "piperidine, 4-(aminomethyl)-" "4-(aminomethyl)-1-piperidine" "1-(piperidin-4-yl)methanamine" "(piperidin-4-yl)methanamine" "(piperidin-4-yl)methylamine" "4-amp" );

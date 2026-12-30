@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,7-di-tert-butylfluorene  (C21H26)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        27DiTertButylfluorene;
+formula     C21H26;
+reviewStatus interim;
+InChIKey    DFZYPLLGAQIQTD-UHFFFAOYSA-N;
+MW          278.439;      // g/mol [origin=calculated method=formula-sum]
+Tc          1086.64;      // K   [origin=predictive method=Tb/0.65]
+Pc          29.687;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1523;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          706.32;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60343.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          395.90;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7712217  2244.2136  -110.323);
+    Trange        (395.9  726.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.9307309  0.00081029  0);
+    Trange        (395.9  706.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.198971;
+        B     4045.2561;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  395.9;
+        Tmax  706.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.042127269;
+    B     0;
+    Tc    1086.64;
+    n     1.07986;
+    Tmin  395.9;
+    Tmax  706.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-120.07849 2.1281625 -0.0015390116 4.602719e-07);
+    Trange        (298.15  1000);
+}

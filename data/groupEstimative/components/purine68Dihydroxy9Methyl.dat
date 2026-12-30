@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 6,8-dihydroxy-9-methyl-  (C6H6N4O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        purine68Dihydroxy9Methyl;
+formula     C6H6N4O2;
+reviewStatus interim;
+InChIKey    SFUGVQVXSJRUDK-UHFFFAOYSA-N;
+MW          166.140;      // g/mol [origin=calculated method=formula-sum]

@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,6-Diethyl-4-acetaminophenol  (C12H17NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        26Diethyl4Acetaminophenol;
+formula     C12H17NO2;
+reviewStatus interim;
+InChIKey    SFSBHFKLYRBMQV-UHFFFAOYSA-N;
+MW          207.273;      // g/mol [origin=calculated method=formula-sum]
+Tc          965.72;      // K   [origin=predictive method=Tb/0.65]
+Pc          72.557;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4487;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          627.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69656.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5783406  2264.3457  -132.519);
+    Trange        (200.0  647.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1480.4763 -1.4021102 0.00049590954);
+    Trange        (200.0  627.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6555591  0.00116302  0);
+    Trange        (200.0  627.7);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4749314;
+        D     -0.00081323;
+        E     0;
+        Tmin  200.0;
+        Tmax  627.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.064080119;
+    B     0;
+    Tc    965.72;
+    n     1.35198;
+    Tmin  200.0;
+    Tmax  627.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-37.372623 1.2393269 -0.00081674766 2.1222791e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,18 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -[(3-methoxyphenyl)methyl]-N -(phenylmethyl)thiourea  (C16H18N2OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n3MethoxyphenylMethylNPhenylmethylThiourea;
+formula     C16H18N2OS;
+reviewStatus interim;
+InChIKey    QCGNJXDJWYGJCP-UHFFFAOYSA-N;
+MW          286.393;      // g/mol [origin=calculated method=formula-sum]
+Tm          345.00;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1585.4904 -1.4868717 0.00051428459);
+    Trange        (345.0  550.0);
+}

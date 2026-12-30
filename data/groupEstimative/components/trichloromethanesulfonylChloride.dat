@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trichloromethanesulfonyl chloride  (CCl4O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        trichloromethanesulfonylChloride;
+formula     CCl4O2S;
+reviewStatus interim;
+InChIKey    ZCPSWAFANXCCOT-UHFFFAOYSA-N;
+MW          217.869;      // g/mol [origin=calculated method=formula-sum]
+Tc          699.72;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.005;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2678;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          454.82;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      41735.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          416.07;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.26519  1721.5845  -50.638);
+    Trange        (416.1  474.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.593305;
+        B     1502.3038;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  416.1;
+        Tmax  454.8;
+    }
+}

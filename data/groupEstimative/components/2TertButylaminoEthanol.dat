@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-(tert-butylamino)ethanol  (C6H15NO, CAS 4620-70-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-(tert-Butylamino)-ethanol  (C6H15NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2TertButylaminoEthanol;
 formula     C6H15NO;
+reviewStatus interim;
 CAS         4620-70-6;
 InChIKey    IUXYVKZUDNLISR-UHFFFAOYSA-N;
 MW          117.192;      // g/mol [origin=calculated method=formula-sum]
-Tc          650.73;      // K   [origin=predictive method=joback]
-Pc          35.856;      // bar [origin=predictive method=joback]
-omega       0.8292;      // -   [origin=predictive method=lee-kesler]
-Tb          476.00;      // K   [origin=predictive method=joback]
-HvapTb      50769.0;      // J/mol [origin=predictive method=joback]
+Tc          702.83;      // K   [origin=predictive method=Tb/0.65]
+Pc          75.232;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4666;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          456.84;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50238.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7394986  1782.2247  -80.3505);
+    Trange        (320.0  476.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1210.6458 -1.1560478 0.00041839783);
+    Trange        (320.0  456.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9381285  0.00247619  0);
+    Trange        (320.0  456.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.604156;
+        B     4133.167;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  456.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5375904;
+        D     -0.00104223;
+        E     0;
+        Tmin  320.0;
+        Tmax  456.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.047408424;
+    B     0;
+    Tc    702.83;
+    n     0.911951;
+    Tmin  320.0;
+    Tmax  456.8;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -293124.0;      // J/mol ideal gas [network, indicative only]
+    s_298     459.694;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 62253.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 3; } { group CH2; count 2; } { group C; count 1; } { group OH; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-tert-butylethanolamine" "tert-butylaminoethanol" "t-butylethanolamine" "n-t-butylethanolamine" "ethanol, 2-(tert-butylamino)-" "2-((1,1-dimethylethyl)amino)ethanol" "ethanol, 2-((1,1-dimethylethyl)amino)-" "ethanol, 2-[(1,1-dimethylethyl)amino]-" "agn-pc-0d5ook" ".beta.-tert-butylaminoethanol" "q2mx1&1&1" "ethanol,1-dimethylethyl)amino]-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -274680.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     442.39;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-44950.0
-}

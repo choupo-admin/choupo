@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1H-Indazole-4-sulfonic acid, 6-hydroxy-7-nitroso-  (C7H5N3O5S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1HIndazole4SulfonicAcid6Hydroxy7Nitroso;
+formula     C7H5N3O5S;
+reviewStatus interim;
+InChIKey    CFHNLAFFBRGEPR-UHFFFAOYSA-N;
+MW          243.193;      // g/mol [origin=calculated method=formula-sum]

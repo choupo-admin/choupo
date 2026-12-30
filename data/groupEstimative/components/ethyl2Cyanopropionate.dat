@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethyl 2-cyanopropionate  (C6H9NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethyl2Cyanopropionate;
+formula     C6H9NO2;
+reviewStatus interim;
+InChIKey    MIHRVXYXORIINI-UHFFFAOYSA-N;
+MW          127.143;      // g/mol [origin=calculated method=formula-sum]
+Tc          717.28;      // K   [origin=predictive method=Tb/0.65]
+Pc          60.614;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4007;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          466.23;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47463.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6887261  1922.8621  -55.628);
+    Trange        (200.0  486.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1340.5311 -1.2208715 0.00043819434);
+    Trange        (200.0  466.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0669972  0.00140445  0);
+    Trange        (200.0  466.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.93839;
+        B     1678.6072;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  466.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4168686;
+        D     -0.00153172;
+        E     0;
+        Tmin  200.0;
+        Tmax  466.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.062454489;
+    B     0;
+    Tc    717.28;
+    n     1.18612;
+    Tmin  200.0;
+    Tmax  466.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-6.0462438 0.65498373 -0.00041217945 9.7416539e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -325874.5;      // J/mol ideal gas [network, indicative only]
+    s_298     449.987;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 58600.0; }
+}

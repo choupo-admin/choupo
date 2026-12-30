@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-furoic acid hydrazide  (C5H6N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2FuroicAcidHydrazide;
+formula     C5H6N2O2;
+reviewStatus interim;
+InChIKey    SKTSVWWOAIAIKI-UHFFFAOYSA-N;
+MW          126.115;      // g/mol [origin=calculated method=formula-sum]
+Tc          1054.82;      // K   [origin=predictive method=Tb/0.65]
+Pc          19.605;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0123;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          685.63;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51011.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.3465394  1969.123  -96.2216);
+    Trange        (420.0  705.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1822.1143 -2.0493211 0.00077111543);
+    Trange        (420.0  685.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0784557  0.00143546  0);
+    Trange        (420.0  685.6);
+}
+surfaceTension   // network, screening only
+{
+    A     0.07991153;
+    B     0;
+    Tc    1054.82;
+    n     1.68353;
+    Tmin  420.0;
+    Tmax  685.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (2.7927232 0.53236 -0.0003323579 7.1106435e-08);
+    Trange        (298.15  1000);
+}

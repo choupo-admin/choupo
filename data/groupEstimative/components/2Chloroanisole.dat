@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-chloroanisole  (C7H7ClO, CAS 766-51-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-chloro-2-methoxybenzene  (C7H7ClO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Chloroanisole;
 formula     C7H7ClO;
+reviewStatus interim;
 CAS         766-51-8;
 InChIKey    QGRPVMLBTFGQDQ-UHFFFAOYSA-N;
 MW          142.582;      // g/mol [origin=calculated method=formula-sum]
-Tc          670.90;      // K   [origin=predictive method=joback]
-Pc          37.730;      // bar [origin=predictive method=joback]
-omega       0.3748;      // -   [origin=predictive method=lee-kesler]
-Tb          451.27;      // K   [origin=predictive method=joback]
-HvapTb      40909.0;      // J/mol [origin=predictive method=joback]
+Tc          730.08;      // K   [origin=predictive method=Tb/0.65]
+Pc          51.645;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3455;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          474.56;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      46475.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4966485  1870.9996  -57.9379);
+    Trange        (250.0  494.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1493.3248 -1.1925455 0.00037884681);
+    Trange        (250.0  474.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9952216  0.00113012  0);
+    Trange        (250.0  474.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.329836;
+        B     1498.2645;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  474.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.7376902;
+        D     -0.00093144;
+        E     0;
+        Tmin  250.0;
+        Tmax  474.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.061455325;
+    B     0;
+    Tc    730.08;
+    n     0.993588;
+    Tmin  250.0;
+    Tmax  474.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (15.31 0.47402 -0.00023056 2.69e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-20.639662 0.69187919 -0.00052915466 1.6617565e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -113009.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     400.635;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 55000.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group Cl; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-chloranyl-2-methoxy-benzene" "1-chloro-2-methoxybenzene" "o-chloroanisole" "benzene, 1-chloro-2-methoxy-" "anisole, o-chloro-" "o-chlorophenyl methyl ether" "2-chlorophenol methyl ether" "2-chloro-1-methoxybenzene" "1-chloro-2-methoxy-benzene" "anisole, o-chloro- (8ci)" "l244" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -110710.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     360.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-6090.0
-}

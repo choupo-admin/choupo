@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Allyl (hydroxymethyl)-carbamate  (C5H9NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        allylHydroxymethylCarbamate;
+formula     C5H9NO3;
+reviewStatus interim;
+InChIKey    GOPSAMYJSPYXPL-UHFFFAOYSA-N;
+MW          131.131;      // g/mol [origin=calculated method=formula-sum]
+Tc          827.69;      // K   [origin=predictive method=Tb/0.65]
+Pc          38.597;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2418;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          538.00;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49527.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0648569  1843.487  -83.8426);
+    Trange        (340.0  558.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1518.0173 -1.3097321 0.00042629232);
+    Trange        (340.0  538.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9333765  0.0020622  0);
+    Trange        (340.0  538.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4098356;
+        D     -0.00084612;
+        E     0;
+        Tmin  340.0;
+        Tmax  538.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.06082501;
+    B     0;
+    Tc    827.69;
+    n     0.957188;
+    Tmin  340.0;
+    Tmax  538.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (13.760406 0.50840932 -0.00027376654 4.4575083e-08);
+    Trange        (298.15  1000);
+}

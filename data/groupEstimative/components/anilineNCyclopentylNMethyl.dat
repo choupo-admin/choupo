@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aniline, N-cyclopentyl-N-methyl-  (C12H17N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        anilineNCyclopentylNMethyl;
+formula     C12H17N;
+reviewStatus interim;
+InChIKey    ZPWSDUMJLDOMDQ-UHFFFAOYSA-N;
+MW          175.275;      // g/mol [origin=calculated method=formula-sum]
+Tc          841.48;      // K   [origin=predictive method=Tb/0.65]
+Pc          55.450;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3657;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          546.96;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55317.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4748083  2067.9621  -84.2366);
+    Trange        (200.0  567.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1251.8461 -0.94039267 0.00028234728);
+    Trange        (200.0  547.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2580047  0.00142566  0);
+    Trange        (200.0  547.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.660129;
+        B     2246.5095;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  547.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.05797791;
+    B     0;
+    Tc    841.48;
+    n     1.06031;
+    Tmin  200.0;
+    Tmax  547.0;
+}

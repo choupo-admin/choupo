@@ -1,31 +1,55 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: benzo[c]phenanthrene  (C18H12, CAS 195-19-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Benzo[c]phenanthrene  (C18H12)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        benzoCPhenanthrene;
 formula     C18H12;
+reviewStatus interim;
 CAS         195-19-7;
 InChIKey    TUAHORSUHVUKBD-UHFFFAOYSA-N;
 MW          228.294;      // g/mol [origin=calculated method=formula-sum]
-Tc          968.67;      // K   [origin=predictive method=joback]
-Pc          27.412;      // bar [origin=predictive method=joback]
-omega       0.6556;      // -   [origin=predictive method=lee-kesler]
-Tb          705.02;      // K   [origin=predictive method=joback]
-HvapTb      64182.0;      // J/mol [origin=predictive method=joback]
-
-vaporPressure
+liquidHeatCapacity
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4955756  0.00112082  0);
+    Trange        (350.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.44783;
+        B     2696.6433;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.063262568;
+    B     0;
+    Tc    1153.85;
+    n     1.35227;
+    Tmin  350.0;
+    Tmax  550.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-113.11 1.5048 -0.00126268 4.22e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-112.64345 1.5376185 -0.0012755087 4.3035032e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   264618.0;      // J/mol ideal gas [network, indicative only]
+    s_298     458.283;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 100589.0; }
 }
 groups
 {
@@ -33,9 +57,3 @@ groups
     joback ( { group dCH_ring; count 12; } { group dC_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3,4-benzophenanthrene" "tetrahelicene" "3,4-benzphenanthrene" "benzo(c)phenanthrene" "benzo[e]phenanthrene" "tuahorsuhvukbd-uhfffaoysa-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   371950.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     411.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=513780.0
-}

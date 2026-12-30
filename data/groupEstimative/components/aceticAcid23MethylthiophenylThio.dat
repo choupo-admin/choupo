@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetic acid, 2-(3-methylthiophenyl)thio-  (C9H10O2S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        aceticAcid23MethylthiophenylThio;
+formula     C9H10O2S2;
+reviewStatus interim;
+InChIKey    PROAUUPRFNKBPA-UHFFFAOYSA-N;
+MW          214.297;      // g/mol [origin=calculated method=formula-sum]
+Tc          1054.36;      // K   [origin=predictive method=Tb/0.65]
+Pc          53.013;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3442;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          685.34;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70001.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2836401  2350.7877  -135.819);
+    Trange        (200.0  705.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1748.1356 -1.772695 0.00065031834);
+    Trange        (200.0  685.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4378786  0.0015206  0);
+    Trange        (200.0  685.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.070907;
+        B     3766.3154;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  685.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6499704;
+        D     -0.00052613;
+        E     0;
+        Tmin  200.0;
+        Tmax  685.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.081054221;
+    B     0;
+    Tc    1054.36;
+    n     1.75805;
+    Tmin  200.0;
+    Tmax  685.3;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -230334.5;      // J/mol ideal gas [network, indicative only]
+    s_298     542.081;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 112645.0; }
+}

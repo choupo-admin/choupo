@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-Cyclopropanedicarboxylic acid, 1,2-diethyl-  (C9H14O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        12CyclopropanedicarboxylicAcid12Diethyl;
+formula     C9H14O4;
+reviewStatus interim;
+InChIKey    RZZYWODHBSLGOW-DTORHVGOSA-N;
+MW          186.207;      // g/mol [origin=calculated method=formula-sum]
+Tc          932.69;      // K   [origin=predictive method=Tb/0.65]
+Pc          125.514;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.6300;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          606.25;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      76874.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.0716357  2349.0221  -142.559);
+    Trange        (200.0  626.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1511.4292 -1.2287724 0.00038749509);
+    Trange        (200.0  606.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3975155  0.00130966  0);
+    Trange        (200.0  606.3);
+}

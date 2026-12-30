@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Rhamnitol  (C6H14O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        rhamnitol;
+formula     C6H14O5;
+reviewStatus interim;
+InChIKey    SKCKOFZKJLZSFA-BXKVDMCESA-N;
+MW          166.173;      // g/mol [origin=calculated method=formula-sum]
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (38.879189 0.72979933 -0.00032517136 2.500557e-08);
+    Trange        (298.15  1000);
+}

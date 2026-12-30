@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: (dimethylamino)acetonitrile  (C4H8N2, CAS 926-64-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: methane, N-cyanomethylmethylamino-  (C4H8N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        dimethylaminoAcetonitrile;
 formula     C4H8N2;
+reviewStatus interim;
 CAS         926-64-7;
 InChIKey    PLXBWEPPAAQASG-UHFFFAOYSA-N;
 MW          84.122;      // g/mol [origin=calculated method=formula-sum]
-Tc          595.90;      // K   [origin=predictive method=joback]
-Pc          37.684;      // bar [origin=predictive method=joback]
-omega       0.4281;      // -   [origin=predictive method=lee-kesler]
-Tb          405.64;      // K   [origin=predictive method=joback]
-HvapTb      37019.0;      // J/mol [origin=predictive method=joback]
+Tc          623.11;      // K   [origin=predictive method=Tb/0.65]
+Pc          44.375;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2949;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          405.02;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      37955.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3569173  1566.5859  -44.9868);
+    Trange        (200.0  425.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1236.4529 -1.3593313 0.00057873473);
+    Trange        (200.0  405.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7491736  0.00138216  0);
+    Trange        (200.0  405.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.338212;
+        B     1237.9171;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  405.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.2137814;
+        D     -0.00201638;
+        E     0;
+        Tmin  200.0;
+        Tmax  405.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.076165819;
+    B     0;
+    Tc    623.11;
+    n     1.3467;
+    Tmin  200.0;
+    Tmax  405.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (5.561 0.44254 -0.0002754 6.75e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-15.990005 0.5432103 -0.00033810739 7.8871491e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   106520.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     333.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=226760.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group N; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(dimethylamino)ethanenitrile" "dimethylaminoacetonitrile" "acetonitrile, (dimethylamino)-" "n-(cyanomethyl)dimethylamine" "n,n-dimethylglycinonitrile" "2-dimethylaminoacetonitrile" "glycinonitrile, n,n-dimethyl-" "dimethylcyanocacetamide" "glycinonitrile,n-dimethyl-" "(dimethylamino)acetonitrile hcl" "dimethyylaminoacetonitrile" "(dimethylamino)acetonitrile monohydrochloride" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   106520.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     333.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=226760.0
-}

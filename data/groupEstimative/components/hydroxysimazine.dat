@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Hydroxysimazine  (C7H13N5O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        hydroxysimazine;
+formula     C7H13N5O;
+reviewStatus interim;
+InChIKey    YQIXRXMOJFQVBV-UHFFFAOYSA-N;
+MW          183.215;      // g/mol [origin=calculated method=formula-sum]

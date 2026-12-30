@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 2-(2-aminoethylamino)ethyl-  (C9H15N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine22AminoethylaminoEthyl;
+formula     C9H15N3;
+reviewStatus interim;
+InChIKey    IPWSANYYLVGECF-UHFFFAOYSA-N;
+MW          165.240;      // g/mol [origin=calculated method=formula-sum]
+Tc          850.62;      // K   [origin=predictive method=Tb/0.65]
+Pc          52.527;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3471;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          552.91;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55186.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4112015  2058.2789  -85.6977);
+    Trange        (200.0  572.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1384.1016 -1.4242889 0.00054909362);
+    Trange        (200.0  552.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4244153  0.00141397  0);
+    Trange        (200.0  552.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -14.526784;
+        B     2973.8083;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  552.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.064486587;
+    B     0;
+    Tc    850.62;
+    n     1.10659;
+    Tmin  200.0;
+    Tmax  552.9;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   124882.5;      // J/mol ideal gas [network, indicative only]
+    s_298     537.692;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 74944.0; }
+}

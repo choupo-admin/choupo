@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 1-butyl-1,2-dihydro-2-oxo-  (C8H12N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine1Butyl12Dihydro2Oxo;
+formula     C8H12N2O;
+reviewStatus interim;
+InChIKey    SRNGHNXCGIZGJZ-UHFFFAOYSA-N;
+MW          152.197;      // g/mol [origin=calculated method=formula-sum]
+Tc          856.67;      // K   [origin=predictive method=Tb/0.65]
+Pc          63.610;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4134;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          556.84;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58082.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6488996  2203.4134  -82.2899);
+    Trange        (200.0  576.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1412.2486 -1.3081629 0.00046376888);
+    Trange        (200.0  556.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1322061  0.00151922  0);
+    Trange        (200.0  556.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.093275;
+        B     2385.0911;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  556.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.069722294;
+    B     0;
+    Tc    856.67;
+    n     1.39551;
+    Tmin  200.0;
+    Tmax  556.8;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -48136.0;      // J/mol ideal gas [network, indicative only]
+    s_298     474.922;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 67104.0; }
+}

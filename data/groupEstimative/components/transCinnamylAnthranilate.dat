@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trans-Cinnamyl anthranilate  (C16H15NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        transCinnamylAnthranilate;
+formula     C16H15NO2;
+reviewStatus interim;
+InChIKey    GABQNAFEZZDSCM-RMKNXTFCSA-N;
+MW          253.301;      // g/mol [origin=calculated method=formula-sum]
+Tc          912.91;      // K   [origin=predictive method=Tb/0.65]
+Pc          23.388;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0724;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          593.39;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      46813.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.5412076  1799.9409  -84.2823);
+    Trange        (340.0  613.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1514.4608 -1.3110393 0.00042205049);
+    Trange        (340.0  593.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7035202  0.0012296  0);
+    Trange        (340.0  593.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.875468;
+        B     3616.8101;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  593.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.0660974;
+    B     0;
+    Tc    912.91;
+    n     1.16056;
+    Tmin  340.0;
+    Tmax  593.4;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -98664.0;      // J/mol ideal gas [network, indicative only]
+    s_298     594.654;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 102863.0; }
+}

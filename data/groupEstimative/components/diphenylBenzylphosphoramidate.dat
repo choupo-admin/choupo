@@ -1,0 +1,33 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diphenyl benzylphosphoramidate  (C19H18NO3P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diphenylBenzylphosphoramidate;
+formula     C19H18NO3P;
+reviewStatus interim;
+InChIKey    WWOHGSPVWZHMKU-UHFFFAOYSA-N;
+MW          339.331;      // g/mol [origin=calculated method=formula-sum]
+Tm          381.10;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1594.2381 -1.5117741 0.00052280405);
+    Trange        (381.1  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.0315598  0.00106685  0);
+    Trange        (381.1  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.07809114;
+    B     0;
+    Tc    1153.85;
+    n     2.24235;
+    Tmin  381.1;
+    Tmax  550.0;
+}

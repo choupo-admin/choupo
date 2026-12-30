@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentanedioic acid, 2-benzoylamino-  (C12H13NO5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pentanedioicAcid2Benzoylamino;
+formula     C12H13NO5;
+reviewStatus interim;
+InChIKey    LPJXPACOXRZCCP-UHFFFAOYSA-N;
+MW          251.238;      // g/mol [origin=calculated method=formula-sum]
+Tc          746.47;      // K   [origin=predictive method=Tb/0.65]
+Pc          18.737;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.0076;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          485.21;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      36290.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.1913569  1260.4059  -89.5563);
+    Trange        (200.0  505.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2044.4814 -2.5548509 0.001170154);
+    Trange        (200.0  485.2);
+}
+surfaceTension   // network, screening only
+{
+    A     0.10407849;
+    B     0;
+    Tc    746.47;
+    n     1.47256;
+    Tmin  200.0;
+    Tmax  485.2;
+}

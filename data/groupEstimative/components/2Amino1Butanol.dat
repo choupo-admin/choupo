@@ -1,31 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-amino-1-butanol  (C4H11NO, CAS 96-20-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: butane, 2-amino-1-hydroxy-  (C4H11NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Amino1Butanol;
 formula     C4H11NO;
+reviewStatus interim;
 CAS         96-20-8;
 InChIKey    JCBPETKZIGVZRE-UHFFFAOYSA-N;
 MW          89.138;      // g/mol [origin=calculated method=formula-sum]
-Tc          635.06;      // K   [origin=predictive method=joback]
-Pc          47.892;      // bar [origin=predictive method=joback]
-omega       0.8308;      // -   [origin=predictive method=lee-kesler]
-Tb          455.39;      // K   [origin=predictive method=joback]
-HvapTb      51430.0;      // J/mol [origin=predictive method=joback]
+Tc          695.11;      // K   [origin=predictive method=Tb/0.65]
+Pc          99.781;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5602;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          451.82;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53338.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.993408  1822.8302  -86.3565);
+    Trange        (280.0  471.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1338.6015 -1.4135048 0.00056063412);
+    Trange        (280.0  451.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.6289701  0.00272957  0);
+    Trange        (280.0  451.8);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.2970438;
+        D     -0.00100076;
+        E     0;
+        Tmin  280.0;
+        Tmax  451.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.061802915;
+    B     0;
+    Tc    695.11;
+    n     0.974844;
+    Tmin  280.0;
+    Tmax  451.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (9.352 0.48562 -0.0002708 5.67e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-3.5928728 0.53081864 -0.00028805671 5.3979257e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -259758.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     397.607;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 60765.0; }
 }
 groups
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group OH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-azanylbutan-1-ol" "2-aminobutan-1-ol" "1-butanol, 2-amino-" "2-aminobutyl alcohol" "1-(hydroxymethyl)propylamine" "2-aminobutanol" "1-hydroxy-2-butylamine" "butanol-2-amine" "dl-2-amino-1-butanol" "2-amino-1-hydroxybutane" "(-)-2-aminobutanol" "2-amino-n-butyl alcohol" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -249610.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     404.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-90010.0
-}

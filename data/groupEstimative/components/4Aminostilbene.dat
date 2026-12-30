@@ -1,31 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-aminostilbene  (C14H13N, CAS 4309-66-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: stilbene, 4-amino-  (C14H13N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4Aminostilbene;
 formula     C14H13N;
+reviewStatus interim;
 CAS         4309-66-4;
 InChIKey    VFPLSXYJYAKZCT-UHFFFAOYSA-N;
 MW          195.265;      // g/mol [origin=calculated method=formula-sum]
-Tc          913.28;      // K   [origin=predictive method=joback]
-Pc          30.659;      // bar [origin=predictive method=joback]
-omega       0.6175;      // -   [origin=predictive method=lee-kesler]
-Tb          654.95;      // K   [origin=predictive method=joback]
-HvapTb      62571.0;      // J/mol [origin=predictive method=joback]
+Tc          981.26;      // K   [origin=predictive method=Tb/0.65]
+Pc          27.466;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1251;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          637.82;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53372.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.669926  1959.2428  -103.122);
+    Trange        (200.0  657.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4369061  0.00132696  0);
+    Trange        (200.0  637.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.356711;
+        B     2964.8879;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  637.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9508022;
+        D     0.00031371;
+        E     0;
+        Tmin  200.0;
+        Tmax  637.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.065860488;
+    B     0;
+    Tc    981.26;
+    n     0.895692;
+    Tmin  200.0;
+    Tmax  637.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-71.04 1.1984 -0.00086036 2.399e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-79.127842 1.2817698 -0.00098660253 3.0953005e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   261444.0;      // J/mol ideal gas [network, indicative only]
+    s_298     491.115;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 94417.0; }
 }
 groups
 {
@@ -33,9 +82,3 @@ groups
     joback ( { group dCH; count 2; } { group dCH_ring; count 9; } { group dC_ring; count 3; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-(2-phenylethenyl)aniline" "benzenamine,4-[(1e)-2-phenylethenyl]-" "4-stilbenamine,(e)- (8ci); benzenamine, 4-(2-phenylethenyl)-, (e)-; (e)-4-aminostilbene;4-amino-trans-stilbene; trans-4-aminostilbene; trans-p-aminostilbene" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   280310.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     527.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=428860.0
-}

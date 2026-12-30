@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,5-Diphenylfuran  (C16H12O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        25Diphenylfuran;
+formula     C16H12O;
+reviewStatus interim;
+InChIKey    VUPDHIIPAKIKAB-UHFFFAOYSA-N;
+MW          220.271;      // g/mol [origin=calculated method=formula-sum]
+Tc          976.32;      // K   [origin=predictive method=Tb/0.65]
+Pc          32.825;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1854;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          634.61;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56082.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8561163  2038.2034  -105.26);
+    Trange        (370.0  654.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4969173  0.00118355  0);
+    Trange        (370.0  634.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.623787;
+        B     2593.353;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  634.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.2296188;
+        D     0.00074174;
+        E     0;
+        Tmin  370.0;
+        Tmax  634.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.054347599;
+    B     0;
+    Tc    976.32;
+    n     0.813215;
+    Tmin  370.0;
+    Tmax  634.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-88.450805 1.4121242 -0.0011317426 3.6924982e-07);
+    Trange        (298.15  1000);
+}

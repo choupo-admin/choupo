@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: guanidine, N-acetyl-N',N"-dimethyl-  (C5H11N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        guanidineNAcetylNNDimethyl;
+formula     C5H11N3O;
+reviewStatus interim;
+InChIKey    NZWJTYKVIKTLIC-UHFFFAOYSA-N;
+MW          129.163;      // g/mol [origin=calculated method=formula-sum]
+Tc          898.10;      // K   [origin=predictive method=Tb/0.65]
+Pc          99.529;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5570;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          583.76;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69350.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9399676  2290.4288  -119.573);
+    Trange        (200.0  603.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1496.8316 -1.4825847 0.00054977929);
+    Trange        (200.0  583.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0236445  0.00179642  0);
+    Trange        (200.0  583.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.002082;
+        B     3555.0684;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  583.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.072687732;
+    B     0;
+    Tc    898.10;
+    n     1.35365;
+    Tmin  200.0;
+    Tmax  583.8;
+}

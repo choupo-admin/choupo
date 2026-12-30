@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinazoline, 8-methyl-  (C9H8N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinazoline8Methyl;
+formula     C9H8N2;
+reviewStatus interim;
+InChIKey    KKASWOGQJXWOHK-UHFFFAOYSA-N;
+MW          144.177;      // g/mol [origin=calculated method=formula-sum]
+Tc          844.20;      // K   [origin=predictive method=Tb/0.65]
+Pc          56.395;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3734;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          548.73;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55369.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5400441  2140.5145  -76.6597);
+    Trange        (200.0  568.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1500.4247 -1.4146489 0.00050976608);
+    Trange        (200.0  548.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0305466  0.00140404  0);
+    Trange        (200.0  548.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.540064;
+        B     2157.7986;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  548.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.07052203;
+    B     0;
+    Tc    844.20;
+    n     1.21991;
+    Tmin  200.0;
+    Tmax  548.7;
+}

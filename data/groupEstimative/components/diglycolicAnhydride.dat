@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diglycolic anhydride  (C4H4O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diglycolicAnhydride;
+formula     C4H4O4;
+reviewStatus interim;
+InChIKey    PIYNUZCGMLCXKJ-UHFFFAOYSA-N;
+MW          116.072;      // g/mol [origin=calculated method=formula-sum]
+Tc          817.71;      // K   [origin=predictive method=Tb/0.65]
+Pc          61.949;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4065;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          531.51;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54697.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          368.48;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6717652  2152.838  -70.1296);
+    Trange        (368.5  551.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1823.877 -1.5603554 0.00050193622);
+    Trange        (368.5  531.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8901136  0.00122159  0);
+    Trange        (368.5  531.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.379415;
+        B     1906.3909;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  368.5;
+        Tmax  531.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.06703198;
+    B     0;
+    Tc    817.71;
+    n     0.548346;
+    Tmin  368.5;
+    Tmax  531.5;
+}

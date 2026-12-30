@@ -1,0 +1,33 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(5-(m-tolylamino)-1,2,4-thiadiazol-3-yl)propan-2-ol  (C12H15N3OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        15MTolylamino124Thiadiazol3YlPropan2Ol;
+formula     C12H15N3OS;
+reviewStatus interim;
+InChIKey    ARZGIXKJINVOBM-UHFFFAOYSA-N;
+MW          249.332;      // g/mol [origin=calculated method=formula-sum]
+Tm          361.50;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1623.8012 -1.7244262 0.00065337215);
+    Trange        (361.5  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.9563019  0.00087471  0);
+    Trange        (361.5  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.086295969;
+    B     0;
+    Tc    1153.85;
+    n     2.49799;
+    Tmin  361.5;
+    Tmax  550.0;
+}

@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4-dihdroxy-5-iodo-1-.beta.-D-ribofurnosylpyrimidine  (C9H11IN2O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        24Dihdroxy5Iodo1BetaDRibofurnosylpyrimidine;
+formula     C9H11IN2O6;
+reviewStatus interim;
+InChIKey    RKSLVDIXBGWPIS-UAKXSSHOSA-N;
+MW          370.099;      // g/mol [origin=calculated method=formula-sum]

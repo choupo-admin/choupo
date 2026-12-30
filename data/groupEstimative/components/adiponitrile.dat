@@ -1,31 +1,87 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: adiponitrile  (C6H8N2, CAS 111-69-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: hexanedinitrile  (C6H8N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        adiponitrile;
 formula     C6H8N2;
+reviewStatus interim;
 CAS         111-69-3;
 InChIKey    BTGRAWJCKBQKAO-UHFFFAOYSA-N;
 MW          108.144;      // g/mol [origin=calculated method=formula-sum]
-Tc          749.23;      // K   [origin=predictive method=joback]
-Pc          29.409;      // bar [origin=predictive method=joback]
-omega       0.6404;      // -   [origin=predictive method=lee-kesler]
-Tb          541.04;      // K   [origin=predictive method=joback]
-HvapTb      49906.0;      // J/mol [origin=predictive method=joback]
+Tc          869.71;      // K   [origin=predictive method=Tb/0.65]
+Pc          59.574;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3909;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          565.31;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58060.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          275.15;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5719083  2197.1318  -84.139);
+    Trange        (275.1  585.3);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1361.3901 -1.4909794 0.00058891045);
+    Trange        (275.1  565.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9086086  0.00159444  0);
+    Trange        (275.1  565.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -11.666843;
+        B     1958.2359;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  275.1;
+        Tmax  565.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4391916;
+        D     -0.00099517;
+        E     0;
+        Tmin  275.1;
+        Tmax  565.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.065346104;
+    B     0;
+    Tc    869.71;
+    n     0.9915;
+    Tmin  275.1;
+    Tmax  565.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (31.434 0.4434 -0.0002406 4.76e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-31.160297 0.71749538 -0.00049867337 1.3635263e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   149500.0;      // J/mol ideal gas [measured]
+    s_298     413.018;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 69834.0; }
 }
 groups
 {
@@ -33,9 +89,3 @@ groups
     joback ( { group CH2; count 4; } { group CN; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "hexanedinitrile" "1,4-dicyanobutane" "adipyldinitrile" "adipic acid dinitrile" "tetramethylene dicyanide" "adipodinitrile" "tetramethylene cyanide" "nitrile adipico" "hexanedioic acid, dinitrile" "adipic acid nitrile" "adipinsaeuredinitril [german]" "butane-1,4-dicarbonitrile" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   162590.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     401.92;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=266000.0
-}

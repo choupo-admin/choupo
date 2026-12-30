@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 21-Hydroxypregn-4-ene-3,20-dione  (C21H30O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        21Hydroxypregn4Ene320Dione;
+formula     C21H30O3;
+reviewStatus interim;
+InChIKey    ZESRJSPZRDMNHY-YFWFAHHUSA-N;
+MW          330.468;      // g/mol [origin=calculated method=formula-sum]
+Tc          1008.92;      // K   [origin=predictive method=Tb/0.65]
+Pc          7.859;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.1000;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          655.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      33031.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (2.3970874  1425.4554  -59.7175);
+    Trange        (420.0  675.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.3846572  0.00014422  0);
+    Trange        (420.0  655.8);
+}
+surfaceTension   // network, screening only
+{
+    A     0.053319256;
+    B     0;
+    Tc    1008.92;
+    n     1.41989;
+    Tmin  420.0;
+    Tmax  655.8;
+}

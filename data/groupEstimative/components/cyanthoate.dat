@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Cyanthoate  (C10H19N2O4PS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cyanthoate;
+formula     C10H19N2O4PS;
+reviewStatus interim;
+InChIKey    TWDJIKFUVRYBJF-UHFFFAOYSA-N;
+MW          294.306;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1577.4646 -1.561323 0.0005843723);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.9742452  0.00128688  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.084002339;
+    B     0;
+    Tc    1153.85;
+    n     2.4681;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (39.00931 0.96730818 -0.00044479308 3.4287084e-08);
+    Trange        (298.15  1000);
+}

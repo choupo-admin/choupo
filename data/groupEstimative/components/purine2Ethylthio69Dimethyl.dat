@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 2-ethylthio-6,9-dimethyl-  (C9H12N4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        purine2Ethylthio69Dimethyl;
+formula     C9H12N4S;
+reviewStatus interim;
+InChIKey    QUBFAMLBQRZECV-UHFFFAOYSA-N;
+MW          208.283;      // g/mol [origin=calculated method=formula-sum]
+Tc          1092.14;      // K   [origin=predictive method=Tb/0.65]
+Pc          18.024;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.0150;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          709.89;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50954.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.2890071  2041.1429  -88.2148);
+    Trange        (200.0  729.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1548.7791 -1.5386348 0.00055196335);
+    Trange        (200.0  709.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5221257  0.00132179  0);
+    Trange        (200.0  709.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.915792;
+        B     3674.3669;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  709.9;
+    }
+}

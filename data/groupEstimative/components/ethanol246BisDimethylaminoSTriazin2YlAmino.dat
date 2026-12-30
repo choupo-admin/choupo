@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethanol, 2-[[4,6-bis(dimethylamino)-s-triazin-2-yl]amino]-  (C9H18N6O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethanol246BisDimethylaminoSTriazin2YlAmino;
+formula     C9H18N6O;
+reviewStatus interim;
+InChIKey    YEHRKHAMBHWDQM-UHFFFAOYSA-N;
+MW          226.284;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.9607106  0.0008476  0);
+    Trange        (200.0  550.0);
+}

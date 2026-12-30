@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propanoic acid, 3-(3,4-dihydroxyphenyl)-  (C9H10O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        propanoicAcid334Dihydroxyphenyl;
+formula     C9H10O4;
+reviewStatus interim;
+InChIKey    DZAUWHJDUNRCTF-UHFFFAOYSA-N;
+MW          182.175;      // g/mol [origin=calculated method=formula-sum]
+Tc          992.51;      // K   [origin=predictive method=Tb/0.65]
+Pc          98.649;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5480;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          645.13;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      77842.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8074435  2360.0745  -153.626);
+    Trange        (420.0  665.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1788.3436 -1.8273152 0.00064703982);
+    Trange        (420.0  645.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4671273  0.00114841  0);
+    Trange        (420.0  645.1);
+}
+surfaceTension   // network, screening only
+{
+    A     0.065623002;
+    B     0;
+    Tc    992.51;
+    n     1.11324;
+    Tmin  420.0;
+    Tmax  645.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-2.862784 0.87798683 -0.00058297893 1.4903668e-07);
+    Trange        (298.15  1000);
+}

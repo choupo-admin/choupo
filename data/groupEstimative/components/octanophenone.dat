@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: octanophenone  (C14H20O, CAS 1674-37-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-Phenyl-1-octanone  (C14H20O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        octanophenone;
 formula     C14H20O;
+reviewStatus interim;
 CAS         1674-37-9;
 InChIKey    UDEVCZRUNOLVLU-UHFFFAOYSA-N;
 MW          204.313;      // g/mol [origin=calculated method=formula-sum]
-Tc          802.42;      // K   [origin=predictive method=joback]
-Pc          21.276;      // bar [origin=predictive method=joback]
-omega       0.7101;      // -   [origin=predictive method=lee-kesler]
-Tb          600.47;      // K   [origin=predictive method=joback]
-HvapTb      55780.0;      // J/mol [origin=predictive method=joback]
+Tc          876.98;      // K   [origin=predictive method=Tb/0.65]
+Pc          60.577;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3941;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          570.04;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59265.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5326767  2151.1293  -94.8539);
+    Trange        (300.0  590.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1222.5567 -1.0534673 0.00034302404);
+    Trange        (300.0  570.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5118703  0.00138463  0);
+    Trange        (300.0  570.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.589336;
+        B     2163.9893;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  570.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6767642;
+        D     -0.00092734;
+        E     0;
+        Tmin  300.0;
+        Tmax  570.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.053260208;
+    B     0;
+    Tc    876.98;
+    n     1.30459;
+    Tmin  300.0;
+    Tmax  570.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-36.384 1.22692 -0.0007503 1.7186e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-61.519195 1.3704552 -0.00094418126 2.6715179e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -208340.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     621.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=50490.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 6; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-phenyloctan-1-one" "caprylophenone" "heptyl phenyl ketone" "1-octanone, 1-phenyl-" "n-octanophenone" "ketone, heptyl phenyl" "1-phenyl-1-octanone" "1-phenyl-octan-1-one" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -208340.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     621.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=50490.0
-}

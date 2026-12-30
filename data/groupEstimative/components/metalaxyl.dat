@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Metalaxyl  (C15H21NO4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        metalaxyl;
+formula     C15H21NO4;
+reviewStatus interim;
+InChIKey    ZQEIXNIJLIKNTD-UHFFFAOYSA-N;
+MW          279.336;      // g/mol [origin=calculated method=formula-sum]
+Tc          941.43;      // K   [origin=predictive method=Tb/0.65]
+Pc          62.084;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4015;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          611.93;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64220.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5361862  2291.2471  -106.191);
+    Trange        (200.0  631.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1417.696 -1.1762735 0.0003764693);
+    Trange        (200.0  611.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7602827  0.00133152  0);
+    Trange        (200.0  611.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.795269;
+        B     3268.5645;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  611.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7816298;
+        D     -0.00053236;
+        E     0;
+        Tmin  200.0;
+        Tmax  611.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.062106573;
+    B     0;
+    Tc    941.43;
+    n     1.51075;
+    Tmin  200.0;
+    Tmax  611.9;
+}

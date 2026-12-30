@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Chloro-2,5-furandione  (C4HClO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Chloro25Furandione;
+formula     C4HClO3;
+reviewStatus interim;
+InChIKey    CXJAFLQWMOMYOW-UHFFFAOYSA-N;
+MW          132.499;      // g/mol [origin=calculated method=formula-sum]
+Tc          715.99;      // K   [origin=predictive method=Tb/0.65]
+Pc          52.063;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3470;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          465.40;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45880.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4727997  1803.5211  -61.661);
+    Trange        (310.0  485.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1818.6867 -1.2999971 0.00037268812);
+    Trange        (310.0  465.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9914922  0.00059248  0);
+    Trange        (310.0  465.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.172071;
+        B     1150.6552;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  465.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5541832;
+        D     -0.00080619;
+        E     0;
+        Tmin  310.0;
+        Tmax  465.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.056454495;
+    B     0;
+    Tc    715.99;
+    n     0.505247;
+    Tmin  310.0;
+    Tmax  465.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (22.954894 0.24288886 -0.00020149324 6.1924302e-08);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: thiazole, 2-t-butyl-4,5-dihydro-5-methyl-  (C8H15NS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        thiazole2TButyl45Dihydro5Methyl;
+formula     C8H15NS;
+reviewStatus interim;
+InChIKey    MKAWAZIPOVAZKN-UHFFFAOYSA-N;
+MW          157.275;      // g/mol [origin=calculated method=formula-sum]
+Tc          720.69;      // K   [origin=predictive method=Tb/0.65]
+Pc          46.344;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3101;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          468.45;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44344.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4166337  1843.3248  -50.5506);
+    Trange        (200.0  488.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1229.0639 -0.98162169 0.00031625891);
+    Trange        (200.0  468.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1957144  0.00133311  0);
+    Trange        (200.0  468.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.579939;
+        B     1568.8718;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  468.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.057784742;
+    B     0;
+    Tc    720.69;
+    n     1.20892;
+    Tmin  200.0;
+    Tmax  468.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-21.58887 0.83290431 -0.00051933546 1.2583049e-07);
+    Trange        (298.15  1000);
+}

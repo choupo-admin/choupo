@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tert.-Amyl hypochlorite  (C5H11ClO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tertAmylHypochlorite;
+formula     C5H11ClO;
+reviewStatus interim;
+InChIKey    NGMZATOLCPDHHH-UHFFFAOYSA-N;
+MW          122.592;      // g/mol [origin=calculated method=formula-sum]
+Tc          584.41;      // K   [origin=predictive method=Tb/0.65]
+Pc          38.888;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2464;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          379.87;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      34783.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1211015  1345.0991  -53.0196);
+    Trange        (200.0  399.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1304.563 -1.3841568 0.00057755306);
+    Trange        (200.0  379.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9182011  0.00139922  0);
+    Trange        (200.0  379.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.124165;
+        B     1156.4001;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  379.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5807266;
+        D     -0.00206242;
+        E     0;
+        Tmin  200.0;
+        Tmax  379.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.072585754;
+    B     0;
+    Tc    584.41;
+    n     1.524;
+    Tmin  200.0;
+    Tmax  379.9;
+}

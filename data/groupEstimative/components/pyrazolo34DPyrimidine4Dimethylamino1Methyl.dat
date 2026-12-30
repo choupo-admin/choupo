@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrazolo[3,4-d]pyrimidine, 4-dimethylamino-1-methyl-  (C8H11N5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazolo34DPyrimidine4Dimethylamino1Methyl;
+formula     C8H11N5;
+reviewStatus interim;
+InChIKey    QWNBAYXVUGENHL-UHFFFAOYSA-N;
+MW          177.211;      // g/mol [origin=calculated method=formula-sum]
+Tc          904.66;      // K   [origin=predictive method=Tb/0.65]
+Pc          47.963;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3170;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          588.03;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57150.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3324292  2168.4243  -86.859);
+    Trange        (200.0  608.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3324572  0.00142083  0);
+    Trange        (200.0  588.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.474825;
+        B     2988.2334;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  588.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6032436;
+        D     -0.00063317;
+        E     0;
+        Tmin  200.0;
+        Tmax  588.0;
+    }
+}

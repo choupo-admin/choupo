@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,5-Naphthalenedisulfonic acid, 4-hydroxy-  (C10H8O7S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        15NaphthalenedisulfonicAcid4Hydroxy;
+formula     C10H8O7S2;
+reviewStatus interim;
+InChIKey    XIQKALDENTUXBY-UHFFFAOYSA-N;
+MW          304.287;      // g/mol [origin=calculated method=formula-sum]

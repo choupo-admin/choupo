@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: isopentyl ether  (C10H22O, CAS 544-01-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: di-(3-methylbutyl) ether  (C10H22O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        isopentylEther;
 formula     C10H22O;
+reviewStatus interim;
 CAS         544-01-4;
 InChIKey    AQZGPSLYZOOYQP-UHFFFAOYSA-N;
 MW          158.285;      // g/mol [origin=calculated method=formula-sum]
-Tc          619.53;      // K   [origin=predictive method=joback]
-Pc          21.061;      // bar [origin=predictive method=joback]
-omega       0.5083;      // -   [origin=predictive method=lee-kesler]
-Tb          449.94;      // K   [origin=predictive method=joback]
-HvapTb      39488.0;      // J/mol [origin=predictive method=joback]
+Tc          690.09;      // K   [origin=predictive method=Tb/0.65]
+Pc          37.042;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2255;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          448.56;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      41183.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9651659  1466.317  -78.2232);
+    Trange        (200.0  468.6);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1055.5409 -1.0844253 0.00043116844);
+    Trange        (200.0  448.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3617397  0.00148481  0);
+    Trange        (200.0  448.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.327158;
+        B     1289.6454;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  448.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5265918;
+        D     -0.00196516;
+        E     0;
+        Tmin  200.0;
+        Tmax  448.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.059982138;
+    B     0;
+    Tc    690.09;
+    n     1.67299;
+    Tmin  200.0;
+    Tmax  448.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (15.934 0.90248 -0.0004156 5.2e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-33.891191 1.1401347 -0.00068631846 1.6379808e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -385602.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     553.837;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 51400.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 4; } { group CH2; count 4; } { group CH; count 2; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-methyl-1-(3-methylbutoxy)butane" "isoamyl ether" "diisoamyl ether" "diisopentyl ether" "isoamyl oxide" "di-3-methylbutyl ether" "butane, 1,1'-oxybis[3-methyl-" "di-iso-amyl ether" "1,1'-oxybis(3-methylbutane)" "1,1'-oxylbis(3-methylbutane)" "butane, 1,1'-oxybis(3-methyl-" "butane, 1,1'-oxylbis(3-methyl-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -392510.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     537.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-76560.0
-}

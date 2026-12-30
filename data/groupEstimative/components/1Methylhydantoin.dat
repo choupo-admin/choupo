@@ -1,0 +1,49 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-methylhydantoin  (C4H6N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Methylhydantoin;
+formula     C4H6N2O2;
+reviewStatus interim;
+InChIKey    RHYBFKMFHLPQPH-UHFFFAOYSA-N;
+MW          114.104;      // g/mol [origin=calculated method=formula-sum]
+Tc          939.06;      // K   [origin=predictive method=Tb/0.65]
+Pc          51.040;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3335;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          610.39;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61279.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          430.15;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2915356  2138.047  -111.526);
+    Trange        (430.1  630.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1707.4565 -1.6098012 0.00053987009);
+    Trange        (430.1  610.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.771025  0.00182415  0);
+    Trange        (430.1  610.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.771638;
+        B     2264.9941;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  430.1;
+        Tmax  610.4;
+    }
+}

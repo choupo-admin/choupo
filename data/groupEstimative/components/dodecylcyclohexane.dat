@@ -1,31 +1,87 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: dodecylcyclohexane  (C18H36, CAS 1795-17-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: dodecylcyclohexane  (C18H36)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        dodecylcyclohexane;
 formula     C18H36;
+reviewStatus interim;
 CAS         1795-17-1;
 InChIKey    BLRBGKYYWDBAQQ-UHFFFAOYSA-N;
 MW          252.486;      // g/mol [origin=calculated method=formula-sum]
-Tc          811.58;      // K   [origin=predictive method=joback]
-Pc          13.310;      // bar [origin=predictive method=joback]
-omega       0.7112;      // -   [origin=predictive method=lee-kesler]
-Tb          630.99;      // K   [origin=predictive method=joback]
-HvapTb      56091.0;      // J/mol [origin=predictive method=joback]
+Tc          935.00;      // K   [origin=predictive method=Tb/0.65]
+Pc          39.654;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2452;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          607.75;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57591.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          285.75;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9627755  1922.6  -121.883);
+    Trange        (285.8  627.7);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1025.9722 -0.71615803 7.4807472e-05);
+    Trange        (285.8  607.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8443321  0.00136072  0);
+    Trange        (285.8  607.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -12.728381;
+        B     2298.6685;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  285.8;
+        Tmax  607.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6012104;
+        D     -0.00119128;
+        E     0;
+        Tmin  285.8;
+        Tmax  607.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.049965143;
+    B     0;
+    Tc    935.00;
+    n     1.51125;
+    Tmin  285.8;
+    Tmax  607.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-79.079 1.83592 -0.0010364 2.126e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-78.118539 1.9046717 -0.0011944843 3.0371295e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -378700.0;      // J/mol ideal gas [measured]
+    s_298     788.653;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 89200.0; }
 }
 groups
 {
@@ -33,9 +89,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 11; } { group CH2_ring; count 5; } { group CH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-dodecyl cyclohexane" "1-cyclohexyldodecane" "cyclohexane, dodecyl-" "laurylcyclohexane" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -360530.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     826.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=125130.0
-}

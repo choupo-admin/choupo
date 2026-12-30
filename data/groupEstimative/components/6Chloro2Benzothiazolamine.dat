@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-Chloro-2-benzothiazolamine  (C7H5ClN2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        6Chloro2Benzothiazolamine;
+formula     C7H5ClN2S;
+reviewStatus interim;
+InChIKey    VMNXKIDUTPOHPO-UHFFFAOYSA-N;
+MW          184.641;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3459319  0.00139221  0);
+    Trange        (480.0  550.0);
+}

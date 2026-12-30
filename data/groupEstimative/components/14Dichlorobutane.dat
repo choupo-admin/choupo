@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,4-dichlorobutane  (C4H8Cl2, CAS 110-56-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,4-dichlorobutane  (C4H8Cl2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        14Dichlorobutane;
 formula     C4H8Cl2;
+reviewStatus interim;
 CAS         110-56-5;
 InChIKey    KJDRSWPQXHESDQ-UHFFFAOYSA-N;
 MW          127.008;      // g/mol [origin=calculated method=formula-sum]
-Tc          547.97;      // K   [origin=predictive method=joback]
-Pc          35.600;      // bar [origin=predictive method=joback]
-omega       0.3237;      // -   [origin=predictive method=lee-kesler]
-Tb          365.98;      // K   [origin=predictive method=joback]
-HvapTb      33268.0;      // J/mol [origin=predictive method=joback]
+Tc          657.33;      // K   [origin=predictive method=Tb/0.65]
+Pc          46.674;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3097;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          427.27;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      40943.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.3504628  1611.3588  -56.3915);
+    Trange        (240.0  447.3);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1508.2351 -1.4114025 0.0005180287);
+    Trange        (240.0  427.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.6317438  0.002777996  -2.7374e-06);
+    Trange        (240.0  427.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.010688;
+        B     1299.2178;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  240.0;
+        Tmax  427.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6386748;
+        D     -0.00140646;
+        E     0;
+        Tmin  240.0;
+        Tmax  427.3;
+    }
+}
+surfaceTension   // measured-fit
+{
+    A     0.062276654;
+    B     0;
+    Tc    657.33;
+    n     1.031;
+    Tmin  240.0;
+    Tmax  427.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (25.034 0.3974 -0.0002346 5.44e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (2.5190479 0.49162621 -0.00033065025 9.4109178e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -180382.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     392.012;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 46400.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH2; count 4; } { group Cl; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,4-bis(chloranyl)butane" "butane, 1,4-dichloro-" "tetramethylene dichloride" "butane,4-dichloro-" "tetramethylene chloride" "i851" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -157370.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     378.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-41060.0
-}

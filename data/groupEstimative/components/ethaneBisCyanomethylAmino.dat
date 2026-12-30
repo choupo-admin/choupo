@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethane, bis(cyanomethyl)amino-  (C6H9N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethaneBisCyanomethylAmino;
+formula     C6H9N3;
+reviewStatus interim;
+InChIKey    ANACGMSLZOYRSF-UHFFFAOYSA-N;
+MW          123.159;      // g/mol [origin=calculated method=formula-sum]
+Tc          824.89;      // K   [origin=predictive method=Tb/0.65]
+Pc          62.166;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4074;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          536.18;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55278.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6684002  2164.6458  -71.9294);
+    Trange        (200.0  556.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1349.235 -1.1687684 0.00039502425);
+    Trange        (200.0  536.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1086457  0.00132546  0);
+    Trange        (200.0  536.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.704576;
+        B     2186.6228;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  536.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.3980808;
+        D     -0.00113516;
+        E     0;
+        Tmin  200.0;
+        Tmax  536.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.068257091;
+    B     0;
+    Tc    824.89;
+    n     1.13874;
+    Tmin  200.0;
+    Tmax  536.2;
+}

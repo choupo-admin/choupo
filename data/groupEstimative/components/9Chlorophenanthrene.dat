@@ -1,31 +1,74 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 9-chlorophenanthrene  (C14H9Cl, CAS 947-72-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 9-chlorophenanthrene  (C14H9Cl)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        9Chlorophenanthrene;
 formula     C14H9Cl;
+reviewStatus interim;
 CAS         947-72-8;
 InChIKey    CJWHZQNUDAJJSB-UHFFFAOYSA-N;
 MW          212.676;      // g/mol [origin=calculated method=formula-sum]
-Tc          889.98;      // K   [origin=predictive method=joback]
-Pc          30.592;      // bar [origin=predictive method=joback]
-omega       0.5579;      // -   [origin=predictive method=lee-kesler]
-Tb          631.95;      // K   [origin=predictive method=joback]
-HvapTb      58023.0;      // J/mol [origin=predictive method=joback]
+Tc          1000.10;      // K   [origin=predictive method=Tb/0.65]
+Pc          35.433;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2129;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          650.07;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58395.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          320.10;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9739977  2181.6728  -100.287);
+    Trange        (320.1  670.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1498.0234 -0.92496924 0.00022570655);
+    Trange        (320.1  650.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3058206  0.00119845  0);
+    Trange        (320.1  650.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.043159;
+        B     2321.3884;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.1;
+        Tmax  650.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.056428888;
+    B     0;
+    Tc    1000.10;
+    n     0.934748;
+    Tmin  320.1;
+    Tmax  650.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-65.14 1.1353 -0.00092876 3.023e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-80.133914 1.2385148 -0.0010403449 3.5484098e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   178193.0;      // J/mol ideal gas [network, indicative only]
+    s_298     427.889;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 85985.0; }
 }
 groups
 {
@@ -33,9 +76,3 @@ groups
     joback ( { group dCH_ring; count 9; } { group dC_ring; count 5; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "9-chloranylphenanthrene" "phenanthrene, 9-chloro-" "10-chlorophenanthrene" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   247700.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     398.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=361520.0
-}

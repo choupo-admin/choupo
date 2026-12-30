@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: tert-butyl isopropyl ether  (C7H16O, CAS 17348-59-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-methylethyl 1,1-dimethylethyl ether  (C7H16O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        tertButylIsopropylEther;
 formula     C7H16O;
+reviewStatus interim;
 CAS         17348-59-3;
 InChIKey    HNFSPSWQNZVCTB-UHFFFAOYSA-N;
 MW          116.204;      // g/mol [origin=calculated method=formula-sum]
-Tc          557.99;      // K   [origin=predictive method=joback]
-Pc          28.293;      // bar [origin=predictive method=joback]
-omega       0.3019;      // -   [origin=predictive method=lee-kesler]
-Tb          378.51;      // K   [origin=predictive method=joback]
-HvapTb      31902.0;      // J/mol [origin=predictive method=joback]
+Tc          557.48;      // K   [origin=predictive method=Tb/0.65]
+Pc          32.283;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1794;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          362.36;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      31908.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          184.82;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8304738  1152.4901  -61.0398);
+    Trange        (200.0  382.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1148.3683 -1.5988505 0.00083345496);
+    Trange        (200.0  362.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  5.0031852  0.00168319  0);
+    Trange        (200.0  362.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.072372;
+        B     1016.2326;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  362.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5583248;
+        D     -0.00238886;
+        E     0;
+        Tmin  200.0;
+        Tmax  362.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.080014922;
+    B     0;
+    Tc    557.48;
+    n     1.86486;
+    Tmin  200.0;
+    Tmax  362.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-4.13 0.7374 -0.000421 8.87e-08);
-    Trange        (200 1000);
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (-21.421753 0.81496835 -0.00048913135 1.1656913e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    dHf_298   -357730.0;      // J/mol ideal gas [measured]
+    s_298     417.940;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 34500.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 5; } { group CH; count 1; } { group C; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-methyl-2-propan-2-yloxy-propane" "propane, 2-methyl-2-(1-methylethoxy)-" "isopropyl tert-butyl ether" "2-isopropoxy-2-methylpropane" "2-methyl-2-(1-methylethoxy)propane" "ether, tert-butyl isopropyl" "ether, tert-butyl isopropyl (6ci,7ci,8ci)" "2-methyl-2-propan-2-yloxypropane" "propane,2-methyl-2-(1-methylethoxy)-" "ether,tert-butyl isopropyl (6ci,7ci,8ci);2-isopropoxy-2-methylpropane;isopropyltert-butyl ether;tert-butyl isopropyl ether;2-isopropoxy-2-methyl-propane;" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -334060.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     391.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-96540.0
-}

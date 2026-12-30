@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cinnoline, 5,6,7,8-tetrahydro-3,4-dimethyl-  (C10H14N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cinnoline5678Tetrahydro34Dimethyl;
+formula     C10H14N2;
+reviewStatus interim;
+InChIKey    WSUGNZPINSWXPV-UHFFFAOYSA-N;
+MW          162.236;      // g/mol [origin=calculated method=formula-sum]
+Tc          869.68;      // K   [origin=predictive method=Tb/0.65]
+Pc          57.995;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3828;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          565.29;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57462.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5684291  2216.4138  -79.5231);
+    Trange        (200.0  585.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1317.8316 -1.1147052 0.0003667386);
+    Trange        (200.0  565.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2443616  0.00150586  0);
+    Trange        (200.0  565.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.210168;
+        B     2910.9175;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  565.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.063133979;
+    B     0;
+    Tc    869.68;
+    n     1.33024;
+    Tmin  200.0;
+    Tmax  565.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-47.123271 1.0424429 -0.00071296225 1.9433557e-07);
+    Trange        (298.15  1000);
+}

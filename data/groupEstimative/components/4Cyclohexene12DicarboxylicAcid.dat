@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Cyclohexene-1,2-dicarboxylic acid  (C8H10O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Cyclohexene12DicarboxylicAcid;
+formula     C8H10O4;
+reviewStatus interim;
+InChIKey    ILUAAIDVFMVTAU-PHDIDXHHSA-N;
+MW          170.164;      // g/mol [origin=calculated method=formula-sum]
+Tc          906.83;      // K   [origin=predictive method=Tb/0.65]
+Pc          121.844;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.6222;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          589.44;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      73832.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.0843923  2323.6996  -131.899);
+    Trange        (200.0  609.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1614.165 -1.3051308 0.00041152991);
+    Trange        (200.0  589.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1515752  0.00158001  0);
+    Trange        (200.0  589.4);
+}
+surfaceTension   // network, screening only
+{
+    A     0.059274834;
+    B     0;
+    Tc    906.83;
+    n     0.849836;
+    Tmin  200.0;
+    Tmax  589.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (4.1608867 0.73642302 -0.00046715666 1.1144704e-07);
+    Trange        (298.15  1000);
+}

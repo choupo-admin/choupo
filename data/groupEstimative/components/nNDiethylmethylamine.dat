@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: n,n-diethylmethylamine  (C5H13N, CAS 616-39-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: N,N-diethylmethylamine  (C5H13N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nNDiethylmethylamine;
 formula     C5H13N;
+reviewStatus interim;
 CAS         616-39-7;
 InChIKey    GNVRJGIVDSQCOP-UHFFFAOYSA-N;
 MW          87.166;      // g/mol [origin=calculated method=formula-sum]
-Tc          488.54;      // K   [origin=predictive method=joback]
-Pc          34.602;      // bar [origin=predictive method=joback]
-omega       0.3153;      // -   [origin=predictive method=lee-kesler]
-Tb          326.44;      // K   [origin=predictive method=joback]
-HvapTb      28767.0;      // J/mol [origin=predictive method=joback]
+Tc          517.43;      // K   [origin=predictive method=Tb/0.65]
+Pc          32.637;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1840;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          336.33;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      29602.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8639952  1089.0061  -54.0756);
+    Trange        (200.0  356.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1127.1376 -1.614207 0.00086935617);
+    Trange        (200.0  336.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8167647  0.00156372  0);
+    Trange        (200.0  336.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.010431;
+        B     884.81964;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  336.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.3123512;
+        D     -0.00244169;
+        E     0;
+        Tmin  200.0;
+        Tmax  336.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.088198873;
+    B     0;
+    Tc    517.43;
+    n     1.70526;
+    Tmin  200.0;
+    Tmax  336.3;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +75,15 @@ idealGasHeatCapacity
     coefficients  (-12.348 0.60276 -0.0003608 8.57e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 3; } { group CH2; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "n-ethyl-n-methyl-ethanamine" "ethanamine, n-ethyl-n-methyl-" "n-methyldiethylamine" "diethylamine, n-methyl-" "n-ethyl-n-methylethanamine" "diethylmethylamine" "gnvrjgivdsqcop-uhfffaoysa-" "scavengepore&trade; phenethyl diethylamine" "diethylamine,n-methyl- (6ci,7ci,8ci);diethylmethylamine;diethylmonomethylamine;methyldiethylamine;n,n-diethyl-n-methylamine;n,n-diethylmethylamine;n-ethyl-n-methylethanamine;n-methyl-n-ethylethanamine;n-methyldiethylamine;" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -79000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     366.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=102000.0
 }
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-ethyl-n-methyl-ethanamine" "ethanamine, n-ethyl-n-methyl-" "n-methyldiethylamine" "diethylamine, n-methyl-" "n-ethyl-n-methylethanamine" "diethylmethylamine" "gnvrjgivdsqcop-uhfffaoysa-" "scavengepore&trade; phenethyl diethylamine" "diethylamine,n-methyl- (6ci,7ci,8ci);diethylmethylamine;diethylmonomethylamine;methyldiethylamine;n,n-diethyl-n-methylamine;n,n-diethylmethylamine;n-ethyl-n-methylethanamine;n-methyl-n-ethylethanamine;n-methyldiethylamine;" );

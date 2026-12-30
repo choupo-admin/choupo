@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethane, 1-amino-2-furfurylamino-  (C7H12N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethane1Amino2Furfurylamino;
+formula     C7H12N2O;
+reviewStatus interim;
+InChIKey    SDYAGGMEBLMHCR-UHFFFAOYSA-N;
+MW          140.186;      // g/mol [origin=calculated method=formula-sum]
+Tc          770.33;      // K   [origin=predictive method=Tb/0.65]
+Pc          68.514;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4378;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          500.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53324.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7100178  1992.0403  -77.2655);
+    Trange        (200.0  520.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1437.7324 -1.5045966 0.00059720681);
+    Trange        (200.0  500.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2109848  0.0015348  0);
+    Trange        (200.0  500.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.818801;
+        B     2619.9109;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  500.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.06562343;
+    B     0;
+    Tc    770.33;
+    n     0.996291;
+    Tmin  200.0;
+    Tmax  500.7;
+}

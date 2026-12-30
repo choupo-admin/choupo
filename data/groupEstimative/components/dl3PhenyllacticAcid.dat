@@ -1,31 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: dl-3-phenyllactic acid  (C9H10O3, CAS 828-01-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: α-Hydroxybenzenepropanoic acid, (±)-  (C9H10O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        dl3PhenyllacticAcid;
 formula     C9H10O3;
+reviewStatus interim;
 CAS         828-01-3;
 InChIKey    VOXXWSYKYCBWHO-UHFFFAOYSA-N;
 MW          166.176;      // g/mol [origin=calculated method=formula-sum]
-Tc          881.05;      // K   [origin=predictive method=joback]
-Pc          40.986;      // bar [origin=predictive method=joback]
-omega       1.2360;      // -   [origin=predictive method=lee-kesler]
-Tb          669.45;      // K   [origin=predictive method=joback]
-HvapTb      71359.0;      // J/mol [origin=predictive method=joback]
+Tc          900.14;      // K   [origin=predictive method=Tb/0.65]
+Pc          96.808;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5457;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          585.09;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69480.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8696349  2231.5721  -126.291);
+    Trange        (380.0  605.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1571.6532 -1.3620732 0.00043576406);
+    Trange        (380.0  585.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.252867  0.00152926  0);
+    Trange        (380.0  585.1);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6331146;
+        D     -0.00048832;
+        E     0;
+        Tmin  380.0;
+        Tmax  585.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.055225629;
+    B     0;
+    Tc    900.14;
+    n     0.800703;
+    Tmin  380.0;
+    Tmax  585.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-30.989 0.8706 -0.0006032 1.587e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-16.313736 0.82967787 -0.00057475111 1.5820028e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -499585.5;      // J/mol ideal gas [network, indicative only]
+    s_298     506.158;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 102782.0; }
 }
 groups
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group CH2; count 1; } { group CH; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group OH; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-oxidanyl-3-phenyl-propanoic acid" "3-phenyllactic acid" "dl-beta-phenyllactic acid" "2-hydroxy-3-phenylpropanoic acid" "b-phenyllactic acid" "beta-phenyllactic acid" "l-beta-phenyllactic acid" "lactic acid, 3-phenyl-" "dl-.beta.-phenyllactic acid" "2-hydroxy-3-phenylpropionic acid" "dl-alpha-hydroxyhydrocinnamic acid" "2-hydroxy-3-phenyl-propionic acid" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -500340.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     494.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-345860.0
-}

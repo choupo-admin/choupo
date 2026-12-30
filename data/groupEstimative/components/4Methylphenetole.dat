@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-methylphenetole  (C9H12O, CAS 622-60-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-Ethoxy-4-methylbenzene  (C9H12O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4Methylphenetole;
 formula     C9H12O;
+reviewStatus interim;
 CAS         622-60-6;
 InChIKey    WSWPHHNIHLTAHB-UHFFFAOYSA-N;
 MW          136.194;      // g/mol [origin=calculated method=formula-sum]
-Tc          666.85;      // K   [origin=predictive method=joback]
-Pc          31.456;      // bar [origin=predictive method=joback]
-omega       0.4144;      // -   [origin=predictive method=lee-kesler]
-Tb          459.60;      // K   [origin=predictive method=joback]
-HvapTb      40976.0;      // J/mol [origin=predictive method=joback]
+Tc          716.49;      // K   [origin=predictive method=Tb/0.65]
+Pc          47.020;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3122;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          465.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44708.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3598644  1760.8406  -61.3146);
+    Trange        (200.0  485.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1285.0084 -1.2570914 0.00047805317);
+    Trange        (200.0  465.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0693207  0.00136852  0);
+    Trange        (200.0  465.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.309419;
+        B     1376.7429;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  465.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.615879;
+        D     -0.00128285;
+        E     0;
+        Tmin  200.0;
+        Tmax  465.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.064215605;
+    B     0;
+    Tc    716.49;
+    n     1.31159;
+    Tmin  200.0;
+    Tmax  465.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (0.601 0.65724 -0.00031896 4.17e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-38.927319 0.87878592 -0.00062373316 1.8258183e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -135817.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     439.992;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 55083.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-ethoxy-4-methyl-benzene" "p-ethoxytoluene" "benzene, 1-ethoxy-4-methyl-" "ethyl p-tolyl ether" "phenetole, p-methyl-" "1-ethoxy-4-methylbenzene" "p-methylphenetole" "4-ethoxy-1-methylbenzene" "benzene,1-ethoxy-4-methyl-" "phenetole, p-methyl- (8ci)" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -136250.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     405.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=22680.0
-}

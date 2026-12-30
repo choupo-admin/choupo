@@ -1,31 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,2,2-trifluoroethyl methyl ether  (C3H5F3O, CAS 460-43-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,2,2-Trifluoroethyl methyl ether  (C3H5F3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        222TrifluoroethylMethylEther;
 formula     C3H5F3O;
+reviewStatus interim;
 CAS         460-43-5;
 InChIKey    OHLVGBXMHDWRRX-UHFFFAOYSA-N;
 MW          114.066;      // g/mol [origin=calculated method=formula-sum]
-Tc          430.49;      // K   [origin=predictive method=joback]
-Pc          37.226;      // bar [origin=predictive method=joback]
-omega       0.3078;      // -   [origin=predictive method=lee-kesler]
-Tb          285.24;      // K   [origin=predictive method=joback]
-HvapTb      20935.0;      // J/mol [origin=predictive method=joback]
+Tc          462.36;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.546;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2697;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          300.54;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      27941.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2143341  1096.1707  -40.0781);
+    Trange        (200.0  320.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (2260.6071 -5.1515776 0.0040198901);
+    Trange        (200.0  300.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.5872719  0.00192595  0);
+    Trange        (200.0  300.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.261045;
+        B     933.77124;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  300.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.27973318;
+    B     0;
+    Tc    462.36;
+    n     3.01583;
+    Tmin  200.0;
+    Tmax  300.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (19.461 0.38682 -0.0002494 5.84e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-2.7274172 0.50137947 -0.00039688431 1.2736143e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -878513.0;      // J/mol ideal gas [network, indicative only]
+    s_298     360.964;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 28477.0; }
 }
 groups
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group C; count 1; } { group F; count 3; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,1-tris(fluoranyl)-2-methoxy-ethane" "1,1,1-trifluoro-2-methoxyethane" "ethane,1,1,1-trifluoro-2-methoxy-" "ethane, 1,1,1-trifluoro-2-methoxy-" "ether,methyl 2,2,2-trifluoroethyl (6ci,8ci); 1,1,1-trifluoro-2-methoxyethane;2,2,2-trifluoroethyl methyl ether; r-e 143a" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -834550.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     340.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-712210.0
-}

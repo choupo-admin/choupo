@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,6,6-trimethyl-2-cyclohexene-1,4-dione  (C9H12O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        266Trimethyl2Cyclohexene14Dione;
+formula     C9H12O2;
+reviewStatus interim;
+InChIKey    AYJXHIDNNLJQDT-UHFFFAOYSA-N;
+MW          152.193;      // g/mol [origin=calculated method=formula-sum]
+Tc          824.69;      // K   [origin=predictive method=Tb/0.65]
+Pc          56.743;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3757;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          536.05;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54128.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          297.30;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5529973  2101.551  -73.8961);
+    Trange        (297.3  556.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1301.8368 -0.82916505 0.00021336378);
+    Trange        (297.3  536.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1007484  0.00159089  0);
+    Trange        (297.3  536.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.675817;
+        B     1898.3943;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  297.3;
+        Tmax  536.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.053833806;
+    B     0;
+    Tc    824.69;
+    n     0.771341;
+    Tmin  297.3;
+    Tmax  536.1;
+}

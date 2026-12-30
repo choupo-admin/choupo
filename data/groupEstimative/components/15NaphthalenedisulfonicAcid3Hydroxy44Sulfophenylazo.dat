@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,5-Naphthalenedisulfonic acid, 3-hydroxy-4-(4-sulfophenylazo)-  (C16H12N2O10S3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        15NaphthalenedisulfonicAcid3Hydroxy44Sulfophenylazo;
+formula     C16H12N2O10S3;
+reviewStatus interim;
+InChIKey    JRJWUSFSLRVUCD-UHFFFAOYSA-N;
+MW          488.456;      // g/mol [origin=calculated method=formula-sum]

@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-butylmorpholine  (C8H17NO, CAS 1005-67-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 4-Butylmorpholine  (C8H17NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4Butylmorpholine;
 formula     C8H17NO;
+reviewStatus interim;
 CAS         1005-67-0;
 InChIKey    LMRKVKPRHROQRR-UHFFFAOYSA-N;
-MW          143.23;      // g/mol [origin=calculated method=formula-sum]
-Tc          633.41;      // K   [origin=predictive method=joback]
-Pc          31.420;      // bar [origin=predictive method=joback]
-omega       0.4750;      // -   [origin=predictive method=lee-kesler]
-Tb          441.98;      // K   [origin=predictive method=joback]
-HvapTb      40521.0;      // J/mol [origin=predictive method=joback]
+MW          143.230;      // g/mol [origin=calculated method=formula-sum]
+Tc          701.60;      // K   [origin=predictive method=Tb/0.65]
+Pc          37.982;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2367;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          456.04;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      41748.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0543682  1563.2879  -69.9145);
+    Trange        (220.0  476.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1207.7348 -1.0874038 0.00038573428);
+    Trange        (220.0  456.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1664599  0.00148253  0);
+    Trange        (220.0  456.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.214074;
+        B     1800.7173;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  220.0;
+        Tmax  456.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5114424;
+        D     -0.00157118;
+        E     0;
+        Tmin  220.0;
+        Tmax  456.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.061240955;
+    B     0;
+    Tc    701.60;
+    n     1.27452;
+    Tmin  220.0;
+    Tmax  456.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-64.177 1.04292 -0.0006929 1.804e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-21.046599 0.86628608 -0.00051565445 1.1718018e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -192100.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     424.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=85400.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 3; } { group CH2_ring; count 4; } { group O_ring; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-butyl-morpholine" "morpholine, 4-butyl-" "n-butylmorpholine" "4-n-butylmorpholine" "n-(n-butyl)morpholine" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -192100.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     424.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=85400.0
-}

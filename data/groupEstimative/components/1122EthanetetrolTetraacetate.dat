@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,2,2-Ethanetetrol, tetraacetate  (C10H14O8)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1122EthanetetrolTetraacetate;
+formula     C10H14O8;
+reviewStatus interim;
+InChIKey    IXUDSZCEDKQCIV-UHFFFAOYSA-N;
+MW          262.214;      // g/mol [origin=calculated method=formula-sum]
+Tc          852.22;      // K   [origin=predictive method=Tb/0.65]
+Pc          112.232;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.6017;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          553.94;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66773.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.1553755  2333.077  -100.887);
+    Trange        (200.0  573.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1701.8652 -1.6792296 0.00062624815);
+    Trange        (200.0  553.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6898829  0.00152354  0);
+    Trange        (200.0  553.9);
+}
+surfaceTension   // network, screening only
+{
+    A     0.065543618;
+    B     0;
+    Tc    852.22;
+    n     1.12712;
+    Tmin  200.0;
+    Tmax  553.9;
+}

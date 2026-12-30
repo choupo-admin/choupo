@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-Ethyl-1,3,4-thiadiazol-2-amine  (C4H7N3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        5Ethyl134Thiadiazol2Amine;
+formula     C4H7N3S;
+reviewStatus interim;
+InChIKey    QXTRPGAMVIONMK-UHFFFAOYSA-N;
+MW          129.181;      // g/mol [origin=calculated method=formula-sum]
+Tc          1004.62;      // K   [origin=predictive method=Tb/0.65]
+Pc          62.915;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4033;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          653.00;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69368.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.4896902  2366.1754  -125.308);
+    Trange        (480.0  673.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0527452  0.00167425  0);
+    Trange        (480.0  653.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (3.671046 0.47462474 -0.00026764299 4.3816371e-08);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-[2-(4-hydroxyphenyl)ethyl]dodecanamide  (C20H33NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n24HydroxyphenylEthylDodecanamide;
+formula     C20H33NO2;
+reviewStatus interim;
+InChIKey    SURPSADWFHLWNS-UHFFFAOYSA-N;
+MW          319.489;      // g/mol [origin=calculated method=formula-sum]
+Tm          364.54;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1409.7146 -1.3976247 0.00050214451);
+    Trange        (364.5  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.3380902  0.00068027  0);
+    Trange        (364.5  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -18.330801;
+        B     5468.3579;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  364.5;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.085133302;
+    B     0;
+    Tc    1153.85;
+    n     2.73994;
+    Tmin  364.5;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-68.431154 2.0293546 -0.0012911339 3.2465016e-07);
+    Trange        (298.15  1000);
+}

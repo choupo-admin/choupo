@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,5-Dichlorophenoxyacetic acid  (C8H6Cl2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        35DichlorophenoxyaceticAcid;
+formula     C8H6Cl2O3;
+reviewStatus interim;
+InChIKey    LXWGIMHMQOCPCR-UHFFFAOYSA-N;
+MW          221.033;      // g/mol [origin=calculated method=formula-sum]
+Tc          962.12;      // K   [origin=predictive method=Tb/0.65]
+Pc          75.688;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4653;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          625.38;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69582.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6727849  2343.8093  -123.178);
+    Trange        (200.0  645.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1870.198 -1.803125 0.00064707442);
+    Trange        (200.0  625.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3284851  0.00162418  0);
+    Trange        (200.0  625.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.032814;
+        B     3371.8894;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  625.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.078915622;
+    B     0;
+    Tc    962.12;
+    n     1.47203;
+    Tmin  200.0;
+    Tmax  625.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (17.474003 0.73979005 -0.00054950289 1.6023443e-07);
+    Trange        (298.15  1000);
+}

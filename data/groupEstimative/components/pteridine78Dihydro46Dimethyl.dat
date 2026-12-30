@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 7,8-dihydro-4,6-dimethyl-  (C8H10N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine78Dihydro46Dimethyl;
+formula     C8H10N4;
+reviewStatus interim;
+InChIKey    PLILKFWTAUQFAD-UHFFFAOYSA-N;
+MW          162.196;      // g/mol [origin=calculated method=formula-sum]
+Tc          970.10;      // K   [origin=predictive method=Tb/0.65]
+Pc          61.672;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3984;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          630.56;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66240.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5109329  2332.4748  -112.835);
+    Trange        (200.0  650.6);
+}

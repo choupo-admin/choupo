@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 5-chloro-2-methylphenol  (C7H7ClO, CAS 5306-98-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 4-Chloro-2-hydroxytoluene  (C7H7ClO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        5Chloro2Methylphenol;
 formula     C7H7ClO;
+reviewStatus interim;
 CAS         5306-98-9;
 InChIKey    KKFPXGXMSBBNJI-UHFFFAOYSA-N;
 MW          142.582;      // g/mol [origin=calculated method=formula-sum]
-Tc          746.41;      // K   [origin=predictive method=joback]
-Pc          46.785;      // bar [origin=predictive method=joback]
-omega       0.5259;      // -   [origin=predictive method=lee-kesler]
-Tb          509.47;      // K   [origin=predictive method=joback]
-HvapTb      51513.0;      // J/mol [origin=predictive method=joback]
+Tc          776.46;      // K   [origin=predictive method=Tb/0.65]
+Pc          62.387;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4087;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          504.70;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52056.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6754588  2042.7915  -67.2437);
+    Trange        (330.0  524.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1505.0111 -1.1374934 0.00033663124);
+    Trange        (330.0  504.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9581868  0.00169816  0);
+    Trange        (330.0  504.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.465447;
+        B     2601.1418;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  504.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.822242;
+        D     -0.0004383;
+        E     0;
+        Tmin  330.0;
+        Tmax  504.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.051589958;
+    B     0;
+    Tc    776.46;
+    n     0.643456;
+    Tmin  330.0;
+    Tmax  504.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-19.11 0.69182 -0.00059792 2.148e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-21.174812 0.70981842 -0.00054287472 1.704843e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -166871.5;      // J/mol ideal gas [network, indicative only]
+    s_298     382.625;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 65407.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Cl; count 1; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "5-chloranyl-2-methyl-phenol" "5-chloro-o-cresol" "o-cresol, 5-chloro-" "4-chloro-2-hydroxytoluene" "phenol, 5-chloro-2-methyl-" "5-chloro-2-cresol" "2-methyl-5-chlorophenol" "3-chloro-6-methylphenol" "5-chloro-2-methyl-phenol" "phenol,5-chloro-2-methyl-" "o-cresol, 5-chloro- (8ci)" "phenol, 5-chloro-2-methyl- (9ci)" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -155800.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     375.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-55710.0
-}

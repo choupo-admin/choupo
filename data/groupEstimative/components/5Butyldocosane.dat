@@ -1,31 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 5-butyldocosane  (C26H54, CAS 55282-16-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 5-butyldocosane  (C26H54)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        5Butyldocosane;
 formula     C26H54;
+reviewStatus interim;
 CAS         55282-16-1;
 InChIKey    CSRNPDQIQWQJCM-UHFFFAOYSA-N;
 MW          366.718;      // g/mol [origin=calculated method=formula-sum]
-Tc          972.20;      // K   [origin=predictive method=joback]
-Pc          7.281;      // bar [origin=predictive method=joback]
-omega       0.6787;      // -   [origin=predictive method=lee-kesler]
-Tb          794.04;      // K   [origin=predictive method=joback]
-HvapTb      73082.0;      // J/mol [origin=predictive method=joback]
+Tc          1063.18;      // K   [origin=predictive method=Tb/0.65]
+Pc          40.626;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2476;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          691.07;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67340.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8678683  2025.2348  -166.69);
+    Trange        (490.0  711.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.3118745  0.00125202  0);
+    Trange        (490.0  691.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.061049;
+        B     2587.5571;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  490.0;
+        Tmax  691.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4891188;
+        D     -0.00126726;
+        E     0;
+        Tmin  490.0;
+        Tmax  691.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.040465074;
+    B     0;
+    Tc    1063.18;
+    n     1.7594;
+    Tmin  490.0;
+    Tmax  691.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-22.428 2.47976 -0.0013938 2.977e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-111.87191 2.8758271 -0.0017618027 4.321205e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -583604.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     1160.390;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 124052.0; }
 }
 groups
 {
@@ -33,9 +82,3 @@ groups
     joback ( { group CH3; count 3; } { group CH2; count 22; } { group CH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "docosane, 5-butyl-" "5-n-butyldocosane" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -585250.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1159.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=165600.0
-}

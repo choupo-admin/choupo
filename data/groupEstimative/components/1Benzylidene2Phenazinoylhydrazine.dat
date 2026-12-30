@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-benzylidene-2-phenazinoylhydrazine  (C20H14N4O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Benzylidene2Phenazinoylhydrazine;
+formula     C20H14N4O;
+reviewStatus interim;
+InChIKey    NCDQQKMTJHWNED-UHFFFAOYSA-N;
+MW          326.359;      // g/mol [origin=calculated method=formula-sum]
+Tm          512.10;      // K   [origin=measured]

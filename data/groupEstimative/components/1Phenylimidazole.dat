@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-phenylimidazole  (C9H8N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Phenylimidazole;
+formula     C9H8N2;
+reviewStatus interim;
+InChIKey    SEULWJSKCVACTH-UHFFFAOYSA-N;
+MW          144.177;      // g/mol [origin=calculated method=formula-sum]
+Tc          878.90;      // K   [origin=predictive method=Tb/0.65]
+Pc          53.545;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3535;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          571.28;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57316.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.430436  2134.2397  -88.9372);
+    Trange        (290.0  591.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1533.0737 -1.4162574 0.00048798702);
+    Trange        (290.0  571.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  5.0093414  0.00170265  0);
+    Trange        (290.0  571.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.158433;
+        B     2582.3391;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  571.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.067676273;
+    B     0;
+    Tc    878.90;
+    n     0.976599;
+    Tmin  290.0;
+    Tmax  571.3;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   227624.0;      // J/mol ideal gas [network, indicative only]
+    s_298     418.733;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 74600.0; }
+}

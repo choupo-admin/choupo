@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridazine, 3-amino-6-methyl-  (C5H7N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridazine3Amino6Methyl;
+formula     C5H7N3;
+reviewStatus interim;
+InChIKey    KAZMCIGKULUUMR-UHFFFAOYSA-N;
+MW          109.132;      // g/mol [origin=calculated method=formula-sum]
+Tc          919.18;      // K   [origin=predictive method=Tb/0.65]
+Pc          76.312;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4707;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          597.47;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66057.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7400784  2318.8935  -107.668);
+    Trange        (200.0  617.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9159675  0.00169832  0);
+    Trange        (200.0  597.5);
+}
+surfaceTension   // network, screening only
+{
+    A     0.078403121;
+    B     0;
+    Tc    919.18;
+    n     1.23189;
+    Tmin  200.0;
+    Tmax  597.5;
+}

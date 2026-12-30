@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: propyl 3-chloropropanoate  (C6H11ClO2, CAS 62108-66-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: propyl 3-chloropropanoate  (C6H11ClO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        propyl3Chloropropanoate;
 formula     C6H11ClO2;
+reviewStatus interim;
 CAS         62108-66-1;
 InChIKey    WIOAODPBBXZVNV-UHFFFAOYSA-N;
 MW          150.602;      // g/mol [origin=calculated method=formula-sum]
-Tc          613.42;      // K   [origin=predictive method=joback]
-Pc          29.992;      // bar [origin=predictive method=joback]
-omega       0.5099;      // -   [origin=predictive method=lee-kesler]
-Tb          432.53;      // K   [origin=predictive method=joback]
-HvapTb      40742.0;      // J/mol [origin=predictive method=joback]
+Tc          701.65;      // K   [origin=predictive method=Tb/0.65]
+Pc          54.282;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3613;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          456.07;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45434.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.520612  1786.6199  -60.3558);
+    Trange        (230.0  476.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1394.5645 -1.2067296 0.0004133765);
+    Trange        (230.0  456.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1798807  0.00117833  0);
+    Trange        (230.0  456.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.668397;
+        B     1554.5063;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  456.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5484066;
+        D     -0.00146812;
+        E     0;
+        Tmin  230.0;
+        Tmax  456.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.061139273;
+    B     0;
+    Tc    701.65;
+    n     1.21748;
+    Tmin  230.0;
+    Tmax  456.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (35.734 0.52582 -0.0002284 1.21e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (5.3802554 0.64703168 -0.00039254581 9.1949497e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -485700.0;      // J/mol ideal gas [measured]
+    s_298     486.256;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 56126.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 4; } { group Cl; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "propyl 3-chloranylpropanoate" "propanoic acid, 3-chloro-, propyl ester" "propyl 3-chloropropionate" "n-propyl-3-chloropropionate" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -500190.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     474.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-322660.0
-}

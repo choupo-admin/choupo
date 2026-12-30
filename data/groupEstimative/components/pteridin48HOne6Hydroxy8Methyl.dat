@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridin-4(8H)-one, 6-hydroxy-8-methyl-  (C7H6N4O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridin48HOne6Hydroxy8Methyl;
+formula     C7H6N4O2;
+reviewStatus interim;
+InChIKey    ZNUMMJQWSMWSTA-UHFFFAOYSA-N;
+MW          178.151;      // g/mol [origin=calculated method=formula-sum]
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-0.9749854 0.68014162 -0.00043674911 9.1756897e-08);
+    Trange        (298.15  1000);
+}

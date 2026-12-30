@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4-Diazanona-4,6,8-trien-3-one, 9-hydroxy-2-methyl-  (C8H12N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        24Diazanona468Trien3One9Hydroxy2Methyl;
+formula     C8H12N2O2;
+reviewStatus interim;
+InChIKey    TXFMITMMCPBUQV-UHFFFAOYSA-N;
+MW          168.196;      // g/mol [origin=calculated method=formula-sum]
+Tc          876.31;      // K   [origin=predictive method=Tb/0.65]
+Pc          117.772;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.6106;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          569.60;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70845.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.0478985  2229.0071  -127.527);
+    Trange        (200.0  589.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1502.2079 -1.4259141 0.00051350775);
+    Trange        (200.0  569.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2777827  0.00169625  0);
+    Trange        (200.0  569.6);
+}
+surfaceTension   // network, screening only
+{
+    A     0.075155295;
+    B     0;
+    Tc    876.31;
+    n     1.33043;
+    Tmin  200.0;
+    Tmax  569.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-11.675961 0.89766946 -0.00055371102 1.2428816e-07);
+    Trange        (298.15  1000);
+}

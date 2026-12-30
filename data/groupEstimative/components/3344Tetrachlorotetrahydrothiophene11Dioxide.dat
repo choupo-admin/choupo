@@ -1,30 +1,41 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3,3,4,4-tetrachlorotetrahydrothiophene 1,1-dioxide  (C4H4Cl4O2S, CAS 3737-41-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
-  WARNING: Joback fragmentation INCOMPLETE -- group atoms do not close the
-  formula C4H4Cl4O2S (delta S+1; Joback lacks these groups).  The `joback`
-  block AND every property estimate below are therefore UNRELIABLE for this
-  compound.  Identity and UNIFAC groups are still valid.
+  Component: 3,3,4,4-tetrachlorotetrahydrothiophene-1,1-dioxide  (C4H4Cl4O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3344Tetrachlorotetrahydrothiophene11Dioxide;
 formula     C4H4Cl4O2S;
+reviewStatus interim;
 CAS         3737-41-5;
 InChIKey    GCAXGCSCRRVVLF-UHFFFAOYSA-N;
-jobackIncomplete   true;   // group atoms do not close the formula
 MW          257.934;      // g/mol [origin=calculated method=formula-sum]
-Tc          637.06;      // K   [origin=predictive method=joback]
-Pc          48.766;      // bar [origin=predictive method=joback]
-omega       0.4503;      // -   [origin=predictive method=lee-kesler]
-Tb          426.66;      // K   [origin=predictive method=joback]
-HvapTb      51330.0;      // J/mol [origin=predictive method=joback]
+Tc          896.33;      // K   [origin=predictive method=Tb/0.65]
+Pc          46.917;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3107;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          582.62;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56049.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3384424  2176.5366  -80.2686);
+    Trange        (200.0  602.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2081.056 -1.4531882 0.00040744446);
+    Trange        (200.0  582.6);
+}
+surfaceTension   // network, screening only
+{
+    A     0.075616514;
+    B     0;
+    Tc    896.33;
+    n     1.17106;
+    Tmin  200.0;
+    Tmax  582.6;
 }
 idealGasHeatCapacity
 {
@@ -32,15 +43,15 @@ idealGasHeatCapacity
     coefficients  (-84.95 1.1488 -0.0014336 6.74e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CCl2; count 2; } { group CH2SuCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH2_ring; count 2; } { group C_ring; count 2; } { group Cl; count 4; } { group dO_oth; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "3,3,4,4-tetrakis(chloranyl)thiolane 1,1-dioxide" "3,3,4,4-tetrachlorosulfolane" "3,3,4,4-tetrachlorotetrahydrothiophene-1,1-dioxide" "thiophene, 3,3,4,4-tetrachlorotetrahydro-, 1,1-dioxide" "tetrahydro-3,3,4,4-tetrachlorothiophene 1,1-dioxide" "thiophene, tetrahydro-3,3,4,4-tetrachloro-, 1,1-dioxide" "3,3,4,4-tetrachlorothiolane-1,1-dione" "gcaxgcscrrvvlf-uhfffaoysa-" "3,3,4,4-tetrachlorothiolane 1,1-dioxide" "3,3,4,4-tetrachloro-tetrahydro-thiophene 1,1-dioxide" "thiophene,3,3,4,4-tetrachlorotetrahydro-, 1,1-dioxide" "3,3,4,4-tetrachlorotetrahydrothiophene1,1-dioxide; dac 649; slacurb" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -607290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     730.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-536620.0
 }
+groups
+{
+    unifac ( { group CCl2; count 2; } { group CH2SuCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2_ring; count 2; } { group C_ring; count 2; } { group Cl; count 4; } { group dO_oth; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3,3,4,4-tetrakis(chloranyl)thiolane 1,1-dioxide" "3,3,4,4-tetrachlorosulfolane" "3,3,4,4-tetrachlorotetrahydrothiophene-1,1-dioxide" "thiophene, 3,3,4,4-tetrachlorotetrahydro-, 1,1-dioxide" "tetrahydro-3,3,4,4-tetrachlorothiophene 1,1-dioxide" "thiophene, tetrahydro-3,3,4,4-tetrachloro-, 1,1-dioxide" "3,3,4,4-tetrachlorothiolane-1,1-dione" "gcaxgcscrrvvlf-uhfffaoysa-" "3,3,4,4-tetrachlorothiolane 1,1-dioxide" "3,3,4,4-tetrachloro-tetrahydro-thiophene 1,1-dioxide" "thiophene,3,3,4,4-tetrachlorotetrahydro-, 1,1-dioxide" "3,3,4,4-tetrachlorotetrahydrothiophene1,1-dioxide; dac 649; slacurb" );

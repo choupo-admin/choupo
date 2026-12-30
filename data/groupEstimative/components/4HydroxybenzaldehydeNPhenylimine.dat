@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-hydroxybenzaldehyde N -phenylimine  (C13H11NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4HydroxybenzaldehydeNPhenylimine;
+formula     C13H11NO;
+reviewStatus interim;
+InChIKey    KAFOXNBOSQXQDL-UHFFFAOYSA-N;
+MW          197.237;      // g/mol [origin=calculated method=formula-sum]
+Tc          1058.30;      // K   [origin=predictive method=Tb/0.65]
+Pc          37.823;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2316;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          687.89;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63769.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9647932  2226.7186  -125.46);
+    Trange        (470.0  707.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4588336  0.00130031  0);
+    Trange        (470.0  687.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.121964;
+        B     3509.8501;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  470.0;
+        Tmax  687.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.058834813;
+    B     0;
+    Tc    1058.30;
+    n     0.939684;
+    Tmin  470.0;
+    Tmax  687.9;
+}

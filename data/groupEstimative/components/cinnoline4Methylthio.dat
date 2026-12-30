@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cinnoline, 4-methylthio-  (C9H8N2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cinnoline4Methylthio;
+formula     C9H8N2S;
+reviewStatus interim;
+InChIKey    ZZCPXQKWVPJNSJ-UHFFFAOYSA-N;
+MW          176.237;      // g/mol [origin=calculated method=formula-sum]
+Tc          1050.38;      // K   [origin=predictive method=Tb/0.65]
+Pc          30.723;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1652;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          682.75;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58619.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8404213  2238.6702  -98.9553);
+    Trange        (200.0  702.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1571.6116 -1.3708212 0.00044813689);
+    Trange        (200.0  682.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2556446  0.00132339  0);
+    Trange        (200.0  682.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.870569;
+        B     2915.6584;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  682.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.07631141;
+    B     0;
+    Tc    1050.38;
+    n     1.64611;
+    Tmin  200.0;
+    Tmax  682.7;
+}

@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-aminobenzyl alcohol  (C7H9NO, CAS 5344-90-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-Aminobenzenemethanol  (C7H9NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2AminobenzylAlcohol;
 formula     C7H9NO;
+reviewStatus interim;
 CAS         5344-90-1;
 InChIKey    VYFOAVADNIHPTR-UHFFFAOYSA-N;
 MW          123.155;      // g/mol [origin=calculated method=formula-sum]
-Tc          767.59;      // K   [origin=predictive method=joback]
-Pc          49.246;      // bar [origin=predictive method=joback]
-omega       0.9197;      // -   [origin=predictive method=lee-kesler]
-Tb          556.13;      // K   [origin=predictive method=joback]
-HvapTb      61434.0;      // J/mol [origin=predictive method=joback]
+Tc          854.10;      // K   [origin=predictive method=Tb/0.65]
+Pc          84.062;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5022;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          555.17;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63033.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8135953  2163.8638  -105.101);
+    Trange        (360.0  575.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1550.7415 -1.4879964 0.00052125086);
+    Trange        (360.0  555.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0523624  0.00168215  0);
+    Trange        (360.0  555.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.56811;
+        B     4147.3936;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  555.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5242352;
+        D     -0.00027629;
+        E     0;
+        Tmin  360.0;
+        Tmax  555.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.0657757;
+    B     0;
+    Tc    854.10;
+    n     0.84964;
+    Tmin  360.0;
+    Tmax  555.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-11.299 0.6263 -0.00039496 9.35e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-24.484513 0.68197562 -0.00047467759 1.3202742e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -93132.5;      // J/mol ideal gas [network, indicative only]
+    s_298     371.398;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 81340.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH2; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group OH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2-aminophenyl)methanol" "2-aminobenzylalcohol" "2-aminobenzenemethanol" "benzyl alcohol, o-amino-" "benzenemethanol, 2-amino-" "o-aminobenzyl alcohol" "2-hydroxymethylaniline" "o-aminobenzylic alcohol" "o-(hydroxymethyl)aniline" "2-(hydroxymethyl)aniline" "o-amino-benzylalcohol" "(2-aminophenyl)methan-1-ol" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -81190.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     418.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=40470.0
-}

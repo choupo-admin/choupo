@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: p-Cresyl diphenyl phosphate  (C19H17O4P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pCresylDiphenylPhosphate;
+formula     C19H17O4P;
+reviewStatus interim;
+InChIKey    OJUZRFGUKHQNJX-UHFFFAOYSA-N;
+MW          340.315;      // g/mol [origin=calculated method=formula-sum]
+Tc          1139.70;      // K   [origin=predictive method=Tb/0.65]
+Pc          36.018;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2150;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          740.81;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67733.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9125289  2367.5738  -134.797);
+    Trange        (240.0  760.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1577.5279 -1.4427263 0.000477728);
+    Trange        (240.0  740.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.9469992  0.00115931  0);
+    Trange        (240.0  740.8);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-44.389957 1.5390828 -0.0010899826 3.0582738e-07);
+    Trange        (298.15  1000);
+}

@@ -1,25 +1,39 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-hydroxy-2-naphthoic acid  (C11H8O3, CAS 86-48-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-Hydroxy-2-naphthoic  acid  (C11H8O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Hydroxy2NaphthoicAcid;
 formula     C11H8O3;
+reviewStatus interim;
 CAS         86-48-6;
 InChIKey    SJJCQDRGABAVBB-UHFFFAOYSA-N;
 MW          188.182;      // g/mol [origin=calculated method=formula-sum]
-Tc          980.83;      // K   [origin=predictive method=joback]
-Pc          45.964;      // bar [origin=predictive method=joback]
-omega       1.0817;      // -   [origin=predictive method=lee-kesler]
-Tb          728.05;      // K   [origin=predictive method=joback]
-HvapTb      74836.0;      // J/mol [origin=predictive method=joback]
+Tc          999.88;      // K   [origin=predictive method=Tb/0.65]
+Pc          65.178;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4127;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          649.92;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70233.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4706516  2295.3939  -135.828);
+    Trange        (470.0  669.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2502049  0.00147647  0);
+    Trange        (470.0  649.9);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -409867.0;      // J/mol ideal gas [network, indicative only]
+    s_298     442.883;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 105009.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +47,3 @@ groups
     joback ( { group dCH_ring; count 6; } { group dC_ring; count 4; } { group OH_phenol; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-oxidanylnaphthalene-2-carboxylic acid" "1-naphthol-2-carboxylic acid" "2-carboxy-1-naphthol" "1-hydroxynaphthalene-2-carboxylic acid" "2-naphthalenecarboxylic acid, 1-hydroxy-" "alpha-hydroxynaphthoic acid" "2-naphthoic acid, 1-hydroxy-" "1-hydroxy-2-naphthalenecarboxylic acid" "carboxynaphthol" "2-carboxy-1-hydroxynaphthalene" "2-naphthoic acid, 1-hydroxy- (8ci)" "p223" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -381820.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     442.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-247360.0
-}

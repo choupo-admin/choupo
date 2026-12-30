@@ -1,25 +1,67 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: ethyl isonicotinate  (C8H9NO2, CAS 1570-45-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: pyridine, 4-ethoxycarbonyl-  (C8H9NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        ethylIsonicotinate;
 formula     C8H9NO2;
+reviewStatus interim;
 CAS         1570-45-2;
 InChIKey    MCRPKBUFXAKDKI-UHFFFAOYSA-N;
 MW          151.165;      // g/mol [origin=calculated method=formula-sum]
-Tc          747.59;      // K   [origin=predictive method=joback]
-Pc          36.776;      // bar [origin=predictive method=joback]
-omega       0.5382;      // -   [origin=predictive method=lee-kesler]
-Tb          521.24;      // K   [origin=predictive method=joback]
-HvapTb      49295.0;      // J/mol [origin=predictive method=joback]
+Tc          779.92;      // K   [origin=predictive method=Tb/0.65]
+Pc          53.951;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3591;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          506.95;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50438.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5117737  1980.6748  -67.3923);
+    Trange        (300.0  527.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1490.5378 -1.3449608 0.0004615936);
+    Trange        (300.0  507.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0641709  0.00144699  0);
+    Trange        (300.0  507.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.116068;
+        B     1903.0073;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  507.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.062207218;
+    B     0;
+    Tc    779.92;
+    n     1.06079;
+    Tmin  300.0;
+    Tmax  507.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -254018.5;      // J/mol ideal gas [network, indicative only]
+    s_298     431.859;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 64049.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 1; } { group COO; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl pyridine-4-carboxylate" "isonicotinic acid, ethyl ester" "4-picolinic acid ethyl ester" "4-carbethoxypyridine" "4-pyridinecarboxylic acid, ethyl ester" "isonicotinic acid ethyl ester" "ethyl 4-pyridinecarboxylate" "4-carboethoxypyridine" "gamma-pyridinecarboxylic acid ethyl ester" ".gamma.-pyridinecarboxylic acid ethyl ester" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -256410.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     425.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-104430.0
-}

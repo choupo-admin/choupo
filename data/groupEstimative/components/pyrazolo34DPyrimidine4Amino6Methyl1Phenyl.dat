@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrazolo[3,4-d]pyrimidine, 4-amino-6-methyl-1-phenyl-  (C12H11N5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazolo34DPyrimidine4Amino6Methyl1Phenyl;
+formula     C12H11N5;
+reviewStatus interim;
+InChIKey    MIJQMGBQCRWZJQ-UHFFFAOYSA-N;
+MW          225.255;      // g/mol [origin=calculated method=formula-sum]
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.928226;
+        B     3476.8796;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}

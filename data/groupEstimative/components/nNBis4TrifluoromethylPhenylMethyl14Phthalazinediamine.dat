@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N ,N -bis[[4-(trifluoromethyl)phenyl]methyl]-1,4-phthalazinediamine  (C24H18F6N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nNBis4TrifluoromethylPhenylMethyl14Phthalazinediamine;
+formula     C24H18F6N4;
+reviewStatus interim;
+InChIKey    GQJZHSXGVKZPIB-UHFFFAOYSA-N;
+MW          476.424;      // g/mol [origin=calculated method=formula-sum]
+Tm          390.70;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1740.5386 -1.842109 0.00069102277);
+    Trange        (390.7  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.6236723  0.00048363  0);
+    Trange        (390.7  550.0);
+}

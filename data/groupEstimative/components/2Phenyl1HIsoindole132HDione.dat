@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Phenyl-1H-isoindole-1,3(2H)-dione  (C14H9NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Phenyl1HIsoindole132HDione;
+formula     C14H9NO2;
+reviewStatus interim;
+InChIKey    MFUPLJQNEXUUDW-UHFFFAOYSA-N;
+MW          223.231;      // g/mol [origin=calculated method=formula-sum]
+Tc          1006.03;      // K   [origin=predictive method=Tb/0.65]
+Pc          47.430;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3099;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          653.92;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64116.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2418492  2291.2202  -113.045);
+    Trange        (480.0  673.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.346337  0.00144894  0);
+    Trange        (480.0  653.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.750155;
+        B     2255.603;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  480.0;
+        Tmax  653.9;
+    }
+}

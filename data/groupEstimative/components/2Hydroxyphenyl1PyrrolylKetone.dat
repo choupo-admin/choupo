@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Hydroxyphenyl 1-pyrrolyl ketone  (C11H9NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Hydroxyphenyl1PyrrolylKetone;
+formula     C11H9NO2;
+reviewStatus interim;
+InChIKey    FQISGJZDGLXDLC-UHFFFAOYSA-N;
+MW          187.198;      // g/mol [origin=calculated method=formula-sum]
+Tc          923.39;      // K   [origin=predictive method=Tb/0.65]
+Pc          59.829;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3895;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          600.20;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62297.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5094159  2245.5179  -101.609);
+    Trange        (200.0  620.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1576.2657 -1.3092095 0.00042063363);
+    Trange        (200.0  600.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2199142  0.00156697  0);
+    Trange        (200.0  600.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.685394;
+        B     2696.0259;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  600.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.068775818;
+    B     0;
+    Tc    923.39;
+    n     1.03477;
+    Tmin  200.0;
+    Tmax  600.2;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -106622.0;      // J/mol ideal gas [network, indicative only]
+    s_298     491.988;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 78271.0; }
+}

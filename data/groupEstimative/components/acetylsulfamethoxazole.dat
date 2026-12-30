@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Acetylsulfamethoxazole  (C12H13N3O4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        acetylsulfamethoxazole;
+formula     C12H13N3O4S;
+reviewStatus interim;
+InChIKey    GXPIUNZCALHVBA-UHFFFAOYSA-N;
+MW          295.313;      // g/mol [origin=calculated method=formula-sum]

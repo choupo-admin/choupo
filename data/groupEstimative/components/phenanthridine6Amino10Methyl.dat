@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenanthridine, 6-amino-10-methyl-  (C14H12N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phenanthridine6Amino10Methyl;
+formula     C14H12N2;
+reviewStatus interim;
+InChIKey    FKIXNFRNUBGNOJ-UHFFFAOYSA-N;
+MW          208.264;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6206644  0.00091549  0);
+    Trange        (200.0  550.0);
+}

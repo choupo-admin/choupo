@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Octafluorotetrahydrofuran  (C4F8O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        octafluorotetrahydrofuran;
+formula     C4F8O;
+reviewStatus interim;
+InChIKey    UEOZRAZSBQVQKG-UHFFFAOYSA-N;
+MW          216.027;      // g/mol [origin=calculated method=formula-sum]
+Tc          427.96;      // K   [origin=predictive method=Tb/0.65]
+Pc          42.430;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2748;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          278.17;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      26210.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1864406  987.90904  -41.8736);
+    Trange        (200.0  298.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8613213  0.00198694  0);
+    Trange        (200.0  278.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.183869;
+        B     1100.1918;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  278.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.589321;
+        D     -0.0039053;
+        E     0;
+        Tmin  200.0;
+        Tmax  278.2;
+    }
+}

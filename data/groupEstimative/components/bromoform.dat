@@ -1,31 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: bromoform  (CHBr3, CAS 75-25-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: tribromomethane  (CHBr3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        bromoform;
 formula     CHBr3;
+reviewStatus interim;
 CAS         75-25-2;
 InChIKey    DIKBFYAXUHHXCS-UHFFFAOYSA-N;
 MW          252.731;      // g/mol [origin=calculated method=formula-sum]
-Tc          662.07;      // K   [origin=predictive method=joback]
-Pc          82.795;      // bar [origin=predictive method=joback]
-omega       0.4020;      // -   [origin=predictive method=lee-kesler]
-Tb          420.52;      // K   [origin=predictive method=joback]
-HvapTb      36737.0;      // J/mol [origin=predictive method=joback]
+Tc          651.14;      // K   [origin=predictive method=Tb/0.65]
+Pc          38.694;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2481;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          423.24;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      38196.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          281.25;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2042254  1582.6623  -46.2835);
+    Trange        (281.2  443.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (3509.351 -2.5135408 0.00073383367);
+    Trange        (281.2  423.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.5234266  0.00107154  0);
+    Trange        (281.2  423.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.368203;
+        B     1251.934;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  281.2;
+        Tmax  423.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.096008162;
+    B     0;
+    Tc    651.14;
+    n     1.1885;
+    Tmin  281.2;
+    Tmax  423.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (24.87 0.2193 -0.000248 1.025e-07);
-    Trange        (200 1000);
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (44.674933 0.13857497 -0.00019213437 8.6721175e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   9740.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     338.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1940.0
 }
 groups
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group CH; count 1; } { group Br; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tris(bromanyl)methane" "tribromomethane" "methane, tribromo-" "methyl tribromide" "methenyl tribromide" "tribrommethan" "bromoforme" "bromoformio" "tribrommethaan" "tribromometan" "bromoforme [french]" "tribrommethaan [dutch]" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   9740.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     338.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1940.0
-}

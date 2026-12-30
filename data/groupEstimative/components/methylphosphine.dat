@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Methylphosphine  (CH5P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methylphosphine;
+formula     CH5P;
+reviewStatus interim;
+InChIKey    SAWKFRBJGLMMES-UHFFFAOYSA-N;
+MW          48.025;      // g/mol [origin=calculated method=formula-sum]
+Tc          422.30;      // K   [origin=predictive method=Tb/0.65]
+Pc          40.750;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2664;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          274.50;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      25071.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2790544  1050.7099  -28.6219);
+    Trange        (200.0  294.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.2900808  0.00176063  0);
+    Trange        (200.0  274.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.114058;
+        B     702.66724;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  274.5;
+    }
+}

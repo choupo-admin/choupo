@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bromofluoromethane  (CH2BrF)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        bromofluoromethane;
+formula     CH2BrF;
+reviewStatus interim;
+InChIKey    LHMHCLYDBQOYTO-UHFFFAOYSA-N;
+MW          112.929;      // g/mol [origin=calculated method=formula-sum]
+Tc          452.19;      // K   [origin=predictive method=Tb/0.65]
+Pc          39.237;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2525;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          293.92;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      26665.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2102938  1096.4847  -33.1378);
+    Trange        (200.0  313.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (3131.2045 -5.2188323 0.0032228622);
+    Trange        (200.0  293.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.3455764  0.00063123  0);
+    Trange        (200.0  293.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.442676;
+        B     812.27106;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  293.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.17351661;
+    B     0;
+    Tc    452.19;
+    n     2.00064;
+    Tmin  200.0;
+    Tmax  293.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (3.7149352 0.20496254 -0.00019877532 7.7170776e-08);
+    Trange        (298.15  1000);
+}

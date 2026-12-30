@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4H-Pyran-2-carboxylic acid, 4-oxo-  (C6H4O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4HPyran2CarboxylicAcid4Oxo;
+formula     C6H4O4;
+reviewStatus interim;
+InChIKey    UFMDRPPBUAPWBK-UHFFFAOYSA-N;
+MW          140.094;      // g/mol [origin=calculated method=formula-sum]
+Tc          924.74;      // K   [origin=predictive method=Tb/0.65]
+Pc          82.509;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4922;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          601.08;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68734.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7133041  2230.1605  -127.343);
+    Trange        (200.0  621.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1924.1056 -1.9107181 0.00070643176);
+    Trange        (200.0  601.1);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (11.53765 0.45604333 -0.00032415745 8.6497626e-08);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-cyanomethyl-4-(trifluoromethyl)nicotinamide  (C9H6F3N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nCyanomethyl4TrifluoromethylNicotinamide;
+formula     C9H6F3N3O;
+reviewStatus interim;
+InChIKey    RLQJEEJISHYWON-UHFFFAOYSA-N;
+MW          229.161;      // g/mol [origin=calculated method=formula-sum]
+Tc          965.42;      // K   [origin=predictive method=Tb/0.65]
+Pc          12.200;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.1000;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          627.52;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      39043.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          426.40;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (2.8310731  1541.3638  -81.9768);
+    Trange        (426.4  647.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1771.2636 -1.7794007 0.0006239086);
+    Trange        (426.4  627.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6304653  0.00134711  0);
+    Trange        (426.4  627.5);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-30.935643 1.0369856 -0.00082090457 2.4749172e-07);
+    Trange        (298.15  1000);
+}

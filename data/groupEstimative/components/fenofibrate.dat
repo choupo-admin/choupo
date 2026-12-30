@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: fenofibrate  (C20H21ClO4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        fenofibrate;
+formula     C20H21ClO4;
+reviewStatus interim;
+InChIKey    YMTINGFKWWXKFG-UHFFFAOYSA-N;
+MW          360.834;      // g/mol [origin=calculated method=formula-sum]
+Tc          1023.21;      // K   [origin=predictive method=Tb/0.65]
+Pc          66.617;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4230;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          665.08;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71569.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          353.50;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5575349  2451.5658  -126.494);
+    Trange        (353.5  685.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1472.479 -1.1331036 0.00032634634);
+    Trange        (353.5  665.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  5.6449772  0.003449362  -3.2293e-06);
+    Trange        (353.5  665.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.951584;
+        B     4065.0142;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  353.5;
+        Tmax  665.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.05423277;
+    B     0;
+    Tc    1023.21;
+    n     1.368;
+    Tmin  353.5;
+    Tmax  665.1;
+}

@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(3-chloro-1,4-dioxo-1,4-dihydronaphthalenyl)-4-aminobutanoic acid  (C14H12ClNO4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n3Chloro14Dioxo14Dihydronaphthalenyl4AminobutanoicAcid;
+formula     C14H12ClNO4;
+reviewStatus interim;
+InChIKey    OPTDAYWBFJRIGB-UHFFFAOYSA-N;
+MW          293.703;      // g/mol [origin=calculated method=formula-sum]
+Tc          1133.28;      // K   [origin=predictive method=Tb/0.65]
+Pc          11.808;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.1000;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          736.63;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45162.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          437.20;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (2.8009444  1797.2302  -93.6683);
+    Trange        (437.2  756.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1773.515 -1.7646048 0.00059715643);
+    Trange        (437.2  736.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.0351352  0.00072843  0);
+    Trange        (437.2  736.6);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-15.913391 1.2403988 -0.00088181363 2.4324755e-07);
+    Trange        (298.15  1000);
+}

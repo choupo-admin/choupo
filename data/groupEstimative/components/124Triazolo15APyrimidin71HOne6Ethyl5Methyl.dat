@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4-Triazolo[1,5-a]pyrimidin-7(1H)-one, 6-ethyl-5-methyl-  (C8H10N4O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        124Triazolo15APyrimidin71HOne6Ethyl5Methyl;
+formula     C8H10N4O;
+reviewStatus interim;
+InChIKey    NNSSJVCLVPSZNF-UHFFFAOYSA-N;
+MW          178.195;      // g/mol [origin=calculated method=formula-sum]

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrazine, 2-carbamoyl-5,6-dimethyl-3-methylamino-  (C8H12N4O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazine2Carbamoyl56Dimethyl3Methylamino;
+formula     C8H12N4O;
+reviewStatus interim;
+InChIKey    ZFCNNTRTKUUOGM-UHFFFAOYSA-N;
+MW          180.211;      // g/mol [origin=calculated method=formula-sum]
+Tc          1111.44;      // K   [origin=predictive method=Tb/0.65]
+Pc          56.926;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3647;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          722.44;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      76048.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2827971  2403.546  -160.478);
+    Trange        (200.0  742.4);
+}

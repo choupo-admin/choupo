@@ -1,0 +1,72 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 19-oxaheptatriacontane  (C36H74O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        19Oxaheptatriacontane;
+formula     C36H74O;
+reviewStatus interim;
+InChIKey    HBXWUCXDUUJDRB-UHFFFAOYSA-N;
+MW          522.987;      // g/mol [origin=calculated method=formula-sum]
+Tm          335.20;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1084.6566 -0.95614311 0.00031590343);
+    Trange        (335.2  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.7054927  0.00115058  0);
+    Trange        (335.2  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.814692;
+        B     2391.3005;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  335.2;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4776494;
+        D     -0.00112783;
+        E     0;
+        Tmin  335.2;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.083108467;
+    B     0;
+    Tc    1153.85;
+    n     3.30692;
+    Tmin  335.2;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-142.35367 3.9672276 -0.0024007476 5.7442974e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -907108.5;      // J/mol ideal gas [network, indicative only]
+    s_298     1590.689;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 181874.0; }
+}

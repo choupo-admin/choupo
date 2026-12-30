@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-chloroethylphosphonic acid  (C2H6ClO3P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2ChloroethylphosphonicAcid;
+formula     C2H6ClO3P;
+reviewStatus interim;
+InChIKey    UDPGUMQDCGORJQ-UHFFFAOYSA-N;
+MW          144.491;      // g/mol [origin=calculated method=formula-sum]
+Tc          975.50;      // K   [origin=predictive method=Tb/0.65]
+Pc          66.367;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4200;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          634.08;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68549.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          348.88;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5160432  2284.2513  -127.626);
+    Trange        (348.9  654.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1898.5291 -1.7690625 0.00059554377);
+    Trange        (348.9  634.1);
+}

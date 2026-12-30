@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Isofenphos  (C15H24NO4PS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        isofenphos;
+formula     C15H24NO4PS;
+reviewStatus interim;
+InChIKey    HOQADATXFBOEGG-UHFFFAOYSA-N;
+MW          345.394;      // g/mol [origin=calculated method=formula-sum]
+Tc          1065.43;      // K   [origin=predictive method=Tb/0.65]
+Pc          40.571;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2543;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          692.53;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65708.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0168704  2248.2238  -132.035);
+    Trange        (200.0  712.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1522.955 -1.4396313 0.00049956078);
+    Trange        (200.0  692.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.1193869  0.00093788  0);
+    Trange        (200.0  692.5);
+}

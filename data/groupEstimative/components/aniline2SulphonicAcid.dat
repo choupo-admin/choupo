@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Aniline-2-sulphonic acid  (C6H7NO3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        aniline2SulphonicAcid;
+formula     C6H7NO3S;
+reviewStatus interim;
+InChIKey    ZMCHBSMFKQYNKA-UHFFFAOYSA-N;
+MW          173.186;      // g/mol [origin=calculated method=formula-sum]
+Tc          1001.81;      // K   [origin=predictive method=Tb/0.65]
+Pc          70.758;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4410;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          651.18;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71658.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.56802  2358.0538  -134.323);
+    Trange        (200.0  671.2);
+}

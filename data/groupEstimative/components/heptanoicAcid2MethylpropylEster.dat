@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: heptanoic acid, 2-methylpropyl ester  (C11H22O2, CAS 7779-80-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Isobutyl heptanoate  (C11H22O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        heptanoicAcid2MethylpropylEster;
 formula     C11H22O2;
+reviewStatus interim;
 CAS         7779-80-8;
 InChIKey    HXJOYVPESRRCDB-UHFFFAOYSA-N;
 MW          186.295;      // g/mol [origin=calculated method=formula-sum]
-Tc          680.56;      // K   [origin=predictive method=joback]
-Pc          19.561;      // bar [origin=predictive method=joback]
-omega       0.6585;      // -   [origin=predictive method=lee-kesler]
-Tb          509.06;      // K   [origin=predictive method=joback]
-HvapTb      47099.0;      // J/mol [origin=predictive method=joback]
+Tc          753.07;      // K   [origin=predictive method=Tb/0.65]
+Pc          50.121;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3295;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          489.50;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48551.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3206785  1759.143  -81.8118);
+    Trange        (200.0  509.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1153.6355 -1.0980935 0.0004056252);
+    Trange        (200.0  489.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5082286  0.00132178  0);
+    Trange        (200.0  489.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.619556;
+        B     1545.2826;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  489.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5170808;
+        D     -0.00167911;
+        E     0;
+        Tmin  200.0;
+        Tmax  489.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.057945406;
+    B     0;
+    Tc    753.07;
+    n     1.57862;
+    Tmin  200.0;
+    Tmax  489.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (16.616 0.99996 -0.0004832 6.21e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-28.042478 1.1942751 -0.00071921007 1.6897385e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -589241.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     631.631;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 61960.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 3; } { group CH2; count 6; } { group CH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-methylpropyl heptanoate" "isobutyl heptanoate" "isobutyl heptoate" "isobutyl heptylate" "2-methyl-1-propyl heptanoate" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -592930.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     626.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-271070.0
-}

@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -(4′-methylbiphenyl-4-yl)acetamide  (C15H15NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n4Methylbiphenyl4YlAcetamide;
+formula     C15H15NO;
+reviewStatus interim;
+InChIKey    IEBHYKHHIAJQOK-UHFFFAOYSA-N;
+MW          225.291;      // g/mol [origin=calculated method=formula-sum]
+Tc          1039.69;      // K   [origin=predictive method=Tb/0.65]
+Pc          60.579;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3885;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          675.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71593.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          498.30;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.4060703  2364.7911  -138.392);
+    Trange        (498.3  695.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6153396  0.00115285  0);
+    Trange        (498.3  675.8);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8464298;
+        D     -1.951e-05;
+        E     0;
+        Tmin  498.3;
+        Tmax  675.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.052721792;
+    B     0;
+    Tc    1039.69;
+    n     1.04014;
+    Tmin  498.3;
+    Tmax  675.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-70.209189 1.3640613 -0.0010115722 3.0389985e-07);
+    Trange        (298.15  1000);
+}

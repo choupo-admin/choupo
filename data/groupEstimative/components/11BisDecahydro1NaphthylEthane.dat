@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1-bis(decahydro-1-naphthyl)ethane  (C22H38)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        11BisDecahydro1NaphthylEthane;
+formula     C22H38;
+reviewStatus interim;
+InChIKey    JVIQTBIIJRVXBJ-UHFFFAOYSA-N;
+MW          302.546;      // g/mol [origin=calculated method=formula-sum]
+Tc          1053.09;      // K   [origin=predictive method=Tb/0.65]
+Pc          34.537;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1985;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          684.51;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62368.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8183795  2090.7144  -136.146);
+    Trange        (200.0  704.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1173.9727 -0.78085154 0.00020564977);
+    Trange        (200.0  684.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.0188023  0.00091439  0);
+    Trange        (200.0  684.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.543463;
+        B     4528.7256;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  684.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.053405727;
+    B     0;
+    Tc    1053.09;
+    n     1.65956;
+    Tmin  200.0;
+    Tmax  684.5;
+}

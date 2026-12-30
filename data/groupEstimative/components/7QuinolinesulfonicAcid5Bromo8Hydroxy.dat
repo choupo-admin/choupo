@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 7-Quinolinesulfonic acid, 5-bromo-8-hydroxy-  (C9H6BrNO4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        7QuinolinesulfonicAcid5Bromo8Hydroxy;
+formula     C9H6BrNO4S;
+reviewStatus interim;
+InChIKey    XWZCNMGJWOCRSM-UHFFFAOYSA-N;
+MW          304.114;      // g/mol [origin=calculated method=formula-sum]

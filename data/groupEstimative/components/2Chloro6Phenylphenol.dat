@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-chloro-6-phenylphenol  (C12H9ClO, CAS 85-97-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-chloro-6-phenylphenol  (C12H9ClO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Chloro6Phenylphenol;
 formula     C12H9ClO;
+reviewStatus interim;
 CAS         85-97-2;
 InChIKey    XBILVINOJVKEHG-UHFFFAOYSA-N;
 MW          204.653;      // g/mol [origin=calculated method=formula-sum]
-Tc          914.91;      // K   [origin=predictive method=joback]
-Pc          38.531;      // bar [origin=predictive method=joback]
-omega       0.6726;      // -   [origin=predictive method=lee-kesler]
-Tb          650.55;      // K   [origin=predictive method=joback]
-HvapTb      64919.0;      // J/mol [origin=predictive method=joback]
+Tc          893.22;      // K   [origin=predictive method=Tb/0.65]
+Pc          45.162;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2964;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          580.59;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55565.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.262708  2104.7015  -86.1824);
+    Trange        (280.0  600.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1546.2988 -1.105379 0.00031069023);
+    Trange        (280.0  580.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.293091  0.00131433  0);
+    Trange        (280.0  580.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.530444;
+        B     2419.9434;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  580.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.0998646;
+        D     0.00019998;
+        E     0;
+        Tmin  280.0;
+        Tmax  580.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.0570371;
+    B     0;
+    Tc    893.22;
+    n     0.807777;
+    Tmin  280.0;
+    Tmax  580.6;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +75,15 @@ idealGasHeatCapacity
     coefficients  (-57.56 1.0879 -0.00090112 2.998e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group ACH; count 8; } { group AC; count 2; } { group ACOH; count 1; } { group ACCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group dCH_ring; count 8; } { group dC_ring; count 4; } { group Cl; count 1; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "2-chloranyl-6-phenyl-phenol" "2-phenyl-6-chlorophenol" "dowcide 32" "2-biphenylol, 3-chloro-" "dowcide 31" "3-chloro-2-biphenylol" "6-chloro-2-phenylphenol" "2-hydroxy-3-chlorobiphenyl" "dowicide 31" "3-chloro-(1,1'-biphenyl)-2-ol" "[1,1'-biphenyl]-2-ol, 3-chloro-" "3-chloro(1,1'-biphenyl)-2-ol" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -22470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     464.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=98800.0
 }
+groups
+{
+    unifac ( { group ACH; count 8; } { group AC; count 2; } { group ACOH; count 1; } { group ACCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group dCH_ring; count 8; } { group dC_ring; count 4; } { group Cl; count 1; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-chloranyl-6-phenyl-phenol" "2-phenyl-6-chlorophenol" "dowcide 32" "2-biphenylol, 3-chloro-" "dowcide 31" "3-chloro-2-biphenylol" "6-chloro-2-phenylphenol" "2-hydroxy-3-chlorobiphenyl" "dowicide 31" "3-chloro-(1,1'-biphenyl)-2-ol" "[1,1'-biphenyl]-2-ol, 3-chloro-" "3-chloro(1,1'-biphenyl)-2-ol" );

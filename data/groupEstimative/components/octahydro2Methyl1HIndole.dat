@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Octahydro-2-methyl-1H-indole  (C9H17N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        octahydro2Methyl1HIndole;
+formula     C9H17N;
+reviewStatus interim;
+InChIKey    ZJHBAERTGJSGHX-UHFFFAOYSA-N;
+MW          139.242;      // g/mol [origin=calculated method=formula-sum]
+Tc          705.90;      // K   [origin=predictive method=Tb/0.65]
+Pc          40.417;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2545;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          458.84;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      43261.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0449866  1520.1032  -82.5051);
+    Trange        (200.0  478.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1224.8785 -1.1706356 0.00043781255);
+    Trange        (200.0  458.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0098055  0.00188933  0);
+    Trange        (200.0  458.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.543804;
+        B     2378.0037;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  458.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.690905;
+        D     -0.00135465;
+        E     0;
+        Tmin  200.0;
+        Tmax  458.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.060300747;
+    B     0;
+    Tc    705.90;
+    n     1.25282;
+    Tmin  200.0;
+    Tmax  458.8;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -105971.5;      // J/mol ideal gas [network, indicative only]
+    s_298     412.422;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 58000.0; }
+}

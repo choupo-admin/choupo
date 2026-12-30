@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,5-dimethyl-1H-pyrrole  (C6H9N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        25Dimethyl1HPyrrole;
+formula     C6H9N;
+reviewStatus interim;
+InChIKey    PAPNRQCYSFBWDI-UHFFFAOYSA-N;
+MW          95.145;      // g/mol [origin=calculated method=formula-sum]
+Tc          661.00;      // K   [origin=measured]
+Pc          39.356;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3500;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          440.31;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      41977.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          280.87;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.3812591  1692.8602  -53.4234);
+    Trange        (280.9  460.3);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (-359.24211 6.9463136 -0.0096744721);
+    Trange        (280.9  440.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.741551  0.00172204  0);
+    Trange        (280.9  440.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.873909;
+        B     1593.4319;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.9;
+        Tmax  440.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.055782063;
+    B     0;
+    Tc    661.00;
+    n     0.93543;
+    Tmin  280.9;
+    Tmax  440.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-31.75709 0.6617337 -0.00046385042 1.3271565e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   39800.0;      // J/mol ideal gas [measured]
+    s_298     347.822;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 56300.0; }
+}

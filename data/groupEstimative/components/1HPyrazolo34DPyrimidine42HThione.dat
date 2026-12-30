@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1H-Pyrazolo[3,4-d]pyrimidine-4(2H)-thione  (C5H4N4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1HPyrazolo34DPyrimidine42HThione;
+formula     C5H4N4S;
+reviewStatus interim;
+InChIKey    PYAOPMWCFSVFOT-UHFFFAOYSA-N;
+MW          152.175;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1896673  0.00142433  0);
+    Trange        (200.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.679533;
+        B     3885.772;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}

@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-butanethiol  (C4H10S, CAS 109-79-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-butanethiol  (C4H10S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Butanethiol;
 formula     C4H10S;
+reviewStatus interim;
 CAS         109-79-5;
 InChIKey    WQAQPCDUOCURKW-UHFFFAOYSA-N;
 MW          90.184;      // g/mol [origin=calculated method=formula-sum]
-Tc          544.71;      // K   [origin=predictive method=joback]
-Pc          42.275;      // bar [origin=predictive method=joback]
-omega       0.2772;      // -   [origin=predictive method=lee-kesler]
-Tb          353.98;      // K   [origin=predictive method=joback]
-HvapTb      31235.0;      // J/mol [origin=predictive method=joback]
+Tc          570.00;      // K   [origin=measured]
+Pc          42.117;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2779;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          371.13;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35124.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          157.48;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.1677347  1300.4594  -58.6673);
+    Trange        (200.0  391.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1170.4544 -1.322502 0.00058229931);
+    Trange        (200.0  371.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.6730619  0.00159684  0);
+    Trange        (200.0  371.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.84211;
+        B     956.41357;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  371.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4730276;
+        D     -0.00196147;
+        E     0;
+        Tmin  200.0;
+        Tmax  371.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.075168874;
+    B     0;
+    Tc    570.00;
+    n     1.4455;
+    Tmin  200.0;
+    Tmax  371.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (14.143 0.41112 -0.0002162 4.2e-08);
-    Trange        (200 1000);
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (-7.455264 0.50519113 -0.0003027492 7.1874853e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    dHf_298   -88070.0;      // J/mol ideal gas [measured]
+    s_298     375.220;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 36526.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 3; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "butane-1-thiol" "butanethiol" "butyl mercaptan" "n-butanethiol" "n-butyl mercaptan" "thiobutyl alcohol" "butylthiol" "bear skunk" "n-butylmercaptan" "1-butanthiol" "1-mercaptobutane" "mercaptan c4" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -87410.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     374.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=12190.0
-}

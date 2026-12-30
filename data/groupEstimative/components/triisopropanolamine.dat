@@ -1,31 +1,72 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: triisopropanolamine  (C9H21NO3, CAS 122-20-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: triisopropanolamine  (C9H21NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        triisopropanolamine;
 formula     C9H21NO3;
+reviewStatus interim;
 CAS         122-20-3;
 InChIKey    SLINHMUFWFWBMU-UHFFFAOYSA-N;
 MW          191.271;      // g/mol [origin=calculated method=formula-sum]
-Tc          858.15;      // K   [origin=predictive method=joback]
-Pc          31.420;      // bar [origin=predictive method=joback]
-omega       1.8228;      // -   [origin=predictive method=lee-kesler]
-Tb          693.18;      // K   [origin=predictive method=joback]
-HvapTb      86544.0;      // J/mol [origin=predictive method=joback]
+Tc          862.18;      // K   [origin=predictive method=Tb/0.65]
+Pc          77.471;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4678;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          560.42;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63758.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5837849  1976.5196  -128.68);
+    Trange        (320.0  580.4);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1407.5076 -1.4693875 0.00055382834);
+    Trange        (320.0  560.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7418486  0.00137552  0);
+    Trange        (320.0  560.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -24.722511;
+        B     7335.4492;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  560.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.061713207;
+    B     0;
+    Tc    862.18;
+    n     1.40206;
+    Tmin  320.0;
+    Tmax  560.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-5.157 1.10246 -0.0006792 1.612e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (0.50104536 1.1073287 -0.00058461765 1.0019627e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -634090.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     646.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-282100.0
 }
 groups
 {
@@ -33,9 +74,3 @@ groups
     joback ( { group CH3; count 3; } { group CH2; count 3; } { group CH; count 3; } { group OH; count 3; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-[bis(2-oxidanylpropyl)amino]propan-2-ol" "tipa" "tris(2-hydroxypropyl)amine" "2-propanol, 1,1',1''-nitrilotris-" "tri-2-propanolamine" "tri-iso-propanolamine" "tris(2-propanol)amine" "2-propanol, 1,1',1''-nitrilotri-" "tris(2-hydroxy-1-propyl)amine" "1,1',1''-nitrilotripropan-2-ol" "1,1',1''-nitrilotri-2-propanol" ""3,3',3""-nitrilotri(2-propanol)"" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -634090.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     646.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-282100.0
-}

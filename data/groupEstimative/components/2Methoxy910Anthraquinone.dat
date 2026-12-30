@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-methoxy-9,10-anthraquinone  (C15H10O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Methoxy910Anthraquinone;
+formula     C15H10O3;
+reviewStatus interim;
+InChIKey    APLQXUAECQNQFE-UHFFFAOYSA-N;
+MW          238.242;      // g/mol [origin=calculated method=formula-sum]
+Tc          1051.49;      // K   [origin=predictive method=Tb/0.65]
+Pc          52.508;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3429;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          683.47;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69166.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.317532  2403.9012  -125.955);
+    Trange        (200.0  703.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4962163  0.00133357  0);
+    Trange        (200.0  683.5);
+}

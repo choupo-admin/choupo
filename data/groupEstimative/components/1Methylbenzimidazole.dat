@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-methylbenzimidazole  (C8H8N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Methylbenzimidazole;
+formula     C8H8N2;
+reviewStatus interim;
+InChIKey    FGYADSCZTQOAFK-UHFFFAOYSA-N;
+MW          132.166;      // g/mol [origin=calculated method=formula-sum]
+Tc          880.17;      // K   [origin=predictive method=Tb/0.65]
+Pc          52.266;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3464;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          572.11;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56828.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          333.20;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4304264  2158.8049  -84.2141);
+    Trange        (333.2  592.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1467.7653 -1.3034526 0.00043095469);
+    Trange        (333.2  572.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9683526  0.00147514  0);
+    Trange        (333.2  572.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.921161;
+        B     2354.0208;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  333.2;
+        Tmax  572.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.063772571;
+    B     0;
+    Tc    880.17;
+    n     1.08618;
+    Tmin  333.2;
+    Tmax  572.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-41.718934 0.7915075 -0.00058821503 1.739547e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   190906.5;      // J/mol ideal gas [network, indicative only]
+    s_298     406.655;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 74050.0; }
+}

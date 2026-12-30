@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-chloro-4,6-bis(isopropylamino)-1,3,5-triazine  (C9H16ClN5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Chloro46BisIsopropylamino135Triazine;
+formula     C9H16ClN5;
+reviewStatus interim;
+InChIKey    WJNRPILHGGKWCK-UHFFFAOYSA-N;
+MW          229.712;      // g/mol [origin=calculated method=formula-sum]
+Tc          1000.58;      // K   [origin=predictive method=Tb/0.65]
+Pc          40.231;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2530;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          650.38;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61217.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0425055  2155.6207  -116.382);
+    Trange        (500.0  670.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6885519  0.00124396  0);
+    Trange        (500.0  650.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.988071;
+        B     4654.7026;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  500.0;
+        Tmax  650.4;
+    }
+}

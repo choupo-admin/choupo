@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aniline, N-(2,2-dimethyl)propyl-  (C11H17N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        anilineN22DimethylPropyl;
+formula     C11H17N;
+reviewStatus interim;
+InChIKey    VSKKJZDWXKPOGW-UHFFFAOYSA-N;
+MW          163.264;      // g/mol [origin=calculated method=formula-sum]
+Tc          785.82;      // K   [origin=predictive method=Tb/0.65]
+Pc          58.915;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3874;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          510.78;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52254.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5679618  1989.5297  -74.6944);
+    Trange        (200.0  530.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1192.1446 -0.974912 0.00031665878);
+    Trange        (200.0  510.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.319102  0.00145811  0);
+    Trange        (200.0  510.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.020737;
+        B     2298.0103;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  510.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8202312;
+        D     -0.00064594;
+        E     0;
+        Tmin  200.0;
+        Tmax  510.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.049649878;
+    B     0;
+    Tc    785.82;
+    n     0.908349;
+    Tmin  200.0;
+    Tmax  510.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-52.105797 1.1069673 -0.00075265645 2.0852628e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -11620.5;      // J/mol ideal gas [network, indicative only]
+    s_298     478.183;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 66799.0; }
+}

@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentanamide, 2-(acetylamino)-4-methyl-, (2S)-  (C8H16N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pentanamide2Acetylamino4Methyl2S;
+formula     C8H16N2O2;
+reviewStatus interim;
+InChIKey    PHPXQAHAQREGGN-ZETCQYMHSA-N;
+MW          172.228;      // g/mol [origin=calculated method=formula-sum]
+Tc          985.68;      // K   [origin=predictive method=Tb/0.65]
+Pc          86.715;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5070;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          640.69;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      74542.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.724799  2347.793  -143.18);
+    Trange        (480.0  660.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5019727  0.00111546  0);
+    Trange        (480.0  640.7);
+}

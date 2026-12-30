@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4-triphenylbenzene  (C24H18)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        124Triphenylbenzene;
+formula     C24H18;
+reviewStatus interim;
+InChIKey    XXCVBOQRPQKVKY-UHFFFAOYSA-N;
+MW          306.408;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.9619473  0.0007778  0);
+    Trange        (200.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.794493;
+        B     3464.8469;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.07530707;
+    B     0;
+    Tc    1153.85;
+    n     1.95393;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-144.64836 2.0710533 -0.0016707264 5.5020563e-07);
+    Trange        (298.15  1000);
+}

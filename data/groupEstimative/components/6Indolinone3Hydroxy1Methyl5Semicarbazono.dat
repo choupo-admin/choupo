@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-Indolinone, 3-hydroxy-1-methyl-5-semicarbazono-  (C10H12N4O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        6Indolinone3Hydroxy1Methyl5Semicarbazono;
+formula     C10H12N4O3;
+reviewStatus interim;
+InChIKey    XSXCZNVKFKNLPR-UHFFFAOYSA-N;
+MW          236.231;      // g/mol [origin=calculated method=formula-sum]

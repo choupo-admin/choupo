@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-methyl-2-benzothiazolamine  (C8H8N2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        6Methyl2Benzothiazolamine;
+formula     C8H8N2S;
+reviewStatus interim;
+InChIKey    DZWTXWPRWRLHIL-UHFFFAOYSA-N;
+MW          164.226;      // g/mol [origin=calculated method=formula-sum]
+Tc          1116.43;      // K   [origin=predictive method=Tb/0.65]
+Pc          40.266;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2516;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          725.68;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68749.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          412.50;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0055874  2346.1911  -139.112);
+    Trange        (412.5  745.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1756.1749 -1.8957215 0.00068652417);
+    Trange        (412.5  725.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2841094  0.00137299  0);
+    Trange        (412.5  725.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.080414;
+        B     4280.0303;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  412.5;
+        Tmax  725.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.072567137;
+    B     0;
+    Tc    1116.43;
+    n     1.67755;
+    Tmin  412.5;
+    Tmax  725.7;
+}

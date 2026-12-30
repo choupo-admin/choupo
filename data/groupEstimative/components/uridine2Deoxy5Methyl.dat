@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: uridine, 2'-deoxy-5-methyl-  (C10H14N2O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        uridine2Deoxy5Methyl;
+formula     C10H14N2O5;
+reviewStatus interim;
+InChIKey    IQFYYKKMVGJFEH-XLPZGREQSA-N;
+MW          242.231;      // g/mol [origin=calculated method=formula-sum]

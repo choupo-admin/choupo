@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propanedioic acid, tert-butyl-  (C7H12O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        propanedioicAcidTertButyl;
+formula     C7H12O4;
+reviewStatus interim;
+InChIKey    NOEPPNCDAJPLKL-UHFFFAOYSA-N;
+MW          160.169;      // g/mol [origin=calculated method=formula-sum]
+Tc          876.21;      // K   [origin=predictive method=Tb/0.65]
+Pc          117.815;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.6133;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          569.53;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70336.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.1011252  2292.2597  -119.666);
+    Trange        (200.0  589.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1489.8618 -1.1256943 0.00033769922);
+    Trange        (200.0  569.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1464296  0.00163828  0);
+    Trange        (200.0  569.5);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (13.019907 0.71389847 -0.00040213879 7.7867094e-08);
+    Trange        (298.15  1000);
+}

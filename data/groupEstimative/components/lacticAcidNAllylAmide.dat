@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: lactic acid N -allyl amide  (C6H11NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        lacticAcidNAllylAmide;
+formula     C6H11NO2;
+reviewStatus interim;
+InChIKey    JQDYNPXBPRMQQJ-UHFFFAOYSA-N;
+MW          129.159;      // g/mol [origin=calculated method=formula-sum]
+Tc          828.60;      // K   [origin=predictive method=Tb/0.65]
+Pc          94.981;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5415;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          538.59;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63264.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8973069  2100.4233  -109.194);
+    Trange        (200.0  558.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1435.8098 -1.3148078 0.0004642728);
+    Trange        (200.0  538.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0199287  0.00194091  0);
+    Trange        (200.0  538.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.825888;
+        B     4231.2129;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  538.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.3829774;
+        D     -0.00105323;
+        E     0;
+        Tmin  200.0;
+        Tmax  538.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.062244207;
+    B     0;
+    Tc    828.60;
+    n     1.1003;
+    Tmin  200.0;
+    Tmax  538.6;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -344835.0;      // J/mol ideal gas [network, indicative only]
+    s_298     450.658;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 84041.0; }
+}

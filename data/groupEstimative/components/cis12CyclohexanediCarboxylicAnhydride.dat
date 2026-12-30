@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cis-1,2-Cyclohexanedi-carboxylic anhydride  (C8H10O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cis12CyclohexanediCarboxylicAnhydride;
+formula     C8H10O3;
+reviewStatus interim;
+InChIKey    MUTGBJKUEZFXGO-OLQVQODUSA-N;
+MW          154.165;      // g/mol [origin=calculated method=formula-sum]
+Tc          842.93;      // K   [origin=predictive method=Tb/0.65]
+Pc          57.947;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3840;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          547.91;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55410.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6038428  2192.9776  -70.978);
+    Trange        (310.0  567.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1443.1885 -1.0036529 0.00027613092);
+    Trange        (310.0  547.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.031784  0.00163751  0);
+    Trange        (310.0  547.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.403084;
+        B     2238.5959;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  547.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.686747;
+        D     -0.00063335;
+        E     0;
+        Tmin  310.0;
+        Tmax  547.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.061684575;
+    B     0;
+    Tc    842.93;
+    n     0.943729;
+    Tmin  310.0;
+    Tmax  547.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-7.7284507 0.61510435 -0.00041015716 1.0754629e-07);
+    Trange        (298.15  1000);
+}

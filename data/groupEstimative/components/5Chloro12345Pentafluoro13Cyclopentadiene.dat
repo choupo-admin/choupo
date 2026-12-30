@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-chloro-1,2,3,4,5-pentafluoro-1,3-cyclopentadiene  (C5ClF5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        5Chloro12345Pentafluoro13Cyclopentadiene;
+formula     C5ClF5;
+reviewStatus interim;
+InChIKey    FSEXDGCKJWANEQ-UHFFFAOYSA-N;
+MW          190.495;      // g/mol [origin=calculated method=formula-sum]
+Tc          516.76;      // K   [origin=predictive method=Tb/0.65]
+Pc          33.635;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1938;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          335.89;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      29879.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8857269  1088.3066  -55.4023);
+    Trange        (200.0  355.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9647441  0.00112703  0);
+    Trange        (200.0  335.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.731996;
+        B     1090.4456;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  335.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6611272;
+        D     -0.00257199;
+        E     0;
+        Tmin  200.0;
+        Tmax  335.9;
+    }
+}

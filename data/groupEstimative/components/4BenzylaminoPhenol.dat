@@ -1,31 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-(benzylamino)phenol  (C13H13NO, CAS 103-14-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: aniline, N-benzyl-4-hydroxy-  (C13H13NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4BenzylaminoPhenol;
 formula     C13H13NO;
+reviewStatus interim;
 CAS         103-14-0;
 InChIKey    SRYYOKKLTBRLHT-UHFFFAOYSA-N;
 MW          199.253;      // g/mol [origin=calculated method=formula-sum]
-Tc          932.21;      // K   [origin=predictive method=joback]
-Pc          37.090;      // bar [origin=predictive method=joback]
-omega       0.8391;      // -   [origin=predictive method=lee-kesler]
-Tb          681.19;      // K   [origin=predictive method=joback]
-HvapTb      68534.0;      // J/mol [origin=predictive method=joback]
+Tc          1029.18;      // K   [origin=predictive method=Tb/0.65]
+Pc          57.895;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3719;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          668.97;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70374.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3310016  2277.5938  -142.391);
+    Trange        (200.0  689.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1590.1687 -1.537502 0.00054633697);
+    Trange        (200.0  669.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6114531  0.0010956  0);
+    Trange        (200.0  669.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.557007;
+        B     4597.5933;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  669.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.073946157;
+    B     0;
+    Tc    1029.18;
+    n     1.33792;
+    Tmin  200.0;
+    Tmax  669.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-86.869 1.3118 -0.00105076 3.381e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-59.254336 1.1817173 -0.00087615232 2.627379e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   43214.5;      // J/mol ideal gas [network, indicative only]
+    s_298     501.804;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 108157.0; }
 }
 groups
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group CH2; count 1; } { group dCH_ring; count 9; } { group dC_ring; count 3; } { group OH_phenol; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-[(phenylmethyl)amino]phenol" "phenol, p-(benzylamino)-" "4-benzylaminophenol" "4-n-benzylaminophenol" "phenol, 4-[(phenylmethyl)amino]-" "n-(4-hydroxyphenyl)benzylamine" "phenol, 4-((phenylmethyl)amino)-" "4-[benzylamino]phenol" "4-(benzylamino)-phenol" "sryyokkltbrlht-uhfffaoysa-" "phenol,4-[(phenylmethyl)amino]-" "phenol,p-(benzylamino)- (6ci,7ci,8ci); 4-(benzylamino)phenol; 4-n-benzylaminophenol;4-[(phenylmethyl)amino]phenol; n-(4-hydroxyphenyl)benzylamine;n-benzyl-4-aminophenol; n-benzyl-4-hydroxyaniline; n-benzyl-p-aminophenol;p-(benzylamino)phenol; p-(n-benzylamino)phenol" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   37570.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     516.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=218170.0
-}

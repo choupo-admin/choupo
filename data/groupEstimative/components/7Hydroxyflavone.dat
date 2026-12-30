@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 7-hydroxyflavone  (C15H10O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        7Hydroxyflavone;
+formula     C15H10O3;
+reviewStatus interim;
+InChIKey    MQGPSCMMNJKMHQ-UHFFFAOYSA-N;
+MW          238.242;      // g/mol [origin=calculated method=formula-sum]
+Tm          515.30;      // K   [origin=measured]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7472311  0.00089513  0);
+    Trange        (515.3  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-58.899545 1.2863237 -0.0010138587 3.202402e-07);
+    Trange        (298.15  1000);
+}

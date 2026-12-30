@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: (4-methylphenyl)acetaldehyde  (C9H10O, CAS 104-09-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 4-Methylbenzeneacetaldehyde  (C9H10O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4MethylphenylAcetaldehyde;
 formula     C9H10O;
+reviewStatus interim;
 CAS         104-09-6;
 InChIKey    CIXAYNMKFFQEFU-UHFFFAOYSA-N;
 MW          134.178;      // g/mol [origin=calculated method=formula-sum]
-Tc          699.89;      // K   [origin=predictive method=joback]
-Pc          34.930;      // bar [origin=predictive method=joback]
-omega       0.4932;      // -   [origin=predictive method=lee-kesler]
-Tb          485.84;      // K   [origin=predictive method=joback]
-HvapTb      45286.0;      // J/mol [origin=predictive method=joback]
+Tc          775.07;      // K   [origin=predictive method=Tb/0.65]
+Pc          60.951;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4007;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          503.79;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51673.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6485104  2026.9753  -67.2084);
+    Trange        (320.0  523.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1322.9158 -1.1785465 0.0003987538);
+    Trange        (320.0  503.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0180706  0.00151502  0);
+    Trange        (320.0  503.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.763239;
+        B     1692.894;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  503.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6238316;
+        D     -0.00096327;
+        E     0;
+        Tmin  320.0;
+        Tmax  503.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.056474111;
+    B     0;
+    Tc    775.07;
+    n     0.968601;
+    Tmin  320.0;
+    Tmax  503.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-13.499 0.69492 -0.00042296 9.44e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-42.633959 0.86507835 -0.00064418123 1.9764591e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -92493.5;      // J/mol ideal gas [network, indicative only]
+    s_298     428.382;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 57816.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(4-methylphenyl)ethanal" "p-tolylacetaldehyde" "benzeneacetaldehyde, 4-methyl-" "p-methylphenylacetaldehyde" "4-tolylacetaldehyde" "2-(4-methylphenyl)acetaldehyde" "acetaldehyde, p-tolyl-" "4-methylbenzeneacetaldehyde" "methylphenylacetaldehyde, p-" "lilac acetaldehyde" "p-tolylactaldehyde" "2-p-tolylacetaldehyde" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -89610.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     412.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=28160.0
-}

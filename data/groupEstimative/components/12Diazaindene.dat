@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-diazaindene  (C7H6N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        12Diazaindene;
+formula     C7H6N2;
+reviewStatus interim;
+InChIKey    BAXOFTOLAUCFNW-UHFFFAOYSA-N;
+MW          118.139;      // g/mol [origin=calculated method=formula-sum]
+Tc          880.40;      // K   [origin=predictive method=Tb/0.65]
+Pc          62.189;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4034;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          572.26;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59825.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5679566  2181.236  -94.1519);
+    Trange        (420.0  592.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8621988  0.00159824  0);
+    Trange        (420.0  572.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.206524;
+        B     2617.1409;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  420.0;
+        Tmax  572.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.061741355;
+    B     0;
+    Tc    880.40;
+    n     0.847304;
+    Tmin  420.0;
+    Tmax  572.3;
+}

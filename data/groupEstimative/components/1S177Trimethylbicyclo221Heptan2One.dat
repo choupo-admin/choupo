@@ -1,0 +1,49 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (1S)-1,7,7-trimethylbicyclo[2.2.1]heptan-2-one  (C10H16O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1S177Trimethylbicyclo221Heptan2One;
+formula     C10H16O;
+reviewStatus interim;
+InChIKey    DSSYKIVIOFKYAU-OIBJUYFYSA-N;
+MW          152.237;      // g/mol [origin=calculated method=formula-sum]
+Tc          757.08;      // K   [origin=predictive method=Tb/0.65]
+Pc          34.990;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2114;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          492.10;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      43569.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          451.20;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0294879  1722.8235  -63.9377);
+    Trange        (451.2  512.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1183.1646 -0.79233519 0.00020778689);
+    Trange        (451.2  492.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0709946  0.00157483  0);
+    Trange        (451.2  492.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.607883;
+        B     1752.2854;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  451.2;
+        Tmax  492.1;
+    }
+}

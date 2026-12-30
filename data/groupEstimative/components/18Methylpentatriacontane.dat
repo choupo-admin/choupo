@@ -1,0 +1,72 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 18-methylpentatriacontane  (C36H74)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        18Methylpentatriacontane;
+formula     C36H74;
+reviewStatus interim;
+InChIKey    TVQMDYIMIXOWDF-UHFFFAOYSA-N;
+MW          506.988;      // g/mol [origin=calculated method=formula-sum]
+Tm          325.20;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1076.1656 -0.97905199 0.00033233631);
+    Trange        (325.2  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.6877827  0.00110922  0);
+    Trange        (325.2  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.53463;
+        B     2640.875;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  325.2;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4438998;
+        D     -0.00124211;
+        E     0;
+        Tmin  325.2;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.080655666;
+    B     0;
+    Tc    1153.85;
+    n     3.33136;
+    Tmin  325.2;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-154.24524 3.979579 -0.0024312932 5.9255192e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -788804.5;      // J/mol ideal gas [network, indicative only]
+    s_298     1549.219;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 178354.0; }
+}

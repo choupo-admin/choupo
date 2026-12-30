@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methabenzthiazuron  (C10H11N3OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methabenzthiazuron;
+formula     C10H11N3OS;
+reviewStatus interim;
+InChIKey    RRVIAQKBTUQODI-UHFFFAOYSA-N;
+MW          221.278;      // g/mol [origin=calculated method=formula-sum]
+Tc          1043.32;      // K   [origin=predictive method=Tb/0.65]
+Pc          22.975;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0640;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          678.16;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53732.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.4661502  1962.1743  -111.13);
+    Trange        (400.0  698.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1623.5143 -1.5728322 0.00053331087);
+    Trange        (400.0  678.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5534406  0.0013423  0);
+    Trange        (400.0  678.2);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6355428;
+        D     -0.00053886;
+        E     0;
+        Tmin  400.0;
+        Tmax  678.2;
+    }
+}

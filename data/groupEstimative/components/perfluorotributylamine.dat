@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: perfluorotributylamine  (C12F27N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        perfluorotributylamine;
+formula     C12F27N;
+reviewStatus interim;
+InChIKey    RVZRBWKZFJCCIB-UHFFFAOYSA-N;
+MW          671.085;      // g/mol [origin=calculated method=formula-sum]
+Tc          691.36;      // K   [origin=predictive method=Tb/0.65]
+Pc          37.264;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2225;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          449.38;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      42122.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8602512  1363.6746  -95.5988);
+    Trange        (200.0  469.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2265.154 -1.5389042 0.00043520345);
+    Trange        (200.0  449.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.709888;
+        B     1751.2314;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  449.4;
+    }
+}

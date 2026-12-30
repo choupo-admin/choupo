@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: isoleucine, glycyl-  (C8H16N2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        isoleucineGlycyl;
+formula     C8H16N2O3;
+reviewStatus interim;
+InChIKey    KGVHCTWYMPWEGN-FSPLSTOPSA-N;
+MW          188.227;      // g/mol [origin=calculated method=formula-sum]
+Tc          931.16;      // K   [origin=predictive method=Tb/0.65]
+Pc          37.154;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2256;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          605.25;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55823.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9462315  1950.805  -110.191);
+    Trange        (200.0  625.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1633.6011 -1.667403 0.00062896219);
+    Trange        (200.0  605.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5648372  0.00107371  0);
+    Trange        (200.0  605.3);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -655886.0;      // J/mol ideal gas [network, indicative only]
+    s_298     590.575;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 113231.0; }
+}

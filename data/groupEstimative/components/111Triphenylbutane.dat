@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,1-triphenylbutane  (C22H22)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        111Triphenylbutane;
+formula     C22H22;
+reviewStatus interim;
+InChIKey    BQULNJDDNPKMKQ-UHFFFAOYSA-N;
+MW          286.418;      // g/mol [origin=calculated method=formula-sum]
+Tc          1034.73;      // K   [origin=predictive method=Tb/0.65]
+Pc          38.484;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2388;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          672.57;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62343.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          351.10;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.013409  2231.1345  -115.862);
+    Trange        (351.1  692.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1294.9217 -0.94862105 0.00026257648);
+    Trange        (351.1  672.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8404452  0.00106009  0);
+    Trange        (351.1  672.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.98566;
+        B     3073.9827;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  351.1;
+        Tmax  672.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.049894161;
+    B     0;
+    Tc    1034.73;
+    n     1.16528;
+    Tmin  351.1;
+    Tmax  672.6;
+}

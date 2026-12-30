@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,7-Diazadecan-5-one, 4,7-bis(3-hydroxypropyl)-1,10-dihydroxy-6-thioxo-  (C14H28N2O5S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        47Diazadecan5One47Bis3Hydroxypropyl110Dihydroxy6Thioxo;
+formula     C14H28N2O5S;
+reviewStatus interim;
+InChIKey    ILJZKEHOGIUQBQ-UHFFFAOYSA-N;
+MW          336.447;      // g/mol [origin=calculated method=formula-sum]

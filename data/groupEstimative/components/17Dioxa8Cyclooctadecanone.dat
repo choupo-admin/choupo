@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,7-dioxa-8-cyclooctadecanone  (C16H30O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        17Dioxa8Cyclooctadecanone;
+formula     C16H30O3;
+reviewStatus interim;
+InChIKey    NMNATQLTKKPWEW-UHFFFAOYSA-N;
+MW          270.413;      // g/mol [origin=calculated method=formula-sum]
+Tc          960.03;      // K   [origin=predictive method=Tb/0.65]
+Pc          36.389;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2186;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          624.02;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57198.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.925913  2002.9844  -113.08);
+    Trange        (200.0  644.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1219.6715 -0.76625355 0.00019510373);
+    Trange        (200.0  624.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7940337  0.00156507  0);
+    Trange        (200.0  624.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.039134;
+        B     3439.9897;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  624.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.06241465;
+    B     0;
+    Tc    960.03;
+    n     1.25291;
+    Tmin  200.0;
+    Tmax  624.0;
+}

@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-ethylbutyl hydroperoxide  (C6H14O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1EthylbutylHydroperoxide;
+formula     C6H14O2;
+reviewStatus interim;
+InChIKey    NMNOLZYZNVYLRJ-UHFFFAOYSA-N;
+MW          118.176;      // g/mol [origin=calculated method=formula-sum]
+Tc          643.70;      // K   [origin=predictive method=Tb/0.65]
+Pc          78.498;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4678;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          418.41;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48397.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5109294  1405.5657  -106.419);
+    Trange        (220.0  438.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1229.962 -1.3130355 0.00054028308);
+    Trange        (220.0  418.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8949448  0.00239815  0);
+    Trange        (220.0  418.4);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-4.8700343 0.67409532 -0.00038099316 8.0000501e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -258260.0;      // J/mol ideal gas [measured]
+    s_298     429.204;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 46840.0; }
+}

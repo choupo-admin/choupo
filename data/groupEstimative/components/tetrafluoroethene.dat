@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetrafluoroethene  (C2F4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tetrafluoroethene;
+formula     C2F4;
+reviewStatus interim;
+InChIKey    BFKJFAAPBSQJPD-UHFFFAOYSA-N;
+MW          100.014;      // g/mol [origin=calculated method=formula-sum]
+Tc          307.00;      // K   [origin=measured]
+Pc          38.832;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2378;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          198.73;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      17585.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          142.00;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2716075  782.41406  -15.3181);
+    Trange        (200.0  230.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (3302.323 -10.614424 0.011107359);
+    Trange        (200.0  230.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.155636;
+        B     671.08935;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  230.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (-20.276597 0.48213941 -0.00055089437 2.2629465e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    dHf_298   -659650.0;      // J/mol ideal gas [measured]
+    s_298     299.950;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 3913.0; }
+}

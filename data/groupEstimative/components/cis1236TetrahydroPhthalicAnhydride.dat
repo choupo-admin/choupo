@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cis-1,2,3,6-Tetrahydro-phthalic anhydride  (C8H8O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cis1236TetrahydroPhthalicAnhydride;
+formula     C8H8O3;
+reviewStatus interim;
+InChIKey    KMOUUZVZFBCRAM-OLQVQODUSA-N;
+MW          152.149;      // g/mol [origin=calculated method=formula-sum]
+Tc          833.74;      // K   [origin=predictive method=Tb/0.65]
+Pc          61.338;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4029;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          541.93;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55673.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6553601  2183.4036  -72.3485);
+    Trange        (380.0  561.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0391746  0.00161882  0);
+    Trange        (380.0  541.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.058413;
+        B     2099.7271;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  380.0;
+        Tmax  541.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6928016;
+        D     -0.00040762;
+        E     0;
+        Tmin  380.0;
+        Tmax  541.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.060452398;
+    B     0;
+    Tc    833.74;
+    n     0.777612;
+    Tmin  380.0;
+    Tmax  541.9;
+}

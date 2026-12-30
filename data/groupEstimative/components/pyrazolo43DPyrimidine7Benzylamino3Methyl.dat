@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrazolo[4,3-d]pyrimidine, 7-benzylamino-3-methyl-  (C13H13N5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazolo43DPyrimidine7Benzylamino3Methyl;
+formula     C13H13N5;
+reviewStatus interim;
+InChIKey    CHNKRFXXARCZRN-UHFFFAOYSA-N;
+MW          239.282;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.9313271  0.00080512  0);
+    Trange        (200.0  550.0);
+}

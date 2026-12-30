@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,5-di-n-nonadecyloxy-1,4-benzoquinone  (C44H80O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        25DiNNonadecyloxy14Benzoquinone;
+formula     C44H80O4;
+reviewStatus interim;
+InChIKey    TYNRQABLEFQUMP-UHFFFAOYSA-N;
+MW          673.120;      // g/mol [origin=calculated method=formula-sum]
+Tm          396.20;      // K   [origin=measured]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  7.0694497  0.00069743  0);
+    Trange        (396.2  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.660922;
+        B     3640.1328;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  396.2;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5108588;
+        D     -0.00074291;
+        E     0;
+        Tmin  396.2;
+        Tmax  550.0;
+    }
+}

@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diethylene glycol bis (3,5,5-trimethyl-1-hexyl) dimethyl diphosphate  (C24H52O9P2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diethyleneGlycolBis355Trimethyl1HexylDimethylDiphosphate;
+formula     C24H52O9P2;
+reviewStatus interim;
+InChIKey    VYZCZNZUWXJTHL-UHFFFAOYSA-N;
+MW          546.619;      // g/mol [origin=calculated method=formula-sum]
+Tc          950.46;      // K   [origin=predictive method=Tb/0.65]
+Pc          10.353;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.1000;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          617.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35373.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (2.7099662  1510.6394  -59.1836);
+    Trange        (200.0  637.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1373.8471 -1.2572786 0.00043411906);
+    Trange        (200.0  617.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.642653  0.00091044  0);
+    Trange        (200.0  617.8);
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.058639467;
+    B     0;
+    Tc    950.46;
+    n     1.66629;
+    Tmin  200.0;
+    Tmax  617.8;
+}

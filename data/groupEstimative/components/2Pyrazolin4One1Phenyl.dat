@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Pyrazolin-4-one, 1-phenyl-  (C9H8N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Pyrazolin4One1Phenyl;
+formula     C9H8N2O;
+reviewStatus interim;
+InChIKey    GNYIYDOPGYHKQG-UHFFFAOYSA-N;
+MW          160.176;      // g/mol [origin=calculated method=formula-sum]
+Tc          921.16;      // K   [origin=predictive method=Tb/0.65]
+Pc          56.606;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3715;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          598.75;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61118.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4690304  2237.1086  -97.5324);
+    Trange        (200.0  618.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1213519  0.00147435  0);
+    Trange        (200.0  598.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.883531;
+        B     2097.0034;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  598.8;
+    }
+}

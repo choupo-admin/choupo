@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-p-Fluorophenyl-D-glucosylamine-  (C12H16FNO5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nPFluorophenylDGlucosylamine;
+formula     C12H16FNO5;
+reviewStatus interim;
+InChIKey    FDZNUEUIZPIJEN-OZRWLHRGSA-N;
+MW          273.260;      // g/mol [origin=calculated method=formula-sum]
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (4.5809351 1.2335293 -0.0007673254 1.7380603e-07);
+    Trange        (298.15  1000);
+}

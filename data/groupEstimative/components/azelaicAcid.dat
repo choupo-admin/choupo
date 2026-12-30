@@ -1,31 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: azelaic acid  (C9H16O4, CAS 123-99-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,9-nonanedioic acid  (C9H16O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        azelaicAcid;
 formula     C9H16O4;
+reviewStatus interim;
 CAS         123-99-9;
 InChIKey    BDJRBEYXGGNYIS-UHFFFAOYSA-N;
 MW          188.223;      // g/mol [origin=calculated method=formula-sum]
-Tc          893.07;      // K   [origin=predictive method=joback]
-Pc          27.585;      // bar [origin=predictive method=joback]
-omega       1.2526;      // -   [origin=predictive method=lee-kesler]
-Tb          696.54;      // K   [origin=predictive method=joback]
-HvapTb      69956.0;      // J/mol [origin=predictive method=joback]
+Tc          844.00;      // K   [origin=measured]
+Pc          55.992;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       1.0430;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          615.58;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      83190.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          379.48;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.21061  2362.5158  -161.682);
+    Trange        (379.5  635.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1502.2531 -1.3887574 0.00046356081);
+    Trange        (379.5  615.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4027426  0.00160378  0);
+    Trange        (379.5  615.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.419207;
+        B     3679.1382;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  379.5;
+        Tmax  615.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.052151724;
+    B     0;
+    Tc    844.00;
+    n     0.88636;
+    Tmin  379.5;
+    Tmax  615.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (3.907 0.9604 -0.000611 1.519e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (3.6969059 0.91637547 -0.00052611049 1.0826885e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -929630.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     612.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-662920.0
 }
 groups
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group CH2; count 7; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "nonanedioic acid" "finacea" "azelex" "anchoic acid" "skinoren" "lepargylic acid" "1,7-heptanedicarboxylic acid" "finevin" "heptanedicarboxylic acid" "1,9-nonanedioic acid" "acide azelaique" "n-nonanedioic acid" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -929630.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     612.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-662920.0
-}

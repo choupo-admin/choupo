@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N ,N -bis(trifluoromethyl)methanesulfenamide  (C3H3F6NS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nNBisTrifluoromethylMethanesulfenamide;
+formula     C3H3F6NS;
+reviewStatus interim;
+InChIKey    WPSCBKWLGMWNLM-UHFFFAOYSA-N;
+MW          199.112;      // g/mol [origin=calculated method=formula-sum]
+Tc          515.64;      // K   [origin=predictive method=Tb/0.65]
+Pc          33.265;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1936;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          335.16;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      29312.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9587331  1146.4898  -45.134);
+    Trange        (200.0  355.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2825.7057 -5.8798038 0.0042133147);
+    Trange        (200.0  335.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8651448  0.00175457  0);
+    Trange        (200.0  335.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.161493;
+        B     1021.8138;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  335.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.656282;
+        D     -0.003293;
+        E     0;
+        Tmin  200.0;
+        Tmax  335.2;
+    }
+}

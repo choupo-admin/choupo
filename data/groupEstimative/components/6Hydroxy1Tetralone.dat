@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-hydroxy-1-tetralone  (C10H10O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        6Hydroxy1Tetralone;
+formula     C10H10O2;
+reviewStatus interim;
+InChIKey    FNSQPQKPPGALFA-UHFFFAOYSA-N;
+MW          162.188;      // g/mol [origin=calculated method=formula-sum]
+Tc          957.87;      // K   [origin=predictive method=Tb/0.65]
+Pc          63.513;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4080;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          622.62;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65969.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          425.91;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.533207  2306.0316  -113.276);
+    Trange        (425.9  642.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1509.7524 -1.1062559 0.00030492388);
+    Trange        (425.9  622.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2174141  0.00147054  0);
+    Trange        (425.9  622.6);
+}
+surfaceTension   // network, screening only
+{
+    A     0.056962296;
+    B     0;
+    Tc    957.87;
+    n     0.790403;
+    Tmin  425.9;
+    Tmax  622.6;
+}

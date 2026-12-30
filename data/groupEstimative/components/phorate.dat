@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Phorate  (C7H17O2PS3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phorate;
+formula     C7H17O2PS3;
+reviewStatus interim;
+InChIKey    BULVZWIRKLYCBC-UHFFFAOYSA-N;
+MW          260.365;      // g/mol [origin=calculated method=formula-sum]
+Tc          894.25;      // K   [origin=predictive method=Tb/0.65]
+Pc          42.651;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2773;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          581.26;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54700.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2096598  2089.8535  -84.1463);
+    Trange        (200.0  601.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1577.0285 -1.4115065 0.00048369899);
+    Trange        (200.0  581.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6646714  0.00106739  0);
+    Trange        (200.0  581.3);
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.064615258;
+    B     0;
+    Tc    894.25;
+    n     1.54344;
+    Tmin  200.0;
+    Tmax  581.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (49.519122 0.68470221 -0.00026605878 -3.2608083e-09);
+    Trange        (298.15  1000);
+}

@@ -1,31 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: itaconic acid  (C5H6O4, CAS 97-65-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: methylenebutanedioic acid  (C5H6O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        itaconicAcid;
 formula     C5H6O4;
+reviewStatus interim;
 CAS         97-65-4;
 InChIKey    LVHBHZANLOWSRM-UHFFFAOYSA-N;
 MW          130.099;      // g/mol [origin=calculated method=formula-sum]
-Tc          816.19;      // K   [origin=predictive method=joback]
-Pc          46.089;      // bar [origin=predictive method=joback]
-omega       1.0223;      // -   [origin=predictive method=lee-kesler]
-Tb          601.58;      // K   [origin=predictive method=joback]
-HvapTb      60462.0;      // J/mol [origin=predictive method=joback]
+Tc          885.27;      // K   [origin=predictive method=Tb/0.65]
+Pc          115.086;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.6053;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          575.43;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70733.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          439.50;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.0740795  2302.2073  -121.198);
+    Trange        (439.5  595.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1672.0235 -1.4870265 0.00047994253);
+    Trange        (439.5  575.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.776318  0.00200552  0);
+    Trange        (439.5  575.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.453483;
+        B     2516.3318;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  439.5;
+        Tmax  575.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.049422926;
+    B     0;
+    Tc    885.27;
+    n     0.642926;
+    Tmin  439.5;
+    Tmax  575.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (4.861 0.5603 -0.0004186 1.235e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (21.702227 0.45873023 -0.00027257218 5.5057758e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -731430.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     448.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-617310.0
 }
 groups
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group CH2; count 1; } { group dCH2; count 1; } { group dC; count 1; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-methylidenebutanedioic acid" "methylenesuccinic acid" "2-methylenesuccinic acid" "methylenebutanedioic acid" "butanedioic acid, methylene-" "propylenedicarboxylic acid" "succinic acid, methylene-" "2-propene-1,2-dicarboxylic acid" "itaconate" "itaconic acid polymers" "poly(itaconic acid)" "itaconic acid polymer" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -731430.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     448.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-617310.0
-}

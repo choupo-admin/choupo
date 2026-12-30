@@ -1,31 +1,87 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,4'-dichlorobiphenyl  (C12H8Cl2, CAS 34883-43-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,4′-dichlorobiphenyl  (C12H8Cl2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        24Dichlorobiphenyl;
 formula     C12H8Cl2;
+reviewStatus interim;
 CAS         34883-43-7;
 InChIKey    UFNIBRDIUNVOMX-UHFFFAOYSA-N;
 MW          223.096;      // g/mol [origin=calculated method=formula-sum]
-Tc          872.17;      // K   [origin=predictive method=joback]
-Pc          30.457;      // bar [origin=predictive method=joback]
-omega       0.4936;      // -   [origin=predictive method=lee-kesler]
-Tb          612.34;      // K   [origin=predictive method=joback]
-HvapTb      56952.0;      // J/mol [origin=predictive method=joback]
+Tc          896.84;      // K   [origin=predictive method=Tb/0.65]
+Pc          44.586;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2939;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          582.94;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55227.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          316.70;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2943719  2166.6761  -77.7338);
+    Trange        (316.7  602.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1630.6608 -1.1570896 0.00032063013);
+    Trange        (316.7  582.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2423051  0.00119669  0);
+    Trange        (316.7  582.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.607811;
+        B     1936.5781;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  316.7;
+        Tmax  582.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.1308058;
+        D     -8.496e-05;
+        E     0;
+        Tmin  316.7;
+        Tmax  582.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.058084634;
+    B     0;
+    Tc    896.84;
+    n     0.976632;
+    Tmin  316.7;
+    Tmax  582.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-21.45 0.8806 -0.00059812 1.508e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-56.092679 1.1087162 -0.00092940464 3.1663327e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   134013.0;      // J/mol ideal gas [network, indicative only]
+    s_298     447.728;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 77009.0; }
 }
 groups
 {
@@ -33,9 +89,3 @@ groups
     joback ( { group dCH_ring; count 8; } { group dC_ring; count 4; } { group Cl; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-chloranyl-2-(4-chlorophenyl)benzene" "1,1'-biphenyl, 2,4'-dichloro-" "pcb 8" "2,4'-dichloro-1,1'-biphenyl" "biphenyl, 2,4'-dichloro-" "1-chloro-2-(4-chlorophenyl)benzene" "1,1'-biphenyl, 2,4'-dichloro- (9ci)" "2,4 inverted exclamation marka-dichlorobiphenyl" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   127630.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     465.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=231860.0
-}

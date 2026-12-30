@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-hydroxy-1H -phenalen-1-one  (C13H8O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Hydroxy1HPhenalen1One;
+formula     C13H8O2;
+reviewStatus interim;
+InChIKey    DXBYIIARRIMNFJ-UHFFFAOYSA-N;
+MW          196.205;      // g/mol [origin=calculated method=formula-sum]
+Tc          1083.67;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.263;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2603;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          704.39;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67098.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0390489  2302.9621  -133.405);
+    Trange        (200.0  724.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3310836  0.00133011  0);
+    Trange        (200.0  704.4);
+}

@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2-chloro-4-methylamino-  (C5H6ClN3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine2Chloro4Methylamino;
+formula     C5H6ClN3;
+reviewStatus interim;
+InChIKey    WJNSNVIQHYHUHX-UHFFFAOYSA-N;
+MW          143.574;      // g/mol [origin=calculated method=formula-sum]
+Tc          919.08;      // K   [origin=predictive method=Tb/0.65]
+Pc          49.161;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3244;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          597.41;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58637.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.336257  2185.2352  -92.7949);
+    Trange        (200.0  617.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1687.2948 -1.7695272 0.0006831594);
+    Trange        (200.0  597.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0326591  0.00156631  0);
+    Trange        (200.0  597.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.345662;
+        B     3095.3633;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  597.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.083366176;
+    B     0;
+    Tc    919.08;
+    n     1.49012;
+    Tmin  200.0;
+    Tmax  597.4;
+}

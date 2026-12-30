@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-[(Benzylsulfonyl) amino]-benzoic acid  (C14H13NO4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4BenzylsulfonylAminoBenzoicAcid;
+formula     C14H13NO4S;
+reviewStatus interim;
+InChIKey    ZOFLWJXPXAHZLI-UHFFFAOYSA-N;
+MW          291.321;      // g/mol [origin=calculated method=formula-sum]
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-12.866085 1.2364007 -0.00084696994 2.2043371e-07);
+    Trange        (298.15  1000);
+}

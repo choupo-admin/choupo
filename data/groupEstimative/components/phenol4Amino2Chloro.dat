@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenol, 4-amino-2-chloro-  (C6H6ClNO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phenol4Amino2Chloro;
+formula     C6H6ClNO;
+reviewStatus interim;
+InChIKey    ZYZQSCWSPFLAFM-UHFFFAOYSA-N;
+MW          143.570;      // g/mol [origin=calculated method=formula-sum]
+Tc          829.30;      // K   [origin=predictive method=Tb/0.65]
+Pc          64.458;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4180;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          539.04;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56385.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6664303  2143.0539  -79.2316);
+    Trange        (200.0  559.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1732.3943 -1.5836712 0.00055837375);
+    Trange        (200.0  539.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0447776  0.00167214  0);
+    Trange        (200.0  539.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.068608146;
+    B     0;
+    Tc    829.30;
+    n     0.670649;
+    Tmin  200.0;
+    Tmax  539.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-9.9114483 0.64205298 -0.0004707968 1.3696615e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -126717.5;      // J/mol ideal gas [network, indicative only]
+    s_298     364.283;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 77688.0; }
+}

@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Quinalphos  (C12H15N2O3PS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinalphos;
+formula     C12H15N2O3PS;
+reviewStatus interim;
+InChIKey    JYQUHIFYBATCCY-UHFFFAOYSA-N;
+MW          298.297;      // g/mol [origin=calculated method=formula-sum]
+Tc          936.80;      // K   [origin=predictive method=Tb/0.65]
+Pc          23.921;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0799;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          608.92;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48408.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.5635738  1856.21  -87.1996);
+    Trange        (200.0  628.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1642.3048 -1.6442396 0.00061038958);
+    Trange        (200.0  608.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.812012  0.00116187  0);
+    Trange        (200.0  608.9);
+}
+surfaceTension   // network, screening only
+{
+    A     0.076892389;
+    B     0;
+    Tc    936.80;
+    n     1.83668;
+    Tmin  200.0;
+    Tmax  608.9;
+}

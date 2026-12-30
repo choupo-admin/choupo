@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: guanidine, pentamethyl-  (C6H15N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        guanidinePentamethyl;
+formula     C6H15N3;
+reviewStatus interim;
+InChIKey    ISNICOKBNZOJQG-UHFFFAOYSA-N;
+MW          129.207;      // g/mol [origin=calculated method=formula-sum]
+Tc          692.53;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.522;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2700;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          450.15;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      41767.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2261495  1654.3733  -58.1551);
+    Trange        (200.0  470.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1196.9912 -1.1193251 0.00041238609);
+    Trange        (200.0  450.1);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-15.270563 0.78267095 -0.00043092386 7.8914483e-08);
+    Trange        (298.15  1000);
+}

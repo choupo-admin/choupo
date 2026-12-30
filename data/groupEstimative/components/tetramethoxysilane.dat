@@ -1,30 +1,60 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: tetramethoxysilane  (C4H12O4Si, CAS 681-84-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
-  WARNING: Joback fragmentation INCOMPLETE -- group atoms do not close the
-  formula C4H12O4Si (delta Si+1; Joback lacks these groups).  The `joback`
-  block AND every property estimate below are therefore UNRELIABLE for this
-  compound.  Identity and UNIFAC groups are still valid.
+  Component: silicon tetramethoxide  (C4H12O4Si)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        tetramethoxysilane;
 formula     C4H12O4Si;
+reviewStatus interim;
 CAS         681-84-5;
 InChIKey    LFQCEHFDDXELDD-UHFFFAOYSA-N;
-jobackIncomplete   true;   // group atoms do not close the formula
 MW          152.221;      // g/mol [origin=calculated method=formula-sum]
-Tc          555.53;      // K   [origin=predictive method=joback]
-Pc          31.210;      // bar [origin=predictive method=joback]
-omega       0.4029;      // -   [origin=predictive method=lee-kesler]
-Tb          382.20;      // K   [origin=predictive method=joback]
-HvapTb      34432.0;      // J/mol [origin=predictive method=joback]
+Tc          560.40;      // K   [origin=measured]
+Pc          22.098;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2967;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          388.64;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      33685.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.0506763  1404.5528  -41.4093);
+    Trange        (280.0  408.6);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1096.0449 0.630034 -0.0030046632);
+    Trange        (280.0  388.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3610059  0.00077916  0);
+    Trange        (280.0  388.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.392235;
+        B     1206.9155;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  388.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.067584286;
+    B     0;
+    Tc    560.40;
+    n     1.47519;
+    Tmin  280.0;
+    Tmax  388.6;
 }
 idealGasHeatCapacity
 {
@@ -32,15 +62,15 @@ idealGasHeatCapacity
     coefficients  (142.07 -0.07512 0.000665 -4e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3O; count 4; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 4; } { group O; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "tetramethyl silicate" "tetramethyl orthosilicate" "methyl silicate" "methyl orthosilicate" "tmos" "silane, tetramethoxy-" "silicic acid, tetramethyl ester" "silicon methylate" "silicic acid (h4sio4), tetramethyl ester" "m-silicate 51" "methyl silicate ((meo)4si)" "methyl silicate 28" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -766390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     483.39;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-541960.0
 }
+groups
+{
+    unifac ( { group CH3O; count 4; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 4; } { group O; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tetramethyl silicate" "tetramethyl orthosilicate" "methyl silicate" "methyl orthosilicate" "tmos" "silane, tetramethoxy-" "silicic acid, tetramethyl ester" "silicon methylate" "silicic acid (h4sio4), tetramethyl ester" "m-silicate 51" "methyl silicate ((meo)4si)" "methyl silicate 28" );

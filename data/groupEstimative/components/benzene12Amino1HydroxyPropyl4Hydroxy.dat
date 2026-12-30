@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzene, 1-(2-amino-1-hydroxy)propyl-4-hydroxy-  (C9H13NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzene12Amino1HydroxyPropyl4Hydroxy;
+formula     C9H13NO2;
+reviewStatus interim;
+InChIKey    JAYBQRKXEFDRER-UHFFFAOYSA-N;
+MW          167.208;      // g/mol [origin=calculated method=formula-sum]
+Tc          951.79;      // K   [origin=predictive method=Tb/0.65]
+Pc          89.290;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5181;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          618.66;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72205.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7793977  2312.5594  -134.222);
+    Trange        (200.0  638.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1745.2904 -1.958825 0.0007914088);
+    Trange        (200.0  618.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6161931  0.00095336  0);
+    Trange        (200.0  618.7);
+}
+surfaceTension   // network, screening only
+{
+    A     0.080163995;
+    B     0;
+    Tc    951.79;
+    n     1.26655;
+    Tmin  200.0;
+    Tmax  618.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-21.959532 0.95033703 -0.00061677939 1.5553293e-07);
+    Trange        (298.15  1000);
+}

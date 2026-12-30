@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5,6-Benzoflavone, 4'-amino-  (C19H13NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        56Benzoflavone4Amino;
+formula     C19H13NO2;
+reviewStatus interim;
+InChIKey    UUEUTVGGJJNJIN-UHFFFAOYSA-N;
+MW          287.318;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.9407787  0.00080803  0);
+    Trange        (200.0  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-90.778985 1.6558887 -0.0013057567 4.1231979e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-acetamidophenol  (C8H9NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Acetamidophenol;
+formula     C8H9NO2;
+reviewStatus interim;
+InChIKey    QLNWXBAGRTUKKI-UHFFFAOYSA-N;
+MW          151.165;      // g/mol [origin=calculated method=formula-sum]
+Tc          1008.60;      // K   [origin=predictive method=Tb/0.65]
+Pc          78.852;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4739;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          655.59;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      74869.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          418.92;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.6041785  2323.9776  -150.207);
+    Trange        (418.9  675.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1767.5896 -1.772268 0.00061732895);
+    Trange        (418.9  655.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3037483  0.00126787  0);
+    Trange        (418.9  655.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.953829;
+        B     4826.9009;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  418.9;
+        Tmax  655.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.069328576;
+    B     0;
+    Tc    1008.60;
+    n     1.05196;
+    Tmin  418.9;
+    Tmax  655.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-18.900787 0.75423772 -0.00052163963 1.4130709e-07);
+    Trange        (298.15  1000);
+}

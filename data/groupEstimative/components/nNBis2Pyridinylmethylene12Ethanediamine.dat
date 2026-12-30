@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N'-bis(2-pyridinylmethylene)-1,2-ethanediamine  (C14H14N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nNBis2Pyridinylmethylene12Ethanediamine;
+formula     C14H14N4;
+reviewStatus interim;
+InChIKey    LFLIOYNYGXICME-UHFFFAOYSA-N;
+MW          238.294;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1524.9801 -1.4946275 0.00052641033);
+    Trange        (410.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7361057  0.00118271  0);
+    Trange        (410.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.874719;
+        B     3928.1619;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  410.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.085021083;
+    B     0;
+    Tc    1153.85;
+    n     2.37142;
+    Tmin  410.0;
+    Tmax  550.0;
+}

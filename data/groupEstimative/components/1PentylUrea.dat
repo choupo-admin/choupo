@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-pentyl urea  (C6H14N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1PentylUrea;
+formula     C6H14N2O;
+reviewStatus interim;
+InChIKey    MONRWRVYLOHUFA-UHFFFAOYSA-N;
+MW          130.191;      // g/mol [origin=calculated method=formula-sum]
+Tc          911.23;      // K   [origin=predictive method=Tb/0.65]
+Pc          108.350;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5837;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          592.30;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72104.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          375.20;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9866304  2310.9151  -128.343);
+    Trange        (375.2  612.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1427.6624 -1.4111797 0.00049906252);
+    Trange        (375.2  592.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0497255  0.00185294  0);
+    Trange        (375.2  592.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.85306;
+        B     3690.3369;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  375.2;
+        Tmax  592.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.060414489;
+    B     0;
+    Tc    911.23;
+    n     1.19298;
+    Tmin  375.2;
+    Tmax  592.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-8.102101 0.70468134 -0.00038995405 7.3111298e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -329096.0;      // J/mol ideal gas [network, indicative only]
+    s_298     464.748;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 78741.0; }
+}

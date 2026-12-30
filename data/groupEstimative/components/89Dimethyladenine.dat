@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 8,9-dimethyladenine  (C7H9N5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        89Dimethyladenine;
+formula     C7H9N5;
+reviewStatus interim;
+InChIKey    IDYHKYCIOGQAOJ-UHFFFAOYSA-N;
+MW          163.184;      // g/mol [origin=calculated method=formula-sum]
+Tc          1091.52;      // K   [origin=predictive method=Tb/0.65]
+Pc          30.139;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1569;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          709.49;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61013.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7756715  2244.8516  -114.03);
+    Trange        (200.0  729.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.125072;
+        B     4389.9766;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  709.5;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-21.414838 0.84744942 -0.00053246648 1.1351527e-07);
+    Trange        (298.15  1000);
+}

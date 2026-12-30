@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Pyrrolidinobut-2-ynoic-acid  (C8H11NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Pyrrolidinobut2YnoicAcid;
+formula     C8H11NO2;
+reviewStatus interim;
+InChIKey    BJFBOTPLASYWPD-UHFFFAOYSA-N;
+MW          153.181;      // g/mol [origin=calculated method=formula-sum]
+Tc          863.11;      // K   [origin=predictive method=Tb/0.65]
+Pc          107.176;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5828;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          561.02;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67597.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.0334456  2253.3  -112.846);
+    Trange        (200.0  581.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1424.2576 -1.1619721 0.00037175615);
+    Trange        (200.0  561.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0971949  0.0018107  0);
+    Trange        (200.0  561.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.482035;
+        B     3021.9575;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  561.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.063348647;
+    B     0;
+    Tc    863.11;
+    n     1.13504;
+    Tmin  200.0;
+    Tmax  561.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-15.447342 0.73952375 -0.0004845335 1.2300896e-07);
+    Trange        (298.15  1000);
+}

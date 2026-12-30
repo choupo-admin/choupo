@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3,4,5,8-hexachloronaphthalene  (C10H2Cl6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        123458Hexachloronaphthalene;
+formula     C10H2Cl6;
+reviewStatus interim;
+InChIKey    PGCDNPCENWGYMA-UHFFFAOYSA-N;
+MW          334.826;      // g/mol [origin=calculated method=formula-sum]
+Tc          1085.93;      // K   [origin=predictive method=Tb/0.65]
+Pc          26.411;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1136;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          705.86;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57912.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.6710573  2212.8004  -102.148);
+    Trange        (200.0  725.9);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (19.30136 1.0160485 -0.00099378072 3.7301995e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   11086.0;      // J/mol ideal gas [network, indicative only]
+    s_298     493.928;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 92869.0; }
+}

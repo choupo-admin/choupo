@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,1',1''-methanetriyltricyclopentane  (C16H28, CAS 3752-92-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Tricyclopentylmethane  (C16H28)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        111Methanetriyltricyclopentane;
 formula     C16H28;
+reviewStatus interim;
 CAS         3752-92-9;
 InChIKey    NOTANCVPTDLROZ-UHFFFAOYSA-N;
-MW          220.4;      // g/mol [origin=calculated method=formula-sum]
-Tc          847.53;      // K   [origin=predictive method=joback]
-Pc          20.549;      // bar [origin=predictive method=joback]
-omega       0.4547;      // -   [origin=predictive method=lee-kesler]
-Tb          611.08;      // K   [origin=predictive method=joback]
-HvapTb      51593.0;      // J/mol [origin=predictive method=joback]
+MW          220.400;      // g/mol [origin=calculated method=formula-sum]
+Tc          900.65;      // K   [origin=predictive method=Tb/0.65]
+Pc          36.783;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2240;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          585.42;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53475.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9767806  1934.8358  -98.1878);
+    Trange        (200.0  605.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1145.926 -0.79405386 0.00022108833);
+    Trange        (200.0  585.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5015752  0.00150113  0);
+    Trange        (200.0  585.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.218431;
+        B     2979.2749;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  585.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8930496;
+        D     -0.00066667;
+        E     0;
+        Tmin  200.0;
+        Tmax  585.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.053317806;
+    B     0;
+    Tc    900.65;
+    n     1.27584;
+    Tmin  200.0;
+    Tmax  585.4;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +75,15 @@ idealGasHeatCapacity
     coefficients  (-194.79 1.9248 -0.001232 2.972e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2; count 12; } { group CH; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH; count 1; } { group CH2_ring; count 12; } { group CH_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "dicyclopentylmethylcyclopentane" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -197410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     618.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=191050.0
 }
+groups
+{
+    unifac ( { group CH2; count 12; } { group CH; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH; count 1; } { group CH2_ring; count 12; } { group CH_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "dicyclopentylmethylcyclopentane" );

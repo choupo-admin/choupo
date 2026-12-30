@@ -1,31 +1,77 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-cyclopentyl-2-n-decyldodecane  (C27H54, CAS 6703-79-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 11-(cyclopentylmethyl)heneicosane  (C27H54)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Cyclopentyl2NDecyldodecane;
 formula     C27H54;
+reviewStatus interim;
 CAS         6703-79-3;
 InChIKey    BVCMEVKMWDECGG-UHFFFAOYSA-N;
 MW          378.729;      // g/mol [origin=calculated method=formula-sum]
-Tc          1019.73;      // K   [origin=predictive method=joback]
-Pc          7.623;      // bar [origin=predictive method=joback]
-omega       0.7125;      // -   [origin=predictive method=lee-kesler]
-Tb          832.20;      // K   [origin=predictive method=joback]
-HvapTb      75565.0;      // J/mol [origin=predictive method=joback]
+Tc          1111.66;      // K   [origin=predictive method=Tb/0.65]
+Pc          35.625;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2042;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          722.58;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67638.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7512246  2073.2315  -169.052);
+    Trange        (200.0  742.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1084.1146 -0.92488166 0.00029420826);
+    Trange        (200.0  722.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.3385664  0.00114916  0);
+    Trange        (200.0  722.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.784683;
+        B     2953.1865;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  722.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5811532;
+        D     -0.00100884;
+        E     0;
+        Tmin  200.0;
+        Tmax  722.6;
+    }
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-83.821 2.70644 -0.0015756 3.491e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-114.43939 2.8504666 -0.0017682158 4.4120602e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -544120.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     1147.754;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 126584.0; }
 }
 groups
 {
@@ -33,9 +79,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 19; } { group CH; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-decyldodecylcyclopentane" "cyclopentane, (2-decyldodecyl)-" "heneicosane, 11-(cyclopentylmethyl)-" "11-(cyclopentylmethyl)henicosane" "11-(cyclopentylmethyl)heneicosane" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -545410.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1147.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=210570.0
-}

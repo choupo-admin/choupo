@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Itanoxone  (C17H13ClO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        itanoxone;
+formula     C17H13ClO3;
+reviewStatus interim;
+InChIKey    HJWLWNLAIBFKDO-UHFFFAOYSA-N;
+MW          300.738;      // g/mol [origin=calculated method=formula-sum]
+Tc          1081.57;      // K   [origin=predictive method=Tb/0.65]
+Pc          68.471;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4281;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          703.02;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      77176.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.4973742  2473.513  -152.33);
+    Trange        (200.0  723.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8481546  0.00108628  0);
+    Trange        (200.0  703.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-57.811119 1.5602529 -0.0011985231 3.7019655e-07);
+    Trange        (298.15  1000);
+}

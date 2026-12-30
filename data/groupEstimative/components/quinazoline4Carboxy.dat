@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinazoline, 4-carboxy-  (C9H6N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinazoline4Carboxy;
+formula     C9H6N2O2;
+reviewStatus interim;
+InChIKey    UGTWMWCZTAKZGE-UHFFFAOYSA-N;
+MW          174.159;      // g/mol [origin=calculated method=formula-sum]
+Tc          1044.18;      // K   [origin=predictive method=Tb/0.65]
+Pc          53.297;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3456;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          678.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69517.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2804671  2318.2478  -136.407);
+    Trange        (200.0  698.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1759.0174 -1.7457407 0.00063116922);
+    Trange        (200.0  678.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1552998  0.00157543  0);
+    Trange        (200.0  678.7);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-24.911592 0.79027664 -0.00059320922 1.7080751e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentanedioic anhydride  (C5H6O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pentanedioicAnhydride;
+formula     C5H6O3;
+reviewStatus interim;
+InChIKey    VANNPISTIUFMLH-UHFFFAOYSA-N;
+MW          114.100;      // g/mol [origin=calculated method=formula-sum]
+Tc          862.23;      // K   [origin=predictive method=Tb/0.65]
+Pc          65.873;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4261;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          560.45;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58808.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          329.32;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7063415  2259.3835  -79.7905);
+    Trange        (329.3  580.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1586.5339 -1.2341464 0.00036898481);
+    Trange        (329.3  560.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7491688  0.00171071  0);
+    Trange        (329.3  560.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.485143;
+        B     1963.7512;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  329.3;
+        Tmax  560.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5008564;
+        D     -0.00071118;
+        E     0;
+        Tmin  329.3;
+        Tmax  560.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.067332961;
+    B     0;
+    Tc    862.23;
+    n     0.810405;
+    Tmin  329.3;
+    Tmax  560.4;
+}

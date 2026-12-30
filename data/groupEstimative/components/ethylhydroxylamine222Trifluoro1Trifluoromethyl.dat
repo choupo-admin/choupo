@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethylhydroxylamine, 2,2,2-trifluoro-1-trifluoromethyl-  (C3H3F6NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethylhydroxylamine222Trifluoro1Trifluoromethyl;
+formula     C3H3F6NO;
+reviewStatus interim;
+InChIKey    IFTDTUZTWQGQBD-UHFFFAOYSA-N;
+MW          183.051;      // g/mol [origin=calculated method=formula-sum]
+Tc          645.13;      // K   [origin=predictive method=Tb/0.65]
+Pc          81.671;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4908;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          419.34;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47531.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7475465  1592.5273  -83.491);
+    Trange        (200.0  439.3);
+}
+surfaceTension   // network, screening only
+{
+    A     0.11609492;
+    B     0;
+    Tc    645.13;
+    n     2.52251;
+    Tmin  200.0;
+    Tmax  419.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (8.421535 0.6163649 -0.00054699994 1.8348343e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Hygrine  (C8H15NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        hygrine_ADKXZIOQKHHDNQMRVPVSSYSA;
+formula     C8H15NO;
+reviewStatus interim;
+InChIKey    ADKXZIOQKHHDNQ-MRVPVSSYSA-N;
+MW          141.214;      // g/mol [origin=calculated method=formula-sum]
+Tc          738.46;      // K   [origin=predictive method=Tb/0.65]
+Pc          45.391;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3008;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          480.00;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45549.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3360017  1815.8223  -60.6666);
+    Trange        (200.0  500.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1232.9545 -1.0427759 0.00035103235);
+    Trange        (200.0  480.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1166672  0.0014705  0);
+    Trange        (200.0  480.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.99009;
+        B     1750.5873;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  480.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4935648;
+        D     -0.00153256;
+        E     0;
+        Tmin  200.0;
+        Tmax  480.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.062548764;
+    B     0;
+    Tc    738.46;
+    n     1.26332;
+    Tmin  200.0;
+    Tmax  480.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-22.525737 0.80874073 -0.00050262958 1.218006e-07);
+    Trange        (298.15  1000);
+}

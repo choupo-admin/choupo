@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-(N,N-dipropylsulfamoyl)benzoic acid  (C13H19NO4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4NNDipropylsulfamoylBenzoicAcid;
+formula     C13H19NO4S;
+reviewStatus interim;
+InChIKey    DBABZHXKTCFAPX-UHFFFAOYSA-N;
+MW          285.358;      // g/mol [origin=calculated method=formula-sum]
+Tc          1090.19;      // K   [origin=predictive method=Tb/0.65]
+Pc          56.920;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3660;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          708.62;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      74255.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3109294  2399.6206  -151.249);
+    Trange        (470.0  728.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1608.0546 -1.5073744 0.00048782488);
+    Trange        (470.0  708.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7751029  0.00133217  0);
+    Trange        (470.0  708.6);
+}

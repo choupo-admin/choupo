@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methanesulfonic acid, α-hydroxy-α-(6-methyl-2-pyridyl)-  (C7H9NO4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methanesulfonicAcidHydroxy6Methyl2Pyridyl;
+formula     C7H9NO4S;
+reviewStatus interim;
+InChIKey    ZSPWGKQKQVEVJO-UHFFFAOYSA-N;
+MW          203.212;      // g/mol [origin=calculated method=formula-sum]
+Tc          1129.69;      // K   [origin=predictive method=Tb/0.65]
+Pc          33.788;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1924;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          734.30;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66156.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8233049  2274.0656  -138.62);
+    Trange        (200.0  754.3);
+}

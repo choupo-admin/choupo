@@ -1,31 +1,72 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-bromo-4-phenylphenol  (C12H9BrO, CAS 92-03-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-bromo-4-phenylphenol  (C12H9BrO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Bromo4Phenylphenol;
 formula     C12H9BrO;
+reviewStatus interim;
 CAS         92-03-5;
 InChIKey    DZGMMVYPLBTLRQ-UHFFFAOYSA-N;
 MW          249.107;      // g/mol [origin=calculated method=formula-sum]
-Tc          952.89;      // K   [origin=predictive method=joback]
-Pc          44.150;      // bar [origin=predictive method=joback]
-omega       0.7522;      // -   [origin=predictive method=lee-kesler]
-Tb          679.28;      // K   [origin=predictive method=joback]
-HvapTb      66969.0;      // J/mol [origin=predictive method=joback]
+Tc          956.44;      // K   [origin=predictive method=Tb/0.65]
+Pc          44.961;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2932;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          621.69;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59786.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2178453  2195.7912  -100.383);
+    Trange        (200.0  641.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1809.995 -1.2696949 0.00035411837);
+    Trange        (200.0  621.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.323973  0.00142431  0);
+    Trange        (200.0  621.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.850224;
+        B     2749.3882;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  621.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.063991618;
+    B     0;
+    Tc    956.44;
+    n     0.894606;
+    Tmin  200.0;
+    Tmax  621.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-62.26 1.1193 -0.00095212 3.249e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-54.451037 1.0995373 -0.00089134866 2.9290479e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   19600.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     481.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=125050.0
 }
 groups
 {
@@ -33,9 +74,3 @@ groups
     joback ( { group dCH_ring; count 8; } { group dC_ring; count 4; } { group Br; count 1; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-bromanyl-4-phenyl-phenol" "phenol, 2-bromo-4-phenyl-" "dowicide 5" "3-bromobiphenyl-4-ol" "4-biphenylol, 3-bromo-" "3-bromo[1,1'-biphenyl]-4-ol" "3-bromo-biphenyl-4-ol" "3-bromo-4-hydroxybiphenyl" "3-bromo-4-biphenylol" "[1, 3-bromo-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   19600.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     481.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=125050.0
-}

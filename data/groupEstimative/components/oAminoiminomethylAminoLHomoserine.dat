@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: O-[(Aminoiminomethyl) amino]-L-homoserine  (C5H12N4O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        oAminoiminomethylAminoLHomoserine;
+formula     C5H12N4O3;
+reviewStatus interim;
+InChIKey    XUYVEXDGUWEISO-BYPYZUCNSA-N;
+MW          176.176;      // g/mol [origin=calculated method=formula-sum]
+Tc          1019.44;      // K   [origin=predictive method=Tb/0.65]
+Pc          103.152;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5613;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          662.63;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      81169.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.817715  2398.0333  -164.288);
+    Trange        (450.0  682.6);
+}

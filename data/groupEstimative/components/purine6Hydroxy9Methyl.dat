@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 6-hydroxy-9-methyl-  (C6H6N4O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        purine6Hydroxy9Methyl;
+formula     C6H6N4O;
+reviewStatus interim;
+InChIKey    PESGUQRDJASXOR-UHFFFAOYSA-N;
+MW          150.141;      // g/mol [origin=calculated method=formula-sum]
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.140118;
+        B     4065.7617;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}

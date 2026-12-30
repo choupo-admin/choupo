@@ -1,0 +1,65 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -tetradecanoyl-(L)-alanine  (C17H33NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nTetradecanoylLAlanine;
+formula     C17H33NO3;
+reviewStatus interim;
+InChIKey    XDOBXTLSTUFRRP-HNNXBMFYSA-N;
+MW          299.455;      // g/mol [origin=calculated method=formula-sum]
+Tc          1039.67;      // K   [origin=predictive method=Tb/0.65]
+Pc          39.187;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2400;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          675.78;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64123.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          367.10;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9234662  2092.7858  -141.604);
+    Trange        (367.1  695.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1322.0018 -1.208261 0.00039516063);
+    Trange        (367.1  675.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.0978369  0.00108155  0);
+    Trange        (367.1  675.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.204002;
+        B     4458.5161;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  367.1;
+        Tmax  675.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.053523942;
+    B     0;
+    Tc    1039.67;
+    n     1.67051;
+    Tmin  367.1;
+    Tmax  675.8;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -885453.0;      // J/mol ideal gas [network, indicative only]
+    s_298     910.828;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 142848.0; }
+}

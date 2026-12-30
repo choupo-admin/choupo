@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinazoline, 2-mercapto-  (C8H6N2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinazoline2Mercapto;
+formula     C8H6N2S;
+reviewStatus interim;
+InChIKey    MHBPJMUAIOKJNL-UHFFFAOYSA-N;
+MW          162.210;      // g/mol [origin=calculated method=formula-sum]
+Tc          1083.91;      // K   [origin=predictive method=Tb/0.65]
+Pc          22.035;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0524;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          704.54;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54435.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.4834508  2111.4246  -97.4142);
+    Trange        (200.0  724.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0941535  0.00145785  0);
+    Trange        (200.0  704.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.763202;
+        B     2912.2168;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  704.5;
+    }
+}

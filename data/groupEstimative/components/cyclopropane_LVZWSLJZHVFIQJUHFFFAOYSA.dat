@@ -1,0 +1,74 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyclopropane  (C3H6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cyclopropane_LVZWSLJZHVFIQJUHFFFAOYSA;
+formula     C3H6;
+reviewStatus interim;
+InChIKey    LVZWSLJZHVFIQJ-UHFFFAOYSA-N;
+MW          42.081;      // g/mol [origin=calculated method=formula-sum]
+Tc          369.08;      // K   [origin=predictive method=Tb/0.65]
+Pc          31.554;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1827;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          239.90;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      20071.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          145.60;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.0924884  916.81601  -15.5626);
+    Trange        (200.0  259.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1027.9481 -1.5958692 0.00095539931);
+    Trange        (200.0  239.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  3.8716489  0.00184006  0);
+    Trange        (200.0  239.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.333464;
+        B     489.42734;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  239.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.2562522;
+        D     -0.00299904;
+        E     0;
+        Tmin  200.0;
+        Tmax  239.9;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (-15.762036 0.29864348 -0.00021489536 6.6567086e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    dHf_298   53260.0;      // J/mol ideal gas [measured]
+    s_298     237.440;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 16975.0; }
+}

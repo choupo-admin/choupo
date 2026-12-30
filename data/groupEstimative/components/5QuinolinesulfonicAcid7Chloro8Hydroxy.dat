@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-Quinolinesulfonic acid, 7-chloro-8-hydroxy-  (C9H6ClNO4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        5QuinolinesulfonicAcid7Chloro8Hydroxy;
+formula     C9H6ClNO4S;
+reviewStatus interim;
+InChIKey    UBQUUISLDMENCW-UHFFFAOYSA-N;
+MW          259.660;      // g/mol [origin=calculated method=formula-sum]
+Tc          1129.64;      // K   [origin=predictive method=Tb/0.65]
+Pc          44.456;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2835;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          734.27;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71893.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0739223  2376.1409  -150.189);
+    Trange        (200.0  754.3);
+}

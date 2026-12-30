@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: leucine, 3-hydroxy-  (C6H13NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        leucine3Hydroxy;
+formula     C6H13NO3;
+reviewStatus interim;
+InChIKey    ZAYJDMWJYCTABM-ROLXFIACSA-N;
+MW          147.174;      // g/mol [origin=calculated method=formula-sum]
+Tc          861.91;      // K   [origin=predictive method=Tb/0.65]
+Pc          110.131;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5913;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          560.24;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68044.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.0467354  2244.1412  -115.067);
+    Trange        (200.0  580.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1556.1301 -1.4781522 0.00053403912);
+    Trange        (200.0  560.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3117359  0.00139232  0);
+    Trange        (200.0  560.2);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (12.322376 0.72037953 -0.00037366481 5.7758647e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -652991.5;      // J/mol ideal gas [network, indicative only]
+    s_298     518.206;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 97976.0; }
+}

@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: (r)-(-)-2-butanol  (C4H10O, CAS 14898-79-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: R(-)-2-butanol  (C4H10O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        r2Butanol;
 formula     C4H10O;
+reviewStatus interim;
 CAS         14898-79-4;
 InChIKey    BTANRVKWQNVYAZ-SCSAIBSYSA-N;
 MW          74.123;      // g/mol [origin=calculated method=formula-sum]
-Tc          548.63;      // K   [origin=predictive method=joback]
-Pc          44.326;      // bar [origin=predictive method=joback]
-omega       0.6232;      // -   [origin=predictive method=lee-kesler]
-Tb          382.86;      // K   [origin=predictive method=joback]
-HvapTb      40789.0;      // J/mol [origin=predictive method=joback]
+Tc          573.24;      // K   [origin=predictive method=Tb/0.65]
+Pc          75.558;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4578;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          372.61;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      42353.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.5257679  1282.1667  -88.9435);
+    Trange        (200.0  392.6);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (743.81195 1.1683865 -0.0032565902);
+    Trange        (200.0  372.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  3.6269704  0.00555146  0);
+    Trange        (200.0  372.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -16.512424;
+        B     3194.5349;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  372.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5064;
+        D     -0.00155295;
+        E     0;
+        Tmin  200.0;
+        Tmax  372.6;
+    }
+}
+surfaceTension   // measured-fit
+{
+    A     0.056336324;
+    B     0;
+    Tc    573.24;
+    n     1.18729;
+    Tmin  200.0;
+    Tmax  372.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (2.861 0.42374 -0.0002274 4.57e-08);
-    Trange        (200 1000);
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (-8.9935509 0.49130374 -0.00029284644 6.9555293e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -283400.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     353.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-156460.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2r)-butan-2-ol" "(r)-2-butanol" "(r)-(-)-sec-butanol" "(r)-(-)-sec-butyl alcohol" "(-)-2-butanol" "r-2-butanol" "(r)-butan-2-ol" "(r)(-)-2-butanol" "2-butanol, (2r)- (9ci)" "dc85de0f-332e-491e-bc2e-35febd70f756" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -283400.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     353.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-156460.0
-}

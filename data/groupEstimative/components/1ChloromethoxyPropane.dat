@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-(chloromethoxy)propane  (C4H9ClO, CAS 3587-57-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-(Chloromethoxy)propane  (C4H9ClO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1ChloromethoxyPropane;
 formula     C4H9ClO;
+reviewStatus interim;
 CAS         3587-57-3;
 InChIKey    VHUQXPJHMISKGS-UHFFFAOYSA-N;
 MW          108.565;      // g/mol [origin=calculated method=formula-sum]
-Tc          524.59;      // K   [origin=predictive method=joback]
-Pc          36.465;      // bar [origin=predictive method=joback]
-omega       0.3396;      // -   [origin=predictive method=lee-kesler]
-Tb          350.97;      // K   [origin=predictive method=joback]
-HvapTb      31293.0;      // J/mol [origin=predictive method=joback]
+Tc          579.67;      // K   [origin=predictive method=Tb/0.65]
+Pc          38.689;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2436;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          376.79;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      34579.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.091506  1312.1398  -55.6415);
+    Trange        (200.0  396.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1359.6791 -1.4579225 0.00061417885);
+    Trange        (200.0  376.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9175872  0.00109663  0);
+    Trange        (200.0  376.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.14164;
+        B     1118.9557;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  376.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4268766;
+        D     -0.00201137;
+        E     0;
+        Tmin  200.0;
+        Tmax  376.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.076289359;
+    B     0;
+    Tc    579.67;
+    n     1.46242;
+    Tmin  200.0;
+    Tmax  376.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (37.643 0.32742 -0.0001032 -9.4e-09);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (2.961057 0.47525382 -0.00028822427 6.9849443e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -288596.5;      // J/mol ideal gas [network, indicative only]
+    s_298     374.475;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 35319.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 3; } { group Cl; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-(chloromethyloxy)propane" "chloromethylpropyl ether" "propane,1-(chloromethoxy)-" "chloromethyl propyl ether" "ether,chloromethyl propyl (6ci,7ci,8ci);chloromethyl propyl ether;propoxymethylchloride;propyl chloromethyl ether;" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -273850.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     356.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-134130.0
-}

@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 2,3-diamino-6-chloro-  (C5H6ClN3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine23Diamino6Chloro;
+formula     C5H6ClN3;
+reviewStatus interim;
+InChIKey    QEIRYIILFUVXAM-UHFFFAOYSA-N;
+MW          143.574;      // g/mol [origin=calculated method=formula-sum]
+Tc          943.05;      // K   [origin=predictive method=Tb/0.65]
+Pc          59.484;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3876;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          612.98;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63527.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5037206  2291.0192  -103.642);
+    Trange        (200.0  633.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1281321  0.00162536  0);
+    Trange        (200.0  613.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.10218155;
+    B     0;
+    Tc    943.05;
+    n     1.57272;
+    Tmin  200.0;
+    Tmax  613.0;
+}

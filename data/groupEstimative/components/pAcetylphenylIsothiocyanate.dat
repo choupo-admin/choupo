@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: p-Acetylphenyl isothiocyanate  (C9H7NOS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pAcetylphenylIsothiocyanate;
+formula     C9H7NOS;
+reviewStatus interim;
+InChIKey    KAKXOESNHIUYJT-UHFFFAOYSA-N;
+MW          177.221;      // g/mol [origin=calculated method=formula-sum]
+Tc          905.38;      // K   [origin=predictive method=Tb/0.65]
+Pc          63.298;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4096;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          588.50;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61736.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5934406  2260.426  -95.784);
+    Trange        (200.0  608.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1599.1102 -1.4246308 0.00048544728);
+    Trange        (200.0  588.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1452369  0.00152667  0);
+    Trange        (200.0  588.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.025182;
+        B     2108.5972;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  588.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7354216;
+        D     -0.00053177;
+        E     0;
+        Tmin  200.0;
+        Tmax  588.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.076697675;
+    B     0;
+    Tc    905.38;
+    n     1.2797;
+    Tmin  200.0;
+    Tmax  588.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-29.306207 0.87441517 -0.00066317128 1.9770502e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Ethyl-2-methyl-4-thiazolidinecarboxylic acid  (C7H13NO2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Ethyl2Methyl4ThiazolidinecarboxylicAcid;
+formula     C7H13NO2S;
+reviewStatus interim;
+InChIKey    HKDAFCRJEPXVCP-UHFFFAOYSA-N;
+MW          175.246;      // g/mol [origin=calculated method=formula-sum]
+Tc          891.66;      // K   [origin=predictive method=Tb/0.65]
+Pc          92.656;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5355;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          579.58;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67211.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9243608  2314.8498  -108.95);
+    Trange        (200.0  599.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1541.5649 -1.2520889 0.00039724593);
+    Trange        (200.0  579.6);
+}

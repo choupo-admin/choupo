@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4'-Chloroacetoacet-anilide  (C10H10ClNO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4ChloroacetoacetAnilide;
+formula     C10H10ClNO2;
+reviewStatus interim;
+InChIKey    JMRJWEJJUKUBEA-UHFFFAOYSA-N;
+MW          211.645;      // g/mol [origin=calculated method=formula-sum]
+Tc          1022.49;      // K   [origin=predictive method=Tb/0.65]
+Pc          70.156;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4380;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          664.62;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72999.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5579652  2400.6433  -137.267);
+    Trange        (410.0  684.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1672.4093 -1.5236994 0.0004938075);
+    Trange        (410.0  664.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3770857  0.00159572  0);
+    Trange        (410.0  664.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -14.427273;
+        B     3571.2554;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  410.0;
+        Tmax  664.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.063103903;
+    B     0;
+    Tc    1022.49;
+    n     1.27909;
+    Tmin  410.0;
+    Tmax  664.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-18.202217 0.9375911 -0.00066864363 1.8825584e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -302471.5;      // J/mol ideal gas [network, indicative only]
+    s_298     515.584;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 103307.0; }
+}

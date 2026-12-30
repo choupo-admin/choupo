@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Methanesulfonic anhydride  (C2H6O5S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methanesulfonicAnhydride;
+formula     C2H6O5S2;
+reviewStatus interim;
+InChIKey    IZDROVVXIHRYMH-UHFFFAOYSA-N;
+MW          174.185;      // g/mol [origin=calculated method=formula-sum]
+Tc          881.14;      // K   [origin=predictive method=Tb/0.65]
+Pc          43.184;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2820;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          572.74;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53983.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2353522  2081.1975  -80.6928);
+    Trange        (350.0  592.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.45825;
+        B     3055.0601;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  572.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.076081698;
+    B     0;
+    Tc    881.14;
+    n     0.946316;
+    Tmin  350.0;
+    Tmax  572.7;
+}

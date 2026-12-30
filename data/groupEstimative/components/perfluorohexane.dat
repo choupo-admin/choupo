@@ -1,25 +1,74 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: perfluorohexane  (C6F14, CAS 355-42-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: perfluorohexane  (C6F14)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        perfluorohexane;
 formula     C6F14;
+reviewStatus interim;
 CAS         355-42-0;
 InChIKey    ZJIJAJXFLBMLCK-UHFFFAOYSA-N;
 MW          338.038;      // g/mol [origin=calculated method=formula-sum]
-Tc          418.36;      // K   [origin=predictive method=joback]
-Pc          18.740;      // bar [origin=predictive method=joback]
-omega       0.5150;      // -   [origin=predictive method=lee-kesler]
-Tb          307.28;      // K   [origin=predictive method=joback]
-HvapTb      9736.0;      // J/mol [origin=predictive method=joback]
+Tc          449.50;      // K   [origin=measured]
+Pc          16.900;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4688;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          330.23;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      31089.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          186.02;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (3.9250362  1031.5708  -67.0318);
+    Trange        (200.0  350.2);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (2828.6363 -4.7119787 0.0028610729);
+    Trange        (200.0  330.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3292274  0.00181758  0);
+    Trange        (200.0  330.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.328023;
+        B     1199.1144;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  330.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9836778;
+        D     -0.00283711;
+        E     0;
+        Tmin  200.0;
+        Tmax  330.2;
+    }
+}
+surfaceTension   // measured-fit
+{
+    A     0.074567865;
+    B     0;
+    Tc    449.50;
+    n     1.6377;
+    Tmin  200.0;
+    Tmax  330.2;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +76,15 @@ idealGasHeatCapacity
     coefficients  (-64.13 1.4938 -0.001563 5.7e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CF3; count 2; } { group CF2; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group C; count 6; } { group F; count 14; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "1,1,1,2,2,3,3,4,4,5,5,6,6,6-tetradecakis(fluoranyl)hexane" "perflexane" "tetradecafluorohexane" "perfluoro-n-hexane" "flutec pp1" "hexane, tetradecafluoro-" "n-tetradecafluorohexane" "fluorinert fc72" "fluorinert fc-72" "fluorinertr(fc-72)" "perflexane [usan:inn]" "perfluoro-compound fc-72" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -2965210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     600.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-2710660.0
 }
+groups
+{
+    unifac ( { group CF3; count 2; } { group CF2; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group C; count 6; } { group F; count 14; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,1,2,2,3,3,4,4,5,5,6,6,6-tetradecakis(fluoranyl)hexane" "perflexane" "tetradecafluorohexane" "perfluoro-n-hexane" "flutec pp1" "hexane, tetradecafluoro-" "n-tetradecafluorohexane" "fluorinert fc72" "fluorinert fc-72" "fluorinertr(fc-72)" "perflexane [usan:inn]" "perfluoro-compound fc-72" );

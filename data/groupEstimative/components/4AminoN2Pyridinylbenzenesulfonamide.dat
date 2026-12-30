@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-amino-N-2-pyridinylbenzenesulfonamide  (C11H11N3O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4AminoN2Pyridinylbenzenesulfonamide;
+formula     C11H11N3O2S;
+reviewStatus interim;
+InChIKey    GECHUMIMRBOMGK-UHFFFAOYSA-N;
+MW          249.288;      // g/mol [origin=calculated method=formula-sum]
+Tm          464.70;      // K   [origin=measured]

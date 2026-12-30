@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (R)-3-(1H -indoloxy)-1,2-propanediol  (C11H13NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        r31HIndoloxy12Propanediol;
+formula     C11H13NO3;
+reviewStatus interim;
+InChIKey    LBXHPIZRBCSFFR-SECBINFHSA-N;
+MW          207.229;      // g/mol [origin=calculated method=formula-sum]
+Tc          1139.31;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.676;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2603;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          740.55;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71587.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          382.70;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9785161  2314.8352  -157.881);
+    Trange        (382.7  760.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1763.8991 -1.8976616 0.0006875127);
+    Trange        (382.7  740.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.9063148  0.00069197  0);
+    Trange        (382.7  740.6);
+}
+surfaceTension   // network, screening only
+{
+    A     0.080781863;
+    B     0;
+    Tc    1139.31;
+    n     1.90263;
+    Tmin  382.7;
+    Tmax  740.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-22.699669 1.105335 -0.00073963099 1.9168591e-07);
+    Trange        (298.15  1000);
+}

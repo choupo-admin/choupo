@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: valdecoxib  (C16H14N2O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        valdecoxib;
+formula     C16H14N2O3S;
+reviewStatus interim;
+InChIKey    LNPDTQAFDNKSHK-UHFFFAOYSA-N;
+MW          314.359;      // g/mol [origin=calculated method=formula-sum]
+Tm          446.40;      // K   [origin=measured]

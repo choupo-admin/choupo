@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Cyclohexylphosphonic acid  (C6H13O3P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cyclohexylphosphonicAcid;
+formula     C6H13O3P;
+reviewStatus interim;
+InChIKey    FBSFTJQYCLLGKH-UHFFFAOYSA-N;
+MW          164.141;      // g/mol [origin=calculated method=formula-sum]
+Tc          955.89;      // K   [origin=predictive method=Tb/0.65]
+Pc          85.269;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5026;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          621.33;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71744.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7327579  2301.8562  -134.37);
+    Trange        (200.0  641.3);
+}

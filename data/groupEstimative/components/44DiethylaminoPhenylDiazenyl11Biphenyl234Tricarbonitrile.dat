@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-((4-(diethylamino)phenyl)diazenyl)-[1,1'-biphenyl]-2,3',4'-tricarbonitrile  (C25H20N6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        44DiethylaminoPhenylDiazenyl11Biphenyl234Tricarbonitrile;
+formula     C25H20N6;
+reviewStatus interim;
+InChIKey    YPRMDHWXFSMPSS-UHFFFAOYSA-N;
+MW          404.477;      // g/mol [origin=calculated method=formula-sum]
+Tm          496.40;      // K   [origin=measured]

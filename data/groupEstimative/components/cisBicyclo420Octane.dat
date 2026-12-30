@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cis-bicyclo[4.2.0]octane  (C8H14)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cisBicyclo420Octane;
+formula     C8H14;
+reviewStatus interim;
+InChIKey    RPZUBXWEQBPUJR-OCAPTIKFSA-N;
+MW          110.200;      // g/mol [origin=calculated method=formula-sum]
+Tc          627.49;      // K   [origin=predictive method=Tb/0.65]
+Pc          33.517;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1917;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          407.87;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      36370.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8611875  1301.6605  -70.2558);
+    Trange        (200.0  427.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1230.8791 -1.4305028 0.00063597369);
+    Trange        (200.0  407.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.6155934  0.00199456  0);
+    Trange        (200.0  407.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.29884;
+        B     1304.3236;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  407.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5176864;
+        D     -0.00212778;
+        E     0;
+        Tmin  200.0;
+        Tmax  407.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.080686304;
+    B     0;
+    Tc    627.49;
+    n     1.58337;
+    Tmin  200.0;
+    Tmax  407.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-37.981504 0.7780476 -0.0005301291 1.510212e-07);
+    Trange        (298.15  1000);
+}

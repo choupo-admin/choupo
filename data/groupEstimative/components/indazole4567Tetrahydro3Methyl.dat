@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: indazole, 4,5,6,7-tetrahydro-3-methyl-  (C8H12N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        indazole4567Tetrahydro3Methyl;
+formula     C8H12N2;
+reviewStatus interim;
+InChIKey    RXKGSALPZYDBQC-UHFFFAOYSA-N;
+MW          136.198;      // g/mol [origin=calculated method=formula-sum]
+Tc          825.51;      // K   [origin=predictive method=Tb/0.65]
+Pc          54.760;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3636;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          536.58;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53692.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5142922  2086.8388  -73.7224);
+    Trange        (200.0  556.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1341.8394 -1.2097703 0.00042214593);
+    Trange        (200.0  536.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0600206  0.00166294  0);
+    Trange        (200.0  536.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.146582;
+        B     2887.5996;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  536.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.062861024;
+    B     0;
+    Tc    825.51;
+    n     1.14011;
+    Tmin  200.0;
+    Tmax  536.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-36.490638 0.86657392 -0.00058221548 1.545358e-07);
+    Trange        (298.15  1000);
+}

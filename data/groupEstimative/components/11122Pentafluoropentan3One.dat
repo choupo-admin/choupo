@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,1,2,2-pentafluoropentan-3-one  (C5H5F5O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        11122Pentafluoropentan3One;
+formula     C5H5F5O;
+reviewStatus interim;
+InChIKey    GODCHPKYUKOQKA-UHFFFAOYSA-N;
+MW          176.084;      // g/mol [origin=calculated method=formula-sum]
+Tc          475.52;      // K   [origin=measured]
+Pc          24.909;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4057;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          333.88;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      31580.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.1382535  1154.0852  -54.6114);
+    Trange        (220.0  353.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (2287.9605 -4.2963244 0.002828062);
+    Trange        (220.0  333.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8949431  0.00194389  0);
+    Trange        (220.0  333.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.155288;
+        B     1055.7314;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  220.0;
+        Tmax  333.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.1496995;
+    B     0;
+    Tc    475.52;
+    n     2.32362;
+    Tmin  220.0;
+    Tmax  333.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-14.606575 0.79115464 -0.0006847184 2.3433757e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1291570.5;      // J/mol ideal gas [network, indicative only]
+    s_298     461.393;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 36694.0; }
+}

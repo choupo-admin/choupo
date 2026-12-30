@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2,3,3,4,4,5,5,6,6,7,7,7-tridecafluoro-1-heptanol  (C7H3F13O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2233445566777Tridecafluoro1Heptanol;
+formula     C7H3F13O;
+reviewStatus interim;
+InChIKey    STLNAVFVCIRZLL-UHFFFAOYSA-N;
+MW          350.074;      // g/mol [origin=calculated method=formula-sum]
+Tc          651.88;      // K   [origin=predictive method=Tb/0.65]
+Pc          60.886;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3870;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          423.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45425.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3436101  1423.8867  -95.4806);
+    Trange        (300.0  443.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  5.6395385  0.00176944  0);
+    Trange        (300.0  423.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.681586;
+        B     2542.2734;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  423.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.050185701;
+    B     0;
+    Tc    651.88;
+    n     1.37241;
+    Tmin  300.0;
+    Tmax  423.7;
+}

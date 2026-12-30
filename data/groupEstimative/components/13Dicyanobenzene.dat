@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3-dicyanobenzene  (C8H4N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        13Dicyanobenzene;
+formula     C8H4N2;
+reviewStatus interim;
+InChIKey    LAQPNDIUHRHNCV-UHFFFAOYSA-N;
+MW          128.134;      // g/mol [origin=calculated method=formula-sum]
+Tc          876.27;      // K   [origin=predictive method=Tb/0.65]
+Pc          37.908;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2376;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          569.58;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51792.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          433.50;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0919916  2002.3427  -79.5598);
+    Trange        (433.5  589.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9099003  0.0014635  0);
+    Trange        (433.5  569.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.168299;
+        B     1685.0157;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  433.5;
+        Tmax  569.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.060099163;
+    B     0;
+    Tc    876.27;
+    n     0.822515;
+    Tmin  433.5;
+    Tmax  569.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-58.488724 0.88136551 -0.00073594181 2.4075938e-07);
+    Trange        (298.15  1000);
+}

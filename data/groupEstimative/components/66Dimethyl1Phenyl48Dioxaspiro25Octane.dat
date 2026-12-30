@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6,6-dimethyl-1-phenyl-4,8-dioxaspiro[2.5] octane  (C14H18O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        66Dimethyl1Phenyl48Dioxaspiro25Octane;
+formula     C14H18O2;
+reviewStatus interim;
+InChIKey    DRVZCHIERHSYCX-UHFFFAOYSA-N;
+MW          218.296;      // g/mol [origin=calculated method=formula-sum]
+Tc          871.12;      // K   [origin=predictive method=Tb/0.65]
+Pc          49.661;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3299;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          566.23;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55327.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          351.20;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3966461  2138.9644  -79.096);
+    Trange        (351.2  586.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1330.0541 -0.92465013 0.00025114389);
+    Trange        (351.2  566.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4477575  0.00130871  0);
+    Trange        (351.2  566.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.219521;
+        B     2580.6685;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  351.2;
+        Tmax  566.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.048969537;
+    B     0;
+    Tc    871.12;
+    n     0.963085;
+    Tmin  351.2;
+    Tmax  566.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-49.30226 1.2568233 -0.00087192432 2.459565e-07);
+    Trange        (298.15  1000);
+}

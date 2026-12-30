@@ -1,25 +1,54 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: phenindamine  (C19H19N, CAS 82-88-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1H-Indeno[2,1-c]pyridine, 2,3,4,9-tetrahydro-2-methyl-9-phenyl-  (C19H19N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        phenindamine;
 formula     C19H19N;
+reviewStatus interim;
 CAS         82-88-2;
 InChIKey    ISFHAYSTHMVOJR-UHFFFAOYSA-N;
 MW          261.368;      // g/mol [origin=calculated method=formula-sum]
-Tc          980.27;      // K   [origin=predictive method=joback]
-Pc          22.719;      // bar [origin=predictive method=joback]
-omega       0.7359;      // -   [origin=predictive method=lee-kesler]
-Tb          732.37;      // K   [origin=predictive method=joback]
-HvapTb      66896.0;      // J/mol [origin=predictive method=joback]
+Tc          1074.37;      // K   [origin=predictive method=Tb/0.65]
+Pc          37.999;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2349;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          698.34;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64399.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.009658  2324.2211  -117.857);
+    Trange        (200.0  718.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7263145  0.00102193  0);
+    Trange        (200.0  698.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.479693;
+        B     3388.6514;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  698.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.060134049;
+    B     0;
+    Tc    1074.37;
+    n     1.42626;
+    Tmin  200.0;
+    Tmax  698.3;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +56,15 @@ idealGasHeatCapacity
     coefficients  (-148.63 1.86872 -0.00146676 4.596e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2; count 3; } { group ACH; count 9; } { group AC; count 2; } { group ACCH; count 1; } { group CH3N; count 1; } { group C=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 1; } { group CH2_ring; count 3; } { group CH_ring; count 1; } { group dCH_ring; count 9; } { group dC_ring; count 5; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "2-methyl-9-phenyl-1,3,4,9-tetrahydroindeno[2,1-c]pyridine" "thephorin" "fenindamina" "phenindaminum" "nolahist" "phenindaminum [inn-latin]" "phenindiamine" "phenindamine [inn:ban]" "phenindamine (inn)" "569-59-5 (tartrate)" "5503-08-2 (hydrochloride)" "2,3,4,9-tetrahydro-2-methyl-9-phenyl-1h-indeno(2,1-c)pyridine" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   294410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     505.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=574980.0
 }
+groups
+{
+    unifac ( { group CH2; count 3; } { group ACH; count 9; } { group AC; count 2; } { group ACCH; count 1; } { group CH3N; count 1; } { group C=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 1; } { group CH2_ring; count 3; } { group CH_ring; count 1; } { group dCH_ring; count 9; } { group dC_ring; count 5; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-methyl-9-phenyl-1,3,4,9-tetrahydroindeno[2,1-c]pyridine" "thephorin" "fenindamina" "phenindaminum" "nolahist" "phenindaminum [inn-latin]" "phenindiamine" "phenindamine [inn:ban]" "phenindamine (inn)" "569-59-5 (tartrate)" "5503-08-2 (hydrochloride)" "2,3,4,9-tetrahydro-2-methyl-9-phenyl-1h-indeno(2,1-c)pyridine" );

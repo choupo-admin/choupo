@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4-Triazole-3(2H)-thione, 4-methyl-5-phenyl-  (C9H9N3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        124Triazole32HThione4Methyl5Phenyl;
+formula     C9H9N3S;
+reviewStatus interim;
+InChIKey    XGLHJEZLNGXEAZ-UHFFFAOYSA-N;
+MW          191.252;      // g/mol [origin=calculated method=formula-sum]
+Tc          1091.66;      // K   [origin=predictive method=Tb/0.65]
+Pc          17.977;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.0159;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          709.58;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50887.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.2859693  2038.2564  -88.2086);
+    Trange        (200.0  729.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2979293  0.00135182  0);
+    Trange        (200.0  709.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.774681;
+        B     2857.8579;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  709.6;
+    }
+}

@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(diethylaminothiocarbonyl)benzamidine  (C12H17N3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nDiethylaminothiocarbonylBenzamidine;
+formula     C12H17N3S;
+reviewStatus interim;
+InChIKey    XDWZJLDSFUSSRA-UHFFFAOYSA-N;
+MW          235.349;      // g/mol [origin=calculated method=formula-sum]
+Tc          1070.82;      // K   [origin=predictive method=Tb/0.65]
+Pc          40.847;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2575;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          696.03;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65949.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0439265  2293.3766  -128.112);
+    Trange        (420.0  716.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1467.7448 -1.2137165 0.00036208682);
+    Trange        (420.0  696.0);
+}

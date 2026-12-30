@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-methylallyl acetate  (C6H10O2, CAS 6737-11-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-buten-2-yl acetate  (C6H10O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1MethylallylAcetate;
 formula     C6H10O2;
+reviewStatus interim;
 CAS         6737-11-7;
 InChIKey    LYWCPTCPTWCZSZ-UHFFFAOYSA-N;
 MW          114.144;      // g/mol [origin=calculated method=formula-sum]
-Tc          572.85;      // K   [origin=predictive method=joback]
-Pc          33.067;      // bar [origin=predictive method=joback]
-omega       0.3933;      // -   [origin=predictive method=lee-kesler]
-Tb          391.34;      // K   [origin=predictive method=joback]
-HvapTb      35299.0;      // J/mol [origin=predictive method=joback]
+Tc          599.73;      // K   [origin=predictive method=Tb/0.65]
+Pc          43.835;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2844;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          389.83;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      37255.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1866187  1365.0113  -63.3389);
+    Trange        (200.0  409.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1296.015 -1.5315573 0.00069437873);
+    Trange        (200.0  389.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9513193  0.00151311  0);
+    Trange        (200.0  389.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.270344;
+        B     1168.1392;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  389.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4030762;
+        D     -0.00209074;
+        E     0;
+        Tmin  200.0;
+        Tmax  389.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.074666781;
+    B     0;
+    Tc    599.73;
+    n     1.55748;
+    Tmin  200.0;
+    Tmax  389.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (18.17 0.50494 -0.0002341 2e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-9.779873 0.65379748 -0.00041666865 1.0524073e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -377018.0;      // J/mol ideal gas [network, indicative only]
+    s_298     424.446;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 42069.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group CH; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "but-3-en-2-yl ethanoate" "3-buten-2-yl acetate" "but-3-en-2-yl acetate" "acetic acid 1-buten-3-yl ester" "3-acetoxy-1-butene" "3-buten-2-ol, 2-acetate" "acetic acid 3-buten-2-yl ester" "[(2r)-but-3-en-2-yl] acetate" "3-buten-2-ol,acetate (6ci,7ci,8ci,9ci); 1-buten-3-yl acetate; 1-methyl-2-propenyl acetate;1-methylallyl acetate; 3-acetoxy-1-butene; 3-buten-2-yl acetate; 3-butene-2-ylacetate; methylvinylcarbinol acetate; a-methylallyl acetate" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -364300.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     426.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-225330.0
-}

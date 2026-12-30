@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-methyl-2-propanethiol  (C4H10S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Methyl2Propanethiol;
+formula     C4H10S;
+reviewStatus interim;
+InChIKey    WMXCDAVJEZZYLT-UHFFFAOYSA-N;
+MW          90.184;      // g/mol [origin=calculated method=formula-sum]
+Tc          520.13;      // K   [origin=predictive method=Tb/0.65]
+Pc          39.678;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2512;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          338.09;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      31370.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          274.41;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.0935689  1165.6812  -52.9299);
+    Trange        (274.4  358.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1139.0319 -1.3197262 0.00058504808);
+    Trange        (274.4  338.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.6117297  0.00185585  0);
+    Trange        (274.4  338.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.940113;
+        B     1008.9161;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  274.4;
+        Tmax  338.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.056991023;
+    B     0;
+    Tc    520.13;
+    n     1.19094;
+    Tmin  274.4;
+    Tmax  338.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (-7.631929 0.51716249 -0.00030992335 7.3578049e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    dHf_298   -109600.0;      // J/mol ideal gas [measured]
+    s_298     338.020;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 30800.0; }
+}

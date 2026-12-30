@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-Naphthalenedione  (C10H6O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        12Naphthalenedione;
+formula     C10H6O2;
+reviewStatus interim;
+InChIKey    KETQAJRQOHHATG-UHFFFAOYSA-N;
+MW          158.156;      // g/mol [origin=calculated method=formula-sum]
+Tc          879.53;      // K   [origin=predictive method=Tb/0.65]
+Pc          48.162;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3176;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          571.69;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55785.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3170673  2084.8616  -88.1166);
+    Trange        (410.0  591.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.998616  0.00154073  0);
+    Trange        (410.0  571.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.850595;
+        B     1721.9374;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  410.0;
+        Tmax  571.7;
+    }
+}

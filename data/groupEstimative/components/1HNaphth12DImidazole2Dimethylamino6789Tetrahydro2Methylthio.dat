@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1H-Naphth[1,2-d]imidazole, 2-dimethylamino-6,7,8,9-tetrahydro-2-methylthio-  (C14H21N3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1HNaphth12DImidazole2Dimethylamino6789Tetrahydro2Methylthio;
+formula     C14H21N3S;
+reviewStatus interim;
+InChIKey    FISYDCPIZUEFLA-UHFFFAOYSA-N;
+MW          263.403;      // g/mol [origin=calculated method=formula-sum]
+Tc          1076.34;      // K   [origin=predictive method=Tb/0.65]
+Pc          26.814;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1186;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          699.62;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57724.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.6822773  2194.3066  -102.785);
+    Trange        (200.0  719.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1440.9258 -1.1916902 0.00037212357);
+    Trange        (200.0  699.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7767323  0.00110528  0);
+    Trange        (200.0  699.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.698656;
+        B     4228.8066;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  699.6;
+    }
+}

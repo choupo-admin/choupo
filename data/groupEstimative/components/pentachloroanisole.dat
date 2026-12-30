@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: pentachloroanisole  (C7H3Cl5O, CAS 1825-21-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,3,4,5,6-Pentachloroanisole  (C7H3Cl5O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        pentachloroanisole;
 formula     C7H3Cl5O;
+reviewStatus interim;
 CAS         1825-21-4;
 InChIKey    BBABSCYTNHOKOG-UHFFFAOYSA-N;
-MW          280.35;      // g/mol [origin=calculated method=formula-sum]
-Tc          864.00;      // K   [origin=predictive method=joback]
-Pc          29.666;      // bar [origin=predictive method=joback]
-omega       0.6145;      // -   [origin=predictive method=lee-kesler]
-Tb          620.91;      // K   [origin=predictive method=joback]
-HvapTb      61097.0;      // J/mol [origin=predictive method=joback]
+MW          280.350;      // g/mol [origin=calculated method=formula-sum]
+Tc          929.62;      // K   [origin=predictive method=Tb/0.65]
+Pc          33.978;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2001;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          604.26;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53308.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9658412  2056.4268  -84.9723);
+    Trange        (390.0  624.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1869.7974 -1.0502571 0.00023627051);
+    Trange        (390.0  604.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4282965  0.0009132  0);
+    Trange        (390.0  604.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.971873;
+        B     2610.9133;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  390.0;
+        Tmax  604.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9865874;
+        D     -0.00065573;
+        E     0;
+        Tmin  390.0;
+        Tmax  604.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.057785044;
+    B     0;
+    Tc    929.62;
+    n     1.17666;
+    Tmin  390.0;
+    Tmax  604.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (124.07 0.26322 -4.4e-05 -3.67e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (53.36277 0.72240606 -0.00064165168 2.2342179e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -219550.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     469.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-92330.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH3; count 1; } { group dC_ring; count 6; } { group Cl; count 5; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2,3,4,5-pentakis(chloranyl)-6-methoxy-benzene" "benzene, pentachloromethoxy-" "pentachloranisole" "pentachloromethoxybenzene" "methyl pentachlorophenate" "anisole, 2,3,4,5,6-pentachloro-" "methyl pentachlorophenyl ester" "methyl pentachlorophenyl ether" "pentachlorophenyl methyl ether" "ether, methyl pentachlorophenyl" "2,3,4,5,6-pentachloroanisole" "1,2,3,4,5-pentachloro-6-methoxybenzene" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -219550.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     469.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-92330.0
-}

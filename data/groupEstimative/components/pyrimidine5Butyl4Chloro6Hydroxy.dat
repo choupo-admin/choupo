@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 5-butyl-4-chloro-6-hydroxy-  (C8H11ClN2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine5Butyl4Chloro6Hydroxy;
+formula     C8H11ClN2O;
+reviewStatus interim;
+InChIKey    PKBWJQRFIBZAMX-UHFFFAOYSA-N;
+MW          186.639;      // g/mol [origin=calculated method=formula-sum]
+Tc          985.76;      // K   [origin=predictive method=Tb/0.65]
+Pc          56.769;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3693;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          640.75;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66165.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3985874  2292.3961  -118.901);
+    Trange        (200.0  660.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1565.4847 -1.4805535 0.0005212157);
+    Trange        (200.0  640.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3357438  0.00148246  0);
+    Trange        (200.0  640.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.484583;
+        B     3597.002;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  640.7;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-12.084547 0.85462898 -0.00055923862 1.3954914e-07);
+    Trange        (298.15  1000);
+}

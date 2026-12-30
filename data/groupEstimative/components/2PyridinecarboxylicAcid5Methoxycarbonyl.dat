@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Pyridinecarboxylic acid, 5-methoxycarbonyl-  (C8H7NO4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2PyridinecarboxylicAcid5Methoxycarbonyl;
+formula     C8H7NO4;
+reviewStatus interim;
+InChIKey    NTCKZTBRFXTYBD-UHFFFAOYSA-N;
+MW          181.147;      // g/mol [origin=calculated method=formula-sum]
+Tc          1000.39;      // K   [origin=predictive method=Tb/0.65]
+Pc          54.010;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3515;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          650.25;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66518.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3243322  2269.659  -124.701);
+    Trange        (200.0  670.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1794.2539 -1.7375615 0.00062136977);
+    Trange        (200.0  650.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.118302  0.00175038  0);
+    Trange        (200.0  650.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.622763;
+        B     3244.7729;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  650.3;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (6.6463579 0.75115123 -0.00050130378 1.2219156e-07);
+    Trange        (298.15  1000);
+}

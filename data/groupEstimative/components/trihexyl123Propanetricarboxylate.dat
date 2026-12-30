@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Trihexyl 1,2,3-propanetricarboxylate  (C24H44O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        trihexyl123Propanetricarboxylate;
+formula     C24H44O6;
+reviewStatus interim;
+InChIKey    LSVLEIBTIVPHDT-UHFFFAOYSA-N;
+MW          428.610;      // g/mol [origin=calculated method=formula-sum]
+Tc          1083.46;      // K   [origin=predictive method=Tb/0.65]
+Pc          50.437;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3253;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          704.25;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71504.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1883272  2323.0931  -148.835);
+    Trange        (200.0  724.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1262.9739 -1.0423324 0.00032457977);
+    Trange        (200.0  704.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.3624111  0.00113315  0);
+    Trange        (200.0  704.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.189138;
+        B     3139.3223;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  704.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.7103202;
+        D     -0.00064949;
+        E     0;
+        Tmin  200.0;
+        Tmax  704.3;
+    }
+}

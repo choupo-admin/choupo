@@ -1,25 +1,60 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: noruron  (C13H22N2O, CAS 18530-56-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Noruron  (C13H22N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        noruron;
 formula     C13H22N2O;
+reviewStatus interim;
 CAS         18530-56-8;
 InChIKey    YGLMVCVJLXREAK-UHFFFAOYSA-N;
 MW          222.332;      // g/mol [origin=calculated method=formula-sum]
-Tc          838.48;      // K   [origin=predictive method=joback]
-Pc          23.959;      // bar [origin=predictive method=joback]
-omega       0.7937;      // -   [origin=predictive method=lee-kesler]
-Tb          628.67;      // K   [origin=predictive method=joback]
-HvapTb      59050.0;      // J/mol [origin=predictive method=joback]
+Tc          883.92;      // K   [origin=predictive method=Tb/0.65]
+Pc          20.477;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0180;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          574.55;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45202.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.1899554  1417.5887  -129.357);
+    Trange        (200.0  594.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1346.3972 -0.96115839 0.00027493521);
+    Trange        (200.0  574.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5525095  0.001247  0);
+    Trange        (200.0  574.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.712065;
+        B     4143.3848;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  574.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.059370359;
+    B     0;
+    Tc    883.92;
+    n     1.26799;
+    Tmin  200.0;
+    Tmax  574.5;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +62,15 @@ idealGasHeatCapacity
     coefficients  (-157.44 1.80104 -0.0013293 3.9396e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2; count 5; } { group CH; count 4; } { group CHNH; count 1; } { group CON_CH3_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 2; } { group CH2_ring; count 5; } { group CH_ring; count 5; } { group CdO; count 1; } { group NH; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "norea" "herban" "narea" "nores" "asepta herban" "noruron [iso]" "norea [ansi]" "3-(hexahydro-4,7-methanoindan-5-yl)-1,1-dimethylurea" "urea, n,n-dimethyl-n'-(octahydro-4,7-methano-1h-inden-5-yl)-" "1,1-dimethyl-3-tetrahydrodicyclopentadienylurea" "n,n-dimethyl-n'-tetrahydrodicyclopentadienylurea" "1-(tetrahydrodicyclopentadienyl)-3,3-dimethylurea" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -131670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     410.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=284560.0
 }
+groups
+{
+    unifac ( { group CH2; count 5; } { group CH; count 4; } { group CHNH; count 1; } { group CON_CH3_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 2; } { group CH2_ring; count 5; } { group CH_ring; count 5; } { group CdO; count 1; } { group NH; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "norea" "herban" "narea" "nores" "asepta herban" "noruron [iso]" "norea [ansi]" "3-(hexahydro-4,7-methanoindan-5-yl)-1,1-dimethylurea" "urea, n,n-dimethyl-n'-(octahydro-4,7-methano-1h-inden-5-yl)-" "1,1-dimethyl-3-tetrahydrodicyclopentadienylurea" "n,n-dimethyl-n'-tetrahydrodicyclopentadienylurea" "1-(tetrahydrodicyclopentadienyl)-3,3-dimethylurea" );

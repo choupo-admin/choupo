@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-diamino-2-methoxyanthra-9,10-quinone  (C15H12N2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        14Diamino2Methoxyanthra910Quinone;
+formula     C15H12N2O3;
+reviewStatus interim;
+InChIKey    TUXJTJITXCHUEL-UHFFFAOYSA-N;
+MW          268.272;      // g/mol [origin=calculated method=formula-sum]
+Tc          1068.76;      // K   [origin=predictive method=Tb/0.65]
+Pc          6.344;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.1000;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          694.70;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      30852.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          515.17;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (2.2048583  1448.3146  -36.1147);
+    Trange        (515.2  714.7);
+}

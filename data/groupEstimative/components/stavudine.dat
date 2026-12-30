@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Stavudine  (C10H12N2O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        stavudine;
+formula     C10H12N2O4;
+reviewStatus interim;
+InChIKey    XNKLLVCARDGLGL-JGVFFNPUSA-N;
+MW          224.216;      // g/mol [origin=calculated method=formula-sum]

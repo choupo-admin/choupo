@@ -1,25 +1,67 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: desipramine  (C18H22N2, CAS 50-47-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 5H-Dibenz[b,f]azepine, 10,11-dihydro-5-(methylamino)propyl-  (C18H22N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        desipramine;
 formula     C18H22N2;
+reviewStatus interim;
 CAS         50-47-5;
 InChIKey    HCYAFALTSJYZDH-UHFFFAOYSA-N;
 MW          266.388;      // g/mol [origin=calculated method=formula-sum]
-Tc          970.30;      // K   [origin=predictive method=joback]
-Pc          21.335;      // bar [origin=predictive method=joback]
-omega       0.9147;      // -   [origin=predictive method=lee-kesler]
-Tb          744.51;      // K   [origin=predictive method=joback]
-HvapTb      70067.0;      // J/mol [origin=predictive method=joback]
+Tc          1084.60;      // K   [origin=predictive method=Tb/0.65]
+Pc          32.198;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1786;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          704.99;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61997.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8307665  2245.4931  -117.939);
+    Trange        (200.0  725.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1345.7739 -1.0935254 0.0003363338);
+    Trange        (200.0  705.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8006198  0.00106439  0);
+    Trange        (200.0  705.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.307356;
+        B     3578.0977;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  705.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.064240081;
+    B     0;
+    Tc    1084.60;
+    n     1.74679;
+    Tmin  200.0;
+    Tmax  705.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   200891.0;      // J/mol ideal gas [network, indicative only]
+    s_298     619.393;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 105745.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 3; } { group CH2_ring; count 2; } { group dCH_ring; count 8; } { group dC_ring; count 4; } { group NH; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-(5,6-dihydrobenzo[b][1]benzazepin-11-yl)-n-methyl-propan-1-amine" "norimipramine" "desmethylimipramine" "demethylimipramine" "desipramin" "monodemethylimipramine" "desimipramine" "dezipramine" "dimethylimipramine" "pertofran" "desipraminum" "desipramina" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   255570.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     620.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=586970.0
-}

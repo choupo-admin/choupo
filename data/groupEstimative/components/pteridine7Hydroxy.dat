@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 7-hydroxy-  (C6H4N4O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine7Hydroxy;
+formula     C6H4N4O;
+reviewStatus interim;
+InChIKey    OOIPDYWPGUHUJW-UHFFFAOYSA-N;
+MW          148.125;      // g/mol [origin=calculated method=formula-sum]
+Tc          1112.04;      // K   [origin=predictive method=Tb/0.65]
+Pc          26.494;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1129;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          722.83;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59802.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.6321115  2199.6443  -116.263);
+    Trange        (200.0  742.8);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-9.4530502 0.52978981 -0.00036726303 8.7591418e-08);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Methylenecitric acid  (C7H8O7)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methylenecitricAcid;
+formula     C7H8O7;
+reviewStatus interim;
+InChIKey    VTUSUWDRXDYPKO-UHFFFAOYSA-N;
+MW          204.134;      // g/mol [origin=calculated method=formula-sum]
+Tc          1066.05;      // K   [origin=predictive method=Tb/0.65]
+Pc          107.403;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5713;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          692.93;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      86495.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.7922862  2434.9513  -184.23);
+    Trange        (200.0  712.9);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (56.950791 0.60175549 -0.00030088019 3.0564892e-08);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-pyridinecarboxaldehyde, 5-(phenylmethoxy)-, 2-(4-quinazolinyl)hydrazone  (C21H17N5O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Pyridinecarboxaldehyde5Phenylmethoxy24QuinazolinylHydrazone;
+formula     C21H17N5O;
+reviewStatus interim;
+InChIKey    FSLAQKQTXNZVRE-BRJLIKDPSA-N;
+MW          355.401;      // g/mol [origin=calculated method=formula-sum]
+Tm          458.30;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1636.0405 -1.6818287 0.00060698055);
+    Trange        (458.3  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.2420879  0.00082808  0);
+    Trange        (458.3  550.0);
+}

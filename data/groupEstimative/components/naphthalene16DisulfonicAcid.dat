@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Naphthalene-1,6-disulfonic acid  (C10H8O6S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        naphthalene16DisulfonicAcid;
+formula     C10H8O6S2;
+reviewStatus interim;
+InChIKey    HEWDOWUUTBCVJP-UHFFFAOYSA-N;
+MW          288.288;      // g/mol [origin=calculated method=formula-sum]

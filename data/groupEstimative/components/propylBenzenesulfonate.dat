@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Propyl benzenesulfonate  (C9H12O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        propylBenzenesulfonate;
+formula     C9H12O3S;
+reviewStatus interim;
+InChIKey    OCNPXKLQSGAGKT-UHFFFAOYSA-N;
+MW          200.252;      // g/mol [origin=calculated method=formula-sum]
+Tc          867.01;      // K   [origin=predictive method=Tb/0.65]
+Pc          57.952;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3811;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          563.56;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57559.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.531994  2164.1498  -85.4267);
+    Trange        (200.0  583.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1562.1005 -1.3813228 0.00047109368);
+    Trange        (200.0  563.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3074477  0.00147163  0);
+    Trange        (200.0  563.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.007399;
+        B     2384.8691;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  563.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7975972;
+        D     -0.00051909;
+        E     0;
+        Tmin  200.0;
+        Tmax  563.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.067336715;
+    B     0;
+    Tc    867.01;
+    n     1.29068;
+    Tmin  200.0;
+    Tmax  563.6;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -408915.5;      // J/mol ideal gas [network, indicative only]
+    s_298     485.426;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 82050.0; }
+}

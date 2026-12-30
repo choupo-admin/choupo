@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: isoalloxazine, 7-chloro-10-(3-diethylaminopropyl)-  (C17H20ClN5O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        isoalloxazine7Chloro103Diethylaminopropyl;
+formula     C17H20ClN5O2;
+reviewStatus interim;
+InChIKey    UFJPCQPVHWOYSS-UHFFFAOYSA-N;
+MW          361.830;      // g/mol [origin=calculated method=formula-sum]
+Tc          1145.79;      // K   [origin=predictive method=Tb/0.65]
+Pc          7.481;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.1000;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          744.76;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      36552.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (2.3461091  1591.2947  -64.8355);
+    Trange        (200.0  764.8);
+}

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(D-1-Carboxyethyl)-L-arginine  (C9H18N4O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nD1CarboxyethylLArginine;
+formula     C9H18N4O4;
+reviewStatus interim;
+InChIKey    IMXSCCDUAFEIOE-RITPCOANSA-N;
+MW          246.267;      // g/mol [origin=calculated method=formula-sum]
+Tc          1124.17;      // K   [origin=predictive method=Tb/0.65]
+Pc          119.004;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.6002;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          730.71;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      94686.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.7961688  2477.4524  -213.547);
+    Trange        (560.0  750.7);
+}

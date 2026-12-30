@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: piperazine, 1-(3-chlorobenzhydryl)-4-methyl-  (C18H21ClN2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        piperazine13Chlorobenzhydryl4Methyl;
+formula     C18H21ClN2;
+reviewStatus interim;
+InChIKey    QMIKQQJCEQKIMV-UHFFFAOYSA-N;
+MW          300.830;      // g/mol [origin=calculated method=formula-sum]
+Tc          1076.42;      // K   [origin=predictive method=Tb/0.65]
+Pc          35.902;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2157;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          699.68;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63479.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9501306  2297.0811  -117.313);
+    Trange        (200.0  719.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8081582  0.00110269  0);
+    Trange        (200.0  699.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.009365;
+        B     3486.5645;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  699.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.065284844;
+    B     0;
+    Tc    1076.42;
+    n     1.76287;
+    Tmin  200.0;
+    Tmax  699.7;
+}

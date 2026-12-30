@@ -1,25 +1,52 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: pentaethylene glycol  (C10H22O6, CAS 4792-15-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3,6,9,12-tetraoxatetradecane-1,14-diol  (C10H22O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        pentaethyleneGlycol;
 formula     C10H22O6;
+reviewStatus interim;
 CAS         4792-15-8;
 InChIKey    JLFNLZLINWHATN-UHFFFAOYSA-N;
-MW          238.28;      // g/mol [origin=calculated method=formula-sum]
-Tc          866.45;      // K   [origin=predictive method=joback]
-Pc          23.519;      // bar [origin=predictive method=joback]
-omega       1.6295;      // -   [origin=predictive method=lee-kesler]
-Tb          702.44;      // K   [origin=predictive method=joback]
-HvapTb      80852.0;      // J/mol [origin=predictive method=joback]
+MW          238.280;      // g/mol [origin=calculated method=formula-sum]
+Tc          842.00;      // K   [origin=measured]
+Pc          7.343;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.6688;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          685.12;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63006.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          275.50;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9511269  2220.1439  -122.402);
+    Trange        (275.5  705.1);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1372.8677 -0.86513345 7.6215336e-05);
+    Trange        (275.5  685.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  6.6007247  -0.002812132  5.5428e-06);
+    Trange        (275.5  685.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.976364;
+        B     3530.3145;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  275.5;
+        Tmax  685.1;
+    }
 }
 idealGasHeatCapacity
 {
@@ -27,15 +54,15 @@ idealGasHeatCapacity
     coefficients  (106.38 0.769 -0.000137 -9.18e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2; count 4; } { group CH2O; count 2; } { group C2H5O2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH2; count 10; } { group OH; count 2; } { group O; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "2-[2-[2-[2-(2-hydroxyethyloxy)ethoxy]ethoxy]ethoxy]ethanol" "3,6,9,12-tetraoxatetradecane-1,14-diol" "3,6,9,12-tetraoxatetradocane-1,14-diol" "1pe" "pentaglycol" "2-(2-{2-[2-(2-hydroxyethoxy)ethoxy]ethoxy}ethoxy)ethan-1-ol" "2-[2-[2-[2-(2-hydroxyethoxy)ethoxy]ethoxy]ethoxy]ethanol" "ho[ch2ch2o]5h" "edo-edo-edo-edo-edo" "1pe-1pe" "12p-12p" "2-[2-[2-[2-(2-hydroxy-ethoxy)-ethoxy]-ethoxy]-ethoxy]-ethanol" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -1083070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     692.39;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-660320.0
 }
+groups
+{
+    unifac ( { group CH2; count 4; } { group CH2O; count 2; } { group C2H5O2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2; count 10; } { group OH; count 2; } { group O; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-[2-[2-[2-(2-hydroxyethyloxy)ethoxy]ethoxy]ethoxy]ethanol" "3,6,9,12-tetraoxatetradecane-1,14-diol" "3,6,9,12-tetraoxatetradocane-1,14-diol" "1pe" "pentaglycol" "2-(2-{2-[2-(2-hydroxyethoxy)ethoxy]ethoxy}ethoxy)ethan-1-ol" "2-[2-[2-[2-(2-hydroxyethoxy)ethoxy]ethoxy]ethoxy]ethanol" "ho[ch2ch2o]5h" "edo-edo-edo-edo-edo" "1pe-1pe" "12p-12p" "2-[2-[2-[2-(2-hydroxy-ethoxy)-ethoxy]-ethoxy]-ethoxy]-ethanol" );

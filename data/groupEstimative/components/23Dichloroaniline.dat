@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,3-dichloroaniline  (C6H5Cl2N, CAS 608-27-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: aniline, 2,3-dichloro-  (C6H5Cl2N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        23Dichloroaniline;
 formula     C6H5Cl2N;
+reviewStatus interim;
 CAS         608-27-5;
 InChIKey    BRPSAOUFIJSKOT-UHFFFAOYSA-N;
 MW          162.013;      // g/mol [origin=calculated method=formula-sum]
-Tc          765.90;      // K   [origin=predictive method=joback]
-Pc          43.858;      // bar [origin=predictive method=joback]
-omega       0.4829;      // -   [origin=predictive method=lee-kesler]
-Tb          520.91;      // K   [origin=predictive method=joback]
-HvapTb      51961.0;      // J/mol [origin=predictive method=joback]
+Tc          813.37;      // K   [origin=predictive method=Tb/0.65]
+Pc          52.171;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3484;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          528.69;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52007.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4945721  2073.285  -66.8152);
+    Trange        (300.0  548.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1690.2725 -1.2186235 0.00034749068);
+    Trange        (300.0  528.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0053575  0.00132179  0);
+    Trange        (300.0  528.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.293608;
+        B     2183.5994;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  528.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8533564;
+        D     -0.00042558;
+        E     0;
+        Tmin  300.0;
+        Tmax  528.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.061695595;
+    B     0;
+    Tc    813.37;
+    n     0.779399;
+    Tmin  300.0;
+    Tmax  528.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (24.4 0.4514 -0.00028392 6.49e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-10.99224 0.63573802 -0.00050613035 1.6200113e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   15611.0;      // J/mol ideal gas [network, indicative only]
+    s_298     359.471;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 64851.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Cl; count 2; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3-bis(chloranyl)aniline" "benzenamine, 2,3-dichloro-" "aniline, 2,3-dichloro-" "2,3-dichlorobenzenamine" "2,3 dichloraniline" "dichloroaniline" "aniline, 2,3-dichloro- (7ci,8ci)" "2,3-dichlorophenylamine" "dichloroanilines" "2,3-dichloranilin" "2 3-dichloroaniline" "aniline,3-dichloro-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   48730.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     389.39;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=135380.0
-}

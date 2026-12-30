@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (Dodecamethylenedinitrilo)tetraacetic acid  (C20H36N2O8)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dodecamethylenedinitriloTetraaceticAcid;
+formula     C20H36N2O8;
+reviewStatus interim;
+InChIKey    BHJMJLHFAKLJHP-UHFFFAOYSA-N;
+MW          432.514;      // g/mol [origin=calculated method=formula-sum]
+surfaceTension   // network, screening only
+{
+    A     0.20179959;
+    B     0;
+    Tc    1153.85;
+    n     4.60727;
+    Tmin  200.0;
+    Tmax  550.0;
+}

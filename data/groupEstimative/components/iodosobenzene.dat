@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Iodosobenzene  (C6H5IO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        iodosobenzene;
+formula     C6H5IO;
+reviewStatus interim;
+InChIKey    JYJVVHFRSFVEJM-UHFFFAOYSA-N;
+MW          220.009;      // g/mol [origin=calculated method=formula-sum]
+Tc          805.30;      // K   [origin=predictive method=Tb/0.65]
+Pc          47.171;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3147;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          523.44;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50046.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3981588  2022.2286  -63.0559);
+    Trange        (490.0  543.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.387945;
+        B     1664.2869;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  490.0;
+        Tmax  523.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.056995111;
+    B     0;
+    Tc    805.30;
+    n     0.896933;
+    Tmin  490.0;
+    Tmax  523.4;
+}

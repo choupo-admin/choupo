@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: delta-decalactone  (C10H18O2, CAS 705-86-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2H-pyran-2-one, tetrahydro-6-pentyl-  (C10H18O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        deltaDecalactone;
 formula     C10H18O2;
+reviewStatus interim;
 CAS         705-86-2;
 InChIKey    GHBSPIPJMLAMEP-UHFFFAOYSA-N;
 MW          170.252;      // g/mol [origin=calculated method=formula-sum]
-Tc          686.10;      // K   [origin=predictive method=joback]
-Pc          24.556;      // bar [origin=predictive method=joback]
-omega       0.5778;      // -   [origin=predictive method=lee-kesler]
-Tb          497.63;      // K   [origin=predictive method=joback]
-HvapTb      45346.0;      // J/mol [origin=predictive method=joback]
+Tc          842.56;      // K   [origin=predictive method=Tb/0.65]
+Pc          74.120;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4638;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          547.66;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59587.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7757908  2192.6494  -87.9938);
+    Trange        (250.0  567.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1247.3716 -1.0080826 0.00031739405);
+    Trange        (250.0  547.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.298118  0.00155802  0);
+    Trange        (250.0  547.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.339672;
+        B     2529.0327;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  547.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5849474;
+        D     -0.00108103;
+        E     0;
+        Tmin  250.0;
+        Tmax  547.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.05821751;
+    B     0;
+    Tc    842.56;
+    n     1.31859;
+    Tmin  250.0;
+    Tmax  547.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-36.156 1.04032 -0.0005994 1.201e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-24.861624 0.99963773 -0.00062401502 1.5426095e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -529701.0;      // J/mol ideal gas [network, indicative only]
+    s_298     521.195;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 74850.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 4; } { group CH2_ring; count 3; } { group CH_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "6-pentyloxan-2-one" "5-decanolide" "6-pentyltetrahydro-2h-pyran-2-one" "amyl-delta-valerolactone" "2h-pyran-2-one, tetrahydro-6-pentyl-" "5-decalactone" "decan-5-olide" "delta-decanolactone" "decanolide-1,5" "5-pentyl-5-pentanolide" ".delta.-amylvalerolactone" "5-hydroxydecanoic acid delta-lactone" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -500370.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     526.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-228400.0
-}

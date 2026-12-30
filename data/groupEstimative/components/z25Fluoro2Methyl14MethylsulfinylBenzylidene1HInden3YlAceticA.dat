@@ -1,0 +1,18 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (Z)-2-(5-fluoro-2-methyl-1-(4-(methylsulfinyl)benzylidene)-1H-inden-3-yl)acetic acid  (C20H17FO3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        z25Fluoro2Methyl14MethylsulfinylBenzylidene1HInden3YlAceticA;
+formula     C20H17FO3S;
+reviewStatus interim;
+InChIKey    MLKXDPUZXIRXEP-MFOYZWKCSA-N;
+MW          356.411;      // g/mol [origin=calculated method=formula-sum]
+Tm          460.65;      // K   [origin=measured]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.2309061  0.00059346  0);
+    Trange        (460.6  550.0);
+}

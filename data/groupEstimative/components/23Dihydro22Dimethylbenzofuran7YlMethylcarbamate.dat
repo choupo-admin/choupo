@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3-dihydro-2,2-dimethylbenzofuran-7-yl methylcarbamate  (C12H15NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        23Dihydro22Dimethylbenzofuran7YlMethylcarbamate;
+formula     C12H15NO3;
+reviewStatus interim;
+InChIKey    DUEPRVBVGDRKAG-UHFFFAOYSA-N;
+MW          221.256;      // g/mol [origin=calculated method=formula-sum]
+Tc          919.16;      // K   [origin=predictive method=Tb/0.65]
+Pc          16.327;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.0497;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          597.45;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      41601.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          426.27;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.1527598  1626.8697  -80.501);
+    Trange        (426.3  617.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1479.2875 -1.2341756 0.00037840477);
+    Trange        (426.3  597.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6930735  0.00105178  0);
+    Trange        (426.3  597.5);
+}
+surfaceTension   // network, screening only
+{
+    A     0.054083819;
+    B     0;
+    Tc    919.16;
+    n     1.16162;
+    Tmin  426.3;
+    Tmax  597.5;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -387460.0;      // J/mol ideal gas [network, indicative only]
+    s_298     596.069;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 110329.0; }
+}

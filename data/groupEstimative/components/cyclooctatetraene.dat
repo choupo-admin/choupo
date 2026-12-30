@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyclooctatetraene  (C8H8)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cyclooctatetraene;
+formula     C8H8;
+reviewStatus interim;
+InChIKey    KDUIUFJBNGTBMD-UHFFFAOYSA-N;
+MW          104.152;      // g/mol [origin=calculated method=formula-sum]
+Tc          637.07;      // K   [origin=predictive method=Tb/0.65]
+Pc          37.971;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2386;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          414.09;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      37619.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          268.48;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1029597  1464.9349  -56.5526);
+    Trange        (268.5  434.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1281.2177 -1.2989571 0.00050629573);
+    Trange        (268.5  414.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.7420371  0.00160755  0);
+    Trange        (268.5  414.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.219531;
+        B     1300.5623;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  268.5;
+        Tmax  414.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.063781703;
+    B     0;
+    Tc    637.07;
+    n     0.944983;
+    Tmin  268.5;
+    Tmax  414.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (-48.121985 0.72516467 -0.00057468961 1.8904107e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    dHf_298   297610.0;      // J/mol ideal gas [measured]
+    s_298     326.770;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 43100.0; }
+}

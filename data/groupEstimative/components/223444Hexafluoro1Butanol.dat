@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2,3,4,4,4-hexafluoro-1-butanol  (C4H4F6O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        223444Hexafluoro1Butanol;
+formula     C4H4F6O;
+reviewStatus interim;
+InChIKey    LVFXLZRISXUAIL-UHFFFAOYSA-N;
+MW          182.063;      // g/mol [origin=calculated method=formula-sum]
+Tc          604.24;      // K   [origin=predictive method=Tb/0.65]
+Pc          66.636;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4223;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          392.76;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      42383.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5392107  1432.0908  -76.8663);
+    Trange        (200.0  412.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.199625;
+        B     2619.3928;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  392.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.12057848;
+    B     0;
+    Tc    604.24;
+    n     2.41822;
+    Tmin  200.0;
+    Tmax  392.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-5.1512521 0.73746025 -0.00066384433 2.3268079e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Methyl hydrogen oxalate  (C3H4O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methylHydrogenOxalate;
+formula     C3H4O4;
+reviewStatus interim;
+InChIKey    CPKISUMKCULUNR-UHFFFAOYSA-N;
+MW          104.061;      // g/mol [origin=calculated method=formula-sum]
+Tc          691.37;      // K   [origin=predictive method=Tb/0.65]
+Pc          80.764;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4922;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          449.39;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49998.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8522523  1816.3612  -74.6142);
+    Trange        (330.0  469.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1750.8076 -1.7391149 0.00064886111);
+    Trange        (330.0  449.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.6587038  0.00175616  0);
+    Trange        (330.0  449.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.152058;
+        B     1580.7247;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  449.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4172376;
+        D     -0.00125322;
+        E     0;
+        Tmin  330.0;
+        Tmax  449.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.052254794;
+    B     0;
+    Tc    691.37;
+    n     0.736729;
+    Tmin  330.0;
+    Tmax  449.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (33.270517 0.25004169 -0.00011897446 8.9271004e-09);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -721156.0;      // J/mol ideal gas [network, indicative only]
+    s_298     397.259;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 60728.0; }
+}

@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 2,8-dihydro-6,7,8-trimethyl-2-oxo-  (C9H10N4O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine28Dihydro678Trimethyl2Oxo;
+formula     C9H10N4O;
+reviewStatus interim;
+InChIKey    OREJGGGWWSZPRS-UHFFFAOYSA-N;
+MW          190.206;      // g/mol [origin=calculated method=formula-sum]
+Tc          1064.49;      // K   [origin=predictive method=Tb/0.65]
+Pc          34.751;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2045;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          691.92;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62238.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9105729  2245.4751  -116.869);
+    Trange        (200.0  711.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1621.3157 -1.6734217 0.00062104359);
+    Trange        (200.0  691.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4830416  0.00124234  0);
+    Trange        (200.0  691.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.431183;
+        B     4104.7485;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  691.9;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-24.303227 0.94039228 -0.00062010724 1.4812054e-07);
+    Trange        (298.15  1000);
+}

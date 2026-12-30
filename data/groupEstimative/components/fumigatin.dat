@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Fumigatin  (C8H8O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        fumigatin;
+formula     C8H8O4;
+reviewStatus interim;
+InChIKey    GSNBWTFAGXSQCO-UHFFFAOYSA-N;
+MW          168.148;      // g/mol [origin=calculated method=formula-sum]
+Tc          915.80;      // K   [origin=predictive method=Tb/0.65]
+Pc          68.713;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4346;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          595.27;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64311.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6148895  2240.9712  -109.071);
+    Trange        (390.0  615.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.061275;
+        B     2329.3948;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  390.0;
+        Tmax  595.3;
+    }
+}

@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(4-Chlorobenzoy])-benzoic acid  (C14H9ClO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        24ChlorobenzoyBenzoicAcid;
+formula     C14H9ClO3;
+reviewStatus interim;
+InChIKey    YWECCEXWKFHHQJ-UHFFFAOYSA-N;
+MW          260.673;      // g/mol [origin=calculated method=formula-sum]
+Tc          1045.78;      // K   [origin=predictive method=Tb/0.65]
+Pc          72.494;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4482;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          679.76;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      75469.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.57272  2444.8368  -144.431);
+    Trange        (430.0  699.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1708.9717 -1.5080568 0.00047339203);
+    Trange        (430.0  679.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5841949  0.00132208  0);
+    Trange        (430.0  679.8);
+}
+surfaceTension   // network, screening only
+{
+    A     0.062016953;
+    B     0;
+    Tc    1045.78;
+    n     1.41482;
+    Tmin  430.0;
+    Tmax  679.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-41.397505 1.2539551 -0.00099025455 3.1225628e-07);
+    Trange        (298.15  1000);
+}

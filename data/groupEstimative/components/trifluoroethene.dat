@@ -1,0 +1,60 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trifluoroethene  (C2HF3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        trifluoroethene;
+formula     C2HF3;
+reviewStatus interim;
+InChIKey    MIZLGWKEZAPEFJ-UHFFFAOYSA-N;
+MW          82.024;      // g/mol [origin=calculated method=formula-sum]
+Tc          321.79;      // K   [origin=predictive method=Tb/0.65]
+Pc          38.063;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2455;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          209.16;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      18579.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2655999  818.04116  -17.1303);
+    Trange        (200.0  230.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2852.6879 -8.6069286 0.0086016499);
+    Trange        (200.0  230.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.2769462  0.00174122  0);
+    Trange        (200.0  230.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.252635;
+        B     704.84387;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  230.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (-18.801527 0.40813573 -0.00042984694 1.707854e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    dHf_298   -490400.0;      // J/mol ideal gas [measured]
+    s_298     292.620;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 13569.0; }
+}

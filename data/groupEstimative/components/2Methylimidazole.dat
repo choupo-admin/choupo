@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-methylimidazole  (C4H6N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Methylimidazole;
+formula     C4H6N2;
+reviewStatus interim;
+InChIKey    LXBGSDVWAMZHDD-UHFFFAOYSA-N;
+MW          82.106;      // g/mol [origin=calculated method=formula-sum]
+Tc          812.33;      // K   [origin=predictive method=Tb/0.65]
+Pc          65.578;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4247;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          528.02;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55318.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          419.00;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7049639  2130.734  -74.5963);
+    Trange        (419.0  548.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1459.1891 -1.5844891 0.00060517768);
+    Trange        (419.0  528.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.6104024  0.00177312  0);
+    Trange        (419.0  528.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.373302;
+        B     2434.0908;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  419.0;
+        Tmax  528.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.057105614;
+    B     0;
+    Tc    812.33;
+    n     0.841937;
+    Tmin  419.0;
+    Tmax  528.0;
+}

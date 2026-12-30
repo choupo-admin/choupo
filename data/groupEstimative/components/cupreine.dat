@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Cupreine  (C19H22N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cupreine;
+formula     C19H22N2O2;
+reviewStatus interim;
+InChIKey    VJFMSYZSFUWQPZ-MBZVMHRFSA-N;
+MW          310.397;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.5741116  -0.00037334  0);
+    Trange        (200.0  550.0);
+}

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Glycine, glycylglycylglycyl-, ethyl ester  (C10H18N4O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        glycineGlycylglycylglycylEthylEster;
+formula     C10H18N4O5;
+reviewStatus interim;
+InChIKey    DXECASJWYMMPEY-UHFFFAOYSA-N;
+MW          274.277;      // g/mol [origin=calculated method=formula-sum]
+Tc          649.43;      // K   [origin=predictive method=Tb/0.65]
+Pc          5.917;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.1000;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          422.13;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      17993.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (2.1304445  855.94215  -19.2824);
+    Trange        (200.0  442.1);
+}

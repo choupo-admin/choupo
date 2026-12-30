@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: n-butylacetamide  (C6H13NO, CAS 1119-49-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: N-Butylethanamide  (C6H13NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nButylacetamide;
 formula     C6H13NO;
+reviewStatus interim;
 CAS         1119-49-9;
 InChIKey    GYLDXXLJMRTVSS-UHFFFAOYSA-N;
 MW          115.176;      // g/mol [origin=calculated method=formula-sum]
-Tc          622.91;      // K   [origin=predictive method=joback]
-Pc          33.881;      // bar [origin=predictive method=joback]
-omega       0.5864;      // -   [origin=predictive method=lee-kesler]
-Tb          440.92;      // K   [origin=predictive method=joback]
-HvapTb      42132.0;      // J/mol [origin=predictive method=joback]
+Tc          782.55;      // K   [origin=predictive method=Tb/0.65]
+Pc          80.044;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4888;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          508.66;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56536.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8344723  2042.9013  -85.5907);
+    Trange        (290.0  528.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1234.2828 -1.1259464 0.00039057747);
+    Trange        (290.0  508.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.8665363  0.00200334  0);
+    Trange        (290.0  508.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.321898;
+        B     2512.5862;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  508.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.3810828;
+        D     -0.00135721;
+        E     0;
+        Tmin  290.0;
+        Tmax  508.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.052121343;
+    B     0;
+    Tc    782.55;
+    n     1.06522;
+    Tmin  290.0;
+    Tmax  508.7;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -304800.0;      // J/mol ideal gas [measured]
+    s_298     422.524;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 75550.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 3; } { group CdO; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-butylethanamide" "n-butyl-acetamide" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -226280.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     457.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-39890.0
-}

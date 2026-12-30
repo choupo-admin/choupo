@@ -1,0 +1,18 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: .beta.-arbutin  (C12H16O7)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        betaArbutin;
+formula     C12H16O7;
+reviewStatus interim;
+InChIKey    BJRNKVDFDLYUGJ-RMPHRYRLSA-N;
+MW          272.253;      // g/mol [origin=calculated method=formula-sum]
+Tm          473.95;      // K   [origin=measured]
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (27.145336 1.1801437 -0.00068228261 1.3342538e-07);
+    Trange        (298.15  1000);
+}

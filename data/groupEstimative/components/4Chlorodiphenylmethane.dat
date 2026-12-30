@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-chlorodiphenylmethane  (C13H11Cl, CAS 831-81-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-Chloro-4-benzylbenzene  (C13H11Cl)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4Chlorodiphenylmethane;
 formula     C13H11Cl;
+reviewStatus interim;
 CAS         831-81-2;
 InChIKey    NPOGRKGIBGKRNI-UHFFFAOYSA-N;
 MW          202.681;      // g/mol [origin=calculated method=formula-sum]
-Tc          842.49;      // K   [origin=predictive method=joback]
-Pc          29.030;      // bar [origin=predictive method=joback]
-omega       0.4841;      // -   [origin=predictive method=lee-kesler]
-Tb          592.81;      // K   [origin=predictive method=joback]
-HvapTb      54131.0;      // J/mol [origin=predictive method=joback]
+Tc          880.65;      // K   [origin=predictive method=Tb/0.65]
+Pc          51.384;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3415;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          572.42;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56437.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.433275  2178.9339  -80.2944);
+    Trange        (290.0  592.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1478.6689 -1.251807 0.0004026619);
+    Trange        (290.0  572.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2724002  0.00128479  0);
+    Trange        (290.0  572.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.777739;
+        B     1859.6581;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  572.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.9870982;
+        D     -0.00035079;
+        E     0;
+        Tmin  290.0;
+        Tmax  572.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.05902411;
+    B     0;
+    Tc    880.65;
+    n     1.12241;
+    Tmin  290.0;
+    Tmax  572.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-49.549 1.0283 -0.00069916 1.786e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-66.720506 1.1471825 -0.00091807236 3.0179508e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   120680.0;      // J/mol ideal gas [network, indicative only]
+    s_298     476.729;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 73816.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH2; count 1; } { group dCH_ring; count 9; } { group dC_ring; count 3; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-chloranyl-4-(phenylmethyl)benzene" "1-benzyl-4-chlorobenzene" "p-chlorobenzylbenzene" "(p-chlorophenyl)phenylmethane" "p-chlorodiphenylmethane" "benzene, 1-chloro-4-(phenylmethyl)-" "methane, (p-chlorophenyl)phenyl-" "4-chloroditan" "(4-chlorophenyl)phenylmethane" "(4-benzyl)chlorobenzene" "4-chlorodiphenyl methane" "1-benzyl-4-chloro-benzene" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   134200.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     476.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=261840.0
-}

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-Acetyl-(-)-glutamic  acid  (C7H11NO5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nAcetylGlutamicAcid;
+formula     C7H11NO5;
+reviewStatus interim;
+InChIKey    RFMMMVDNIPUKGG-YFKPBYRVSA-N;
+MW          189.167;      // g/mol [origin=calculated method=formula-sum]
+Tc          1023.28;      // K   [origin=predictive method=Tb/0.65]
+Pc          78.113;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4684;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          665.13;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      76337.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5480668  2289.2411  -161.157);
+    Trange        (480.0  685.1);
+}

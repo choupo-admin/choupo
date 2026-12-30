@@ -1,31 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,5-dichloronaphthalene  (C10H6Cl2, CAS 1825-30-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,5-Dichloronaphthalene  (C10H6Cl2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        15Dichloronaphthalene;
 formula     C10H6Cl2;
+reviewStatus interim;
 CAS         1825-30-5;
 InChIKey    ZBQZXTBAGBTUAD-UHFFFAOYSA-N;
 MW          197.058;      // g/mol [origin=calculated method=formula-sum]
-Tc          809.14;      // K   [origin=predictive method=joback]
-Pc          34.359;      // bar [origin=predictive method=joback]
-omega       0.4612;      // -   [origin=predictive method=lee-kesler]
-Tb          558.88;      // K   [origin=predictive method=joback]
-HvapTb      51864.0;      // J/mol [origin=predictive method=joback]
+Tc          873.53;      // K   [origin=predictive method=Tb/0.65]
+Pc          43.321;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2845;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          567.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53284.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2744435  2110.7062  -73.3381);
+    Trange        (390.0  587.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0950518  0.00115665  0);
+    Trange        (390.0  567.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.427347;
+        B     1845.7275;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  390.0;
+        Tmax  567.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.0881224;
+        D     -0.00023478;
+        E     0;
+        Tmin  390.0;
+        Tmax  567.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.054777213;
+    B     0;
+    Tc    873.53;
+    n     0.848808;
+    Tmin  390.0;
+    Tmax  567.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-17.17 0.7658 -0.00059484 1.826e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-45.166328 0.93315285 -0.00080243377 2.7912805e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   86266.0;      // J/mol ideal gas [network, indicative only]
+    s_298     397.002;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 70258.0; }
 }
 groups
 {
@@ -33,9 +82,3 @@ groups
     joback ( { group dCH_ring; count 6; } { group dC_ring; count 4; } { group Cl; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,5-bis(chloranyl)naphthalene" "naphthalene, 1,5-dichloro-" "1,5-dichloro-naphthalene" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   123450.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     384.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=209260.0
-}

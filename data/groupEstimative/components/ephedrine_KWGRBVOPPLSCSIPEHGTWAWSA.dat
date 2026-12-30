@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ephedrine  (C10H15NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ephedrine_KWGRBVOPPLSCSIPEHGTWAWSA;
+formula     C10H15NO;
+reviewStatus interim;
+InChIKey    KWGRBVOPPLSCSI-PEHGTWAWSA-N;
+MW          165.236;      // g/mol [origin=calculated method=formula-sum]
+Tc          828.61;      // K   [origin=predictive method=Tb/0.65]
+Pc          80.221;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4876;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          538.60;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60262.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.791769  2110.9935  -97.5235);
+    Trange        (320.0  558.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1366.879 -1.2661664 0.00043773366);
+    Trange        (320.0  538.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4159623  0.00145431  0);
+    Trange        (320.0  538.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7296092;
+        D     -0.00039444;
+        E     0;
+        Tmin  320.0;
+        Tmax  538.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.050255912;
+    B     0;
+    Tc    828.61;
+    n     0.812944;
+    Tmin  320.0;
+    Tmax  538.6;
+}

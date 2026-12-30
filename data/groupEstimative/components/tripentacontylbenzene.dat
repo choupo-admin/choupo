@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Tripentacontylbenzene  (C59H112)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tripentacontylbenzene;
+formula     C59H112;
+reviewStatus interim;
+InChIKey    CKKRFNJCUPDKDF-UHFFFAOYSA-N;
+MW          821.545;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  7.2967288  0.00088278  0);
+    Trange        (200.0  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-258.33419 6.3023491 -0.0039329461 9.8495639e-07);
+    Trange        (298.15  1000);
+}

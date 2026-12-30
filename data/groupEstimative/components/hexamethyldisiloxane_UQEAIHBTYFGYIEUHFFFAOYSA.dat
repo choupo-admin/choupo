@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hexamethyldisiloxane  (C6H18OSi2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        hexamethyldisiloxane_UQEAIHBTYFGYIEUHFFFAOYSA;
+formula     C6H18OSi2;
+reviewStatus interim;
+InChIKey    UQEAIHBTYFGYIE-UHFFFAOYSA-N;
+MW          162.379;      // g/mol [origin=calculated method=formula-sum]
+Tc          574.51;      // K   [origin=predictive method=Tb/0.65]
+Pc          28.236;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1394;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          373.43;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      30890.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          205.53;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (3.8198171  1257.2708  -43.7921);
+    Trange        (205.5  393.4);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1158.9655 -1.5838772 0.00080857149);
+    Trange        (205.5  373.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3979406  0.00126446  0);
+    Trange        (205.5  373.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.374445;
+        B     1198.7133;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  205.5;
+        Tmax  373.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.077588191;
+    B     0;
+    Tc    574.51;
+    n     2.08718;
+    Tmin  205.5;
+    Tmax  373.4;
+}

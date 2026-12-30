@@ -1,0 +1,33 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl-4-iodocubanecarboxylate  (C10H9IO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methyl4Iodocubanecarboxylate;
+formula     C10H9IO2;
+reviewStatus interim;
+InChIKey    YAHYLPAQBZZHKI-UHFFFAOYSA-N;
+MW          288.084;      // g/mol [origin=calculated method=formula-sum]
+Tc          859.99;      // K   [origin=predictive method=Tb/0.65]
+Pc          20.367;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0238;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          558.99;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      42417.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          395.00;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.352587  1579.7699  -86.9765);
+    Trange        (395.0  579.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.060517178;
+    B     0;
+    Tc    859.99;
+    n     0.926284;
+    Tmin  395.0;
+    Tmax  559.0;
+}

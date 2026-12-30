@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-methyltetrazole  (C2H4N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Methyltetrazole;
+formula     C2H4N4;
+reviewStatus interim;
+InChIKey    VRESBNUEIKZECD-UHFFFAOYSA-N;
+MW          84.082;      // g/mol [origin=calculated method=formula-sum]
+Tc          632.75;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.926;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2762;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          411.29;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      37857.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          286.00;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3113607  1585.854  -42.9671);
+    Trange        (286.0  431.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1537.4608 -1.8353104 0.0008097873);
+    Trange        (286.0  411.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7089394  0.00140234  0);
+    Trange        (286.0  411.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.237634;
+        B     1719.858;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  286.0;
+        Tmax  411.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.073805797;
+    B     0;
+    Tc    632.75;
+    n     0.954206;
+    Tmin  286.0;
+    Tmax  411.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (3.4100414 0.33261038 -0.00017211082 1.5533554e-08);
+    Trange        (298.15  1000);
+}

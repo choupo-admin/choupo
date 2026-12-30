@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: EthylN-phenylformimidate  (C9H11NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethylNPhenylformimidate;
+formula     C9H11NO;
+reviewStatus interim;
+InChIKey    DRDBNKYFCOLNQO-UHFFFAOYSA-N;
+MW          149.193;      // g/mol [origin=calculated method=formula-sum]
+Tc          784.10;      // K   [origin=predictive method=Tb/0.65]
+Pc          49.355;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3266;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          509.67;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49937.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3596147  1887.7753  -76.0832);
+    Trange        (200.0  529.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1357.8401 -1.1849455 0.000405829);
+    Trange        (200.0  509.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1967705  0.00114755  0);
+    Trange        (200.0  509.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.747081;
+        B     1649.4583;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  509.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.689434;
+        D     -0.00085325;
+        E     0;
+        Tmin  200.0;
+        Tmax  509.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.062394379;
+    B     0;
+    Tc    784.10;
+    n     1.16181;
+    Tmin  200.0;
+    Tmax  509.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-35.803279 0.87580956 -0.00061794044 1.7531594e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -28526.5;      // J/mol ideal gas [network, indicative only]
+    s_298     426.153;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 59576.0; }
+}

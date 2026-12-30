@@ -1,36 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-phenylbenzaldehyde  (C13H10O, CAS 3218-36-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
-  WARNING: Joback fragmentation INCOMPLETE -- group atoms do not close the
-  formula C13H10O (delta C+1H+1O+1; Joback lacks these groups).  The `joback`
-  block AND every property estimate below are therefore UNRELIABLE for this
-  compound.  Identity and UNIFAC groups are still valid.
+  Component: 4-biphenylcarboxaldehyde  (C13H10O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4Phenylbenzaldehyde;
 formula     C13H10O;
+reviewStatus interim;
 CAS         3218-36-8;
 InChIKey    ISDBWOPVZKNQDW-UHFFFAOYSA-N;
-jobackIncomplete   true;   // group atoms do not close the formula
 MW          182.222;      // g/mol [origin=calculated method=formula-sum]
-Tc          778.63;      // K   [origin=predictive method=joback]
-Pc          31.740;      // bar [origin=predictive method=joback]
-omega       0.3761;      // -   [origin=predictive method=lee-kesler]
-Tb          531.80;      // K   [origin=predictive method=joback]
-HvapTb      47373.0;      // J/mol [origin=predictive method=joback]
+Tc          924.00;      // K   [origin=predictive method=Tb/0.65]
+Pc          47.530;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3104;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          600.60;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58960.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          332.00;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2397811  2099.7691  -104.676);
+    Trange        (332.0  620.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1436.2146 -1.0355667 0.00028862176);
+    Trange        (332.0  600.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2110944  0.00146515  0);
+    Trange        (332.0  600.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.709921;
+        B     2125.6643;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  332.0;
+        Tmax  600.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.049801;
+        D     0.00028035;
+        E     0;
+        Tmin  332.0;
+        Tmax  600.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.058736141;
+    B     0;
+    Tc    924.00;
+    n     0.741764;
+    Tmin  332.0;
+    Tmax  600.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-81.94 1.0296 -0.00083176 2.663e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-69.341385 1.1385372 -0.00091127481 2.9723745e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   226390.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     524.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=317730.0
 }
 groups
 {
@@ -38,9 +88,3 @@ groups
     joback ( { group dCH_ring; count 9; } { group dC_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-biphenylcarboxaldehyde" "p-phenylbenzaldehyde" "p-biphenylcarboxaldehyde" "4-biphenylaldehyde" "p-biphenylylaldehyde" "biphenyl-4-carboxaldehyde" "4-biphenylylcarboxaldehyde" "4-formylbiphenyl" "p-biphenylaldehyde" "(1,1'-biphenyl)-4-carboxaldehyde" "[1,1'-biphenyl]-4-carboxaldehyde" "biphenyl-4-carbaldehyde" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   226390.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     524.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=317730.0
-}

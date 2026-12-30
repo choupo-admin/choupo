@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: evodiamine  (C19H17N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        evodiamine;
+formula     C19H17N3O;
+reviewStatus interim;
+InChIKey    TXDUTHBFYKGSAH-SFHVURJKSA-N;
+MW          303.365;      // g/mol [origin=calculated method=formula-sum]
+Tm          548.20;      // K   [origin=measured]

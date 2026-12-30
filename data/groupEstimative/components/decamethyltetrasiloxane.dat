@@ -1,30 +1,61 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: decamethyltetrasiloxane  (C10H30O3Si4, CAS 141-62-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
-  WARNING: Joback fragmentation INCOMPLETE -- group atoms do not close the
-  formula C10H30O3Si4 (delta Si+4; Joback lacks these groups).  The `joback`
-  block AND every property estimate below are therefore UNRELIABLE for this
-  compound.  Identity and UNIFAC groups are still valid.
+  Component: decamethyltetrasiloxane  (C10H30O3Si4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        decamethyltetrasiloxane;
 formula     C10H30O3Si4;
+reviewStatus interim;
 CAS         141-62-8;
 InChIKey    YFCGDEUVHLPRCZ-UHFFFAOYSA-N;
-jobackIncomplete   true;   // group atoms do not close the formula
 MW          310.687;      // g/mol [origin=calculated method=formula-sum]
-Tc          684.72;      // K   [origin=predictive method=joback]
-Pc          13.626;      // bar [origin=predictive method=joback]
-omega       0.3281;      // -   [origin=predictive method=lee-kesler]
-Tb          501.26;      // K   [origin=predictive method=joback]
-HvapTb      46260.0;      // J/mol [origin=predictive method=joback]
+Tc          721.33;      // K   [origin=predictive method=Tb/0.65]
+Pc          43.358;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2861;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          468.86;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      43801.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          197.15;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: boiling point within 25 K for half of the compounds
+    coefficients  (4.3085838  1778.9618  -55.4258);
+    Trange        (200.0  488.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1252.7225 -1.5448508 0.00070436062);
+    Trange        (200.0  468.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.9745919  0.00121244  0);
+    Trange        (200.0  468.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.170834;
+        B     1344.6562;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  468.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.076640716;
+    B     0;
+    Tc    721.33;
+    n     2.36305;
+    Tmin  200.0;
+    Tmax  468.9;
 }
 idealGasHeatCapacity
 {
@@ -32,15 +63,15 @@ idealGasHeatCapacity
     coefficients  (233.57 -0.0604 0.001472 -9.254e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 10; } { group Si; count 1; } { group SiO; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 10; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "[dimethyl(trimethylsilyloxy)silyl]oxy-dimethyl-trimethylsilyloxy-silane" "tetrasiloxane, decamethyl-" "tetrasiloxane, 1,1,1,3,3,5,5,7,7,7-decamethyl-" "decamethyletrasiloxane" "decamethyl tetrasiloxane" "dc 200 fluid 1.5" "yfcgdeuvhlprcz-uhfffaoysa-" "kf 96l1.5" "sh 200-1.5cs" "1,1,1,3,3,5,5,7,7,7-decamethyltetrasiloxane" "tetrasiloxane,1,1,1,3,3,5,5,7,7,7-decamethyl-" "1,1,3,3-tetramethyl-1,3-bis(trimethylsiloxy)disiloxane" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -1092870.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1085.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-700720.0
 }
+groups
+{
+    unifac ( { group CH3; count 10; } { group Si; count 1; } { group SiO; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 10; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "[dimethyl(trimethylsilyloxy)silyl]oxy-dimethyl-trimethylsilyloxy-silane" "tetrasiloxane, decamethyl-" "tetrasiloxane, 1,1,1,3,3,5,5,7,7,7-decamethyl-" "decamethyletrasiloxane" "decamethyl tetrasiloxane" "dc 200 fluid 1.5" "yfcgdeuvhlprcz-uhfffaoysa-" "kf 96l1.5" "sh 200-1.5cs" "1,1,1,3,3,5,5,7,7,7-decamethyltetrasiloxane" "tetrasiloxane,1,1,1,3,3,5,5,7,7,7-decamethyl-" "1,1,3,3-tetramethyl-1,3-bis(trimethylsiloxy)disiloxane" );

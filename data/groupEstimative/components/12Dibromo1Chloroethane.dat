@@ -1,31 +1,67 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,2-dibromo-1-chloroethane  (C2H3Br2Cl, CAS 598-20-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: C2H3Br2Cl  (C2H3Br2Cl)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        12Dibromo1Chloroethane;
 formula     C2H3Br2Cl;
+reviewStatus interim;
 CAS         598-20-9;
 InChIKey    DVTKTUMRXCKEEG-UHFFFAOYSA-N;
 MW          222.304;      // g/mol [origin=calculated method=formula-sum]
-Tc          639.31;      // K   [origin=predictive method=joback]
-Pc          59.081;      // bar [origin=predictive method=joback]
-omega       0.3793;      // -   [origin=predictive method=lee-kesler]
-Tb          414.67;      // K   [origin=predictive method=joback]
-HvapTb      36913.0;      // J/mol [origin=predictive method=joback]
+Tc          672.29;      // K   [origin=predictive method=Tb/0.65]
+Pc          44.293;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2942;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          436.99;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      40931.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3547232  1689.3523  -48.545);
+    Trange        (200.0  457.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.6784629  0.00100583  0);
+    Trange        (200.0  437.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.94011;
+        B     1461.2778;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  437.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.089336202;
+    B     0;
+    Tc    672.29;
+    n     1.2372;
+    Tmin  200.0;
+    Tmax  437.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (28.661 0.2829 -0.0002514 8.93e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (31.343293 0.26906904 -0.00023875365 8.6531848e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -39009.0;      // J/mol ideal gas [network, indicative only]
+    s_298     365.997;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 47970.0; }
 }
 groups
 {
@@ -33,9 +69,3 @@ groups
     joback ( { group CH2; count 1; } { group CH; count 1; } { group Cl; count 1; } { group Br; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2-bis(bromanyl)-1-chloranyl-ethane" "ethane, 1,2-dibromo-1-chloro-" "1-chloro-1,2-dibromoethane" "ethane,1,2-dibromo-1-chloro- (6ci,7ci,8ci,9ci)" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -52970.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     359.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-19770.0
-}

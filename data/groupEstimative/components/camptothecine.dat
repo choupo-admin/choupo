@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: camptothecine  (C20H16N2O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        camptothecine;
+formula     C20H16N2O4;
+reviewStatus interim;
+InChIKey    VSJKWCGYPAHWDS-FQEVSTJZSA-N;
+MW          348.358;      // g/mol [origin=calculated method=formula-sum]

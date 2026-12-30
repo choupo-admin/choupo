@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,7-Dihydroxy-3-methoxy-9H-xanthen-9-one  (C14H10O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        17Dihydroxy3Methoxy9HXanthen9One;
+formula     C14H10O5;
+reviewStatus interim;
+InChIKey    XOXYHGOIRWABTC-UHFFFAOYSA-N;
+MW          258.229;      // g/mol [origin=calculated method=formula-sum]

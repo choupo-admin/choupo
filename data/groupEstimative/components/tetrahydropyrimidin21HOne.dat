@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetrahydropyrimidin-2(1H)-one  (C4H8N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tetrahydropyrimidin21HOne;
+formula     C4H8N2O;
+reviewStatus interim;
+InChIKey    NQPJDJVGBDHCAD-UHFFFAOYSA-N;
+MW          100.121;      // g/mol [origin=calculated method=formula-sum]
+Tc          979.44;      // K   [origin=predictive method=Tb/0.65]
+Pc          62.457;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3969;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          636.64;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68378.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          523.00;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3979911  2189.239  -138.209);
+    Trange        (523.0  656.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7780544  0.00171679  0);
+    Trange        (523.0  636.6);
+}
+surfaceTension   // network, screening only
+{
+    A     0.064231171;
+    B     0;
+    Tc    979.44;
+    n     0.926813;
+    Tmin  523.0;
+    Tmax  636.6;
+}

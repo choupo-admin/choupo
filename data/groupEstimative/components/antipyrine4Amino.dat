@@ -1,0 +1,33 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: antipyrine, 4-amino-  (C11H13N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        antipyrine4Amino;
+formula     C11H13N3O;
+reviewStatus interim;
+InChIKey    RLFWWDJHLFCNIJ-UHFFFAOYSA-N;
+MW          203.245;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5817459  0.00111635  0);
+    Trange        (390.0  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.086744106;
+    B     0;
+    Tc    1153.85;
+    n     2.2637;
+    Tmin  390.0;
+    Tmax  550.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   34175.5;      // J/mol ideal gas [network, indicative only]
+    s_298     518.828;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 88625.0; }
+}

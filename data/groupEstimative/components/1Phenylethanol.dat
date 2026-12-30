@@ -1,31 +1,87 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-phenylethanol  (C8H10O, CAS 98-85-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-phenylethanol  (C8H10O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Phenylethanol;
 formula     C8H10O;
+reviewStatus interim;
 CAS         98-85-1;
 InChIKey    WAPNOHKVXSQRPX-UHFFFAOYSA-N;
 MW          122.167;      // g/mol [origin=calculated method=formula-sum]
-Tc          703.01;      // K   [origin=predictive method=joback]
-Pc          41.356;      // bar [origin=predictive method=joback]
-omega       0.7205;      // -   [origin=predictive method=lee-kesler]
-Tb          501.06;      // K   [origin=predictive method=joback]
-HvapTb      51969.0;      // J/mol [origin=predictive method=joback]
+Tc          699.00;      // K   [origin=measured]
+Pc          45.699;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5142;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          476.90;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50720.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          289.92;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.5929746  1806.4801  -83.0981);
+    Trange        (289.9  496.9);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1333.3633 -1.2009251 0.00041594195);
+    Trange        (289.9  476.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.0557504  0.007368064  -7.6326e-06);
+    Trange        (289.9  476.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -17.386184;
+        B     3767.4974;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  289.9;
+        Tmax  476.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7606982;
+        D     -0.00048809;
+        E     0;
+        Tmin  289.9;
+        Tmax  476.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.050641539;
+    B     0;
+    Tc    699.00;
+    n     0.697209;
+    Tmin  289.9;
+    Tmax  476.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-34.68 0.72482 -0.0004762 1.188e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-33.409512 0.73976593 -0.00053624394 1.6046358e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -155401.0;      // J/mol ideal gas [network, indicative only]
+    s_298     384.435;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 62552.0; }
 }
 groups
 {
@@ -33,9 +89,3 @@ groups
     joback ( { group CH3; count 1; } { group CH; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methylphenyl carbinol" "alpha-methylbenzyl alcohol" "styrallyl alcohol" "1-phenethyl alcohol" "1-phenylethan-1-ol" "styralyl alcohol" "(1-hydroxyethyl)benzene" "alpha-phenylethanol" "methylphenylcarbinol" "phenylmethylcarbinol" "benzenemethanol, .alpha.-methyl-" "ethanol, 1-phenyl-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -129430.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     402.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-10370.0
-}

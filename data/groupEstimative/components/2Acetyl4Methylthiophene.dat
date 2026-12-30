@@ -1,31 +1,72 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-acetyl-4-methylthiophene  (C7H8OS, CAS 13679-73-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-acetyl-4-methylthiophene  (C7H8OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Acetyl4Methylthiophene;
 formula     C7H8OS;
+reviewStatus interim;
 CAS         13679-73-7;
 InChIKey    NFZNHUNPIJPRMP-UHFFFAOYSA-N;
-MW          140.2;      // g/mol [origin=calculated method=formula-sum]
-Tc          719.76;      // K   [origin=predictive method=joback]
-Pc          40.159;      // bar [origin=predictive method=joback]
-omega       0.4503;      // -   [origin=predictive method=lee-kesler]
-Tb          489.69;      // K   [origin=predictive method=joback]
-HvapTb      46208.0;      // J/mol [origin=predictive method=joback]
+MW          140.200;      // g/mol [origin=calculated method=formula-sum]
+Tc          748.77;      // K   [origin=predictive method=Tb/0.65]
+Pc          62.197;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4101;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          486.70;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49764.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7329998  2036.4925  -55.9076);
+    Trange        (320.0  506.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1464.5072 -1.296495 0.00043842608);
+    Trange        (320.0  486.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9843547  0.0015173  0);
+    Trange        (320.0  486.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.481808;
+        B     1620.2323;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  486.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.060491297;
+    B     0;
+    Tc    748.77;
+    n     0.914186;
+    Tmin  320.0;
+    Tmax  486.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (3.44 0.58245 -0.00038028 9.816e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-17.445713 0.69516846 -0.00049845146 1.4399158e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -81690.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     410.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=3920.0
 }
 groups
 {
@@ -33,9 +74,3 @@ groups
     joback ( { group CH3; count 2; } { group dCH_ring; count 2; } { group dC_ring; count 2; } { group CdO; count 1; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-(4-methylthiophen-2-yl)ethanone" "1-(4-methyl-2-thienyl)ethanone" "ethanone, 1-(4-methyl-2-thienyl)-" "1-(4-methyl-thiophen-2-yl)-ethanone" "ethanone,1-(4-methyl-2-thienyl)-" "1-(4-methyl-2-thienyl)ethan-1-one" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -81690.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     410.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=3920.0
-}

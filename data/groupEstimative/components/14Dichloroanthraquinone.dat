@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-Dichloroanthraquinone  (C14H6Cl2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        14Dichloroanthraquinone;
+formula     C14H6Cl2O2;
+reviewStatus interim;
+InChIKey    CAHGWVAXFJXDNI-UHFFFAOYSA-N;
+MW          277.100;      // g/mol [origin=calculated method=formula-sum]
+Tc          1110.96;      // K   [origin=predictive method=Tb/0.65]
+Pc          27.654;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1271;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          722.13;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60640.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.6692454  2209.5945  -118.994);
+    Trange        (470.0  742.1);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.1135762;
+        D     6.161e-05;
+        E     0;
+        Tmin  470.0;
+        Tmax  722.1;
+    }
+}

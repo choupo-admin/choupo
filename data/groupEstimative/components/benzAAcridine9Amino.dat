@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benz[a]acridine, 9-amino-  (C17H12N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzAAcridine9Amino;
+formula     C17H12N2;
+reviewStatus interim;
+InChIKey    AIVUUJTZMDEYNV-UHFFFAOYSA-N;
+MW          244.297;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6874702  0.00101216  0);
+    Trange        (200.0  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-99.803565 1.5400842 -0.001226155 3.9128991e-07);
+    Trange        (298.15  1000);
+}

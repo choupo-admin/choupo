@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-methyl-1H-pyrazole  (C4H6N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Methyl1HPyrazole;
+formula     C4H6N2;
+reviewStatus interim;
+InChIKey    UQFQONCQIQEYPJ-UHFFFAOYSA-N;
+MW          82.106;      // g/mol [origin=calculated method=formula-sum]
+Tc          622.69;      // K   [origin=predictive method=Tb/0.65]
+Pc          43.711;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2897;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          404.75;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      37774.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          229.20;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.3401023  1559.7952  -44.881);
+    Trange        (229.2  424.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1367.6276 -1.5611194 0.0006785771);
+    Trange        (229.2  404.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.5551576  0.00201206  0);
+    Trange        (229.2  404.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.654401;
+        B     1410.6711;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  229.2;
+        Tmax  404.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.073393382;
+    B     0;
+    Tc    622.69;
+    n     1.07889;
+    Tmin  229.2;
+    Tmax  404.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-18.059759 0.48893384 -0.00033083208 8.6174429e-08);
+    Trange        (298.15  1000);
+}

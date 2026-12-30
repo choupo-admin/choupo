@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 5-bromo-1,2-dihydro-1-methyl-2-methylamino-  (C6H10BrN3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine5Bromo12Dihydro1Methyl2Methylamino;
+formula     C6H10BrN3;
+reviewStatus interim;
+InChIKey    ILWCYZIFMFHILV-UHFFFAOYSA-N;
+MW          204.071;      // g/mol [origin=calculated method=formula-sum]
+Tc          832.77;      // K   [origin=predictive method=Tb/0.65]
+Pc          53.861;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3581;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          541.30;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53914.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.498939  2100.5514  -73.807);
+    Trange        (200.0  561.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.478552;
+        B     2126.2114;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  541.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.074905554;
+    B     0;
+    Tc    832.77;
+    n     1.1837;
+    Tmin  200.0;
+    Tmax  541.3;
+}

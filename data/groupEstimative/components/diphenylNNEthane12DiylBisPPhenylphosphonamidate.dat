@@ -1,0 +1,21 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diphenyl N,N'-(ethane-1,2-diyl)bis(P-phenylphosphonamidate)  (C26H26N2O6P2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diphenylNNEthane12DiylBisPPhenylphosphonamidate;
+formula     C26H26N2O6P2;
+reviewStatus interim;
+InChIKey    VAEJJWFNYGDFDQ-UHFFFAOYSA-N;
+MW          524.450;      // g/mol [origin=calculated method=formula-sum]
+Tm          412.36;      // K   [origin=measured]
+surfaceTension   // network, screening only
+{
+    A     0.12024908;
+    B     0;
+    Tc    1153.85;
+    n     3.63827;
+    Tmin  412.4;
+    Tmax  550.0;
+}

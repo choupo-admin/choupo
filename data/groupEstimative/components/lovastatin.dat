@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: lovastatin  (C24H36O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        lovastatin;
+formula     C24H36O5;
+reviewStatus interim;
+InChIKey    PCZOHLXUXFIOCF-BXMDZJJMSA-N;
+MW          404.547;      // g/mol [origin=calculated method=formula-sum]
+Tm          452.15;      // K   [origin=measured]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.7627298  -0.00031441  0);
+    Trange        (452.1  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-60.146657 2.3863015 -0.0015167195 3.7746743e-07);
+    Trange        (298.15  1000);
+}

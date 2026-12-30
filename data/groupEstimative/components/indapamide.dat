@@ -1,0 +1,18 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Indapamide  (C16H16ClN3O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        indapamide;
+formula     C16H16ClN3O3S;
+reviewStatus interim;
+InChIKey    NDDAHWYSQHTHNT-UHFFFAOYSA-N;
+MW          365.832;      // g/mol [origin=calculated method=formula-sum]
+Tm          407.55;      // K   [origin=measured]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  6.0849651  0.000998934  2.979e-07);
+    Trange        (407.5  550.0);
+}

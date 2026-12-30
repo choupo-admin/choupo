@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4-dichlorophenoxyacetic acid, 4-hydroxybutyl ester  (C12H14Cl2O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        24DichlorophenoxyaceticAcid4HydroxybutylEster;
+formula     C12H14Cl2O4;
+reviewStatus interim;
+InChIKey    CTJHMNLYFUNLIM-UHFFFAOYSA-N;
+MW          293.140;      // g/mol [origin=calculated method=formula-sum]
+Tc          1050.77;      // K   [origin=predictive method=Tb/0.65]
+Pc          62.006;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3964;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          683.00;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72765.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.431348  2403.9228  -139.82);
+    Trange        (200.0  703.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1649.8257 -1.4281559 0.00046409346);
+    Trange        (200.0  683.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8954288  0.00124381  0);
+    Trange        (200.0  683.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (10.795204 1.1798219 -0.00077949743 1.9959963e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -677635.5;      // J/mol ideal gas [network, indicative only]
+    s_298     709.847;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 118000.0; }
+}

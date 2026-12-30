@@ -1,25 +1,67 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,3,5-heptatriene  (C7H10, CAS 2196-23-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,3,5-Heptatriene  (C7H10)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        135Heptatriene;
 formula     C7H10;
+reviewStatus interim;
 CAS         2196-23-8;
 InChIKey    USKZHEQYENVSMH-UHFFFAOYSA-N;
 MW          94.157;      // g/mol [origin=calculated method=formula-sum]
-Tc          550.44;      // K   [origin=predictive method=joback]
-Pc          32.878;      // bar [origin=predictive method=joback]
-omega       0.2645;      // -   [origin=predictive method=lee-kesler]
-Tb          364.76;      // K   [origin=predictive method=joback]
-HvapTb      30422.0;      // J/mol [origin=predictive method=joback]
+Tc          588.05;      // K   [origin=predictive method=Tb/0.65]
+Pc          39.863;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2525;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          382.23;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35550.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0915747  1313.4676  -60.765);
+    Trange        (200.0  402.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1166.1293 -1.5459421 0.0007695893);
+    Trange        (200.0  382.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7766545  0.00156844  0);
+    Trange        (200.0  382.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.09057;
+        B     943.58716;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  382.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.083604584;
+    B     0;
+    Tc    588.05;
+    n     1.69049;
+    Tmin  200.0;
+    Tmax  382.2;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   145512.5;      // J/mol ideal gas [network, indicative only]
+    s_298     386.074;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 40644.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group CH3; count 1; } { group dCH2; count 1; } { group dCH; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "hepta-1,3,5-triene" "1,3,5-heptatriene, (z,e)-" "1,3,5-heptatriene, (z,z)-" "1,3,5-heptatriene,(3e,5e)-" "1,3,5-heptatriene,(3z,5e)-" "1,3,5-heptatriene,(e,z)- (8ci); trans,cis-1,3,5-heptatriene" "1,3,5-heptatriene,(e,e)- (8ci);all-trans-1,3,5-heptatriene;trans,trans-1,3,5-heptatriene;" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   172060.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     410.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=256340.0
-}

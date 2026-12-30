@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bicyclo[2.2.1]heptane-1-carboxylic acid, 4-bromo-  (C8H11BrO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        bicyclo221Heptane1CarboxylicAcid4Bromo;
+formula     C8H11BrO2;
+reviewStatus interim;
+InChIKey    DKZHMCMRZOJEHS-UHFFFAOYSA-N;
+MW          219.078;      // g/mol [origin=calculated method=formula-sum]
+Tc          903.62;      // K   [origin=predictive method=Tb/0.65]
+Pc          58.430;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3820;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          587.35;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60493.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4965217  2201.8285  -97.0549);
+    Trange        (200.0  607.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1805.9363 -1.1362657 0.00029196428);
+    Trange        (200.0  587.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0438448  0.00183494  0);
+    Trange        (200.0  587.4);
+}
+surfaceTension   // network, screening only
+{
+    A     0.061962351;
+    B     0;
+    Tc    903.62;
+    n     1.02314;
+    Tmin  200.0;
+    Tmax  587.4;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -429339.5;      // J/mol ideal gas [network, indicative only]
+    s_298     454.435;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 85008.0; }
+}

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentaerythritol tetrakis(heptafluorobutanoate)  (C21H8F28O8)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pentaerythritolTetrakisHeptafluorobutanoate;
+formula     C21H8F28O8;
+reviewStatus interim;
+InChIKey    OMEHZXJXFQRYTF-UHFFFAOYSA-N;
+MW          920.231;      // g/mol [origin=calculated method=formula-sum]
+Tc          966.77;      // K   [origin=predictive method=Tb/0.65]
+Pc          82.295;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4815;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          628.40;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      73992.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5163173  2078.7395  -167.542);
+    Trange        (200.0  648.4);
+}

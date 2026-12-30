@@ -1,0 +1,74 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: butane  (C4H10)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        butane;
+formula     C4H10;
+reviewStatus interim;
+InChIKey    IJDNQMDRQITEOD-UHFFFAOYSA-N;
+MW          58.124;      // g/mol [origin=calculated method=formula-sum]
+Tc          425.13;      // K   [origin=measured]
+Pc          37.566;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1874;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          272.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      24168.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          134.85;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (3.9937081  937.00583  -37.7641);
+    Trange        (200.0  292.7);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (766.81813 0.0020796271 -0.0022038988);
+    Trange        (200.0  272.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.2726606  0.00214354  0);
+    Trange        (200.0  272.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -11.47705;
+        B     816.19891;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  272.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.2416874;
+        D     -0.00336368;
+        E     0;
+        Tmin  200.0;
+        Tmax  272.7;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (-19.891972 0.4817062 -0.00030880761 8.3469225e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    dHf_298   -125650.0;      // J/mol ideal gas [measured]
+    s_298     309.910;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 21710.0; }
+}

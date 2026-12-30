@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Thiazolidinecarboxylic acid, 2-(4-hydroxyphenyl)-  (C10H11NO3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4ThiazolidinecarboxylicAcid24Hydroxyphenyl;
+formula     C10H11NO3S;
+reviewStatus interim;
+InChIKey    TWPYJYQNZHPNGQ-UHFFFAOYSA-N;
+MW          225.262;      // g/mol [origin=calculated method=formula-sum]
+Tc          1102.62;      // K   [origin=predictive method=Tb/0.65]
+Pc          62.605;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3956;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          716.70;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      77547.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.357726  2401.8408  -164.813);
+    Trange        (200.0  736.7);
+}

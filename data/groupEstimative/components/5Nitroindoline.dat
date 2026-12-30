@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-nitroindoline  (C8H8N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        5Nitroindoline;
+formula     C8H8N2O2;
+reviewStatus interim;
+InChIKey    WJQWYAJTPPYORB-UHFFFAOYSA-N;
+MW          164.164;      // g/mol [origin=calculated method=formula-sum]
+Tc          923.82;      // K   [origin=predictive method=Tb/0.65]
+Pc          32.534;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1915;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          600.48;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51047.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: boiling point within 25 K for half of the compounds
+    coefficients  (4.0789315  2243.6096  -49.6611);
+    Trange        (200.0  620.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1564.202 -1.0907829 0.00030423015);
+    Trange        (200.0  600.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9268424  0.00176701  0);
+    Trange        (200.0  600.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.519032;
+        B     1549.7792;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  600.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7123156;
+        D     -0.00065317;
+        E     0;
+        Tmin  200.0;
+        Tmax  600.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.067491532;
+    B     0;
+    Tc    923.82;
+    n     0.871066;
+    Tmin  200.0;
+    Tmax  600.5;
+}

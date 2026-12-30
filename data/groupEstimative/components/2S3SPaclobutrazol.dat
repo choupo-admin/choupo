@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2S,3S-Paclobutrazol  (C15H20ClN3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2S3SPaclobutrazol;
+formula     C15H20ClN3O;
+reviewStatus interim;
+InChIKey    RMOGWMIKYWRTKW-UONOGXRCSA-N;
+MW          293.795;      // g/mol [origin=calculated method=formula-sum]
+Tm          436.48;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1542.2796 -1.4900611 0.00051581453);
+    Trange        (436.5  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.1446996  0.00068997  0);
+    Trange        (436.5  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-44.651132 1.5637276 -0.0010345402 2.6470237e-07);
+    Trange        (298.15  1000);
+}

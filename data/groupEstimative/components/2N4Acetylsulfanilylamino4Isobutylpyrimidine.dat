@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(N4-Acetylsulfanilylamino)-4-isobutylpyrimidine  (C16H20N4O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2N4Acetylsulfanilylamino4Isobutylpyrimidine;
+formula     C16H20N4O3S;
+reviewStatus interim;
+InChIKey    STLQLFQOHHOIMI-UHFFFAOYSA-N;
+MW          348.421;      // g/mol [origin=calculated method=formula-sum]

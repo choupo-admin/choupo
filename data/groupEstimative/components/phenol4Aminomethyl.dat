@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenol, 4-aminomethyl-  (C7H9NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phenol4Aminomethyl;
+formula     C7H9NO;
+reviewStatus interim;
+InChIKey    RQJDUEKERVZLLU-UHFFFAOYSA-N;
+MW          123.155;      // g/mol [origin=calculated method=formula-sum]
+Tc          845.15;      // K   [origin=predictive method=Tb/0.65]
+Pc          94.370;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5426;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          549.35;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63801.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9633735  2225.7109  -100.406);
+    Trange        (200.0  569.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1562.3974 -1.5537196 0.00058379516);
+    Trange        (200.0  549.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9909126  0.00178999  0);
+    Trange        (200.0  549.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.482735;
+        B     3817.7131;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  549.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.070281712;
+    B     0;
+    Tc    845.15;
+    n     0.865299;
+    Tmin  200.0;
+    Tmax  549.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-25.93524 0.72238322 -0.00050280262 1.3985015e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -76356.0;      // J/mol ideal gas [network, indicative only]
+    s_298     386.256;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 82813.0; }
+}

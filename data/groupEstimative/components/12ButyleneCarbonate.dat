@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-butylene carbonate  (C5H8O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        12ButyleneCarbonate;
+formula     C5H8O3;
+reviewStatus interim;
+InChIKey    ZZXUZKXVROWEIF-UHFFFAOYSA-N;
+MW          116.116;      // g/mol [origin=calculated method=formula-sum]
+Tc          805.16;      // K   [origin=predictive method=Tb/0.65]
+Pc          58.731;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3887;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          523.36;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53076.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          220.34;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.6228823  2106.1794  -67.1942);
+    Trange        (220.3  543.4);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1328.5221 -0.67589945 0.0001463714);
+    Trange        (220.3  523.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.8377817  0.001694026  -7.119e-07);
+    Trange        (220.3  523.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.938607;
+        B     1825.7074;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  220.3;
+        Tmax  523.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.067595299;
+    B     0;
+    Tc    805.16;
+    n     1.10424;
+    Tmin  220.3;
+    Tmax  523.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (7.6664222 0.45316453 -0.0002700095 5.8808714e-08);
+    Trange        (298.15  1000);
+}

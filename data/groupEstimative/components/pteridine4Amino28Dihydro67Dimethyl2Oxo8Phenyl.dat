@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 4-amino-2,8-dihydro-6,7-dimethyl-2-oxo-8-phenyl-  (C14H13N5O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine4Amino28Dihydro67Dimethyl2Oxo8Phenyl;
+formula     C14H13N5O;
+reviewStatus interim;
+InChIKey    BAIOOYDQZXNHEP-UHFFFAOYSA-N;
+MW          267.292;      // g/mol [origin=calculated method=formula-sum]

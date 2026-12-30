@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Phenyl benzenesulfonate  (C12H10O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phenylBenzenesulfonate;
+formula     C12H10O3S;
+reviewStatus interim;
+InChIKey    CGEXUOTXYSGBLV-UHFFFAOYSA-N;
+MW          234.269;      // g/mol [origin=calculated method=formula-sum]
+Tc          969.48;      // K   [origin=predictive method=Tb/0.65]
+Pc          38.733;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2420;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          630.16;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58291.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0444798  2127.4017  -103.417);
+    Trange        (310.0  650.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1669.2844 -1.4475534 0.00046560826);
+    Trange        (310.0  630.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3816783  0.00155602  0);
+    Trange        (310.0  630.2);
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.067811335;
+    B     0;
+    Tc    969.48;
+    n     1.16786;
+    Tmin  310.0;
+    Tmax  630.2;
+}

@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dibutyl tartrate  (C12H22O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dibutylTartrate;
+formula     C12H22O6;
+reviewStatus interim;
+InChIKey    PCYQQSKDZQTOQG-UHFFFAOYSA-N;
+MW          262.302;      // g/mol [origin=calculated method=formula-sum]
+Tc          924.63;      // K   [origin=predictive method=Tb/0.65]
+Pc          74.330;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4606;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          601.01;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66299.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6838325  2282.6565  -113.063);
+    Trange        (300.0  621.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1409.2729 -1.193364 0.00038035454);
+    Trange        (300.0  601.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8270968  0.00148377  0);
+    Trange        (300.0  601.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5742096;
+        D     -0.00075307;
+        E     0;
+        Tmin  300.0;
+        Tmax  601.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.056493612;
+    B     0;
+    Tc    924.63;
+    n     1.30214;
+    Tmin  300.0;
+    Tmax  601.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (17.550358 1.262439 -0.00068335055 1.2107082e-07);
+    Trange        (298.15  1000);
+}

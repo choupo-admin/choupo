@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 4-amino-5-benzylamino-6-hydroxy-  (C11H12N4O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine4Amino5Benzylamino6Hydroxy;
+formula     C11H12N4O;
+reviewStatus interim;
+InChIKey    VPHQCTNUQYBEDN-UHFFFAOYSA-N;
+MW          216.244;      // g/mol [origin=calculated method=formula-sum]

@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hexamethylolmelamine  (C9H18N6O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        hexamethylolmelamine;
+formula     C9H18N6O6;
+reviewStatus interim;
+InChIKey    YGCOKJWKWLYHTG-UHFFFAOYSA-N;
+MW          306.279;      // g/mol [origin=calculated method=formula-sum]
+Tm          418.15;      // K   [origin=measured]

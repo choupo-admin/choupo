@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Naphthalene, 1-(N-n-propyl)amidinomethyl-  (C15H18N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        naphthalene1NNPropylAmidinomethyl;
+formula     C15H18N2;
+reviewStatus interim;
+InChIKey    DZXPANOYWPGPTA-UHFFFAOYSA-N;
+MW          226.323;      // g/mol [origin=calculated method=formula-sum]
+Tc          1126.34;      // K   [origin=predictive method=Tb/0.65]
+Pc          35.025;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2047;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          732.12;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66605.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8651713  2294.8549  -137.512);
+    Trange        (200.0  752.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1456.3729 -1.2878998 0.00042021403);
+    Trange        (200.0  732.1);
+}

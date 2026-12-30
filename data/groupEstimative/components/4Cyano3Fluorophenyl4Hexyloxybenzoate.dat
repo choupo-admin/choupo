@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-cyano-3-fluorophenyl 4-hexyloxybenzoate  (C20H20FNO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Cyano3Fluorophenyl4Hexyloxybenzoate;
+formula     C20H20FNO3;
+reviewStatus interim;
+InChIKey    VVXCQCWZPDIQSE-UHFFFAOYSA-N;
+MW          341.382;      // g/mol [origin=calculated method=formula-sum]
+Tm          332.70;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1464.1456 -1.1853279 0.00036643629);
+    Trange        (332.7  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.062042  0.00111079  0);
+    Trange        (332.7  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.074746257;
+    B     0;
+    Tc    1153.85;
+    n     2.17331;
+    Tmin  332.7;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-79.372769 2.0494999 -0.0014864008 4.3083398e-07);
+    Trange        (298.15  1000);
+}

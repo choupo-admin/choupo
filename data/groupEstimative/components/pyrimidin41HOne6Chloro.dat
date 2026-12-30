@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidin-4(1H)-one, 6-chloro-  (C4H3ClN2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidin41HOne6Chloro;
+formula     C4H3ClN2O;
+reviewStatus interim;
+InChIKey    AXFABVAPHSWFMD-UHFFFAOYSA-N;
+MW          130.531;      // g/mol [origin=calculated method=formula-sum]
+Tc          790.56;      // K   [origin=predictive method=Tb/0.65]
+Pc          48.464;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3233;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          513.87;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49597.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4115237  1978.5186  -64.7951);
+    Trange        (200.0  533.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7933503  0.00144326  0);
+    Trange        (200.0  513.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.443197;
+        B     2224.7732;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  513.9;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (7.0677722 0.38539104 -0.00027693597 7.2242094e-08);
+    Trange        (298.15  1000);
+}

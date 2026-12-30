@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethene  (C2H4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethene;
+formula     C2H4;
+reviewStatus interim;
+InChIKey    VGGSQFUCUMXWEO-UHFFFAOYSA-N;
+MW          28.054;      // g/mol [origin=calculated method=formula-sum]
+Tc          282.69;      // K   [origin=measured]
+Pc          48.170;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2554;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          180.05;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      16192.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          103.75;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4925279  771.6043  -8.07867);
+    Trange        (200.0  230.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (-14.305414 0.24294524 -0.00018646931 6.2149558e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    dHf_298   52300.0;      // J/mol ideal gas [measured]
+    s_298     219.380;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 9002.0; }
+}

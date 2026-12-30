@@ -1,31 +1,74 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: (s)-(+)-mandelic acid  (C8H8O3, CAS 17199-29-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: (S)-2-hydroxy-2-phenylacetic acid  (C8H8O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        sMandelicAcid;
 formula     C8H8O3;
+reviewStatus interim;
 CAS         17199-29-0;
 InChIKey    IWYDHOAUDWTVEP-ZETCQYMHSA-N;
 MW          152.149;      // g/mol [origin=calculated method=formula-sum]
-Tc          861.58;      // K   [origin=predictive method=joback]
-Pc          46.530;      // bar [origin=predictive method=joback]
-omega       1.1896;      // -   [origin=predictive method=lee-kesler]
-Tb          646.57;      // K   [origin=predictive method=joback]
-HvapTb      69133.0;      // J/mol [origin=predictive method=joback]
+Tc          866.21;      // K   [origin=predictive method=Tb/0.65]
+Pc          89.509;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5220;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          563.04;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65148.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          407.70;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.846894  2183.3279  -112.046);
+    Trange        (407.7  583.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1621.1308 -1.3624057 0.0004251457);
+    Trange        (407.7  563.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0367878  0.00171921  0);
+    Trange        (407.7  563.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.7289062;
+        D     -0.00034579;
+        E     0;
+        Tmin  407.7;
+        Tmax  563.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.054046738;
+    B     0;
+    Tc    866.21;
+    n     0.649255;
+    Tmin  407.7;
+    Tmax  563.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-30.08 0.7756 -0.0005488 1.468e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-11.371322 0.68893495 -0.00048728181 1.3664252e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -496798.0;      // J/mol ideal gas [network, indicative only]
+    s_298     453.607;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 94952.0; }
 }
 groups
 {
@@ -33,9 +76,3 @@ groups
     joback ( { group CH; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group OH; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2s)-2-oxidanyl-2-phenyl-ethanoic acid" "(s)-mandelic acid" "l-mandelic acid" "l-(+)-mandelic acid" "(s)-2-hydroxy-2-phenylacetic acid" "(s)-hydroxy-phenyl-acetic acid" "(2s)-2-hydroxy-2-phenylacetic acid" "dl-mandelate" "dl-amygdalic acid" "(s)-alpha-hydroxyphenylacetic acid" "smn" "2-hydroxy-2-phenylethanoic acid" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -479700.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     455.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-354280.0
-}

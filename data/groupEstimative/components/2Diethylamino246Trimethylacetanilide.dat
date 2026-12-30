@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Diethylamino-2',4',6'-trimethylacetanilide  (C15H24N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Diethylamino246Trimethylacetanilide;
+formula     C15H24N2O;
+reviewStatus interim;
+InChIKey    GOZBHBFUQHMKQB-UHFFFAOYSA-N;
+MW          248.370;      // g/mol [origin=calculated method=formula-sum]
+Tc          907.79;      // K   [origin=predictive method=Tb/0.65]
+Pc          54.681;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3599;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          590.07;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59686.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4338139  2189.8345  -95.5345);
+    Trange        (320.0  610.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1304.191 -1.1207138 0.00036064779);
+    Trange        (320.0  590.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7539897  0.00131623  0);
+    Trange        (320.0  590.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.635962;
+        B     3531.8311;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  590.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6913856;
+        D     -0.00070472;
+        E     0;
+        Tmin  320.0;
+        Tmax  590.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.051137819;
+    B     0;
+    Tc    907.79;
+    n     1.29687;
+    Tmin  320.0;
+    Tmax  590.1;
+}

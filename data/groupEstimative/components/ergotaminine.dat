@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ergotaminine  (C33H35N5O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ergotaminine;
+formula     C33H35N5O5;
+reviewStatus interim;
+InChIKey    XCGSFFUVFURLIX-LVFNCUNGSA-N;
+MW          581.673;      // g/mol [origin=calculated method=formula-sum]

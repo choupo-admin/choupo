@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-(methylthio)aniline  (C7H9NS, CAS 104-96-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: aniline, 4-methylthio-  (C7H9NS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4MethylthioAniline;
 formula     C7H9NS;
+reviewStatus interim;
 CAS         104-96-1;
 InChIKey    YKFROQCFVXOUPW-UHFFFAOYSA-N;
 MW          139.216;      // g/mol [origin=calculated method=formula-sum]
-Tc          784.22;      // K   [origin=predictive method=joback]
-Pc          44.444;      // bar [origin=predictive method=joback]
-omega       0.4822;      // -   [origin=predictive method=lee-kesler]
-Tb          532.73;      // K   [origin=predictive method=joback]
-HvapTb      51572.0;      // J/mol [origin=predictive method=joback]
+Tc          831.04;      // K   [origin=predictive method=Tb/0.65]
+Pc          55.802;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3708;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          540.18;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54162.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5551792  2134.7656  -70.9441);
+    Trange        (200.0  560.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1530.0454 -1.4346152 0.00051595689);
+    Trange        (200.0  540.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0428676  0.00157949  0);
+    Trange        (200.0  540.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.034515;
+        B     2443.7156;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  540.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.691651;
+        D     -0.0003532;
+        E     0;
+        Tmin  200.0;
+        Tmax  540.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.06997494;
+    B     0;
+    Tc    831.04;
+    n     0.940965;
+    Tmin  200.0;
+    Tmax  540.2;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   101406.0;      // J/mol ideal gas [network, indicative only]
+    s_298     381.935;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 72852.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group NH2; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-methylsulfanylaniline" "4-(methylmercapto)aniline" "4-aminothioanisole" "p-thioanisidine" "p-(methylthio)aniline" "p-aminothioanisole" "benzenamine, 4-(methylthio)-" "p-thiomethoxyaniline" "thioanisidine" "4-(methylthio)benzenamine" "aniline, p-(methylthio)-" "p-aminophenyl methyl sulfide" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   112910.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     429.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=210410.0
-}

@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methylphosphonic acid, trifluoro-  (CH2F3O3P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methylphosphonicAcidTrifluoro;
+formula     CH2F3O3P;
+reviewStatus interim;
+InChIKey    XJAAVVLEUZQVNJ-UHFFFAOYSA-N;
+MW          149.992;      // g/mol [origin=calculated method=formula-sum]
+Tc          795.69;      // K   [origin=predictive method=Tb/0.65]
+Pc          81.099;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4875;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          517.20;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58702.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7193812  1938.3398  -105.985);
+    Trange        (200.0  537.2);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (51.155749 0.123392 -4.4330306e-05 -9.6465445e-09);
+    Trange        (298.15  1000);
+}

@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: diisobutylamine  (C8H19N, CAS 110-96-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-methyl-N-(2-methylpropyl)-1-propanamine  (C8H19N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        diisobutylamine;
 formula     C8H19N;
+reviewStatus interim;
 CAS         110-96-3;
 InChIKey    NJBCRXCAPCODGX-UHFFFAOYSA-N;
 MW          129.247;      // g/mol [origin=calculated method=formula-sum]
-Tc          607.90;      // K   [origin=predictive method=joback]
-Pc          26.111;      // bar [origin=predictive method=joback]
-omega       0.4884;      // -   [origin=predictive method=lee-kesler]
-Tb          431.93;      // K   [origin=predictive method=joback]
-HvapTb      39062.0;      // J/mol [origin=predictive method=joback]
+Tc          584.40;      // K   [origin=measured]
+Pc          23.610;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3534;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          407.91;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      38012.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9041388  1273.5758  -81.2178);
+    Trange        (200.0  427.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1096.7584 -1.2996223 0.00058673263);
+    Trange        (200.0  407.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.206322  0.0016853  0);
+    Trange        (200.0  407.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.518039;
+        B     1297.5795;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  407.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6216542;
+        D     -0.00168249;
+        E     0;
+        Tmin  200.0;
+        Tmax  407.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.055266763;
+    B     0;
+    Tc    584.40;
+    n     1.23066;
+    Tmin  200.0;
+    Tmax  407.9;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -179200.0;      // J/mol ideal gas [measured]
+    s_298     485.437;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 41200.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 2; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-methyl-n-(2-methylpropyl)propan-1-amine" "1-propanamine, 2-methyl-n-(2-methylpropyl)-" "amine, diisobutyl-" "bis(beta-methylpropyl)amine" "n-isobutyl-2-methylpropan-1-amine" "n,n-bis(2-methylpropyl)amine" "bis(2-methylpropyl)amine" "2-methyl-n-(2-methylpropyl)-1-propanamine" "di-iso-butylamine" "diisobutylamine(6ci,8ci);di-iso-butylamine;n,n-bis(2-methylpropyl)amine;" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -165540.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     489.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=100990.0
-}

@@ -1,31 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-chlorophenoxyacetic acid  (C8H7ClO3, CAS 122-88-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: acetic acid, 2-(4-chlorophenoxy)-  (C8H7ClO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4ChlorophenoxyaceticAcid;
 formula     C8H7ClO3;
+reviewStatus interim;
 CAS         122-88-3;
 InChIKey    SODPIMGUZLOIPE-UHFFFAOYSA-N;
 MW          186.591;      // g/mol [origin=calculated method=formula-sum]
-Tc          849.65;      // K   [origin=predictive method=joback]
-Pc          37.408;      // bar [origin=predictive method=joback]
-omega       0.8292;      // -   [origin=predictive method=lee-kesler]
-Tb          619.66;      // K   [origin=predictive method=joback]
-HvapTb      60299.0;      // J/mol [origin=predictive method=joback]
+Tc          907.74;      // K   [origin=predictive method=Tb/0.65]
+Pc          82.752;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4969;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          590.03;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66758.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          429.60;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7960246  2290.9606  -111.781);
+    Trange        (429.6  610.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1731.61 -1.5466573 0.00050024084);
+    Trange        (429.6  590.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.170501  0.00172719  0);
+    Trange        (429.6  590.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.396467;
+        B     2984.1426;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  429.6;
+        Tmax  590.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.059539755;
+    B     0;
+    Tc    907.74;
+    n     0.941259;
+    Tmin  429.6;
+    Tmax  590.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (19.001 0.6198 -0.00035756 6.68e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (1.4622509 0.72767025 -0.00052659384 1.5045488e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -481620.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     452.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-341580.0
 }
 groups
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group CH2; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group Cl; count 1; } { group O; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(4-chloranylphenoxy)ethanoic acid" "4-cpa" "(4-chlorophenoxy)acetic acid" "tomatotone" "sure-set" "tomato fix" "p-chlorophenoxyacetic acid" "acetic acid, (p-chlorophenoxy)-" "acetic acid, (4-chlorophenoxy)-" "tomato hold" "4-chlorophenoxyacetate" "(p-chlorophenoxy)acetic acid" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -481620.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     452.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-341580.0
-}

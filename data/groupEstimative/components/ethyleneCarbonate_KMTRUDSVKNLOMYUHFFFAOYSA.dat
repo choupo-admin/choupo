@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethylene carbonate  (C3H4O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethyleneCarbonate_KMTRUDSVKNLOMYUHFFFAOYSA;
+formula     C3H4O3;
+reviewStatus interim;
+InChIKey    KMTRUDSVKNLOMY-UHFFFAOYSA-N;
+MW          88.062;      // g/mol [origin=calculated method=formula-sum]
+Tc          786.00;      // K   [origin=measured]
+Pc          49.316;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3991;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          519.51;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51769.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          309.55;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.5895293  2097.0554  -62.0149);
+    Trange        (309.5  539.5);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1819.6966 -1.7793411 0.00064662001);
+    Trange        (309.5  519.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  3.9615753  0.004106506  -3.3314e-06);
+    Trange        (309.5  519.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -11.028077;
+        B     1476.3036;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  309.5;
+        Tmax  519.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.3570778;
+        D     -0.00100671;
+        E     0;
+        Tmin  309.5;
+        Tmax  519.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.068116439;
+    B     0;
+    Tc    786.00;
+    n     0.724115;
+    Tmin  309.5;
+    Tmax  519.5;
+}

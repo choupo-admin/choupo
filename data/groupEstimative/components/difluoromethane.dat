@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: difluoromethane  (CH2F2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        difluoromethane;
+formula     CH2F2;
+reviewStatus interim;
+InChIKey    RWRIWBAIICGTTQ-UHFFFAOYSA-N;
+MW          52.023;      // g/mol [origin=calculated method=formula-sum]
+Tc          351.26;      // K   [origin=measured]
+Pc          54.590;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2116;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          218.58;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      19759.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          136.40;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3782828  885.02626  -16.1714);
+    Trange        (200.0  238.6);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (2116.4346 -4.9941291 0.0041594345);
+    Trange        (200.0  230.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.0073566  0.0015449  0);
+    Trange        (200.0  230.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.305387;
+        B     718.3241;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  230.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (-8.0862697 0.2286334 -0.0002183188 8.3623751e-08);
+    Trange        (298.15  1000);
+}

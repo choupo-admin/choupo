@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Di-tert-pentyl peroxide  (C10H22O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diTertPentylPeroxide;
+formula     C10H22O2;
+reviewStatus interim;
+InChIKey    JJRDRFZYKKFYMO-UHFFFAOYSA-N;
+MW          174.284;      // g/mol [origin=calculated method=formula-sum]
+Tc          662.68;      // K   [origin=predictive method=Tb/0.65]
+Pc          37.529;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2339;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          430.74;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      39104.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0731506  1502.7806  -61.274);
+    Trange        (220.0  450.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1128.166 -1.1215273 0.00043419524);
+    Trange        (220.0  430.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4337631  0.00132524  0);
+    Trange        (220.0  430.7);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-21.729265 1.1249808 -0.00065383619 1.4511208e-07);
+    Trange        (298.15  1000);
+}

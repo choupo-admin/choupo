@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-phenylindeno[2,1-b]pyran  (C18H12O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Phenylindeno21BPyran;
+formula     C18H12O;
+reviewStatus interim;
+InChIKey    UTGHTKDYFKLHGL-UHFFFAOYSA-N;
+MW          244.293;      // g/mol [origin=calculated method=formula-sum]
+Tc          1132.22;      // K   [origin=predictive method=Tb/0.65]
+Pc          23.020;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0653;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          735.94;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58187.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.4832692  2155.0574  -116.239);
+    Trange        (200.0  755.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.627103  0.0010207  0);
+    Trange        (200.0  735.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.942347;
+        B     2952.8823;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  735.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.063241379;
+    B     0;
+    Tc    1132.22;
+    n     1.25848;
+    Tmin  200.0;
+    Tmax  735.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-104.46434 1.5876377 -0.0012975016 4.2984788e-07);
+    Trange        (298.15  1000);
+}

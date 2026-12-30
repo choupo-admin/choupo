@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(Diphenylmethyl)-4-propylpiperazine  (C20H26N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Diphenylmethyl4Propylpiperazine;
+formula     C20H26N2;
+reviewStatus interim;
+InChIKey    XSKWLXBVZNJSSP-UHFFFAOYSA-N;
+MW          294.442;      // g/mol [origin=calculated method=formula-sum]
+Tc          1066.23;      // K   [origin=predictive method=Tb/0.65]
+Pc          33.771;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1944;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          693.05;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61920.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8708506  2218.5976  -119.049);
+    Trange        (200.0  713.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.9132418  0.0010143  0);
+    Trange        (200.0  693.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.692663;
+        B     3725.0562;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  693.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.061044432;
+    B     0;
+    Tc    1066.23;
+    n     1.68264;
+    Tmin  200.0;
+    Tmax  693.1;
+}

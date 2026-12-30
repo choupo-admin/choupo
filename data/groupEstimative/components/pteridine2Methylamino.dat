@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 2-methylamino-  (C7H7N5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine2Methylamino;
+formula     C7H7N5;
+reviewStatus interim;
+InChIKey    FCJSISFRKUULPL-UHFFFAOYSA-N;
+MW          161.168;      // g/mol [origin=calculated method=formula-sum]
+Tc          1147.92;      // K   [origin=predictive method=Tb/0.65]
+Pc          17.721;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.0219;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          746.15;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53522.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.2420147  2085.7154  -101.67);
+    Trange        (200.0  766.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3427026  0.00132932  0);
+    Trange        (200.0  746.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.6891;
+        B     4247.0674;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  746.1;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-19.833037 0.66343064 -0.00044066262 1.0184281e-07);
+    Trange        (298.15  1000);
+}

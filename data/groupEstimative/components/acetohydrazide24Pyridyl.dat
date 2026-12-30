@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetohydrazide, 2-(4-pyridyl)-  (C7H9N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        acetohydrazide24Pyridyl;
+formula     C7H9N3O;
+reviewStatus interim;
+InChIKey    BUCTVILECOJXIB-UHFFFAOYSA-N;
+MW          151.169;      // g/mol [origin=calculated method=formula-sum]
+Tc          1107.73;      // K   [origin=predictive method=Tb/0.65]
+Pc          23.107;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0663;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          720.02;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57079.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.4796372  2098.4855  -115.955);
+    Trange        (200.0  740.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1800.8189 -2.1954385 0.00091481306);
+    Trange        (200.0  720.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3807069  0.00120986  0);
+    Trange        (200.0  720.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.68013;
+        B     5191.6206;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  720.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-15.510245 0.71086514 -0.00045837863 1.0721755e-07);
+    Trange        (298.15  1000);
+}

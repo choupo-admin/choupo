@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: stigmastenyl maleate  (C33H52O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        stigmastenylMaleate;
+formula     C33H52O4;
+reviewStatus interim;
+InChIKey    LFBTZAVLRCUNGN-DDKZRUJJSA-N;
+MW          512.775;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.9944299  -0.00041525  0);
+    Trange        (460.0  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.065170673;
+    B     0;
+    Tc    1153.85;
+    n     2.75579;
+    Tmin  460.0;
+    Tmax  550.0;
+}

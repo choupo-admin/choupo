@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (S)-4'-(2-methylbutyl)-[1,1'-biphenyl]-4-carbonitrile  (C18H19N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        s42Methylbutyl11Biphenyl4Carbonitrile;
+formula     C18H19N;
+reviewStatus interim;
+InChIKey    DNJQGRFZQMOYGM-AWEZNQCLSA-N;
+MW          249.357;      // g/mol [origin=calculated method=formula-sum]
+Tc          1036.53;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.189;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2616;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          673.74;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63689.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          278.97;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0813779  2266.5808  -117.619);
+    Trange        (279.0  693.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1315.391 -0.98952744 0.00028374162);
+    Trange        (279.0  673.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  5.8520172  -0.000114392  2.6998e-06);
+    Trange        (279.0  673.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.707928;
+        B     2921.3945;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  279.0;
+        Tmax  673.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.056471034;
+    B     0;
+    Tc    1036.53;
+    n     1.32469;
+    Tmin  279.0;
+    Tmax  673.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-104.86376 1.7949798 -0.0013368554 4.0712174e-07);
+    Trange        (298.15  1000);
+}

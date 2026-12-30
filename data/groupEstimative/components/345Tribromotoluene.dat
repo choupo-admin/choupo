@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,4,5-Tribromotoluene  (C7H5Br3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        345Tribromotoluene;
+formula     C7H5Br3;
+reviewStatus interim;
+InChIKey    WXXWZBRTZPAFSP-UHFFFAOYSA-N;
+MW          328.829;      // g/mol [origin=calculated method=formula-sum]
+Tc          884.41;      // K   [origin=predictive method=Tb/0.65]
+Pc          44.749;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2959;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          574.87;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54351.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3193591  2166.0106  -72.7368);
+    Trange        (370.0  594.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2729.3848 -1.9031786 0.00051523023);
+    Trange        (370.0  574.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9610318  0.00146394  0);
+    Trange        (370.0  574.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.914243;
+        B     2053.4722;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  574.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.070626293;
+    B     0;
+    Tc    884.41;
+    n     1.36013;
+    Tmin  370.0;
+    Tmax  574.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-11.556334 0.69213429 -0.00061298985 2.1662214e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   122611.5;      // J/mol ideal gas [network, indicative only]
+    s_298     370.036;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 65820.0; }
+}

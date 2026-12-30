@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(1-decylundec-1-enyl)naphthalene  (C31H48)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        11Decylundec1EnylNaphthalene;
+formula     C31H48;
+reviewStatus interim;
+InChIKey    PARGRVDINWXKDV-UHFFFAOYSA-N;
+MW          420.725;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1185.0125 -1.0016471 0.00033069619);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.4845453  0.00077489  0);
+    Trange        (200.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -15.519258;
+        B     3752.2068;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.077373819;
+    B     0;
+    Tc    1153.85;
+    n     2.90935;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-152.22755 3.1337457 -0.0021080652 5.819369e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -189957.5;      // J/mol ideal gas [network, indicative only]
+    s_298     1137.541;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 148549.0; }
+}

@@ -1,0 +1,69 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentafluoroethane  (C2HF5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pentafluoroethane;
+formula     C2HF5;
+reviewStatus interim;
+InChIKey    GTLACDSXYULKMZ-UHFFFAOYSA-N;
+MW          120.020;      // g/mol [origin=calculated method=formula-sum]
+Tc          339.25;      // K   [origin=measured]
+Pc          34.040;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2720;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          224.43;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      19989.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          172.60;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.2598985  873.04706  -19.2072);
+    Trange        (200.0  244.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.8730975  -0.00167685  7.924e-06);
+    Trange        (200.0  230.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.197769;
+        B     795.14624;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  230.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.451566;
+        D     -0.00451535;
+        E     0;
+        Tmin  200.0;
+        Tmax  230.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-13.508405 0.50703987 -0.00054148006 2.1425348e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1155572.5;      // J/mol ideal gas [network, indicative only]
+    s_298     333.751;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 19083.0; }
+}

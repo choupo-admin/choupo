@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,1,2,2,3,3-heptafluoro-3-(2,2,2-trifluoroethoxy)propane  (C5H2F10O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1112233Heptafluoro3222TrifluoroethoxyPropane;
+formula     C5H2F10O;
+reviewStatus interim;
+InChIKey    AJFSDMZUMQTDRS-UHFFFAOYSA-N;
+MW          268.050;      // g/mol [origin=calculated method=formula-sum]
+Tc          501.24;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.290;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2624;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          325.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      30825.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0826078  1095.7423  -57.0353);
+    Trange        (200.0  345.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2846.3734 -5.4377691 0.0036721012);
+    Trange        (200.0  325.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1890815  0.00179999  0);
+    Trange        (200.0  325.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.364437;
+        B     1181.4591;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  325.8;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-6.6521546 1.0245547 -0.0010307983 3.8494247e-07);
+    Trange        (298.15  1000);
+}

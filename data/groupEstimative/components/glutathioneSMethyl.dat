@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: glutathione, S-methyl-  (C11H19N3O6S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        glutathioneSMethyl;
+formula     C11H19N3O6S;
+reviewStatus interim;
+InChIKey    QTQDDTSVRVWHMO-BQBZGAKWSA-N;
+MW          321.348;      // g/mol [origin=calculated method=formula-sum]
+Tc          989.50;      // K   [origin=predictive method=Tb/0.65]
+Pc          9.000;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.1000;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          643.17;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35249.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (2.4716037  1366.1613  -89.1503);
+    Trange        (200.0  663.2);
+}

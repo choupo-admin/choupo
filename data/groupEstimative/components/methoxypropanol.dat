@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: methoxypropanol  (C4H10O2, CAS 1320-67-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: propionaldehyde methyl hemiacetal  (C4H10O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        methoxypropanol;
 formula     C4H10O2;
+reviewStatus interim;
 CAS         1320-67-8;
 InChIKey    LHENQXAPVKABON-UHFFFAOYSA-N;
 MW          90.122;      // g/mol [origin=calculated method=formula-sum]
-Tc          571.50;      // K   [origin=predictive method=joback]
-Pc          43.340;      // bar [origin=predictive method=joback]
-omega       0.7100;      // -   [origin=predictive method=lee-kesler]
-Tb          405.28;      // K   [origin=predictive method=joback]
-HvapTb      43199.0;      // J/mol [origin=predictive method=joback]
+Tc          593.48;      // K   [origin=predictive method=Tb/0.65]
+Pc          68.338;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4281;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          385.76;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      42240.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5089655  1367.7551  -82.0353);
+    Trange        (220.0  405.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1272.8915 -1.3875024 0.00058678535);
+    Trange        (220.0  385.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.670077  0.00230025  0);
+    Trange        (220.0  385.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.369917;
+        B     2032.3066;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  220.0;
+        Tmax  385.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.3967712;
+        D     -0.00158299;
+        E     0;
+        Tmin  220.0;
+        Tmax  385.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.067942944;
+    B     0;
+    Tc    593.48;
+    n     1.28536;
+    Tmin  220.0;
+    Tmax  385.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (28.361 0.36054 -0.0001164 -9.1e-09);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (3.4292763 0.47352622 -0.00025856461 5.0354537e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -415620.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     364.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-261460.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group OH; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-methoxypropan-1-ol" "methyl propasol" "arcosolv pm" "solvenon pm" "dowanol pm" "kuraray pgm" "pm (solvent)" "propanol, 1(or 2)-methoxy-" "methyl ether of propylene glycol" "1,2-propanediol, monomethyl ether" "propylenglykol-monomethylaether [german]" "methoxy-1-propanol" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -415620.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     364.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-261460.0
-}

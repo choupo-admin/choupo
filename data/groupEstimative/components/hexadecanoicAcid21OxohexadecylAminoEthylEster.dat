@@ -1,0 +1,59 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Hexadecanoic acid, 2-[(1-oxohexadecyl)amino]ethyl ester  (C34H67NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        hexadecanoicAcid21OxohexadecylAminoEthylEster;
+formula     C34H67NO3;
+reviewStatus interim;
+InChIKey    LILKVUWDDOPGCO-UHFFFAOYSA-N;
+MW          537.914;      // g/mol [origin=calculated method=formula-sum]
+Tm          363.10;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1168.9583 -0.98417355 0.00031162951);
+    Trange        (363.1  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.786692  0.00092592  0);
+    Trange        (363.1  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.587735;
+        B     3267.9546;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  363.1;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.3632682;
+        D     -0.00119214;
+        E     0;
+        Tmin  363.1;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.088719814;
+    B     0;
+    Tc    1153.85;
+    n     3.35875;
+    Tmin  363.1;
+    Tmax  550.0;
+}

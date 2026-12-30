@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: uridine, 5-chloro-2'-deoxy-  (C9H11ClN2O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        uridine5Chloro2Deoxy;
+formula     C9H11ClN2O5;
+reviewStatus interim;
+InChIKey    NJCXGFKPQSFZIB-RRKCRQDMSA-N;
+MW          262.646;      // g/mol [origin=calculated method=formula-sum]

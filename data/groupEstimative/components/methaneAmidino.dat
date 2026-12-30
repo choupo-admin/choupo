@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methane, amidino-  (C2H6N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methaneAmidino;
+formula     C2H6N2;
+reviewStatus interim;
+InChIKey    OQLZINXFSUDMHM-UHFFFAOYSA-N;
+MW          58.084;      // g/mol [origin=calculated method=formula-sum]
+Tc          735.78;      // K   [origin=predictive method=Tb/0.65]
+Pc          75.545;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4747;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          478.25;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51524.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9069282  2041.5412  -61.7161);
+    Trange        (240.0  498.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1432.5564 -1.3950426 0.00052079257);
+    Trange        (240.0  478.3);
+}

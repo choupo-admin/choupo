@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-dopentacontanethiol  (C52H106S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Dopentacontanethiol;
+formula     C52H106S;
+reviewStatus interim;
+InChIKey    PGLTVKJRQPDPRZ-UHFFFAOYSA-N;
+MW          763.480;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  7.2149965  0.00094341  0);
+    Trange        (200.0  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-209.00702 5.7479404 -0.0034822418 8.3343382e-07);
+    Trange        (298.15  1000);
+}

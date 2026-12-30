@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: C.I. Disperse yellow 3  (C15H15N3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cIDisperseYellow3;
+formula     C15H15N3O2;
+reviewStatus interim;
+InChIKey    PXOZAFXVEWKXED-UHFFFAOYSA-N;
+MW          269.304;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7910728  0.00115109  0);
+    Trange        (200.0  550.0);
+}

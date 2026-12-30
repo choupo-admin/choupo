@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-amino-2,6-dimethoxypyrimidine  (C6H9N3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Amino26Dimethoxypyrimidine;
+formula     C6H9N3O2;
+reviewStatus interim;
+InChIKey    LNTJJKHTAZFVJJ-UHFFFAOYSA-N;
+MW          155.157;      // g/mol [origin=calculated method=formula-sum]
+Tc          813.86;      // K   [origin=predictive method=Tb/0.65]
+Pc          50.447;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3355;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          529.01;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51850.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4210074  2014.3763  -72.7794);
+    Trange        (360.0  549.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1617.9735 -1.4988125 0.00051439156);
+    Trange        (360.0  529.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2083516  0.00143068  0);
+    Trange        (360.0  529.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.60523;
+        B     2620.6963;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  529.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5221556;
+        D     -0.00064507;
+        E     0;
+        Tmin  360.0;
+        Tmax  529.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.067204465;
+    B     0;
+    Tc    813.86;
+    n     0.9863;
+    Tmin  360.0;
+    Tmax  529.0;
+}

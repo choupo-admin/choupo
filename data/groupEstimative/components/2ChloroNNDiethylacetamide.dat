@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-chloro-n,n-diethylacetamide  (C6H12ClNO, CAS 2315-36-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Acetamide, 2-chloro-N,N-diethyl-  (C6H12ClNO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2ChloroNNDiethylacetamide;
 formula     C6H12ClNO;
+reviewStatus interim;
 CAS         2315-36-8;
 InChIKey    CQQUWTMMFMJEFE-UHFFFAOYSA-N;
 MW          149.618;      // g/mol [origin=calculated method=formula-sum]
-Tc          623.71;      // K   [origin=predictive method=joback]
-Pc          31.919;      // bar [origin=predictive method=joback]
-omega       0.5482;      // -   [origin=predictive method=lee-kesler]
-Tb          440.62;      // K   [origin=predictive method=joback]
-HvapTb      42124.0;      // J/mol [origin=predictive method=joback]
+Tc          777.58;      // K   [origin=predictive method=Tb/0.65]
+Pc          60.290;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3956;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          505.43;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51946.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.601545  1988.5852  -72.7357);
+    Trange        (200.0  525.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1345.9229 -1.0340488 0.00031956929);
+    Trange        (200.0  505.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1741921  0.00131565  0);
+    Trange        (200.0  505.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.267504;
+        B     1913.5753;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  505.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4560744;
+        D     -0.00138443;
+        E     0;
+        Tmin  200.0;
+        Tmax  505.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.062823712;
+    B     0;
+    Tc    777.58;
+    n     1.20236;
+    Tmin  200.0;
+    Tmax  505.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (6.993 0.67654 -0.0004169 9.756e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-2.0782194 0.67001108 -0.00040108114 9.0587423e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -227960.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     465.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-30430.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 3; } { group Cl; count 1; } { group CdO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-chloranyl-n,n-diethyl-ethanamide" "n,n-diethylchloroacetamide" "cdea" "n-chloroacetyldiethylamine" "acetamide, 2-chloro-n,n-diethyl-" "n,n-diethyl-2-chloroacetamide" "tl 83" ".alpha.-chloro-n,n-diethylacetamide" "alpha-chloro-n,n-diethylacetamide" "n,n,-diethylchloroacetamide" "diethylamid kyseliny chloroctove" "cqquwtmmfmjefe-uhfffaoysa-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -227960.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     465.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-30430.0
-}

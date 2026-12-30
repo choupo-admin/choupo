@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: diethyl benzalmalonate  (C14H16O4, CAS 5292-53-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Diethyl benzylidenemalonate  (C14H16O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        diethylBenzalmalonate;
 formula     C14H16O4;
+reviewStatus interim;
 CAS         5292-53-5;
 InChIKey    VUWPIBNKJSEYIN-UHFFFAOYSA-N;
 MW          248.278;      // g/mol [origin=calculated method=formula-sum]
-Tc          878.88;      // K   [origin=predictive method=joback]
-Pc          21.354;      // bar [origin=predictive method=joback]
-omega       0.8223;      // -   [origin=predictive method=lee-kesler]
-Tb          667.08;      // K   [origin=predictive method=joback]
-HvapTb      63886.0;      // J/mol [origin=predictive method=joback]
+Tc          891.87;      // K   [origin=predictive method=Tb/0.65]
+Pc          69.192;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4390;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          579.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62316.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6698616  2246.0428  -98.1601);
+    Trange        (310.0  599.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1414.6711 -1.1603135 0.00036170263);
+    Trange        (310.0  579.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6065194  0.00146062  0);
+    Trange        (310.0  579.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.637767;
+        B     2721.0181;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  579.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.7867768;
+        D     -0.00048376;
+        E     0;
+        Tmin  310.0;
+        Tmax  579.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.055614667;
+    B     0;
+    Tc    891.87;
+    n     1.17614;
+    Tmin  310.0;
+    Tmax  579.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-6.798 1.16524 -0.0006659 1.159e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-29.377131 1.2745894 -0.00086866061 2.3421447e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -595278.0;      // J/mol ideal gas [network, indicative only]
+    s_298     695.917;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 86173.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group dCH; count 1; } { group dC; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "diethyl 2-(phenylmethylidene)propanedioate" "diethyl benzylidenemalonate" "ethyl benzylidenemalonate" "diethyl 2-benzylidenemalonate" "diethylbenzylidenemalonate" "malonic acid, benzylidene-, diethyl ester" "benzylidenemalonic acid diethyl ester" "propanedioic acid, (phenylmethylene)-, diethyl ester" "diethyl 2-(phenylmethylene)propane-1,3-dioate" "diethylmalonate, benzal" "benzalmalonic acid diethyl ester" "diethyl (phenylmethylene)malonate" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -622890.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     686.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-369660.0
-}

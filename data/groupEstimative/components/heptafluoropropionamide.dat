@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: heptafluoropropionamide  (C3F7NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        heptafluoropropionamide;
+formula     C3F7NO;
+reviewStatus interim;
+InChIKey    POWTWMJUPAQIGI-UHFFFAOYSA-N;
+MW          199.025;      // g/mol [origin=calculated method=formula-sum]
+Tc          427.50;      // K   [origin=predictive method=Tb/0.65]
+Pc          33.003;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1917;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          277.88;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      24167.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9707756  961.66646  -35.342);
+    Trange        (200.0  297.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2956.2784 -6.2726865 0.0046965119);
+    Trange        (200.0  277.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9208972  0.0016293  0);
+    Trange        (200.0  277.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.090366;
+        B     1026.6431;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  277.9;
+    }
+}

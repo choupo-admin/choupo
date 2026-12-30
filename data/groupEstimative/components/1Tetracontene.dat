@@ -1,31 +1,74 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-Tetracontene  (C40H80, CAS 61868-18-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-tetracontene  (C40H80)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Tetracontene;
 formula     C40H80;
+reviewStatus interim;
 CAS         61868-18-6;
 InChIKey    YQPZJBVEKZISEF-UHFFFAOYSA-N;
-MW          561.08;      // g/mol [origin=calculated method=formula-sum]
-Tc          1478.56;      // K   [origin=predictive method=joback]
-Pc          3.975;      // bar [origin=predictive method=joback]
-omega       -0.2467;      // -   [origin=predictive method=lee-kesler]
-Tb          1111.48;      // K   [origin=predictive method=joback]
-HvapTb      103964.0;      // J/mol [origin=predictive method=joback]
-
-vaporPressure
+MW          561.080;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         polynomial;   // network, screening only
+    coefficients  (1081.9461 -1.0177778 0.0003659624);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.8076818  0.00110597  0);
+    Trange        (200.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.652662;
+        B     2402.9888;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.365287;
+        D     -0.0013589;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.11236183;
+    B     0;
+    Tc    1153.85;
+    n     4.06212;
+    Tmin  200.0;
+    Tmax  550.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-36.463 3.78382 -0.0021751 4.822e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-173.695 4.3886526 -0.0027027568 6.6581696e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -739452.5;      // J/mol ideal gas [network, indicative only]
+    s_298     1705.540;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 200005.0; }
 }
 groups
 {
@@ -33,9 +76,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 37; } { group dCH2; count 1; } { group dCH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tetracont-1-ene" "Q27253680" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -743500.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1709.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=373760.0
-}

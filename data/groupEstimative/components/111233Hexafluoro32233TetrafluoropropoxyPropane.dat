@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,1,2,3,3-hexafluoro-3-(2,2,3,3-tetrafluoropropoxy)propane  (C6H4F10O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        111233Hexafluoro32233TetrafluoropropoxyPropane;
+formula     C6H4F10O;
+reviewStatus interim;
+InChIKey    DOESGSGKEZIPFW-UHFFFAOYSA-N;
+MW          282.077;      // g/mol [origin=calculated method=formula-sum]
+Tc          516.21;      // K   [origin=measured]
+Pc          26.227;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3399;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          355.75;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      32249.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.1816586  1310.1827  -42.0062);
+    Trange        (200.0  375.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2539.7141 -3.6842815 0.0019883809);
+    Trange        (200.0  355.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3327762  0.00162133  0);
+    Trange        (200.0  355.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.079521;
+        B     1650.1116;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  355.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.104047;
+    B     0;
+    Tc    516.21;
+    n     1.98952;
+    Tmin  200.0;
+    Tmax  355.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-12.543362 1.130652 -0.0010723384 3.8720489e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -2355223.0;      // J/mol ideal gas [network, indicative only]
+    s_298     598.822;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 43200.0; }
+}

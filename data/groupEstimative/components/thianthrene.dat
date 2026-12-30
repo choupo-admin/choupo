@@ -1,0 +1,65 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: thianthrene  (C12H8S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        thianthrene;
+formula     C12H8S2;
+reviewStatus interim;
+InChIKey    GVIJJXMXTUZIOD-UHFFFAOYSA-N;
+MW          216.316;      // g/mol [origin=calculated method=formula-sum]
+Tc          1010.54;      // K   [origin=predictive method=Tb/0.65]
+Pc          38.205;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2387;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          656.85;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60215.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          429.60;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0621951  2257.2036  -100.407);
+    Trange        (429.6  676.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3014362  0.00124099  0);
+    Trange        (429.6  656.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.570271;
+        B     2446.4517;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  429.6;
+        Tmax  656.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.156503;
+        D     0.000244;
+        E     0;
+        Tmin  429.6;
+        Tmax  656.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.057051967;
+    B     0;
+    Tc    1010.54;
+    n     1.06259;
+    Tmin  429.6;
+    Tmax  656.9;
+}

@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Itraconazole  (C35H38Cl2N8O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        itraconazole;
+formula     C35H38Cl2N8O4;
+reviewStatus interim;
+InChIKey    VHVPQPYKVGDNFY-UHFFFAOYSA-N;
+MW          705.641;      // g/mol [origin=calculated method=formula-sum]
+Tm          354.50;      // K   [origin=measured]

@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Butanone oxime, 3-ethylamino-3-methyl-  (C7H16N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2ButanoneOxime3Ethylamino3Methyl;
+formula     C7H16N2O;
+reviewStatus interim;
+InChIKey    KXLNFBXLXMBSMT-UHFFFAOYSA-N;
+MW          144.218;      // g/mol [origin=calculated method=formula-sum]
+Tc          762.42;      // K   [origin=predictive method=Tb/0.65]
+Pc          93.321;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5422;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          495.58;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56827.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.0299348  2088.562  -79.8762);
+    Trange        (200.0  515.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1256.8969 -1.2155811 0.00045395551);
+    Trange        (200.0  495.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2500768  0.00190265  0);
+    Trange        (200.0  495.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5298158;
+        D     -0.00106316;
+        E     0;
+        Tmin  200.0;
+        Tmax  495.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.05292947;
+    B     0;
+    Tc    762.42;
+    n     1.10557;
+    Tmin  200.0;
+    Tmax  495.6;
+}

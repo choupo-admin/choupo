@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,3-dichloro-1-propene  (C3H4Cl2, CAS 78-88-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,3-Dichloro-1-propene  (C3H4Cl2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        23Dichloro1Propene;
 formula     C3H4Cl2;
+reviewStatus interim;
 CAS         78-88-6;
 InChIKey    FALCMQXTWHPRIH-UHFFFAOYSA-N;
 MW          110.965;      // g/mol [origin=calculated method=formula-sum]
-Tc          530.10;      // K   [origin=predictive method=joback]
-Pc          42.552;      // bar [origin=predictive method=joback]
-omega       0.2295;      // -   [origin=predictive method=lee-kesler]
-Tb          339.66;      // K   [origin=predictive method=joback]
-HvapTb      30452.0;      // J/mol [origin=predictive method=joback]
+Tc          566.72;      // K   [origin=predictive method=Tb/0.65]
+Pc          39.811;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2564;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          368.37;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      33698.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1971534  1354.3518  -45.2437);
+    Trange        (290.0  388.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1588.685 -1.441668 0.00051769088);
+    Trange        (290.0  368.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7503086  0.00071135  0);
+    Trange        (290.0  368.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.61198;
+        B     958.70727;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  368.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.502373;
+        D     -0.0020183;
+        E     0;
+        Tmin  290.0;
+        Tmax  368.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.06426413;
+    B     0;
+    Tc    566.72;
+    n     1.05501;
+    Tmin  290.0;
+    Tmax  368.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (23.261 0.2823 -0.0002054 6.17e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (5.9450084 0.36779523 -0.00029259929 9.8628016e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -21090.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     330.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=29810.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH2; count 1; } { group dCH2; count 1; } { group dC; count 1; } { group Cl; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3-bis(chloranyl)prop-1-ene" "2,3-dichloropropene" "2,3-dichloropropylene" "2-chloroallyl chloride" "2,3-dichloroprop-1-ene" "1-propene, 2,3-dichloro-" "propene, 2,3-dichloro-" "propylene, 2,3-dichloro" "1,2-dichloro-2-propene" "2,3-dichloro-propene" "2-hydroxy-2-(trifluoromethyl)butanoic acid;" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -21090.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     330.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=29810.0
-}

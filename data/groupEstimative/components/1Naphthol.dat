@@ -1,25 +1,81 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-naphthol  (C10H8O, CAS 90-15-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-naphthol  (C10H8O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Naphthol;
 formula     C10H8O;
+reviewStatus interim;
 CAS         90-15-3;
 InChIKey    KJCVRFUGPWSIIH-UHFFFAOYSA-N;
 MW          144.173;      // g/mol [origin=calculated method=formula-sum]
-Tc          805.64;      // K   [origin=predictive method=joback]
-Pc          47.366;      // bar [origin=predictive method=joback]
-omega       0.5760;      // -   [origin=predictive method=lee-kesler]
-Tb          554.68;      // K   [origin=predictive method=joback]
-HvapTb      54784.0;      // J/mol [origin=predictive method=joback]
+Tc          862.57;      // K   [origin=predictive method=Tb/0.65]
+Pc          59.731;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3850;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          560.67;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58939.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          368.23;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.4186948  1988.4504  -110.076);
+    Trange        (368.2  580.7);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1440.0699 -1.0820898 0.00031205628);
+    Trange        (368.2  560.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0326011  0.00156243  0);
+    Trange        (368.2  560.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.992393;
+        B     2521.5923;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  368.2;
+        Tmax  560.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9672202;
+        D     0.00010616;
+        E     0;
+        Tmin  368.2;
+        Tmax  560.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.051291246;
+    B     0;
+    Tc    862.57;
+    n     0.566057;
+    Tmin  368.2;
+    Tmax  560.7;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -30800.0;      // J/mol ideal gas [measured]
+    s_298     376.961;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 68865.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +89,3 @@ groups
     joback ( { group dCH_ring; count 7; } { group dC_ring; count 3; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "naphthalen-1-ol" "1-naphthalenol" "alpha-naphthol" "1-hydroxynaphthalene" "fouramine ern" "fourrine ern" "tertral ern" "furro er" "basf ursol ern" "ursol ern" "fourrine 99" "nako trb" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   560.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     356.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=97760.0
-}

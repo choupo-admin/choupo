@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dicyclohexyl carbonate  (C13H22O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dicyclohexylCarbonate;
+formula     C13H22O3;
+reviewStatus interim;
+InChIKey    FYIBPWZEZWVDQB-UHFFFAOYSA-N;
+MW          226.316;      // g/mol [origin=calculated method=formula-sum]
+Tc          882.55;      // K   [origin=predictive method=Tb/0.65]
+Pc          27.884;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1310;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          573.66;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48071.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.7049344  1793.4409  -88.8396);
+    Trange        (200.0  593.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1262.7075 -0.79514906 0.00020506665);
+    Trange        (200.0  573.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5035094  0.00149838  0);
+    Trange        (200.0  573.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.562166;
+        B     2787.7397;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  573.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8268728;
+        D     -0.00063586;
+        E     0;
+        Tmin  200.0;
+        Tmax  573.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.057868733;
+    B     0;
+    Tc    882.55;
+    n     1.23313;
+    Tmin  200.0;
+    Tmax  573.7;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -723465.0;      // J/mol ideal gas [network, indicative only]
+    s_298     546.241;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 82248.0; }
+}

@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-propanone, 1-(2-pyridinyl)-, 2-(1-phthalazinyl)hydrazone  (C16H15N5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Propanone12Pyridinyl21PhthalazinylHydrazone;
+formula     C16H15N5;
+reviewStatus interim;
+InChIKey    MMSWXCLRJUPGJP-RGEXLXHISA-N;
+MW          277.331;      // g/mol [origin=calculated method=formula-sum]
+Tm          415.00;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1514.0171 -1.4045337 0.00047375177);
+    Trange        (415.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.9087149  0.00101168  0);
+    Trange        (415.0  550.0);
+}

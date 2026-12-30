@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 2,4-diamino-5,6,7,8-tetrahydro-5-(3,4,5-trimethoxy)benzoyl-  (C16H20N6O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine24Diamino5678Tetrahydro5345TrimethoxyBenzoyl;
+formula     C16H20N6O4;
+reviewStatus interim;
+InChIKey    OGDVXRGNENAADD-UHFFFAOYSA-N;
+MW          360.374;      // g/mol [origin=calculated method=formula-sum]

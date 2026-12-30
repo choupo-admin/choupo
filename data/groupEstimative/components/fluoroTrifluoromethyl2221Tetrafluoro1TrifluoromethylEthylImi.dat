@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: fluoro(trifluoromethyl)[2,2,2,1-tetrafluoro-1-(trifluoromethyl)ethyl]imino sulfur  (C4F11NS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        fluoroTrifluoromethyl2221Tetrafluoro1TrifluoromethylEthylImi;
+formula     C4F11NS;
+reviewStatus interim;
+InChIKey    UEHQMEKAZUICAF-UHFFFAOYSA-N;
+MW          303.089;      // g/mol [origin=calculated method=formula-sum]
+Tc          511.28;      // K   [origin=predictive method=Tb/0.65]
+Pc          32.403;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1798;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          332.33;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      29394.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8148053  1043.7036  -58.3302);
+    Trange        (200.0  352.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (3232.5038 -6.5116834 0.0045611991);
+    Trange        (200.0  332.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.184823  0.00178106  0);
+    Trange        (200.0  332.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.257145;
+        B     1123.986;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  332.3;
+    }
+}

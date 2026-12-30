@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Cyclopentenone, 2-hydroxy-5-methyl-  (C6H8O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Cyclopentenone2Hydroxy5Methyl;
+formula     C6H8O2;
+reviewStatus interim;
+InChIKey    LTMNDGSOQVSRMK-UHFFFAOYSA-N;
+MW          112.128;      // g/mol [origin=calculated method=formula-sum]
+Tc          794.19;      // K   [origin=predictive method=Tb/0.65]
+Pc          86.634;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5161;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          516.22;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58357.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9295589  2119.5204  -85.7623);
+    Trange        (200.0  536.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1380.8048 -0.96337306 0.00027416877);
+    Trange        (200.0  516.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7183458  0.00193555  0);
+    Trange        (200.0  516.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.263747;
+        B     2176.2922;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  516.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.056814372;
+    B     0;
+    Tc    794.19;
+    n     0.790983;
+    Tmin  200.0;
+    Tmax  516.2;
+}

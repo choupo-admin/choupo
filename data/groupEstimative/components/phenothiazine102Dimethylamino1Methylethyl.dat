@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenothiazine, 10-(2-dimethylamino-1-methylethyl)-  (C17H20N2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phenothiazine102Dimethylamino1Methylethyl;
+formula     C17H20N2S;
+reviewStatus interim;
+InChIKey    CGNHCKZJGQDWBG-UHFFFAOYSA-N;
+MW          284.421;      // g/mol [origin=calculated method=formula-sum]
+Tc          1108.58;      // K   [origin=predictive method=Tb/0.65]
+Pc          28.706;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1404;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          720.58;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61044.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7246662  2252.1816  -114.979);
+    Trange        (200.0  740.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1376.2831 -0.98644492 0.00027371896);
+    Trange        (200.0  720.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8025781  0.00100631  0);
+    Trange        (200.0  720.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.043806;
+        B     3477.6262;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  720.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.061798412;
+    B     0;
+    Tc    1108.58;
+    n     1.72993;
+    Tmin  200.0;
+    Tmax  720.6;
+}

@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,6-Diazaindene  (C7H6N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        16Diazaindene;
+formula     C7H6N2;
+reviewStatus interim;
+InChIKey    XLKDJOPOOHHZAN-UHFFFAOYSA-N;
+MW          118.139;      // g/mol [origin=calculated method=formula-sum]
+Tc          888.04;      // K   [origin=predictive method=Tb/0.65]
+Pc          59.356;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3876;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          577.23;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59635.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5193799  2179.1987  -94.4248);
+    Trange        (200.0  597.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1623.3483 -1.7301435 0.00068041343);
+    Trange        (200.0  577.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8517674  0.00162196  0);
+    Trange        (200.0  577.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.106264;
+        B     2638.3433;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  577.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.07551869;
+    B     0;
+    Tc    888.04;
+    n     1.04132;
+    Tmin  200.0;
+    Tmax  577.2;
+}

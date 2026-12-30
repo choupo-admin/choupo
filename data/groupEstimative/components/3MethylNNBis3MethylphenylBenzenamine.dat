@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-methyl-N,N-bis(3-methylphenyl)benzenamine  (C21H21N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3MethylNNBis3MethylphenylBenzenamine;
+formula     C21H21N;
+reviewStatus interim;
+InChIKey    PMOOWLLUDONVHK-UHFFFAOYSA-N;
+MW          287.406;      // g/mol [origin=calculated method=formula-sum]
+Tc          1031.73;      // K   [origin=predictive method=Tb/0.65]
+Pc          25.599;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1027;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          670.62;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54557.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          312.98;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.6292895  2072.1886  -98.7614);
+    Trange        (313.0  690.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1338.2978 -0.95523062 0.00026111445);
+    Trange        (313.0  670.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  7.004681  0.00036553  0);
+    Trange        (313.0  670.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.166523;
+        B     2779.262;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  313.0;
+        Tmax  670.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.054998813;
+    B     0;
+    Tc    1031.73;
+    n     1.28231;
+    Tmin  313.0;
+    Tmax  670.6;
+}

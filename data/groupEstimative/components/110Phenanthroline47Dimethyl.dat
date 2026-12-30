@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,10-Phenanthroline, 4,7-dimethyl-  (C14H12N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        110Phenanthroline47Dimethyl;
+formula     C14H12N2;
+reviewStatus interim;
+InChIKey    JIVLDFFWTQYGSR-UHFFFAOYSA-N;
+MW          208.264;      // g/mol [origin=calculated method=formula-sum]
+Tc          1054.07;      // K   [origin=predictive method=Tb/0.65]
+Pc          39.431;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2477;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          685.15;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63781.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0551013  2310.4895  -114.57);
+    Trange        (200.0  705.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4366846  0.00122378  0);
+    Trange        (200.0  685.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.977538;
+        B     3087.6851;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  685.1;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-77.757313 1.305036 -0.0010016967 3.0882972e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   266370.5;      // J/mol ideal gas [network, indicative only]
+    s_298     489.155;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 93737.0; }
+}

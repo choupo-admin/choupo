@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-methoxyphenyl acetate  (C9H10O3, CAS 613-70-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-Methoxyphenyl acetate  (C9H10O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2MethoxyphenylAcetate;
 formula     C9H10O3;
+reviewStatus interim;
 CAS         613-70-7;
 InChIKey    BHJHPYFAYGAPLS-UHFFFAOYSA-N;
 MW          166.176;      // g/mol [origin=calculated method=formula-sum]
-Tc          730.12;      // K   [origin=predictive method=joback]
-Pc          31.633;      // bar [origin=predictive method=joback]
-omega       0.5664;      // -   [origin=predictive method=lee-kesler]
-Tb          517.82;      // K   [origin=predictive method=joback]
-HvapTb      48383.0;      // J/mol [origin=predictive method=joback]
+Tc          798.16;      // K   [origin=predictive method=Tb/0.65]
+Pc          69.692;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4459;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          518.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55080.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7826714  2134.8184  -71.9031);
+    Trange        (310.0  538.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1443.3196 -1.1473789 0.00035406987);
+    Trange        (310.0  518.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2272586  0.00139953  0);
+    Trange        (310.0  518.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.567971;
+        B     2193.2605;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  518.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.7497436;
+        D     -0.00050227;
+        E     0;
+        Tmin  310.0;
+        Tmax  518.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.056486395;
+    B     0;
+    Tc    798.16;
+    n     0.89548;
+    Tmin  310.0;
+    Tmax  518.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (26.01 0.60244 -0.00022436 -1.54e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-16.723006 0.85049235 -0.00058917014 1.6216912e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -453530.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     456.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-287690.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH3; count 2; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group O; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2-methoxyphenyl) ethanoate" "guaiacol acetate" "guaiacyl acetate" "o-acetoxyanisole" "phenol, 2-methoxy-, acetate" "1-acetoxy-2-methoxybenzene" "o-methoxyphenyl acetate" "o-acetylguaiacol" "phenol, o-methoxy-, acetate" "phenol, 2-methoxy-, 1-acetate" "acetyl guaiacol" "2-guaiacol acetate" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -453530.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     456.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-287690.0
-}

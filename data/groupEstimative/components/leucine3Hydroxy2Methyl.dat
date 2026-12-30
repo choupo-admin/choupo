@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: leucine, 3-hydroxy-2-methyl-  (C7H15NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        leucine3Hydroxy2Methyl;
+formula     C7H15NO3;
+reviewStatus interim;
+InChIKey    TZVNDZVJZXCGMU-MSZQBOFLSA-N;
+MW          161.201;      // g/mol [origin=calculated method=formula-sum]
+Tc          858.10;      // K   [origin=predictive method=Tb/0.65]
+Pc          116.575;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.6104;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          557.76;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68599.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.1040306  2256.7417  -115.118);
+    Trange        (200.0  577.8);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (7.6666131 0.84292527 -0.00044790578 7.5502841e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -685752.0;      // J/mol ideal gas [network, indicative only]
+    s_298     548.670;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 101219.0; }
+}

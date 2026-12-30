@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: S-Ethyl thioacetate  (C4H8OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        sEthylThioacetate;
+formula     C4H8OS;
+reviewStatus interim;
+InChIKey    APTGPWJUOYMUCE-UHFFFAOYSA-N;
+MW          104.167;      // g/mol [origin=calculated method=formula-sum]
+Tc          639.69;      // K   [origin=predictive method=Tb/0.65]
+Pc          45.997;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3068;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          415.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      39393.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3875846  1613.3063  -47.6233);
+    Trange        (200.0  435.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1317.0313 -1.1824325 0.00042571275);
+    Trange        (200.0  415.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8763253  0.00120889  0);
+    Trange        (200.0  415.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.039474;
+        B     1171.501;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  415.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.064578114;
+    B     0;
+    Tc    639.69;
+    n     1.11767;
+    Tmin  200.0;
+    Tmax  415.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (3.8010852 0.47904418 -0.00028663765 6.4862773e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -222055.0;      // J/mol ideal gas [network, indicative only]
+    s_298     392.080;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 41680.0; }
+}

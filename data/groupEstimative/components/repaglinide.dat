@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: repaglinide  (C27H36N2O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        repaglinide;
+formula     C27H36N2O4;
+reviewStatus interim;
+InChIKey    FAEKWTJYAYMJKF-QHCPKHFHSA-N;
+MW          452.595;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  7.0048158  -0.00044507  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.16314303;
+    B     0;
+    Tc    1153.85;
+    n     4.4606;
+    Tmin  200.0;
+    Tmax  550.0;
+}

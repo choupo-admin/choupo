@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 1,4-dihydro-4-imino-1-methyl-  (C7H7N5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine14Dihydro4Imino1Methyl;
+formula     C7H7N5;
+reviewStatus interim;
+InChIKey    PDCWQPWJLDVKEE-UHFFFAOYSA-N;
+MW          161.168;      // g/mol [origin=calculated method=formula-sum]
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-20.313388 0.67949878 -0.00045133537 1.0430942e-07);
+    Trange        (298.15  1000);
+}

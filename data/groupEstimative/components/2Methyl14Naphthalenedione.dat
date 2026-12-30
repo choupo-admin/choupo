@@ -1,0 +1,65 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-methyl-1,4-naphthalenedione  (C11H8O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Methyl14Naphthalenedione;
+formula     C11H8O2;
+reviewStatus interim;
+InChIKey    MJVAVZPDRWSRRC-UHFFFAOYSA-N;
+MW          172.183;      // g/mol [origin=calculated method=formula-sum]
+Tc          928.11;      // K   [origin=predictive method=Tb/0.65]
+Pc          48.568;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3200;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          603.27;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59091.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          380.15;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.31545  2190.0427  -95.1113);
+    Trange        (380.1  623.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1278514  0.00148241  0);
+    Trange        (380.1  603.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.318528;
+        B     1969.6855;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  380.1;
+        Tmax  603.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8721166;
+        D     -6.802e-05;
+        E     0;
+        Tmin  380.1;
+        Tmax  603.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.059587269;
+    B     0;
+    Tc    928.11;
+    n     0.855107;
+    Tmin  380.1;
+    Tmax  603.3;
+}

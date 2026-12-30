@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: tetradecylbenzene  (C20H34, CAS 1459-10-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: tetradecylbenzene  (C20H34)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        tetradecylbenzene;
 formula     C20H34;
+reviewStatus interim;
 CAS         1459-10-5;
 InChIKey    JZALLXAUNPOCEU-UHFFFAOYSA-N;
 MW          274.492;      // g/mol [origin=calculated method=formula-sum]
-Tc          867.01;      // K   [origin=predictive method=joback]
-Pc          12.692;      // bar [origin=predictive method=joback]
-omega       0.8033;      // -   [origin=predictive method=lee-kesler]
-Tb          683.88;      // K   [origin=predictive method=joback]
-HvapTb      62390.0;      // J/mol [origin=predictive method=joback]
+Tc          964.40;      // K   [origin=predictive method=Tb/0.65]
+Pc          51.854;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3355;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          626.86;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63928.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2344497  2104.3593  -129.229);
+    Trange        (290.0  646.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1119.2001 -0.98180589 0.00032035403);
+    Trange        (290.0  626.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.956045  0.00118849  0);
+    Trange        (290.0  626.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.619438;
+        B     2280.3591;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  626.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6362824;
+        D     -0.00098158;
+        E     0;
+        Tmin  290.0;
+        Tmax  626.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.052563177;
+    B     0;
+    Tc    964.40;
+    n     1.57858;
+    Tmin  290.0;
+    Tmax  626.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-49.197 1.82492 -0.0010954 2.523e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-94.598445 2.0419795 -0.0013478 3.6518854e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -221786.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     829.421;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 97700.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 13; } { group dCH_ring; count 5; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-phenyl-n-tetradecane" "1-phenyltetradecane" "benzene, tetradecyl-" "tetradecane, 1-phenyl-" "tetradecylbenzol" "n-tetradecylbenzene" "phenyl-n-tetradecane" "1-phenyltetradecane [HSDB]" "1-tetradecylbenzene" "myristylbenzene" "ntetradecylbenzene" "benzene, tetradecyl" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -219600.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     828.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=229930.0
-}

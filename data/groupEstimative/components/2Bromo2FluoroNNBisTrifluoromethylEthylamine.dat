@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-bromo-2-fluoro-N,N-bis(trifluoromethyl)ethylamine  (C4H3BrF7N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Bromo2FluoroNNBisTrifluoromethylEthylamine;
+formula     C4H3BrF7N;
+reviewStatus interim;
+InChIKey    DHYWGFAGNCVLAQ-UHFFFAOYSA-N;
+MW          277.965;      // g/mol [origin=calculated method=formula-sum]
+Tc          546.36;      // K   [origin=predictive method=Tb/0.65]
+Pc          40.656;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2596;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          355.13;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      33157.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1233064  1234.6371  -55.2869);
+    Trange        (200.0  375.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (3017.7591 -5.0467273 0.0030397037);
+    Trange        (200.0  355.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0959743  0.00165953  0);
+    Trange        (200.0  355.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.567947;
+        B     1378.9959;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  355.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8463154;
+        D     -0.00276688;
+        E     0;
+        Tmin  200.0;
+        Tmax  355.1;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (1.8846512 0.80584566 -0.00076713453 2.747055e-07);
+    Trange        (298.15  1000);
+}

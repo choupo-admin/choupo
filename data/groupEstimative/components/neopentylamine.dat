@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: neopentylamine  (C5H13N, CAS 5813-64-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: propane, 1-amino-2,2-dimethyl-  (C5H13N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        neopentylamine;
 formula     C5H13N;
+reviewStatus interim;
 CAS         5813-64-9;
 InChIKey    XDIAMRVROCPPBK-UHFFFAOYSA-N;
 MW          87.166;      // g/mol [origin=calculated method=formula-sum]
-Tc          576.85;      // K   [origin=predictive method=joback]
-Pc          38.010;      // bar [origin=predictive method=joback]
-omega       0.3264;      // -   [origin=predictive method=lee-kesler]
-Tb          383.30;      // K   [origin=predictive method=joback]
-HvapTb      36069.0;      // J/mol [origin=predictive method=joback]
+Tc          546.62;      // K   [origin=predictive method=Tb/0.65]
+Pc          42.416;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2729;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          355.30;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      33701.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1422816  1227.1251  -58.6517);
+    Trange        (200.0  375.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1098.1548 -1.3654073 0.00065276192);
+    Trange        (200.0  355.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7650919  0.00204211  0);
+    Trange        (200.0  355.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.613642;
+        B     1295.8074;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  355.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5657912;
+        D     -0.00165949;
+        E     0;
+        Tmin  200.0;
+        Tmax  355.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.062461582;
+    B     0;
+    Tc    546.62;
+    n     1.30211;
+    Tmin  200.0;
+    Tmax  355.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-19.639 0.66656 -0.0004634 1.312e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-19.991968 0.65448625 -0.0003866336 8.8632444e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -130277.0;      // J/mol ideal gas [network, indicative only]
+    s_298     358.054;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 38258.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 3; } { group CH2; count 1; } { group C; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2-dimethylpropan-1-amine" "2,2-dimethylpropylamine" "neo-c5h11nh2" "2,2-dimethyl-1-propylamine" "1-propanamine, 2,2-dimethyl-" "1-propanamine,2-dimethyl-" "2,2-dimethyl-1-propylamin" "2,2-dimethyl-1-aminopropane" "1-amino-2,2-dimethylpropane" "1-propanamine,2,2-dimethyl-" "1-propanamine, 2,2-dimethyl- (9ci)" "npt" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -121490.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     363.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=60510.0
-}

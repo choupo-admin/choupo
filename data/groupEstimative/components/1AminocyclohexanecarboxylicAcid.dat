@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Aminocyclohexanecarboxylic acid  (C7H13NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1AminocyclohexanecarboxylicAcid;
+formula     C7H13NO2;
+reviewStatus interim;
+InChIKey    WOXWUZCRWJWTRT-UHFFFAOYSA-N;
+MW          143.186;      // g/mol [origin=calculated method=formula-sum]
+Tc          836.42;      // K   [origin=predictive method=Tb/0.65]
+Pc          88.319;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5210;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          543.67;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62052.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9110089  2194.3106  -96.3377);
+    Trange        (200.0  563.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.04426  0.00180761  0);
+    Trange        (200.0  543.7);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -468102.5;      // J/mol ideal gas [network, indicative only]
+    s_298     457.983;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 87963.0; }
+}

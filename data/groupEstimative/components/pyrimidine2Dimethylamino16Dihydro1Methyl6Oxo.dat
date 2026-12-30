@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2-dimethylamino-1,6-dihydro-1-methyl-6-oxo-  (C7H11N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine2Dimethylamino16Dihydro1Methyl6Oxo;
+formula     C7H11N3O;
+reviewStatus interim;
+InChIKey    YPOIQSAIQUUCCU-UHFFFAOYSA-N;
+MW          153.185;      // g/mol [origin=calculated method=formula-sum]
+Tc          905.75;      // K   [origin=predictive method=Tb/0.65]
+Pc          61.120;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3971;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          588.74;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61351.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5416188  2225.3423  -98.1334);
+    Trange        (200.0  608.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1521.1129 -1.4001675 0.00048955209);
+    Trange        (200.0  588.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1273289  0.00153931  0);
+    Trange        (200.0  588.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.630251;
+        B     2747.5183;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  588.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5313348;
+        D     -0.00076361;
+        E     0;
+        Tmin  200.0;
+        Tmax  588.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.080293684;
+    B     0;
+    Tc    905.75;
+    n     1.4881;
+    Tmin  200.0;
+    Tmax  588.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-13.299917 0.74977102 -0.00045764496 9.8639999e-08);
+    Trange        (298.15  1000);
+}

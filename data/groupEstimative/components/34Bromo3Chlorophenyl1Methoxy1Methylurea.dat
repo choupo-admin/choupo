@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-(4-bromo-3-chlorophenyl)-1-methoxy-1-methylurea  (C9H10BrClN2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        34Bromo3Chlorophenyl1Methoxy1Methylurea;
+formula     C9H10BrClN2O2;
+reviewStatus interim;
+InChIKey    NLYNUTMZTCLNOO-UHFFFAOYSA-N;
+MW          293.545;      // g/mol [origin=calculated method=formula-sum]
+Tc          1060.50;      // K   [origin=predictive method=Tb/0.65]
+Pc          58.149;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3748;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          689.32;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72233.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          370.07;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3674689  2395.9564  -140.013);
+    Trange        (370.1  709.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2023.705 -1.9705361 0.00067335218);
+    Trange        (370.1  689.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5286655  0.00155506  0);
+    Trange        (370.1  689.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.729538;
+        B     3993.2571;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.1;
+        Tmax  689.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.074465759;
+    B     0;
+    Tc    1060.50;
+    n     1.86005;
+    Tmin  370.1;
+    Tmax  689.3;
+}

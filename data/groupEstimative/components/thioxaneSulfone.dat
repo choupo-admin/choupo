@@ -1,30 +1,61 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: thioxane sulfone  (C4H8O3S, CAS 107-61-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
-  WARNING: Joback fragmentation INCOMPLETE -- group atoms do not close the
-  formula C4H8O3S (delta S+1; Joback lacks these groups).  The `joback`
-  block AND every property estimate below are therefore UNRELIABLE for this
-  compound.  Identity and UNIFAC groups are still valid.
+  Component: 1,4-oxathiane 4,4-dioxide  (C4H8O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        thioxaneSulfone;
 formula     C4H8O3S;
+reviewStatus interim;
 CAS         107-61-9;
 InChIKey    WWRUZECKUVNAPB-UHFFFAOYSA-N;
-jobackIncomplete   true;   // group atoms do not close the formula
 MW          136.165;      // g/mol [origin=calculated method=formula-sum]
-Tc          485.10;      // K   [origin=predictive method=joback]
-Pc          59.907;      // bar [origin=predictive method=joback]
-omega       0.4147;      // -   [origin=predictive method=lee-kesler]
-Tb          317.02;      // K   [origin=predictive method=joback]
-HvapTb      41392.0;      // J/mol [origin=predictive method=joback]
+Tc          910.16;      // K   [origin=predictive method=Tb/0.65]
+Pc          46.814;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3106;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          591.61;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56748.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          403.30;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3523607  2230.863  -78.3688);
+    Trange        (403.3  611.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1766.0033 -1.4749073 0.00045545294);
+    Trange        (403.3  591.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8432165  0.00181648  0);
+    Trange        (403.3  591.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.377321;
+        B     2488.8628;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  403.3;
+        Tmax  591.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.070089898;
+    B     0;
+    Tc    910.16;
+    n     0.782538;
+    Tmin  403.3;
+    Tmax  591.6;
 }
 idealGasHeatCapacity
 {
@@ -32,15 +63,15 @@ idealGasHeatCapacity
     coefficients  (-36.21 0.5782 -0.0003373 5.98e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2; count 1; } { group FCH2O; count 1; } { group CH2SuCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH2_ring; count 4; } { group O_ring; count 1; } { group dO_oth; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "1,4-oxathiane 4,4-dioxide" "p-thioxane sulfone" "1,4-thioxane-1,1-dioxide" "oxathiane 4,4-dioxide" "1,4-oxathiane, 4,4-dioxide" "usaf do-38" "4,4-dioxo-1,4-oxathiane" "1, 4,4-dioxide" "1,4-thioxane 1,1-dioxide" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -672290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     511.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-560720.0
 }
+groups
+{
+    unifac ( { group CH2; count 1; } { group FCH2O; count 1; } { group CH2SuCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2_ring; count 4; } { group O_ring; count 1; } { group dO_oth; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,4-oxathiane 4,4-dioxide" "p-thioxane sulfone" "1,4-thioxane-1,1-dioxide" "oxathiane 4,4-dioxide" "1,4-oxathiane, 4,4-dioxide" "usaf do-38" "4,4-dioxo-1,4-oxathiane" "1, 4,4-dioxide" "1,4-thioxane 1,1-dioxide" );

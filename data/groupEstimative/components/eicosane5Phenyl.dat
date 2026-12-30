@@ -1,31 +1,77 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: eicosane, 5-phenyl-  (C26H46, CAS 2400-04-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 5-phenyleicosane  (C26H46)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        eicosane5Phenyl;
 formula     C26H46;
+reviewStatus interim;
 CAS         2400-04-6;
 InChIKey    KINRJYWUZLHOKP-UHFFFAOYSA-N;
 MW          358.654;      // g/mol [origin=calculated method=formula-sum]
-Tc          1009.44;      // K   [origin=predictive method=joback]
-Pc          8.779;      // bar [origin=predictive method=joback]
-omega       0.8006;      // -   [origin=predictive method=lee-kesler]
-Tb          820.72;      // K   [origin=predictive method=joback]
-HvapTb      75358.0;      // J/mol [origin=predictive method=joback]
+Tc          1083.20;      // K   [origin=predictive method=Tb/0.65]
+Pc          39.562;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2418;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          704.08;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67341.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9031577  2140.7637  -154.805);
+    Trange        (200.0  724.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1121.6084 -0.96623589 0.00031113924);
+    Trange        (200.0  704.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.2745355  0.00107417  0);
+    Trange        (200.0  704.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.918526;
+        B     2964.5569;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  704.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6389892;
+        D     -0.00085599;
+        E     0;
+        Tmin  200.0;
+        Tmax  704.1;
+    }
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-56.333 2.40084 -0.001425 3.232e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-119.38966 2.6874249 -0.00173935 4.5902104e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -351351.0;      // J/mol ideal gas [network, indicative only]
+    s_298     1050.968;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 119468.0; }
 }
 groups
 {
@@ -33,9 +79,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 17; } { group CH; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "icosan-5-ylbenzene" "benzene, (1-butylhexadecyl)-" "5-phenyleicosane" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -348720.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1052.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=278010.0
-}

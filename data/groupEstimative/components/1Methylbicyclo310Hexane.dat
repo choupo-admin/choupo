@@ -1,25 +1,67 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-methylbicyclo[3.1.0]hexane  (C7H12, CAS 4625-24-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-Methylbicyclo [3,1,0) hexane  (C7H12)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Methylbicyclo310Hexane;
 formula     C7H12;
+reviewStatus interim;
 CAS         4625-24-5;
 InChIKey    GVMYEQUFGUYMTP-UHFFFAOYSA-N;
 MW          96.173;      // g/mol [origin=calculated method=formula-sum]
-Tc          577.19;      // K   [origin=predictive method=joback]
-Pc          39.805;      // bar [origin=predictive method=joback]
-omega       0.2421;      // -   [origin=predictive method=lee-kesler]
-Tb          373.48;      // K   [origin=predictive method=joback]
-HvapTb      29851.0;      // J/mol [origin=predictive method=joback]
+Tc          563.73;      // K   [origin=predictive method=Tb/0.65]
+Pc          33.372;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1897;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          366.42;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      32708.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8430027  1157.1864  -64.8583);
+    Trange        (210.0  386.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1222.2003 -1.5649184 0.00075988837);
+    Trange        (210.0  366.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.5106034  0.0019291  0);
+    Trange        (210.0  366.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.800867;
+        B     1012.088;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  366.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.085133735;
+    B     0;
+    Tc    563.73;
+    n     1.59929;
+    Tmin  210.0;
+    Tmax  366.4;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   1500.0;      // J/mol ideal gas [measured]
+    s_298     335.969;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 34770.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 1; } { group C_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-methylbicyclo(3.1.0)hexane" "5-methylbicyclo[3.1.0]hexane" "1-methyl-bicyclo[3.1.0]-hexane" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -26970.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     317.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=124070.0
-}

@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Methylpyrazinamine  (C5H7N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Methylpyrazinamine;
+formula     C5H7N3;
+reviewStatus interim;
+InChIKey    VQPHZDDLWFHRHR-UHFFFAOYSA-N;
+MW          109.132;      // g/mol [origin=calculated method=formula-sum]
+Tc          837.27;      // K   [origin=predictive method=Tb/0.65]
+Pc          63.378;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4133;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          544.22;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56506.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6723332  2185.3264  -75.9355);
+    Trange        (450.0  564.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9041849  0.0016949  0);
+    Trange        (450.0  544.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.226602;
+        B     2926.8643;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  450.0;
+        Tmax  544.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.062812598;
+    B     0;
+    Tc    837.27;
+    n     0.892528;
+    Tmin  450.0;
+    Tmax  544.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-17.408175 0.54925744 -0.00035972211 8.6365715e-08);
+    Trange        (298.15  1000);
+}

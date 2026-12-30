@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-bromo-2-fluorobenzene  (C6H4BrF, CAS 1072-85-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-bromo-2-fluorobenzene  (C6H4BrF)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Bromo2Fluorobenzene;
 formula     C6H4BrF;
+reviewStatus interim;
 CAS         1072-85-1;
 InChIKey    IPWBFGUBXWMIPR-UHFFFAOYSA-N;
-MW          175.0;      // g/mol [origin=calculated method=formula-sum]
-Tc          658.09;      // K   [origin=predictive method=joback]
-Pc          47.301;      // bar [origin=predictive method=joback]
-omega       0.3720;      // -   [origin=predictive method=lee-kesler]
-Tb          433.97;      // K   [origin=predictive method=joback]
-HvapTb      37506.0;      // J/mol [origin=predictive method=joback]
+MW          175.000;      // g/mol [origin=calculated method=formula-sum]
+Tc          669.60;      // K   [origin=measured]
+Pc          46.149;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2601;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          430.00;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      40185.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.2552351  1590.7537  -55.6648);
+    Trange        (230.0  450.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2183.1459 -2.078182 0.00077489691);
+    Trange        (230.0  430.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7559473  0.00117202  0);
+    Trange        (230.0  430.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.885932;
+        B     1281.5339;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  430.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.9507418;
+        D     -0.00112796;
+        E     0;
+        Tmin  230.0;
+        Tmax  430.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.081026018;
+    B     0;
+    Tc    669.60;
+    n     1.38887;
+    Tmin  230.0;
+    Tmax  430.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-7.89 0.4854 -0.00035456 1.005e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-29.950206 0.59843104 -0.00053770728 1.9328084e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -92389.5;      // J/mol ideal gas [network, indicative only]
+    s_298     322.725;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 47000.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group dCH_ring; count 4; } { group dC_ring; count 2; } { group F; count 1; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-bromanyl-2-fluoranyl-benzene" "2-bromofluorobenzene" "o-bromofluorobenzene" "o-fluorobromobenzene" "2-fluorobromobenzene" "benzene, 1-bromo-2-fluoro-" "2-bromfluorbenzen" "1-fluoro-2-bromobenzene" "benzene, 1-fluoro-2-bromo-" "ofbb" "o-bromo-2-fluorobenzene" "4-bromo-3-fluorobenzene" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -111890.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     359.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-78070.0
-}

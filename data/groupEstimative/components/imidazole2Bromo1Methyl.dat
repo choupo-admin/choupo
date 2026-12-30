@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: imidazole, 2-bromo-1-methyl-  (C4H5BrN2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        imidazole2Bromo1Methyl;
+formula     C4H5BrN2;
+reviewStatus interim;
+InChIKey    BANOTGHIHYMTDL-UHFFFAOYSA-N;
+MW          161.002;      // g/mol [origin=calculated method=formula-sum]
+Tc          787.32;      // K   [origin=predictive method=Tb/0.65]
+Pc          48.630;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3257;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          511.76;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49209.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4488739  2011.468  -59.0476);
+    Trange        (200.0  531.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2001.4785 -1.7972839 0.00062952076);
+    Trange        (200.0  511.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8283843  0.00133216  0);
+    Trange        (200.0  511.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.911523;
+        B     1854.1438;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  511.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.079634808;
+    B     0;
+    Tc    787.32;
+    n     1.17088;
+    Tmin  200.0;
+    Tmax  511.8;
+}

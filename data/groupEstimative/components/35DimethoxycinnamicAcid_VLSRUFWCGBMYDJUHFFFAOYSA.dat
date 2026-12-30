@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,5-Dimethoxycinnamic acid  (C11H12O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        35DimethoxycinnamicAcid_VLSRUFWCGBMYDJUHFFFAOYSA;
+formula     C11H12O4;
+reviewStatus interim;
+InChIKey    VLSRUFWCGBMYDJ-UHFFFAOYSA-N;
+MW          208.213;      // g/mol [origin=calculated method=formula-sum]
+Tc          986.40;      // K   [origin=predictive method=Tb/0.65]
+Pc          84.748;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5000;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          641.16;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      74044.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.715863  2358.0859  -140.519);
+    Trange        (200.0  661.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4916693  0.00144165  0);
+    Trange        (200.0  641.2);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-15.293708 1.0839329 -0.00073595879 1.9555884e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -501898.0;      // J/mol ideal gas [network, indicative only]
+    s_298     613.690;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 117943.0; }
+}

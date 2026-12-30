@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-phenyl-1,3-dioxane  (C10H12O2, CAS 772-01-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-Phenyl-1,3-dioxane  (C10H12O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Phenyl13Dioxane;
 formula     C10H12O2;
+reviewStatus interim;
 CAS         772-01-0;
 InChIKey    LNEMDIUSUQPKIP-UHFFFAOYSA-N;
 MW          164.204;      // g/mol [origin=calculated method=formula-sum]
-Tc          773.51;      // K   [origin=predictive method=joback]
-Pc          36.290;      // bar [origin=predictive method=joback]
-omega       0.4310;      // -   [origin=predictive method=lee-kesler]
-Tb          528.53;      // K   [origin=predictive method=joback]
-HvapTb      49579.0;      // J/mol [origin=predictive method=joback]
+Tc          802.51;      // K   [origin=predictive method=Tb/0.65]
+Pc          61.210;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4019;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          521.63;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53611.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6458929  2092.1136  -70.7597);
+    Trange        (330.0  541.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1417.2423 -1.0903896 0.00032605027);
+    Trange        (330.0  521.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1611131  0.00130546  0);
+    Trange        (330.0  521.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.194015;
+        B     1997.1687;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  521.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8383644;
+        D     -0.00055883;
+        E     0;
+        Tmin  330.0;
+        Tmax  521.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.057060544;
+    B     0;
+    Tc    802.51;
+    n     0.93899;
+    Tmin  330.0;
+    Tmax  521.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-71.07 0.991 -0.0006046 1.255e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-29.827191 0.84291296 -0.00059485508 1.7048246e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -222880.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     305.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-2060.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH2_ring; count 3; } { group CH_ring; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group O_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,3-dioxane, 2-phenyl-" "2-phenyl-1,3-dioxan" "m-dioxane, 2-phenyl-" "2-phenyl-m-dioxane" "2-phenyl-[1,3]dioxane" "m-dioxane, 2-phenyl- (8ci)" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -222880.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     305.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-2060.0
-}

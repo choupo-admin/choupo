@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-octylaniline  (C14H23N, CAS 16245-79-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 4-Octylaniline  (C14H23N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4Octylaniline;
 formula     C14H23N;
+reviewStatus interim;
 CAS         16245-79-7;
 InChIKey    ORKQJTBYQZITLA-UHFFFAOYSA-N;
 MW          205.345;      // g/mol [origin=calculated method=formula-sum]
-Tc          827.62;      // K   [origin=predictive method=joback]
-Pc          20.869;      // bar [origin=predictive method=joback]
-omega       0.7567;      // -   [origin=predictive method=lee-kesler]
-Tb          624.11;      // K   [origin=predictive method=joback]
-HvapTb      60337.0;      // J/mol [origin=predictive method=joback]
+Tc          885.21;      // K   [origin=predictive method=Tb/0.65]
+Pc          61.032;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3951;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          575.39;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60258.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5032285  2127.6687  -102.313);
+    Trange        (300.0  595.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1216.8741 -1.0957488 0.00036880681);
+    Trange        (300.0  575.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6134202  0.00142125  0);
+    Trange        (300.0  575.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.759146;
+        B     2755.4663;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  575.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6102954;
+        D     -0.00084218;
+        E     0;
+        Tmin  300.0;
+        Tmax  575.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.053179656;
+    B     0;
+    Tc    885.21;
+    n     1.18015;
+    Tmin  300.0;
+    Tmax  575.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-22.953 1.25732 -0.00074536 1.67e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-65.729884 1.4567929 -0.00096647594 2.603205e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -97626.0;      // J/mol ideal gas [network, indicative only]
+    s_298     615.964;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 87045.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 7; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "p-octylaniline" "4-n-octylaniline" "benzenamine, 4-octyl-" "4-octylphenylamine" "r317" "aniline,p-octyl- (6ci,7ci,8ci); 4-octylaniline; 4-octylphenylamine; 4-n-octylaniline;p-octylaniline; p-n-octylaniline" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -73440.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     640.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=236230.0
-}

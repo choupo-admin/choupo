@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-oxide-Phosphacyclohexan-1-ol-  (C5H13O2P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1OxidePhosphacyclohexan1Ol;
+formula     C5H13O2P;
+reviewStatus interim;
+InChIKey    HVSMSQXVXWYTSI-UHFFFAOYSA-N;
+MW          136.131;      // g/mol [origin=calculated method=formula-sum]
+Tc          886.07;      // K   [origin=predictive method=Tb/0.65]
+Pc          91.918;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5316;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          575.94;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66918.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8884555  2262.5118  -112.575);
+    Trange        (200.0  595.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1358.1879 -1.2754077 0.00045461581);
+    Trange        (200.0  575.9);
+}

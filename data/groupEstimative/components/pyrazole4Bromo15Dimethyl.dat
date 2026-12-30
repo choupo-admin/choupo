@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrazole, 4-bromo-1,5-dimethyl-  (C5H7BrN2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazole4Bromo15Dimethyl;
+formula     C5H7BrN2;
+reviewStatus interim;
+InChIKey    YWTIJBYUQXQACR-UHFFFAOYSA-N;
+MW          175.029;      // g/mol [origin=calculated method=formula-sum]
+Tc          782.17;      // K   [origin=predictive method=Tb/0.65]
+Pc          50.450;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3382;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          508.41;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49367.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4886857  2014.5106  -59.0394);
+    Trange        (200.0  528.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1833.4457 -1.4970302 0.00048593793);
+    Trange        (200.0  508.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0097726  0.00126129  0);
+    Trange        (200.0  508.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.446281;
+        B     2088.5496;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  508.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.070889206;
+    B     0;
+    Tc    782.17;
+    n     1.1043;
+    Tmin  200.0;
+    Tmax  508.4;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   165849.5;      // J/mol ideal gas [network, indicative only]
+    s_298     403.244;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 62233.0; }
+}

@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,10-Phenanthroline, 4-chloro-  (C12H7ClN2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        110Phenanthroline4Chloro;
+formula     C12H7ClN2;
+reviewStatus interim;
+InChIKey    BAEVILLEIGDCDN-UHFFFAOYSA-N;
+MW          214.652;      // g/mol [origin=calculated method=formula-sum]
+Tc          1002.68;      // K   [origin=predictive method=Tb/0.65]
+Pc          45.550;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2982;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          651.74;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62774.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.244746  2327.8417  -102.597);
+    Trange        (200.0  671.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1654.2769 -1.3255693 0.00040853932);
+    Trange        (200.0  651.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2681248  0.00129065  0);
+    Trange        (200.0  651.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.622299;
+        B     2482.3418;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  651.7;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-60.078107 1.0958625 -0.00089657609 2.9039217e-07);
+    Trange        (298.15  1000);
+}

@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: benzal diacetate  (C11H12O4, CAS 581-55-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Benzylidene diacetate  (C11H12O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        benzalDiacetate;
 formula     C11H12O4;
+reviewStatus interim;
 CAS         581-55-5;
 InChIKey    XRYSDRCNTMEYFH-UHFFFAOYSA-N;
 MW          208.213;      // g/mol [origin=calculated method=formula-sum]
-Tc          808.35;      // K   [origin=predictive method=joback]
-Pc          26.986;      // bar [origin=predictive method=joback]
-omega       0.7116;      // -   [origin=predictive method=lee-kesler]
-Tb          593.96;      // K   [origin=predictive method=joback]
-HvapTb      56782.0;      // J/mol [origin=predictive method=joback]
+Tc          832.16;      // K   [origin=predictive method=Tb/0.65]
+Pc          79.271;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4875;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          540.90;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59617.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8703216  2223.3806  -83.8514);
+    Trange        (320.0  560.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1484.2218 -1.2452532 0.00039804435);
+    Trange        (320.0  540.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4112119  0.00145912  0);
+    Trange        (320.0  540.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.199251;
+        B     2513.7546;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  540.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.8284538;
+        D     -0.00038591;
+        E     0;
+        Tmin  320.0;
+        Tmax  540.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.055799202;
+    B     0;
+    Tc    832.16;
+    n     0.962368;
+    Tmin  320.0;
+    Tmax  540.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (8.12 0.86624 -0.0004198 3.05e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-13.428699 0.95175141 -0.00064621141 1.7171119e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -673680.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     571.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-469030.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH3; count 2; } { group CH; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "[acetyloxy(phenyl)methyl] ethanoate" "benzylidene diacetate" "methanediol, phenyl-, diacetate" "phenylmethylene diacetate" "alpha,alpha-diacetoxytoluene" "acetyloxyphenylmethyl acetate" "(acetyloxy-phenylmethyl) acetate" "[acetyloxy(phenyl)methyl] acetate" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -673680.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     571.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-469030.0
-}

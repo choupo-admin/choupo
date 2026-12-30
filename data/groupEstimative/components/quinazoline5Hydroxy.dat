@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinazoline, 5-hydroxy-  (C8H6N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinazoline5Hydroxy;
+formula     C8H6N2O;
+reviewStatus interim;
+InChIKey    ATQUABCIJINPMX-UHFFFAOYSA-N;
+MW          146.149;      // g/mol [origin=calculated method=formula-sum]
+Tc          927.76;      // K   [origin=predictive method=Tb/0.65]
+Pc          55.988;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3659;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          603.04;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61773.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4140995  2190.2718  -106.198);
+    Trange        (200.0  623.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0705706  0.00156589  0);
+    Trange        (200.0  603.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.15845;
+        B     3191.7754;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  603.0;
+    }
+}

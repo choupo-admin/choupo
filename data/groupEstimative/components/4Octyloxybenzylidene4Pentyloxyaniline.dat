@@ -1,0 +1,65 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-octyloxybenzylidene-4'-pentyloxyaniline  (C26H37NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Octyloxybenzylidene4Pentyloxyaniline;
+formula     C26H37NO2;
+reviewStatus interim;
+InChIKey    BQUFUPDDQQREKN-UHFFFAOYSA-N;
+MW          395.587;      // g/mol [origin=calculated method=formula-sum]
+Tm          386.35;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1281.6299 -1.0282413 0.00031183462);
+    Trange        (386.4  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.3475461  0.00087467  0);
+    Trange        (386.4  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.537309;
+        B     3784.25;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  386.4;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8241114;
+        D     -0.00022638;
+        E     0;
+        Tmin  386.4;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.068746204;
+    B     0;
+    Tc    1153.85;
+    n     2.38441;
+    Tmin  386.4;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-107.12286 2.6351962 -0.0017610599 4.7294612e-07);
+    Trange        (298.15  1000);
+}

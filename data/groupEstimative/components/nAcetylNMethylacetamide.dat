@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-Acetyl-N-methylacetamide  (C5H9NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nAcetylNMethylacetamide;
+formula     C5H9NO2;
+reviewStatus interim;
+InChIKey    ZNQFZPCFVNOXJQ-UHFFFAOYSA-N;
+MW          115.132;      // g/mol [origin=calculated method=formula-sum]
+Tc          706.57;      // K   [origin=predictive method=Tb/0.65]
+Pc          57.895;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3836;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          459.27;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      46439.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6022177  1837.1751  -59.5792);
+    Trange        (250.0  479.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1301.9479 -0.97278965 0.00029372618);
+    Trange        (250.0  459.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9776384  0.00139818  0);
+    Trange        (250.0  459.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.067197;
+        B     1364.7775;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  459.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.2656748;
+        D     -0.00146946;
+        E     0;
+        Tmin  250.0;
+        Tmax  459.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.058621766;
+    B     0;
+    Tc    706.57;
+    n     0.813696;
+    Tmin  250.0;
+    Tmax  459.3;
+}

@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine-2,4(1H,3H)-dione, 1-methyl-  (C7H6N4O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine241H3HDione1Methyl;
+formula     C7H6N4O2;
+reviewStatus interim;
+InChIKey    UYKSIAWLPKJVJX-UHFFFAOYSA-N;
+MW          178.151;      // g/mol [origin=calculated method=formula-sum]

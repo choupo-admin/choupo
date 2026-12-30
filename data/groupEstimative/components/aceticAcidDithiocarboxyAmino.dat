@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetic acid, (dithiocarboxy)amino-  (C3H5NO2S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        aceticAcidDithiocarboxyAmino;
+formula     C3H5NO2S2;
+reviewStatus interim;
+InChIKey    PDQXSLJFPJSYBF-UHFFFAOYSA-N;
+MW          151.198;      // g/mol [origin=calculated method=formula-sum]
+Tc          856.58;      // K   [origin=predictive method=Tb/0.65]
+Pc          71.127;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4494;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          556.78;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60054.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7230727  2199.2121  -90.5824);
+    Trange        (200.0  576.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1869.9369 -1.6813702 0.00058217879);
+    Trange        (200.0  556.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.829793  0.0019205  0);
+    Trange        (200.0  556.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.01231;
+        B     2374.064;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  556.8;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (50.694222 0.31135964 -0.00011746795 -1.3657478e-08);
+    Trange        (298.15  1000);
+}

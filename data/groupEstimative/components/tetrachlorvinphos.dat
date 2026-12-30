@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Tetrachlorvinphos  (C10H9Cl4O4P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tetrachlorvinphos;
+formula     C10H9Cl4O4P;
+reviewStatus interim;
+InChIKey    UBCKGWBNUIFUST-UHFFFAOYSA-N;
+MW          365.952;      // g/mol [origin=calculated method=formula-sum]
+Tc          1015.09;      // K   [origin=predictive method=Tb/0.65]
+Pc          63.814;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4087;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          659.81;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70196.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5181374  2417.6292  -124.038);
+    Trange        (200.0  679.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8450757  0.00116306  0);
+    Trange        (200.0  659.8);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (75.567917 0.85406693 -0.00052784538 1.1419893e-07);
+    Trange        (298.15  1000);
+}

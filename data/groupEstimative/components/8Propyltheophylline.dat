@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 8-propyltheophylline  (C10H14N4O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        8Propyltheophylline;
+formula     C10H14N4O2;
+reviewStatus interim;
+InChIKey    LMQXNURVVYWBSR-UHFFFAOYSA-N;
+MW          222.248;      // g/mol [origin=calculated method=formula-sum]
+Tm          534.30;      // K   [origin=measured]

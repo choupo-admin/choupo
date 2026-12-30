@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrazolo[3,4-d]pyrimidine, 4-(4-chlorobenzylamino)-  (C12H10ClN5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazolo34DPyrimidine44Chlorobenzylamino;
+formula     C12H10ClN5;
+reviewStatus interim;
+InChIKey    HIJAYGQGZJIOQK-UHFFFAOYSA-N;
+MW          259.697;      // g/mol [origin=calculated method=formula-sum]

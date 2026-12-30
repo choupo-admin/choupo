@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-methoxy-4H -1,3,2-benzodioxaphosphorin 2-sulfide  (C8H9O3PS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Methoxy4H132Benzodioxaphosphorin2Sulfide;
+formula     C8H9O3PS;
+reviewStatus interim;
+InChIKey    OUNSASXJZHBGAI-UHFFFAOYSA-N;
+MW          216.191;      // g/mol [origin=calculated method=formula-sum]
+Tc          909.29;      // K   [origin=predictive method=Tb/0.65]
+Pc          35.245;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2135;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          591.04;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52501.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          327.90;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0296747  2062.614  -78.4533);
+    Trange        (327.9  611.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1753.0732 -1.560108 0.00051486123);
+    Trange        (327.9  591.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3338452  0.00131279  0);
+    Trange        (327.9  591.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.067957032;
+    B     0;
+    Tc    909.29;
+    n     1.24711;
+    Tmin  327.9;
+    Tmax  591.0;
+}

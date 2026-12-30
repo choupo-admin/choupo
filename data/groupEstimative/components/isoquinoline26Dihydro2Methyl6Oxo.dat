@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: isoquinoline, 2,6-dihydro-2-methyl-6-oxo-  (C10H9NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        isoquinoline26Dihydro2Methyl6Oxo;
+formula     C10H9NO;
+reviewStatus interim;
+InChIKey    PCMZOBJZBLCMBV-UHFFFAOYSA-N;
+MW          159.188;      // g/mol [origin=calculated method=formula-sum]
+Tc          982.39;      // K   [origin=predictive method=Tb/0.65]
+Pc          46.204;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3016;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          638.55;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62050.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.226959  2241.7268  -107.495);
+    Trange        (200.0  658.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0862674  0.00154666  0);
+    Trange        (200.0  638.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.315091;
+        B     2462.7271;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  638.6;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-44.380766 0.89454374 -0.00067841194 2.07063e-07);
+    Trange        (298.15  1000);
+}

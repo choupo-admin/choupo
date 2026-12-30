@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-hexyloxybromobenzene  (C12H17BrO, CAS 30752-19-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-Bromo-4-(hexyloxy)benzene  (C12H17BrO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4Hexyloxybromobenzene;
 formula     C12H17BrO;
+reviewStatus interim;
 CAS         30752-19-3;
 InChIKey    GKLMJONYGGTHHM-UHFFFAOYSA-N;
 MW          257.171;      // g/mol [origin=calculated method=formula-sum]
-Tc          806.45;      // K   [origin=predictive method=joback]
-Pc          24.950;      // bar [origin=predictive method=joback]
-omega       0.6910;      // -   [origin=predictive method=lee-kesler]
-Tb          594.40;      // K   [origin=predictive method=joback]
-HvapTb      54089.0;      // J/mol [origin=predictive method=joback]
+Tc          877.28;      // K   [origin=predictive method=Tb/0.65]
+Pc          55.287;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3659;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          570.23;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57391.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5006731  2191.5776  -82.6665);
+    Trange        (200.0  590.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1556.6603 -1.2390796 0.00038769733);
+    Trange        (200.0  570.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5163906  0.00113817  0);
+    Trange        (200.0  570.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.364195;
+        B     2091.2356;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  570.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.9612798;
+        D     -0.00058836;
+        E     0;
+        Tmin  200.0;
+        Tmax  570.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.060411269;
+    B     0;
+    Tc    877.28;
+    n     1.3421;
+    Tmin  200.0;
+    Tmax  570.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (6.065 0.98042 -0.00055356 1.115e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-41.942176 1.2139398 -0.00084418404 2.4058808e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -158796.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     583.701;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 77162.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 5; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group Br; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-bromanyl-4-hexoxy-benzene" "1-(4-bromophenoxy)hexane" "1-bromo-4-hexyloxybenzene" "p-bromophenylhexyl ether" "1-bromo-4-hexoxybenzene" "1-bromo-4-n-hexyloxybenzene" "1-bromo-4-(hexyloxy)benzene" "benzene, 1-bromo-4-(hexyloxy)-" "p-hexyloxybromobenzene" "4-bromophenyl hexyl ether" "4-n-hexyloxybromobenzene" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -171840.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     573.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=62260.0
-}

@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: hedione  (C13H22O3, CAS 24851-98-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Methyl dihydrojasmonate  (C13H22O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        hedione;
 formula     C13H22O3;
+reviewStatus interim;
 CAS         24851-98-7;
 InChIKey    KVWWIYGFBYDJQC-UHFFFAOYSA-N;
 MW          226.316;      // g/mol [origin=calculated method=formula-sum]
-Tc          834.10;      // K   [origin=predictive method=joback]
-Pc          19.254;      // bar [origin=predictive method=joback]
-omega       0.7658;      // -   [origin=predictive method=lee-kesler]
-Tb          633.69;      // K   [origin=predictive method=joback]
-HvapTb      56134.0;      // J/mol [origin=predictive method=joback]
+Tc          887.60;      // K   [origin=predictive method=Tb/0.65]
+Pc          61.227;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3981;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          576.94;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60066.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5529622  2193.6583  -94.5223);
+    Trange        (200.0  596.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1293.6006 -1.0298052 0.00032169802);
+    Trange        (200.0  576.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5995888  0.00141061  0);
+    Trange        (200.0  576.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.903468;
+        B     2794.5493;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  576.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6654048;
+        D     -0.00088076;
+        E     0;
+        Tmin  200.0;
+        Tmax  576.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.06035771;
+    B     0;
+    Tc    887.60;
+    n     1.4709;
+    Tmin  200.0;
+    Tmax  576.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-1.635 1.12094 -0.0004168 -1.53e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-27.670504 1.2849059 -0.00079769951 1.9333461e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -677132.0;      // J/mol ideal gas [network, indicative only]
+    s_298     686.791;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 88586.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 5; } { group CH2_ring; count 2; } { group CH_ring; count 2; } { group CdO_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl 2-(3-oxidanylidene-2-pentyl-cyclopentyl)ethanoate" "kharismal" "methyl dihydrojasmonate" "cyclopentaneacetic acid, 3-oxo-2-pentyl-, methyl ester" "methyl (3-oxo-2-pentylcyclopentyl)acetate" "methyl 2-(3-oxo-2-pentylcyclopentyl)acetate" "methyl(2-amyl-3-oxocyclopentyl)acetate" "methyl 3-oxo-2-pentylcyclopentaneacetate" "methyl (2-pentyl-3-oxocyclopentyl)acetate" "methyl 3-oxo-2-pentyl-cyclopentaneacetate" "dihydrojasmonic acid methyl ester" "(1r,2r)-methyl dihydrojasmonate" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -726490.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     542.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-345540.0
-}

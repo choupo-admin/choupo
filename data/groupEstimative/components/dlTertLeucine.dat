@@ -1,31 +1,61 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: dl-tert-leucine  (C6H13NO2, CAS 33105-81-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: DL-tert-leucine  (C6H13NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        dlTertLeucine;
 formula     C6H13NO2;
+reviewStatus interim;
 CAS         33105-81-6;
 InChIKey    NPDBDJFLKKQMCM-UHFFFAOYSA-N;
 MW          131.175;      // g/mol [origin=calculated method=formula-sum]
-Tc          767.33;      // K   [origin=predictive method=joback]
-Pc          38.057;      // bar [origin=predictive method=joback]
-omega       0.7327;      // -   [origin=predictive method=lee-kesler]
-Tb          551.25;      // K   [origin=predictive method=joback]
-HvapTb      55071.0;      // J/mol [origin=predictive method=joback]
+Tc          785.32;      // K   [origin=predictive method=Tb/0.65]
+Pc          94.305;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5460;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          510.46;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58629.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.0469352  2162.3213  -81.527);
+    Trange        (370.0  530.5);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.58707;
+        D     -0.0010753;
+        E     0;
+        Tmin  370.0;
+        Tmax  510.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.044069051;
+    B     0;
+    Tc    785.32;
+    n     0.740154;
+    Tmin  370.0;
+    Tmax  510.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-17.63 0.81826 -0.0005936 1.706e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-1.5069203 0.71239044 -0.00039655163 7.6349765e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -493662.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     461.320;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 74088.0; }
 }
 groups
 {
@@ -33,9 +63,3 @@ groups
     joback ( { group CH3; count 3; } { group CH; count 1; } { group C; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-azanyl-3,3-dimethyl-butanoic acid" "2-amino-3,3-dimethylbutanoic acid" "t-butylglycine" "tert-butylglycine" "3-methyl valine" "dl-tert-butylglycine" "tert-leucine" "3-methylvaline" "dl-t-butylglycine" "2-amino-3,3-dimethyl-butyric acid" "h-dl-tle-oh" "h-tbu-dl-gly-oh" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -497680.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     446.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-277420.0
-}

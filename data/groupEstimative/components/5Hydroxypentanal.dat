@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 5-hydroxypentanal  (C5H10O2, CAS 4221-03-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 5-hydroxy-1-pentanal  (C5H10O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        5Hydroxypentanal;
 formula     C5H10O2;
+reviewStatus interim;
 CAS         4221-03-8;
 InChIKey    CNRGMQRNYAIBTN-UHFFFAOYSA-N;
 MW          102.133;      // g/mol [origin=calculated method=formula-sum]
-Tc          623.20;      // K   [origin=predictive method=joback]
-Pc          42.607;      // bar [origin=predictive method=joback]
-omega       0.9019;      // -   [origin=predictive method=lee-kesler]
-Tb          454.84;      // K   [origin=predictive method=joback]
-HvapTb      50123.0;      // J/mol [origin=predictive method=joback]
+Tc          762.30;      // K   [origin=predictive method=Tb/0.65]
+Pc          77.690;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4779;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          495.50;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54833.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7832025  1956.5424  -85.9633);
+    Trange        (200.0  515.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1290.8172 -1.0157975 0.00032100855);
+    Trange        (200.0  495.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.718305  0.00231638  0);
+    Trange        (200.0  495.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.917945;
+        B     2846.1829;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  495.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.426435;
+        D     -0.00079925;
+        E     0;
+        Tmin  200.0;
+        Tmax  495.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.060720404;
+    B     0;
+    Tc    762.30;
+    n     0.893618;
+    Tmin  200.0;
+    Tmax  495.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (15.034 0.4873 -0.0002716 5.6e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-2.9308443 0.56799207 -0.00033910509 7.7733744e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -410510.0;      // J/mol ideal gas [measured]
+    s_298     427.064;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 69395.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH2; count 4; } { group OH; count 1; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "5-oxidanylpentanal" "pentanal, 5-hydroxy-" "5-hydroxy-pentanal" "5-hydroxyvaleraldehyde" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -384340.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     420.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-245120.0
-}

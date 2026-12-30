@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,2,2,3,3,4,4-octafluorobutane  (C4H2F8)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        11223344Octafluorobutane;
+formula     C4H2F8;
+reviewStatus interim;
+InChIKey    LKLFXAVIFCLZQS-UHFFFAOYSA-N;
+MW          202.044;      // g/mol [origin=calculated method=formula-sum]
+Tc          459.80;      // K   [origin=measured]
+Pc          27.523;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3659;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          317.40;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      29922.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.0917688  1076.1285  -54.0306);
+    Trange        (210.0  337.4);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (3016.2041 -6.1886228 0.0044070303);
+    Trange        (210.0  317.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8562792  0.0021542  0);
+    Trange        (210.0  317.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.731762;
+        B     1344.8928;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  317.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7842986;
+        D     -0.00312372;
+        E     0;
+        Tmin  210.0;
+        Tmax  317.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.20844781;
+    B     0;
+    Tc    459.80;
+    n     2.68914;
+    Tmin  210.0;
+    Tmax  317.4;
+}

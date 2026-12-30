@@ -1,0 +1,49 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-oxa-6-thiaadamantane  (C8H12OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Oxa6Thiaadamantane;
+formula     C8H12OS;
+reviewStatus interim;
+InChIKey    CNCCRDZMWDKOED-UHFFFAOYSA-N;
+MW          156.243;      // g/mol [origin=calculated method=formula-sum]
+Tc          796.42;      // K   [origin=predictive method=Tb/0.65]
+Pc          37.244;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2334;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          517.68;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      46517.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          557.00;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1181292  1865.2774  -64.103);
+    Trange        (367.7  537.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1449.0436 -0.9707251 0.00025764763);
+    Trange        (367.7  517.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0252166  0.00143238  0);
+    Trange        (367.7  517.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.318356;
+        B     2545.4526;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  367.7;
+        Tmax  517.7;
+    }
+}

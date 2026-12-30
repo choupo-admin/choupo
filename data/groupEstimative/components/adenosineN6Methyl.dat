@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: adenosine, N(6)-methyl-  (C11H15N5O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        adenosineN6Methyl;
+formula     C11H15N5O4;
+reviewStatus interim;
+InChIKey    VQAYFKKCNSOZKM-IOSLPCCCSA-N;
+MW          281.272;      // g/mol [origin=calculated method=formula-sum]

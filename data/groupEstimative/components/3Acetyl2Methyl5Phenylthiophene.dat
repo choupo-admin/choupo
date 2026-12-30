@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-acetyl-2-methyl-5-phenylthiophene  (C13H12OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Acetyl2Methyl5Phenylthiophene;
+formula     C13H12OS;
+reviewStatus interim;
+InChIKey    GREAZYFTAJMZFD-UHFFFAOYSA-N;
+MW          216.298;      // g/mol [origin=calculated method=formula-sum]
+Tc          964.13;      // K   [origin=predictive method=Tb/0.65]
+Pc          49.792;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3281;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          626.68;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61872.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3330202  2275.5489  -100.826);
+    Trange        (370.0  646.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4168732  0.00133903  0);
+    Trange        (370.0  626.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.007342;
+        B     2711.5105;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  626.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9874162;
+        D     7.501e-05;
+        E     0;
+        Tmin  370.0;
+        Tmax  626.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.055722136;
+    B     0;
+    Tc    964.13;
+    n     0.938244;
+    Tmin  370.0;
+    Tmax  626.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-55.099317 1.2268469 -0.0009274662 2.842467e-07);
+    Trange        (298.15  1000);
+}

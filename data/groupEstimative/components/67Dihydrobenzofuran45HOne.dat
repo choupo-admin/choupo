@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6,7-dihydrobenzofuran-4(5H)-one  (C8H8O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        67Dihydrobenzofuran45HOne;
+formula     C8H8O2;
+reviewStatus interim;
+InChIKey    DXWQOYPYNPSVRL-UHFFFAOYSA-N;
+MW          136.150;      // g/mol [origin=calculated method=formula-sum]
+Tc          812.07;      // K   [origin=predictive method=Tb/0.65]
+Pc          54.197;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3609;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          527.84;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52523.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5243865  2073.6306  -68.9409);
+    Trange        (340.0  547.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1459.5735 -1.0600181 0.00030148387);
+    Trange        (340.0  527.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9089041  0.00153294  0);
+    Trange        (340.0  527.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.83832;
+        B     1959.6819;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  527.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7458092;
+        D     -0.00055749;
+        E     0;
+        Tmin  340.0;
+        Tmax  527.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.05924148;
+    B     0;
+    Tc    812.07;
+    n     0.852683;
+    Tmin  340.0;
+    Tmax  527.8;
+}

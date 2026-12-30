@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-bromo-2-methylpentane  (C6H13Br, CAS 4283-80-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-Bromo-2-methylpentane  (C6H13Br)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Bromo2Methylpentane;
 formula     C6H13Br;
+reviewStatus interim;
 CAS         4283-80-1;
 InChIKey    JXHHVVMPTVKBGI-UHFFFAOYSA-N;
 MW          165.074;      // g/mol [origin=calculated method=formula-sum]
-Tc          596.22;      // K   [origin=predictive method=joback]
-Pc          34.359;      // bar [origin=predictive method=joback]
-omega       0.3273;      // -   [origin=predictive method=lee-kesler]
-Tb          399.81;      // K   [origin=predictive method=joback]
-HvapTb      34089.0;      // J/mol [origin=predictive method=joback]
+Tc          622.23;      // K   [origin=predictive method=Tb/0.65]
+Pc          34.542;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2047;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          404.45;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35997.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9583483  1359.1886  -60.579);
+    Trange        (200.0  424.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1474.4736 -1.3545853 0.0004986784);
+    Trange        (200.0  404.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9834086  0.00135415  0);
+    Trange        (200.0  404.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.788756;
+        B     1129.1639;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  404.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9257318;
+        D     -0.00157281;
+        E     0;
+        Tmin  200.0;
+        Tmax  404.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.064821375;
+    B     0;
+    Tc    622.23;
+    n     1.40787;
+    Tmin  200.0;
+    Tmax  404.4;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -182616.0;      // J/mol ideal gas [network, indicative only]
+    s_298     414.751;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 40280.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 3; } { group CH2; count 2; } { group C; count 1; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-bromanyl-2-methyl-pentane" "pentane, 2-bromo-2-methyl-" "tert-hexane, bromo-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -149590.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     401.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=16800.0
-}

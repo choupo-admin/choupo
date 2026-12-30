@@ -1,25 +1,74 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: cyclobutanone  (C4H6O, CAS 1191-95-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: cyclobutanone  (C4H6O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        cyclobutanone;
 formula     C4H6O;
+reviewStatus interim;
 CAS         1191-95-3;
 InChIKey    SHQSVMDWKBRBGB-UHFFFAOYSA-N;
 MW          70.091;      // g/mol [origin=calculated method=formula-sum]
-Tc          588.15;      // K   [origin=predictive method=joback]
-Pc          52.586;      // bar [origin=predictive method=joback]
-omega       0.2744;      // -   [origin=predictive method=lee-kesler]
-Tb          374.62;      // K   [origin=predictive method=joback]
-HvapTb      29139.0;      // J/mol [origin=predictive method=joback]
+Tc          586.38;      // K   [origin=predictive method=Tb/0.65]
+Pc          40.252;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2600;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          381.15;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      34982.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          221.38;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2076963  1403.7683  -47.0754);
+    Trange        (221.4  401.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1229.2067 -1.0220814 0.0003467685);
+    Trange        (221.4  381.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.4270681  0.00138645  0);
+    Trange        (221.4  381.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.165981;
+        B     879.90662;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  221.4;
+        Tmax  381.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.3983942;
+        D     -0.00153249;
+        E     0;
+        Tmin  221.4;
+        Tmax  381.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.059254561;
+    B     0;
+    Tc    586.38;
+    n     0.834543;
+    Tmin  221.4;
+    Tmax  381.1;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +76,15 @@ idealGasHeatCapacity
     coefficients  (-25.62 0.3833 -0.000179 2.1e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2; count 2; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH2_ring; count 3; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "cyclobutyloxy" "cyclobutanon" "1-oxocyclobutane" "agn-pc-0cqccc" "cyclobutanone, stab. with ca 0.01% bht" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -176610.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     205.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-83430.0
 }
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2_ring; count 3; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "cyclobutyloxy" "cyclobutanon" "1-oxocyclobutane" "agn-pc-0cqccc" "cyclobutanone, stab. with ca 0.01% bht" );

@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: hexadecanenitrile  (C16H31N, CAS 629-79-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: hexadecanenitrile  (C16H31N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        hexadecanenitrile;
 formula     C16H31N;
+reviewStatus interim;
 CAS         629-79-8;
 InChIKey    WGXGAUQEMYSVJM-UHFFFAOYSA-N;
 MW          237.431;      // g/mol [origin=calculated method=formula-sum]
-Tc          842.04;      // K   [origin=predictive method=joback]
-Pc          12.949;      // bar [origin=predictive method=joback]
-omega       0.8697;      // -   [origin=predictive method=lee-kesler]
-Tb          667.76;      // K   [origin=predictive method=joback]
-HvapTb      61688.0;      // J/mol [origin=predictive method=joback]
+Tc          933.76;      // K   [origin=predictive method=Tb/0.65]
+Pc          56.136;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3627;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          606.94;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63084.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3258956  2086.5695  -123.963);
+    Trange        (310.0  626.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1090.071 -0.93862462 0.0003019691);
+    Trange        (310.0  606.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8210492  0.00136828  0);
+    Trange        (310.0  606.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.176212;
+        B     2125.4019;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  606.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4792924;
+        D     -0.00127938;
+        E     0;
+        Tmin  310.0;
+        Tmax  606.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.052098353;
+    B     0;
+    Tc    933.76;
+    n     1.51907;
+    Tmin  310.0;
+    Tmax  606.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (5.344 1.45862 -0.0008156 1.729e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-71.06466 1.7905144 -0.0011226091 2.8144779e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -214672.0;      // J/mol ideal gas [network, indicative only]
+    s_298     794.941;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 94873.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 14; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "palmitonitrile" "1-cyanopentadecane" "palmitic acid, nitrile" "palmitonitrile (8ci)" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -208690.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     785.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=217020.0
-}

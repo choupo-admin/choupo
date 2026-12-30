@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-hydroxy-2-(3-iodophenyl)acetic acid  (C8H7IO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Hydroxy23IodophenylAceticAcid;
+formula     C8H7IO3;
+reviewStatus interim;
+InChIKey    PWFDYHFRJKSBQO-UHFFFAOYSA-N;
+MW          278.045;      // g/mol [origin=calculated method=formula-sum]
+Tc          1015.08;      // K   [origin=predictive method=Tb/0.65]
+Pc          62.043;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3973;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          659.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70135.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          370.10;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.4477309  2344.7663  -131.939);
+    Trange        (370.1  679.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2310.7948 -1.988807 0.00062322183);
+    Trange        (370.1  659.8);
+}
+surfaceTension   // network, screening only
+{
+    A     0.071910258;
+    B     0;
+    Tc    1015.08;
+    n     1.22527;
+    Tmin  370.1;
+    Tmax  659.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (0.45433371 0.7435636 -0.00055397454 1.6314296e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -396895.0;      // J/mol ideal gas [network, indicative only]
+    s_298     498.403;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 111328.0; }
+}

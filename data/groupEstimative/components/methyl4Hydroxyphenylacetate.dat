@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: methyl 4-hydroxyphenylacetate  (C9H10O3, CAS 14199-15-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Methyl 4-hydroxy-phenylacetate  (C9H10O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        methyl4Hydroxyphenylacetate;
 formula     C9H10O3;
+reviewStatus interim;
 CAS         14199-15-6;
 InChIKey    XGDZEDRBLVIUMX-UHFFFAOYSA-N;
 MW          166.176;      // g/mol [origin=calculated method=formula-sum]
-Tc          796.48;      // K   [origin=predictive method=joback]
-Pc          39.209;      // bar [origin=predictive method=joback]
-omega       0.7337;      // -   [origin=predictive method=lee-kesler]
-Tb          571.04;      // K   [origin=predictive method=joback]
-HvapTb      58325.0;      // J/mol [origin=predictive method=joback]
+Tc          874.86;      // K   [origin=predictive method=Tb/0.65]
+Pc          91.110;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5302;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          568.66;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65619.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9150144  2273.8361  -105.49);
+    Trange        (340.0  588.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1559.4527 -1.289249 0.00040274752);
+    Trange        (340.0  568.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.197365  0.00167596  0);
+    Trange        (340.0  568.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.800879;
+        B     3087.9893;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  568.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6946552;
+        D     -0.00034409;
+        E     0;
+        Tmin  340.0;
+        Tmax  568.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.061093979;
+    B     0;
+    Tc    874.86;
+    n     0.864116;
+    Tmin  340.0;
+    Tmax  568.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-22.709 0.87972 -0.00065876 1.974e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-16.772349 0.8530018 -0.00059090854 1.6264762e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -469863.5;      // J/mol ideal gas [network, indicative only]
+    s_298     489.412;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 86784.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group OH_phenol; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl 2-(4-hydroxyphenyl)ethanoate" "methyl 2-(4-hydroxyphenyl)acetate" "4-hydroxyphenylacetic acid methyl ester" "benzeneacetic acid, 4-hydroxy-, methyl ester" "methyl4-hydroxyphenylacetate" "methyl (4-hydroxyphenyl)acetate" "acetic acid, (p-hydroxyphenyl)-, methyl ester" "4-hydroxybenzeneacetic acid methyl ester" "(4-hydroxy-phenyl)-acetic acid methyl ester" "aceticacid, (p-hydroxyphenyl)-, methyl ester (6ci,7ci,8ci);(4-hydroxyphenyl)aceticacid methyl ester;4-hydroxybenzeneacetic acid methyl ester;methyl(4-hydroxyphenyl)acetate;methyl (p-hydroxyphenyl)acetate;methyl 2-(p-hydroxyphenyl)acetate;p-hydroxyphenylacetic acid methyl ester;" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -487150.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     477.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-327680.0
-}

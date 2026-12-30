@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzimidazole, 2-chloro-  (C7H5ClN2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzimidazole2Chloro;
+formula     C7H5ClN2;
+reviewStatus interim;
+InChIKey    AYPSHJCKSDNETA-UHFFFAOYSA-N;
+MW          152.581;      // g/mol [origin=calculated method=formula-sum]
+Tc          905.75;      // K   [origin=predictive method=Tb/0.65]
+Pc          60.055;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3912;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          588.74;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61070.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5241949  2218.4328  -97.7692);
+    Trange        (200.0  608.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0149269  0.00148807  0);
+    Trange        (200.0  588.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.85231;
+        B     2914.9434;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  588.7;
+    }
+}

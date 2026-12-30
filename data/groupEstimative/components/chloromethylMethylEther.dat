@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: chloromethyl methyl ether  (C2H5ClO, CAS 107-30-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: methyl(chloromethyl) ether  (C2H5ClO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        chloromethylMethylEther;
 formula     C2H5ClO;
+reviewStatus interim;
 CAS         107-30-2;
 InChIKey    XJUZRXYOEPSWMB-UHFFFAOYSA-N;
 MW          80.511;      // g/mol [origin=calculated method=formula-sum]
-Tc          477.97;      // K   [origin=predictive method=joback]
-Pc          46.657;      // bar [origin=predictive method=joback]
-omega       0.2464;      // -   [origin=predictive method=lee-kesler]
-Tb          305.21;      // K   [origin=predictive method=joback]
-HvapTb      26841.0;      // J/mol [origin=predictive method=joback]
+Tc          509.14;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.446;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2690;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          330.94;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      30734.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2146151  1208.555  -43.7985);
+    Trange        (200.0  350.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1537.3394 -1.9265889 0.00093542666);
+    Trange        (200.0  330.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.6348261  0.00083987  0);
+    Trange        (200.0  330.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.942712;
+        B     938.08423;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  330.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.2213118;
+        D     -0.00240191;
+        E     0;
+        Tmin  200.0;
+        Tmax  330.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.092822074;
+    B     0;
+    Tc    509.14;
+    n     1.43122;
+    Tmin  200.0;
+    Tmax  330.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (39.461 0.13742 5.6e-06 -3.32e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (12.408955 0.25706847 -0.00015590954 3.8199161e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -229719.5;      // J/mol ideal gas [network, indicative only]
+    s_298     303.205;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 27366.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group Cl; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "chloranyl(methoxy)methane" "methane, chloromethoxy-" "methoxymethyl chloride" "chlorodimethyl ether" "cmme" "chloro(methoxy)methane" "chloromethoxymethane" "methoxychloromethane" "methyl chloromethyl ether" "ether, chloromethyl methyl" "dimethylchloroether" "ether, dimethyl chloro" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -232570.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     278.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-150970.0
-}

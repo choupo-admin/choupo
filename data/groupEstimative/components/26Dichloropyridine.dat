@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,6-dichloropyridine  (C5H3Cl2N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        26Dichloropyridine;
+formula     C5H3Cl2N;
+reviewStatus interim;
+InChIKey    FILKGCRCWDMBKA-UHFFFAOYSA-N;
+MW          147.986;      // g/mol [origin=calculated method=formula-sum]
+Tc          754.19;      // K   [origin=predictive method=Tb/0.65]
+Pc          42.958;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2837;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          490.22;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45554.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.31811  1878.2261  -54.6817);
+    Trange        (370.0  510.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1757.5915 -1.3448382 0.00039969139);
+    Trange        (370.0  490.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8610506  0.00101489  0);
+    Trange        (370.0  490.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.443268;
+        B     1628.2081;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  490.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.058908623;
+    B     0;
+    Tc    754.19;
+    n     0.888234;
+    Tmin  370.0;
+    Tmax  490.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-5.3803275 0.47665717 -0.00040521823 1.3632988e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   66601.5;      // J/mol ideal gas [network, indicative only]
+    s_298     332.392;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 57792.0; }
+}

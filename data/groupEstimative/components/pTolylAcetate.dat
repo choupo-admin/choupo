@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: p-tolyl acetate  (C9H10O2, CAS 140-39-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: acetic acid, 4-tolyl ester  (C9H10O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        pTolylAcetate;
 formula     C9H10O2;
+reviewStatus interim;
 CAS         140-39-6;
 InChIKey    CDJJKTLOZJAGIZ-UHFFFAOYSA-N;
 MW          150.177;      // g/mol [origin=calculated method=formula-sum]
-Tc          709.82;      // K   [origin=predictive method=joback]
-Pc          32.246;      // bar [origin=predictive method=joback]
-omega       0.4872;      // -   [origin=predictive method=lee-kesler]
-Tb          495.40;      // K   [origin=predictive method=joback]
-HvapTb      45973.0;      // J/mol [origin=predictive method=joback]
+Tc          760.06;      // K   [origin=predictive method=Tb/0.65]
+Pc          61.564;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4051;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          494.04;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50638.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6833322  2019.0143  -62.4044);
+    Trange        (200.0  514.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1392.2387 -1.2454242 0.00043706648);
+    Trange        (200.0  494.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1036525  0.00142969  0);
+    Trange        (200.0  494.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.703985;
+        B     1680.896;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  494.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6796766;
+        D     -0.00092257;
+        E     0;
+        Tmin  200.0;
+        Tmax  494.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.062777348;
+    B     0;
+    Tc    760.06;
+    n     1.14106;
+    Tmin  200.0;
+    Tmax  494.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (0.51 0.66564 -0.00033536 3.94e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-28.099543 0.80357495 -0.0005782229 1.6891626e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -305405.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     463.074;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 59725.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(4-methylphenyl) ethanoate" "p-cresyl acetate" "4-methylphenyl acetate" "4-tolyl acetate" "narceol" "acetic acid, p-tolyl ester" "cresyl acetate" "acetic acid, 4-methylphenyl ester" "p-acetoxytoluene" "4-acetoxytoluene" "p-cresol acetate" "p-tolyl ethanoate" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -321310.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     445.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-182690.0
-}

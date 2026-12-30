@@ -1,31 +1,49 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: pentachloroaniline  (C6H2Cl5N, CAS 527-20-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: pentachlorobenzenamine  (C6H2Cl5N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        pentachloroaniline;
 formula     C6H2Cl5N;
+reviewStatus interim;
 CAS         527-20-8;
 InChIKey    KHCZSJXTDDHLGJ-UHFFFAOYSA-N;
 MW          265.339;      // g/mol [origin=calculated method=formula-sum]
-Tc          907.16;      // K   [origin=predictive method=joback]
-Pc          36.029;      // bar [origin=predictive method=joback]
-omega       0.6712;      // -   [origin=predictive method=lee-kesler]
-Tb          648.14;      // K   [origin=predictive method=joback]
-HvapTb      67102.0;      // J/mol [origin=predictive method=joback]
+Tc          965.31;      // K   [origin=predictive method=Tb/0.65]
+Pc          28.305;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1391;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          627.45;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52184.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          507.05;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.7937177  2072.4919  -80.3316);
+    Trange        (507.0  647.5);
+}
+surfaceTension   // network, screening only
+{
+    A     0.058706948;
+    B     0;
+    Tc    965.31;
+    n     1.21915;
+    Tmin  507.0;
+    Tmax  627.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (105.97 0.2933 -0.000144 1.72e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (49.270488 0.64172187 -0.00058687082 2.0533433e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -43150.0;      // J/mol ideal gas [network, indicative only]
+    s_298     424.574;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 82399.0; }
 }
 groups
 {
@@ -33,9 +51,3 @@ groups
     joback ( { group dC_ring; count 6; } { group Cl; count 5; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3,4,5,6-pentakis(chloranyl)aniline" "2,3,4,5,6-pentachloroaniline" "pentachloroaminobenzene" "benzenamine, 2,3,4,5,6-pentachloro-" "pca (van)" "2,3,4,5,6-pentachlorobenzenamine" "aniline, 2,3,4,5,6-pentachloro-" "2,4,5,6-pentachloroaniline" "2,4,5,6-pentachlorobenzenamine" "aniline,3,4,5,6-pentachloro-" "2,3,4,5,6-pentachlorophenylamine" "benzenamine,3,4,5,6-pentachloro-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -32900.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     471.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=70700.0
-}

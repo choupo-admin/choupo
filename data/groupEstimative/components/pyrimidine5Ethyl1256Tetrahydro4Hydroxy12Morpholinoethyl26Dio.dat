@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 5-ethyl-1,2,5,6-tetrahydro-4-hydroxy-1-(2-morpholinoethyl)-2,6-dioxo-5-phenyl-  (C18H23N3O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine5Ethyl1256Tetrahydro4Hydroxy12Morpholinoethyl26Dio;
+formula     C18H23N3O4;
+reviewStatus interim;
+InChIKey    KGTVUGKJYOTMDE-UHFFFAOYSA-N;
+MW          345.399;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1578.717 -1.4990731 0.00054303321);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.2714116  0.00070772  0);
+    Trange        (200.0  550.0);
+}

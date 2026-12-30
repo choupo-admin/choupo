@@ -1,31 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,11-dicyclohexyldodecane  (C24H46, CAS 95746-44-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,11-dicyclohexyldodecane  (C24H46)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        211Dicyclohexyldodecane;
 formula     C24H46;
+reviewStatus interim;
 CAS         95746-44-4;
 InChIKey    XRYHSQOKQNAHPP-UHFFFAOYSA-N;
 MW          334.632;      // g/mol [origin=calculated method=formula-sum]
-Tc          989.22;      // K   [origin=predictive method=joback]
-Pc          10.433;      // bar [origin=predictive method=joback]
-omega       0.7315;      // -   [origin=predictive method=lee-kesler]
-Tb          786.94;      // K   [origin=predictive method=joback]
-HvapTb      69100.0;      // J/mol [origin=predictive method=joback]
+Tc          1052.92;      // K   [origin=predictive method=Tb/0.65]
+Pc          39.228;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2390;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          684.40;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65288.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          300.60;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8957999  2078.4961  -150.09);
+    Trange        (300.6  704.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1101.6522 -0.82259272 0.00023290094);
+    Trange        (300.6  684.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.1740509  0.00104701  0);
+    Trange        (300.6  684.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.592087;
+        B     3684.9832;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.6;
+        Tmax  684.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.049471882;
+    B     0;
+    Tc    1052.92;
+    n     1.71604;
+    Tmin  300.6;
+    Tmax  684.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-153.502 2.53984 -0.0014502 2.926e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-103.62887 2.4768685 -0.0015635623 3.9986861e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -440610.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     1010.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=195220.0
 }
 groups
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 8; } { group CH; count 2; } { group CH2_ring; count 10; } { group CH_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "11-cyclohexyldodecan-2-ylcyclohexane" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -440610.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1010.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=195220.0
-}

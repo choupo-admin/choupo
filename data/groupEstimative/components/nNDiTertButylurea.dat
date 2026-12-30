@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N'-di-tert-butylurea  (C9H20N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nNDiTertButylurea;
+formula     C9H20N2O;
+reviewStatus interim;
+InChIKey    WSABLXKFAPKFSO-UHFFFAOYSA-N;
+MW          172.272;      // g/mol [origin=calculated method=formula-sum]
+Tc          841.24;      // K   [origin=predictive method=Tb/0.65]
+Pc          67.546;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4163;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          546.81;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61231.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3389171  1755.3139  -141.72);
+    Trange        (420.0  566.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1225.1988 -0.92320522 0.00026470519);
+    Trange        (420.0  546.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5026433  0.0014994  0);
+    Trange        (420.0  546.8);
+}
+surfaceTension   // network, screening only
+{
+    A     0.041053533;
+    B     0;
+    Tc    841.24;
+    n     0.860558;
+    Tmin  420.0;
+    Tmax  546.8;
+}

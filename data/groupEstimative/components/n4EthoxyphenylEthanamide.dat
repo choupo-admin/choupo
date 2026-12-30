@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(4-ethoxyphenyl)ethanamide  (C10H13NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n4EthoxyphenylEthanamide;
+formula     C10H13NO2;
+reviewStatus interim;
+InChIKey    CPJSUEIXXCENMM-UHFFFAOYSA-N;
+MW          179.219;      // g/mol [origin=calculated method=formula-sum]
+Tc          934.06;      // K   [origin=predictive method=Tb/0.65]
+Pc          90.997;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5268;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          607.14;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70678.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          408.15;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.8475749  2340.7921  -123.689);
+    Trange        (408.1  627.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1472.772 -1.2609988 0.00039512413);
+    Trange        (408.1  607.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3455642  0.00154815  0);
+    Trange        (408.1  607.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.634388;
+        B     3446.064;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  408.1;
+        Tmax  607.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.056607583;
+    B     0;
+    Tc    934.06;
+    n     0.972909;
+    Tmin  408.1;
+    Tmax  607.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-27.314842 0.96826026 -0.00065015239 1.7176241e-07);
+    Trange        (298.15  1000);
+}

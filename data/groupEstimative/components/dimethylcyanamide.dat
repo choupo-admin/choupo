@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dimethylcyanamide  (C3H6N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dimethylcyanamide;
+formula     C3H6N2;
+reviewStatus interim;
+InChIKey    OAGOUCJGXNLJNL-UHFFFAOYSA-N;
+MW          70.095;      // g/mol [origin=calculated method=formula-sum]
+Tc          661.43;      // K   [origin=predictive method=Tb/0.65]
+Pc          42.042;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2763;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          429.93;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      39728.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2921501  1636.5981  -48.1226);
+    Trange        (200.0  449.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1233.771 -1.2636174 0.000504142);
+    Trange        (200.0  429.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.5983628  0.00108277  0);
+    Trange        (200.0  429.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.833626;
+        B     998.90399;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  429.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.071209;
+        D     -0.0023109;
+        E     0;
+        Tmin  200.0;
+        Tmax  429.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.078853727;
+    B     0;
+    Tc    661.43;
+    n     1.40877;
+    Tmin  200.0;
+    Tmax  429.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-11.513792 0.42826922 -0.00026851882 6.2175732e-08);
+    Trange        (298.15  1000);
+}

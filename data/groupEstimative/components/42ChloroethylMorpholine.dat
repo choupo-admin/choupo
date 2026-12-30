@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-(2-chloroethyl)morpholine  (C6H12ClNO, CAS 3240-94-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 4-(2-chloroethyl)morpholine  (C6H12ClNO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        42ChloroethylMorpholine;
 formula     C6H12ClNO;
+reviewStatus interim;
 CAS         3240-94-6;
 InChIKey    ZAPMTSHEXFEPSD-UHFFFAOYSA-N;
 MW          149.618;      // g/mol [origin=calculated method=formula-sum]
-Tc          636.08;      // K   [origin=predictive method=joback]
-Pc          37.684;      // bar [origin=predictive method=joback]
-omega       0.4352;      // -   [origin=predictive method=lee-kesler]
-Tb          433.65;      // K   [origin=predictive method=joback]
-HvapTb      40454.0;      // J/mol [origin=predictive method=joback]
+Tc          725.23;      // K   [origin=predictive method=Tb/0.65]
+Pc          45.980;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3054;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          471.40;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44850.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3561981  1795.2911  -58.7337);
+    Trange        (200.0  491.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1358.3763 -0.95568053 0.00027686313);
+    Trange        (200.0  471.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1213959  0.00133896  0);
+    Trange        (200.0  471.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.542585;
+        B     2077.3486;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  471.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.614721;
+        D     -0.001146;
+        E     0;
+        Tmin  200.0;
+        Tmax  471.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.062018741;
+    B     0;
+    Tc    725.23;
+    n     0.99431;
+    Tmin  200.0;
+    Tmax  471.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-49.468 0.8597 -0.0006045 1.656e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-2.0373079 0.65682136 -0.00039318552 8.8804134e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -166560.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     379.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=56630.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH2; count 2; } { group CH2_ring; count 4; } { group Cl; count 1; } { group O_ring; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "morpholine, 4-(2-chloroethyl)-" "morpholinoethyl chloride" "beta-chloroethylmorpholine" "n-(chloroethyl)morpholine" "2-morpholinoethyl chloride" "n-(2-chloroethyl)morpholine" "4-(2-chloro-ethyl)-morpholine" "2-(4-morpholinyl)ethyl chloride" "4-(2-chloroethyl)morpholine, hydrochloride" "1-chloro-2-morpholinoethane;1-morpholino-2-chloroethane;2-(4-morpholinyl)ethyl chloride;2-morpholino-1-chloroethane;2-morpholinoethyl chloride;4-(2-chloroethyl)morpholine;morpholinoethyl chloride;n-(2-chloroethyl)morpholine;n-(chloroethyl)morpholine;b-chloroethylmorpholine;b-morpholinoethyl chloride;" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -166560.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     379.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=56630.0
-}

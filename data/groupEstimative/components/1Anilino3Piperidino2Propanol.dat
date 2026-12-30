@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Anilino-3-piperidino-2-propanol  (C14H22N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Anilino3Piperidino2Propanol;
+formula     C14H22N2O;
+reviewStatus interim;
+InChIKey    RXEWLSQUHJUOJX-UHFFFAOYSA-N;
+MW          234.343;      // g/mol [origin=calculated method=formula-sum]
+Tc          1014.55;      // K   [origin=predictive method=Tb/0.65]
+Pc          35.417;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2095;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          659.46;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59954.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8997385  2105.729  -118.701);
+    Trange        (200.0  679.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1421.8718 -1.3013289 0.00044434459);
+    Trange        (200.0  659.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  6.1009414  0.00037906  0);
+    Trange        (200.0  659.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -19.844582;
+        B     5650.6665;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  659.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.067476591;
+    B     0;
+    Tc    1014.55;
+    n     1.48982;
+    Tmin  200.0;
+    Tmax  659.5;
+}

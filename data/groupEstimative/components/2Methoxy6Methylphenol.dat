@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-methoxy-6-methylphenol  (C8H10O2, CAS 2896-67-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: phenol, 2-methoxy-6-methyl-  (C8H10O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Methoxy6Methylphenol;
 formula     C8H10O2;
+reviewStatus interim;
 CAS         2896-67-5;
 InChIKey    WBHAUHHMPXBZCQ-UHFFFAOYSA-N;
 MW          138.166;      // g/mol [origin=calculated method=formula-sum]
-Tc          742.14;      // K   [origin=predictive method=joback]
-Pc          42.275;      // bar [origin=predictive method=joback]
-omega       0.5967;      // -   [origin=predictive method=lee-kesler]
-Tb          517.34;      // K   [origin=predictive method=joback]
-HvapTb      51764.0;      // J/mol [origin=predictive method=joback]
+Tc          777.38;      // K   [origin=predictive method=Tb/0.65]
+Pc          67.440;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4331;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          505.29;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53488.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7091944  2021.7082  -75.4618);
+    Trange        (200.0  525.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1413.0077 -1.1733985 0.00038648868);
+    Trange        (200.0  505.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0622534  0.00159796  0);
+    Trange        (200.0  505.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.16057;
+        B     2390.863;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  505.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.704297;
+        D     -0.0005541;
+        E     0;
+        Tmin  200.0;
+        Tmax  505.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.059269567;
+    B     0;
+    Tc    777.38;
+    n     0.89795;
+    Tmin  200.0;
+    Tmax  505.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-7.41 0.71684 -0.00052092 1.629e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-24.255378 0.82345771 -0.0005738686 1.6192557e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -280729.0;      // J/mol ideal gas [network, indicative only]
+    s_298     439.275;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 68203.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-methoxy-6-methyl-phenol" "6-methoxy-2-methylphenol" "6-methoxy-o-cresol" "2-hydroxy-3-methylanisole" "2-hydroxy-3-methoxytoluene" "ghl.pd_mitscher_leg0.672" "phenol,2-methoxy-6-methyl-" "phenol, 2-methoxy-6-methyl-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -292920.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     392.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-140360.0
-}

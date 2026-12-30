@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6,6'-(ethane-1,2-diyl)bis(dibenzo[c,e][1,2]oxaphosphinine 6-oxide)  (C26H20O4P2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        66Ethane12DiylBisDibenzoCE12Oxaphosphinine6Oxide;
+formula     C26H20O4P2;
+reviewStatus interim;
+InChIKey    CJBHHDMIIHPTRN-UHFFFAOYSA-N;
+MW          458.390;      // g/mol [origin=calculated method=formula-sum]
+Tm          554.15;      // K   [origin=measured]

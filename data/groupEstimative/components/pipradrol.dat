@@ -1,31 +1,59 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: pipradrol  (C18H21NO, CAS 467-60-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: α,α-Diphenyl-2-piperidinemethanol  (C18H21NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        pipradrol;
 formula     C18H21NO;
+reviewStatus interim;
 CAS         467-60-7;
 InChIKey    XSWHNYGMWWVAIE-UHFFFAOYSA-N;
 MW          267.372;      // g/mol [origin=calculated method=formula-sum]
-Tc          1073.23;      // K   [origin=predictive method=joback]
-Pc          26.488;      // bar [origin=predictive method=joback]
-omega       1.0366;      // -   [origin=predictive method=lee-kesler]
-Tb          821.85;      // K   [origin=predictive method=joback]
-HvapTb      82784.0;      // J/mol [origin=predictive method=joback]
+Tc          1078.45;      // K   [origin=predictive method=Tb/0.65]
+Pc          34.245;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1981;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          700.99;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63125.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8630341  2217.3984  -126.135);
+    Trange        (380.0  721.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1452.9894 -1.2122849 0.00036672646);
+    Trange        (380.0  701.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.9439293  0.00079442  0);
+    Trange        (380.0  701.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.055095426;
+    B     0;
+    Tc    1078.45;
+    n     1.33757;
+    Tmin  380.0;
+    Tmax  701.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-149.15 1.8245 -0.0012404 3.124e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-74.422548 1.5235001 -0.0010885847 3.1576966e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -10640.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     619.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=303680.0
 }
 groups
 {
@@ -33,9 +61,3 @@ groups
     joback ( { group C; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 1; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group OH; count 1; } { group NH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "diphenyl(piperidin-2-yl)methanol" "alertol" "detaril" "pipralon" "piridrol" "pyridrol" "pyridrole" "alpha-pipradol" "pipradrolo [dcit]" "pipradrol [inn:ban]" "pipradrolum [inn-latin]" "alpha-(2-piperidyl)benzhydrol" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -10640.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     619.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=303680.0
-}

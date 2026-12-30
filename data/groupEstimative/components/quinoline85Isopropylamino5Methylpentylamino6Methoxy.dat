@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinoline, 8-(5-isopropylamino-5-methylpentylamino)-6-methoxy-  (C19H29N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinoline85Isopropylamino5Methylpentylamino6Methoxy;
+formula     C19H29N3O;
+reviewStatus interim;
+InChIKey    PDCUTIQBXSKBTI-UHFFFAOYSA-N;
+MW          315.461;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1394.4294 -1.2909145 0.00045832765);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.1896906  0.00074106  0);
+    Trange        (200.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -18.667007;
+        B     5055.063;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.079547189;
+    B     0;
+    Tc    1153.85;
+    n     2.57732;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -77731.0;      // J/mol ideal gas [network, indicative only]
+    s_298     844.764;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 126337.0; }
+}

@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Diethyl amyl phosphate  (C9H21O4P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diethylAmylPhosphate;
+formula     C9H21O4P;
+reviewStatus interim;
+InChIKey    ITJPTURSPJESQC-UHFFFAOYSA-N;
+MW          224.237;      // g/mol [origin=calculated method=formula-sum]
+Tc          816.28;      // K   [origin=predictive method=Tb/0.65]
+Pc          74.129;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4655;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          530.58;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57417.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8168721  2172.7564  -78.9749);
+    Trange        (200.0  550.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1307.4099 -1.1426364 0.00038955342);
+    Trange        (200.0  530.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7173082  0.00090995  0);
+    Trange        (200.0  530.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.934937;
+        B     1752.9794;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  530.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5926534;
+        D     -0.00137263;
+        E     0;
+        Tmin  200.0;
+        Tmax  530.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.055766913;
+    B     0;
+    Tc    816.28;
+    n     1.52527;
+    Tmin  200.0;
+    Tmax  530.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (22.052522 0.91467362 -0.00042894803 4.8939465e-08);
+    Trange        (298.15  1000);
+}

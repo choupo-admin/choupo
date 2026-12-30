@@ -1,31 +1,66 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,2-diiodoethane  (C2H4I2, CAS 624-73-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,2-Diiodoethane  (C2H4I2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        12Diiodoethane;
 formula     C2H4I2;
+reviewStatus interim;
 CAS         624-73-7;
 InChIKey    GBBZLMLLFVFKJM-UHFFFAOYSA-N;
-MW          281.854;      // g/mol [origin=calculated method=formula-sum]
-Tc          684.10;      // K   [origin=predictive method=joback]
-Pc          47.301;      // bar [origin=predictive method=joback]
-omega       0.2108;      // -   [origin=predictive method=lee-kesler]
-Tb          431.64;      // K   [origin=predictive method=joback]
-HvapTb      38792.0;      // J/mol [origin=predictive method=joback]
+MW          281.862;      // g/mol [origin=calculated method=formula-sum]
+Tc          732.89;      // K   [origin=predictive method=Tb/0.65]
+Pc          43.776;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2906;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          476.38;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44418.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.35138  1847.1308  -51.3252);
+    Trange        (360.0  496.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.3556327  0.00168058  0);
+    Trange        (360.0  476.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.736678;
+        B     1499.3961;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  476.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.093403857;
+    B     0;
+    Tc    732.89;
+    n     1.27004;
+    Tmin  360.0;
+    Tmax  476.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (24.452 0.2718 -0.0002478 9.24e-08);
-    Trange        (200 1000);
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (11.866237 0.30152444 -0.00025763858 9.193581e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    dHf_298   66650.0;      // J/mol ideal gas [measured]
+    s_298     348.365;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 49800.0; }
 }
 groups
 {
@@ -33,9 +68,3 @@ groups
     joback ( { group CH2; count 2; } { group I; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2-bis(iodanyl)ethane" "ethane, 1,2-diiodo-" "ethylene diiodide" "ethylene iodide" "1,2-diiodoethane;diiodoethane;ethylene iodide;" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   69130.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     345.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=82200.0
-}

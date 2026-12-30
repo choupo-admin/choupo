@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Eugenol benzyl ether  (C17H18O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        eugenolBenzylEther;
+formula     C17H18O2;
+reviewStatus interim;
+InChIKey    NSCLRALYUOMPCL-UHFFFAOYSA-N;
+MW          254.329;      // g/mol [origin=calculated method=formula-sum]
+Tc          973.04;      // K   [origin=predictive method=Tb/0.65]
+Pc          48.263;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3165;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          632.47;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62150.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2762844  2247.3191  -106.24);
+    Trange        (310.0  652.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1367.0328 -1.0765237 0.00032095805);
+    Trange        (310.0  632.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.734501  0.00116922  0);
+    Trange        (310.0  632.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.84944;
+        B     2916.9775;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  632.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.9413306;
+        D     -1.602e-05;
+        E     0;
+        Tmin  310.0;
+        Tmax  632.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.056364082;
+    B     0;
+    Tc    973.04;
+    n     1.18984;
+    Tmin  310.0;
+    Tmax  632.5;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -49511.0;      // J/mol ideal gas [network, indicative only]
+    s_298     664.097;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 97045.0; }
+}

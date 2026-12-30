@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-(4-pentenyloxy)phenyl 5-iodo-2-thiophene carboxylate  (C16H15IO3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        44PentenyloxyPhenyl5Iodo2ThiopheneCarboxylate;
+formula     C16H15IO3S;
+reviewStatus interim;
+InChIKey    LTZXVUUDDOSMGX-UHFFFAOYSA-N;
+MW          414.257;      // g/mol [origin=calculated method=formula-sum]
+Tc          1151.07;      // K   [origin=predictive method=Tb/0.65]
+Pc          37.654;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2295;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          748.19;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69427.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          332.70;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9466562  2397.4463  -139.851);
+    Trange        (332.7  768.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1844.3903 -1.6534371 0.00052773287);
+    Trange        (332.7  748.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.9583209  0.00140032  0);
+    Trange        (332.7  748.2);
+}
+surfaceTension   // network, screening only
+{
+    A     0.07129355;
+    B     0;
+    Tc    1151.07;
+    n     1.97069;
+    Tmin  332.7;
+    Tmax  748.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-33.459732 1.5842862 -0.0011569574 3.359814e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -167364.0;      // J/mol ideal gas [network, indicative only]
+    s_298     727.161;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 123060.0; }
+}

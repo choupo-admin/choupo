@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Diphenyl tartrate  (C16H14O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diphenylTartrate;
+formula     C16H14O6;
+reviewStatus interim;
+InChIKey    BSXLMILMINXRSK-UHFFFAOYSA-N;
+MW          302.282;      // g/mol [origin=calculated method=formula-sum]
+Tc          1149.07;      // K   [origin=predictive method=Tb/0.65]
+Pc          26.252;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1084;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          746.89;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61966.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.5905895  2214.9086  -129.046);
+    Trange        (380.0  766.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1728.7501 -1.5714696 0.00050203358);
+    Trange        (380.0  746.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.0305813  0.00093119  0);
+    Trange        (380.0  746.9);
+}
+surfaceTension   // network, screening only
+{
+    A     0.068957045;
+    B     0;
+    Tc    1149.07;
+    n     1.4084;
+    Tmin  380.0;
+    Tmax  746.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-19.03102 1.3900053 -0.00097229258 2.640909e-07);
+    Trange        (298.15  1000);
+}

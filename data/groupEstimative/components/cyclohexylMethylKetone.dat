@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: cyclohexyl methyl ketone  (C8H14O, CAS 823-76-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: cyclohexyl methyl ketone  (C8H14O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        cyclohexylMethylKetone;
 formula     C8H14O;
+reviewStatus interim;
 CAS         823-76-7;
 InChIKey    RIFKADJTWUGDOV-UHFFFAOYSA-N;
 MW          126.199;      // g/mol [origin=calculated method=formula-sum]
-Tc          669.46;      // K   [origin=predictive method=joback]
-Pc          33.881;      // bar [origin=predictive method=joback]
-omega       0.3901;      // -   [origin=predictive method=lee-kesler]
-Tb          456.06;      // K   [origin=predictive method=joback]
-HvapTb      40577.0;      // J/mol [origin=predictive method=joback]
+Tc          694.85;      // K   [origin=predictive method=Tb/0.65]
+Pc          40.362;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2590;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          451.65;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      41789.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1613458  1613.8458  -63.3015);
+    Trange        (200.0  471.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1196.7005 -1.0566776 0.00037139607);
+    Trange        (200.0  451.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9104721  0.00168568  0);
+    Trange        (200.0  451.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.303957;
+        B     1445.4803;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  451.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5494448;
+        D     -0.00166476;
+        E     0;
+        Tmin  200.0;
+        Tmax  451.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.06337281;
+    B     0;
+    Tc    694.85;
+    n     1.25682;
+    Tmin  200.0;
+    Tmax  451.7;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -290572.0;      // J/mol ideal gas [network, indicative only]
+    s_298     412.646;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 51588.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2_ring; count 5; } { group CH_ring; count 1; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-cyclohexylethanone" "acetylcyclohexane" "ethanone, 1-cyclohexyl-" "1-cyclohexylethan-1-one" "cyclohexylethanone" "ketone, cyclohexyl methyl" "1-acetylcyclohexane" "cyclohexane, acetyl-" "methyl cyclohexyl ketone" "acetophenone, hexahydro-" "acetyl cyclohexane" "1-cyclohexyl-ethanone" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -266710.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     463.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-87990.0
-}

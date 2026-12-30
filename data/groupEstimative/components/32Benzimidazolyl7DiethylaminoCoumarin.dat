@@ -1,0 +1,18 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-(2-benzimidazolyl)-7-(diethylamino)coumarin  (C20H19N3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        32Benzimidazolyl7DiethylaminoCoumarin;
+formula     C20H19N3O2;
+reviewStatus interim;
+InChIKey    GOLORTLGFDVFDW-UHFFFAOYSA-N;
+MW          333.391;      // g/mol [origin=calculated method=formula-sum]
+Tm          509.55;      // K   [origin=measured]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.2796213  0.00052327  0);
+    Trange        (509.6  550.0);
+}

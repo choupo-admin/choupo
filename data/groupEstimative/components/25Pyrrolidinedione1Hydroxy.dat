@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,5-Pyrrolidinedione, 1-hydroxy-  (C4H5NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        25Pyrrolidinedione1Hydroxy;
+formula     C4H5NO3;
+reviewStatus interim;
+InChIKey    NQTADLQHYWFPDB-UHFFFAOYSA-N;
+MW          115.088;      // g/mol [origin=calculated method=formula-sum]
+Tc          962.84;      // K   [origin=predictive method=Tb/0.65]
+Pc          50.640;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3327;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          625.85;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62298.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3258379  2246.4993  -105.841);
+    Trange        (370.0  645.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7554248  0.0017631  0);
+    Trange        (370.0  625.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.518802;
+        B     2246.1978;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  625.8;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (10.845723 0.23431738 -0.0001351145 2.3934114e-08);
+    Trange        (298.15  1000);
+}

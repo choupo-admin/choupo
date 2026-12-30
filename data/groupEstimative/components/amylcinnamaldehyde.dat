@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: amylcinnamaldehyde  (C14H18O, CAS 122-40-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: α-pentylcinnamaldehyde  (C14H18O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        amylcinnamaldehyde;
 formula     C14H18O;
+reviewStatus interim;
 CAS         122-40-7;
 InChIKey    HMKKIXGYKWDQSV-UHFFFAOYSA-N;
 MW          202.297;      // g/mol [origin=calculated method=formula-sum]
-Tc          808.57;      // K   [origin=predictive method=joback]
-Pc          22.676;      // bar [origin=predictive method=joback]
-omega       0.6775;      // -   [origin=predictive method=lee-kesler]
-Tb          599.30;      // K   [origin=predictive method=joback]
-HvapTb      55792.0;      // J/mol [origin=predictive method=joback]
+Tc          873.92;      // K   [origin=predictive method=Tb/0.65]
+Pc          61.115;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3970;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          568.05;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59209.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5397105  2144.8159  -94.9949);
+    Trange        (360.0  588.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1246.6864 -1.026642 0.00031833306);
+    Trange        (360.0  568.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4932086  0.00137025  0);
+    Trange        (360.0  568.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.512942;
+        B     2147.1255;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  568.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6980262;
+        D     -0.00082059;
+        E     0;
+        Tmin  360.0;
+        Tmax  568.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.050379606;
+    B     0;
+    Tc    873.92;
+    n     1.06767;
+    Tmin  360.0;
+    Tmax  568.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-46.216 1.24932 -0.0008481 2.28e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-65.970082 1.3745407 -0.00097562388 2.8491726e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -72957.0;      // J/mol ideal gas [network, indicative only]
+    s_298     624.385;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 75300.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 4; } { group dCH; count 1; } { group dC; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(phenylmethylidene)heptanal" "alpha-amylcinnamaldehyde" "alpha-pentylcinnamaldehyde" "alpha-amylcinnamic aldehyde" "(2e)-2-benzylideneheptanal" "heptanal, 2-(phenylmethylene)-" "a-amylcinnamaldehyde" "2-propenal, 3-phenyl-, monopentyl deriv." "(2z)-2-pentyl-3-phenylacrylaldehyde" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -73910.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     602.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=151560.0
-}

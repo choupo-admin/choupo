@@ -1,31 +1,78 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: docosanoic acid  (C22H44O2, CAS 112-85-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: docosanoic acid  (C22H44O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        docosanoicAcid;
 formula     C22H44O2;
+reviewStatus interim;
 CAS         112-85-6;
 InChIKey    UKMSUNONTOPOIO-UHFFFAOYSA-N;
 MW          340.592;      // g/mol [origin=calculated method=formula-sum]
-Tc          1038.93;      // K   [origin=predictive method=joback]
-Pc          9.520;      // bar [origin=predictive method=joback]
-omega       0.9218;      // -   [origin=predictive method=lee-kesler]
-Tb          848.47;      // K   [origin=predictive method=joback]
-HvapTb      81730.0;      // J/mol [origin=predictive method=joback]
+Tc          837.00;      // K   [origin=measured]
+Pc          7.387;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.9556;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          697.12;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72398.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          352.30;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.1649739  2223.1195  -162.617);
+    Trange        (352.3  717.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1149.5978 -0.99173846 0.00030982993);
+    Trange        (352.3  697.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.1993644  0.00134608  0);
+    Trange        (352.3  697.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.080364;
+        B     2962.2485;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  352.3;
+        Tmax  697.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.3155894;
+        D     -0.00147678;
+        E     0;
+        Tmin  352.3;
+        Tmax  697.1;
+    }
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-12.51 2.14462 -0.0012456 2.786e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-74.071422 2.3916087 -0.0014453374 3.4290729e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -846562.5;      // J/mol ideal gas [network, indicative only]
+    s_298     1078.280;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 154900.0; }
 }
 groups
 {
@@ -33,9 +80,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 20; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "behenic acid" "1-docosanoic acid" "n-docosanoic acid" "docosoic acid" "glycon b-70" "behensaeure" "docosansaeure" "dokosansaeure" "docosanic acid" "n-docosanoate" "1-docosanoate" "glycon b 70" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -847680.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1066.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-209550.0
-}

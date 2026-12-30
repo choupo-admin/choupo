@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-undecylimidazole  (C14H26N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Undecylimidazole;
+formula     C14H26N2;
+reviewStatus interim;
+InChIKey    PKCPMTJMGADWTA-UHFFFAOYSA-N;
+MW          222.376;      // g/mol [origin=calculated method=formula-sum]
+Tc          971.70;      // K   [origin=predictive method=Tb/0.65]
+Pc          48.395;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3155;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          631.61;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62528.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2353713  2185.1005  -114.991);
+    Trange        (290.0  651.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1218.1491 -1.1329127 0.00038628826);
+    Trange        (290.0  631.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7086532  0.00145826  0);
+    Trange        (290.0  631.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -14.325441;
+        B     3065.5127;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  631.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.056304914;
+    B     0;
+    Tc    971.70;
+    n     1.54279;
+    Tmin  290.0;
+    Tmax  631.6;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -89773.5;      // J/mol ideal gas [network, indicative only]
+    s_298     729.722;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 93306.0; }
+}

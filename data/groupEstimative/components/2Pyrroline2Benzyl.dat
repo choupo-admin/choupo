@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Pyrroline, 2-benzyl-  (C11H13N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Pyrroline2Benzyl;
+formula     C11H13N;
+reviewStatus interim;
+InChIKey    PZMVSPKZURPPAE-UHFFFAOYSA-N;
+MW          159.232;      // g/mol [origin=calculated method=formula-sum]
+Tc          823.45;      // K   [origin=predictive method=Tb/0.65]
+Pc          59.039;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3866;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          535.24;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55080.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5319071  2039.9427  -84.5446);
+    Trange        (200.0  555.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1338.532 -1.165464 0.00039563665);
+    Trange        (200.0  535.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1916494  0.00148063  0);
+    Trange        (200.0  535.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.495359;
+        B     2190.8684;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  535.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7782982;
+        D     -0.00050044;
+        E     0;
+        Tmin  200.0;
+        Tmax  535.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.061622869;
+    B     0;
+    Tc    823.45;
+    n     0.981461;
+    Tmin  200.0;
+    Tmax  535.2;
+}

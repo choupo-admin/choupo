@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 2-fluoro-  (C5H4FN)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine2Fluoro;
+formula     C5H4FN;
+reviewStatus interim;
+InChIKey    MTAODLNXWYIKSO-UHFFFAOYSA-N;
+MW          97.092;      // g/mol [origin=calculated method=formula-sum]
+Tc          599.32;      // K   [origin=predictive method=Tb/0.65]
+Pc          40.323;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2594;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          389.55;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35935.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1787901  1407.9318  -52.1701);
+    Trange        (200.0  409.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1637.343 -2.0813048 0.00099973208);
+    Trange        (200.0  389.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.5959411  0.00137828  0);
+    Trange        (200.0  389.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.176255;
+        B     1203.3691;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  389.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.094240361;
+    B     0;
+    Tc    599.32;
+    n     1.52107;
+    Tmin  200.0;
+    Tmax  389.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-28.214877 0.49830827 -0.00041579389 1.3864578e-07);
+    Trange        (298.15  1000);
+}

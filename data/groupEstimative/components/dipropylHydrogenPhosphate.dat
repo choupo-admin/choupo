@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dipropyl hydrogen phosphate  (C6H15O4P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dipropylHydrogenPhosphate;
+formula     C6H15O4P;
+reviewStatus interim;
+InChIKey    QVKQJEWZVQFGIY-UHFFFAOYSA-N;
+MW          182.156;      // g/mol [origin=calculated method=formula-sum]
+Tc          802.91;      // K   [origin=predictive method=Tb/0.65]
+Pc          82.820;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5008;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          521.89;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58395.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.880392  2121.8895  -86.605);
+    Trange        (200.0  541.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1432.8191 -1.2460223 0.00042411375);
+    Trange        (200.0  521.9);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (33.337326 0.58336693 -0.00023117927 2.9172664e-09);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -665282.0;      // J/mol ideal gas [network, indicative only]
+    s_298     492.102;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 72964.0; }
+}

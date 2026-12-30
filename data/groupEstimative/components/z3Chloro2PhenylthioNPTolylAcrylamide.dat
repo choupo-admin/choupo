@@ -1,0 +1,65 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (Z)-3-chloro-2-phenylthio-N-(p-tolyl)acrylamide  (C16H14ClNOS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        z3Chloro2PhenylthioNPTolylAcrylamide;
+formula     C16H14ClNOS;
+reviewStatus interim;
+InChIKey    KYKFGJZXOOGJGQ-PTNGSMBKSA-N;
+MW          303.804;      // g/mol [origin=calculated method=formula-sum]
+Tc          1138.49;      // K   [origin=predictive method=Tb/0.65]
+Pc          48.056;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3094;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          740.02;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      74097.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          381.17;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1454684  2424.8273  -154.278);
+    Trange        (381.2  760.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1612.3994 -1.4338117 0.00045114252);
+    Trange        (381.2  740.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8858441  0.00110927  0);
+    Trange        (381.2  740.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.072002;
+        B     4238.2847;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  381.2;
+        Tmax  740.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.064127172;
+    B     0;
+    Tc    1138.49;
+    n     1.78532;
+    Tmin  381.2;
+    Tmax  740.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   94988.5;      // J/mol ideal gas [network, indicative only]
+    s_298     625.163;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 134571.0; }
+}

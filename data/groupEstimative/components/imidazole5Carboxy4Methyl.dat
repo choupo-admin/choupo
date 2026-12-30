@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: imidazole, 5-carboxy-4-methyl-  (C5H6N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        imidazole5Carboxy4Methyl;
+formula     C5H6N2O2;
+reviewStatus interim;
+InChIKey    ULHLTDXPKWELHQ-UHFFFAOYSA-N;
+MW          126.115;      // g/mol [origin=calculated method=formula-sum]
+Tc          1001.33;      // K   [origin=predictive method=Tb/0.65]
+Pc          69.613;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4344;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          650.86;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71594.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5275251  2316.1748  -138.64);
+    Trange        (200.0  670.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9386823  0.00161398  0);
+    Trange        (200.0  650.9);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (2.8881327 0.55054732 -0.00034371244 7.3535685e-08);
+    Trange        (298.15  1000);
+}

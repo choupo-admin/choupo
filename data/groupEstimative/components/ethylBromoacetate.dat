@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: ethyl bromoacetate  (C4H7BrO2, CAS 105-36-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Ethyl bromoacetate  (C4H7BrO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        ethylBromoacetate;
 formula     C4H7BrO2;
+reviewStatus interim;
 CAS         105-36-2;
 InChIKey    PQJJJMRNHATNKG-UHFFFAOYSA-N;
 MW          167.002;      // g/mol [origin=calculated method=formula-sum]
-Tc          610.58;      // K   [origin=predictive method=joback]
-Pc          42.831;      // bar [origin=predictive method=joback]
-omega       0.4764;      // -   [origin=predictive method=lee-kesler]
-Tb          415.50;      // K   [origin=predictive method=joback]
-HvapTb      38340.0;      // J/mol [origin=predictive method=joback]
+Tc          670.53;      // K   [origin=predictive method=Tb/0.65]
+Pc          52.339;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3503;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          435.85;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      42794.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.517935  1730.2636  -52.3842);
+    Trange        (200.0  455.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1931.3192 -1.7095093 0.00060479999);
+    Trange        (200.0  435.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0250583  0.00097866  0);
+    Trange        (200.0  435.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.429565;
+        B     1486.332;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  435.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.687335;
+        D     -0.0013224;
+        E     0;
+        Tmin  200.0;
+        Tmax  435.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.067164057;
+    B     0;
+    Tc    670.53;
+    n     1.10745;
+    Tmin  200.0;
+    Tmax  435.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (32.852 0.36722 -0.0001706 1.34e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (14.097314 0.4348903 -0.00027310754 6.6051794e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -417525.0;      // J/mol ideal gas [network, indicative only]
+    s_298     422.703;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 50662.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group Br; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl 2-bromanylethanoate" "antol" "ethyl 2-bromoacetate" "acetic acid, bromo-, ethyl ester" "ethyl bromacetate" "ethoxycarbonylmethyl bromide" "ethyl monobromoacetate" "bromoacetic acid ethyl ester" "bromoacetic acid, ethyl ester" "ethyl alpha-bromoacetate" "acetic acid, 2-bromo-, ethyl ester" "ethyl bromo acetate" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -416840.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     414.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-313250.0
-}

@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cytidine, 2'-deoxy-N(4)-ethyl-5-methyl-  (C12H19N3O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cytidine2DeoxyN4Ethyl5Methyl;
+formula     C12H19N3O4;
+reviewStatus interim;
+InChIKey    URUNGFQBADRNSC-IVZWLZJFSA-N;
+MW          269.301;      // g/mol [origin=calculated method=formula-sum]

@@ -1,31 +1,74 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 15-cyclohexylnonacosane  (C35H70, CAS 55521-27-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 15-cyclohexylnonacosane  (C35H70)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        15Cyclohexylnonacosane;
 formula     C35H70;
+reviewStatus interim;
 CAS         55521-27-2;
 InChIKey    AIJFZFPWACJMNR-UHFFFAOYSA-N;
 MW          490.945;      // g/mol [origin=calculated method=formula-sum]
-Tc          1268.96;      // K   [origin=predictive method=joback]
-Pc          5.248;      // bar [origin=predictive method=joback]
-omega       0.2577;      // -   [origin=predictive method=lee-kesler]
-Tb          1019.51;      // K   [origin=predictive method=joback]
-HvapTb      93545.0;      // J/mol [origin=predictive method=joback]
-
-vaporPressure
+liquidDensity
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1090.7048 -0.95344877 0.00032338859);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.6717064  0.00098182  0);
+    Trange        (200.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.780751;
+        B     3134.0625;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5223;
+        D     -0.0010293;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.088177643;
+    B     0;
+    Tc    1153.85;
+    n     3.44082;
+    Tmin  200.0;
+    Tmax  550.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-96.214 3.45684 -0.0019644 4.144e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-149.63462 3.7646151 -0.0023234548 5.7458214e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -727022.5;      // J/mol ideal gas [network, indicative only]
+    s_298     1439.141;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 163830.0; }
 }
 groups
 {
@@ -33,9 +76,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 26; } { group CH; count 1; } { group CH2_ring; count 5; } { group CH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "nonacosan-15-ylcyclohexane" "cyclohexane, 1-(1-tetradecylpentadecyl)-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -716690.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1479.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=265830.0
-}

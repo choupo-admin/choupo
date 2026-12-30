@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethane, 1-(2-aminoethyl)amino-2-[2-(2-aminoethyl)-aminoethyl]amino-  (C8H23N5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethane12AminoethylAmino222AminoethylAminoethylAmino;
+formula     C8H23N5;
+reviewStatus interim;
+InChIKey    WZYMYPMHWKEIHN-UHFFFAOYSA-N;
+MW          189.307;      // g/mol [origin=calculated method=formula-sum]
+Tc          959.26;      // K   [origin=predictive method=Tb/0.65]
+Pc          48.333;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3134;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          623.52;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62062.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1976168  2107.3796  -120.791);
+    Trange        (200.0  643.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1550.1207 -1.9292837 0.00084119618);
+    Trange        (200.0  623.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.852479  0.00105924  0);
+    Trange        (200.0  623.5);
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.081050943;
+    B     0;
+    Tc    959.26;
+    n     1.51267;
+    Tmin  200.0;
+    Tmax  623.5;
+}

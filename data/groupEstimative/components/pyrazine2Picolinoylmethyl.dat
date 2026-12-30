@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrazine, 2-(α-picolinoylmethyl)-  (C11H9N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazine2Picolinoylmethyl;
+formula     C11H9N3O;
+reviewStatus interim;
+InChIKey    YVFNIFPOLTXCNN-UHFFFAOYSA-N;
+MW          199.213;      // g/mol [origin=calculated method=formula-sum]
+Tc          1032.43;      // K   [origin=predictive method=Tb/0.65]
+Pc          38.757;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2418;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          671.08;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62191.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0346365  2250.3202  -112.54);
+    Trange        (200.0  691.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1612.3528 -1.6308567 0.00059951735);
+    Trange        (200.0  671.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4453979  0.00137077  0);
+    Trange        (200.0  671.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.091646;
+        B     3545.624;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  671.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.082827804;
+    B     0;
+    Tc    1032.43;
+    n     1.76809;
+    Tmin  200.0;
+    Tmax  671.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-42.405584 1.0017605 -0.00073596875 2.0889556e-07);
+    Trange        (298.15  1000);
+}

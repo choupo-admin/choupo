@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-methyl-1H-indole  (C9H9N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Methyl1HIndole;
+formula     C9H9N;
+reviewStatus interim;
+InChIKey    ZFRKQXVRDFCRJG-UHFFFAOYSA-N;
+MW          131.178;      // g/mol [origin=calculated method=formula-sum]
+Tc          816.62;      // K   [origin=predictive method=Tb/0.65]
+Pc          62.701;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4060;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          530.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55637.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5725245  2021.9466  -88.0523);
+    Trange        (370.0  550.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1411.936 -1.2225187 0.00039690518);
+    Trange        (370.0  530.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9717387  0.00152616  0);
+    Trange        (370.0  530.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.868196;
+        B     2369.7556;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  530.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.053732652;
+    B     0;
+    Tc    816.62;
+    n     0.700168;
+    Tmin  370.0;
+    Tmax  530.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-51.704717 0.86834135 -0.00066424061 2.0711792e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   136958.0;      // J/mol ideal gas [network, indicative only]
+    s_298     363.556;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 71818.0; }
+}

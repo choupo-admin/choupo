@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: tetrahydro-4h-pyran-4-one  (C5H8O2, CAS 29943-42-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,3,5,6-tetrahydropyran-4-one  (C5H8O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        tetrahydro4hPyran4One;
 formula     C5H8O2;
+reviewStatus interim;
 CAS         29943-42-8;
 InChIKey    JMJRYTGVHCAYCT-UHFFFAOYSA-N;
 MW          100.117;      // g/mol [origin=calculated method=formula-sum]
-Tc          662.73;      // K   [origin=predictive method=joback]
-Pc          48.630;      // bar [origin=predictive method=joback]
-omega       0.3440;      // -   [origin=predictive method=lee-kesler]
-Tb          432.99;      // K   [origin=predictive method=joback]
-HvapTb      36219.0;      // J/mol [origin=predictive method=joback]
+Tc          678.17;      // K   [origin=predictive method=Tb/0.65]
+Pc          47.875;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3213;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          440.81;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      42080.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4543769  1749.5425  -47.5349);
+    Trange        (200.0  460.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1348.8998 -0.97500801 0.00029114612);
+    Trange        (200.0  440.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7392348  0.00140022  0);
+    Trange        (200.0  440.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.050365;
+        B     1433.1062;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  440.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4903328;
+        D     -0.00122541;
+        E     0;
+        Tmin  200.0;
+        Tmax  440.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.062095369;
+    B     0;
+    Tc    678.17;
+    n     0.797804;
+    Tmin  200.0;
+    Tmax  440.8;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +75,15 @@ idealGasHeatCapacity
     coefficients  (-19.45 0.4561 -0.0001267 -3.56e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2; count 2; } { group CH2CO; count 1; } { group FCH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH2_ring; count 4; } { group O_ring; count 1; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "oxan-4-one" "4-oxotetrahydropyran" "tetrahydropyran-4-one" "4h-pyran-4-one, tetrahydro-" "4-thp" "4-oxotetrahydopyran" "tetrahydro-pyran-4-one" "tetrahydro-.gamma.-pyrone" "tetrahydro-4h-pyran-4-on" "tetrahydro-2h-pyran-4-one" "2h-3,5,6-trihydropyran-4-one" "tetrahydro-gamma-pyrone" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -341570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     232.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-185330.0
 }
+groups
+{
+    unifac ( { group CH2; count 2; } { group CH2CO; count 1; } { group FCH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2_ring; count 4; } { group O_ring; count 1; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "oxan-4-one" "4-oxotetrahydropyran" "tetrahydropyran-4-one" "4h-pyran-4-one, tetrahydro-" "4-thp" "4-oxotetrahydopyran" "tetrahydro-pyran-4-one" "tetrahydro-.gamma.-pyrone" "tetrahydro-4h-pyran-4-on" "tetrahydro-2h-pyran-4-one" "2h-3,5,6-trihydropyran-4-one" "tetrahydro-gamma-pyrone" );

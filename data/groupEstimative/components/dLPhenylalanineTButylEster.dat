@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: DL-β-Phenylalanine t-butyl ester  (C13H19NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dLPhenylalanineTButylEster;
+formula     C13H19NO2;
+reviewStatus interim;
+InChIKey    TYYCBAISLMKLMT-UHFFFAOYSA-N;
+MW          221.300;      // g/mol [origin=calculated method=formula-sum]
+Tc          848.87;      // K   [origin=predictive method=Tb/0.65]
+Pc          58.948;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3872;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          551.76;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56539.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5577828  2136.0893  -82.5072);
+    Trange        (200.0  571.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1340.913 -1.1036403 0.00035646815);
+    Trange        (200.0  551.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5899034  0.00135703  0);
+    Trange        (200.0  551.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.31994;
+        B     2964.3821;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  551.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8550056;
+        D     -0.00040027;
+        E     0;
+        Tmin  200.0;
+        Tmax  551.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.055570383;
+    B     0;
+    Tc    848.87;
+    n     1.12797;
+    Tmin  200.0;
+    Tmax  551.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-39.330713 1.2739301 -0.00083370363 2.1526286e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -362189.0;      // J/mol ideal gas [network, indicative only]
+    s_298     602.703;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 83179.0; }
+}

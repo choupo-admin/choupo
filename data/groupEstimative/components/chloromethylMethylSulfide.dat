@@ -1,31 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: chloromethyl methyl sulfide  (C2H5ClS, CAS 2373-51-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Chloro(methylthio)methane  (C2H5ClS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        chloromethylMethylSulfide;
 formula     C2H5ClS;
+reviewStatus interim;
 CAS         2373-51-5;
 InChIKey    JWMLCCRPDOIBAV-UHFFFAOYSA-N;
 MW          96.572;      // g/mol [origin=calculated method=formula-sum]
-Tc          554.18;      // K   [origin=predictive method=joback]
-Pc          48.902;      // bar [origin=predictive method=joback]
-omega       0.2385;      // -   [origin=predictive method=lee-kesler]
-Tb          351.57;      // K   [origin=predictive method=joback]
-HvapTb      31248.0;      // J/mol [origin=predictive method=joback]
+Tc          581.97;      // K   [origin=predictive method=Tb/0.65]
+Pc          39.670;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2562;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          378.28;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      34441.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2191369  1412.1077  -43.135);
+    Trange        (200.0  398.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1534.1751 -1.2623281 0.00042734565);
+    Trange        (200.0  378.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.6784242  0.00072962  0);
+    Trange        (200.0  378.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.724292;
+        B     1025.4717;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  378.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.07025162;
+    B     0;
+    Tc    581.97;
+    n     0.994886;
+    Tmin  200.0;
+    Tmax  378.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (33.561 0.19501 -6.52e-05 -6e-09);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (15.366223 0.26465557 -0.00016245062 3.9787448e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -51693.0;      // J/mol ideal gas [network, indicative only]
+    s_298     323.383;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 35861.0; }
 }
 groups
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group Cl; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "chloranyl(methylsulfanyl)methane" "chlorodimethyl sulfide" "chloro(methylthio)methane" "chlorodimethyl thioether" "methylthiomethyl chloride" "monochlorodimethyl sulfide" "chloromethyl methyl sulphide" "chloromethyl methyl thioether" "methane, chloro(methylthio)-" "sulfide, chloromethyl methyl" "chloromethylmethyl sulfide" "chloro(methylsulfanyl)methane" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -58480.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     328.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-12850.0
-}

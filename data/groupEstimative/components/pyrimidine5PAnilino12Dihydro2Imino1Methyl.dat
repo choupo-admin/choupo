@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 5-(p-anilino)-1,2-dihydro-2-imino-1-methyl-  (C11H12N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine5PAnilino12Dihydro2Imino1Methyl;
+formula     C11H12N4;
+reviewStatus interim;
+InChIKey    ZKFURYMBITXNNB-UHFFFAOYSA-N;
+MW          200.245;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6897161  0.00096521  0);
+    Trange        (200.0  550.0);
+}

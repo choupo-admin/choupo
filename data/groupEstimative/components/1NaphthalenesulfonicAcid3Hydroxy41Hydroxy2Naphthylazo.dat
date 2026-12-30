@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Naphthalenesulfonic acid, 3-hydroxy-4-(1-hydroxy-2-naphthylazo)-  (C20H14N2O5S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1NaphthalenesulfonicAcid3Hydroxy41Hydroxy2Naphthylazo;
+formula     C20H14N2O5S;
+reviewStatus interim;
+InChIKey    BRDGZOLJYALNOY-UHFFFAOYSA-N;
+MW          394.401;      // g/mol [origin=calculated method=formula-sum]

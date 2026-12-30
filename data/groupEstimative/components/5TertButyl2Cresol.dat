@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 5-tert-butyl-2-cresol  (C11H16O, CAS 5781-02-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-Methyl-5-t-butylphenol  (C11H16O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        5TertButyl2Cresol;
 formula     C11H16O;
+reviewStatus interim;
 CAS         5781-02-2;
 InChIKey    FLSBACIXSFRPLT-UHFFFAOYSA-N;
 MW          164.248;      // g/mol [origin=calculated method=formula-sum]
-Tc          789.99;      // K   [origin=predictive method=joback]
-Pc          31.210;      // bar [origin=predictive method=joback]
-omega       0.5607;      // -   [origin=predictive method=lee-kesler]
-Tb          560.33;      // K   [origin=predictive method=joback]
-HvapTb      54736.0;      // J/mol [origin=predictive method=joback]
+Tc          794.27;      // K   [origin=predictive method=Tb/0.65]
+Pc          72.087;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4564;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          516.28;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55428.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7961527  2112.6809  -75.2559);
+    Trange        (200.0  536.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1221.8893 -0.94946744 0.00029535625);
+    Trange        (200.0  516.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3411894  0.00166709  0);
+    Trange        (200.0  516.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.388506;
+        B     3769.0361;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  516.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.796289;
+        D     -0.0006261;
+        E     0;
+        Tmin  200.0;
+        Tmax  516.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.045173546;
+    B     0;
+    Tc    794.27;
+    n     0.795044;
+    Tmin  200.0;
+    Tmax  516.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-60.11 1.19088 -0.00096692 3.253e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-48.702401 1.1301545 -0.00077840011 2.2044142e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -224141.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     493.623;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 71529.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 4; } { group C; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "5-tert-butyl-2-methyl-phenol" "5-tert-butyl-2-methylphenol" "5-tert-butyl-o-cresol" "phenol, 5-(1,1-dimethylethyl)-2-methyl-" "2-methyl-5-tert-butylphenol" "5-(tert-butyl)-2-methylphenol" "t207" "5-(1,1-dimethylethyl)-2-methyl-phenol" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -231370.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     459.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-7260.0
-}

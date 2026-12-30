@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetic acid, fluoro-  (C2H3FO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        aceticAcidFluoro;
+formula     C2H3FO2;
+reviewStatus interim;
+InChIKey    QEWYKACRFQMRMB-UHFFFAOYSA-N;
+MW          78.042;      // g/mol [origin=calculated method=formula-sum]
+Tc          682.06;      // K   [origin=predictive method=Tb/0.65]
+Pc          71.431;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4550;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          443.34;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47233.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8283353  1852.8419  -59.14);
+    Trange        (310.0  463.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1881.5045 -2.1588304 0.00090778223);
+    Trange        (310.0  443.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.2730625  0.00206522  0);
+    Trange        (310.0  443.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.929739;
+        B     1418.8568;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  443.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.060266516;
+    B     0;
+    Tc    682.06;
+    n     1.23149;
+    Tmin  310.0;
+    Tmax  443.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (12.576875 0.24543496 -0.00017389895 4.8112873e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -608598.5;      // J/mol ideal gas [network, indicative only]
+    s_298     326.657;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 55546.0; }
+}

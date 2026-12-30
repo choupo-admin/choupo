@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: n-methylpropargylamine  (C4H7N, CAS 35161-71-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: N-Methyl-2-propyn-1-amine  (C4H7N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nMethylpropargylamine;
 formula     C4H7N;
+reviewStatus interim;
 CAS         35161-71-8;
 InChIKey    HQFYIDOMCULPIW-UHFFFAOYSA-N;
 MW          69.107;      // g/mol [origin=calculated method=formula-sum]
-Tc          514.35;      // K   [origin=predictive method=joback]
-Pc          48.158;      // bar [origin=predictive method=joback]
-omega       0.2881;      // -   [origin=predictive method=lee-kesler]
-Tb          331.41;      // K   [origin=predictive method=joback]
-HvapTb      30792.0;      // J/mol [origin=predictive method=joback]
+Tc          537.26;      // K   [origin=predictive method=Tb/0.65]
+Pc          44.605;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2905;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          349.22;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      33512.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.209245  1231.0378  -56.3634);
+    Trange        (200.0  369.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1239.4028 -1.7947868 0.00096988859);
+    Trange        (200.0  349.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.6183289  0.00166504  0);
+    Trange        (200.0  349.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.350431;
+        B     1055.3236;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  349.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.292363;
+        D     -0.00193595;
+        E     0;
+        Tmin  200.0;
+        Tmax  349.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.084691729;
+    B     0;
+    Tc    537.26;
+    n     1.47645;
+    Tmin  200.0;
+    Tmax  349.2;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   227181.0;      // J/mol ideal gas [network, indicative only]
+    s_298     332.986;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 37368.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group tCH; count 1; } { group tC; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-methylprop-2-yn-1-amine" "2-propyn-1-amine, n-methyl-" "3-methylamino-1-propyne" "methyl-prop-2-ynyl-amine" "n-methyl-n-prop-2-ynylamine (n-methylpropargylamine)" "methyl(propargyl)amine" "methyl(2-propynyl)amine" "3-methylaminoprop-1-yne" "n-methylpropyn-2-ylamine" "n-methyl-n-propargylamine" "n-(2-propynyl)methylamine" "n-methyl-n-2-propynylamine" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   219480.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     321.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=295260.0
-}

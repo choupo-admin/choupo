@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Sulfadicramide  (C11H14N2O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        sulfadicramide;
+formula     C11H14N2O3S;
+reviewStatus interim;
+InChIKey    XRVJPLDTMUSSDE-UHFFFAOYSA-N;
+MW          254.304;      // g/mol [origin=calculated method=formula-sum]

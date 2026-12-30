@@ -1,31 +1,75 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: hexacosanoic acid  (C26H52O2, CAS 506-46-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: hexacosanoic acid  (C26H52O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        hexacosanoicAcid;
 formula     C26H52O2;
+reviewStatus interim;
 CAS         506-46-7;
 InChIKey    XMHIUKTWLZUKEX-UHFFFAOYSA-N;
-MW          396.7;      // g/mol [origin=calculated method=formula-sum]
-Tc          1156.67;      // K   [origin=predictive method=joback]
-Pc          7.610;      // bar [origin=predictive method=joback]
-omega       0.6695;      // -   [origin=predictive method=lee-kesler]
-Tb          939.99;      // K   [origin=predictive method=joback]
-HvapTb      90634.0;      // J/mol [origin=predictive method=joback]
-
-vaporPressure
+MW          396.700;      // g/mol [origin=calculated method=formula-sum]
+Tm          358.80;      // K   [origin=measured]
+liquidDensity
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         polynomial;   // network, screening only
+    coefficients  (1149.5158 -1.0064408 0.00032892151);
+    Trange        (358.8  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.4002984  0.00121063  0);
+    Trange        (358.8  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.966956;
+        B     2996.8542;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  358.8;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.2943386;
+        D     -0.00148677;
+        E     0;
+        Tmin  358.8;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.072981308;
+    B     0;
+    Tc    1153.85;
+    n     2.77182;
+    Tmin  358.8;
+    Tmax  550.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-16.146 2.52462 -0.0014632 3.262e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-90.850186 2.8287731 -0.0017104497 4.0640613e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -927963.5;      // J/mol ideal gas [network, indicative only]
+    s_298     1233.586;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 177200.0; }
 }
 groups
 {
@@ -33,9 +77,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 24; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "cerotic acid" "ceric acid" "ceratinic acid" "cerinic acid" "cerylic acid" "hexacosanic acid" "n-hexacosanoic acid" "cerotinic acid" "cerate" "ceratinate" "cerinate" "n-hexacosanoate" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -930240.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1221.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-175870.0
-}

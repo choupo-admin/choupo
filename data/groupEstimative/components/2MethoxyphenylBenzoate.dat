@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-methoxyphenyl benzoate  (C14H12O3, CAS 531-37-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-Methoxyphenol benzoate  (C14H12O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2MethoxyphenylBenzoate;
 formula     C14H12O3;
+reviewStatus interim;
 CAS         531-37-3;
 InChIKey    IZYQCDNLUPLXOO-UHFFFAOYSA-N;
 MW          228.247;      // g/mol [origin=calculated method=formula-sum]
-Tc          897.01;      // K   [origin=predictive method=joback]
-Pc          26.930;      // bar [origin=predictive method=joback]
-omega       0.7083;      // -   [origin=predictive method=lee-kesler]
-Tb          658.90;      // K   [origin=predictive method=joback]
-HvapTb      61789.0;      // J/mol [origin=predictive method=joback]
+Tc          933.07;      // K   [origin=predictive method=Tb/0.65]
+Pc          61.208;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3968;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          606.50;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63391.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5247252  2268.6174  -104.481);
+    Trange        (340.0  626.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1481.1515 -1.1354824 0.00033128126);
+    Trange        (340.0  606.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5179211  0.00134175  0);
+    Trange        (340.0  606.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.48103;
+        B     2881.1221;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  606.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -2.0263842;
+        D     0.00028841;
+        E     0;
+        Tmin  340.0;
+        Tmax  606.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.05859325;
+    B     0;
+    Tc    933.07;
+    n     0.965758;
+    Tmin  340.0;
+    Tmax  606.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-12.44 0.99852 -0.00052756 6.96e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-49.540213 1.2651251 -0.00094735283 2.8545532e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -291471.5;      // J/mol ideal gas [network, indicative only]
+    s_298     565.227;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 93489.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 9; } { group dC_ring; count 3; } { group O; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2-methoxyphenyl) benzoate" "benzosol" "guaiacol benzoate" "o-anisyl benzoate" "benzoylguaiacol" "benzcaine" "2-(benzoyloxy)anisole" "guaiacyl benzoate" "o-methoxyphenyl benzoate" "phenol, 2-methoxy-, benzoate" "2-[(phenylcarbonyl)oxy]anisole" "1-benzoyloxy-2-methoxybenzene" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -320200.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     544.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-133180.0
-}

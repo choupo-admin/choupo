@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-isopropylimidazole  (C6H10N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Isopropylimidazole;
+formula     C6H10N2;
+reviewStatus interim;
+InChIKey    FUOZJYASZOSONT-UHFFFAOYSA-N;
+MW          110.160;      // g/mol [origin=calculated method=formula-sum]
+Tc          795.36;      // K   [origin=predictive method=Tb/0.65]
+Pc          72.681;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4592;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          516.99;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55608.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8056903  2120.0246  -75.3113);
+    Trange        (410.0  537.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1353.1841 -1.3282774 0.00047231378);
+    Trange        (410.0  517.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8812426  0.00170405  0);
+    Trange        (410.0  517.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.67349;
+        B     2523.7744;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  410.0;
+        Tmax  517.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.050954546;
+    B     0;
+    Tc    795.36;
+    n     0.888886;
+    Tmin  410.0;
+    Tmax  517.0;
+}

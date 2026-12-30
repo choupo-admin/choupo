@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzimidazole, 2-ethyl-  (C9H10N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzimidazole2Ethyl;
+formula     C9H10N2;
+reviewStatus interim;
+InChIKey    QHCCOYAKYCWDOJ-UHFFFAOYSA-N;
+MW          146.193;      // g/mol [origin=calculated method=formula-sum]
+Tc          859.59;      // K   [origin=predictive method=Tb/0.65]
+Pc          64.931;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4184;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          558.73;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58965.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6228892  2160.8042  -90.742);
+    Trange        (450.0  578.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1422.0657 -1.3016327 0.00043012039);
+    Trange        (450.0  558.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1256978  0.00148903  0);
+    Trange        (450.0  558.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.964551;
+        B     2785.1873;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  450.0;
+        Tmax  558.7;
+    }
+}

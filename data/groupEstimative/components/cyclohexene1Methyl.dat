@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: cyclohexene, 1-methyl-  (C7H12, CAS 591-49-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-Methylcyclohexene  (C7H12)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        cyclohexene1Methyl;
 formula     C7H12;
+reviewStatus interim;
 CAS         591-49-1;
 InChIKey    CTMHWPIWNRWQEG-UHFFFAOYSA-N;
 MW          96.173;      // g/mol [origin=calculated method=formula-sum]
-Tc          595.23;      // K   [origin=predictive method=joback]
-Pc          37.592;      // bar [origin=predictive method=joback]
-omega       0.2507;      // -   [origin=predictive method=lee-kesler]
-Tb          388.12;      // K   [origin=predictive method=joback]
-HvapTb      32868.0;      // J/mol [origin=predictive method=joback]
+Tc          588.65;      // K   [origin=predictive method=Tb/0.65]
+Pc          35.186;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2087;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          382.63;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      34536.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9247496  1246.4749  -64.5688);
+    Trange        (200.0  402.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1168.1994 -1.4371243 0.00067442108);
+    Trange        (200.0  382.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.6136946  0.00191949  0);
+    Trange        (200.0  382.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.841299;
+        B     1029.2289;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  382.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.402276;
+        D     -0.0022972;
+        E     0;
+        Tmin  200.0;
+        Tmax  382.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.079918095;
+    B     0;
+    Tc    588.65;
+    n     1.54066;
+    Tmin  200.0;
+    Tmax  382.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-52.94 0.70192 -0.00041364 8.92e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-33.735585 0.67039148 -0.00046402356 1.3484998e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -43260.0;      // J/mol ideal gas [measured]
+    s_298     348.955;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 37600.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2_ring; count 4; } { group dCH_ring; count 1; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-methylcyclohexene" "1-methyl-1-cyclohexene" "cyclohexene, methyl-" "methylcyclohexene" ".alpha.-methylcyclohexene" "2,3,4,5-tetrahydrotoluene" "1-methyl-cyclohexene" "alpha-methylcyclohexene" "1-methylcyclohex-1-ene" "ghl.pd_mitscher_leg0.949" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -66840.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     396.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=60550.0
-}

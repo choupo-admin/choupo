@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: dibutyl acetal  (C10H22O2, CAS 871-22-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: acetaldehyde dibutyl acetal  (C10H22O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        dibutylAcetal;
 formula     C10H22O2;
+reviewStatus interim;
 CAS         871-22-7;
 InChIKey    SWTCCCJQNPGXLQ-UHFFFAOYSA-N;
 MW          174.284;      // g/mol [origin=calculated method=formula-sum]
-Tc          638.76;      // K   [origin=predictive method=joback]
-Pc          20.586;      // bar [origin=predictive method=joback]
-omega       0.6150;      // -   [origin=predictive method=lee-kesler]
-Tb          472.80;      // K   [origin=predictive method=joback]
-HvapTb      42286.0;      // J/mol [origin=predictive method=joback]
+Tc          704.16;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.695;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2677;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          457.71;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      43098.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.140603  1591.0795  -72.9118);
+    Trange        (200.0  477.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1144.6865 -1.178821 0.00046824062);
+    Trange        (200.0  457.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5091939  0.00121005  0);
+    Trange        (200.0  457.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.339692;
+        B     1329.3599;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  457.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4917672;
+        D     -0.00188509;
+        E     0;
+        Tmin  200.0;
+        Tmax  457.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.060548541;
+    B     0;
+    Tc    704.16;
+    n     1.65794;
+    Tmin  200.0;
+    Tmax  457.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (43.116 0.83336 -0.0003014 -2.3e-09);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-21.767964 1.1269843 -0.00065500066 1.4537052e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -519450.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     558.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-179120.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH3; count 3; } { group CH2; count 6; } { group CH; count 1; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-(1-butoxyethoxy)butane" "acetaldehyde, dibutyl acetal" "di-n-butyl acetal" "1,1-dibutoxyethane" "1,1-di-n-butoxyethane" "ethane, 1,1-dibutoxy-" "acetaldehyde dibutyl acetal" "6-methyl-5,7-dioxaundecane" "1,1'-(ethylidenebis(oxy))dibutane" "1,1'-(ethylidenebis(oxy))bisbutane" "butane, 1,1'-[ethylidenebis(oxy)]bis-" "1,1'-[ethylidenebis(oxy)]dibutane" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -519450.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     558.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-179120.0
-}

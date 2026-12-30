@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propane, 1-acetyl-3-dimethylamino-2-methyl-1,1-diphenyl-  (C20H25NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        propane1Acetyl3Dimethylamino2Methyl11Diphenyl;
+formula     C20H25NO;
+reviewStatus interim;
+InChIKey    AGTXFZFJRVHLCH-UHFFFAOYSA-N;
+MW          295.426;      // g/mol [origin=calculated method=formula-sum]
+Tc          996.85;      // K   [origin=predictive method=Tb/0.65]
+Pc          40.191;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2545;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          647.95;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60564.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0834455  2206.7822  -106.775);
+    Trange        (200.0  668.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1282.3817 -0.94021995 0.00027013755);
+    Trange        (200.0  648.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8900441  0.0010492  0);
+    Trange        (200.0  648.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.630718;
+        B     3273.7383;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  648.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.053187312;
+    B     0;
+    Tc    996.85;
+    n     1.29231;
+    Tmin  200.0;
+    Tmax  648.0;
+}

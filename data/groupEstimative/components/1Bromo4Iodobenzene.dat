@@ -1,31 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-bromo-4-iodobenzene  (C6H4BrI, CAS 589-87-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-Bromo-4-iodobenzene  (C6H4BrI)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Bromo4Iodobenzene;
 formula     C6H4BrI;
+reviewStatus interim;
 CAS         589-87-7;
 InChIKey    UCCUXODGPMAHRL-UHFFFAOYSA-N;
-MW          282.902;      // g/mol [origin=calculated method=formula-sum]
-Tc          804.63;      // K   [origin=predictive method=joback]
-Pc          48.834;      // bar [origin=predictive method=joback]
-omega       0.3616;      // -   [origin=predictive method=lee-kesler]
-Tb          527.84;      // K   [origin=predictive method=joback]
-HvapTb      47696.0;      // J/mol [origin=predictive method=joback]
+MW          282.906;      // g/mol [origin=calculated method=formula-sum]
+Tc          807.50;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.936;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2755;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          524.88;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48458.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2906974  1998.4277  -58.4963);
+    Trange        (370.0  544.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (3032.3268 -2.4331683 0.0007450483);
+    Trange        (370.0  524.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.6949124  0.0015868  0);
+    Trange        (370.0  524.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.934448;
+        B     1532.0267;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  524.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.079606632;
+    B     0;
+    Tc    807.50;
+    n     1.34432;
+    Tmin  370.0;
+    Tmax  524.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-2.29 0.5126 -0.00041956 1.348e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-20.156561 0.60674338 -0.00055184798 2.0018723e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   192983.0;      // J/mol ideal gas [network, indicative only]
+    s_298     352.020;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 59039.0; }
 }
 groups
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group dCH_ring; count 4; } { group dC_ring; count 2; } { group Br; count 1; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-bromanyl-4-iodanyl-benzene" "p-bromoiodobenzene" "4-bromoiodobenzene" "benzene, 1-bromo-4-iodo-" "p-iodobromobenzene" "p-bromophenyl iodide" "4-bromo-1-iodobenzene" "4-iodobromobenzene" "1-bromo-4-iodo-benzene" "1-bromo-4-iodobenzen" "rarechem fh 1g 0a12" "589-87-7 1-bromo-4-iodobenzene" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   161090.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     383.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=174860.0
-}

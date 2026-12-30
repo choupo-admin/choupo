@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Thiopropazate  (C23H28ClN3O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        thiopropazate;
+formula     C23H28ClN3O2S;
+reviewStatus interim;
+InChIKey    AIUHRQHVWSUTGJ-UHFFFAOYSA-N;
+MW          446.006;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1491.6753 -1.3101518 0.00044606157);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.4693905  0.00066993  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.10424302;
+    B     0;
+    Tc    1153.85;
+    n     3.35435;
+    Tmin  200.0;
+    Tmax  550.0;
+}

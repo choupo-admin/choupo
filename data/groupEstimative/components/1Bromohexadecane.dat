@@ -1,31 +1,87 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-bromohexadecane  (C16H33Br, CAS 112-82-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-bromohexadecane  (C16H33Br)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Bromohexadecane;
 formula     C16H33Br;
+reviewStatus interim;
 CAS         112-82-3;
 InChIKey    HNTGIJLWHDPAFN-UHFFFAOYSA-N;
 MW          305.344;      // g/mol [origin=calculated method=formula-sum]
-Tc          802.48;      // K   [origin=predictive method=joback]
-Pc          13.871;      // bar [origin=predictive method=joback]
-omega       0.8527;      // -   [origin=predictive method=lee-kesler]
-Tb          631.84;      // K   [origin=predictive method=joback]
-HvapTb      57645.0;      // J/mol [origin=predictive method=joback]
+Tc          945.62;      // K   [origin=predictive method=Tb/0.65]
+Pc          50.267;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3256;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          614.65;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62045.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          290.65;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2153581  2065.8267  -123.916);
+    Trange        (290.6  634.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1232.2259 -1.0007576 0.00030829017);
+    Trange        (290.6  614.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.9400347  0.0011782  0);
+    Trange        (290.6  614.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.223596;
+        B     2143.8286;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.6;
+        Tmax  614.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.732722;
+        D     -0.00092885;
+        E     0;
+        Tmin  290.6;
+        Tmax  614.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.051732054;
+    B     0;
+    Tc    945.62;
+    n     1.5044;
+    Tmin  290.6;
+    Tmax  614.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-3.465 1.56202 -0.000918 2.133e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-61.386003 1.8073629 -0.0011276858 2.8436159e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -350100.0;      // J/mol ideal gas [measured]
+    s_298     837.720;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 94400.0; }
 }
 groups
 {
@@ -33,9 +89,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 15; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-bromanylhexadecane" "cetyl bromide" "hexadecyl bromide" "hexadecane, 1-bromo-" "n-hexadecyl bromide" "1-hexadecyl bromide" "n-hexadecyl-1-bromide" "bromohexadecane" "hexadecane, bromo-" "hexadecane,1-bromo-" "i871" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -347240.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     830.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=98160.0
-}

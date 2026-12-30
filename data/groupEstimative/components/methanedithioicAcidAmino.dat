@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methanedithioic acid, amino-  (CH3NS2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methanedithioicAcidAmino;
+formula     CH3NS2;
+reviewStatus interim;
+InChIKey    DKVNPHBNOWQYFE-UHFFFAOYSA-N;
+MW          93.162;      // g/mol [origin=calculated method=formula-sum]
+Tc          673.45;      // K   [origin=predictive method=Tb/0.65]
+Pc          57.232;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3810;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          437.74;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      43946.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6213966  1778.4063  -52.4462);
+    Trange        (200.0  457.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.978285;
+        B     1541.2356;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  437.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.055451127;
+    B     0;
+    Tc    673.45;
+    n     0.258651;
+    Tmin  200.0;
+    Tmax  437.7;
+}

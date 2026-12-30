@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: di-tert-butyl oxalate  (C10H18O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diTertButylOxalate;
+formula     C10H18O4;
+reviewStatus interim;
+InChIKey    CIYGMWIAXRMHQS-UHFFFAOYSA-N;
+MW          202.250;      // g/mol [origin=calculated method=formula-sum]
+Tc          760.03;      // K   [origin=predictive method=Tb/0.65]
+Pc          54.785;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3658;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          494.02;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49090.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.5667706  1980.0465  -59.8989);
+    Trange        (370.0  514.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1298.6232 -1.1002122 0.00035431518);
+    Trange        (370.0  494.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4193519  0.00167057  0);
+    Trange        (370.0  494.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.344347;
+        B     2414.3958;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  494.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7273914;
+        D     -0.00112288;
+        E     0;
+        Tmin  370.0;
+        Tmax  494.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.044532352;
+    B     0;
+    Tc    760.03;
+    n     1.13341;
+    Tmin  370.0;
+    Tmax  494.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-0.71690384 1.0345921 -0.00059770733 1.2536117e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -908353.5;      // J/mol ideal gas [network, indicative only]
+    s_298     577.234;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 63500.0; }
+}

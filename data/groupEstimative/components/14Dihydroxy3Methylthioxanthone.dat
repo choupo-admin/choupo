@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-dihydroxy-3-methylthioxanthone  (C14H10O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        14Dihydroxy3Methylthioxanthone;
+formula     C14H10O3S;
+reviewStatus interim;
+InChIKey    HPKWCCMZWWSQLK-UHFFFAOYSA-N;
+MW          258.291;      // g/mol [origin=calculated method=formula-sum]
+Tm          513.00;      // K   [origin=measured]

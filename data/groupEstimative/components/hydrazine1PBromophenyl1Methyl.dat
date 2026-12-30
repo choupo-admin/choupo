@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hydrazine, 1-(p-bromophenyl)-1-methyl-  (C7H9BrN2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        hydrazine1PBromophenyl1Methyl;
+formula     C7H9BrN2;
+reviewStatus interim;
+InChIKey    QXVJMCORVAGFML-UHFFFAOYSA-N;
+MW          201.067;      // g/mol [origin=calculated method=formula-sum]
+Tc          874.32;      // K   [origin=predictive method=Tb/0.65]
+Pc          65.525;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4229;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          568.31;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59828.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6668129  2245.379  -86.5813);
+    Trange        (200.0  588.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1831.4524 -1.5362174 0.00050162747);
+    Trange        (200.0  568.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0878835  0.00147967  0);
+    Trange        (200.0  568.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.717118;
+        B     2348.8203;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  568.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.073817296;
+    B     0;
+    Tc    874.32;
+    n     1.16574;
+    Tmin  200.0;
+    Tmax  568.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-21.866537 0.74992475 -0.00052905498 1.4680967e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   247332.0;      // J/mol ideal gas [network, indicative only]
+    s_298     403.744;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 66903.0; }
+}

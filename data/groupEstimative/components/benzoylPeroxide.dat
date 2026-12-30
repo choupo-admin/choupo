@@ -1,0 +1,84 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzoyl peroxide  (C14H10O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzoylPeroxide;
+formula     C14H10O4;
+reviewStatus interim;
+InChIKey    OMPJBNCRMGITSC-UHFFFAOYSA-N;
+MW          242.230;      // g/mol [origin=calculated method=formula-sum]
+Tc          966.61;      // K   [origin=predictive method=Tb/0.65]
+Pc          57.126;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3720;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          628.30;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64862.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          377.75;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4176243  2268.0058  -114.234);
+    Trange        (377.8  648.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1556.2144 -1.3140541 0.00040806875);
+    Trange        (377.8  628.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5245698  0.00149513  0);
+    Trange        (377.8  628.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.627089;
+        B     2978.8877;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  377.8;
+        Tmax  628.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.994607;
+        D     0.0002285;
+        E     0;
+        Tmin  377.8;
+        Tmax  628.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.060709098;
+    B     0;
+    Tc    966.61;
+    n     1.07875;
+    Tmin  377.8;
+    Tmax  628.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-36.53052 1.1488588 -0.00087187346 2.6276041e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -271700.0;      // J/mol ideal gas [measured]
+    s_298     530.096;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 81524.0; }
+}

@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(Thiomorpholinyl)-3,5-bis(dimethylamino)-s-triazine  (C11H20N6S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Thiomorpholinyl35BisDimethylaminoSTriazine;
+formula     C11H20N6S;
+reviewStatus interim;
+InChIKey    INFYCCALBSWTSK-UHFFFAOYSA-N;
+MW          268.383;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1534.9833 -1.4881536 0.00054799132);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7509668  0.00134455  0);
+    Trange        (200.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.217846;
+        B     3907.9146;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}

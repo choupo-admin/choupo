@@ -1,25 +1,49 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,4,7,10-tetrathiacyclododecane  (C8H16S4, CAS 25423-56-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,4,7,10-tetrathiacyclododecane  (C8H16S4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        14710Tetrathiacyclododecane;
 formula     C8H16S4;
+reviewStatus interim;
 CAS         25423-56-7;
 InChIKey    MULBAFLKPUVJKC-UHFFFAOYSA-N;
 MW          240.456;      // g/mol [origin=calculated method=formula-sum]
-Tc          943.92;      // K   [origin=predictive method=joback]
-Pc          38.010;      // bar [origin=predictive method=joback]
-omega       0.3048;      // -   [origin=predictive method=lee-kesler]
-Tb          623.80;      // K   [origin=predictive method=joback]
-HvapTb      58420.0;      // J/mol [origin=predictive method=joback]
+Tc          1047.67;      // K   [origin=predictive method=Tb/0.65]
+Pc          49.456;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3234;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          680.99;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67667.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          499.20;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2713769  2387.3704  -121.316);
+    Trange        (499.2  701.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.876491;
+        B     3894.2529;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  499.2;
+        Tmax  681.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.05899218;
+    B     0;
+    Tc    1047.67;
+    n     1.12163;
+    Tmin  499.2;
+    Tmax  681.0;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +51,15 @@ idealGasHeatCapacity
     coefficients  (-19.37 0.91244 -0.0003442 -2.24e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2; count 4; } { group CH2S; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH2_ring; count 8; } { group S_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "12-ane-s4" "[12]anes4" "tetrathia-12-crown-4" "1,7,10-tetrathiacyclododecane" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   10290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     799.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=135480.0
 }
+groups
+{
+    unifac ( { group CH2; count 4; } { group CH2S; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2_ring; count 8; } { group S_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "12-ane-s4" "[12]anes4" "tetrathia-12-crown-4" "1,7,10-tetrathiacyclododecane" );

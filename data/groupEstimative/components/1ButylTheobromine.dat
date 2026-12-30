@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Butyl theobromine  (C11H16N4O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1ButylTheobromine;
+formula     C11H16N4O2;
+reviewStatus interim;
+InChIKey    ZCUPBJOZMPROIJ-UHFFFAOYSA-N;
+MW          236.275;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1563.7078 -1.5962068 0.00061204757);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7489769  0.00111771  0);
+    Trange        (200.0  550.0);
+}

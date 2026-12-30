@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-methoxy-N -[[[(3-methoxyphenyl)methyl]amino]thioxomethyl]benzamide  (C17H18N2O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4MethoxyN3MethoxyphenylMethylAminoThioxomethylBenzamide;
+formula     C17H18N2O3S;
+reviewStatus interim;
+InChIKey    KHQPHRFINNQGNS-UHFFFAOYSA-N;
+MW          330.402;      // g/mol [origin=calculated method=formula-sum]
+Tm          389.20;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1828.237 -2.0903386 0.00083132959);
+    Trange        (389.2  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.1652368  0.0008665  0);
+    Trange        (389.2  550.0);
+}

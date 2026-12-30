@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: dicyclohexylamine  (C12H23N, CAS 101-83-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: N-cyclohexylcyclohexanamine  (C12H23N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        dicyclohexylamine;
 formula     C12H23N;
+reviewStatus interim;
 CAS         101-83-7;
 InChIKey    XBPCUCUWBYBCDP-UHFFFAOYSA-N;
 MW          181.323;      // g/mol [origin=calculated method=formula-sum]
-Tc          794.88;      // K   [origin=predictive method=joback]
-Pc          26.380;      // bar [origin=predictive method=joback]
-omega       0.4802;      // -   [origin=predictive method=lee-kesler]
-Tb          563.43;      // K   [origin=predictive method=joback]
-HvapTb      49600.0;      // J/mol [origin=predictive method=joback]
+Tc          813.67;      // K   [origin=predictive method=Tb/0.65]
+Pc          35.210;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2085;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          528.89;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47835.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9143373  1710.3115  -91.3142);
+    Trange        (280.0  548.9);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1159.5038 -0.93055403 0.00029066489);
+    Trange        (280.0  528.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3678275  0.00166741  0);
+    Trange        (280.0  528.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.786832;
+        B     2772.5198;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  528.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7732876;
+        D     -0.00089662;
+        E     0;
+        Tmin  280.0;
+        Tmax  528.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.048396896;
+    B     0;
+    Tc    813.67;
+    n     0.90839;
+    Tmin  280.0;
+    Tmax  528.9;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -179562.0;      // J/mol ideal gas [network, indicative only]
+    s_298     507.082;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 64000.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH2_ring; count 10; } { group CH_ring; count 2; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-cyclohexylcyclohexanamine" "cyclohexanamine, n-cyclohexyl-" "dicha" "n,n-dicyclohexylamine" "dodecahydrodiphenylamine" "dcha" "dicyklohexylamin" "n-cyclohexyl-cyclohexylamine" "n,n-diclohexylamine" "dicyclohexylammonium" "dicyclohexylamine nitrite" "di-cha" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -128900.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     603.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=188450.0
-}

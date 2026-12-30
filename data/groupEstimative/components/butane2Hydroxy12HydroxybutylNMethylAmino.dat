@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: butane, 2-hydroxy-1-(2-hydroxybutyl-N-methyl)amino-  (C9H21NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        butane2Hydroxy12HydroxybutylNMethylAmino;
+formula     C9H21NO2;
+reviewStatus interim;
+InChIKey    GXMPGTXMVQAVAL-UHFFFAOYSA-N;
+MW          175.272;      // g/mol [origin=calculated method=formula-sum]
+Tc          784.31;      // K   [origin=predictive method=Tb/0.65]
+Pc          82.540;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4924;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          509.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58284.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7157305  1893.8272  -107.713);
+    Trange        (200.0  529.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1306.0962 -1.3695765 0.00054293697);
+    Trange        (200.0  509.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4624018  0.0020929  0);
+    Trange        (200.0  509.8);
+}
+surfaceTension   // network, screening only
+{
+    A     0.060525912;
+    B     0;
+    Tc    784.31;
+    n     1.39497;
+    Tmin  200.0;
+    Tmax  509.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-12.621527 1.0989362 -0.00060673325 1.1822165e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-chloro-2′-hydroxy-4′-ethoxyazobenzene  (C14H13ClN2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Chloro2Hydroxy4Ethoxyazobenzene;
+formula     C14H13ClN2O2;
+reviewStatus interim;
+InChIKey    HJALLHODQZHHPE-UHFFFAOYSA-N;
+MW          276.720;      // g/mol [origin=calculated method=formula-sum]
+Tc          1009.78;      // K   [origin=predictive method=Tb/0.65]
+Pc          51.913;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3418;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          656.36;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65607.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          421.00;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3678329  2392.0597  -107.987);
+    Trange        (421.0  676.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1544.867 -1.1683007 0.00032806393);
+    Trange        (421.0  656.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6844539  0.00120055  0);
+    Trange        (421.0  656.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.473341;
+        B     2884.8037;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  421.0;
+        Tmax  656.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.057385954;
+    B     0;
+    Tc    1009.78;
+    n     1.2404;
+    Tmin  421.0;
+    Tmax  656.4;
+}

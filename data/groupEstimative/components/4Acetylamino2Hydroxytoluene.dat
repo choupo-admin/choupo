@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Acetylamino-2-hydroxytoluene  (C9H11NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Acetylamino2Hydroxytoluene;
+formula     C9H11NO2;
+reviewStatus interim;
+InChIKey    RFUORPICHNGUJN-UHFFFAOYSA-N;
+MW          165.192;      // g/mol [origin=calculated method=formula-sum]
+Tc          1002.93;      // K   [origin=predictive method=Tb/0.65]
+Pc          74.213;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4552;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          651.90;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72997.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5772939  2329.3798  -142.369);
+    Trange        (500.0  671.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1650.7998 -1.5710804 0.00051749816);
+    Trange        (500.0  651.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.452164  0.00111596  0);
+    Trange        (500.0  651.9);
+}
+surfaceTension   // network, screening only
+{
+    A     0.057902015;
+    B     0;
+    Tc    1002.93;
+    n     0.944663;
+    Tmin  500.0;
+    Tmax  651.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-23.864392 0.8889316 -0.00060463964 1.6152242e-07);
+    Trange        (298.15  1000);
+}

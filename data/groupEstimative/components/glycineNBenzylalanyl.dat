@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: glycine, N-benzylalanyl-  (C12H16N2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        glycineNBenzylalanyl;
+formula     C12H16N2O3;
+reviewStatus interim;
+InChIKey    IZAYIQNFNLKNQB-VIFPVBQESA-N;
+MW          236.271;      // g/mol [origin=calculated method=formula-sum]
+Tc          1053.85;      // K   [origin=predictive method=Tb/0.65]
+Pc          25.724;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1004;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          685.00;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56736.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.5433838  1981.5402  -124.874);
+    Trange        (200.0  705.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1825.2045 -2.1450192 0.00087920698);
+    Trange        (200.0  685.0);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -469448.5;      // J/mol ideal gas [network, indicative only]
+    s_298     635.742;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 132351.0; }
+}

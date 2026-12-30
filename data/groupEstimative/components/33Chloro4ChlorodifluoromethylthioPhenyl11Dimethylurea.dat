@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-[3-Chloro-4-(chlorodifluoromethylthio)phenyl]-1,1-dimethylurea  (C10H10Cl2F2N2OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        33Chloro4ChlorodifluoromethylthioPhenyl11Dimethylurea;
+formula     C10H10Cl2F2N2OS;
+reviewStatus interim;
+InChIKey    YFEUKKUPOVGUIW-UHFFFAOYSA-N;
+MW          315.159;      // g/mol [origin=calculated method=formula-sum]
+Tc          1012.68;      // K   [origin=predictive method=Tb/0.65]
+Pc          67.426;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4259;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          658.24;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71307.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5448578  2396.8102  -130.209);
+    Trange        (200.0  678.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7007192  0.00137944  0);
+    Trange        (200.0  658.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.923732;
+        B     4003.4856;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  658.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.073776704;
+    B     0;
+    Tc    1012.68;
+    n     1.73411;
+    Tmin  200.0;
+    Tmax  658.2;
+}

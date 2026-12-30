@@ -1,0 +1,65 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 10-ethylacridin-9(10H )-one  (C15H13NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        10Ethylacridin910HOne;
+formula     C15H13NO;
+reviewStatus interim;
+InChIKey    XLUFPCKIXLAEED-UHFFFAOYSA-N;
+MW          223.275;      // g/mol [origin=calculated method=formula-sum]
+Tc          1097.81;      // K   [origin=predictive method=Tb/0.65]
+Pc          33.191;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1887;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          713.58;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63375.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          434.00;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8576836  2282.3197  -121.069);
+    Trange        (434.0  733.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5020691  0.00117484  0);
+    Trange        (434.0  713.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.514833;
+        B     3026.5439;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  434.0;
+        Tmax  713.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.055017554;
+    B     0;
+    Tc    1097.81;
+    n     1.29527;
+    Tmin  434.0;
+    Tmax  713.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-71.994757 1.3105939 -0.0010027728 3.1011258e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   91082.0;      // J/mol ideal gas [network, indicative only]
+    s_298     516.406;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 94868.0; }
+}

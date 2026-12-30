@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: thiobenzamide  (C7H7NS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        thiobenzamide;
+formula     C7H7NS;
+reviewStatus interim;
+InChIKey    QIOZLISABUUKJY-UHFFFAOYSA-N;
+MW          137.200;      // g/mol [origin=calculated method=formula-sum]
+Tc          824.96;      // K   [origin=predictive method=Tb/0.65]
+Pc          51.289;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3395;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          536.23;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53105.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3967464  1998.6817  -81.0526);
+    Trange        (390.0  556.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1596.3124 -1.2994372 0.00039955942);
+    Trange        (390.0  536.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8097394  0.0017289  0);
+    Trange        (390.0  536.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.01968;
+        B     2080.468;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  390.0;
+        Tmax  536.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.057049127;
+    B     0;
+    Tc    824.96;
+    n     0.610326;
+    Tmin  390.0;
+    Tmax  536.2;
+}

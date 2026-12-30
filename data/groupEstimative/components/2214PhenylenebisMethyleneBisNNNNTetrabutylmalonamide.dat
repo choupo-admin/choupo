@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2'-(1,4-phenylenebis(methylene))bis(N,N,N',N'-tetrabutylmalonamide)  (C46H82N4O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2214PhenylenebisMethyleneBisNNNNTetrabutylmalonamide;
+formula     C46H82N4O4;
+reviewStatus interim;
+InChIKey    AVZYGYKOARTYKS-UHFFFAOYSA-N;
+MW          755.186;      // g/mol [origin=calculated method=formula-sum]
+Tm          326.65;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1492.9167 -1.8902078 0.00082482925);
+    Trange        (326.6  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  7.3034352  0.00026598  0);
+    Trange        (326.6  550.0);
+}

@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trimethyl orthophosphate  (C3H9O4P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        trimethylOrthophosphate;
+formula     C3H9O4P;
+reviewStatus interim;
+InChIKey    WVLBCYQITXONBZ-UHFFFAOYSA-N;
+MW          140.075;      // g/mol [origin=calculated method=formula-sum]
+Tc          720.32;      // K   [origin=predictive method=Tb/0.65]
+Pc          66.904;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4344;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          468.21;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48831.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.7990656  1974.7429  -56.2344);
+    Trange        (230.0  488.2);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1556.434 -1.277591 0.00041784269);
+    Trange        (230.0  468.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1737785  0.00093726  0);
+    Trange        (230.0  468.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.758243;
+        B     1506.965;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  468.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.06498298;
+    B     0;
+    Tc    720.32;
+    n     1.32652;
+    Tmin  230.0;
+    Tmax  468.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (46.24552 0.2814766 -4.5194577e-05 -4.2873188e-08);
+    Trange        (298.15  1000);
+}

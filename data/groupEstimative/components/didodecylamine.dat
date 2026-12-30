@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: didodecylamine  (C24H51N, CAS 3007-31-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: dodecane, 1-dodecylamino-  (C24H51N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        didodecylamine;
 formula     C24H51N;
+reviewStatus interim;
 CAS         3007-31-6;
 InChIKey    MJCJUDJQDGGKOX-UHFFFAOYSA-N;
 MW          353.679;      // g/mol [origin=calculated method=formula-sum]
-Tc          978.16;      // K   [origin=predictive method=joback]
-Pc          8.121;      // bar [origin=predictive method=joback]
-omega       0.7779;      // -   [origin=predictive method=lee-kesler]
-Tb          798.89;      // K   [origin=predictive method=joback]
-HvapTb      75454.0;      // J/mol [origin=predictive method=joback]
+Tc          1106.82;      // K   [origin=predictive method=Tb/0.65]
+Pc          27.521;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1182;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          719.44;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62132.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.5060723  1954.0838  -161.183);
+    Trange        (330.0  739.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1081.9126 -0.97632077 0.0003154891);
+    Trange        (330.0  719.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.2898418  0.00126203  0);
+    Trange        (330.0  719.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.894656;
+        B     2572.1221;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  719.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4911864;
+        D     -0.00116278;
+        E     0;
+        Tmin  330.0;
+        Tmax  719.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.052694921;
+    B     0;
+    Tc    1106.82;
+    n     2.06354;
+    Tmin  330.0;
+    Tmax  719.4;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -487248.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     1132.467;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 131008.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 22; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-dodecyldodecan-1-amine" "1-dodecanamine, n-dodecyl-" "dilaurylamine" "di-n-dodecylamine" "didodecyl amine" "n-dodecyl-1-dodecanamine" "didodecylamine practical grade" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -485220.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1131.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=240590.0
-}

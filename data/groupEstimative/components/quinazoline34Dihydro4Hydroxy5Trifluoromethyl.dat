@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinazoline, 3,4-dihydro-4-hydroxy-5-trifluoromethyl-  (C9H7F3N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinazoline34Dihydro4Hydroxy5Trifluoromethyl;
+formula     C9H7F3N2O;
+reviewStatus interim;
+InChIKey    XPVRZQQVJLQFDS-UHFFFAOYSA-N;
+MW          216.162;      // g/mol [origin=calculated method=formula-sum]
+Tc          907.24;      // K   [origin=predictive method=Tb/0.65]
+Pc          56.797;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3708;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          589.71;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60636.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4284243  2147.6511  -104.109);
+    Trange        (200.0  609.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1737.4186 -1.5129625 0.00050614713);
+    Trange        (200.0  589.7);
+}

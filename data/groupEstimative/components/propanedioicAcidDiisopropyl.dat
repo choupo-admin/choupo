@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propanedioic acid, diisopropyl-  (C9H16O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        propanedioicAcidDiisopropyl;
+formula     C9H16O4;
+reviewStatus interim;
+InChIKey    CIBQKYNGEIFTDM-UHFFFAOYSA-N;
+MW          188.223;      // g/mol [origin=calculated method=formula-sum]
+Tc          898.91;      // K   [origin=predictive method=Tb/0.65]
+Pc          125.202;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.6311;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          584.29;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      73660.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.1074976  2309.4903  -131.609);
+    Trange        (200.0  604.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1410.1922 -1.0836699 0.00032839017);
+    Trange        (200.0  584.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4640086  0.00127023  0);
+    Trange        (200.0  584.3);
+}
+surfaceTension   // network, screening only
+{
+    A     0.048170182;
+    B     0;
+    Tc    898.91;
+    n     0.968757;
+    Tmin  200.0;
+    Tmax  584.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (3.7747419 0.93566915 -0.00053718741 1.1054838e-07);
+    Trange        (298.15  1000);
+}

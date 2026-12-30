@@ -1,31 +1,61 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,7-heptanediol  (C7H16O2, CAS 629-30-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,7-heptanediol  (C7H16O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        17Heptanediol;
 formula     C7H16O2;
+reviewStatus interim;
 CAS         629-30-1;
 InChIKey    SXCBDZAEHILGLM-UHFFFAOYSA-N;
 MW          132.203;      // g/mol [origin=calculated method=formula-sum]
-Tc          701.18;      // K   [origin=predictive method=joback]
-Pc          34.359;      // bar [origin=predictive method=joback]
-omega       1.3484;      // -   [origin=predictive method=lee-kesler]
-Tb          544.12;      // K   [origin=predictive method=joback]
-HvapTb      64534.0;      // J/mol [origin=predictive method=joback]
+Tc          824.91;      // K   [origin=predictive method=Tb/0.65]
+Pc          94.028;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5277;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          536.19;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64791.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          292.75;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.678419  1854.8679  -139.234);
+    Trange        (292.8  556.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1256.4555 -1.064324 0.00034543051);
+    Trange        (292.8  536.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.7289131  0.00322826  0);
+    Trange        (292.8  536.2);
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.060261806;
+    B     0;
+    Tc    824.91;
+    n     1.13552;
+    Tmin  292.8;
+    Tmax  536.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (7.107 0.7368 -0.0004178 9.17e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-9.1877604 0.79975741 -0.00045653039 9.7822221e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -485964.5;      // J/mol ideal gas [network, indicative only]
+    s_298     523.785;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 97200.0; }
 }
 groups
 {
@@ -33,9 +63,3 @@ groups
     joback ( { group CH2; count 7; } { group OH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "heptane-1,7-diol" "heptamethylene glycol" "1,7-dihydroxyheptane" "alpha,omega-heptanediol" ".alpha.,.omega.-heptanediol" "p195" "alpha,omega-heptanediol;heptane-1,7-diol;omega-heptanediol;?,?-heptanediol;" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -492270.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     530.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-265580.0
-}

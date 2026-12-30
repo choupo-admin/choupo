@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: imidazole, 4(5)-(2-aminoethyl)-  (C5H9N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        imidazole452Aminoethyl;
+formula     C5H9N3;
+reviewStatus interim;
+InChIKey    NTYJJOPFIAHURM-UHFFFAOYSA-N;
+MW          111.148;      // g/mol [origin=calculated method=formula-sum]
+Tc          924.82;      // K   [origin=predictive method=Tb/0.65]
+Pc          65.893;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4215;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          601.13;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64062.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5948216  2274.267  -105.552);
+    Trange        (200.0  621.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1590.4911 -1.9188079 0.000823219);
+    Trange        (200.0  601.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0316404  0.0015849  0);
+    Trange        (200.0  601.1);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.3390754;
+        D     -0.00060033;
+        E     0;
+        Tmin  200.0;
+        Tmax  601.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.080126596;
+    B     0;
+    Tc    924.82;
+    n     1.25234;
+    Tmin  200.0;
+    Tmax  601.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-16.546578 0.64102324 -0.00039174551 8.5048824e-08);
+    Trange        (298.15  1000);
+}

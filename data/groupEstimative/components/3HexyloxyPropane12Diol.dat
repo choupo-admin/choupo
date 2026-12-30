@@ -1,31 +1,74 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-(hexyloxy)propane-1,2-diol  (C9H20O3, CAS 10305-38-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-(hexyloxy)-1,2-propanediol  (C9H20O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3HexyloxyPropane12Diol;
 formula     C9H20O3;
+reviewStatus interim;
 CAS         10305-38-1;
 InChIKey    MQVMITUCTLYRNV-UHFFFAOYSA-N;
 MW          176.256;      // g/mol [origin=calculated method=formula-sum]
-Tc          771.70;      // K   [origin=predictive method=joback]
-Pc          27.498;      // bar [origin=predictive method=joback]
-omega       1.4476;      // -   [origin=predictive method=lee-kesler]
-Tb          611.86;      // K   [origin=predictive method=joback]
-HvapTb      71008.0;      // J/mol [origin=predictive method=joback]
+Tc          834.83;      // K   [origin=predictive method=Tb/0.65]
+Pc          84.152;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5020;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          542.64;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61732.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          272.90;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.80243  2101.1322  -104.606);
+    Trange        (272.9  562.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1260.1799 -1.1184704 0.00037785973);
+    Trange        (272.9  542.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4090186  0.00208628  0);
+    Trange        (272.9  542.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.298502;
+        B     4187.7827;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  272.9;
+        Tmax  542.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.056661346;
+    B     0;
+    Tc    834.83;
+    n     1.24958;
+    Tmin  272.9;
+    Tmax  542.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (29.107 0.86952 -0.0004188 6.02e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-5.2853162 1.0355234 -0.00057395103 1.1404071e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -677780.0;      // J/mol ideal gas [network, indicative only]
+    s_298     624.656;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 97450.0; }
 }
 groups
 {
@@ -33,9 +76,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 7; } { group CH; count 1; } { group OH; count 2; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-hexoxypropane-1,2-diol" "3-hexyloxypropane-1,2-diol" "3-(hexyloxy)propylene glycol" "1,2-propanediol,3-(hexyloxy)-" "1,2-propanediol, 3-(hexyloxy)-" "1-o-hexylglycerol;3-(hex-1-yloxy)-1,2-propanediol; 3-(hexyloxy)-1,2-propanediol; glycerol a-hexyl ether" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -671050.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     610.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-356180.0
-}

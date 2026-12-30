@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aniline, 4-cyano-N,N-dimethyl-  (C9H10N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        aniline4CyanoNNDimethyl;
+formula     C9H10N2;
+reviewStatus interim;
+InChIKey    JYMNQRQQBJIMCV-UHFFFAOYSA-N;
+MW          146.193;      // g/mol [origin=calculated method=formula-sum]
+Tc          883.73;      // K   [origin=predictive method=Tb/0.65]
+Pc          56.550;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3727;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          574.42;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58311.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5049982  2193.0268  -87.0052);
+    Trange        (200.0  594.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1357.7572 -1.102439 0.00035013939);
+    Trange        (200.0  574.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.065832  0.00146622  0);
+    Trange        (200.0  574.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.841368;
+        B     1886.1985;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  574.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6271088;
+        D     -0.00086536;
+        E     0;
+        Tmin  200.0;
+        Tmax  574.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.068463112;
+    B     0;
+    Tc    883.73;
+    n     1.21494;
+    Tmin  200.0;
+    Tmax  574.4;
+}

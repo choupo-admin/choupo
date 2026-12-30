@@ -1,25 +1,32 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: diamantan-1-ol  (C14H20O, CAS 30545-14-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3,5,1,7-[1,2,3,4]butanetetraylnaphthalen-1(2H)-ol, octahydro-  (C14H20O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        diamantan1Ol;
 formula     C14H20O;
+reviewStatus interim;
 CAS         30545-14-3;
 InChIKey    ZTONXKOBHDGNKB-UHFFFAOYSA-N;
 MW          204.313;      // g/mol [origin=calculated method=formula-sum]
-Tc          837.20;      // K   [origin=predictive method=joback]
-Pc          27.730;      // bar [origin=predictive method=joback]
-omega       0.8796;      // -   [origin=predictive method=lee-kesler]
-Tb          627.76;      // K   [origin=predictive method=joback]
-HvapTb      60752.0;      // J/mol [origin=predictive method=joback]
+Tc          887.05;      // K   [origin=predictive method=Tb/0.65]
+Pc          15.529;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.0702;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          576.58;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      40089.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.0158277  1438.4933  -98.6943);
+    Trange        (490.0  596.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6173393  0.00086368  0);
+    Trange        (490.0  576.6);
 }
 idealGasHeatCapacity
 {
@@ -27,15 +34,15 @@ idealGasHeatCapacity
     coefficients  (-282.81 2.3443 -0.002282 9.05e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2; count 6; } { group CH; count 7; } { group C; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH2_ring; count 6; } { group CH_ring; count 7; } { group C_ring; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "pentacyclo[7.3.1.14,12.02,7.06,11]tetradecan-1-ol (non-preferred name)" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -160140.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     223.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=217410.0
 }
+groups
+{
+    unifac ( { group CH2; count 6; } { group CH; count 7; } { group C; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2_ring; count 6; } { group CH_ring; count 7; } { group C_ring; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "pentacyclo[7.3.1.14,12.02,7.06,11]tetradecan-1-ol (non-preferred name)" );

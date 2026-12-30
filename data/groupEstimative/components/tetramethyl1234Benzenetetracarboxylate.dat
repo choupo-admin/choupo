@@ -1,25 +1,39 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: tetramethyl 1,2,3,4-benzenetetracarboxylate  (C14H14O8, CAS 3451-02-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,2,3,4-tetracarbomethoxybenzene  (C14H14O8)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        tetramethyl1234Benzenetetracarboxylate;
 formula     C14H14O8;
+reviewStatus interim;
 CAS         3451-02-3;
 InChIKey    QDJPGDCRLZYJGQ-UHFFFAOYSA-N;
 MW          310.258;      // g/mol [origin=calculated method=formula-sum]
-Tc          1004.10;      // K   [origin=predictive method=joback]
-Pc          19.648;      // bar [origin=predictive method=joback]
-omega       1.1644;      // -   [origin=predictive method=lee-kesler]
-Tb          794.42;      // K   [origin=predictive method=joback]
-HvapTb      80648.0;      // J/mol [origin=predictive method=joback]
+Tc          1047.19;      // K   [origin=predictive method=Tb/0.65]
+Pc          54.738;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3550;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          680.67;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70098.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          404.70;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3172992  2352.2861  -135.098);
+    Trange        (404.7  700.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1735.6496 -1.668426 0.00056151607);
+    Trange        (404.7  680.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.9099807  0.00121726  0);
+    Trange        (404.7  680.7);
 }
 idealGasHeatCapacity
 {
@@ -27,15 +41,15 @@ idealGasHeatCapacity
     coefficients  (100.79 0.85728 -0.00018948 -1.222e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 4; } { group ACH; count 2; } { group AC; count 4; } { group COO; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 4; } { group dCH_ring; count 2; } { group dC_ring; count 4; } { group COO; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "tetramethyl benzene-1,2,3,4-tetracarboxylate" "1,2,3,4-benzenetetracarboxylic acid, tetramethyl ester" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -1399290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     781.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1090960.0
 }
+groups
+{
+    unifac ( { group CH3; count 4; } { group ACH; count 2; } { group AC; count 4; } { group COO; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 4; } { group dCH_ring; count 2; } { group dC_ring; count 4; } { group COO; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "tetramethyl benzene-1,2,3,4-tetracarboxylate" "1,2,3,4-benzenetetracarboxylic acid, tetramethyl ester" );

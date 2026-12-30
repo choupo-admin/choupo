@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cytidine, N(4),N(4)-dimethyl-  (C11H17N3O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cytidineN4N4Dimethyl;
+formula     C11H17N3O5;
+reviewStatus interim;
+InChIKey    GFCDNWCHLZESES-PEBGCTIMSA-N;
+MW          271.273;      // g/mol [origin=calculated method=formula-sum]

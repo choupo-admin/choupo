@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N, N ′-diisopropyl phosphorodiamidic fluoride  (C6H16FN2OP)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nNDiisopropylPhosphorodiamidicFluoride;
+formula     C6H16FN2OP;
+reviewStatus interim;
+InChIKey    UOSHUBFBCPGQAY-UHFFFAOYSA-N;
+MW          182.179;      // g/mol [origin=calculated method=formula-sum]
+Tc          830.42;      // K   [origin=predictive method=Tb/0.65]
+Pc          115.955;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.6087;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          539.77;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66288.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.1009245  2184.4983  -111.034);
+    Trange        (340.0  559.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1403.0845 -1.2899856 0.00044106617);
+    Trange        (340.0  539.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4071914  0.00165745  0);
+    Trange        (340.0  539.8);
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.049343424;
+    B     0;
+    Tc    830.42;
+    n     1.12427;
+    Tmin  340.0;
+    Tmax  539.8;
+}

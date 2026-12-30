@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dodecyl lactate  (C15H30O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dodecylLactate;
+formula     C15H30O3;
+reviewStatus interim;
+InChIKey    QQQMUBLXDAFBRH-UHFFFAOYSA-N;
+MW          258.402;      // g/mol [origin=calculated method=formula-sum]
+Tc          910.19;      // K   [origin=predictive method=Tb/0.65]
+Pc          56.924;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3692;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          591.63;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61346.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3786689  2088.8392  -113.954);
+    Trange        (200.0  611.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1176.8956 -0.98666327 0.00032008409);
+    Trange        (200.0  591.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.861904  0.00151746  0);
+    Trange        (200.0  591.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -14.165554;
+        B     2966.0171;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  591.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.525611;
+        D     -0.0010844;
+        E     0;
+        Tmin  200.0;
+        Tmax  591.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.055298453;
+    B     0;
+    Tc    910.19;
+    n     1.52103;
+    Tmin  200.0;
+    Tmax  591.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-33.060055 1.6431508 -0.00096740917 2.1713851e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -826596.5;      // J/mol ideal gas [network, indicative only]
+    s_298     834.990;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 102533.0; }
+}

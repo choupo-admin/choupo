@@ -1,31 +1,67 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: carbon tetrabromide  (CBr4, CAS 558-13-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: tetrabromomethane  (CBr4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        carbonTetrabromide;
 formula     CBr4;
+reviewStatus interim;
 CAS         558-13-4;
 InChIKey    HJUGFYREWKUQJT-UHFFFAOYSA-N;
 MW          331.627;      // g/mol [origin=calculated method=formula-sum]
-Tc          758.19;      // K   [origin=predictive method=joback]
-Pc          96.306;      // bar [origin=predictive method=joback]
-omega       0.4676;      // -   [origin=predictive method=lee-kesler]
-Tb          483.89;      // K   [origin=predictive method=joback]
-HvapTb      42264.0;      // J/mol [origin=predictive method=joback]
+Tc          715.84;      // K   [origin=predictive method=Tb/0.65]
+Pc          37.888;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2413;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          465.30;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      41696.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          364.10;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1888723  1739.4763  -49.4671);
+    Trange        (364.1  485.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (3666.7119 -2.1516234 0.00051780385);
+    Trange        (364.1  465.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.514957;
+        B     1445.04;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  364.1;
+        Tmax  465.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.084225178;
+    B     0;
+    Tc    715.84;
+    n     1.23158;
+    Tmin  364.1;
+    Tmax  465.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (10.27 0.3774 -0.000488 2.09e-07);
-    Trange        (200 1000);
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (83.437772 0.081222483 -0.00021937144 1.1381194e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   32600.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     360.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=17660.0
 }
 groups
 {
@@ -33,9 +69,3 @@ groups
     joback ( { group C; count 1; } { group Br; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tetrakis(bromanyl)methane" "tetrabromomethane" "methane, tetrabromo-" "carbon bromide" "methane tetrabromide" "carbon bromide (cbr4)" "methane, tetrabromide" "tetrabrommethan" "bromid uhlicity" "tetrabromidocarbon" "carbontetrabromide" "tetrabromkohlenstoff" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   32600.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     360.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=17660.0
-}

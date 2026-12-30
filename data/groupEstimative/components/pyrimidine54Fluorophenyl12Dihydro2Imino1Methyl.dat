@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 5-(4-fluorophenyl)-1,2-dihydro-2-imino-1-methyl-  (C11H10FN3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine54Fluorophenyl12Dihydro2Imino1Methyl;
+formula     C11H10FN3;
+reviewStatus interim;
+InChIKey    PSMYYWHYRPCLTE-UHFFFAOYSA-N;
+MW          203.220;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4946375  0.00125327  0);
+    Trange        (200.0  550.0);
+}

@@ -1,31 +1,74 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-(decyloxy)-1,2-propanediol  (C13H28O3, CAS 10430-97-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-(decyloxy)-1,2-propanediol  (C13H28O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3Decyloxy12Propanediol;
 formula     C13H28O3;
+reviewStatus interim;
 CAS         10430-97-4;
 InChIKey    SHQRLYGZJPBYGJ-UHFFFAOYSA-N;
 MW          232.364;      // g/mol [origin=calculated method=formula-sum]
-Tc          867.78;      // K   [origin=predictive method=joback]
-Pc          19.052;      // bar [origin=predictive method=joback]
-omega       1.4433;      // -   [origin=predictive method=lee-kesler]
-Tb          703.38;      // K   [origin=predictive method=joback]
-HvapTb      79912.0;      // J/mol [origin=predictive method=joback]
+Tc          913.76;      // K   [origin=predictive method=Tb/0.65]
+Pc          69.664;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4354;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          593.94;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65178.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          311.00;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5453025  2135.364  -123.557);
+    Trange        (311.0  613.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1218.289 -1.0588618 0.00034416529);
+    Trange        (311.0  593.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7690622  0.00177588  0);
+    Trange        (311.0  593.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.95669;
+        B     4216.5781;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  311.0;
+        Tmax  593.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.054814632;
+    B     0;
+    Tc    913.76;
+    n     1.39893;
+    Tmin  311.0;
+    Tmax  593.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (25.471 1.24952 -0.0006364 1.078e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-22.509259 1.4721759 -0.00083948221 1.7795617e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -757034.5;      // J/mol ideal gas [network, indicative only]
+    s_298     780.851;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 119187.0; }
 }
 groups
 {
@@ -33,9 +76,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 11; } { group CH; count 1; } { group OH; count 2; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-decoxypropane-1,2-diol" "3-decyloxypropane-1,2-diol" "1,2-propanediol, 3-decyloxy-" "1,2-propanediol, 3-decyloxy-," "(2r)-3-(decyloxy)propane-1,2-diol" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -753610.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     765.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-322500.0
-}

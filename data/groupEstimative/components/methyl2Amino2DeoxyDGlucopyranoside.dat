@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Methyl 2-amino-2-deoxy-α-D-glucopyranoside  (C7H15NO5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methyl2Amino2DeoxyDGlucopyranoside;
+formula     C7H15NO5;
+reviewStatus interim;
+InChIKey    UCMLSEINWYQAES-GKHCUFPYSA-N;
+MW          193.199;      // g/mol [origin=calculated method=formula-sum]
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (36.395488 0.80404622 -0.00036964637 3.1062298e-08);
+    Trange        (298.15  1000);
+}

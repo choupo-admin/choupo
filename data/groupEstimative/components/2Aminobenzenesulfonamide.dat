@@ -1,0 +1,33 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-aminobenzenesulfonamide  (C6H8N2O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Aminobenzenesulfonamide;
+formula     C6H8N2O2S;
+reviewStatus interim;
+InChIKey    YAZSBRQTAHVVGE-UHFFFAOYSA-N;
+MW          172.202;      // g/mol [origin=calculated method=formula-sum]
+Tc          1029.55;      // K   [origin=predictive method=Tb/0.65]
+Pc          67.922;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4264;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          669.21;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      73090.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          426.61;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5097434  2379.6538  -140.87);
+    Trange        (426.6  689.2);
+}
+surfaceTension   // network, screening only
+{
+    A     0.092580459;
+    B     0;
+    Tc    1029.55;
+    n     1.64853;
+    Tmin  426.6;
+    Tmax  669.2;
+}

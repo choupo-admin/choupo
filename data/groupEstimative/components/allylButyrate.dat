@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: allyl butyrate  (C7H12O2, CAS 2051-78-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Allyl butanoate  (C7H12O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        allylButyrate;
 formula     C7H12O2;
+reviewStatus interim;
 CAS         2051-78-7;
 InChIKey    RMZIOVJHUJAAEY-UHFFFAOYSA-N;
 MW          128.171;      // g/mol [origin=calculated method=formula-sum]
-Tc          591.01;      // K   [origin=predictive method=joback]
-Pc          29.441;      // bar [origin=predictive method=joback]
-omega       0.4752;      // -   [origin=predictive method=lee-kesler]
-Tb          414.66;      // K   [origin=predictive method=joback]
-HvapTb      37913.0;      // J/mol [origin=predictive method=joback]
+Tc          646.17;      // K   [origin=predictive method=Tb/0.65]
+Pc          44.710;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2904;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          420.01;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      40452.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1922932  1463.3543  -70.4766);
+    Trange        (200.0  440.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1282.8708 -1.4735615 0.00064634292);
+    Trange        (200.0  420.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0768982  0.00142534  0);
+    Trange        (200.0  420.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.247786;
+        B     1201.7635;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  420.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.401112;
+        D     -0.0020044;
+        E     0;
+        Tmin  200.0;
+        Tmax  420.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.074550571;
+    B     0;
+    Tc    646.17;
+    n     1.64873;
+    Tmin  200.0;
+    Tmax  420.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (18.943 0.59402 -0.0002853 3.24e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-13.789856 0.7418346 -0.00046922568 1.1760472e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -376873.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     477.736;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 45725.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 3; } { group dCH2; count 1; } { group dCH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "prop-2-enyl butanoate" "butanoic acid, 2-propenyl ester" "allyl butanoate" "butyric acid, allyl ester" "vinyl carbinyl butyrate" "2-propenyl butanoate" "2-propen-1-yl butanoate" "butanoic acid, 2-propen-1-yl ester" "allyl n-butyrate" "allocopr" "allylester kyseliny maselne" "butanoic acid,2-propen-1-yl ester" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -379660.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     475.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-214470.0
-}

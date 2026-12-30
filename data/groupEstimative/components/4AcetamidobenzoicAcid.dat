@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-acetamidobenzoic acid  (C9H9NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4AcetamidobenzoicAcid;
+formula     C9H9NO3;
+reviewStatus interim;
+InChIKey    QCXJEYYXVJIFCE-UHFFFAOYSA-N;
+MW          179.175;      // g/mol [origin=calculated method=formula-sum]
+Tc          1088.31;      // K   [origin=predictive method=Tb/0.65]
+Pc          73.398;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4474;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          707.40;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      80012.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          533.50;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.4839749  2401.2812  -171.195);
+    Trange        (533.5  727.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1889.6896 -2.0234049 0.00071271085);
+    Trange        (533.5  707.4);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-12.628512 0.82652461 -0.00056833779 1.501945e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-chloronicotinic acid  (C6H4ClNO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2ChloronicotinicAcid;
+formula     C6H4ClNO2;
+reviewStatus interim;
+InChIKey    IBRSSZOHCGUTHI-UHFFFAOYSA-N;
+MW          157.553;      // g/mol [origin=calculated method=formula-sum]
+Tc          896.74;      // K   [origin=predictive method=Tb/0.65]
+Pc          75.969;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4680;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          582.88;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64620.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7083171  2225.9751  -109.532);
+    Trange        (450.0  602.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1825.9996 -1.6028023 0.00051005279);
+    Trange        (450.0  582.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8665438  0.00180654  0);
+    Trange        (450.0  582.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.654426;
+        B     2668.2871;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  450.0;
+        Tmax  582.9;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (3.330294 0.56145965 -0.00042366671 1.2272673e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -262981.0;      // J/mol ideal gas [network, indicative only]
+    s_298     377.715;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 86143.0; }
+}

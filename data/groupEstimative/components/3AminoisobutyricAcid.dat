@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-aminoisobutyric acid  (C4H9NO2, CAS 144-90-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: .alpha.-methyl-.beta.-alanine  (C4H9NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3AminoisobutyricAcid;
 formula     C4H9NO2;
+reviewStatus interim;
 CAS         144-90-1;
 InChIKey    QCHPKSFMDHPSNR-UHFFFAOYSA-N;
 MW          103.121;      // g/mol [origin=calculated method=formula-sum]
-Tc          718.43;      // K   [origin=predictive method=joback]
-Pc          47.694;      // bar [origin=predictive method=joback]
-omega       0.7442;      // -   [origin=predictive method=lee-kesler]
-Tb          508.72;      // K   [origin=predictive method=joback]
-HvapTb      51915.0;      // J/mol [origin=predictive method=joback]
+Tc          760.99;      // K   [origin=predictive method=Tb/0.65]
+Pc          108.532;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5931;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          494.64;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58718.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.1833762  2138.5962  -81.6005);
+    Trange        (420.0  514.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1422.9014 -1.2440971 0.00040578402);
+    Trange        (420.0  494.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.748677  0.00198034  0);
+    Trange        (420.0  494.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.376114;
+        B     2677.7759;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  420.0;
+        Tmax  494.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4409714;
+        D     -0.00108413;
+        E     0;
+        Tmin  420.0;
+        Tmax  494.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.047896833;
+    B     0;
+    Tc    760.99;
+    n     0.646246;
+    Tmin  420.0;
+    Tmax  494.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (8.661 0.50242 -0.000313 7.49e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (7.6188649 0.49821498 -0.00026542448 4.4289454e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -433602.5;      // J/mol ideal gas [network, indicative only]
+    s_298     414.480;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 74965.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-azanyl-2-methyl-propanoic acid" "dl-3-aminoisobutyric acid" "3-amino-2-methylpropanoic acid" "alpha-methyl-beta-alanine" "dl-beta-aminoisobutyric acid" "dl-3-amino-2-methylpropionic acid" "3-aminoisobutanoate" "2-methyl-beta-alanine" "beta-aminoisobutyric acid" "2-(aminomethyl)propionic acid" "dl-.beta.-aminoisobutyric acid" "3-aminoisobutanoic acid" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -447650.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     407.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-297100.0
-}

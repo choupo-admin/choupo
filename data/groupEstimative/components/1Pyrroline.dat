@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-pyrroline  (C4H7N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Pyrroline;
+formula     C4H7N;
+reviewStatus interim;
+InChIKey    ZVJHJDDKYZXRJI-UHFFFAOYSA-N;
+MW          69.107;      // g/mol [origin=calculated method=formula-sum]
+Tc          589.17;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.303;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2689;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          382.96;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35384.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2391193  1422.072  -47.044);
+    Trange        (200.0  403.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1238.5186 -1.1919729 0.00045890381);
+    Trange        (200.0  383.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.4425359  0.00136814  0);
+    Trange        (200.0  383.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.495702;
+        B     1015.8295;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  383.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.064989115;
+    B     0;
+    Tc    589.17;
+    n     0.887602;
+    Tmin  200.0;
+    Tmax  383.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-14.55914 0.33534585 -0.00022984965 6.4100625e-08);
+    Trange        (298.15  1000);
+}

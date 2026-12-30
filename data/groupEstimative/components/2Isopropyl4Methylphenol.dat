@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-isopropyl-4-methylphenol  (C10H14O, CAS 4427-56-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: phenol, 2-isopropyl-4-methyl-  (C10H14O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Isopropyl4Methylphenol;
 formula     C10H14O;
+reviewStatus interim;
 CAS         4427-56-9;
 InChIKey    DSTPUJAJSXTJHM-UHFFFAOYSA-N;
 MW          150.221;      // g/mol [origin=calculated method=formula-sum]
-Tc          764.80;      // K   [origin=predictive method=joback]
-Pc          34.399;      // bar [origin=predictive method=joback]
-omega       0.5814;      // -   [origin=predictive method=lee-kesler]
-Tb          540.24;      // K   [origin=predictive method=joback]
-HvapTb      53418.0;      // J/mol [origin=predictive method=joback]
+Tc          776.77;      // K   [origin=predictive method=Tb/0.65]
+Pc          70.085;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4461;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          504.90;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53962.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.748743  2034.6253  -75.9289);
+    Trange        (310.0  524.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1248.0071 -1.057513 0.00034461349);
+    Trange        (310.0  504.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1790745  0.00173364  0);
+    Trange        (310.0  504.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.003977;
+        B     2660.4614;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  504.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7492978;
+        D     -0.00077276;
+        E     0;
+        Tmin  310.0;
+        Tmax  504.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.045418835;
+    B     0;
+    Tc    776.77;
+    n     0.818016;
+    Tmin  310.0;
+    Tmax  504.9;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -206062.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     459.352;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 67020.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 3; } { group CH; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-methyl-2-propan-2-yl-phenol" "4-methyl-2-isopropylphenol" "phenol, 4-methyl-2-(1-methylethyl)-" "m-cymen-4-ol" "2-isopropyl-p-cresol" "p-cresol, 2-isopropyl-" "1-hydroxy-4-methyl-2-isopropylbenzene" "phenol, 2-isopropyl-4-methyl-" "4-methyl-2-isopropylphenol (isothymol)" "m-cymen-4-ol (8ci)" "4-methyl-2-propan-2-ylphenol" "4-methyl-2-(propan-2-yl)phenol" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -207260.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     449.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-20960.0
-}

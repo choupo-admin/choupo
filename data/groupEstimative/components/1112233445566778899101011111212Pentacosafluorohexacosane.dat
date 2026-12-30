@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12-pentacosafluorohexacosane  (C26H29F25)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1112233445566778899101011111212Pentacosafluorohexacosane;
+formula     C26H29F25;
+reviewStatus interim;
+InChIKey    OUASUHCMZXPMCH-UHFFFAOYSA-N;
+MW          816.468;      // g/mol [origin=calculated method=formula-sum]
+Tc          964.61;      // K   [origin=predictive method=Tb/0.65]
+Pc          42.851;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2659;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          627.00;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61910.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          362.60;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9297804  1871.9046  -149.963);
+    Trange        (362.6  647.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.418085;
+        B     2364.2251;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  362.6;
+        Tmax  627.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.365259;
+        D     0.0001486;
+        E     0;
+        Tmin  362.6;
+        Tmax  627.0;
+    }
+}

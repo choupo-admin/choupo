@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hexapentacontane  (C56H114)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        hexapentacontane;
+formula     C56H114;
+reviewStatus interim;
+InChIKey    FIUOBKZPFQPHFG-UHFFFAOYSA-N;
+MW          787.528;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  7.2419324  0.00099376  0);
+    Trange        (200.0  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-237.70556 6.1540928 -0.0037500281 9.0842886e-07);
+    Trange        (298.15  1000);
+}

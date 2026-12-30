@@ -1,0 +1,74 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 12-ethyltricosane  (C25H52)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        12Ethyltricosane;
+formula     C25H52;
+reviewStatus interim;
+InChIKey    IDYSNLVYORVPBH-UHFFFAOYSA-N;
+MW          352.691;      // g/mol [origin=calculated method=formula-sum]
+Tc          1045.23;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.848;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2581;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          679.40;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66631.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9074295  2018.9965  -161.938);
+    Trange        (200.0  699.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1063.0463 -0.9713861 0.00032952849);
+    Trange        (200.0  679.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.2722192  0.00125294  0);
+    Trange        (200.0  679.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.982658;
+        B     2529.9751;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  679.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4977646;
+        D     -0.00126047;
+        E     0;
+        Tmin  200.0;
+        Tmax  679.4;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-107.67698 2.7665539 -0.0016955232 4.1623846e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -562563.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     1121.559;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 120742.0; }
+}

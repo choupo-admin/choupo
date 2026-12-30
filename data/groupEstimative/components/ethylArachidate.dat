@@ -1,31 +1,87 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: ethyl arachidate  (C22H44O2, CAS 18281-05-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: ethyl eicosanoate  (C22H44O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        ethylArachidate;
 formula     C22H44O2;
+reviewStatus interim;
 CAS         18281-05-5;
 InChIKey    YBKSMWBLSBAFBQ-UHFFFAOYSA-N;
 MW          340.592;      // g/mol [origin=calculated method=formula-sum]
-Tc          934.44;      // K   [origin=predictive method=joback]
-Pc          9.045;      // bar [origin=predictive method=joback]
-omega       0.8473;      // -   [origin=predictive method=lee-kesler]
-Tb          761.18;      // K   [origin=predictive method=joback]
-HvapTb      71973.0;      // J/mol [origin=predictive method=joback]
+Tc          1024.54;      // K   [origin=predictive method=Tb/0.65]
+Pc          49.396;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3173;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          665.95;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67473.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          314.30;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1463722  2157.4454  -144.909);
+    Trange        (314.3  685.9);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1094.7731 -0.88157882 0.00026516997);
+    Trange        (314.3  665.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.200261  0.0011997  0);
+    Trange        (314.3  665.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -12.073043;
+        B     2188.6824;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  314.3;
+        Tmax  665.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5515066;
+        D     -0.00109082;
+        E     0;
+        Tmin  314.3;
+        Tmax  665.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.052158323;
+    B     0;
+    Tc    1024.54;
+    n     1.79908;
+    Tmin  314.3;
+    Tmax  665.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (8.299 2.03904 -0.0010784 1.935e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-73.955096 2.3878528 -0.0014430676 3.4236877e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -809402.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     1066.854;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 117504.0; }
 }
 groups
 {
@@ -33,9 +89,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 19; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl icosanoate" "arachidic acid ethyl ester" "eicosanoic acid, ethyl ester" "ethyl eicosanoate" "icosanoic acid ethyl ester" "arachidicacid, ethyl ester (4ci);ethyl arachate;ethyl arachidate;ethyl eicosanoate;ethyl icosanoate;" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -814690.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1064.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-176010.0
-}

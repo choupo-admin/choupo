@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-Formimidoyl-L-glutamic acid  (C6H10N2O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nFormimidoylLGlutamicAcid;
+formula     C6H10N2O4;
+reviewStatus interim;
+InChIKey    NRXIKWMTVXPVEF-BYPYZUCNSA-N;
+MW          174.156;      // g/mol [origin=calculated method=formula-sum]
+Tc          1074.67;      // K   [origin=predictive method=Tb/0.65]
+Pc          105.018;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5632;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          698.54;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      86916.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.7586631  2428.0204  -187.691);
+    Trange        (370.0  718.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2228.7554 -2.9336462 0.001247506);
+    Trange        (370.0  698.5);
+}
+surfaceTension   // network, screening only
+{
+    A     0.095072112;
+    B     0;
+    Tc    1074.67;
+    n     1.98751;
+    Tmin  370.0;
+    Tmax  698.5;
+}

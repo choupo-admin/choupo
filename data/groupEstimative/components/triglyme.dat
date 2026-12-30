@@ -1,31 +1,87 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: triglyme  (C8H18O4, CAS 112-49-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,5,8,11-tetraoxadodecane  (C8H18O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        triglyme;
 formula     C8H18O4;
+reviewStatus interim;
 CAS         112-49-2;
 InChIKey    YFNKIDBQEZZDLK-UHFFFAOYSA-N;
 MW          178.228;      // g/mol [origin=calculated method=formula-sum]
-Tc          636.64;      // K   [origin=predictive method=joback]
-Pc          23.703;      // bar [origin=predictive method=joback]
-omega       0.7089;      // -   [origin=predictive method=lee-kesler]
-Tb          472.32;      // K   [origin=predictive method=joback]
-HvapTb      43042.0;      // J/mol [origin=predictive method=joback]
+Tc          681.20;      // K   [origin=measured]
+Pc          26.452;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.6735;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          498.86;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52710.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          229.30;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7644154  2046.8377  -68.7319);
+    Trange        (229.3  518.9);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1256.8301 -0.91204459 -5.2321385e-05);
+    Trange        (229.3  498.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  5.533783  0.00117007  0);
+    Trange        (229.3  498.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -11.763003;
+        B     1648.3938;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  229.3;
+        Tmax  498.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // measured-fit
+    {
+        A     0;
+        B     0;
+        C     -1.4154678;
+        D     -0.00173016;
+        E     0;
+        Tmin  229.3;
+        Tmax  498.9;
+    }
+}
+surfaceTension   // measured-fit
+{
+    A     0.050294289;
+    B     0;
+    Tc    681.20;
+    n     0.92816;
+    Tmin  229.3;
+    Tmax  498.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (97.616 0.51104 3.26e-05 -1.352e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (12.403602 0.91147727 -0.00047286955 7.7742028e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -677959.0;      // J/mol ideal gas [network, indicative only]
+    s_298     597.486;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 59754.0; }
 }
 groups
 {
@@ -33,9 +89,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 6; } { group O; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-methoxy-2-[2-(2-methoxyethoxy)ethoxy]ethane" "triethylene glycol dimethyl ether" "2,5,8,11-tetraoxadodecane" "1,2-bis(2-methoxyethoxy)ethane" "glyme 4" "glyme-3" "tegdime" "tegdme" "1-methoxy-2-[2-(2-methoxy-ethoxy]-ethane" "dimethyltriglycol" "glycol, triethylene-, dimethyl ether" "ethane, 1,2-bis(2-methoxyethoxy)-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -737330.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     512.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-403520.0
-}

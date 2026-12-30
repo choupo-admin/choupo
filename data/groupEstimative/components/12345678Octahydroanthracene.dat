@@ -1,25 +1,61 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,2,3,4,5,6,7,8-octahydroanthracene  (C14H18, CAS 1079-71-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,2,3,4,5,6,7,8-octahydroanthracene  (C14H18)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        12345678Octahydroanthracene;
 formula     C14H18;
+reviewStatus interim;
 CAS         1079-71-6;
 InChIKey    LFAYMJXHGYUQNV-UHFFFAOYSA-N;
 MW          186.298;      // g/mol [origin=calculated method=formula-sum]
-Tc          836.68;      // K   [origin=predictive method=joback]
-Pc          27.701;      // bar [origin=predictive method=joback]
-omega       0.5010;      // -   [origin=predictive method=lee-kesler]
-Tb          592.90;      // K   [origin=predictive method=joback]
-HvapTb      51808.0;      // J/mol [origin=predictive method=joback]
+Tc          897.10;      // K   [origin=predictive method=Tb/0.65]
+Pc          43.162;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2828;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          583.11;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54760.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          345.38;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2587429  2150.2433  -77.5351);
+    Trange        (345.4  603.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1259.4508 -0.93960713 0.00026938467);
+    Trange        (345.4  583.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2893739  0.00151062  0);
+    Trange        (345.4  583.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.800477;
+        B     2438.5981;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  345.4;
+        Tmax  583.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.052439376;
+    B     0;
+    Tc    897.10;
+    n     1.02714;
+    Tmin  345.4;
+    Tmax  583.1;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +63,15 @@ idealGasHeatCapacity
     coefficients  (-123.45 1.412 -0.00102628 3.014e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2; count 4; } { group ACH; count 2; } { group ACCH2; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH2_ring; count 8; } { group dCH_ring; count 2; } { group dC_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "s-octahydroanthracene" "sym-octahydroanthracene" "anthracene, 1,2,3,4,5,6,7,8-octahydro-" "1,3,4,5,6,7,8-octahydroanthracene" "anthracene,2,3,4,5,6,7,8-octahydro-" "1,2,3,4,5,6,7,8-octahydro-anthracene" "anthracene, 1,2,3,4,5,6,7,8-octahydro- (8ci)(9ci)" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   43790.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     520.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=263240.0
 }
+groups
+{
+    unifac ( { group CH2; count 4; } { group ACH; count 2; } { group ACCH2; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2_ring; count 8; } { group dCH_ring; count 2; } { group dC_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "s-octahydroanthracene" "sym-octahydroanthracene" "anthracene, 1,2,3,4,5,6,7,8-octahydro-" "1,3,4,5,6,7,8-octahydroanthracene" "anthracene,2,3,4,5,6,7,8-octahydro-" "1,2,3,4,5,6,7,8-octahydro-anthracene" "anthracene, 1,2,3,4,5,6,7,8-octahydro- (8ci)(9ci)" );

@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Azapeentanedioic acid, 3-(3,3-dimethylbutyl)-  (C10H19NO4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3AzapeentanedioicAcid333Dimethylbutyl;
+formula     C10H19NO4;
+reviewStatus interim;
+InChIKey    UYIZJTNMCWIYHZ-UHFFFAOYSA-N;
+MW          217.265;      // g/mol [origin=calculated method=formula-sum]
+Tc          958.12;      // K   [origin=predictive method=Tb/0.65]
+Pc          109.736;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5854;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          622.78;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      76594.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9464629  2366.5109  -143.801);
+    Trange        (200.0  642.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1504.6553 -1.387377 0.00048121447);
+    Trange        (200.0  622.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6351685  0.0013081  0);
+    Trange        (200.0  622.8);
+}
+surfaceTension   // network, screening only
+{
+    A     0.060534889;
+    B     0;
+    Tc    958.12;
+    n     1.45399;
+    Tmin  200.0;
+    Tmax  622.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (5.1755285 1.0818564 -0.00059547118 1.092474e-07);
+    Trange        (298.15  1000);
+}

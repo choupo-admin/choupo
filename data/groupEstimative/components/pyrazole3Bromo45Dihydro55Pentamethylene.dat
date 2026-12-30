@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrazole, 3-bromo-4,5-dihydro-5,5-pentamethylene-  (C7H11BrN2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazole3Bromo45Dihydro55Pentamethylene;
+formula     C7H11BrN2;
+reviewStatus interim;
+InChIKey    HHNIOXNNCHLLRG-UHFFFAOYSA-N;
+MW          203.083;      // g/mol [origin=calculated method=formula-sum]
+Tc          865.57;      // K   [origin=predictive method=Tb/0.65]
+Pc          56.910;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3748;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          562.62;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57219.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5101016  2148.8537  -85.5638);
+    Trange        (200.0  582.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1098757  0.00163859  0);
+    Trange        (200.0  562.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.170321;
+        B     2738.8179;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  562.6;
+    }
+}

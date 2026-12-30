@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: cyclopentanecarboxylic acid  (C6H10O2, CAS 3400-45-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Cyclopentanecarboxylic acid  (C6H10O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        cyclopentanecarboxylicAcid;
 formula     C6H10O2;
+reviewStatus interim;
 CAS         3400-45-1;
 InChIKey    JBDSSBMEKXHSJF-UHFFFAOYSA-N;
 MW          114.144;      // g/mol [origin=calculated method=formula-sum]
-Tc          717.66;      // K   [origin=predictive method=joback]
-Pc          42.999;      // bar [origin=predictive method=joback]
-omega       0.5750;      // -   [origin=predictive method=lee-kesler]
-Tb          497.67;      // K   [origin=predictive method=joback]
-HvapTb      46371.0;      // J/mol [origin=predictive method=joback]
+Tc          748.80;      // K   [origin=predictive method=Tb/0.65]
+Pc          79.959;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4904;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          486.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53764.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8782096  2002.7308  -75.694);
+    Trange        (270.0  506.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1332.4554 -0.99808027 0.00029855195);
+    Trange        (270.0  486.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.6205859  0.00225783  0);
+    Trange        (270.0  486.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.118978;
+        B     2169.4038;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  486.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6302044;
+        D     -0.00123758;
+        E     0;
+        Tmin  270.0;
+        Tmax  486.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.051454303;
+    B     0;
+    Tc    748.80;
+    n     0.866226;
+    Tmin  270.0;
+    Tmax  486.7;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +75,15 @@ idealGasHeatCapacity
     coefficients  (-58.45 0.7563 -0.0005026 1.277e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2; count 4; } { group CH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH2_ring; count 4; } { group CH_ring; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "cyclopentylcarboxylic acid" "cyclopentanoic acid" "cyclopentancarboxylic acid" "cyclopentane carboxylic acid" "cyclopentylmethanoic acid" "carboxycyclopentane" "cyclopentancarbons&#xe4;ure" "cyclopentanecarboxylic" "agn-pc-00jjv8" "cyclopentacarboxylic acid" "cyclopentane,carboxylic acid" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -456960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     392.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-307720.0
 }
+groups
+{
+    unifac ( { group CH2; count 4; } { group CH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2_ring; count 4; } { group CH_ring; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "cyclopentylcarboxylic acid" "cyclopentanoic acid" "cyclopentancarboxylic acid" "cyclopentane carboxylic acid" "cyclopentylmethanoic acid" "carboxycyclopentane" "cyclopentancarbons&#xe4;ure" "cyclopentanecarboxylic" "agn-pc-00jjv8" "cyclopentacarboxylic acid" "cyclopentane,carboxylic acid" );

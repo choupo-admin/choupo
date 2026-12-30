@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5,12-dihydroquino[2,3-b]acridine-7,14-dione  (C20H12N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        512Dihydroquino23BAcridine714Dione;
+formula     C20H12N2O2;
+reviewStatus interim;
+InChIKey    NRCMAYZCPIVABH-UHFFFAOYSA-N;
+MW          312.328;      // g/mol [origin=calculated method=formula-sum]

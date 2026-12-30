@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4,5-trichloronaphthalene  (C10H5Cl3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        145Trichloronaphthalene;
+formula     C10H5Cl3;
+reviewStatus interim;
+InChIKey    VQSNXLCFFHGXTI-UHFFFAOYSA-N;
+MW          231.500;      // g/mol [origin=calculated method=formula-sum]
+Tc          922.56;      // K   [origin=predictive method=Tb/0.65]
+Pc          38.832;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2468;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          599.66;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54694.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.143006  2154.5589  -78.8987);
+    Trange        (410.0  619.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.711662;
+        B     2024.4399;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  410.0;
+        Tmax  599.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.055963261;
+    B     0;
+    Tc    922.56;
+    n     1.02364;
+    Tmin  410.0;
+    Tmax  599.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-33.98105 0.97520027 -0.00086177002 3.0504478e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   65261.5;      // J/mol ideal gas [network, indicative only]
+    s_298     423.804;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 75655.0; }
+}

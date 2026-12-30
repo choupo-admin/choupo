@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Methyl 3-pyridyi-carbamate  (C7H8N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methyl3PyridyiCarbamate;
+formula     C7H8N2O2;
+reviewStatus interim;
+InChIKey    BJZCVSWNTPRACJ-UHFFFAOYSA-N;
+MW          152.153;      // g/mol [origin=calculated method=formula-sum]
+Tc          875.02;      // K   [origin=predictive method=Tb/0.65]
+Pc          68.024;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4318;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          568.76;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61178.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.617867  2153.3767  -101.869);
+    Trange        (400.0  588.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1658.0524 -1.5955709 0.00055289445);
+    Trange        (400.0  568.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0531281  0.00174706  0);
+    Trange        (400.0  568.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.899673;
+        B     3109.4692;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  400.0;
+        Tmax  568.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5917158;
+        D     -0.00053641;
+        E     0;
+        Tmin  400.0;
+        Tmax  568.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.064080293;
+    B     0;
+    Tc    875.02;
+    n     0.936734;
+    Tmin  400.0;
+    Tmax  568.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-8.6460238 0.6813025 -0.00044742498 1.0820506e-07);
+    Trange        (298.15  1000);
+}

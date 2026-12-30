@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: triazen-3-ol, 3-phenyl-1-(p-tolyl)-  (C13H13N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        triazen3Ol3Phenyl1PTolyl;
+formula     C13H13N3O;
+reviewStatus interim;
+InChIKey    OCTOIWDRVPIFTB-UHFFFAOYSA-N;
+MW          227.267;      // g/mol [origin=calculated method=formula-sum]
+Tc          1063.62;      // K   [origin=predictive method=Tb/0.65]
+Pc          55.210;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3578;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          691.35;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71385.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3235465  2389.8432  -137.869);
+    Trange        (200.0  711.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1504.355 -1.2931123 0.00041702534);
+    Trange        (200.0  691.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4957817  0.00132513  0);
+    Trange        (200.0  691.4);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9016018;
+        D     -0.00014191;
+        E     0;
+        Tmin  200.0;
+        Tmax  691.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.074122389;
+    B     0;
+    Tc    1063.62;
+    n     1.76261;
+    Tmin  200.0;
+    Tmax  691.4;
+}

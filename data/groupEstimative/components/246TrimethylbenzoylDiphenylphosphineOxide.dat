@@ -1,0 +1,33 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (2,4,6-trimethylbenzoyl) diphenylphosphine oxide  (C22H21O2P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        246TrimethylbenzoylDiphenylphosphineOxide;
+formula     C22H21O2P;
+reviewStatus interim;
+InChIKey    VFHVQBAGLAREND-UHFFFAOYSA-N;
+MW          348.382;      // g/mol [origin=calculated method=formula-sum]
+Tm          365.81;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1510.1988 -1.3616799 0.00045457042);
+    Trange        (365.8  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.1770707  0.00071618  0);
+    Trange        (365.8  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.074728376;
+    B     0;
+    Tc    1153.85;
+    n     2.39824;
+    Tmin  365.8;
+    Tmax  550.0;
+}

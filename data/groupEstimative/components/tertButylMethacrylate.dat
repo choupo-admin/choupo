@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: tert-butyl methacrylate  (C8H14O2, CAS 585-07-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: methylacrylic acid, tert-butyl ester  (C8H14O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        tertButylMethacrylate;
 formula     C8H14O2;
+reviewStatus interim;
 CAS         585-07-9;
 InChIKey    SJMYWORNLPSJQO-UHFFFAOYSA-N;
 MW          142.198;      // g/mol [origin=calculated method=formula-sum]
-Tc          624.29;      // K   [origin=predictive method=joback]
-Pc          27.269;      // bar [origin=predictive method=joback]
-omega       0.3983;      // -   [origin=predictive method=lee-kesler]
-Tb          434.19;      // K   [origin=predictive method=joback]
-HvapTb      38923.0;      // J/mol [origin=predictive method=joback]
+Tc          628.14;      // K   [origin=predictive method=Tb/0.65]
+Pc          40.467;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2588;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          408.29;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      37963.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1366635  1434.5769  -61.0175);
+    Trange        (200.0  428.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1252.0986 -1.3741715 0.00058360702);
+    Trange        (200.0  408.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1039448  0.00161147  0);
+    Trange        (200.0  408.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.268064;
+        B     1256.6556;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  408.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5342218;
+        D     -0.00196671;
+        E     0;
+        Tmin  200.0;
+        Tmax  408.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.067693059;
+    B     0;
+    Tc    628.14;
+    n     1.55645;
+    Tmin  200.0;
+    Tmax  408.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-6.13 0.81478 -0.0005138 1.18e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-18.152775 0.85445796 -0.00053747121 1.3393628e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -434679.0;      // J/mol ideal gas [network, indicative only]
+    s_298     480.226;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 45776.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 4; } { group C; count 1; } { group dCH2; count 1; } { group dC; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tert-butyl 2-methylprop-2-enoate" "methacrylic acid, tert-butyl ester" "2-propenoic acid, 2-methyl-, 1,1-dimethylethyl ester" "1,1-dimethylethyl 2-methyl-2-propenoate" "agn-pc-0cj0rg" "t-butyl methacrylate" "poly(tert-butyl methacrylate)" "tert-butyl methacrylate monomer" "sjmywornlpsjqo-uhfffaoysa-" "methacrylic acid tert-butyl ester monomer" "2-methyl-2-propenoic acid tert-butyl ester" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -418840.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     471.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-211760.0
-}

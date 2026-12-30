@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Pyruvic acid semicarbazone  (C4H7N3O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyruvicAcidSemicarbazone;
+formula     C4H7N3O3;
+reviewStatus interim;
+InChIKey    MGIAKYQGSBSNMG-QHHAFSJGSA-N;
+MW          145.118;      // g/mol [origin=calculated method=formula-sum]
+Tc          973.50;      // K   [origin=predictive method=Tb/0.65]
+Pc          114.383;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5974;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          632.78;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      78977.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9486635  2371.4775  -153.005);
+    Trange        (200.0  652.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2123.1003 -2.6950367 0.0011888756);
+    Trange        (200.0  632.8);
+}

@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -isobutyl-S-methyl-N ′-tosylisothiourea  (C13H20N2O2S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nIsobutylSMethylNTosylisothiourea;
+formula     C13H20N2O2S2;
+reviewStatus interim;
+InChIKey    BVEXCHHIJIXHTL-UHFFFAOYSA-N;
+MW          300.435;      // g/mol [origin=calculated method=formula-sum]
+Tc          1129.91;      // K   [origin=predictive method=Tb/0.65]
+Pc          47.551;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3058;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          734.44;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      73319.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          363.20;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.135689  2402.3958  -152.746);
+    Trange        (363.2  754.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1607.9884 -1.5031529 0.00049354283);
+    Trange        (363.2  734.4);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -172827.0;      // J/mol ideal gas [network, indicative only]
+    s_298     660.689;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 66667.0; }
+}

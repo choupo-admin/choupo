@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Bis(4-chlorophenyl)-ethanedione  (C14H8Cl2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        bis4ChlorophenylEthanedione;
+formula     C14H8Cl2O2;
+reviewStatus interim;
+InChIKey    XMAWUPHYEABFDR-UHFFFAOYSA-N;
+MW          279.116;      // g/mol [origin=calculated method=formula-sum]
+Tc          1007.53;      // K   [origin=predictive method=Tb/0.65]
+Pc          56.831;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3713;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          654.89;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67267.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.4373769  2397.3017  -113.946);
+    Trange        (480.0  674.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.451075  0.00145791  0);
+    Trange        (480.0  654.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.710402;
+        B     2680.6792;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  480.0;
+        Tmax  654.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.028951;
+        D     -0.0001512;
+        E     0;
+        Tmin  480.0;
+        Tmax  654.9;
+    }
+}

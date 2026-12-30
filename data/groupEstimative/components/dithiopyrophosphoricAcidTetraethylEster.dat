@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dithiopyrophosphoric acid, tetraethyl ester  (C8H20O5P2S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dithiopyrophosphoricAcidTetraethylEster;
+formula     C8H20O5P2S2;
+reviewStatus interim;
+InChIKey    XIUROWKZWPIAIB-UHFFFAOYSA-N;
+MW          322.311;      // g/mol [origin=calculated method=formula-sum]
+Tc          798.26;      // K   [origin=predictive method=Tb/0.65]
+Pc          33.026;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1888;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          518.87;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45704.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8932211  1704.3339  -80.4586);
+    Trange        (200.0  538.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1634.5932 -1.6025404 0.00060080761);
+    Trange        (200.0  518.9);
+}
+surfaceTension   // network, screening only
+{
+    A     0.063589155;
+    B     0;
+    Tc    798.26;
+    n     1.40942;
+    Tmin  200.0;
+    Tmax  518.9;
+}

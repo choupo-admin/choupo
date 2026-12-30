@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: naphthalene, 2,7-diamino-  (C10H10N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        naphthalene27Diamino;
+formula     C10H10N2;
+reviewStatus interim;
+InChIKey    HBJPJUGOYJOSLR-UHFFFAOYSA-N;
+MW          158.204;      // g/mol [origin=calculated method=formula-sum]
+Tc          1109.86;      // K   [origin=predictive method=Tb/0.65]
+Pc          29.543;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1496;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          721.41;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61788.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.742656  2251.8364  -118.822);
+    Trange        (200.0  741.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3071171  0.00135555  0);
+    Trange        (200.0  721.4);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   148209.0;      // J/mol ideal gas [network, indicative only]
+    s_298     375.149;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 99934.0; }
+}

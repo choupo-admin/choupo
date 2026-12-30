@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2,2-trifluoro-N -[1,2,2,2-tetrafluoro-1-(trifluoromethyl)ethyl]ethanimidothioic acid, ethyl ester  (C7H5F10NS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        222TrifluoroN1222Tetrafluoro1TrifluoromethylEthylEthanimidot;
+formula     C7H5F10NS;
+reviewStatus interim;
+InChIKey    ATIFIDOLUYVFAI-UHFFFAOYSA-N;
+MW          325.164;      // g/mol [origin=calculated method=formula-sum]
+Tc          605.78;      // K   [origin=predictive method=Tb/0.65]
+Pc          34.411;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2008;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          393.76;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35367.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8917627  1267.4336  -67.6092);
+    Trange        (200.0  413.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (2426.8543 -3.6175687 0.0019632571);
+    Trange        (200.0  393.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.469178  0.00139637  0);
+    Trange        (200.0  393.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.278807;
+        B     1223.2195;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  393.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.11558547;
+    B     0;
+    Tc    605.78;
+    n     2.74903;
+    Tmin  200.0;
+    Tmax  393.8;
+}

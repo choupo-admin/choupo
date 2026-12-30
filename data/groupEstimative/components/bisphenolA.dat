@@ -1,25 +1,55 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: bisphenol a  (C15H16O2, CAS 80-05-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,2-(4',4''-dihydroxy)diphenylpropane  (C15H16O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        bisphenolA;
 formula     C15H16O2;
+reviewStatus interim;
 CAS         80-05-7;
 InChIKey    IISBACLAFKSPIT-UHFFFAOYSA-N;
 MW          228.291;      // g/mol [origin=calculated method=formula-sum]
-Tc          1018.89;      // K   [origin=predictive method=joback]
-Pc          35.473;      // bar [origin=predictive method=joback]
-omega       0.9144;      // -   [origin=predictive method=lee-kesler]
-Tb          754.17;      // K   [origin=predictive method=joback]
-HvapTb      78268.0;      // J/mol [origin=predictive method=joback]
+Tc          999.52;      // K   [origin=predictive method=Tb/0.65]
+Pc          86.605;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5062;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          649.69;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      75660.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          431.20;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7151321  2368.7939  -146.697);
+    Trange        (431.2  669.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1587.6044 -1.410937 0.00044822223);
+    Trange        (431.2  649.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.0034893  0.00041848  0);
+    Trange        (431.2  649.7);
+}
+surfaceTension   // network, screening only
+{
+    A     0.056331592;
+    B     0;
+    Tc    999.52;
+    n     0.951119;
+    Tmin  431.2;
+    Tmax  649.7;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -223099.0;      // J/mol ideal gas [network, indicative only]
+    s_298     562.809;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 115892.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +63,3 @@ groups
     joback ( { group CH3; count 2; } { group C; count 1; } { group dCH_ring; count 8; } { group dC_ring; count 4; } { group OH_phenol; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-[2-(4-hydroxyphenyl)propan-2-yl]phenol" "2,2-bis(4-hydroxyphenyl)propane" "4,4'-isopropylidenediphenol" "diano" "diphenylolpropane" "4,4'-bisphenol a" "phenol, 4,4'-(1-methylethylidene)bis-" "bisphenol" "dian" "p,p'-isopropylidenebisphenol" "2,2-di(4-phenylol)propane" "biphenol a" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -243240.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     541.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-6160.0
-}

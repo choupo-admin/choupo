@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Diphenyl hydrogen phosphate  (C12H11O4P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diphenylHydrogenPhosphate;
+formula     C12H11O4P;
+reviewStatus interim;
+InChIKey    ASMQGLCHMVWBQR-UHFFFAOYSA-N;
+MW          250.190;      // g/mol [origin=calculated method=formula-sum]
+Tc          1000.63;      // K   [origin=predictive method=Tb/0.65]
+Pc          46.464;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3026;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          650.41;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63489.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.213201  2258.1954  -113.698);
+    Trange        (200.0  670.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1688.2 -1.5540582 0.0005343294);
+    Trange        (200.0  650.4);
+}

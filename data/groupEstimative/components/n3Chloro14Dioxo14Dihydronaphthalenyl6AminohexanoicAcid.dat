@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(3-chloro-1,4-dioxo-1,4-dihydronaphthalenyl)-6-aminohexanoic acid  (C16H16ClNO4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n3Chloro14Dioxo14Dihydronaphthalenyl6AminohexanoicAcid;
+formula     C16H16ClNO4;
+reviewStatus interim;
+InChIKey    WUGRHAUOXYTNOA-UHFFFAOYSA-N;
+MW          321.757;      // g/mol [origin=calculated method=formula-sum]
+Tm          384.10;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1725.2752 -1.7698337 0.00064946673);
+    Trange        (384.1  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.2217515  0.00055419  0);
+    Trange        (384.1  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-24.993291 1.4577483 -0.0010106043 2.7334895e-07);
+    Trange        (298.15  1000);
+}

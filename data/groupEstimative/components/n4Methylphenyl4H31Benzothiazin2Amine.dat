@@ -1,0 +1,40 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -(4-methylphenyl)-4H -3,1-benzothiazin-2-amine  (C15H14N2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n4Methylphenyl4H31Benzothiazin2Amine;
+formula     C15H14N2S;
+reviewStatus interim;
+InChIKey    WAIDGCCWBIIWOI-UHFFFAOYSA-N;
+MW          254.351;      // g/mol [origin=calculated method=formula-sum]
+Tm          448.40;      // K   [origin=measured]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6923867  0.00116556  0);
+    Trange        (448.4  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.050288;
+        B     3713.9734;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  448.4;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.075781469;
+    B     0;
+    Tc    1153.85;
+    n     2.07015;
+    Tmin  448.4;
+    Tmax  550.0;
+}

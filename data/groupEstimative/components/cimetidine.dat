@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Cimetidine  (C10H16N6S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cimetidine;
+formula     C10H16N6S;
+reviewStatus interim;
+InChIKey    AQIXAKUUQRKLND-UHFFFAOYSA-N;
+MW          252.340;      // g/mol [origin=calculated method=formula-sum]

@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cis-2-Pentene  (C5H10)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cis2Pentene_QMMOXUPEWRXHJSHYXAFXHYSA;
+formula     C5H10;
+reviewStatus interim;
+InChIKey    QMMOXUPEWRXHJS-HYXAFXHYSA-N;
+MW          70.135;      // g/mol [origin=calculated method=formula-sum]
+Tc          477.03;      // K   [origin=predictive method=Tb/0.65]
+Pc          34.249;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2003;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          310.07;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      27690.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          121.97;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9130827  1014.8533  -50.3411);
+    Trange        (200.0  330.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1101.7526 -1.8755043 0.0011685714);
+    Trange        (200.0  310.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.5165889  0.00180959  0);
+    Trange        (200.0  310.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.992138;
+        B     731.9646;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  310.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.11141314;
+    B     0;
+    Tc    477.03;
+    n     1.98841;
+    Tmin  200.0;
+    Tmax  310.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (-25.462558 0.53713058 -0.00036382361 1.0415961e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    dHf_298   -28980.0;      // J/mol ideal gas [measured]
+    s_298     343.340;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 26780.0; }
+}

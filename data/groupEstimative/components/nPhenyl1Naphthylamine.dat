@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -phenyl-1-naphthylamine  (C16H13N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nPhenyl1Naphthylamine;
+formula     C16H13N;
+reviewStatus interim;
+InChIKey    XQVWYOYUZDUNRW-UHFFFAOYSA-N;
+MW          219.287;      // g/mol [origin=calculated method=formula-sum]
+Tc          1079.13;      // K   [origin=predictive method=Tb/0.65]
+Pc          30.824;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1630;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          701.44;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61095.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7646556  2178.4391  -121.9);
+    Trange        (340.0  721.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1448.9173 -1.0876008 0.00030562729);
+    Trange        (340.0  701.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5482649  0.00112951  0);
+    Trange        (340.0  701.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.796043;
+        B     3209.6067;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  701.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.058200355;
+    B     0;
+    Tc    1079.13;
+    n     1.03345;
+    Tmin  340.0;
+    Tmax  701.4;
+}

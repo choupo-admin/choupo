@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenothiazine, 2-chloro-10-(3-dimethylaminopropyl)-  (C17H19ClN2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phenothiazine2Chloro103Dimethylaminopropyl;
+formula     C17H19ClN2S;
+reviewStatus interim;
+InChIKey    ZPEIMTDSQAKGNT-UHFFFAOYSA-N;
+MW          318.863;      // g/mol [origin=calculated method=formula-sum]
+Tc          1139.86;      // K   [origin=predictive method=Tb/0.65]
+Pc          29.432;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1481;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          740.91;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63453.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7324978  2300.3283  -123.664);
+    Trange        (200.0  760.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1475.5589 -1.146441 0.00033751209);
+    Trange        (200.0  740.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8506515  0.00104999  0);
+    Trange        (200.0  740.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.740499;
+        B     3368.0532;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  740.9;
+    }
+}

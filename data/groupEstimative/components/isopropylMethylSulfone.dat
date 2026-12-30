@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: isopropyl methyl sulfone  (C4H10O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        isopropylMethylSulfone;
+formula     C4H10O2S;
+reviewStatus interim;
+InChIKey    VTWYQAQIXXAXOR-UHFFFAOYSA-N;
+MW          122.182;      // g/mol [origin=calculated method=formula-sum]
+Tc          828.81;      // K   [origin=predictive method=Tb/0.65]
+Pc          55.666;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3696;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          538.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54064.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5413882  2114.2282  -72.5901);
+    Trange        (340.0  558.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1428.1026 -1.1235685 0.00033989043);
+    Trange        (340.0  538.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8823471  0.00175252  0);
+    Trange        (340.0  538.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.07412;
+        B     2417.3311;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  538.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4759912;
+        D     -0.00102984;
+        E     0;
+        Tmin  340.0;
+        Tmax  538.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.054540559;
+    B     0;
+    Tc    828.81;
+    n     0.882981;
+    Tmin  340.0;
+    Tmax  538.7;
+}

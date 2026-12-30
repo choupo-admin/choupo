@@ -1,31 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: o-terphenyl  (C18H14, CAS 84-15-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: o-terphenyl  (C18H14)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        oTerphenyl;
 formula     C18H14;
+reviewStatus interim;
 CAS         84-15-1;
 InChIKey    OIAQMFOKAXHPNH-UHFFFAOYSA-N;
-MW          230.31;      // g/mol [origin=calculated method=formula-sum]
-Tc          966.77;      // K   [origin=predictive method=joback]
-Pc          25.820;      // bar [origin=predictive method=joback]
-omega       0.5616;      // -   [origin=predictive method=lee-kesler]
-Tb          696.46;      // K   [origin=predictive method=joback]
-HvapTb      63152.0;      // J/mol [origin=predictive method=joback]
+MW          230.310;      // g/mol [origin=calculated method=formula-sum]
+Tc          1001.70;      // K   [origin=predictive method=Tb/0.65]
+Pc          29.240;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1470;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          651.10;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55395.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          329.37;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7522786  2056.5659  -102.184);
+    Trange        (329.4  671.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1357.4613 -0.89491198 0.00022978954);
+    Trange        (329.4  651.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  5.195956  0.002917276  -1.7514e-06);
+    Trange        (329.4  651.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.643662;
+        B     2632.4304;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  329.4;
+        Tmax  651.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.052948802;
+    B     0;
+    Tc    1001.70;
+    n     0.825987;
+    Tmin  329.4;
+    Tmax  651.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-100.89 1.4176 -0.00098196 2.546e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-105.46075 1.5142561 -0.0012217853 4.0337801e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   283270.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     531.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=428280.0
 }
 groups
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group dCH_ring; count 14; } { group dC_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2-diphenylbenzene" "1,1':2',1''-terphenyl" "terphenyl, chlorinated" "polychlorinated terphenyls" "polychlorinated terphenyl" "1,1'-biphenyl, 2-phenyl-" "o-diphenylbenzene" "oiaqmfokaxhpnh-uhfffaoysa-" "u015" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   283270.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     531.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=428280.0
-}

@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrazole, 3(5)-cyclopropyl-5(3)-ethyl-4-methyl-  (C9H14N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazole35Cyclopropyl53Ethyl4Methyl;
+formula     C9H14N2;
+reviewStatus interim;
+InChIKey    OKMNJBKBYMHMQK-UHFFFAOYSA-N;
+MW          150.225;      // g/mol [origin=calculated method=formula-sum]
+Tc          827.60;      // K   [origin=predictive method=Tb/0.65]
+Pc          61.210;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3997;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          537.94;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55701.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5912187  2091.336  -81.8634);
+    Trange        (200.0  557.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1327.6713 -1.1807877 0.00040741114);
+    Trange        (200.0  537.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1756761  0.00156859  0);
+    Trange        (200.0  537.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.605578;
+        B     3011.2739;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  537.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.060831728;
+    B     0;
+    Tc    827.60;
+    n     1.21736;
+    Tmin  200.0;
+    Tmax  537.9;
+}

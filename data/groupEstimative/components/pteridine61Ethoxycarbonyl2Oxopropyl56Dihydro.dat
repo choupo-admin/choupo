@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 6-(1-ethoxycarbonyl-2-oxopropyl)-5,6-dihydro-  (C12H14N4O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine61Ethoxycarbonyl2Oxopropyl56Dihydro;
+formula     C12H14N4O3;
+reviewStatus interim;
+InChIKey    ZODZLCAASWHMDG-UHFFFAOYSA-N;
+MW          262.269;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1810.5439 -2.1013472 0.00088989604);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8865508  0.00104923  0);
+    Trange        (200.0  550.0);
+}

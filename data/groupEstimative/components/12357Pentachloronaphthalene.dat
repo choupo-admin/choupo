@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3,5,7-pentachloronaphthalene  (C10H3Cl5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        12357Pentachloronaphthalene;
+formula     C10H3Cl5;
+reviewStatus interim;
+InChIKey    OVSKLQPHXHPXDR-UHFFFAOYSA-N;
+MW          300.384;      // g/mol [origin=calculated method=formula-sum]
+Tc          1016.67;      // K   [origin=predictive method=Tb/0.65]
+Pc          29.610;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1532;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          660.84;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56008.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          444.88;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8115511  2162.1412  -92.7257);
+    Trange        (444.9  680.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.18337;
+        B     2370.3557;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  444.9;
+        Tmax  660.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.058393876;
+    B     0;
+    Tc    1016.67;
+    n     1.40698;
+    Tmin  444.9;
+    Tmax  660.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-1.6672662 1.0170437 -0.00095795744 3.5220905e-07);
+    Trange        (298.15  1000);
+}

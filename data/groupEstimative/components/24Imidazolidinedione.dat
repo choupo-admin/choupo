@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4-imidazolidinedione  (C3H4N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        24Imidazolidinedione;
+formula     C3H4N2O2;
+reviewStatus interim;
+InChIKey    WJRBRSLFGCUECM-UHFFFAOYSA-N;
+MW          100.077;      // g/mol [origin=calculated method=formula-sum]
+Tc          1024.41;      // K   [origin=predictive method=Tb/0.65]
+Pc          48.408;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3140;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          665.87;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66290.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          493.15;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2005331  2253.1976  -128.73);
+    Trange        (493.1  685.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1971.3639 -2.2185657 0.00082541299);
+    Trange        (493.1  665.9);
+}

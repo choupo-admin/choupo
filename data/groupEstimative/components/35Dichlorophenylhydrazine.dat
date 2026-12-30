@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,5-Dichlorophenylhydrazine  (C6H6Cl2N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        35Dichlorophenylhydrazine;
+formula     C6H6Cl2N2;
+reviewStatus interim;
+InChIKey    ZQOCIFROLPHOEF-UHFFFAOYSA-N;
+MW          177.028;      // g/mol [origin=calculated method=formula-sum]
+Tc          985.07;      // K   [origin=predictive method=Tb/0.65]
+Pc          52.504;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3448;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          640.29;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64376.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3604303  2312.0875  -109.355);
+    Trange        (400.0  660.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1758.5351 -1.6946399 0.00057758331);
+    Trange        (400.0  640.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1979784  0.00156231  0);
+    Trange        (400.0  640.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.886761;
+        B     3551.3049;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  400.0;
+        Tmax  640.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.661324;
+        D     -0.00051565;
+        E     0;
+        Tmin  400.0;
+        Tmax  640.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.067535115;
+    B     0;
+    Tc    985.07;
+    n     1.27532;
+    Tmin  400.0;
+    Tmax  640.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-3.8194512 0.66617871 -0.00048657412 1.3849103e-07);
+    Trange        (298.15  1000);
+}

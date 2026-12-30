@@ -1,25 +1,54 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 5-methoxysalicylic acid  (C8H8O4, CAS 2612-02-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: benzoic acid, 2-hydroxy-5-methoxy-  (C8H8O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        5MethoxysalicylicAcid;
 formula     C8H8O4;
+reviewStatus interim;
 CAS         2612-02-4;
 InChIKey    IZZIWIAOVZOBLF-UHFFFAOYSA-N;
 MW          168.148;      // g/mol [origin=calculated method=formula-sum]
-Tc          898.36;      // K   [origin=predictive method=joback]
-Pc          47.628;      // bar [origin=predictive method=joback]
-omega       1.0492;      // -   [origin=predictive method=lee-kesler]
-Tb          662.85;      // K   [origin=predictive method=joback]
-HvapTb      68928.0;      // J/mol [origin=predictive method=joback]
+Tc          914.84;      // K   [origin=predictive method=Tb/0.65]
+Pc          95.120;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5413;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          594.65;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70015.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8839745  2300.9195  -122.979);
+    Trange        (420.0  614.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1711.5139 -1.5370278 0.00049973102);
+    Trange        (420.0  594.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1334441  0.00169681  0);
+    Trange        (420.0  594.6);
+}
+surfaceTension   // network, screening only
+{
+    A     0.059288875;
+    B     0;
+    Tc    914.84;
+    n     0.798311;
+    Tmin  420.0;
+    Tmax  594.6;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -620332.5;      // J/mol ideal gas [network, indicative only]
+    s_298     468.932;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 96481.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +62,3 @@ groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 1; } { group O; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "5-methoxy-2-oxidanyl-benzoic acid" "2-hydroxy-5-methoxybenzoic acid" "6-hydroxy-m-anisic acid" "5-methoxy-2-hydroxybenzoic acid" "benzoic acid, 2-hydroxy-5-methoxy-" "m-anisic acid, 6-hydroxy-" "2-hydroxy-5-methoxybenzadelhyde" "5-methoxysalicylate" "6-hydroxy-m-anisate" "acid5-methoxysalicylic" "5-methoxy-2-hydroxybenzoate" "5-o-methyl gentisic acid" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -643190.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     445.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-484270.0
-}

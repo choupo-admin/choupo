@@ -1,25 +1,49 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: cubane  (C8H8, CAS 277-10-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: cubane  (C8H8)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        cubane;
 formula     C8H8;
+reviewStatus interim;
 CAS         277-10-1;
 InChIKey    TXWRERCHRDBNLG-UHFFFAOYSA-N;
 MW          104.152;      // g/mol [origin=calculated method=formula-sum]
-Tc          557.00;      // K   [origin=predictive method=joback]
-Pc          38.579;      // bar [origin=predictive method=joback]
-omega       0.3577;      // -   [origin=predictive method=lee-kesler]
-Tb          372.44;      // K   [origin=predictive method=joback]
-HvapTb      30836.0;      // J/mol [origin=predictive method=joback]
+Tc          620.58;      // K   [origin=predictive method=Tb/0.65]
+Pc          24.605;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0830;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          403.38;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      33273.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          404.90;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.4441167  1106.8373  -81.4736);
+    Trange        (253.4  423.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.64403;
+        B     2028.3082;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  253.4;
+        Tmax  403.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.067935707;
+    B     0;
+    Tc    620.58;
+    n     1.05937;
+    Tmin  253.4;
+    Tmax  403.4;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +51,15 @@ idealGasHeatCapacity
     coefficients  (-201.93 1.506 -0.001671 7.052e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH; count 8; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH_ring; count 8; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "pentacyclo[4.2.0.02,5.03,8.04,7]octane" "cuban" "cubane;quadriprismane; [4]prismane" "pentacyclo[4.2.0.0(2,5).0(3,8).0(4,7)]octane" "pentacyclo[4.2.0.0~2,5~.0~3,8~.0~4,7~]octane" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   137650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     -250.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=381800.0
 }
+groups
+{
+    unifac ( { group CH; count 8; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH_ring; count 8; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "pentacyclo[4.2.0.02,5.03,8.04,7]octane" "cuban" "cubane;quadriprismane; [4]prismane" "pentacyclo[4.2.0.0(2,5).0(3,8).0(4,7)]octane" "pentacyclo[4.2.0.0~2,5~.0~3,8~.0~4,7~]octane" );

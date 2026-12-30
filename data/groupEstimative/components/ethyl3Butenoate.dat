@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: ethyl 3-butenoate  (C6H10O2, CAS 1617-18-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Ethyl 3-butenoate  (C6H10O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        ethyl3Butenoate;
 formula     C6H10O2;
+reviewStatus interim;
 CAS         1617-18-1;
 InChIKey    BFMKFCLXZSUVPI-UHFFFAOYSA-N;
 MW          114.144;      // g/mol [origin=calculated method=formula-sum]
-Tc          569.09;      // K   [origin=predictive method=joback]
-Pc          32.765;      // bar [origin=predictive method=joback]
-omega       0.4256;      // -   [origin=predictive method=lee-kesler]
-Tb          391.78;      // K   [origin=predictive method=joback]
-HvapTb      35687.0;      // J/mol [origin=predictive method=joback]
+Tc          626.22;      // K   [origin=predictive method=Tb/0.65]
+Pc          48.851;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3220;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          407.04;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      39927.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3225212  1480.442  -64.0961);
+    Trange        (200.0  427.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1313.8694 -1.5360536 0.00068632216);
+    Trange        (200.0  407.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9622773  0.00142811  0);
+    Trange        (200.0  407.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.236351;
+        B     1172.994;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  407.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.3656872;
+        D     -0.00203289;
+        E     0;
+        Tmin  200.0;
+        Tmax  407.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.076196897;
+    B     0;
+    Tc    626.22;
+    n     1.58937;
+    Tmin  200.0;
+    Tmax  407.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (19.852 0.49902 -0.0002309 2.05e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-9.3715681 0.62650176 -0.00039927294 1.0084698e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -357553.0;      // J/mol ideal gas [network, indicative only]
+    s_298     436.030;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 42336.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group dCH2; count 1; } { group dCH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl but-3-enoate" "3-butenoic acid, ethyl ester" "but-3-enoic acid ethyl ester" "3-butenoic acid, ethylester" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -359020.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     436.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-222890.0
-}

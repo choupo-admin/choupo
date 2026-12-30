@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: decyl methyl sulfide  (C11H24S, CAS 22438-39-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: methyl decyl sulfide  (C11H24S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        decylMethylSulfide;
 formula     C11H24S;
+reviewStatus interim;
 CAS         22438-39-7;
 InChIKey    HKGUUZAACYBIID-UHFFFAOYSA-N;
 MW          188.373;      // g/mol [origin=calculated method=formula-sum]
-Tc          700.27;      // K   [origin=predictive method=joback]
-Pc          19.631;      // bar [origin=predictive method=joback]
-omega       0.6110;      // -   [origin=predictive method=lee-kesler]
-Tb          520.06;      // K   [origin=predictive method=joback]
-HvapTb      46897.0;      // J/mol [origin=predictive method=joback]
+Tc          808.85;      // K   [origin=predictive method=Tb/0.65]
+Pc          50.676;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3343;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          525.75;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52107.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3570941  1922.9506  -83.8356);
+    Trange        (200.0  545.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1121.1128 -1.0420435 0.00037371178);
+    Trange        (200.0  525.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5314538  0.00132595  0);
+    Trange        (200.0  525.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.840462;
+        B     1715.3688;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  525.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5498474;
+        D     -0.00145113;
+        E     0;
+        Tmin  200.0;
+        Tmax  525.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.056591473;
+    B     0;
+    Tc    808.85;
+    n     1.50229;
+    Tmin  200.0;
+    Tmax  525.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (12.489 1.04323 -0.0005344 9.21e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-37.013513 1.2694357 -0.00076628314 1.8291102e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -224061.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     645.417;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 70135.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 9; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-methylsulfanyldecane" "n-decyl methyl sulfide" "decyl methyl sulphide" "1-(methylsulfanyl)decane" "decane, 1-(methylthio)-" "sulfide,decyl methyl (6ci,7ci,8ci); 1-(methylthio)decane; 2-thiadodecane; decyl methylsulfide; methyl decyl sulfide; n-decyl methyl sulfide" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -228500.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     645.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=74860.0
-}

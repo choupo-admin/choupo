@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trichlorophenylsilane  (C6H5Cl3Si)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        trichlorophenylsilane;
+formula     C6H5Cl3Si;
+reviewStatus interim;
+InChIKey    ORVMIVQULIKXCP-UHFFFAOYSA-N;
+MW          211.541;      // g/mol [origin=calculated method=formula-sum]
+Tc          728.70;      // K   [origin=predictive method=Tb/0.65]
+Pc          46.350;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3103;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          473.65;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44825.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          233.40;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: boiling point within 25 K for half of the compounds
+    coefficients  (4.4188677  1866.1426  -50.7937);
+    Trange        (233.4  493.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1666.325 -1.4152215 0.00047478679);
+    Trange        (233.4  473.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1856114  0.00117531  0);
+    Trange        (233.4  473.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.307728;
+        B     1499.5634;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  233.4;
+        Tmax  473.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8303648;
+        D     -0.00123151;
+        E     0;
+        Tmin  233.4;
+        Tmax  473.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.068179918;
+    B     0;
+    Tc    728.70;
+    n     1.34612;
+    Tmin  233.4;
+    Tmax  473.7;
+}

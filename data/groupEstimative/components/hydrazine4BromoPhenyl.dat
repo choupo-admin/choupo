@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hydrazine, (4-bromo)phenyl-  (C6H7BrN2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        hydrazine4BromoPhenyl;
+formula     C6H7BrN2;
+reviewStatus interim;
+InChIKey    NRESDXFFSNBDGP-UHFFFAOYSA-N;
+MW          187.040;      // g/mol [origin=calculated method=formula-sum]
+Tc          916.03;      // K   [origin=predictive method=Tb/0.65]
+Pc          64.642;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4161;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          595.42;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62917.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6010707  2278.0277  -99.6945);
+    Trange        (390.0  615.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.046378  0.00171591  0);
+    Trange        (390.0  595.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.08865;
+        B     3120.8247;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  390.0;
+        Tmax  595.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.067765063;
+    B     0;
+    Tc    916.03;
+    n     0.986964;
+    Tmin  390.0;
+    Tmax  595.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-17.471964 0.63738293 -0.00046161356 1.308749e-07);
+    Trange        (298.15  1000);
+}

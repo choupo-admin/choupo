@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-Bis(diphenylphosphino)-ethane  (C26H24P2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        12BisDiphenylphosphinoEthane;
+formula     C26H24P2;
+reviewStatus interim;
+InChIKey    QFMZQPDHXULLKC-UHFFFAOYSA-N;
+MW          398.426;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1464.3188 -1.2622953 0.00040186864);
+    Trange        (420.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.2353023  0.00085526  0);
+    Trange        (420.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -15.831613;
+        B     4010.106;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  420.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.069325737;
+    B     0;
+    Tc    1153.85;
+    n     2.21515;
+    Tmin  420.0;
+    Tmax  550.0;
+}

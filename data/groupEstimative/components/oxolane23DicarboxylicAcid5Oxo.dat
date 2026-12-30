@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: oxolane-2,3-dicarboxylic acid, 5-oxo-  (C6H6O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        oxolane23DicarboxylicAcid5Oxo;
+formula     C6H6O6;
+reviewStatus interim;
+InChIKey    UKZDIMBDWHZXOK-ZAFYKAAXSA-N;
+MW          174.108;      // g/mol [origin=calculated method=formula-sum]
+Tc          1054.06;      // K   [origin=predictive method=Tb/0.65]
+Pc          43.507;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2786;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          685.14;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66111.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1046369  2283.8393  -127.957);
+    Trange        (200.0  705.1);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (40.682889 0.43502673 -0.00023330542 3.1550808e-08);
+    Trange        (298.15  1000);
+}

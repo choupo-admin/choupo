@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-chlorobut-2-ynyl 3-chlorophenylcarbamate  (C11H9Cl2NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Chlorobut2Ynyl3Chlorophenylcarbamate;
+formula     C11H9Cl2NO2;
+reviewStatus interim;
+InChIKey    MCOQHIWZJUDQIC-UHFFFAOYSA-N;
+MW          258.098;      // g/mol [origin=calculated method=formula-sum]
+Tc          998.43;      // K   [origin=predictive method=Tb/0.65]
+Pc          64.004;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4076;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          648.98;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69582.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          344.82;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4741086  2313.7477  -131.175);
+    Trange        (344.8  669.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1753.0605 -1.6380522 0.00055108307);
+    Trange        (344.8  649.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5644457  0.00155732  0);
+    Trange        (344.8  649.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.946403;
+        B     3675.769;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  344.8;
+        Tmax  649.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.070684375;
+    B     0;
+    Tc    998.43;
+    n     1.47942;
+    Tmin  344.8;
+    Tmax  649.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-12.996536 1.0596838 -0.00078931476 2.3222191e-07);
+    Trange        (298.15  1000);
+}

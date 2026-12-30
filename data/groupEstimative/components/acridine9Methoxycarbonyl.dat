@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acridine, 9-methoxycarbonyl-  (C15H11NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        acridine9Methoxycarbonyl;
+formula     C15H11NO2;
+reviewStatus interim;
+InChIKey    PGWHWYBRRVQFCI-UHFFFAOYSA-N;
+MW          237.258;      // g/mol [origin=calculated method=formula-sum]
+Tc          1042.94;      // K   [origin=predictive method=Tb/0.65]
+Pc          43.796;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2827;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          677.91;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65097.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1534225  2325.1177  -117.33);
+    Trange        (200.0  697.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1504.5602 -1.1106741 0.0003186324);
+    Trange        (200.0  677.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5225423  0.00122798  0);
+    Trange        (200.0  677.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.768415;
+        B     3079.2104;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  677.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.068915316;
+    B     0;
+    Tc    1042.94;
+    n     1.51509;
+    Tmin  200.0;
+    Tmax  677.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-66.149734 1.3378811 -0.0010368193 3.2108457e-07);
+    Trange        (298.15  1000);
+}

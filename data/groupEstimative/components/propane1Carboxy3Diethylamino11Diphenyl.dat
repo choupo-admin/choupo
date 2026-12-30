@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propane, 1-carboxy-3-diethylamino-1,1-diphenyl-  (C20H25NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        propane1Carboxy3Diethylamino11Diphenyl;
+formula     C20H25NO2;
+reviewStatus interim;
+InChIKey    ICDQPJSXTLJZIC-UHFFFAOYSA-N;
+MW          311.425;      // g/mol [origin=calculated method=formula-sum]
+Tc          1043.42;      // K   [origin=predictive method=Tb/0.65]
+Pc          34.985;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2054;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          678.22;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61440.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8869512  2159.115  -121.926);
+    Trange        (200.0  698.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1394.1746 -1.1923598 0.00038429633);
+    Trange        (200.0  678.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.0295591  0.00090476  0);
+    Trange        (200.0  678.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.919689;
+        B     4339.376;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  678.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.060523892;
+    B     0;
+    Tc    1043.42;
+    n     1.65027;
+    Tmin  200.0;
+    Tmax  678.2;
+}

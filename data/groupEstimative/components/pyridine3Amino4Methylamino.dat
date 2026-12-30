@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 3-amino-4-methylamino-  (C6H9N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine3Amino4Methylamino;
+formula     C6H9N3;
+reviewStatus interim;
+InChIKey    CACZIDDDEFIYTF-UHFFFAOYSA-N;
+MW          123.159;      // g/mol [origin=calculated method=formula-sum]
+Tc          953.84;      // K   [origin=predictive method=Tb/0.65]
+Pc          69.733;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4390;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          620.00;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67337.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6183799  2325.2513  -115.893);
+    Trange        (200.0  640.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1695.3916 -2.0501629 0.00087584863);
+    Trange        (200.0  620.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0579049  0.00160215  0);
+    Trange        (200.0  620.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.20793;
+        B     3699.3943;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  620.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.092770542;
+    B     0;
+    Tc    953.84;
+    n     1.47459;
+    Tmin  200.0;
+    Tmax  620.0;
+}

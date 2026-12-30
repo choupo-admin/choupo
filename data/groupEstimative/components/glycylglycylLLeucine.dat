@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: glycylglycyl-L-leucine  (C10H19N3O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        glycylglycylLLeucine;
+formula     C10H19N3O4;
+reviewStatus interim;
+InChIKey    XPJBQTCXPJNIFE-ZETCQYMHSA-N;
+MW          245.279;      // g/mol [origin=calculated method=formula-sum]
+Tc          703.11;      // K   [origin=predictive method=Tb/0.65]
+Pc          15.144;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.0755;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          457.02;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      30968.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.0665172  1209.6766  -61.8034);
+    Trange        (310.0  477.0);
+}

@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenol, 2,6-di-tert-butyl-4-nitroso-  (C14H21NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phenol26DiTertButyl4Nitroso;
+formula     C14H21NO2;
+reviewStatus interim;
+InChIKey    JLOKPJOOVQELMO-UHFFFAOYSA-N;
+MW          235.327;      // g/mol [origin=calculated method=formula-sum]
+Tc          879.52;      // K   [origin=predictive method=Tb/0.65]
+Pc          63.745;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4127;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          571.69;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59952.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6159262  2218.2085  -90.5358);
+    Trange        (200.0  591.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6929732  0.00129673  0);
+    Trange        (200.0  571.7);
+}
+surfaceTension   // network, screening only
+{
+    A     0.051066651;
+    B     0;
+    Tc    879.52;
+    n     1.06145;
+    Tmin  200.0;
+    Tmax  571.7;
+}

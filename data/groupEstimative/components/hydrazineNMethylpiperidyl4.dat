@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hydrazine, [N-methylpiperidyl-(4')]-  (C6H15N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        hydrazineNMethylpiperidyl4;
+formula     C6H15N3;
+reviewStatus interim;
+InChIKey    GSUCKVZTSXHESM-UHFFFAOYSA-N;
+MW          129.207;      // g/mol [origin=calculated method=formula-sum]
+Tc          746.77;      // K   [origin=predictive method=Tb/0.65]
+Pc          51.746;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3443;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          485.40;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47869.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4521811  1863.0374  -66.4078);
+    Trange        (200.0  505.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1280.7312 -1.2132355 0.00044697778);
+    Trange        (200.0  485.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0960353  0.00177816  0);
+    Trange        (200.0  485.4);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5549984;
+        D     -0.00096528;
+        E     0;
+        Tmin  200.0;
+        Tmax  485.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.059118431;
+    B     0;
+    Tc    746.77;
+    n     1.03926;
+    Tmin  200.0;
+    Tmax  485.4;
+}

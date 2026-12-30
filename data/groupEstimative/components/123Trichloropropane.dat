@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,2,3-trichloropropane  (C3H5Cl3, CAS 96-18-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,2,3-trichloropropane  (C3H5Cl3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        123Trichloropropane;
 formula     C3H5Cl3;
+reviewStatus interim;
 CAS         96-18-4;
 InChIKey    CFXQEHVMCRXUSD-UHFFFAOYSA-N;
 MW          147.423;      // g/mol [origin=calculated method=formula-sum]
-Tc          576.46;      // K   [origin=predictive method=joback]
-Pc          38.627;      // bar [origin=predictive method=joback]
-omega       0.3015;      // -   [origin=predictive method=lee-kesler]
-Tb          380.09;      // K   [origin=predictive method=joback]
-HvapTb      35039.0;      // J/mol [origin=predictive method=joback]
+Tc          661.40;      // K   [origin=predictive method=Tb/0.65]
+Pc          46.896;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3130;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          429.91;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      40989.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4004831  1667.249  -50.5356);
+    Trange        (260.0  449.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1660.8446 -1.0227432 0.00026377108);
+    Trange        (260.0  429.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.9869213  0.00075872  0);
+    Trange        (260.0  429.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.466942;
+        B     1545.4871;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  429.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.7022514;
+        D     -0.00129158;
+        E     0;
+        Tmin  260.0;
+        Tmax  429.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.057940795;
+    B     0;
+    Tc    661.40;
+    n     0.798245;
+    Tmin  260.0;
+    Tmax  429.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (37.152 0.3151 -0.0002038 5.1e-08);
-    Trange        (200 1000);
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (24.438573 0.36666771 -0.0002672566 8.3264328e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    dHf_298   -183300.0;      // J/mol ideal gas [measured]
+    s_298     382.920;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 47300.0; }
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH2; count 2; } { group CH; count 1; } { group Cl; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2,3-tris(chloranyl)propane" "trichlorohydrin" "allyl trichloride" "glycerol trichlorohydrin" "propane, 1,2,3-trichloro-" "glyceryl trichlorohydrin" "glyceroltrichlorohydrin" "1,3-trichloropropane" "glycerin trichlorohydrin" "propane,2,3-trichloro-" "1,2,3-trichloro-propane" "trichloropropane, 1,2,3-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -157750.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     363.6;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-63850.0
-}

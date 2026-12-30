@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-chloropurine  (C5H3ClN4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        6Chloropurine;
+formula     C5H3ClN4;
+reviewStatus interim;
+InChIKey    ZKBQDFAWXLTYKS-UHFFFAOYSA-N;
+MW          154.557;      // g/mol [origin=calculated method=formula-sum]
+Tc          952.21;      // K   [origin=predictive method=Tb/0.65]
+Pc          28.212;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1380;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          618.94;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51402.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.7926554  2046.1575  -78.6189);
+    Trange        (530.0  638.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1163707  0.00146545  0);
+    Trange        (530.0  618.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.04763;
+        B     3492.3777;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  530.0;
+        Tmax  618.9;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-4.3938717 0.52486622 -0.00037872385 9.5197244e-08);
+    Trange        (298.15  1000);
+}

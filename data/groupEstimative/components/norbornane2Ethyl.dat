@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: norbornane, 2-ethyl-  (C9H16, CAS 2146-41-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-ethylbicyclo[2.2.1]heptane  (C9H16)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        norbornane2Ethyl;
 formula     C9H16;
+reviewStatus interim;
 CAS         2146-41-0;
 InChIKey    DEMFSGPWYVAINM-UHFFFAOYSA-N;
 MW          124.227;      // g/mol [origin=calculated method=formula-sum]
-Tc          617.63;      // K   [origin=predictive method=joback]
-Pc          29.861;      // bar [origin=predictive method=joback]
-omega       0.3189;      // -   [origin=predictive method=lee-kesler]
-Tb          418.60;      // K   [origin=predictive method=joback]
-HvapTb      35317.0;      // J/mol [origin=predictive method=joback]
+Tc          654.96;      // K   [origin=predictive method=Tb/0.65]
+Pc          34.746;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2034;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          425.73;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      38434.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8883231  1360.9405  -75.2038);
+    Trange        (200.0  445.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1192.1723 -1.2735515 0.00052626907);
+    Trange        (200.0  425.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8042999  0.00195717  0);
+    Trange        (200.0  425.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.797441;
+        B     1539.9883;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  425.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5591848;
+        D     -0.00196921;
+        E     0;
+        Tmin  200.0;
+        Tmax  425.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.070638801;
+    B     0;
+    Tc    654.96;
+    n     1.55374;
+    Tmin  200.0;
+    Tmax  425.7;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -122299.0;      // J/mol ideal gas [network, indicative only]
+    s_298     402.623;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 45219.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-ethylbicyclo[2.2.1]heptane" "bicyclo[2.2.1]heptane, 2-ethyl-" "2-ethylbicyclo[2.2.1]heptane" "bicyclo(2.2.1)heptane, 2-ethyl-" "5-ethylnorbornane" "agn-pc-00c60i" "2-ethyl bicyclo(2.2.1)heptane" "bicyclo[2.2.1]heptane,2-ethyl-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -109990.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     303.61;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=126590.0
-}

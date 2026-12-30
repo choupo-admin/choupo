@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: decyl decanoate  (C20H40O2, CAS 1654-86-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Decyl decanoate  (C20H40O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        decylDecanoate;
 formula     C20H40O2;
+reviewStatus interim;
 CAS         1654-86-0;
 InChIKey    XAKXZZPEUKNHMA-UHFFFAOYSA-N;
 MW          312.538;      // g/mol [origin=calculated method=formula-sum]
-Tc          883.67;      // K   [origin=predictive method=joback]
-Pc          10.188;      // bar [origin=predictive method=joback]
-omega       0.8858;      // -   [origin=predictive method=lee-kesler]
-Tb          715.42;      // K   [origin=predictive method=joback]
-HvapTb      67521.0;      // J/mol [origin=predictive method=joback]
+Tc          984.28;      // K   [origin=predictive method=Tb/0.65]
+Pc          49.246;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3165;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          639.78;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64733.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.146684  2075.8239  -138.492);
+    Trange        (290.0  659.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1114.1713 -0.95684233 0.00030611133);
+    Trange        (290.0  639.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.1064808  0.0012044  0);
+    Trange        (290.0  639.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.25008;
+        B     2184.0498;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  639.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5421908;
+        D     -0.00116211;
+        E     0;
+        Tmin  290.0;
+        Tmax  639.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.052209266;
+    B     0;
+    Tc    984.28;
+    n     1.73251;
+    Tmin  290.0;
+    Tmax  639.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (10.117 1.84904 -0.0009696 1.697e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-65.538471 2.1682789 -0.0013099131 3.1047803e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -767770.5;      // J/mol ideal gas [network, indicative only]
+    s_298     990.411;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 103161.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 17; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "decanoic acid, decyl ester" "decanoic acid, decylester" "decanoic acid decyl ester" "we(10:0/10:0)" "1-decyldecanoate; capryl caprate; decyl caprate; decyl decanoate" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -773410.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     986.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-192850.0
-}

@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-methyl-3,5-bis(propan-2-yloxy)benzene  (C13H20O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Methyl35BisPropan2YloxyBenzene;
+formula     C13H20O2;
+reviewStatus interim;
+InChIKey    IHEARZCPQSZIPL-UHFFFAOYSA-N;
+MW          208.301;      // g/mol [origin=calculated method=formula-sum]
+Tc          823.15;      // K   [origin=predictive method=Tb/0.65]
+Pc          66.148;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4238;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          535.05;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56891.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.6215351  2052.4995  -90.3805);
+    Trange        (270.0  555.0);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1251.9905 -1.1277113 0.00038650068);
+    Trange        (270.0  535.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5620853  0.00134348  0);
+    Trange        (270.0  535.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.780432;
+        B     2192.3945;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  535.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7619464;
+        D     -0.00085633;
+        E     0;
+        Tmin  270.0;
+        Tmax  535.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.048739671;
+    B     0;
+    Tc    823.15;
+    n     1.19304;
+    Tmin  270.0;
+    Tmax  535.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-46.09764 1.3841661 -0.00091063489 2.415132e-07);
+    Trange        (298.15  1000);
+}

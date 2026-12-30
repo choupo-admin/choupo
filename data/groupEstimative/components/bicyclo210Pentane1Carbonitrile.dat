@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bicyclo[2.1.0]pentane-1-carbonitrile  (C6H7N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        bicyclo210Pentane1Carbonitrile;
+formula     C6H7N;
+reviewStatus interim;
+InChIKey    WHGLFTRKCCWYES-UHFFFAOYSA-N;
+MW          93.129;      // g/mol [origin=calculated method=formula-sum]
+Tc          694.12;      // K   [origin=predictive method=Tb/0.65]
+Pc          35.665;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2189;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          451.18;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      40004.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0771296  1614.8447  -54.5476);
+    Trange        (200.0  471.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1307.8793 -1.1916675 0.00042975078);
+    Trange        (200.0  451.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.5798823  0.00150855  0);
+    Trange        (200.0  451.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.916886;
+        B     1288.387;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  451.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.07123456;
+    B     0;
+    Tc    694.12;
+    n     1.19616;
+    Tmin  200.0;
+    Tmax  451.2;
+}

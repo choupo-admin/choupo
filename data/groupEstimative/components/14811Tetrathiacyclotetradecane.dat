@@ -1,0 +1,46 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4,8,11-tetrathiacyclotetradecane  (C10H20S4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        14811Tetrathiacyclotetradecane;
+formula     C10H20S4;
+reviewStatus interim;
+InChIKey    WMVHWZHZRYGGOO-UHFFFAOYSA-N;
+MW          268.510;      // g/mol [origin=calculated method=formula-sum]
+Tc          1059.13;      // K   [origin=predictive method=Tb/0.65]
+Pc          48.834;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3185;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          688.44;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68341.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          393.20;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2426792  2383.423  -125.906);
+    Trange        (393.2  708.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.185017;
+        B     4076.7456;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  393.2;
+        Tmax  688.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.063881845;
+    B     0;
+    Tc    1059.13;
+    n     1.31687;
+    Tmin  393.2;
+    Tmax  688.4;
+}

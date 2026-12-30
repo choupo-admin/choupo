@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: butanedioic acid, 2-methyl-2-phenyl-  (C11H12O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        butanedioicAcid2Methyl2Phenyl;
+formula     C11H12O4;
+reviewStatus interim;
+InChIKey    ZQVXSSDWCRHKPX-UHFFFAOYSA-N;
+MW          208.213;      // g/mol [origin=calculated method=formula-sum]
+Tc          963.74;      // K   [origin=predictive method=Tb/0.65]
+Pc          131.723;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.6440;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          626.43;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      80752.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.0757706  2391.4939  -154.743);
+    Trange        (200.0  646.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1687.0563 -1.602138 0.00056806667);
+    Trange        (200.0  626.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5965017  0.00101263  0);
+    Trange        (200.0  626.4);
+}
+surfaceTension   // network, screening only
+{
+    A     0.064885092;
+    B     0;
+    Tc    963.74;
+    n     1.18492;
+    Tmin  200.0;
+    Tmax  626.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-13.547767 0.9601903 -0.00065194117 1.732337e-07);
+    Trange        (298.15  1000);
+}

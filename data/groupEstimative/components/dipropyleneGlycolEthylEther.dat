@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dipropylene glycol ethyl ether  (C8H18O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dipropyleneGlycolEthylEther;
+formula     C8H18O3;
+reviewStatus interim;
+InChIKey    MTVLEKBQSDTQGO-UHFFFAOYSA-N;
+MW          162.229;      // g/mol [origin=calculated method=formula-sum]
+Tc          730.47;      // K   [origin=predictive method=Tb/0.65]
+Pc          67.961;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4352;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          474.81;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50446.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7040936  1888.646  -72.8294);
+    Trange        (200.0  494.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1213.8407 -1.0324531 0.00034967242);
+    Trange        (200.0  474.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3802312  0.00163072  0);
+    Trange        (200.0  474.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.572609;
+        B     2375.5557;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  474.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5382668;
+        D     -0.00123371;
+        E     0;
+        Tmin  200.0;
+        Tmax  474.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.055364444;
+    B     0;
+    Tc    730.47;
+    n     1.29528;
+    Tmin  200.0;
+    Tmax  474.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-0.90744245 0.92656476 -0.00050756722 9.8007382e-08);
+    Trange        (298.15  1000);
+}

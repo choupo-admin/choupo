@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bis(heptafluoropropyl) chlorophosphine  (C6ClF14P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        bisHeptafluoropropylChlorophosphine;
+formula     C6ClF14P;
+reviewStatus interim;
+InChIKey    SXTFXSOYPYUASV-UHFFFAOYSA-N;
+MW          404.462;      // g/mol [origin=calculated method=formula-sum]
+Tc          599.02;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.800;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2650;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          389.36;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      37174.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0604383  1283.6052  -72.7913);
+    Trange        (200.0  409.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2535.8853 -2.9123572 0.0012909043);
+    Trange        (200.0  389.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5936619  0.00138113  0);
+    Trange        (200.0  389.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.615755;
+        B     1511.2231;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  389.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.1559418;
+        D     -0.00182386;
+        E     0;
+        Tmin  200.0;
+        Tmax  389.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.080602016;
+    B     0;
+    Tc    599.02;
+    n     2.10636;
+    Tmin  200.0;
+    Tmax  389.4;
+}

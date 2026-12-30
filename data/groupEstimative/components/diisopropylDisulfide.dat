@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diisopropyl disulfide  (C6H14S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diisopropylDisulfide;
+formula     C6H14S2;
+reviewStatus interim;
+InChIKey    LZAZXBXPKRULLB-UHFFFAOYSA-N;
+MW          150.298;      // g/mol [origin=calculated method=formula-sum]
+Tc          693.56;      // K   [origin=predictive method=Tb/0.65]
+Pc          47.308;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3168;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          450.81;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      42956.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4314431  1774.1134  -49.9501);
+    Trange        (210.0  470.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1228.92 -1.0663728 0.00036860531);
+    Trange        (210.0  450.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2054365  0.00118216  0);
+    Trange        (210.0  450.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.249677;
+        B     1325.9923;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  450.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6800834;
+        D     -0.00144193;
+        E     0;
+        Tmin  210.0;
+        Tmax  450.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.056313889;
+    B     0;
+    Tc    693.56;
+    n     1.23094;
+    Tmin  210.0;
+    Tmax  450.8;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -132701.0;      // J/mol ideal gas [network, indicative only]
+    s_298     468.178;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 44450.0; }
+}

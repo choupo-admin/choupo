@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aziridine, N-n-butyl-  (C6H13N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        aziridineNNButyl;
+formula     C6H13N;
+reviewStatus interim;
+InChIKey    XIEJPTDTTYFCJM-UHFFFAOYSA-N;
+MW          99.177;      // g/mol [origin=calculated method=formula-sum]
+Tc          589.31;      // K   [origin=predictive method=Tb/0.65]
+Pc          33.365;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1889;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          383.05;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      34285.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8266542  1196.1795  -69.9927);
+    Trange        (200.0  403.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1170.6839 -1.4515498 0.00068533489);
+    Trange        (200.0  383.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8174501  0.00170404  0);
+    Trange        (200.0  383.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.277832;
+        B     1160.3593;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  383.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.365734;
+        D     -0.0021217;
+        E     0;
+        Tmin  200.0;
+        Tmax  383.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.076987251;
+    B     0;
+    Tc    589.31;
+    n     1.54057;
+    Tmin  200.0;
+    Tmax  383.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-24.909332 0.68435651 -0.0004272626 1.0629784e-07);
+    Trange        (298.15  1000);
+}

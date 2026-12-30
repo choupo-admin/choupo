@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -decanoyl-(L)-valine  (C15H29NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nDecanoylLValine;
+formula     C15H29NO3;
+reviewStatus interim;
+InChIKey    OUCCJWNTVXTJDS-AWEZNQCLSA-N;
+MW          271.401;      // g/mol [origin=calculated method=formula-sum]
+Tc          1010.47;      // K   [origin=predictive method=Tb/0.65]
+Pc          44.045;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2796;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          656.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64330.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          358.10;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0473075  2097.0388  -137.938);
+    Trange        (358.1  676.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1348.7239 -1.2175442 0.00039704849);
+    Trange        (358.1  656.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.9927922  0.00100595  0);
+    Trange        (358.1  656.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.258699;
+        B     4802.8643;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  358.1;
+        Tmax  656.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.050526429;
+    B     0;
+    Tc    1010.47;
+    n     1.50017;
+    Tmin  358.1;
+    Tmax  656.8;
+}

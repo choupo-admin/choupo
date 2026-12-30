@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: fluorosulfuric acid, perfluoro(1-methylpropyl) ester  (C4F10O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        fluorosulfuricAcidPerfluoro1MethylpropylEster;
+formula     C4F10O3S;
+reviewStatus interim;
+InChIKey    IOVDDSRJIGBVCQ-UHFFFAOYSA-N;
+MW          318.081;      // g/mol [origin=calculated method=formula-sum]
+Tc          530.58;      // K   [origin=predictive method=Tb/0.65]
+Pc          40.749;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2574;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          344.88;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      32575.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0564124  1146.9495  -61.7278);
+    Trange        (200.0  364.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (2867.3535 -4.3344388 0.0024262522);
+    Trange        (200.0  344.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.294126  0.00167984  0);
+    Trange        (200.0  344.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.554011;
+        B     1456.6841;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  344.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9338068;
+        D     -0.00238521;
+        E     0;
+        Tmin  200.0;
+        Tmax  344.9;
+    }
+}

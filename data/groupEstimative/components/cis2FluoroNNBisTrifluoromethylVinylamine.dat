@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cis-2-fluoro-N,N-bis(trifluoromethyl)vinylamine  (C4H2F7N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cis2FluoroNNBisTrifluoromethylVinylamine;
+formula     C4H2F7N;
+reviewStatus interim;
+InChIKey    YCPWXYQPDKNNHJ-UPHRSURJSA-N;
+MW          197.053;      // g/mol [origin=calculated method=formula-sum]
+Tc          533.17;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.645;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2654;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          346.56;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      32860.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0929944  1168.9719  -60.5563);
+    Trange        (200.0  366.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (2692.4665 -5.4079621 0.0037536976);
+    Trange        (200.0  346.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9330958  0.00178643  0);
+    Trange        (200.0  346.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.304094;
+        B     1091.4929;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  346.6;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-17.003942 0.78123206 -0.00076166813 2.7807152e-07);
+    Trange        (298.15  1000);
+}

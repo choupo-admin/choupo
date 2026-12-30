@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzene, 1-(1-hydroxy-2-isopropylamino)ethyl-3-iodo-  (C11H16INO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzene11Hydroxy2IsopropylaminoEthyl3Iodo;
+formula     C11H16INO;
+reviewStatus interim;
+InChIKey    GBHRZTVPMKKJKL-UHFFFAOYSA-N;
+MW          305.159;      // g/mol [origin=calculated method=formula-sum]
+Tc          994.39;      // K   [origin=predictive method=Tb/0.65]
+Pc          52.282;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3415;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          646.35;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65324.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3141975  2272.8172  -118.832);
+    Trange        (200.0  666.4);
+}
+surfaceTension   // network, screening only
+{
+    A     0.06480381;
+    B     0;
+    Tc    994.39;
+    n     1.3799;
+    Tmin  200.0;
+    Tmax  646.4;
+}

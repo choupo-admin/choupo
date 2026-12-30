@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3,4,5-pentakis(trifluoromethyl)pentaphospholane  (C5F15P5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        12345PentakisTrifluoromethylPentaphospholane;
+formula     C5F15P5;
+reviewStatus interim;
+InChIKey    ZSZKJOZHKWSTCX-UHFFFAOYSA-N;
+MW          499.895;      // g/mol [origin=calculated method=formula-sum]
+Tc          651.07;      // K   [origin=predictive method=Tb/0.65]
+Pc          44.248;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2867;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          423.20;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      40676.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1762108  1466.1251  -71.6514);
+    Trange        (200.0  443.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8142392  0.00138138  0);
+    Trange        (200.0  423.2);
+}

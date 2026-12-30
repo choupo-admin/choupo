@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,3-dimethyl-3-pentanol  (C7H16O, CAS 595-41-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,3-dimethyl-3-pentanol  (C7H16O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        23Dimethyl3Pentanol;
 formula     C7H16O;
+reviewStatus interim;
 CAS         595-41-5;
 InChIKey    RFZHJHSNHYIRNE-UHFFFAOYSA-N;
 MW          116.204;      // g/mol [origin=calculated method=formula-sum]
-Tc          621.99;      // K   [origin=predictive method=joback]
-Pc          31.883;      // bar [origin=predictive method=joback]
-omega       0.6675;      // -   [origin=predictive method=lee-kesler]
-Tb          448.27;      // K   [origin=predictive method=joback]
-HvapTb      46171.0;      // J/mol [origin=predictive method=joback]
+Tc          633.51;      // K   [origin=predictive method=Tb/0.65]
+Pc          54.255;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3487;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          411.78;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      42789.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2374286  1358.5286  -90.7438);
+    Trange        (200.0  431.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1130.4022 -1.1998193 0.00049551468);
+    Trange        (200.0  411.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9127964  0.00266893  0);
+    Trange        (200.0  411.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.855183;
+        B     3125.9419;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  411.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.7235626;
+        D     -0.00127607;
+        E     0;
+        Tmin  200.0;
+        Tmax  411.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.049957866;
+    B     0;
+    Tc    633.51;
+    n     1.15492;
+    Tmin  200.0;
+    Tmax  411.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-24.339 0.83458 -0.0005624 1.533e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-21.287668 0.80986721 -0.00048606972 1.1583948e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -375263.0;      // J/mol ideal gas [network, indicative only]
+    s_298     435.540;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 57837.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 4; } { group CH2; count 1; } { group CH; count 1; } { group C; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3-dimethylpentan-3-ol" "3-pentanol, 2,3-dimethyl-" "3,4-dimethyl-3-pentanol" "3-pentanol,2,3-dimethyl-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -354070.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     431.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-128360.0
-}

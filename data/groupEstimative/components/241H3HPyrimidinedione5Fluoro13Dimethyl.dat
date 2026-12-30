@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4(1H,3H)-pyrimidinedione, 5-fluoro-1,3-dimethyl-  (C6H7FN2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        241H3HPyrimidinedione5Fluoro13Dimethyl;
+formula     C6H7FN2O2;
+reviewStatus interim;
+InChIKey    DDEWVRFHURYTHA-UHFFFAOYSA-N;
+MW          158.132;      // g/mol [origin=calculated method=formula-sum]
+Tc          956.43;      // K   [origin=predictive method=Tb/0.65]
+Pc          46.204;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3023;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          621.68;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60254.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2439156  2205.7444  -101.235);
+    Trange        (410.0  641.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0293462  0.00165893  0);
+    Trange        (410.0  621.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.85226;
+        B     2545.1587;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  410.0;
+        Tmax  621.7;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-1.0293955 0.65448253 -0.00043664187 1.0632598e-07);
+    Trange        (298.15  1000);
+}

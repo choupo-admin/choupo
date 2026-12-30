@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Propionyl-5-fluoro-2,4(1H,3H)-pyrimidinedi-one  (C7H7FN2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Propionyl5Fluoro241H3HPyrimidinediOne;
+formula     C7H7FN2O3;
+reviewStatus interim;
+InChIKey    NALBVYNGIWXLJJ-UHFFFAOYSA-N;
+MW          186.142;      // g/mol [origin=calculated method=formula-sum]
+Tc          1053.01;      // K   [origin=predictive method=Tb/0.65]
+Pc          47.948;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3101;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          684.46;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68135.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1752871  2288.4936  -135.6);
+    Trange        (200.0  704.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1825.0267 -1.9512862 0.00074529612);
+    Trange        (200.0  684.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2689825  0.0016248  0);
+    Trange        (200.0  684.5);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (6.6410801 0.73801145 -0.00048984636 1.1590612e-07);
+    Trange        (298.15  1000);
+}

@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-ethoxypropylamine  (C5H13NO, CAS 6291-85-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-ethoxy-1-propanamine  (C5H13NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3Ethoxypropylamine;
 formula     C5H13NO;
+reviewStatus interim;
 CAS         6291-85-6;
 InChIKey    SOYBEXQHNURCGE-UHFFFAOYSA-N;
 MW          103.165;      // g/mol [origin=calculated method=formula-sum]
-Tc          590.02;      // K   [origin=predictive method=joback]
-Pc          36.377;      // bar [origin=predictive method=joback]
-omega       0.5024;      // -   [origin=predictive method=lee-kesler]
-Tb          408.95;      // K   [origin=predictive method=joback]
-HvapTb      39775.0;      // J/mol [origin=predictive method=joback]
+Tc          627.06;      // K   [origin=predictive method=Tb/0.65]
+Pc          46.191;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3033;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          407.59;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      39353.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2686582  1468.7225  -63.0582);
+    Trange        (230.0  427.6);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1183.7854 -1.2736454 0.00052758469);
+    Trange        (230.0  407.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.021315  0.00155667  0);
+    Trange        (230.0  407.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.869314;
+        B     1453.9463;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  407.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.3656208;
+        D     -0.00155991;
+        E     0;
+        Tmin  230.0;
+        Tmax  407.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.065890026;
+    B     0;
+    Tc    627.06;
+    n     1.30349;
+    Tmin  230.0;
+    Tmax  407.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (30.334 0.47752 -0.0001806 4.5e-09);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-7.9429397 0.65175168 -0.00036080712 7.1143491e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -238266.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     431.434;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 46553.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 4; } { group O; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-ethoxypropan-1-amine" "1-propanamine, 3-ethoxy-" "3-ethoxy-1-propylamine" "propylamine, 3-ethoxy-" "3-ethoxy-1-propanamine" "3-ethoxy-propylamine" "3-aminopropyl ethyl ether" "integrase inhibitor, r3{4}" "soybexqhnurcge-uhfffaoysa-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -244960.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     413.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-47330.0
-}

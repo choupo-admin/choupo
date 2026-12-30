@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: bromoacetaldehyde diethyl acetal  (C6H13BrO2, CAS 2032-35-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-Bromo-1,1-diethoxyethane  (C6H13BrO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        bromoacetaldehydeDiethylAcetal;
 formula     C6H13BrO2;
+reviewStatus interim;
 CAS         2032-35-1;
 InChIKey    LILXDMFJXYAKMK-UHFFFAOYSA-N;
 MW          197.072;      // g/mol [origin=calculated method=formula-sum]
-Tc          634.62;      // K   [origin=predictive method=joback]
-Pc          32.616;      // bar [origin=predictive method=joback]
-omega       0.5468;      // -   [origin=predictive method=lee-kesler]
-Tb          447.44;      // K   [origin=predictive method=joback]
-HvapTb      39817.0;      // J/mol [origin=predictive method=joback]
+Tc          690.40;      // K   [origin=predictive method=Tb/0.65]
+Pc          51.466;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3441;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          448.76;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      43947.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4864856  1761.3672  -55.664);
+    Trange        (200.0  468.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1583.0804 -1.331197 0.00044988348);
+    Trange        (200.0  448.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4050465  0.00076437  0);
+    Trange        (200.0  448.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.620649;
+        B     1508.714;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  448.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.7442036;
+        D     -0.00141007;
+        E     0;
+        Tmin  200.0;
+        Tmax  448.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.058775213;
+    B     0;
+    Tc    690.40;
+    n     1.246;
+    Tmin  200.0;
+    Tmax  448.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (54.943 0.49154 -0.0001552 -1.58e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (6.4790672 0.6991516 -0.00040768018 8.9383035e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -410560.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     453.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-198480.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 3; } { group CH; count 1; } { group Br; count 1; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-bromanyl-1,1-diethoxy-ethane" "2-bromo-1,1-diethoxyethane" "bromoacetal" "2,2-diethoxyethyl bromide" "ethane, 2-bromo-1,1-diethoxy-" "bromacetal" "diethyl bromoacetal" "1,1-diethoxy-2-bromoethane" "2-bromoacetaldehyde diethyl acetal" "1-bromo-2,2-diethoxyethane" "diethyl bromoacetaldehyde acetal" "acetaldehyde, bromo-, diethyl acetal" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -410560.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     453.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-198480.0
-}

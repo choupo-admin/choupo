@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: ethyl vinyl ether  (C4H8O, CAS 109-92-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: ethoxyethene  (C4H8O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        ethylVinylEther;
 formula     C4H8O;
+reviewStatus interim;
 CAS         109-92-2;
 InChIKey    FJKIXWOMBXYWOQ-UHFFFAOYSA-N;
 MW          72.107;      // g/mol [origin=calculated method=formula-sum]
-Tc          477.31;      // K   [origin=predictive method=joback]
-Pc          40.210;      // bar [origin=predictive method=joback]
-omega       0.2612;      // -   [origin=predictive method=lee-kesler]
-Tb          310.22;      // K   [origin=predictive method=joback]
-HvapTb      26238.0;      // J/mol [origin=predictive method=joback]
+Tc          475.00;      // K   [origin=measured]
+Pc          34.781;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2349;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          311.10;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      28156.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0107151  1055.5519  -47.5424);
+    Trange        (200.0  331.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1262.8903 -2.1074431 0.0012924681);
+    Trange        (200.0  311.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.5664302  0.00153193  0);
+    Trange        (200.0  311.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.03068;
+        B     809.79077;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  311.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.2002542;
+        D     -0.00286359;
+        E     0;
+        Tmin  200.0;
+        Tmax  311.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.11537545;
+    B     0;
+    Tc    475.00;
+    n     1.90703;
+    Tmin  200.0;
+    Tmax  311.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (21.761 0.30062 -0.0001057 -1e-09);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-11.355199 0.46207571 -0.00029895708 7.9447591e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -140160.0;      // J/mol ideal gas [measured]
+    s_298     321.226;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 26778.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethenoxyethane" "ethene, ethoxy-" "ethoxyethene" "ethoxyethylene" "ether, ethyl vinyl" "vinamar" "1-ethoxyethene" "ethene, ethoxy" "1-ethoxyethylene" "vinyl ethyl ether" "ether, vinyl ethyl" "ethyl ethenyl ether" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -132680.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     318.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-34360.0
-}

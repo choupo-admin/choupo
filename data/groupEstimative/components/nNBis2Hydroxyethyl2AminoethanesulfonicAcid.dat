@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N-bis(2-hydroxyethyl)-2-aminoethanesulfonic acid  (C6H15NO5S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nNBis2Hydroxyethyl2AminoethanesulfonicAcid;
+formula     C6H15NO5S;
+reviewStatus interim;
+InChIKey    AJTVSSFTXWNIRG-UHFFFAOYSA-N;
+MW          213.248;      // g/mol [origin=calculated method=formula-sum]

@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-Phenylhydrazinecarbox-amide  (C7H9N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nPhenylhydrazinecarboxAmide;
+formula     C7H9N3O;
+reviewStatus interim;
+InChIKey    MOCKWYUCPREFCZ-UHFFFAOYSA-N;
+MW          151.169;      // g/mol [origin=calculated method=formula-sum]
+Tc          1101.05;      // K   [origin=predictive method=Tb/0.65]
+Pc          44.293;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2816;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          715.68;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70178.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0552381  2291.3334  -149.852);
+    Trange        (400.0  735.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1865.7773 -2.2228525 0.00086953358);
+    Trange        (400.0  715.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3873235  0.00113578  0);
+    Trange        (400.0  715.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -18.008101;
+        B     5499.9385;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  400.0;
+        Tmax  715.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.086465159;
+    B     0;
+    Tc    1101.05;
+    n     1.9022;
+    Tmin  400.0;
+    Tmax  715.7;
+}

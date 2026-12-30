@@ -1,31 +1,36 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: benzo[b]fluoranthene  (C20H12, CAS 205-99-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: benz[e]acephenanthrylene  (C20H12)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        benzoBFluoranthene;
 formula     C20H12;
+reviewStatus interim;
 CAS         205-99-2;
 InChIKey    FTOVXSOBNPWTSH-UHFFFAOYSA-N;
 MW          252.316;      // g/mol [origin=calculated method=formula-sum]
-Tc          1030.87;      // K   [origin=predictive method=joback]
-Pc          26.084;      // bar [origin=predictive method=joback]
-omega       0.7840;      // -   [origin=predictive method=lee-kesler]
-Tb          767.04;      // K   [origin=predictive method=joback]
-HvapTb      70300.0;      // J/mol [origin=predictive method=joback]
-
-vaporPressure
+Tm          441.50;      // K   [origin=measured]
+surfaceTension   // network, screening only
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    A     0.062634701;
+    B     0;
+    Tc    1153.85;
+    n     1.44977;
+    Tmin  441.5;
+    Tmax  550.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-129.61 1.7068 -0.00154668 5.576e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-140.42343 1.865601 -0.001570056 5.3502718e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   464810.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     372.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=621880.0
 }
 groups
 {
@@ -33,9 +38,3 @@ groups
     joback ( { group dCH_ring; count 12; } { group dC_ring; count 8; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "benz[e]acephenanthrylene" "benzo(b)fluoranthene" "3,4-benzfluoranthene" "3,4-benzofluoranthene" "2,3-benzfluoranthene" "2,3-benzofluoranthene" "b(b)f" "2,3-benzofluoranthrene" "benzo[e]acephenanthrylene" "benzo(e)fluoranthene" "benzo[e]fluoranthene" "benz(e)acephenanthrylene" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   464810.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     372.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=621880.0
-}

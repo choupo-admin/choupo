@@ -1,25 +1,74 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-methyl-2,6,7-trioxabicyclo[2.2.2]octane  (C6H10O3, CAS 766-32-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 4-methyl-2,6,7-trioxabicyclo[2.2.2]octane  (C6H10O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4Methyl267Trioxabicyclo222Octane;
 formula     C6H10O3;
+reviewStatus interim;
 CAS         766-32-5;
 InChIKey    IVYGPMQYLKQFNP-UHFFFAOYSA-N;
 MW          130.143;      // g/mol [origin=calculated method=formula-sum]
-Tc          663.96;      // K   [origin=predictive method=joback]
-Pc          46.530;      // bar [origin=predictive method=joback]
-omega       0.3868;      // -   [origin=predictive method=lee-kesler]
-Tb          439.99;      // K   [origin=predictive method=joback]
-HvapTb      41499.0;      // J/mol [origin=predictive method=joback]
+Tc          690.64;      // K   [origin=predictive method=Tb/0.65]
+Pc          47.579;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3177;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          448.92;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      43006.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          369.20;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4096967  1739.9471  -53.8327);
+    Trange        (369.2  468.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1489.4034 -1.3149287 0.00044256484);
+    Trange        (369.2  448.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0378722  0.00106177  0);
+    Trange        (369.2  448.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.766832;
+        B     1677.222;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  369.2;
+        Tmax  448.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5561924;
+        D     -0.00138948;
+        E     0;
+        Tmin  369.2;
+        Tmax  448.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.054824982;
+    B     0;
+    Tc    690.64;
+    n     0.891209;
+    Tmin  369.2;
+    Tmax  448.9;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +76,15 @@ idealGasHeatCapacity
     coefficients  (-111.32 1.13932 -0.0011411 4.709e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 1; } { group CH; count 1; } { group C; count 1; } { group FCH2O; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 1; } { group CH2_ring; count 3; } { group CH_ring; count 1; } { group C_ring; count 1; } { group O_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "4-methyl-2,6,7-trioxabicyclo(2.2.2)octane" "2,6,7-trioxabicyclo(2.2.2)octane, 4-methyl-" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -414650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     164.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-166910.0
 }
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH; count 1; } { group C; count 1; } { group FCH2O; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 1; } { group CH2_ring; count 3; } { group CH_ring; count 1; } { group C_ring; count 1; } { group O_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-methyl-2,6,7-trioxabicyclo(2.2.2)octane" "2,6,7-trioxabicyclo(2.2.2)octane, 4-methyl-" );

@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -(2,6-dimethylphenyl)-1-propyl-2-piperidinecarboxamide  (C17H26N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n26Dimethylphenyl1Propyl2Piperidinecarboxamide;
+formula     C17H26N2O;
+reviewStatus interim;
+InChIKey    ZKMNUMMKYBVTFN-UHFFFAOYSA-N;
+MW          274.408;      // g/mol [origin=calculated method=formula-sum]
+Tc          986.02;      // K   [origin=predictive method=Tb/0.65]
+Pc          47.730;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3113;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          640.91;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63099.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          414.20;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2328563  2226.987  -114.083);
+    Trange        (414.2  660.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1299.926 -1.013689 0.00029288062);
+    Trange        (414.2  640.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8924554  0.00106617  0);
+    Trange        (414.2  640.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.102348;
+        B     4334.4077;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  414.2;
+        Tmax  640.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.047367208;
+    B     0;
+    Tc    986.02;
+    n     1.25804;
+    Tmin  414.2;
+    Tmax  640.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-63.017601 1.6639134 -0.0010856423 2.7970895e-07);
+    Trange        (298.15  1000);
+}

@@ -1,31 +1,59 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-phenylglutaric acid  (C11H12O4, CAS 4165-96-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: pentanedioic acid, 3-phenyl-  (C11H12O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3PhenylglutaricAcid;
 formula     C11H12O4;
+reviewStatus interim;
 CAS         4165-96-2;
 InChIKey    RZOKZOYSUCSPDF-UHFFFAOYSA-N;
 MW          208.213;      // g/mol [origin=calculated method=formula-sum]
-Tc          997.24;      // K   [origin=predictive method=joback]
-Pc          32.393;      // bar [origin=predictive method=joback]
-omega       1.2324;      // -   [origin=predictive method=lee-kesler]
-Tb          768.54;      // K   [origin=predictive method=joback]
-HvapTb      76296.0;      // J/mol [origin=predictive method=joback]
+Tc          991.70;      // K   [origin=predictive method=Tb/0.65]
+Pc          125.345;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.6257;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          644.60;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      82594.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9947565  2397.2691  -164.096);
+    Trange        (200.0  664.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1717.4017 -1.701818 0.0006204409);
+    Trange        (200.0  644.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5969555  0.00100199  0);
+    Trange        (200.0  644.6);
+}
+surfaceTension   // network, screening only
+{
+    A     0.069536702;
+    B     0;
+    Tc    991.70;
+    n     1.35242;
+    Tmin  200.0;
+    Tmax  644.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-33.498 1.0774 -0.0007542 2.007e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-13.762929 0.97543982 -0.00066229515 1.7598495e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -739660.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     574.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-536110.0
 }
 groups
 {
@@ -33,9 +61,3 @@ groups
     joback ( { group CH2; count 2; } { group CH; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-phenylpentanedioic acid" "3-phenyl-pentanedioic acid" "pentanedioic acid, 3-phenyl-" "glutaricacid, 3-phenyl- (6ci,7ci,8ci); 3-phenylglutaric acid; 3-phenylpentanedioicacid; b-phenylglutaric acid" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -739660.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     574.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-536110.0
-}

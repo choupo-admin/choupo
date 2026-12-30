@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tricyclopropylmethane  (C10H16)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tricyclopropylmethane;
+formula     C10H16;
+reviewStatus interim;
+InChIKey    FTOQDVQNXMABKE-UHFFFAOYSA-N;
+MW          136.238;      // g/mol [origin=calculated method=formula-sum]
+Tc          666.15;      // K   [origin=predictive method=Tb/0.65]
+Pc          29.480;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1532;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          433.00;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      36422.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (3.8449592  1452.6086  -54.6419);
+    Trange        (300.0  453.0);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1137.6354 -1.0827256 0.00039556207);
+    Trange        (300.0  433.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8607675  0.00188133  0);
+    Trange        (300.0  433.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.392266;
+        B     1900.3418;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  433.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6823214;
+        D     -0.00151128;
+        E     0;
+        Tmin  300.0;
+        Tmax  433.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.058298019;
+    B     0;
+    Tc    666.15;
+    n     1.13219;
+    Tmin  300.0;
+    Tmax  433.0;
+}

@@ -1,0 +1,27 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2′-[(2,8,10-trimethylpyrido[3,2-g]quinoline-4,6-diyl)bis(oxy)]-bis[N ,N -diethylethanamine]  (C27H40N4O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        222810Trimethylpyrido32GQuinoline46DiylBisOxyBisNNDiethyleth;
+formula     C27H40N4O2;
+reviewStatus interim;
+InChIKey    HITMPZIVFYXGNL-UHFFFAOYSA-N;
+MW          452.643;      // g/mol [origin=calculated method=formula-sum]
+Tm          415.30;      // K   [origin=measured]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.6950039  0.00035758  0);
+    Trange        (415.3  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.066576594;
+    B     0;
+    Tc    1153.85;
+    n     2.61638;
+    Tmin  415.3;
+    Tmax  550.0;
+}

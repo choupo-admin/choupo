@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,5,5-trimethylbarbituric acid  (C7H10N2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        155TrimethylbarbituricAcid;
+formula     C7H10N2O3;
+reviewStatus interim;
+InChIKey    ILIMOFAFBPEQAT-UHFFFAOYSA-N;
+MW          170.168;      // g/mol [origin=calculated method=formula-sum]
+Tc          966.40;      // K   [origin=predictive method=Tb/0.65]
+Pc          63.554;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4052;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          628.16;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67236.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          434.50;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4664129  2235.6042  -126.985);
+    Trange        (434.5  648.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1637.2247 -1.4647272 0.0004696392);
+    Trange        (434.5  628.2);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (6.1516898 0.61272399 -0.00035727721 6.8377382e-08);
+    Trange        (298.15  1000);
+}

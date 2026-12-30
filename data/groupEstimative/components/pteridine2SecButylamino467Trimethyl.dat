@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 2-sec-butylamino-4,6,7-trimethyl-  (C13H19N5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine2SecButylamino467Trimethyl;
+formula     C13H19N5;
+reviewStatus interim;
+InChIKey    AGHAMPHGPWHRMC-UHFFFAOYSA-N;
+MW          245.330;      // g/mol [origin=calculated method=formula-sum]
+Tc          1145.58;      // K   [origin=predictive method=Tb/0.65]
+Pc          31.397;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1677;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          744.63;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65622.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7486145  2266.1596  -139.172);
+    Trange        (200.0  764.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.975448  0.00079725  0);
+    Trange        (200.0  744.6);
+}

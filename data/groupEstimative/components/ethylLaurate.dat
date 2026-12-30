@@ -1,31 +1,87 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: ethyl laurate  (C14H28O2, CAS 106-33-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: ethyl dodecanoate  (C14H28O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        ethylLaurate;
 formula     C14H28O2;
+reviewStatus interim;
 CAS         106-33-2;
 InChIKey    MMXKVMNBHPAILY-UHFFFAOYSA-N;
 MW          228.376;      // g/mol [origin=calculated method=formula-sum]
-Tc          743.60;      // K   [origin=predictive method=joback]
-Pc          15.295;      // bar [origin=predictive method=joback]
-omega       0.8078;      // -   [origin=predictive method=lee-kesler]
-Tb          578.14;      // K   [origin=predictive method=joback]
-HvapTb      54165.0;      // J/mol [origin=predictive method=joback]
+Tc          849.38;      // K   [origin=predictive method=Tb/0.65]
+Pc          54.217;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3529;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          552.10;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56501.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          272.59;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.3319223  1932.9994  -105.284);
+    Trange        (272.6  572.1);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1088.9659 -0.76487331 -2.9918194e-05);
+    Trange        (272.6  552.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  5.9167415  0.00020246  1.7535e-06);
+    Trange        (272.6  552.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -11.962051;
+        B     1833.662;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  272.6;
+        Tmax  552.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // measured-fit
+    {
+        A     0;
+        B     0;
+        C     -1.6234854;
+        D     -0.000492304;
+        E     -1.7314e-06;
+        Tmin  272.6;
+        Tmax  552.1;
+    }
+}
+surfaceTension   // measured-fit
+{
+    A     0.048787226;
+    B     0;
+    Tc    849.38;
+    n     1.43267;
+    Tmin  272.6;
+    Tmax  552.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (15.571 1.27904 -0.0006432 9.83e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-40.483527 1.516171 -0.00091444385 2.157516e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -645363.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     756.507;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 79650.0; }
 }
 groups
 {
@@ -33,9 +89,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 11; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl dodecanoate" "dodecanoic acid, ethyl ester" "lauric acid, ethyl ester" "ethyl laurinate" "ethyl dodecylate" "lauric acid ethyl ester" "ethyl laurate (natural)" "lauric acid, ethyl ester (8ci)" "dodecanoic acid,ethyl ester" "e(r) paragraph signthorneaooo yen" "we(2:0/12:0)" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -649570.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     752.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-243370.0
-}

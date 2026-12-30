@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Diethylstilbestrol  (C18H20O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diethylstilbestrol_RGLYKWWBQGJZGMUHFFFAOYSA;
+formula     C18H20O2;
+reviewStatus interim;
+InChIKey    RGLYKWWBQGJZGM-UHFFFAOYSA-N;
+MW          268.356;      // g/mol [origin=calculated method=formula-sum]
+Tc          1063.33;      // K   [origin=predictive method=Tb/0.65]
+Pc          69.835;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4341;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          691.17;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      76401.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5037184  2421.864  -152.734);
+    Trange        (200.0  711.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1534.7015 -1.3786329 0.0004601178);
+    Trange        (200.0  691.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.1610908  0.00032262  0);
+    Trange        (200.0  691.2);
+}
+surfaceTension   // network, screening only
+{
+    A     0.069903247;
+    B     0;
+    Tc    1063.33;
+    n     1.64538;
+    Tmin  200.0;
+    Tmax  691.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-82.105437 1.7768392 -0.0012825157 3.7757384e-07);
+    Trange        (298.15  1000);
+}

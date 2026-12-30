@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4-Triazin-5(2H)-one, 3,4-dihydro-4-methyl-3-thioxo-  (C4H5N3OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        124Triazin52HOne34Dihydro4Methyl3Thioxo;
+formula     C4H5N3OS;
+reviewStatus interim;
+InChIKey    FJPGYWQFJZNUBK-UHFFFAOYSA-N;
+MW          143.164;      // g/mol [origin=calculated method=formula-sum]
+Tc          1138.73;      // K   [origin=predictive method=Tb/0.65]
+Pc          17.707;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.0212;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          740.17;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52844.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.2643305  2107.5577  -93.4062);
+    Trange        (200.0  760.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0451231  0.00155627  0);
+    Trange        (200.0  740.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.856365;
+        B     3056.5505;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  740.2;
+    }
+}

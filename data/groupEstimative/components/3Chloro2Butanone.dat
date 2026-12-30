@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-chloro-2-butanone  (C4H7ClO, CAS 4091-39-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-chloro-2-butanone  (C4H7ClO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3Chloro2Butanone;
 formula     C4H7ClO;
+reviewStatus interim;
 CAS         4091-39-8;
 InChIKey    OIMRLHCSLQUXLL-UHFFFAOYSA-N;
 MW          106.549;      // g/mol [origin=calculated method=formula-sum]
-Tc          574.26;      // K   [origin=predictive method=joback]
-Pc          40.673;      // bar [origin=predictive method=joback]
-omega       0.3549;      // -   [origin=predictive method=lee-kesler]
-Tb          381.98;      // K   [origin=predictive method=joback]
-HvapTb      35241.0;      // J/mol [origin=predictive method=joback]
+Tc          602.97;      // K   [origin=predictive method=Tb/0.65]
+Pc          42.547;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2779;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          391.93;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      36660.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2432902  1440.4401  -52.0075);
+    Trange        (200.0  411.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1342.0774 -1.0608151 0.0003459084);
+    Trange        (200.0  391.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8756207  0.00098745  0);
+    Trange        (200.0  391.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.884542;
+        B     1118.246;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  391.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5025864;
+        D     -0.00169088;
+        E     0;
+        Tmin  200.0;
+        Tmax  391.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.059494264;
+    B     0;
+    Tc    602.97;
+    n     0.995842;
+    Tmin  200.0;
+    Tmax  391.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (17.82 0.36854 -0.0001987 3.586e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (0.96698171 0.46440274 -0.00030857201 8.4266514e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -277123.5;      // J/mol ideal gas [network, indicative only]
+    s_298     373.496;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 38373.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group CH; count 1; } { group Cl; count 1; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-chloranylbutan-2-one" "2-butanone, 3-chloro-" "3-chlorobutan-2-one" "3-chlorobutanone" "chloro-mek" "1-chloroethyl methyl ketone" "1-acetyl-1-chloroethane" "3-chloro-butan-2-one" "(?a'a a'a currency)-3-chloro-2-butanone;1-chloroethyl methyl ketone;2-chloro-3-butanone;3-chloro-2-butanone;3-chlorobutanone;" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -259490.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     362.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-160490.0
-}

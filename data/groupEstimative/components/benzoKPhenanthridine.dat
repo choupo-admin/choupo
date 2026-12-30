@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Benzo[k]phenanthridine  (C17H11N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzoKPhenanthridine;
+formula     C17H11N;
+reviewStatus interim;
+InChIKey    OWUNMSGLMUPGEZ-UHFFFAOYSA-N;
+MW          229.282;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.499915  0.00115277  0);
+    Trange        (200.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.058883;
+        B     2913.627;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.07680847;
+    B     0;
+    Tc    1153.85;
+    n     1.84393;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-103.67405 1.4741514 -0.0012108391 4.0105698e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   320708.5;      // J/mol ideal gas [network, indicative only]
+    s_298     476.334;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 103025.0; }
+}

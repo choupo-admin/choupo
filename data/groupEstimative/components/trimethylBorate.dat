@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trimethyl borate  (C3H9BO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        trimethylBorate;
+formula     C3H9BO3;
+reviewStatus interim;
+InChIKey    WRECIMRULFAWHA-UHFFFAOYSA-N;
+MW          103.912;      // g/mol [origin=calculated method=formula-sum]
+Tc          533.47;      // K   [origin=predictive method=Tb/0.65]
+Pc          24.386;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0909;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          346.75;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      27210.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: boiling point within 25 K for half of the compounds
+    coefficients  (3.6985316  1153.6502  -34.3486);
+    Trange        (250.0  366.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1332.7897 -1.7972031 0.00090258835);
+    Trange        (250.0  346.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0923915  0.00062653  0);
+    Trange        (250.0  346.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.323559;
+        B     1022.3627;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  346.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.1963538;
+        D     -0.00279051;
+        E     0;
+        Tmin  250.0;
+        Tmax  346.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.088288179;
+    B     0;
+    Tc    533.47;
+    n     1.82594;
+    Tmin  250.0;
+    Tmax  346.8;
+}

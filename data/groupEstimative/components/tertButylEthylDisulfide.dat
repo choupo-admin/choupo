@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tert-butyl ethyl disulfide  (C6H14S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tertButylEthylDisulfide;
+formula     C6H14S2;
+reviewStatus interim;
+InChIKey    CLMXSBZIYJITQU-UHFFFAOYSA-N;
+MW          150.298;      // g/mol [origin=calculated method=formula-sum]
+Tc          683.17;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.334;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2706;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          444.06;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      40831.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2752026  1685.3234  -49.3204);
+    Trange        (200.0  464.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1231.0878 -1.067905 0.00037072985);
+    Trange        (200.0  444.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1532627  0.0013106  0);
+    Trange        (200.0  444.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.260571;
+        B     1349.0737;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  444.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.057707001;
+    B     0;
+    Tc    683.17;
+    n     1.25864;
+    Tmin  200.0;
+    Tmax  444.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-1.4077045 0.76185604 -0.00043366506 9.0829201e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -133143.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     459.359;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 48026.0; }
+}

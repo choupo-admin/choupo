@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetradecamethylhexasiloxane  (C14H42O5Si6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tetradecamethylhexasiloxane;
+formula     C14H42O5Si6;
+reviewStatus interim;
+InChIKey    ADANNTOYRVPQLJ-UHFFFAOYSA-N;
+MW          458.995;      // g/mol [origin=calculated method=formula-sum]
+Tc          838.08;      // K   [origin=predictive method=Tb/0.65]
+Pc          57.997;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3858;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          544.75;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54824.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.6428798  2228.3135  -64.219);
+    Trange        (220.0  564.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1267.1491 -1.4508441 0.00060563101);
+    Trange        (220.0  544.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.3685906  0.00110642  0);
+    Trange        (220.0  544.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.209967;
+        B     1554.6101;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  220.0;
+        Tmax  544.8;
+    }
+}

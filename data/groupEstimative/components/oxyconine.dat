@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: oxyconine  (C8H17NO, CAS 495-20-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Conhydrine, (+)  (C8H17NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        oxyconine;
 formula     C8H17NO;
+reviewStatus interim;
 CAS         495-20-5;
 InChIKey    VCCAAURNBULZRR-UHFFFAOYSA-N;
-MW          143.23;      // g/mol [origin=calculated method=formula-sum]
-Tc          742.63;      // K   [origin=predictive method=joback]
-Pc          36.465;      // bar [origin=predictive method=joback]
-omega       0.8279;      // -   [origin=predictive method=lee-kesler]
-Tb          542.48;      // K   [origin=predictive method=joback]
-HvapTb      56880.0;      // J/mol [origin=predictive method=joback]
+MW          143.230;      // g/mol [origin=calculated method=formula-sum]
+Tc          754.27;      // K   [origin=predictive method=Tb/0.65]
+Pc          80.817;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4852;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          490.28;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55797.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6914374  1810.7961  -103.827);
+    Trange        (400.0  510.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1287.0408 -1.2010305 0.00041456223);
+    Trange        (400.0  490.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2238671  0.00203617  0);
+    Trange        (400.0  490.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -19.431786;
+        B     4998.4985;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  400.0;
+        Tmax  490.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5261686;
+        D     -0.00101347;
+        E     0;
+        Tmin  400.0;
+        Tmax  490.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.045540637;
+    B     0;
+    Tc    754.27;
+    n     0.775295;
+    Tmin  400.0;
+    Tmax  490.3;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -297322.5;      // J/mol ideal gas [network, indicative only]
+    s_298     469.909;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 77296.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 1; } { group OH; count 1; } { group NH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-piperidin-2-ylpropan-1-ol" "(+)-conhydrine" "conhydrine" "(r-(r*,s*))-alpha-ethyl-2-piperidinemethanol" "conhydrin" "alpha-conhydrine" "1-((2r)(piperidin-2-yl))(1s)propan-1-ol" "1-(piperidin-2-yl)propan-1-ol" "(1s)-1-[(2r)-piperidin-2-yl]propan-1-ol" "2-piperidinemethanol, alpha-ethyl-, (r-(r*,s*))-" "2-piperidinemethanol, alpha-ethyl-, (r-(r*,s*))- (9ci)" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -273830.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     472.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-10620.0
-}

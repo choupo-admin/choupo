@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,5,6,7-tetrabromo-1H-benzotriazole [TBBt]  (C6HBr4N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4567Tetrabromo1HBenzotriazoleTBBt;
+formula     C6HBr4N3;
+reviewStatus interim;
+InChIKey    OMZYUVOATZSGJY-UHFFFAOYSA-N;
+MW          434.711;      // g/mol [origin=calculated method=formula-sum]
+Tc          1148.48;      // K   [origin=predictive method=Tb/0.65]
+Pc          28.744;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1412;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          746.51;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63168.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          535.91;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7352434  2349.281  -116.599);
+    Trange        (535.9  766.5);
+}

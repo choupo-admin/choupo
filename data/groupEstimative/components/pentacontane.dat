@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentacontane  (C50H102)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pentacontane;
+formula     C50H102;
+reviewStatus interim;
+InChIKey    PFLUOWJPZLHUEA-UHFFFAOYSA-N;
+MW          703.366;      // g/mol [origin=calculated method=formula-sum]
+Tm          364.90;      // K   [origin=measured]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  7.0967969  0.00102456  0);
+    Trange        (364.9  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.796617;
+        B     2588.7632;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  364.9;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.218748;
+        D     -0.00158535;
+        E     0;
+        Tmin  364.9;
+        Tmax  550.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-212.57386 5.4993115 -0.0033529305 8.1330895e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1068478.0;      // J/mol ideal gas [network, indicative only]
+    s_298     2100.499;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 252500.0; }
+}

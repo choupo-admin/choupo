@@ -1,0 +1,18 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (D)-glucose dibutyl dithioacetal  (C14H30O5S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dGlucoseDibutylDithioacetal;
+formula     C14H30O5S2;
+reviewStatus interim;
+InChIKey    MCCQIEYOARVPBK-FVCCEPFGSA-N;
+MW          342.509;      // g/mol [origin=calculated method=formula-sum]
+Tm          399.10;      // K   [origin=measured]
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (31.58455 1.6163236 -0.00081898609 1.208161e-07);
+    Trange        (298.15  1000);
+}

@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: diethylaminoacetone  (C7H15NO, CAS 1620-14-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-(diethylamino)-2-propanone  (C7H15NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        diethylaminoacetone;
 formula     C7H15NO;
+reviewStatus interim;
 CAS         1620-14-0;
 InChIKey    GDXMMBDEMOUTNS-UHFFFAOYSA-N;
 MW          129.203;      // g/mol [origin=calculated method=formula-sum]
-Tc          601.09;      // K   [origin=predictive method=joback]
-Pc          29.893;      // bar [origin=predictive method=joback]
-omega       0.5373;      // -   [origin=predictive method=lee-kesler]
-Tb          426.07;      // K   [origin=predictive method=joback]
-HvapTb      39965.0;      // J/mol [origin=predictive method=joback]
+Tc          660.62;      // K   [origin=predictive method=Tb/0.65]
+Pc          40.018;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2567;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          429.41;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      39547.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1670898  1545.7454  -57.9553);
+    Trange        (200.0  449.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1200.2938 -1.234129 0.00049400335);
+    Trange        (200.0  429.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2059575  0.0012736  0);
+    Trange        (200.0  429.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.415288;
+        B     1294.8782;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  429.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.3928032;
+        D     -0.00184544;
+        E     0;
+        Tmin  200.0;
+        Tmax  429.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.066064435;
+    B     0;
+    Tc    660.62;
+    n     1.46553;
+    Tmin  200.0;
+    Tmax  429.4;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +75,15 @@ idealGasHeatCapacity
     coefficients  (-6.807 0.76476 -0.0004509 1.0046e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH3CO; count 1; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 3; } { group CH2; count 3; } { group CdO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "1-(diethylamino)propan-2-one" "(diethylamino)acetone" "1-(diethylamino)acetone" "2-propanone, 1-(diethylamino)-" "2-propanone,1-(diethylamino)-" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -232860.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     471.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-10080.0
 }
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH3CO; count 1; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2; count 3; } { group CdO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-(diethylamino)propan-2-one" "(diethylamino)acetone" "1-(diethylamino)acetone" "2-propanone, 1-(diethylamino)-" "2-propanone,1-(diethylamino)-" );

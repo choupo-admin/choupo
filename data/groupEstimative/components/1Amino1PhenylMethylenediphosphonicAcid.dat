@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-amino-1-phenyl- Methylenediphosphonic acid  (C7H11NO6P2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Amino1PhenylMethylenediphosphonicAcid;
+formula     C7H11NO6P2;
+reviewStatus interim;
+InChIKey    IDYCJOKDHJLCGO-UHFFFAOYSA-N;
+MW          267.114;      // g/mol [origin=calculated method=formula-sum]

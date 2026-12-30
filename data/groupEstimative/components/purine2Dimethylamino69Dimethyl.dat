@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 2-dimethylamino-6,9-dimethyl-  (C9H13N5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        purine2Dimethylamino69Dimethyl;
+formula     C9H13N5;
+reviewStatus interim;
+InChIKey    FOEXPGFIIYSJOS-UHFFFAOYSA-N;
+MW          191.238;      // g/mol [origin=calculated method=formula-sum]
+Tc          958.15;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.365;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2659;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          622.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58330.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1525883  2189.224  -94.8782);
+    Trange        (200.0  642.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1503.7743 -1.5119232 0.00056086807);
+    Trange        (200.0  622.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4171756  0.00144059  0);
+    Trange        (200.0  622.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.251085;
+        B     3326.2275;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  622.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.60117;
+        D     -0.0006828;
+        E     0;
+        Tmin  200.0;
+        Tmax  622.8;
+    }
+}

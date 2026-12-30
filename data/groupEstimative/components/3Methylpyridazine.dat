@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-methylpyridazine  (C5H6N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Methylpyridazine;
+formula     C5H6N2;
+reviewStatus interim;
+InChIKey    MXDRPNGTQDRKQM-UHFFFAOYSA-N;
+MW          94.117;      // g/mol [origin=calculated method=formula-sum]
+Tc          697.13;      // K   [origin=predictive method=Tb/0.65]
+Pc          53.993;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3622;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          453.14;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44648.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5861232  1847.1889  -49.8564);
+    Trange        (310.0  473.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1402.8846 -1.4927513 0.00059032177);
+    Trange        (310.0  453.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.731844  0.00146222  0);
+    Trange        (310.0  453.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.933454;
+        B     1629.5923;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  453.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.064504602;
+    B     0;
+    Tc    697.13;
+    n     1.03998;
+    Tmin  310.0;
+    Tmax  453.1;
+}

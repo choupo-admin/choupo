@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: tert-butyl acrylate  (C7H12O2, CAS 1663-39-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: tert-butyl acrylate  (C7H12O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        tertButylAcrylate;
 formula     C7H12O2;
+reviewStatus interim;
 CAS         1663-39-4;
 InChIKey    ISXSCDLOGDJUNJ-UHFFFAOYSA-N;
 MW          128.171;      // g/mol [origin=calculated method=formula-sum]
-Tc          599.45;      // K   [origin=predictive method=joback]
-Pc          30.057;      // bar [origin=predictive method=joback]
-omega       0.3766;      // -   [origin=predictive method=lee-kesler]
-Tb          411.43;      // K   [origin=predictive method=joback]
-HvapTb      36617.0;      // J/mol [origin=predictive method=joback]
+Tc          598.85;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.160;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2642;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          389.25;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      36402.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1479652  1367.257  -59.1755);
+    Trange        (240.0  409.3);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1188.0729 -1.1691958 0.00045209209);
+    Trange        (240.0  389.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9278966  0.00187962  0);
+    Trange        (240.0  389.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.493181;
+        B     1322.5922;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  240.0;
+        Tmax  389.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5045408;
+        D     -0.00206251;
+        E     0;
+        Tmin  240.0;
+        Tmax  389.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.068706474;
+    B     0;
+    Tc    598.85;
+    n     1.52205;
+    Tmin  240.0;
+    Tmax  389.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-5.53 0.71986 -0.0004571 1.043e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-13.804888 0.74264327 -0.00046973717 1.1773292e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -420342.5;      // J/mol ideal gas [network, indicative only]
+    s_298     434.374;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 42350.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 3; } { group C; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tert-butyl prop-2-enoate" "2-propenoic acid, 1,1-dimethylethyl ester" "acrylic acid, tert-butyl ester" "tert-butyl propenoate" "acrylic acid tert-butyl ester" "2-propenoic acid tert-butyl ester" "2-propenoic acid,1-dimethylethyl ester" "acrylic acid, tert-butyl ester (8ci)" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -388410.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     436.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-211630.0
-}

@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: thiazolo[5,4-d]pyrimidine, 5-methyl-7-methylamino-  (C7H8N4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        thiazolo54DPyrimidine5Methyl7Methylamino;
+formula     C7H8N4S;
+reviewStatus interim;
+InChIKey    RSZLKRFIBVGJMF-UHFFFAOYSA-N;
+MW          180.229;      // g/mol [origin=calculated method=formula-sum]
+Tc          962.01;      // K   [origin=predictive method=Tb/0.65]
+Pc          36.255;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2223;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          625.31;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56176.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0398971  2168.6923  -87.73);
+    Trange        (200.0  645.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1636.7903 -1.7051379 0.00064957661);
+    Trange        (200.0  625.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3341006  0.00143137  0);
+    Trange        (200.0  625.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.198662;
+        B     3372.4785;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  625.3;
+    }
+}

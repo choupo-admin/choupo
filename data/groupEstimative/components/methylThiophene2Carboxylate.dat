@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: methyl thiophene-2-carboxylate  (C6H6O2S, CAS 5380-42-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: methyl 2-thiophenecarboxylate  (C6H6O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        methylThiophene2Carboxylate;
 formula     C6H6O2S;
+reviewStatus interim;
 CAS         5380-42-7;
 InChIKey    PGBFYLVIMDQYMS-UHFFFAOYSA-N;
 MW          142.172;      // g/mol [origin=calculated method=formula-sum]
-Tc          692.91;      // K   [origin=predictive method=joback]
-Pc          42.999;      // bar [origin=predictive method=joback]
-omega       0.4245;      // -   [origin=predictive method=lee-kesler]
-Tb          466.18;      // K   [origin=predictive method=joback]
-HvapTb      43981.0;      // J/mol [origin=predictive method=joback]
+Tc          730.32;      // K   [origin=predictive method=Tb/0.65]
+Pc          55.908;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3734;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          474.71;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47308.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6062266  1930.0789  -55.172);
+    Trange        (290.0  494.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1655.4249 -1.5595497 0.00056011168);
+    Trange        (290.0  474.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9421443  0.00145665  0);
+    Trange        (290.0  474.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.879117;
+        B     1767.2872;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  474.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6078038;
+        D     -0.00084991;
+        E     0;
+        Tmin  290.0;
+        Tmax  474.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.068339879;
+    B     0;
+    Tc    730.32;
+    n     1.00105;
+    Tmin  290.0;
+    Tmax  474.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (8.1 0.52013 -0.00031702 6.31e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (1.8640924 0.57282858 -0.00040060671 1.0875392e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -254280.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     402.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-176320.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 1; } { group COO; count 1; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl 2-thiophenecarboxylate" "2-thiophenecarboxylic acid methyl ester" "2-(carbomethoxy)thiophene" "2-(methoxycarbonyl)thiophene" "methylthiophene-2-carboxylate" "methyl 2-thiophene carboxylate" "methyl-2-thiophene carboxylate" "2-thiophenecarboxylic acid, methyl ester" "methyl thenoate" "thiophenate methyl" "thiophenate-methyl" "2-thiophenecarboxylicacid, methyl ester" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -254280.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     402.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-176320.0
-}

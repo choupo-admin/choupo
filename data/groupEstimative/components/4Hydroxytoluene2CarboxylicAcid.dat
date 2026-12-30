@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Hydroxytoluene-2-carboxylic acid  (C8H8O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Hydroxytoluene2CarboxylicAcid;
+formula     C8H8O3;
+reviewStatus interim;
+InChIKey    ZIOYQUNKXJQXQY-UHFFFAOYSA-N;
+MW          152.149;      // g/mol [origin=calculated method=formula-sum]
+Tc          940.81;      // K   [origin=predictive method=Tb/0.65]
+Pc          106.351;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5747;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          611.53;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      74728.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.911471  2305.7396  -141.522);
+    Trange        (450.0  631.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1684.9091 -1.473596 0.00046458701);
+    Trange        (450.0  611.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1744628  0.00138556  0);
+    Trange        (450.0  611.5);
+}
+surfaceTension   // network, screening only
+{
+    A     0.056435838;
+    B     0;
+    Tc    940.81;
+    n     0.764221;
+    Tmin  450.0;
+    Tmax  611.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-12.931656 0.78346822 -0.00055414493 1.5539213e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -498536.5;      // J/mol ideal gas [network, indicative only]
+    s_298     416.816;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 98704.0; }
+}

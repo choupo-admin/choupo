@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: tetradecyl acrylate  (C17H32O2, CAS 21643-42-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Tetradecyl acrylate  (C17H32O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        tetradecylAcrylate;
 formula     C17H32O2;
+reviewStatus interim;
 CAS         21643-42-5;
 InChIKey    XZHNPVKXBNDGJD-UHFFFAOYSA-N;
 MW          268.441;      // g/mol [origin=calculated method=formula-sum]
-Tc          810.21;      // K   [origin=predictive method=joback]
-Pc          12.728;      // bar [origin=predictive method=joback]
-omega       0.8707;      // -   [origin=predictive method=lee-kesler]
-Tb          643.46;      // K   [origin=predictive method=joback]
-HvapTb      60173.0;      // J/mol [origin=predictive method=joback]
+Tc          934.09;      // K   [origin=predictive method=Tb/0.65]
+Pc          53.063;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3452;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          607.16;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61890.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2992148  2102.1049  -117.557);
+    Trange        (200.0  627.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1135.0684 -0.97175038 0.00031924993);
+    Trange        (200.0  607.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.9219409  0.0012488  0);
+    Trange        (200.0  607.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.230081;
+        B     2101.5032;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  607.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5404616;
+        D     -0.00121717;
+        E     0;
+        Tmin  200.0;
+        Tmax  607.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.056491088;
+    B     0;
+    Tc    934.09;
+    n     1.69264;
+    Tmin  200.0;
+    Tmax  607.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (9.853 1.54402 -0.0008293 1.514e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-55.926952 1.8265628 -0.0011263777 2.7482391e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -585645.5;      // J/mol ideal gas [network, indicative only]
+    s_298     864.183;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 92190.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 13; } { group dCH2; count 1; } { group dCH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tetradecyl prop-2-enoate" "2-propenoic acid, tetradecyl ester" "acrylic acid tetradecyl ester" "2-propenoic acid, n-tetradecyl ester" "tetradecyl 2-propenoate" "2-propenoic acid, tetradecyl ester, homopolymer" "2-propenoic acid,tetradecyl ester" "acrylicacid, tetradecyl ester (8ci);1-tetradecanol, acrylate (8ci);myristylacrylate;tetradecyl acrylate;n-tetradecyl acrylate;acrylic acid tetradecyl ester;tetradecyl prop-2-enoate;2-propenoic acid, n-tetradecyl ester;tetradecyl 2-propenoate;" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -586060.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     864.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-130270.0
-}

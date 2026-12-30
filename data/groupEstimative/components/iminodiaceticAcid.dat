@@ -1,25 +1,26 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: iminodiacetic acid  (C4H7NO4, CAS 142-73-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: N-(carboxymethyl)glycine  (C4H7NO4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        iminodiaceticAcid;
 formula     C4H7NO4;
+reviewStatus interim;
 CAS         142-73-4;
 InChIKey    NBZBKCUXIYYUSX-UHFFFAOYSA-N;
 MW          133.103;      // g/mol [origin=calculated method=formula-sum]
-Tc          842.23;      // K   [origin=predictive method=joback]
-Pc          50.228;      // bar [origin=predictive method=joback]
-omega       1.2384;      // -   [origin=predictive method=lee-kesler]
-Tb          632.31;      // K   [origin=predictive method=joback]
-HvapTb      65262.0;      // J/mol [origin=predictive method=joback]
+Tc          953.98;      // K   [origin=predictive method=Tb/0.65]
+Pc          127.087;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.6327;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          620.09;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      79162.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.0548763  2370.7059  -150.563);
+    Trange        (530.0  640.1);
 }
 idealGasHeatCapacity
 {
@@ -27,15 +28,15 @@ idealGasHeatCapacity
     coefficients  (7.242 0.5616 -0.0003876 1.029e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2; count 1; } { group CH2NH; count 1; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH2; count 2; } { group COOH; count 2; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "2-(2-hydroxy-2-oxoethylamino)ethanoic acid" "2,2'-iminodiacetic acid" "glycine, n-(carboxymethyl)-" "diglykokoll" "acetic acid, iminodi-" "aminodiacetic acid" "iminodiethanoic acid" "diglycocoll" "diglycin" "iminobis(acetic acid)" "n-(carboxymethyl)glycine" "hampshire" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -772960.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     458.73;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-615630.0
 }
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH2NH; count 1; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2; count 2; } { group COOH; count 2; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-(2-hydroxy-2-oxoethylamino)ethanoic acid" "2,2'-iminodiacetic acid" "glycine, n-(carboxymethyl)-" "diglykokoll" "acetic acid, iminodi-" "aminodiacetic acid" "iminodiethanoic acid" "diglycocoll" "diglycin" "iminobis(acetic acid)" "n-(carboxymethyl)glycine" "hampshire" );

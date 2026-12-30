@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-cyanoadamantane  (C11H15N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Cyanoadamantane;
+formula     C11H15N;
+reviewStatus interim;
+InChIKey    KHCMWKSXPURXRL-UHFFFAOYSA-N;
+MW          161.248;      // g/mol [origin=calculated method=formula-sum]
+Tc          850.46;      // K   [origin=predictive method=Tb/0.65]
+Pc          33.979;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1986;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          552.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49064.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          460.40;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9281866  1834.5634  -85.0916);
+    Trange        (460.4  572.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1229993  0.0015016  0);
+    Trange        (460.4  552.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.654245;
+        B     2767.4646;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  460.4;
+        Tmax  552.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.0465032;
+    B     0;
+    Tc    850.46;
+    n     0.799749;
+    Tmin  460.4;
+    Tmax  552.8;
+}

@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(o-tolyl)-1H-imidazole  (C10H10N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1OTolyl1HImidazole;
+formula     C10H10N2;
+reviewStatus interim;
+InChIKey    TWCVCECJVZOZRM-UHFFFAOYSA-N;
+MW          158.204;      // g/mol [origin=calculated method=formula-sum]
+Tc          871.41;      // K   [origin=predictive method=Tb/0.65]
+Pc          57.233;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3765;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          566.42;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57746.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5091492  2157.1963  -87.4077);
+    Trange        (310.0  586.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1469.9509 -1.3258092 0.00044677275);
+    Trange        (310.0  566.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1590467  0.00148352  0);
+    Trange        (310.0  566.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.593807;
+        B     2730.0723;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  566.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.062807979;
+    B     0;
+    Tc    871.41;
+    n     1.01893;
+    Tmin  310.0;
+    Tmax  566.4;
+}

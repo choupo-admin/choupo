@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Acetaminophen butyrate  (C12H15NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        acetaminophenButyrate;
+formula     C12H15NO3;
+reviewStatus interim;
+InChIKey    AHSNWUAHWPTIFM-UHFFFAOYSA-N;
+MW          221.256;      // g/mol [origin=calculated method=formula-sum]
+Tc          978.98;      // K   [origin=predictive method=Tb/0.65]
+Pc          100.043;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5563;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          636.34;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      76230.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8935138  2429.5578  -139.274);
+    Trange        (200.0  656.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1537.2761 -1.4159453 0.00048891223);
+    Trange        (200.0  636.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5677529  0.00146401  0);
+    Trange        (200.0  636.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.387594;
+        B     3891.0869;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  636.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.071635491;
+    B     0;
+    Tc    978.98;
+    n     1.45069;
+    Tmin  200.0;
+    Tmax  636.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-25.138952 1.1243091 -0.00074512405 1.9174087e-07);
+    Trange        (298.15  1000);
+}

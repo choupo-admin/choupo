@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,1-trifluoroethane  (C2H3F3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        111Trifluoroethane;
+formula     C2H3F3;
+reviewStatus interim;
+InChIKey    UJPMYEOUBPIPHQ-UHFFFAOYSA-N;
+MW          84.040;      // g/mol [origin=calculated method=formula-sum]
+Tc          345.88;      // K   [origin=measured]
+Pc          38.487;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2638;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          225.74;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      20316.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          161.62;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2913023  881.98519  -19.9417);
+    Trange        (200.0  245.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.1820836  0.00213905  0);
+    Trange        (200.0  230.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.137589;
+        B     687.93518;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  230.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (-13.440793 0.4063813 -0.00037122897 1.3594482e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    dHf_298   -740500.0;      // J/mol ideal gas [measured]
+    s_298     283.580;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 13800.0; }
+}

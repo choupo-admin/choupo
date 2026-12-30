@@ -1,31 +1,46 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-amino-4-chlorobenzoic acid  (C7H6ClNO2, CAS 89-77-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-amino-4-chlorobenzoic acid  (C7H6ClNO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Amino4ChlorobenzoicAcid;
 formula     C7H6ClNO2;
+reviewStatus interim;
 CAS         89-77-0;
 InChIKey    JYYLQSCZISREGY-UHFFFAOYSA-N;
-MW          171.58;      // g/mol [origin=calculated method=formula-sum]
-Tc          897.71;      // K   [origin=predictive method=joback]
-Pc          45.654;      // bar [origin=predictive method=joback]
-omega       0.8986;      // -   [origin=predictive method=lee-kesler]
-Tb          651.87;      // K   [origin=predictive method=joback]
-HvapTb      66966.0;      // J/mol [origin=predictive method=joback]
+MW          171.580;      // g/mol [origin=calculated method=formula-sum]
+Tc          989.44;      // K   [origin=predictive method=Tb/0.65]
+Pc          77.468;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4712;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          643.14;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72406.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          507.50;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6536959  2362.6905  -134.81);
+    Trange        (507.5  663.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1858.5567 -1.8238538 0.00061483876);
+    Trange        (507.5  643.1);
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (15.2 0.5904 -0.00039052 9.58e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-2.0056095 0.69720797 -0.00050556846 1.4223601e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -324741.5;      // J/mol ideal gas [network, indicative only]
+    s_298     397.545;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 92623.0; }
 }
 groups
 {
@@ -33,9 +48,3 @@ groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Cl; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-azanyl-4-chloranyl-benzoic acid" "4-chloroanthranilic acid" "4-chloro anthranilic acid" "2-carboxy-5-chloroaniline" "4-chloroanthranil acid" "2,4-acba" "benzoic acid, 2-amino-4-chloro-" "4-chloro-2-aminobenzoic acid" "anthranilic acid, 4-chloro- (6ci,7ci,8ci)" "2-amino-4-chlorobenzoic" "anthranilic acid, 4-chloro-" "2-amino-4-chloro benzoic acid" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -306440.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     448.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-188180.0
-}

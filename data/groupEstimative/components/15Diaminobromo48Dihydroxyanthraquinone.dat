@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,5-diaminobromo-4,8-dihydroxyanthraquinone  (C14H9BrN2O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        15Diaminobromo48Dihydroxyanthraquinone;
+formula     C14H9BrN2O4;
+reviewStatus interim;
+InChIKey    HZUBBVGKQQJUME-UHFFFAOYSA-N;
+MW          349.140;      // g/mol [origin=calculated method=formula-sum]
+Tc          817.42;      // K   [origin=predictive method=Tb/0.65]
+Pc          6.830;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.1000;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          531.32;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      24291.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          453.40;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (2.336684  1208.8898  -12.702);
+    Trange        (453.4  551.3);
+}

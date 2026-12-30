@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 4-mercapto-  (C5H5NS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine4Mercapto;
+formula     C5H5NS;
+reviewStatus interim;
+InChIKey    FHTDDANQIMVWKZ-UHFFFAOYSA-N;
+MW          111.162;      // g/mol [origin=calculated method=formula-sum]
+Tc          916.97;      // K   [origin=predictive method=Tb/0.65]
+Pc          58.591;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3839;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          596.03;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61228.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5225268  2266.1965  -94.3077);
+    Trange        (200.0  616.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1722.222 -1.8538934 0.0007305287);
+    Trange        (200.0  596.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.6926555  0.00181774  0);
+    Trange        (200.0  596.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.624847;
+        B     2463.0342;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  596.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.081355648;
+    B     0;
+    Tc    916.97;
+    n     1.14735;
+    Tmin  200.0;
+    Tmax  596.0;
+}

@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Methyl 3-amino-3-deoxy-α-D-mannopyranoside  (C7H15NO5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methyl3Amino3DeoxyDMannopyranoside;
+formula     C7H15NO5;
+reviewStatus interim;
+InChIKey    GJFIBNOHCLHAOT-UOYQFSTFSA-N;
+MW          193.199;      // g/mol [origin=calculated method=formula-sum]
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (36.421731 0.80462599 -0.00036991291 3.1084696e-08);
+    Trange        (298.15  1000);
+}

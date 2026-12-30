@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethyl carbazate  (C3H8N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethylCarbazate;
+formula     C3H8N2O2;
+reviewStatus interim;
+InChIKey    VYSYZMNJHYOXGN-UHFFFAOYSA-N;
+MW          104.109;      // g/mol [origin=calculated method=formula-sum]
+Tc          772.33;      // K   [origin=predictive method=Tb/0.65]
+Pc          50.506;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3336;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          502.01;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49622.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          318.90;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3655294  1848.1385  -78.1093);
+    Trange        (318.9  522.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1511.3266 -1.4892056 0.00054572531);
+    Trange        (318.9  502.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  3.0250231  0.007337  0);
+    Trange        (318.9  502.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.778276;
+        B     2774.908;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  318.9;
+        Tmax  502.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.3230166;
+        D     -0.00108322;
+        E     0;
+        Tmin  318.9;
+        Tmax  502.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.061386248;
+    B     0;
+    Tc    772.33;
+    n     0.971878;
+    Tmin  318.9;
+    Tmax  502.0;
+}

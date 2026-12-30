@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-iodoaniline  (C6H6IN, CAS 626-01-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: aniline, 3-iodo-  (C6H6IN)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3Iodoaniline;
 formula     C6H6IN;
+reviewStatus interim;
 CAS         626-01-7;
 InChIKey    FFCSRWGYGMRBGD-UHFFFAOYSA-N;
-MW          219.021;      // g/mol [origin=calculated method=formula-sum]
-Tc          803.68;      // K   [origin=predictive method=joback]
-Pc          48.025;      // bar [origin=predictive method=joback]
-omega       0.4111;      // -   [origin=predictive method=lee-kesler]
-Tb          534.21;      // K   [origin=predictive method=joback]
-HvapTb      51902.0;      // J/mol [origin=predictive method=joback]
+MW          219.025;      // g/mol [origin=calculated method=formula-sum]
+Tc          859.42;      // K   [origin=predictive method=Tb/0.65]
+Pc          52.399;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3489;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          558.62;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55221.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          298.15;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4721122  2158.2143  -75.4131);
+    Trange        (298.1  578.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2341.4076 -1.9461667 0.00061794677);
+    Trange        (298.1  558.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8502768  0.00182029  0);
+    Trange        (298.1  558.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.313617;
+        B     2326.6572;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  298.1;
+        Tmax  558.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.0794046;
+        D     -0.00019532;
+        E     0;
+        Tmin  298.1;
+        Tmax  558.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.073718339;
+    B     0;
+    Tc    859.42;
+    n     0.87923;
+    Tmin  298.1;
+    Tmax  558.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-3.99 0.5363 -0.00039156 1.117e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-25.150999 0.64700148 -0.00051331462 1.6446092e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   168550.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     384.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=226990.0
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group dCH_ring; count 4; } { group dC_ring; count 2; } { group I; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-iodanylaniline" "m-iodoaniline" "benzenamine, 3-iodo-" "aniline, m-iodo-" "3-iodobenzenamine" "m-aminoiodobenzene" "1-amino-3-iodobenzene" "3-iodophenylamine" "3-aminoiodobenzene" "(3-iodo-phenyl)-amine" "agn-pc-00griq" "626-01-7 3-iodoaniline" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   168550.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     384.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=226990.0
-}

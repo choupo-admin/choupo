@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methylethyldiazene  (C3H8N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methylethyldiazene;
+formula     C3H8N2;
+reviewStatus interim;
+InChIKey    NRRFJODUDVGTJM-UHFFFAOYSA-N;
+MW          72.111;      // g/mol [origin=calculated method=formula-sum]
+Tc          552.61;      // K   [origin=predictive method=Tb/0.65]
+Pc          40.478;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2623;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          359.20;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      32975.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2229861  1332.2725  -43.2891);
+    Trange        (200.0  379.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1194.2696 -1.5040244 0.00072532126);
+    Trange        (200.0  359.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7599891  0.00112176  0);
+    Trange        (200.0  359.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.00204;
+        B     923.74963;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  359.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.07946277;
+    B     0;
+    Tc    552.61;
+    n     1.37092;
+    Tmin  200.0;
+    Tmax  359.2;
+}

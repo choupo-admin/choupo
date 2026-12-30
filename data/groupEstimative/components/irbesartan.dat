@@ -1,0 +1,27 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: irbesartan  (C25H28N6O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        irbesartan;
+formula     C25H28N6O;
+reviewStatus interim;
+InChIKey    YOSHYTLCDANDAN-UHFFFAOYSA-N;
+MW          428.540;      // g/mol [origin=calculated method=formula-sum]
+Tm          457.70;      // K   [origin=measured]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.494874  0.00063964  0);
+    Trange        (457.7  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.095212197;
+    B     0;
+    Tc    1153.85;
+    n     3.26785;
+    Tmin  457.7;
+    Tmax  550.0;
+}

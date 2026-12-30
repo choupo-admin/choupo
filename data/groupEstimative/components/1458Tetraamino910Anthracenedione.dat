@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4,5,8-tetraamino-9,10-anthracenedione  (C14H12N4O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1458Tetraamino910Anthracenedione;
+formula     C14H12N4O2;
+reviewStatus interim;
+InChIKey    JSFUMBWFPQSADC-UHFFFAOYSA-N;
+MW          268.276;      // g/mol [origin=calculated method=formula-sum]
+Tc          696.57;      // K   [origin=predictive method=Tb/0.65]
+Pc          10.479;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.1000;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          452.77;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      25431.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          520.67;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (2.8418658  1241.3448  -15.0834);
+    Trange        (302.8  472.8);
+}

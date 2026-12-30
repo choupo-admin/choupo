@@ -1,0 +1,21 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -(3,5-dimethyladamantan-1-yl)-4-chlorobenzenesulfonamide  (C18H24ClNO2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n35Dimethyladamantan1Yl4Chlorobenzenesulfonamide;
+formula     C18H24ClNO2S;
+reviewStatus interim;
+InChIKey    CEPNXBKLSXTQQH-UHFFFAOYSA-N;
+MW          353.905;      // g/mol [origin=calculated method=formula-sum]
+Tm          434.90;      // K   [origin=measured]
+surfaceTension   // network, screening only
+{
+    A     0.067167825;
+    B     0;
+    Tc    1153.85;
+    n     2.24299;
+    Tmin  434.9;
+    Tmax  550.0;
+}

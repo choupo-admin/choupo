@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tricyanophosphine  (C3N3P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tricyanophosphine;
+formula     C3N3P;
+reviewStatus interim;
+InChIKey    VXFKMOLPHLQGLH-UHFFFAOYSA-N;
+MW          109.028;      // g/mol [origin=calculated method=formula-sum]
+Tc          740.11;      // K   [origin=predictive method=Tb/0.65]
+Pc          21.849;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0533;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          481.07;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      36430.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.5735656  1548.1769  -47.1467);
+    Trange        (200.0  501.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1635.4939 -1.4268084 0.00049245468);
+    Trange        (200.0  481.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.123911;
+        B     1234.6448;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  481.1;
+    }
+}

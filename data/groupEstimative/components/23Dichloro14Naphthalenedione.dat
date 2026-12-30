@@ -1,0 +1,43 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3-dichloro-1,4-naphthalenedione  (C10H4Cl2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        23Dichloro14Naphthalenedione;
+formula     C10H4Cl2O2;
+reviewStatus interim;
+InChIKey    SVPKNMBRVBMTLB-UHFFFAOYSA-N;
+MW          227.040;      // g/mol [origin=calculated method=formula-sum]
+Tc          942.70;      // K   [origin=predictive method=Tb/0.65]
+Pc          43.285;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2816;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          612.75;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58046.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          469.00;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2084055  2187.2364  -92.3152);
+    Trange        (469.0  632.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.066014;
+        B     1896.1461;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  469.0;
+        Tmax  612.8;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-18.416479 0.88795565 -0.00076624915 2.6038042e-07);
+    Trange        (298.15  1000);
+}

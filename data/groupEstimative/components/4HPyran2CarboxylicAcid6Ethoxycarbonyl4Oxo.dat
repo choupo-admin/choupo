@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4H-Pyran-2-carboxylic acid, 6-ethoxycarbonyl-4-oxo-  (C9H8O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4HPyran2CarboxylicAcid6Ethoxycarbonyl4Oxo;
+formula     C9H8O6;
+reviewStatus interim;
+InChIKey    CSRCLVLXAXDGOS-UHFFFAOYSA-N;
+MW          212.157;      // g/mol [origin=calculated method=formula-sum]
+Tc          1016.62;      // K   [origin=predictive method=Tb/0.65]
+Pc          79.967;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4803;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          660.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      75310.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.6541997  2398.6296  -144.801);
+    Trange        (200.0  680.8);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (25.319555 0.7743745 -0.00049282013 1.1097203e-07);
+    Trange        (298.15  1000);
+}

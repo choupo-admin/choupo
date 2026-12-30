@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3-dihydro-6-methyl-5-phenylcarbamoyl-1,4-oxathiin-4,4-dioxide  (C12H13NO4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        23Dihydro6Methyl5Phenylcarbamoyl14Oxathiin44Dioxide;
+formula     C12H13NO4S;
+reviewStatus interim;
+InChIKey    AMEKQAFGQBKLKX-UHFFFAOYSA-N;
+MW          267.299;      // g/mol [origin=calculated method=formula-sum]
+Tm          402.38;      // K   [origin=measured]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.685556  0.00143763  0);
+    Trange        (402.4  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (1.0819083 1.0503811 -0.00067921771 1.6159872e-07);
+    Trange        (298.15  1000);
+}

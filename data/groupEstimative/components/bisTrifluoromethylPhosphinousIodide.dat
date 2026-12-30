@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bis(trifluoromethyl) phosphinous iodide  (C2F6IP)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        bisTrifluoromethylPhosphinousIodide;
+formula     C2F6IP;
+reviewStatus interim;
+InChIKey    HGVWFVCHIXYCGH-UHFFFAOYSA-N;
+MW          295.888;      // g/mol [origin=calculated method=formula-sum]
+Tc          520.49;      // K   [origin=predictive method=Tb/0.65]
+Pc          38.134;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2400;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          338.32;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      30774.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1073387  1197.9187  -46.2591);
+    Trange        (200.0  358.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9141229  0.00178149  0);
+    Trange        (200.0  338.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.029057;
+        B     1117.4874;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  338.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.749918;
+        D     -0.0035101;
+        E     0;
+        Tmin  200.0;
+        Tmax  338.3;
+    }
+}

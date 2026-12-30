@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Benzyl-3,5-dimethyl-4-chloro-phenol  (C15H15ClO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Benzyl35Dimethyl4ChloroPhenol;
+formula     C15H15ClO;
+reviewStatus interim;
+InChIKey    DTWBOPJMZJGHEW-UHFFFAOYSA-N;
+MW          246.734;      // g/mol [origin=calculated method=formula-sum]
+Tc          985.50;      // K   [origin=predictive method=Tb/0.65]
+Pc          47.594;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3120;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          640.58;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62656.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.267467  2277.2269  -106.236);
+    Trange        (200.0  660.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1421.4462 -1.0406968 0.00029917929);
+    Trange        (200.0  640.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.731325  0.00100018  0);
+    Trange        (200.0  640.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.640595;
+        B     3789.6938;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  640.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.055636151;
+    B     0;
+    Tc    985.50;
+    n     1.10583;
+    Tmin  200.0;
+    Tmax  640.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-67.488757 1.4611029 -0.0011000888 3.396362e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -101457.0;      // J/mol ideal gas [network, indicative only]
+    s_298     567.722;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 100352.0; }
+}

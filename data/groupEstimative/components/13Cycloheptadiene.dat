@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,3-cycloheptadiene  (C7H10, CAS 4054-38-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,3-Cycloheptadiene  (C7H10)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        13Cycloheptadiene;
 formula     C7H10;
+reviewStatus interim;
 CAS         4054-38-0;
 InChIKey    GWYPDXLJACEENP-UHFFFAOYSA-N;
 MW          94.157;      // g/mol [origin=calculated method=formula-sum]
-Tc          603.40;      // K   [origin=predictive method=joback]
-Pc          41.356;      // bar [origin=predictive method=joback]
-omega       0.2201;      // -   [origin=predictive method=lee-kesler]
-Tb          386.57;      // K   [origin=predictive method=joback]
-HvapTb      32670.0;      // J/mol [origin=predictive method=joback]
+Tc          591.78;      // K   [origin=predictive method=Tb/0.65]
+Pc          38.208;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2397;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          384.65;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35131.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0865221  1342.7427  -55.6157);
+    Trange        (200.0  404.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1231.8204 -1.4744458 0.00067656812);
+    Trange        (200.0  384.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.5403187  0.00196473  0);
+    Trange        (200.0  384.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.114403;
+        B     1165.8409;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  384.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4692782;
+        D     -0.00182959;
+        E     0;
+        Tmin  200.0;
+        Tmax  384.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.080207193;
+    B     0;
+    Tc    591.78;
+    n     1.39635;
+    Tmin  200.0;
+    Tmax  384.7;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   94350.0;      // J/mol ideal gas [measured]
+    s_298     324.023;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 38193.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH2_ring; count 3; } { group dCH_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "cyclohepta-1,3-diene" "cycloheptadiene" "1,3-cycloheptadiene, (e,z)-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -3750.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     385.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=88040.0
-}

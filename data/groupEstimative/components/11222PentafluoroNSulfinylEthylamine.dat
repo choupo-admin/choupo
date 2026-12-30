@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,2,2,2-pentafluoro-N-sulfinyl ethylamine  (C2F5NOS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        11222PentafluoroNSulfinylEthylamine;
+formula     C2F5NOS;
+reviewStatus interim;
+InChIKey    HNFUTQXRSVOKKO-UHFFFAOYSA-N;
+MW          181.078;      // g/mol [origin=calculated method=formula-sum]
+Tc          459.32;      // K   [origin=predictive method=Tb/0.65]
+Pc          33.686;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1984;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          298.56;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      26154.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9852563  1033.3009  -38.907);
+    Trange        (200.0  318.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (2930.0402 -6.4878766 0.0049609115);
+    Trange        (200.0  298.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9075  0.00143778  0);
+    Trange        (200.0  298.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.886752;
+        B     900.91919;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  298.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.560133;
+        D     -0.0032582;
+        E     0;
+        Tmin  200.0;
+        Tmax  298.6;
+    }
+}

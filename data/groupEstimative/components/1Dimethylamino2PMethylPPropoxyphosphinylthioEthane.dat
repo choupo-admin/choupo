@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-dimethylamino-2-P-methyl-P-propoxyphosphinylthio, - Ethane-  (C8H20NO2PS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Dimethylamino2PMethylPPropoxyphosphinylthioEthane;
+formula     C8H20NO2PS;
+reviewStatus interim;
+InChIKey    YTYRLKLXLHZCIJ-UHFFFAOYSA-N;
+MW          225.287;      // g/mol [origin=calculated method=formula-sum]
+Tc          844.43;      // K   [origin=predictive method=Tb/0.65]
+Pc          68.642;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4391;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          548.88;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58355.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7278434  2203.9249  -82.1568);
+    Trange        (200.0  568.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.416592;
+        B     2884.0884;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  548.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.061150613;
+    B     0;
+    Tc    844.43;
+    n     1.51599;
+    Tmin  200.0;
+    Tmax  548.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (21.506336 0.8720593 -0.00039750993 3.7135625e-08);
+    Trange        (298.15  1000);
+}

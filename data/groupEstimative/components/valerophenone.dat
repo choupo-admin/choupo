@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: valerophenone  (C11H14O, CAS 1009-14-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Pentanophenone  (C11H14O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        valerophenone;
 formula     C11H14O;
+reviewStatus interim;
 CAS         1009-14-9;
 InChIKey    XKGLSKVNOSHTAD-UHFFFAOYSA-N;
 MW          162.232;      // g/mol [origin=calculated method=formula-sum]
-Tc          743.37;      // K   [origin=predictive method=joback]
-Pc          28.293;      // bar [origin=predictive method=joback]
-omega       0.5648;      // -   [origin=predictive method=lee-kesler]
-Tb          531.83;      // K   [origin=predictive method=joback]
-HvapTb      49102.0;      // J/mol [origin=predictive method=joback]
+Tc          801.37;      // K   [origin=predictive method=Tb/0.65]
+Pc          57.801;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3816;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          520.89;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52923.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5622869  2037.8433  -73.6575);
+    Trange        (270.0  540.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1270.6612 -1.1367685 0.00038897954);
+    Trange        (270.0  520.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2065945  0.00150678  0);
+    Trange        (270.0  520.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.958149;
+        B     1787.5402;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  520.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6612276;
+        D     -0.00102017;
+        E     0;
+        Tmin  270.0;
+        Tmax  520.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.057536802;
+    B     0;
+    Tc    801.37;
+    n     1.22027;
+    Tmin  270.0;
+    Tmax  520.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-33.657 0.94192 -0.0005871 1.3616e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-49.198995 1.0475578 -0.00074928465 2.2080439e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -146420.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     504.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=25230.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 3; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-phenylpentan-1-one" "butyl phenyl ketone" "1-pentanone, 1-phenyl-" "1-phenyl-1-pentanone" "pentanophenone" "2-propylacetophenone" "n-butyl phenyl ketone" "4-methyl butyrophenone" "1-phenyl-pentan-1-one" "1009-14-9 valerophenone" "xkglskvnoshtad-uhfffaoysa-" "st033" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -146420.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     504.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=25230.0
-}

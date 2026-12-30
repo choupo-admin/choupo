@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,4'-Bis(acetoacetamido)-3,3'-dimethyl-1,1'-biphenyl  (C22H24N2O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        44BisAcetoacetamido33Dimethyl11Biphenyl;
+formula     C22H24N2O4;
+reviewStatus interim;
+InChIKey    CRRLDLPBQWRVGN-UHFFFAOYSA-N;
+MW          380.444;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.4252823  0.00039382  0);
+    Trange        (490.0  550.0);
+}

@@ -1,0 +1,18 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-(hydroxymethyl)dibenzo[c,e][1,2]oxaphosphinine 6-oxide  (C13H11O3P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        6HydroxymethylDibenzoCE12Oxaphosphinine6Oxide;
+formula     C13H11O3P;
+reviewStatus interim;
+InChIKey    ZVNLUXZZYVQUTE-UHFFFAOYSA-N;
+MW          246.202;      // g/mol [origin=calculated method=formula-sum]
+Tm          431.65;      // K   [origin=measured]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7689273  0.00098964  0);
+    Trange        (431.6  550.0);
+}

@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 9-methyl-6-methylamino-  (C7H9N5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        purine9Methyl6Methylamino;
+formula     C7H9N5;
+reviewStatus interim;
+InChIKey    GRDLXXJSRHDATN-UHFFFAOYSA-N;
+MW          163.184;      // g/mol [origin=calculated method=formula-sum]
+Tc          1114.43;      // K   [origin=predictive method=Tb/0.65]
+Pc          22.624;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0611;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          724.38;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56532.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.5048029  2175.6858  -102.595);
+    Trange        (200.0  744.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3310357  0.00137557  0);
+    Trange        (200.0  724.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.392382;
+        B     3973.9646;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  724.4;
+    }
+}

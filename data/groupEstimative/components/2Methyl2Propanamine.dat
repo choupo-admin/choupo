@@ -1,0 +1,69 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-methyl-2-propanamine  (C4H11N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Methyl2Propanamine;
+formula     C4H11N;
+reviewStatus interim;
+InChIKey    YBRBMKDOPFTVDT-UHFFFAOYSA-N;
+MW          73.139;      // g/mol [origin=calculated method=formula-sum]
+Tc          483.80;      // K   [origin=measured]
+Pc          40.139;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2932;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          317.64;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      30212.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.1539124  1100.1422  -52.4293);
+    Trange        (210.0  337.6);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1267.7045 -2.4179419 0.0016299194);
+    Trange        (210.0  317.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.6077819  0.00217408  0);
+    Trange        (210.0  317.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -11.522716;
+        B     1130.6327;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  317.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.061280341;
+    B     0;
+    Tc    483.80;
+    n     1.21929;
+    Tmin  210.0;
+    Tmax  317.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (-15.781895 0.5441657 -0.00031977938 7.2638365e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    dHf_298   -121000.0;      // J/mol ideal gas [measured]
+    s_298     337.100;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 29673.0; }
+}

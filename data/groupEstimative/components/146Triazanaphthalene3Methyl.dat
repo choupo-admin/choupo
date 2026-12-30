@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4,6-Triazanaphthalene, 3-methyl-  (C8H7N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        146Triazanaphthalene3Methyl;
+formula     C8H7N3;
+reviewStatus interim;
+InChIKey    HJFAGCYGDRKURZ-UHFFFAOYSA-N;
+MW          145.165;      // g/mol [origin=calculated method=formula-sum]
+Tc          819.18;      // K   [origin=predictive method=Tb/0.65]
+Pc          48.414;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3229;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          532.47;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51386.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4093075  2048.3122  -67.32);
+    Trange        (200.0  552.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1547.7813 -1.5997778 0.00062271557);
+    Trange        (200.0  532.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1042783  0.00146942  0);
+    Trange        (200.0  532.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.612366;
+        B     2605.9004;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  532.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.073958398;
+    B     0;
+    Tc    819.18;
+    n     1.20784;
+    Tmin  200.0;
+    Tmax  532.5;
+}

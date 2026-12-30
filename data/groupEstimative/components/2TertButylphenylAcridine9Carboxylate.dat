@@ -1,0 +1,27 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-tert-butylphenyl acridine-9-carboxylate  (C24H21NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2TertButylphenylAcridine9Carboxylate;
+formula     C24H21NO2;
+reviewStatus interim;
+InChIKey    QYKWQHSDHPZOAS-UHFFFAOYSA-N;
+MW          355.437;      // g/mol [origin=calculated method=formula-sum]
+Tm          462.00;      // K   [origin=measured]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.2281467  0.0005821  0);
+    Trange        (462.0  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.06361898;
+    B     0;
+    Tc    1153.85;
+    n     2.02831;
+    Tmin  462.0;
+    Tmax  550.0;
+}

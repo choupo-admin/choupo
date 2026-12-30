@@ -1,0 +1,46 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,6-diphenyl-1,4-dithiin  (C16H12S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        26Diphenyl14Dithiin;
+formula     C16H12S2;
+reviewStatus interim;
+InChIKey    LBKAWGIJKHDIRF-UHFFFAOYSA-N;
+MW          268.392;      // g/mol [origin=calculated method=formula-sum]
+Tm          408.25;      // K   [origin=measured]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6265347  0.00126348  0);
+    Trange        (408.2  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.059509;
+        B     2904.1509;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  408.2;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.073797401;
+    B     0;
+    Tc    1153.85;
+    n     1.70709;
+    Tmin  408.2;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-72.827879 1.4088683 -0.001115481 3.5594125e-07);
+    Trange        (298.15  1000);
+}

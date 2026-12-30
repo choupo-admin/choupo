@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: n,n-diethyl-2-phenylacetamide  (C12H17NO, CAS 2431-96-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: N ,N -diethyl-2-phenylacetamide  (C12H17NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nNDiethyl2Phenylacetamide;
 formula     C12H17NO;
+reviewStatus interim;
 CAS         2431-96-1;
 InChIKey    UXDAWVUDZLBBAM-UHFFFAOYSA-N;
 MW          191.274;      // g/mol [origin=calculated method=formula-sum]
-Tc          772.47;      // K   [origin=predictive method=joback]
-Pc          25.559;      // bar [origin=predictive method=joback]
-omega       0.6773;      // -   [origin=predictive method=lee-kesler]
-Tb          567.15;      // K   [origin=predictive method=joback]
-HvapTb      53371.0;      // J/mol [origin=predictive method=joback]
+Tc          899.55;      // K   [origin=predictive method=Tb/0.65]
+Pc          75.923;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4691;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          584.71;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64554.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7362709  2268.9622  -105.068);
+    Trange        (200.0  604.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1303.8494 -1.1054883 0.0003625305);
+    Trange        (200.0  584.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4226037  0.0013794  0);
+    Trange        (200.0  584.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.147192;
+        B     2442.0022;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  584.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6478508;
+        D     -0.00084126;
+        E     0;
+        Tmin  200.0;
+        Tmax  584.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.062082172;
+    B     0;
+    Tc    899.55;
+    n     1.39455;
+    Tmin  200.0;
+    Tmax  584.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-45.257 1.16084 -0.0007541 1.8546e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-45.495814 1.132332 -0.00076744786 2.0922019e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -99530.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     559.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=144430.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 3; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group CdO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n,n-diethyl-2-phenyl-ethanamide" "n,n-diethyl phenylacetamide" "n,n-diethylphenylacetamide" "phenyl-n,n-diethylacetamide" "n,n-diethylbenzeneacetamide" "benzeneacetamide,n-diethyl-" "benzeneacetamide,n,n-diethyl-" "acetamide,n-diethyl-2-phenyl-" "benzeneacetamide, n,n-diethyl-" "n,n-diethyl-2-phenyl-acetamide" "benzeneacetamide, n,n-diethyl- (9ci)" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -99530.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     559.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=144430.0
-}

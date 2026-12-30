@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Fluroxypyr  (C7H5Cl2FN2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        fluroxypyr;
+formula     C7H5Cl2FN2O3;
+reviewStatus interim;
+InChIKey    MEFQWPUMEMWTJP-UHFFFAOYSA-N;
+MW          255.026;      // g/mol [origin=calculated method=formula-sum]
+Tc          927.65;      // K   [origin=predictive method=Tb/0.65]
+Pc          29.858;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1564;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          602.97;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51140.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8316672  1992.3247  -82.2351);
+    Trange        (510.0  623.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (41.985774 0.73588587 -0.00051090319 1.2461672e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -581248.5;      // J/mol ideal gas [network, indicative only]
+    s_298     532.758;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 105807.0; }
+}

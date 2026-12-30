@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzoic acid, 2-hydroxy-3-methyl-5-sulfo-  (C8H8O6S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzoicAcid2Hydroxy3Methyl5Sulfo;
+formula     C8H8O6S;
+reviewStatus interim;
+InChIKey    ARJAXEZEGYDSOY-UHFFFAOYSA-N;
+MW          232.206;      // g/mol [origin=calculated method=formula-sum]
+Tc          1128.22;      // K   [origin=predictive method=Tb/0.65]
+Pc          62.785;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3952;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          733.34;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      79759.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3330359  2417.2178  -174.746);
+    Trange        (200.0  753.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (2377.4839 -3.1029858 0.0013532092);
+    Trange        (200.0  733.3);
+}

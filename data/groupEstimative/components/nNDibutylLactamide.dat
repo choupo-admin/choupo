@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N-dibutyl lactamide  (C11H23NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nNDibutylLactamide;
+formula     C11H23NO2;
+reviewStatus interim;
+InChIKey    ZXORIQDKFRZFHV-UHFFFAOYSA-N;
+MW          201.310;      // g/mol [origin=calculated method=formula-sum]
+Tc          859.72;      // K   [origin=predictive method=Tb/0.65]
+Pc          59.179;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3841;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          558.82;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58164.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4596861  2039.024  -101.017);
+    Trange        (200.0  578.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1203.3493 -1.0730289 0.00036887672);
+    Trange        (200.0  558.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5575175  0.00167421  0);
+    Trange        (200.0  558.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -15.142906;
+        B     3198.355;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  558.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5012068;
+        D     -0.00122451;
+        E     0;
+        Tmin  200.0;
+        Tmax  558.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.055703513;
+    B     0;
+    Tc    859.72;
+    n     1.50929;
+    Tmin  200.0;
+    Tmax  558.8;
+}

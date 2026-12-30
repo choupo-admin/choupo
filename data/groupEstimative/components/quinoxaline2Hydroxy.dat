@@ -1,0 +1,49 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinoxaline, 2-hydroxy-  (C8H6N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinoxaline2Hydroxy;
+formula     C8H6N2O;
+reviewStatus interim;
+InChIKey    FFRYUAVNPBUEIC-UHFFFAOYSA-N;
+MW          146.149;      // g/mol [origin=calculated method=formula-sum]
+Tc          975.90;      // K   [origin=predictive method=Tb/0.65]
+Pc          63.369;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4053;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          634.33;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67604.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          542.52;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4873411  2288.6628  -123.657);
+    Trange        (542.5  654.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0896588  0.00157743  0);
+    Trange        (542.5  634.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.405872;
+        B     3451.4321;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  542.5;
+        Tmax  634.3;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-29.397252 0.68830277 -0.00052191078 1.5413837e-07);
+    Trange        (298.15  1000);
+}

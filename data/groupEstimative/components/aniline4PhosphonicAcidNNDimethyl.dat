@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aniline-4-phosphonic acid, N,N-dimethyl-  (C8H12NO3P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        aniline4PhosphonicAcidNNDimethyl;
+formula     C8H12NO3P;
+reviewStatus interim;
+InChIKey    RSAJRKPVJVCGPY-UHFFFAOYSA-N;
+MW          201.162;      // g/mol [origin=calculated method=formula-sum]
+Tc          1081.40;      // K   [origin=predictive method=Tb/0.65]
+Pc          61.060;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3883;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          702.91;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      75319.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3540466  2374.6031  -156.816);
+    Trange        (200.0  722.9);
+}

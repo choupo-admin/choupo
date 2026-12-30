@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Tryptophan methyl ester  (C12H14N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tryptophanMethylEster;
+formula     C12H14N2O2;
+reviewStatus interim;
+InChIKey    KCUNTYMNJVXYKZ-JTQLQIEISA-N;
+MW          218.256;      // g/mol [origin=calculated method=formula-sum]
+Tc          1108.83;      // K   [origin=predictive method=Tb/0.65]
+Pc          37.216;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2248;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          720.74;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66837.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9184922  2277.9988  -138.544);
+    Trange        (200.0  740.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1637.1195 -1.609544 0.00057116825);
+    Trange        (200.0  720.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.688691  0.00106017  0);
+    Trange        (200.0  720.7);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -205899.0;      // J/mol ideal gas [network, indicative only]
+    s_298     577.923;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 105985.0; }
+}

@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,2,3,3,3-hexafluoro-2-bromo-N ,N -bis(trifluoromethyl)propylamine  (C5BrF12N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        112333Hexafluoro2BromoNNBisTrifluoromethylPropylamine;
+formula     C5BrF12N;
+reviewStatus interim;
+InChIKey    ORMHTQDPCYSHFA-UHFFFAOYSA-N;
+MW          381.942;      // g/mol [origin=calculated method=formula-sum]
+Tc          556.78;      // K   [origin=predictive method=Tb/0.65]
+Pc          35.382;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2089;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          361.91;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      32930.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.892184  1150.1906  -65.9624);
+    Trange        (200.0  381.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (3134.5791 -4.8735443 0.0027679841);
+    Trange        (200.0  361.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3344299  0.00167018  0);
+    Trange        (200.0  361.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.408876;
+        B     1348.63;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  361.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9981114;
+        D     -0.00274018;
+        E     0;
+        Tmin  200.0;
+        Tmax  361.9;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (2.7173654 1.1314658 -0.001223366 4.6987237e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bis(3,3,4,4,5,5,6,6,7,7,8,8,8-tridecafluorooctyl) [1,1'-biphenyl]-3,3'-dicarboxylate  (C30H16F26O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        bis3344556677888Tridecafluorooctyl11Biphenyl33Dicarboxylate;
+formula     C30H16F26O4;
+reviewStatus interim;
+InChIKey    FOJIDPKPFPXXAC-UHFFFAOYSA-N;
+MW          934.402;      // g/mol [origin=calculated method=formula-sum]
+Tc          1084.39;      // K   [origin=predictive method=Tb/0.65]
+Pc          60.672;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3830;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          704.86;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      76176.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          345.15;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2850954  2286.5942  -170.527);
+    Trange        (345.1  724.9);
+}

@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3H-Xanthen-3-one, 2,6,7-trihydroxy-9-(2-hydroxyphenyl)-  (C19H12O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3HXanthen3One267Trihydroxy92Hydroxyphenyl;
+formula     C19H12O6;
+reviewStatus interim;
+InChIKey    GRWQEXZZWRVXDZ-UHFFFAOYSA-N;
+MW          336.299;      // g/mol [origin=calculated method=formula-sum]

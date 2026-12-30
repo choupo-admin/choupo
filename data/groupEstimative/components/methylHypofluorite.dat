@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl hypofluorite  (CH3FO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methylHypofluorite;
+formula     CH3FO;
+reviewStatus interim;
+InChIKey    XMSZANIMCDLNKA-UHFFFAOYSA-N;
+MW          50.032;      // g/mol [origin=calculated method=formula-sum]
+Tc          366.24;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.732;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2755;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          238.06;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      21811.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.330299  930.28985  -22.9417);
+    Trange        (200.0  258.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1995.3662 -5.0644485 0.0044338494);
+    Trange        (200.0  238.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.1558009  0.00134038  0);
+    Trange        (200.0  238.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.352095;
+        B     762.06567;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  238.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -0.904807;
+        D     -0.00383625;
+        E     0;
+        Tmin  200.0;
+        Tmax  238.1;
+    }
+}

@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(1,1-dimethylethyl)urea  (C5H12N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n11DimethylethylUrea;
+formula     C5H12N2O;
+reviewStatus interim;
+InChIKey    JLEHSYHLHLHPAL-UHFFFAOYSA-N;
+MW          116.164;      // g/mol [origin=calculated method=formula-sum]
+Tc          848.59;      // K   [origin=predictive method=Tb/0.65]
+Pc          110.803;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5944;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          551.58;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66878.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          449.77;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.0757276  2238.7346  -110.017);
+    Trange        (449.8  571.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1389.7581 -1.1852417 0.00037157995);
+    Trange        (449.8  551.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9157515  0.00190426  0);
+    Trange        (449.8  551.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.374142;
+        B     3828.3154;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  449.8;
+        Tmax  551.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.048504208;
+    B     0;
+    Tc    848.59;
+    n     0.746379;
+    Tmin  449.8;
+    Tmax  551.6;
+}

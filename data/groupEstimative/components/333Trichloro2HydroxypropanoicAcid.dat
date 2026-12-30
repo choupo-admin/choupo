@@ -1,31 +1,48 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3,3,3-trichloro-2-hydroxypropanoic acid  (C3H3Cl3O3, CAS 599-01-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: β,β,β-Trichlorolactic acid  (C3H3Cl3O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        333Trichloro2HydroxypropanoicAcid;
 formula     C3H3Cl3O3;
+reviewStatus interim;
 CAS         599-01-9;
 InChIKey    PBXLMODGBAXKQR-UHFFFAOYSA-N;
 MW          193.404;      // g/mol [origin=calculated method=formula-sum]
-Tc          828.96;      // K   [origin=predictive method=joback]
-Pc          50.371;      // bar [origin=predictive method=joback]
-omega       1.1213;      // -   [origin=predictive method=lee-kesler]
-Tb          614.55;      // K   [origin=predictive method=joback]
-HvapTb      67586.0;      // J/mol [origin=predictive method=joback]
+Tc          802.75;      // K   [origin=predictive method=Tb/0.65]
+Pc          85.844;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5130;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          521.79;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58871.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9186194  2137.0465  -86.8035);
+    Trange        (200.0  541.8);
+}
+surfaceTension   // network, screening only
+{
+    A     0.058025024;
+    B     0;
+    Tc    802.75;
+    n     0.711861;
+    Tmin  200.0;
+    Tmax  521.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (22.57 0.5257 -0.0004786 1.607e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (86.40145 0.23950957 -0.00012473227 1.3683124e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -637572.0;      // J/mol ideal gas [network, indicative only]
+    s_298     457.234;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 88439.0; }
 }
 groups
 {
@@ -33,9 +50,3 @@ groups
     joback ( { group CH; count 1; } { group C; count 1; } { group Cl; count 3; } { group OH; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3,3,3-tris(chloranyl)-2-oxidanyl-propanoic acid" "3,3,3-trichlorolactic acid" "propanoic acid,3,3,3-trichloro-2-hydroxy-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -669000.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     428.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-541740.0
-}

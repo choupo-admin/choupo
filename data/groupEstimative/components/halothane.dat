@@ -1,31 +1,87 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: halothane  (C2HBrClF3, CAS 151-67-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-bromo-1-chloro-2,2,2-trifluoroethane  (C2HBrClF3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        halothane;
 formula     C2HBrClF3;
+reviewStatus interim;
 CAS         151-67-7;
 InChIKey    BCQZXOMGPXTTIC-UHFFFAOYSA-N;
 MW          197.378;      // g/mol [origin=calculated method=formula-sum]
-Tc          523.83;      // K   [origin=predictive method=joback]
-Pc          45.286;      // bar [origin=predictive method=joback]
-omega       0.3297;      // -   [origin=predictive method=lee-kesler]
-Tb          343.09;      // K   [origin=predictive method=joback]
-HvapTb      26731.0;      // J/mol [origin=predictive method=joback]
+Tc          497.14;      // K   [origin=predictive method=Tb/0.65]
+Pc          37.927;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2392;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          323.14;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      29234.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          154.70;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1272194  1161.602  -41.3039);
+    Trange        (200.0  343.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (3216.5025 -5.6054802 0.0035347679);
+    Trange        (200.0  323.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.6842576  0.00133719  0);
+    Trange        (200.0  323.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.784773;
+        B     1019.2859;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  323.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.7118928;
+        D     -0.00305711;
+        E     0;
+        Tmin  200.0;
+        Tmax  323.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.22351321;
+    B     0;
+    Tc    497.14;
+    n     2.78277;
+    Tmin  200.0;
+    Tmax  323.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (14.27 0.4059 -0.000401 1.439e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (21.143332 0.39253921 -0.00043539627 1.7567316e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -715514.0;      // J/mol ideal gas [network, indicative only]
+    s_298     370.059;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 29605.0; }
 }
 groups
 {
@@ -33,9 +89,3 @@ groups
     joback ( { group CH; count 1; } { group C; count 1; } { group F; count 3; } { group Cl; count 1; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-bromanyl-2-chloranyl-1,1,1-tris(fluoranyl)ethane" "fluothane" "narcotan" "narcotane" "phthorothanum" "ftorotan" "rhodialothan" "halotan" "bromochlorotrifluoroethane" "2-bromo-2-chloro-1,1,1-trifluoroethane" "fluorotane" "anestan" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -676380.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     365.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-615680.0
-}

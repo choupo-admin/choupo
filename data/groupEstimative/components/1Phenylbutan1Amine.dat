@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-phenylbutan-1-amine  (C10H15N, CAS 2941-19-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: benzene, (1-aminobutyl)-  (C10H15N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Phenylbutan1Amine;
 formula     C10H15N;
+reviewStatus interim;
 CAS         2941-19-7;
 InChIKey    XHOXKVFLASIOJD-UHFFFAOYSA-N;
 MW          149.237;      // g/mol [origin=calculated method=formula-sum]
-Tc          747.92;      // K   [origin=predictive method=joback]
-Pc          31.491;      // bar [origin=predictive method=joback]
-omega       0.5296;      // -   [origin=predictive method=lee-kesler]
-Tb          527.17;      // K   [origin=predictive method=joback]
-HvapTb      50383.0;      // J/mol [origin=predictive method=joback]
+Tc          759.99;      // K   [origin=predictive method=Tb/0.65]
+Pc          56.121;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3720;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          494.00;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49738.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5415823  1932.5288  -67.9402);
+    Trange        (200.0  514.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1263.0164 -1.2130506 0.00045071847);
+    Trange        (200.0  494.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.220063  0.00153947  0);
+    Trange        (200.0  494.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.840189;
+        B     2094.5229;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  494.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7250796;
+        D     -0.00078107;
+        E     0;
+        Tmin  200.0;
+        Tmax  494.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.05691114;
+    B     0;
+    Tc    759.99;
+    n     1.07125;
+    Tmin  200.0;
+    Tmax  494.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-35.298 0.94272 -0.000598 1.438e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-47.764157 0.99510669 -0.00068441054 1.92038e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   41399.0;      // J/mol ideal gas [network, indicative only]
+    s_298     469.054;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 65887.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-phenyl-butylamine" "1-phenyl-1-butanamine" "(1-phenylbutyl)amine" "benzenemethanamine, a-propyl-" "benzylamine,a-propyl- (7ci); (?a'a a'a currency)-1-phenylbutylamine;1-phenylbutylamine; a-(n-propyl)benzylamine; a-phenylbutylamine; a-propylbenzylamine" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   15310.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     481.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=209740.0
-}

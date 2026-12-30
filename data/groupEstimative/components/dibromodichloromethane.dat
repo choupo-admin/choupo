@@ -1,31 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: dibromodichloromethane  (CBr2Cl2, CAS 594-18-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: dibromodichloromethane  (CBr2Cl2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        dibromodichloromethane;
 formula     CBr2Cl2;
+reviewStatus interim;
 CAS         594-18-3;
 InChIKey    IHUREIPXVFKEDT-UHFFFAOYSA-N;
 MW          242.719;      // g/mol [origin=calculated method=formula-sum]
-Tc          673.19;      // K   [origin=predictive method=joback]
-Pc          65.991;      // bar [origin=predictive method=joback]
-omega       0.3235;      // -   [origin=predictive method=lee-kesler]
-Tb          426.43;      // K   [origin=predictive method=joback]
-HvapTb      38164.0;      // J/mol [origin=predictive method=joback]
+Tc          619.23;      // K   [origin=predictive method=Tb/0.65]
+Pc          35.934;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2220;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          402.50;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35690.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          302.77;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0993333  1456.27  -46.7599);
+    Trange        (302.8  422.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (2899.0972 -1.8884594 0.00050916641);
+    Trange        (302.8  402.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.6502021  0.00088615  0);
+    Trange        (302.8  402.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.117066;
+        B     1122.7596;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  302.8;
+        Tmax  402.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.0758409;
+    B     0;
+    Tc    619.23;
+    n     1.19251;
+    Tmin  302.8;
+    Tmax  402.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (19.67 0.3146 -0.000386 1.588e-07);
-    Trange        (200 1000);
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (83.829539 0.049752375 -0.00015561605 8.4518208e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -51540.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     325.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-34840.0
 }
 groups
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group C; count 1; } { group Cl; count 2; } { group Br; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "bis(bromanyl)-bis(chloranyl)methane" "methane, dibromodichloro-" "dibromo(dichloro)methane" "methane, dibromodichloro- (8ci)" "methane, dibromodichloro- (8ci)(9ci)" "methane,dibromodichloro- (6ci,8ci,9ci)" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -51540.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     325.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-34840.0
-}

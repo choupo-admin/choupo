@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Butacarb  (C16H25NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        butacarb;
+formula     C16H25NO2;
+reviewStatus interim;
+InChIKey    SLZWBCGZQRRUNG-UHFFFAOYSA-N;
+MW          263.381;      // g/mol [origin=calculated method=formula-sum]
+Tc          996.69;      // K   [origin=predictive method=Tb/0.65]
+Pc          25.093;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0945;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          647.85;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52684.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.5740168  1941.9196  -103.631);
+    Trange        (200.0  667.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1312.9613 -1.0194293 0.00030668813);
+    Trange        (200.0  647.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.0158884  0.0007858  0);
+    Trange        (200.0  647.8);
+}
+surfaceTension   // network, screening only
+{
+    A     0.054909107;
+    B     0;
+    Tc    996.69;
+    n     1.43281;
+    Tmin  200.0;
+    Tmax  647.8;
+}

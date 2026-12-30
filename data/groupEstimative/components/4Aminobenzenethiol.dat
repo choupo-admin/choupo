@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Aminobenzenethiol  (C6H7NS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Aminobenzenethiol;
+formula     C6H7NS;
+reviewStatus interim;
+InChIKey    WCDSVWRUXWCYFN-UHFFFAOYSA-N;
+MW          125.189;      // g/mol [origin=calculated method=formula-sum]
+Tc          829.78;      // K   [origin=predictive method=Tb/0.65]
+Pc          57.908;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3820;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          539.36;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54862.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5593741  2104.9844  -77.0945);
+    Trange        (320.0  559.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1572.2503 -1.4677354 0.00051039227);
+    Trange        (320.0  539.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9049345  0.00165904  0);
+    Trange        (320.0  539.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.732025;
+        B     2387.2432;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  539.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.708798;
+        D     -0.0002398;
+        E     0;
+        Tmin  320.0;
+        Tmax  539.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.064490433;
+    B     0;
+    Tc    829.78;
+    n     0.700707;
+    Tmin  320.0;
+    Tmax  539.4;
+}

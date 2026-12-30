@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-phenylbenzimidazole  (C13H10N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Phenylbenzimidazole;
+formula     C13H10N2;
+reviewStatus interim;
+InChIKey    DWYHDSLIWMUSOO-UHFFFAOYSA-N;
+MW          194.237;      // g/mol [origin=calculated method=formula-sum]
+Tc          1045.93;      // K   [origin=predictive method=Tb/0.65]
+Pc          39.525;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2470;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          679.85;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63698.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          566.15;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0217744  2240.5392  -121.959);
+    Trange        (566.1  699.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.875994;
+        B     3053.5117;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  566.1;
+        Tmax  679.9;
+    }
+}

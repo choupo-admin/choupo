@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-propynylphosphine  (C3H5P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Propynylphosphine;
+formula     C3H5P;
+reviewStatus interim;
+InChIKey    MWHVZVFUKFSZMB-UHFFFAOYSA-N;
+MW          72.047;      // g/mol [origin=calculated method=formula-sum]
+Tc          527.70;      // K   [origin=predictive method=Tb/0.65]
+Pc          42.712;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2805;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          343.01;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      31968.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2797866  1287.091  -41.8656);
+    Trange        (200.0  363.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1246.7886 -1.7864289 0.00095984315);
+    Trange        (200.0  343.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.517998  0.00187862  0);
+    Trange        (200.0  343.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.375559;
+        B     1068.3024;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  343.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.096409677;
+    B     0;
+    Tc    527.70;
+    n     1.58757;
+    Tmin  200.0;
+    Tmax  343.0;
+}

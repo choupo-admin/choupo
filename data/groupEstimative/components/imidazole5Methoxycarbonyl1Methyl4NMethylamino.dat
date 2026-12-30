@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: imidazole, 5-methoxycarbonyl-1-methyl-4-N-methylamino-  (C7H11N3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        imidazole5Methoxycarbonyl1Methyl4NMethylamino;
+formula     C7H11N3O2;
+reviewStatus interim;
+InChIKey    KDSVFHHWZXLIOM-UHFFFAOYSA-N;
+MW          169.184;      // g/mol [origin=calculated method=formula-sum]
+Tc          1072.37;      // K   [origin=predictive method=Tb/0.65]
+Pc          17.642;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.0224;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          697.04;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49688.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.2615198  1984.399  -87.5435);
+    Trange        (200.0  717.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1571.0966 -1.5404238 0.00054902854);
+    Trange        (200.0  697.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2569804  0.00157746  0);
+    Trange        (200.0  697.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.527077;
+        B     3562.6582;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  697.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4662654;
+        D     -0.00089873;
+        E     0;
+        Tmin  200.0;
+        Tmax  697.0;
+    }
+}

@@ -1,25 +1,39 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,6-dihydroxybenzoic acid  (C7H6O4, CAS 303-07-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,6-dihydroxybenzoic acid  (C7H6O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        26DihydroxybenzoicAcid;
 formula     C7H6O4;
+reviewStatus interim;
 CAS         303-07-1;
 InChIKey    AKEUNCKRJATALU-UHFFFAOYSA-N;
 MW          154.121;      // g/mol [origin=calculated method=formula-sum]
-Tc          944.50;      // K   [origin=predictive method=joback]
-Pc          72.802;      // bar [origin=predictive method=joback]
-omega       1.2293;      // -   [origin=predictive method=lee-kesler]
-Tb          693.19;      // K   [origin=predictive method=joback]
-HvapTb      76644.0;      // J/mol [origin=predictive method=joback]
+Tc          920.74;      // K   [origin=predictive method=Tb/0.65]
+Pc          98.021;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5482;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          598.48;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71621.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          443.70;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.8477013  2244.682  -134.896);
+    Trange        (443.7  618.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1774.8292 -1.5668721 0.00049972201);
+    Trange        (443.7  598.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0673031  0.00162518  0);
+    Trange        (443.7  598.5);
 }
 idealGasHeatCapacity
 {
@@ -27,15 +41,15 @@ idealGasHeatCapacity
     coefficients  (-50.62 0.9499 -0.00097352 3.918e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group ACH; count 3; } { group AC; count 1; } { group ACOH; count 2; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "2,6-bis(oxidanyl)benzoic acid" "gamma-resorcylic acid" "2-carboxyresorcinol" "2,6-resorcylic acid" "6-hydroxysalicylic acid" "benzoic acid, 2,6-dihydroxy-" ".gamma.-resorcylic acid" "gamma-resorcylsaeure" "a-resorcylic acid" "2,6-dihydroxybenzoesaeure" "2,6-dihydroxylbenzoicacid" "benzoic acid,6-dihydroxy-" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -656170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     428.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-532680.0
 }
+groups
+{
+    unifac ( { group ACH; count 3; } { group AC; count 1; } { group ACOH; count 2; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,6-bis(oxidanyl)benzoic acid" "gamma-resorcylic acid" "2-carboxyresorcinol" "2,6-resorcylic acid" "6-hydroxysalicylic acid" "benzoic acid, 2,6-dihydroxy-" ".gamma.-resorcylic acid" "gamma-resorcylsaeure" "a-resorcylic acid" "2,6-dihydroxybenzoesaeure" "2,6-dihydroxylbenzoicacid" "benzoic acid,6-dihydroxy-" );

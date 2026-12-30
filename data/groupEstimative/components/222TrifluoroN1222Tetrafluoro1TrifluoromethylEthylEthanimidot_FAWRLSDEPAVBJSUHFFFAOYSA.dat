@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2,2-trifluoro-N -[1,2,2,2-tetrafluoro-1-(trifluoromethyl)ethyl]ethanimidothioic acid, methyl ester  (C6H3F10NS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        222TrifluoroN1222Tetrafluoro1TrifluoromethylEthylEthanimidot_FAWRLSDEPAVBJSUHFFFAOYSA;
+formula     C6H3F10NS;
+reviewStatus interim;
+InChIKey    FAWRLSDEPAVBJS-UHFFFAOYSA-N;
+MW          311.137;      // g/mol [origin=calculated method=formula-sum]
+Tc          589.10;      // K   [origin=predictive method=Tb/0.65]
+Pc          35.110;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2076;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          382.91;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      34587.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9143117  1239.8871  -65.694);
+    Trange        (200.0  402.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (2579.5885 -4.0298422 0.0022770133);
+    Trange        (200.0  382.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3751951  0.00145885  0);
+    Trange        (200.0  382.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.307789;
+        B     1230.4334;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  382.9;
+    }
+}

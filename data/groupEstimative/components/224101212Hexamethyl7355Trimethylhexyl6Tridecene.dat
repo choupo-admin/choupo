@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2,4,10,12,12-hexamethyl-7-(3,5,5-trimethylhexyl)-6-tridecene  (C28H56)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        224101212Hexamethyl7355Trimethylhexyl6Tridecene;
+formula     C28H56;
+reviewStatus interim;
+InChIKey    NWNPVUYOZGIYLE-UHFFFAOYSA-N;
+MW          392.756;      // g/mol [origin=calculated method=formula-sum]
+Tc          993.68;      // K   [origin=predictive method=Tb/0.65]
+Pc          49.056;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3153;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          645.89;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65260.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1449208  2096.7769  -139.327);
+    Trange        (200.0  665.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1034.2822 -0.72522498 0.0002010783);
+    Trange        (200.0  645.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.4230599  0.00087587  0);
+    Trange        (200.0  645.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.785921;
+        B     3305.4292;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  645.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.044226107;
+    B     0;
+    Tc    993.68;
+    n     1.50839;
+    Tmin  200.0;
+    Tmax  645.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-124.97336 3.1176882 -0.0019324531 4.8151963e-07);
+    Trange        (298.15  1000);
+}

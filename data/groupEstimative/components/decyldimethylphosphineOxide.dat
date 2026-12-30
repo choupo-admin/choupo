@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: decyldimethylphosphine oxide  (C12H27OP)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        decyldimethylphosphineOxide;
+formula     C12H27OP;
+reviewStatus interim;
+InChIKey    GSVLCKASFMVUSW-UHFFFAOYSA-N;
+MW          218.321;      // g/mol [origin=calculated method=formula-sum]
+Tc          919.33;      // K   [origin=predictive method=Tb/0.65]
+Pc          73.895;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4572;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          597.56;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66112.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6474594  2227.9027  -117.593);
+    Trange        (200.0  617.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1154.9603 -1.0059387 0.00033587246);
+    Trange        (200.0  597.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6946776  0.00155058  0);
+    Trange        (200.0  597.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.450777;
+        B     3117.6716;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  597.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4715222;
+        D     -0.00121689;
+        E     0;
+        Tmin  200.0;
+        Tmax  597.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.055659476;
+    B     0;
+    Tc    919.33;
+    n     1.54758;
+    Tmin  200.0;
+    Tmax  597.6;
+}

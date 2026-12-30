@@ -1,25 +1,60 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: ethyl nicotinate  (C8H9NO2, CAS 614-18-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: pyridine, 3-ethoxycarbonyl-  (C8H9NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        ethylNicotinate;
 formula     C8H9NO2;
+reviewStatus interim;
 CAS         614-18-6;
 InChIKey    XBLVHTDFJBKJLG-UHFFFAOYSA-N;
 MW          151.165;      // g/mol [origin=calculated method=formula-sum]
-Tc          747.59;      // K   [origin=predictive method=joback]
-Pc          36.776;      // bar [origin=predictive method=joback]
-omega       0.5382;      // -   [origin=predictive method=lee-kesler]
-Tb          521.24;      // K   [origin=predictive method=joback]
-HvapTb      49295.0;      // J/mol [origin=predictive method=joback]
+Tc          798.82;      // K   [origin=predictive method=Tb/0.65]
+Pc          50.668;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3371;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          519.23;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50930.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4285107  1982.377  -71.0125);
+    Trange        (290.0  539.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1479.7186 -1.3209886 0.00044920961);
+    Trange        (290.0  519.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0630849  0.00145434  0);
+    Trange        (290.0  519.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.220219;
+        B     1962.5791;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  519.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.062795907;
+    B     0;
+    Tc    798.82;
+    n     1.11459;
+    Tmin  290.0;
+    Tmax  519.2;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +62,15 @@ idealGasHeatCapacity
     coefficients  (-2.819 0.66388 -0.00035726 5.42e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group C5H4N; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 1; } { group COO; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "ethyl pyridine-3-carboxylate" "nicotinic acid ethyl ester" "3-pyridinecarboxylic acid, ethyl ester" "nicotinic acid, ethyl ester" "ethyl nicotinoate" "ethyl 3-pyridinecarboxylate" "3-picolinic acid ethyl ester" "ethylnicotinate" "ignicut" "ignocut" "mucotherm" "nicaethan" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -256410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     425.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-104430.0
 }
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group C5H4N; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 1; } { group COO; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethyl pyridine-3-carboxylate" "nicotinic acid ethyl ester" "3-pyridinecarboxylic acid, ethyl ester" "nicotinic acid, ethyl ester" "ethyl nicotinoate" "ethyl 3-pyridinecarboxylate" "3-picolinic acid ethyl ester" "ethylnicotinate" "ignicut" "ignocut" "mucotherm" "nicaethan" );

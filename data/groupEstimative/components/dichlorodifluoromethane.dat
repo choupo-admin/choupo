@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dichlorodifluoromethane  (CCl2F2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dichlorodifluoromethane;
+formula     CCl2F2;
+reviewStatus interim;
+InChIKey    PXBRQCKWGAHEHS-UHFFFAOYSA-N;
+MW          120.907;      // g/mol [origin=calculated method=formula-sum]
+Tc          384.90;      // K   [origin=measured]
+Pc          41.117;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1895;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          244.55;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      21435.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1511586  917.85011  -23.1337);
+    Trange        (200.0  264.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.4505508  0.000503086  1.9621e-06);
+    Trange        (200.0  244.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.47298;
+        B     662.28528;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  244.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.32532128;
+    B     0;
+    Tc    384.90;
+    n     2.66099;
+    Tmin  200.0;
+    Tmax  244.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (31.411383 0.20962486 -0.00028090066 1.2523535e-07);
+    Trange        (298.15  1000);
+}

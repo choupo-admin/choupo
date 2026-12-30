@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Quinolinecarbaldehyde oxime, 8-hydroxy-  (C10H8N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2QuinolinecarbaldehydeOxime8Hydroxy;
+formula     C10H8N2O2;
+reviewStatus interim;
+InChIKey    QTVCYMRHAGWXMB-UHFFFAOYSA-N;
+MW          188.186;      // g/mol [origin=calculated method=formula-sum]
+Tc          1030.52;      // K   [origin=predictive method=Tb/0.65]
+Pc          59.151;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3790;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          669.84;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70869.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3512667  2288.8791  -143.121);
+    Trange        (200.0  689.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1743.6403 -1.8087657 0.00067806693);
+    Trange        (200.0  669.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4980836  0.00123545  0);
+    Trange        (200.0  669.8);
+}

@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-Acetyl-L-valine  (C7H13NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nAcetylLValine;
+formula     C7H13NO3;
+reviewStatus interim;
+InChIKey    IHYJTAOFMMMOPX-LURJTMIESA-N;
+MW          159.185;      // g/mol [origin=calculated method=formula-sum]
+Tc          896.01;      // K   [origin=predictive method=Tb/0.65]
+Pc          76.313;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4680;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          582.41;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64951.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6788741  2183.4011  -115.185);
+    Trange        (440.0  602.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1492.0863 -1.2661227 0.00039347528);
+    Trange        (440.0  582.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.22649  0.00153079  0);
+    Trange        (440.0  582.4);
+}
+surfaceTension   // network, screening only
+{
+    A     0.046661165;
+    B     0;
+    Tc    896.01;
+    n     0.819381;
+    Tmin  440.0;
+    Tmax  582.4;
+}

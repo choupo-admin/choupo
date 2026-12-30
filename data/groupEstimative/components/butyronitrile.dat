@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: butyronitrile  (C4H7N, CAS 109-74-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: butanenitrile  (C4H7N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        butyronitrile;
 formula     C4H7N;
+reviewStatus interim;
 CAS         109-74-0;
 InChIKey    KVNRLNFWIYMESJ-UHFFFAOYSA-N;
 MW          69.107;      // g/mol [origin=calculated method=formula-sum]
-Tc          585.43;      // K   [origin=predictive method=joback]
-Pc          37.777;      // bar [origin=predictive method=joback]
-omega       0.3689;      // -   [origin=predictive method=lee-kesler]
-Tb          393.20;      // K   [origin=predictive method=joback]
-HvapTb      34976.0;      // J/mol [origin=predictive method=joback]
+Tc          582.20;      // K   [origin=measured]
+Pc          36.040;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3490;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          390.75;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      36911.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.333501  1483.2802  -48.0157);
+    Trange        (200.0  410.8);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1140.5389 -1.3754131 0.00063348544);
+    Trange        (200.0  390.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.5244805  0.00155646  0);
+    Trange        (200.0  390.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -10.996371;
+        B     1044.4155;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  390.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.2566604;
+        D     -0.00207083;
+        E     0;
+        Tmin  200.0;
+        Tmax  390.8;
+    }
+}
+surfaceTension   // measured-fit
+{
+    A     0.063748194;
+    B     0;
+    Tc    582.20;
+    n     1.17387;
+    Tmin  200.0;
+    Tmax  390.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (16.252 0.31862 -0.0001628 3.01e-08);
-    Trange        (200 1000);
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (-21.182369 0.48790104 -0.00033441261 9.3261215e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    dHf_298   33600.0;      // J/mol ideal gas [measured]
+    s_298     325.430;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 39250.0; }
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "butanenitrile" "propyl cyanide" "1-cyanopropane" "n-butyronitrile" "n-propyl cyanide" "butyrylonitrile" "butyric acid nitrile" "butane nitrile" "n-butanenitrile" "propylkyanid" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   38990.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     317.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=115980.0
-}

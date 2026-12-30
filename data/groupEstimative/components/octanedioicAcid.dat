@@ -1,31 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: octanedioic acid  (C8H14O4, CAS 505-48-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,8-octanedioic acid  (C8H14O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        octanedioicAcid;
 formula     C8H14O4;
+reviewStatus interim;
 CAS         505-48-6;
 InChIKey    TYFQFVWCELRYAO-UHFFFAOYSA-N;
 MW          174.196;      // g/mol [origin=calculated method=formula-sum]
-Tc          872.25;      // K   [origin=predictive method=joback]
-Pc          30.592;      // bar [origin=predictive method=joback]
-omega       1.2170;      // -   [origin=predictive method=lee-kesler]
-Tb          673.66;      // K   [origin=predictive method=joback]
-HvapTb      67730.0;      // J/mol [origin=predictive method=joback]
+Tc          843.00;      // K   [origin=measured]
+Pc          62.198;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       1.0085;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          608.35;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      82109.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          414.44;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.2270276  2352.4685  -157.799);
+    Trange        (414.4  628.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1527.0317 -1.3975923 0.00046010492);
+    Trange        (414.4  608.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2900252  0.00167048  0);
+    Trange        (414.4  608.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.14081;
+        B     3558.7358;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  414.4;
+        Tmax  608.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.050454355;
+    B     0;
+    Tc    843.00;
+    n     0.806649;
+    Tmin  414.4;
+    Tmax  608.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (4.816 0.8654 -0.0005566 1.4e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (8.1630231 0.80682556 -0.0004594762 9.2189409e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -908990.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     573.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-671340.0
 }
 groups
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group CH2; count 6; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "suberic acid" "cork acid" "1,8-octanedioic acid" "1,6-hexanedicarboxylic acid" "hexamethylenedicarboxylic acid" "octanedioc acid" "suberate" "1,6-dicarboxyhexane" "carboxylic acids, di-, c4-11" "octane-1,8-dioic acid" "korksaeure" "oktandisaeure" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -908990.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     573.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-671340.0
-}

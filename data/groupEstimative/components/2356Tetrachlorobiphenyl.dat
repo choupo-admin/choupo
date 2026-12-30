@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3’,5’,6-tetrachlorobiphenyl  (C12H6Cl4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2356Tetrachlorobiphenyl;
+formula     C12H6Cl4;
+reviewStatus interim;
+InChIKey    HDULUCZRGGWTMZ-UHFFFAOYSA-N;
+MW          291.980;      // g/mol [origin=calculated method=formula-sum]
+Tc          1002.90;      // K   [origin=predictive method=Tb/0.65]
+Pc          30.478;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1619;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          651.89;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55982.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8159297  2109.8115  -98.1617);
+    Trange        (200.0  671.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.019135;
+        B     2181.2668;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  651.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.1424054;
+        D     -0.00034013;
+        E     0;
+        Tmin  200.0;
+        Tmax  651.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.070996383;
+    B     0;
+    Tc    1002.90;
+    n     1.61749;
+    Tmin  200.0;
+    Tmax  651.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-32.729365 1.178128 -0.0010323858 3.6209457e-07);
+    Trange        (298.15  1000);
+}

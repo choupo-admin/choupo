@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6H -benzo[c d]pyren-6-one  (C19H10O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        6HBenzoCDPyren6One;
+formula     C19H10O;
+reviewStatus interim;
+InChIKey    CLIKSBRDCNSYNO-UHFFFAOYSA-N;
+MW          254.288;      // g/mol [origin=calculated method=formula-sum]
+Tm          524.20;      // K   [origin=measured]

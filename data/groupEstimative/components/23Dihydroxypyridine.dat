@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3-dihydroxypyridine  (C5H5NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        23Dihydroxypyridine;
+formula     C5H5NO2;
+reviewStatus interim;
+InChIKey    GGOZGYRTNQBSSA-UHFFFAOYSA-N;
+MW          111.100;      // g/mol [origin=calculated method=formula-sum]
+Tc          887.22;      // K   [origin=predictive method=Tb/0.65]
+Pc          81.644;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4930;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          576.69;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64894.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.79858  2253.8314  -106.447);
+    Trange        (430.0  596.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7244454  0.00192775  0);
+    Trange        (430.0  576.7);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -229193.0;      // J/mol ideal gas [network, indicative only]
+    s_298     342.457;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 65831.0; }
+}

@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,4-Furandicarboxylic acid  (C6H4O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        34FurandicarboxylicAcid;
+formula     C6H4O5;
+reviewStatus interim;
+InChIKey    SYLAFCZSYRXBJF-UHFFFAOYSA-N;
+MW          156.093;      // g/mol [origin=calculated method=formula-sum]
+Tc          950.44;      // K   [origin=predictive method=Tb/0.65]
+Pc          85.204;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5017;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          617.79;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71460.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7187832  2271.263  -135.88);
+    Trange        (200.0  637.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1953.5561 -1.8932181 0.00068357866);
+    Trange        (200.0  617.8);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (30.873246 0.51258692 -0.00033641931 7.6383157e-08);
+    Trange        (298.15  1000);
+}

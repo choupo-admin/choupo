@@ -1,25 +1,60 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,3'-bipyridine  (C10H8N2, CAS 581-50-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: pyridine, 2-(3-pyridyl)-  (C10H8N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        23Bipyridine;
 formula     C10H8N2;
+reviewStatus interim;
 CAS         581-50-0;
 InChIKey    VEKIYFGCEAJDDT-UHFFFAOYSA-N;
 MW          156.188;      // g/mol [origin=calculated method=formula-sum]
-Tc          867.76;      // K   [origin=predictive method=joback]
-Pc          43.626;      // bar [origin=predictive method=joback]
-omega       0.4724;      // -   [origin=predictive method=lee-kesler]
-Tb          589.16;      // K   [origin=predictive method=joback]
-HvapTb      54826.0;      // J/mol [origin=predictive method=joback]
+Tc          862.95;      // K   [origin=predictive method=Tb/0.65]
+Pc          46.398;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3069;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          560.92;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53811.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.325133  2088.4526  -77.4155);
+    Trange        (200.0  580.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1519.8878 -1.4040078 0.00049609724);
+    Trange        (200.0  560.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0889681  0.00138135  0);
+    Trange        (200.0  560.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.200192;
+        B     2057.6064;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  560.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.070488741;
+    B     0;
+    Tc    862.95;
+    n     1.12132;
+    Tmin  200.0;
+    Tmax  560.9;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +62,15 @@ idealGasHeatCapacity
     coefficients  (-53.89 0.86352 -0.00060112 1.624e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group C5H4N; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group dCH_ring; count 8; } { group dC_ring; count 2; } { group Nd_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "2-pyridin-3-ylpyridine" "2,3'-bipyridyl" "2,3'-dipyridyl" "isonicoteine" "2,3'-dipyridine" "alpha,beta-dipyridyl" "alpha,beta'-bipyridine" "2,3'-bipyridinyl" "[2,3']bipyridinyl" "poly(2,5 pyridine)" "[2,3'']bipyridinyl" "2-(pyridin-3-yl)pyridine" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   288910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     358.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=412240.0
 }
+groups
+{
+    unifac ( { group C5H4N; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group dCH_ring; count 8; } { group dC_ring; count 2; } { group Nd_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-pyridin-3-ylpyridine" "2,3'-bipyridyl" "2,3'-dipyridyl" "isonicoteine" "2,3'-dipyridine" "alpha,beta-dipyridyl" "alpha,beta'-bipyridine" "2,3'-bipyridinyl" "[2,3']bipyridinyl" "poly(2,5 pyridine)" "[2,3'']bipyridinyl" "2-(pyridin-3-yl)pyridine" );

@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acridine, 9-amino-1,2,3,4-tetrahydro-  (C13H14N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        acridine9Amino1234Tetrahydro;
+formula     C13H14N2;
+reviewStatus interim;
+InChIKey    YLJREFDVOIBQDA-UHFFFAOYSA-N;
+MW          198.269;      // g/mol [origin=calculated method=formula-sum]
+Tc          1069.97;      // K   [origin=predictive method=Tb/0.65]
+Pc          33.635;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1928;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          695.48;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62104.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.862708  2218.1633  -120.38);
+    Trange        (200.0  715.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.521042  0.00113352  0);
+    Trange        (200.0  695.5);
+}

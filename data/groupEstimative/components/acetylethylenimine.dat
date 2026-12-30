@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: acetylethylenimine  (C4H7NO, CAS 460-07-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-acetylaziridine  (C4H7NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        acetylethylenimine;
 formula     C4H7NO;
+reviewStatus interim;
 CAS         460-07-1;
 InChIKey    OTIXUSNHAKOJBX-UHFFFAOYSA-N;
 MW          85.106;      // g/mol [origin=calculated method=formula-sum]
-Tc          550.74;      // K   [origin=predictive method=joback]
-Pc          50.802;      // bar [origin=predictive method=joback]
-omega       0.4131;      // -   [origin=predictive method=lee-kesler]
-Tb          364.57;      // K   [origin=predictive method=joback]
-HvapTb      33337.0;      // J/mol [origin=predictive method=joback]
+Tc          686.45;      // K   [origin=predictive method=Tb/0.65]
+Pc          37.756;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2360;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          446.19;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      40563.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0817961  1561.1396  -63.1914);
+    Trange        (200.0  466.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1265.2283 -0.96244439 0.00029954357);
+    Trange        (200.0  446.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.6679033  0.00158925  0);
+    Trange        (200.0  446.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.058109;
+        B     1390.9918;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  446.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.2615326;
+        D     -0.00134392;
+        E     0;
+        Tmin  200.0;
+        Tmax  446.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.060751816;
+    B     0;
+    Tc    686.45;
+    n     0.807786;
+    Tmin  200.0;
+    Tmax  446.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-55.14 0.66672 -0.0006097 2.2216e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-6.7577379 0.39133162 -0.00024913704 6.1043115e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -71640.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     286.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=45220.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2_ring; count 2; } { group CdO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-(aziridin-1-yl)ethanone" "1-acetylaziridine" "acetylethyleneimine" "aziridine, 1-acetyl-" "n-acetylethyleneimine" "ethanone, 1-(1-aziridinyl)-" "acetylethylenimide" "n-acetylaziridine" "n-acetylethylenimine" "1-(1-aziridinyl)ethanone" "n-acetylethylenimine, contains 30% benzene" "aziridine,1-acetyl- (6ci,7ci,8ci,9ci); 1-acetylaziridine; 1-acetylethylenimine;acetylethylenimide; acetylethylenimine; n-acetylaziridine; n-acetylethylenimine" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -71640.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     286.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=45220.0
-}

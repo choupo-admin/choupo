@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-Acetyl-L-alanine  (C5H9NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nAcetylLAlanine;
+formula     C5H9NO3;
+reviewStatus interim;
+InChIKey    KTHDTJVBEPMMGL-VKHMYHEASA-N;
+MW          131.131;      // g/mol [origin=calculated method=formula-sum]
+Tc          853.91;      // K   [origin=predictive method=Tb/0.65]
+Pc          78.872;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4815;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          555.04;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61934.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7646482  2156.6943  -101.853);
+    Trange        (400.0  575.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1566.1494 -1.357418 0.00043543791);
+    Trange        (400.0  555.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9224369  0.00183518  0);
+    Trange        (400.0  555.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.796065;
+        B     3383.4404;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  400.0;
+        Tmax  555.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.050205628;
+    B     0;
+    Tc    853.91;
+    n     0.688638;
+    Tmin  400.0;
+    Tmax  555.0;
+}

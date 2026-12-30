@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: methyl 2-hydroxyisobutyrate  (C5H10O3, CAS 2110-78-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Methyl 2-hydroxy-isobutyrate  (C5H10O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        methyl2Hydroxyisobutyrate;
 formula     C5H10O3;
+reviewStatus interim;
 CAS         2110-78-3;
 InChIKey    XYVQFUJDGOBPQI-UHFFFAOYSA-N;
 MW          118.132;      // g/mol [origin=calculated method=formula-sum]
-Tc          640.60;      // K   [origin=predictive method=joback]
-Pc          39.956;      // bar [origin=predictive method=joback]
-omega       0.7704;      // -   [origin=predictive method=lee-kesler]
-Tb          461.17;      // K   [origin=predictive method=joback]
-HvapTb      49514.0;      // J/mol [origin=predictive method=joback]
+Tc          618.50;      // K   [origin=predictive method=Tb/0.65]
+Pc          59.900;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3872;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          402.03;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      42123.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4483137  1449.8004  -75.685);
+    Trange        (200.0  422.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1411.6436 -1.4290072 0.00056984169);
+    Trange        (200.0  402.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8634044  0.00197785  0);
+    Trange        (200.0  402.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.96594;
+        B     2034.74;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  402.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5744058;
+        D     -0.00142656;
+        E     0;
+        Tmin  200.0;
+        Tmax  402.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.066624288;
+    B     0;
+    Tc    618.50;
+    n     1.2909;
+    Tmin  200.0;
+    Tmax  402.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (4.57 0.58386 -0.0003558 7.29e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (10.445696 0.54304933 -0.00029902482 5.6425837e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -632615.0;      // J/mol ideal gas [network, indicative only]
+    s_298     434.498;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 56455.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 3; } { group C; count 1; } { group OH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl 2-methyl-2-oxidanyl-propanoate" "methyl 2-methyllactate" "methyl 2-hydroxy-2-methylpropanoate" "methyl alpha-hydroxyisobutyrate" "methyl .alpha.-hydroxyisobutyrate" "propanoic acid, 2-hydroxy-2-methyl-, methyl ester" "methyl " "a-hydroxyisobutyrate" "methyl 2-hydroxy-2-methylpropionate" "2-hydroxyisobutyric acid methyl ester" "xyvqfujdgobpqi-uhfffaoysa-" "alpha-hydroxy-isobutyric acid, methyl ester" "lactic acid, 2-methyl-, methyl ester (8ci)" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -624790.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     414.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-453130.0
-}

@@ -1,31 +1,74 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,5-dimethoxyaniline  (C8H11NO2, CAS 102-56-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,5-dimethoxyaniline  (C8H11NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        25Dimethoxyaniline;
 formula     C8H11NO2;
+reviewStatus interim;
 CAS         102-56-7;
 InChIKey    NAZDVUBIEPVUKE-UHFFFAOYSA-N;
 MW          153.181;      // g/mol [origin=calculated method=formula-sum]
-Tc          757.31;      // K   [origin=predictive method=joback]
-Pc          36.202;      // bar [origin=predictive method=joback]
-omega       0.6232;      // -   [origin=predictive method=lee-kesler]
-Tb          536.65;      // K   [origin=predictive method=joback]
-HvapTb      52463.0;      // J/mol [origin=predictive method=joback]
+Tc          841.64;      // K   [origin=predictive method=Tb/0.65]
+Pc          62.797;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4095;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          547.07;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56791.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          353.38;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6467098  2173.0514  -78.8358);
+    Trange        (353.4  567.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1527.0346 -1.3519323 0.00044658135);
+    Trange        (353.4  547.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1978879  0.0015475  0);
+    Trange        (353.4  547.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.361091;
+        B     2700.7446;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  353.4;
+        Tmax  547.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.064579484;
+    B     0;
+    Tc    841.64;
+    n     0.83356;
+    Tmin  353.4;
+    Tmax  547.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (47.8 0.50144 -0.00012992 -3.89e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-18.137328 0.86830373 -0.00056890972 1.4442963e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -220419.0;      // J/mol ideal gas [network, indicative only]
+    s_298     474.258;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 78560.0; }
 }
 groups
 {
@@ -33,9 +76,3 @@ groups
     joback ( { group CH3; count 2; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group O; count 2; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "aminohydroquinone dimethyl ether" "2,5-dimethoxy aniline" "benzenamine, 2,5-dimethoxy-" "aniline, 2,5-dimethoxy-" "1-amino-2,5-dimethoxybenzene" "2,5-dimethoxybenzenamine" "2,5-dimethoxyphenylamine" "2,5 dimethoxy aniline" "dimethoxyaniline(2,5-)" "2-amino-1,4-dimethoxybenzene" "2-aminohydroquinone dimethyl ether" "l096" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -225510.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     423.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-33920.0
-}

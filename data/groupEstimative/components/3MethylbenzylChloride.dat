@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-methylbenzyl chloride  (C8H9Cl, CAS 620-19-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-(Chloromethyl)-3-methyl-benzene  (C8H9Cl)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3MethylbenzylChloride;
 formula     C8H9Cl;
+reviewStatus interim;
 CAS         620-19-9;
 InChIKey    LZBOHNCMCCSTJX-UHFFFAOYSA-N;
-MW          140.61;      // g/mol [origin=calculated method=formula-sum]
-Tc          670.00;      // K   [origin=predictive method=joback]
-Pc          34.319;      // bar [origin=predictive method=joback]
-omega       0.3496;      // -   [origin=predictive method=lee-kesler]
-Tb          451.73;      // K   [origin=predictive method=joback]
-HvapTb      40725.0;      // J/mol [origin=predictive method=joback]
+MW          140.610;      // g/mol [origin=calculated method=formula-sum]
+Tc          731.52;      // K   [origin=predictive method=Tb/0.65]
+Pc          50.960;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3410;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          475.49;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      46406.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4816771  1868.6252  -58.009);
+    Trange        (200.0  495.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1404.7905 -1.268348 0.00045083973);
+    Trange        (200.0  475.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9910656  0.00125291  0);
+    Trange        (200.0  475.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.196708;
+        B     1383.4348;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  475.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6937004;
+        D     -0.00116318;
+        E     0;
+        Tmin  200.0;
+        Tmax  475.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.0658068;
+    B     0;
+    Tc    731.52;
+    n     1.18392;
+    Tmin  200.0;
+    Tmax  475.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-11.099 0.63222 -0.00039596 9.36e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-35.838255 0.75853424 -0.00058202993 1.8597131e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -7531.5;      // J/mol ideal gas [network, indicative only]
+    s_298     396.092;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 51478.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-(chloromethyl)-3-methyl-benzene" "1-(chloromethyl)-3-methylbenzene" "m-xylyl chloride" "alpha-chloro-m-xylene" "m-methylbenzyl chloride" "m-xylene, .alpha.-chloro-" "m-(chloromethyl)toluene" "3-(chloromethyl)toluene" "benzene, 1-(chloromethyl)-3-methyl-" "m-xylyl-alpha-chloride" ".alpha.-chloro-m-xylene" "a-chloro-m-xylene" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   870.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     388.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=107330.0
-}

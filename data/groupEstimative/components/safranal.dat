@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: safranal  (C10H14O, CAS 116-26-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Safranal  (C10H14O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        safranal;
 formula     C10H14O;
+reviewStatus interim;
 CAS         116-26-7;
 InChIKey    SGAWOGXMMPSZPB-UHFFFAOYSA-N;
 MW          150.221;      // g/mol [origin=calculated method=formula-sum]
-Tc          722.56;      // K   [origin=predictive method=joback]
-Pc          30.457;      // bar [origin=predictive method=joback]
-omega       0.4713;      // -   [origin=predictive method=lee-kesler]
-Tb          505.13;      // K   [origin=predictive method=joback]
-HvapTb      45760.0;      // J/mol [origin=predictive method=joback]
+Tc          721.58;      // K   [origin=predictive method=Tb/0.65]
+Pc          51.506;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3447;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          469.03;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45880.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4971657  1851.8209  -56.7308);
+    Trange        (200.0  489.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1204.8147 -0.97521302 0.00031762844);
+    Trange        (200.0  469.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1249419  0.00153872  0);
+    Trange        (200.0  469.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.25888;
+        B     1459.0017;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  469.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.602504;
+        D     -0.00130395;
+        E     0;
+        Tmin  200.0;
+        Tmax  469.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.058114038;
+    B     0;
+    Tc    721.58;
+    n     1.08389;
+    Tmin  200.0;
+    Tmax  469.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -95092.5;      // J/mol ideal gas [network, indicative only]
+    s_298     484.868;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 52570.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 3; } { group CH2_ring; count 1; } { group C_ring; count 1; } { group dCH_ring; count 2; } { group dC_ring; count 2; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,6,6-trimethylcyclohexa-1,3-diene-1-carbaldehyde" "2,3-dihydro-2,2,6-trimethylbenzaldehyde" "dehydro-beta-cyclocitral" "1,3-cyclohexadiene-1-carboxaldehyde, 2,6,6-trimethyl-" "(2,6,6-trimethylcyclohexa-1,3-dienyl)methanal" "1,1,3-trimethyl-2-formylcyclohexa-2,4-diene" "2,6,6-trimethylcyclohexa-1,3-dienyl methanal" "2,6,6-trimethyl-1,3-cyclohexadienal" "sgawogxmmpszpb-uhfffaoysa-" "3,4-didehydro-7-apo-b-caroten-7-al" "2,3-dihydro-2,2,6-trimethyl-benzaldehyde" "2,6,6-trimethylcyclohexa-1,3-dienylmethanal" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -173130.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     516.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-6580.0
-}

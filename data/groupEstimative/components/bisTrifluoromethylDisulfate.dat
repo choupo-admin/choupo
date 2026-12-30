@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bis(trifluoromethyl) disulfate  (C2F6O7S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        bisTrifluoromethylDisulfate;
+formula     C2F6O7S2;
+reviewStatus interim;
+InChIKey    OMUHQLUVODHINC-UHFFFAOYSA-N;
+MW          314.123;      // g/mol [origin=calculated method=formula-sum]
+Tc          582.48;      // K   [origin=predictive method=Tb/0.65]
+Pc          42.026;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2710;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          378.61;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35648.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1636641  1330.9442  -58.5157);
+    Trange        (200.0  398.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4314573  0.0011756  0);
+    Trange        (200.0  378.6);
+}

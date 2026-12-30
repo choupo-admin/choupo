@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: amyl butyrate  (C9H18O2, CAS 540-18-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: pentyl butanoate  (C9H18O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        amylButyrate;
 formula     C9H18O2;
+reviewStatus interim;
 CAS         540-18-1;
 InChIKey    CFNJLPHOBMVMNS-UHFFFAOYSA-N;
 MW          158.241;      // g/mol [origin=calculated method=formula-sum]
-Tc          634.33;      // K   [origin=predictive method=joback]
-Pc          23.181;      // bar [origin=predictive method=joback]
-omega       0.5978;      // -   [origin=predictive method=lee-kesler]
-Tb          463.74;      // K   [origin=predictive method=joback]
-HvapTb      43035.0;      // J/mol [origin=predictive method=joback]
+Tc          700.42;      // K   [origin=predictive method=Tb/0.65]
+Pc          46.054;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3004;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          455.27;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44219.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.2209393  1594.5164  -76.9993);
+    Trange        (220.0  475.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1191.4035 -1.2312761 0.00048798145);
+    Trange        (220.0  455.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3124335  0.00142227  0);
+    Trange        (220.0  455.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.398985;
+        B     1374.6322;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  220.0;
+        Tmax  455.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4588806;
+        D     -0.00182592;
+        E     0;
+        Tmin  220.0;
+        Tmax  455.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.06286045;
+    B     0;
+    Tc    700.42;
+    n     1.57494;
+    Tmin  220.0;
+    Tmax  455.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (20.116 0.80404 -0.0003712 3.88e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-19.616858 0.97475677 -0.00058608616 1.3708838e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -541399.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     564.727;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 53600.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 6; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "pentyl butanoate" "pentyl butyrate" "butanoic acid, pentyl ester" "butyric acid, pentyl ester" "n-amyl butyrate" "n-pentyl butanoate" "1-pentyl butyrate" "n-pentyl n-butyrate" "amyl butanoate" "n-pentyl butyrate" "amyl butyrate (natural)" "butyric acid amyl ester" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -546370.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     557.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-285470.0
-}

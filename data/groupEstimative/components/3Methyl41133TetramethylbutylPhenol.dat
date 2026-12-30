@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-methyl-4-(1,1,3,3-tetramethylbutyl)phenol  (C15H24O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Methyl41133TetramethylbutylPhenol;
+formula     C15H24O;
+reviewStatus interim;
+InChIKey    WFSLHNWTZQDNME-UHFFFAOYSA-N;
+MW          220.356;      // g/mol [origin=calculated method=formula-sum]
+Tc          888.60;      // K   [origin=predictive method=Tb/0.65]
+Pc          65.964;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4232;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          577.59;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61301.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6269112  2224.9871  -96.1177);
+    Trange        (200.0  597.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1182.6787 -0.80121918 0.00021936473);
+    Trange        (200.0  577.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8133913  0.00105074  0);
+    Trange        (200.0  577.6);
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.043281208;
+    B     0;
+    Tc    888.60;
+    n     0.923075;
+    Tmin  200.0;
+    Tmax  577.6;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -302561.0;      // J/mol ideal gas [network, indicative only]
+    s_298     612.382;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 82280.0; }
+}

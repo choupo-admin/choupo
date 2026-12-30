@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 8-ethyltheophylline  (C9H12N4O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        8Ethyltheophylline;
+formula     C9H12N4O2;
+reviewStatus interim;
+InChIKey    KTJSVELYMZTQJB-UHFFFAOYSA-N;
+MW          208.221;      // g/mol [origin=calculated method=formula-sum]
+Tm          545.30;      // K   [origin=measured]

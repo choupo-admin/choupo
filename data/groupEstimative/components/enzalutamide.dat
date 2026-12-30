@@ -1,0 +1,18 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Enzalutamide  (C21H16F4N4O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        enzalutamide;
+formula     C21H16F4N4O2S;
+reviewStatus interim;
+InChIKey    WXCXUHSOUPDCQV-UHFFFAOYSA-N;
+MW          464.437;      // g/mol [origin=calculated method=formula-sum]
+Tm          413.65;      // K   [origin=measured]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.6907678  0.00022749  0);
+    Trange        (413.6  550.0);
+}

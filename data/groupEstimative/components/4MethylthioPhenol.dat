@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-(methylthio)phenol  (C7H8OS, CAS 1073-72-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: phenol, 4-methylthio-  (C7H8OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4MethylthioPhenol;
 formula     C7H8OS;
+reviewStatus interim;
 CAS         1073-72-9;
 InChIKey    QASBCTGZKABPKX-UHFFFAOYSA-N;
-MW          140.2;      // g/mol [origin=calculated method=formula-sum]
-Tc          789.05;      // K   [origin=predictive method=joback]
-Pc          51.534;      // bar [origin=predictive method=joback]
-omega       0.5378;      // -   [origin=predictive method=lee-kesler]
-Tb          535.84;      // K   [origin=predictive method=joback]
-HvapTb      53283.0;      // J/mol [origin=predictive method=joback]
+MW          140.200;      // g/mol [origin=calculated method=formula-sum]
+Tc          830.66;      // K   [origin=predictive method=Tb/0.65]
+Pc          65.900;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4254;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          539.93;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56808.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6874567  2153.3951  -79.9699);
+    Trange        (360.0  559.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1526.2269 -1.2066245 0.00036468804);
+    Trange        (360.0  539.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9838059  0.00176414  0);
+    Trange        (360.0  539.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.825491;
+        B     2946.2551;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  539.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7781352;
+        D     -0.00019194;
+        E     0;
+        Tmin  360.0;
+        Tmax  539.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.055880327;
+    B     0;
+    Tc    830.66;
+    n     0.63094;
+    Tmin  360.0;
+    Tmax  539.9;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -73202.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     394.766;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 78256.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group OH_phenol; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-methylsulfanylphenol" "4-(methylmercapto)phenol" "phenol, 4-(methylthio)-" "p-(methylthio)phenol" "4-hydroxythioanisole" "4-methylmercaptophenol" "phenol, p-(methylthio)-" "p-hydroxythioanisole" "4-(methylthio)-phenol" "4-(methylsulfanyl)phenol" "4-(methylsulphanyl)phenol" "p-hydroxyphenyl methyl sulfide" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -86720.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     410.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1030.0
-}

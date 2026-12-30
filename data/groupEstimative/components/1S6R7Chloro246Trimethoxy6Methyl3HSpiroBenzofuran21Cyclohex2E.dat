@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (1'S,6'R)-7-chloro-2',4,6-trimethoxy-6'-methyl-3H-spiro[benzofuran-2,1'-cyclohex[2]ene]-3,4'-dione  (C17H17ClO6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1S6R7Chloro246Trimethoxy6Methyl3HSpiroBenzofuran21Cyclohex2E;
+formula     C17H17ClO6;
+reviewStatus interim;
+InChIKey    DDUHZTYCFQRHIY-RBHXEPJQSA-N;
+MW          352.767;      // g/mol [origin=calculated method=formula-sum]

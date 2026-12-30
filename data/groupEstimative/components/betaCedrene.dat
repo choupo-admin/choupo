@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: beta-cedrene  (C15H24)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        betaCedrene;
+formula     C15H24;
+reviewStatus interim;
+InChIKey    DYLPEFGBWGEFBB-OSFYFWSMSA-N;
+MW          204.357;      // g/mol [origin=calculated method=formula-sum]
+Tc          820.48;      // K   [origin=predictive method=Tb/0.65]
+Pc          34.044;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2011;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          533.31;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47028.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (3.9744611  1823.7306  -73.7891);
+    Trange        (280.0  553.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1147.8396 -0.8464686 0.00024666861);
+    Trange        (280.0  533.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3953058  0.00150597  0);
+    Trange        (280.0  533.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.688923;
+        B     2260.4124;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  533.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.046304977;
+    B     0;
+    Tc    820.48;
+    n     1.08799;
+    Tmin  280.0;
+    Tmax  533.3;
+}

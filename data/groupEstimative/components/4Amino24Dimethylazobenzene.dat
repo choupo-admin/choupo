@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Amino-2,4'-dimethylazobenzene  (C14H15N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Amino24Dimethylazobenzene;
+formula     C14H15N3;
+reviewStatus interim;
+InChIKey    TUOGLTOIBJYIAO-UHFFFAOYSA-N;
+MW          225.295;      // g/mol [origin=calculated method=formula-sum]
+Tc          1106.95;      // K   [origin=predictive method=Tb/0.65]
+Pc          28.002;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1323;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          719.52;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60414.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7054504  2245.6163  -112.553);
+    Trange        (410.0  739.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1436.0221 -1.1911001 0.00035506576);
+    Trange        (410.0  719.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5673608  0.00127913  0);
+    Trange        (410.0  719.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.955208;
+        B     3057.8071;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  410.0;
+        Tmax  719.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.058272651;
+    B     0;
+    Tc    1106.95;
+    n     1.39931;
+    Tmin  410.0;
+    Tmax  719.5;
+}

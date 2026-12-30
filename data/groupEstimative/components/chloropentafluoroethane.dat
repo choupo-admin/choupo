@@ -1,31 +1,74 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: chloropentafluoroethane  (C2ClF5, CAS 76-15-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-chloro-1,1,2,2,2-pentafluoroethane  (C2ClF5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        chloropentafluoroethane;
 formula     C2ClF5;
+reviewStatus interim;
 CAS         76-15-3;
 InChIKey    RFCAUADVODFSLZ-UHFFFAOYSA-N;
 MW          154.462;      // g/mol [origin=calculated method=formula-sum]
-Tc          416.74;      // K   [origin=predictive method=joback]
-Pc          37.454;      // bar [origin=predictive method=joback]
-omega       0.2621;      // -   [origin=predictive method=lee-kesler]
-Tb          272.68;      // K   [origin=predictive method=joback]
-HvapTb      17754.0;      // J/mol [origin=predictive method=joback]
+Tc          353.10;      // K   [origin=measured]
+Pc          30.950;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2477;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          234.27;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      20498.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          173.72;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.1365993  874.66951  -22.5291);
+    Trange        (200.0  254.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (3419.0952 -9.6896838 0.0092250206);
+    Trange        (200.0  234.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.5598358  0.0019418  0);
+    Trange        (200.0  234.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.967016;
+        B     768.25055;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  234.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.59507268;
+    B     0;
+    Tc    353.10;
+    n     2.93746;
+    Tmin  200.0;
+    Tmax  234.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-4.53 0.5112 -0.000531 1.934e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (5.9675861 0.51529621 -0.0005993836 2.4631052e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1151414.0;      // J/mol ideal gas [network, indicative only]
+    s_298     349.817;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 17714.0; }
 }
 groups
 {
@@ -33,9 +76,3 @@ groups
     joback ( { group C; count 2; } { group F; count 5; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-chloranyl-1,1,2,2,2-pentakis(fluoranyl)ethane" "ethane, chloropentafluoro-" "pentafluoroethyl chloride" "1-chloro-1,1,2,2,2-pentafluoroethane" "chloroperfluoroethane" "pentafluorochloroethane" "perfluoroethyl chloride" "monochloropentafluoroethane" "(mono)chloropentafluoroethane" "chloropentafluorethane [french]" "ethane, 1-chloro-1,1,2,2,2-pentafluoro-" "chloropentafluoretano" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -1098400.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     348.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1014340.0
-}

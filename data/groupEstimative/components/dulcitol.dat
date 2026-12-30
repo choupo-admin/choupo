@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dulcitol  (C6H14O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dulcitol;
+formula     C6H14O6;
+reviewStatus interim;
+InChIKey    FBPFZTCFMRRESA-GUCUJZIJSA-N;
+MW          182.172;      // g/mol [origin=calculated method=formula-sum]
+Tm          460.80;      // K   [origin=measured]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  6.2507116  -3.073e-05  0);
+    Trange        (460.8  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (54.912305 0.71264659 -0.00028401802 7.7146001e-10);
+    Trange        (298.15  1000);
+}

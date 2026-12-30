@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: p-menthane  (C10H20, CAS 6069-98-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-isopropyl-4-methylcyclohexane  (C10H20)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        pMenthane;
 formula     C10H20;
+reviewStatus interim;
 CAS         6069-98-3;
 InChIKey    CFJYNSNXFXLKNS-UHFFFAOYSA-N;
-MW          140.27;      // g/mol [origin=calculated method=formula-sum]
-Tc          644.00;      // K   [origin=predictive method=joback]
-Pc          25.050;      // bar [origin=predictive method=joback]
-omega       0.3115;      // -   [origin=predictive method=lee-kesler]
-Tb          442.84;      // K   [origin=predictive method=joback]
-HvapTb      37586.0;      // J/mol [origin=predictive method=joback]
+MW          140.270;      // g/mol [origin=calculated method=formula-sum]
+Tc          678.68;      // K   [origin=predictive method=Tb/0.65]
+Pc          33.216;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1885;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          441.14;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      39265.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8468263  1399.9471  -76.6776);
+    Trange        (200.0  461.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1099.5254 -1.1802967 0.00048716527);
+    Trange        (200.0  441.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9996815  0.00196062  0);
+    Trange        (200.0  441.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.546728;
+        B     1426.7386;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  441.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6155918;
+        D     -0.00194251;
+        E     0;
+        Tmin  200.0;
+        Tmax  441.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.062264518;
+    B     0;
+    Tc    678.68;
+    n     1.57897;
+    Tmin  200.0;
+    Tmax  441.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-67.55 1.05536 -0.000549 8.87e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-44.043278 1.0231057 -0.00065797876 1.7436551e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -221030.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     463.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=47620.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH3; count 3; } { group CH; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-methyl-4-propan-2-yl-cyclohexane" "p-menthane, trans-" "trans-p-menthane" "p-menthane, cis-" "menthane" "1-isopropyl-4-methylcyclohexane" "cis-p-menthane" "cis-1-isopropyl-4-methylcyclohexane" "trans-1-isopropyl-4-methylcyclohexane" "1-methyl-4-(1-methylethyl)-cyclohexane" "cyclohexane, 1-methyl-4-(1-methylethyl)-, trans-" "cyclohexane, 1-methyl-4-(1-methylethyl)-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -221030.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     463.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=47620.0
-}

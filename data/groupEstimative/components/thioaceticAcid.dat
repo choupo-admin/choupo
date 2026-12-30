@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: thioacetic acid  (C2H4OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        thioaceticAcid;
+formula     C2H4OS;
+reviewStatus interim;
+InChIKey    DUYAAUVXQSMXQP-UHFFFAOYSA-N;
+MW          76.113;      // g/mol [origin=calculated method=formula-sum]
+Tc          562.55;      // K   [origin=predictive method=Tb/0.65]
+Pc          46.450;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3076;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          365.66;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35049.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3342914  1368.3794  -49.5287);
+    Trange        (200.0  385.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1394.1117 -1.1645159 0.00040069471);
+    Trange        (200.0  365.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.5817616  0.00093716  0);
+    Trange        (200.0  365.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.486235;
+        B     893.78455;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  365.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.059916562;
+    B     0;
+    Tc    562.55;
+    n     0.797612;
+    Tmin  200.0;
+    Tmax  365.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (15.48032 0.26259368 -0.00015478588 3.2705845e-08);
+    Trange        (298.15  1000);
+}

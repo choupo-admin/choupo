@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-chloro-3-(trifluoromethyl)pyridine  (C6H3ClF3N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Chloro3TrifluoromethylPyridine;
+formula     C6H3ClF3N;
+reviewStatus interim;
+InChIKey    RXATZPCCMYMPME-UHFFFAOYSA-N;
+MW          181.541;      // g/mol [origin=calculated method=formula-sum]
+Tc          668.53;      // K   [origin=predictive method=Tb/0.65]
+Pc          48.266;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3205;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          434.54;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      42098.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          312.20;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.372984  1637.8399  -59.5172);
+    Trange        (312.2  454.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1968.9913 -2.065546 0.00081176986);
+    Trange        (312.2  434.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9507712  0.00130395  0);
+    Trange        (312.2  434.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.509136;
+        B     1516.6252;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  312.2;
+        Tmax  434.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.069388151;
+    B     0;
+    Tc    668.53;
+    n     1.45223;
+    Tmin  312.2;
+    Tmax  434.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-23.664303 0.73800821 -0.00067160953 2.3656526e-07);
+    Trange        (298.15  1000);
+}

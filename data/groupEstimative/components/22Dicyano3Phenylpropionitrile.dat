@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2-dicyano-3-phenylpropionitrile  (C11H7N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        22Dicyano3Phenylpropionitrile;
+formula     C11H7N3;
+reviewStatus interim;
+InChIKey    BSADQACEIUPZKE-UHFFFAOYSA-N;
+MW          181.198;      // g/mol [origin=calculated method=formula-sum]
+Tc          945.45;      // K   [origin=predictive method=Tb/0.65]
+Pc          27.175;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1239;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          614.54;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50751.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          411.20;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.715863  1961.0559  -85.9777);
+    Trange        (411.2  634.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1368.6527 -1.0538245 0.00030339496);
+    Trange        (411.2  614.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3221059  0.00143951  0);
+    Trange        (411.2  614.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.949909;
+        B     2097.2473;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  411.2;
+        Tmax  614.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.058999076;
+    B     0;
+    Tc    945.45;
+    n     0.895542;
+    Tmin  411.2;
+    Tmax  614.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-68.123302 1.1526146 -0.00090894589 2.8020974e-07);
+    Trange        (298.15  1000);
+}

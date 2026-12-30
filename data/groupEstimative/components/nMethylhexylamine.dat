@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: n-methylhexylamine  (C7H17N, CAS 35161-70-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-hexanamine, N-methyl-  (C7H17N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nMethylhexylamine;
 formula     C7H17N;
+reviewStatus interim;
 CAS         35161-70-7;
 InChIKey    XJINZNWPEQMMBV-UHFFFAOYSA-N;
-MW          115.22;      // g/mol [origin=calculated method=formula-sum]
-Tc          579.24;      // K   [origin=predictive method=joback]
-Pc          28.384;      // bar [origin=predictive method=joback]
-omega       0.5050;      // -   [origin=predictive method=lee-kesler]
-Tb          409.93;      // K   [origin=predictive method=joback]
-HvapTb      37612.0;      // J/mol [origin=predictive method=joback]
+MW          115.220;      // g/mol [origin=calculated method=formula-sum]
+Tc          592.00;      // K   [origin=measured]
+Pc          24.605;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3819;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          414.12;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      39055.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0172426  1352.7855  -76.8912);
+    Trange        (260.0  434.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1119.7678 -1.3686007 0.00061952066);
+    Trange        (260.0  414.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0759213  0.00176389  0);
+    Trange        (260.0  414.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.491365;
+        B     1286.1934;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  414.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.485178;
+        D     -0.0016835;
+        E     0;
+        Tmin  260.0;
+        Tmax  414.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.054449088;
+    B     0;
+    Tc    592.00;
+    n     1.13775;
+    Tmin  260.0;
+    Tmax  414.1;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -130778.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     474.171;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 48877.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 5; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-methylhexan-1-amine" "n-hexylmethylamine" "hexylmethylamine" "hexylamine, n-methyl-" "n-n-hexylmethylamine" "hexanamine, n-methyl-" "hexyl-methyl-amine" "n-methyl hexylamine" "1-hexanamine, n-methyl-" "hexylamine,n-methyl- (6ci,7ci); hexylmethylamine; methylhexylamine; n-hexyl-n-methylamine;n-methyl-1-aminohexane; n-methyl-1-hexanamine; n-methyl-1-hexylamine;n-methyl-n-hexylamine; n-methylhexanamine; n-methylhexylamine" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -134340.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     469.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=97450.0
-}

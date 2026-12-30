@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-bromo-5-fluorobenzoic acid  (C7H4BrFO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Bromo5FluorobenzoicAcid;
+formula     C7H4BrFO2;
+reviewStatus interim;
+InChIKey    OQBMJMJZMDBQSM-UHFFFAOYSA-N;
+MW          219.009;      // g/mol [origin=calculated method=formula-sum]
+Tc          905.49;      // K   [origin=predictive method=Tb/0.65]
+Pc          77.694;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4750;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          588.57;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65733.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.717261  2239.6872  -113.208);
+    Trange        (450.0  608.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (2166.8092 -1.7239554 0.00050790757);
+    Trange        (450.0  588.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9439083  0.00184296  0);
+    Trange        (450.0  588.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.553928;
+        B     2618.4819;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  450.0;
+        Tmax  588.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.059093452;
+    B     0;
+    Tc    905.49;
+    n     0.94698;
+    Tmin  450.0;
+    Tmax  588.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-9.4526085 0.70362596 -0.00059748982 1.993861e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -446056.0;      // J/mol ideal gas [network, indicative only]
+    s_298     389.301;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 83214.0; }
+}

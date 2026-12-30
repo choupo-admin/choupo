@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 3,5-dicarboxy-2,6-dimethyl-  (C9H9NO4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine35Dicarboxy26Dimethyl;
+formula     C9H9NO4;
+reviewStatus interim;
+InChIKey    WQFXJSOUBPGBGW-UHFFFAOYSA-N;
+MW          195.174;      // g/mol [origin=calculated method=formula-sum]
+Tc          1088.69;      // K   [origin=predictive method=Tb/0.65]
+Pc          57.152;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3660;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          707.65;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      74586.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2852769  2354.1127  -157.567);
+    Trange        (200.0  727.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1849.8368 -1.9849957 0.00075520823);
+    Trange        (200.0  707.6);
+}

@@ -1,0 +1,59 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2(1H)-pyridinone, 6-chloro-  (C5H4ClNO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        21HPyridinone6Chloro;
+formula     C5H4ClNO;
+reviewStatus interim;
+InChIKey    CLNNBQDAAGDAHI-UHFFFAOYSA-N;
+MW          129.543;      // g/mol [origin=calculated method=formula-sum]
+Tc          807.30;      // K   [origin=predictive method=Tb/0.65]
+Pc          69.144;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4420;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          524.74;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55815.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          401.61;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7454853  2121.8063  -77.0839);
+    Trange        (401.6  544.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7772978  0.00154969  0);
+    Trange        (401.6  524.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.485064;
+        B     2220.3218;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  401.6;
+        Tmax  524.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.059199384;
+    B     0;
+    Tc    807.30;
+    n     0.786535;
+    Tmin  401.6;
+    Tmax  524.7;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -100379.5;      // J/mol ideal gas [network, indicative only]
+    s_298     333.718;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 61535.0; }
+}

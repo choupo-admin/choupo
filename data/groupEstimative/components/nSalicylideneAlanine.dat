@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -salicylidene-β-alanine  (C10H11NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nSalicylideneAlanine;
+formula     C10H11NO3;
+reviewStatus interim;
+InChIKey    VMCOKZDXQPUYPM-UHFFFAOYSA-N;
+MW          193.202;      // g/mol [origin=calculated method=formula-sum]
+Tc          968.78;      // K   [origin=predictive method=Tb/0.65]
+Pc          85.192;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5019;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          629.71;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72770.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          408.00;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7248789  2323.2685  -137.401);
+    Trange        (408.0  649.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1638.9186 -1.5506401 0.0005216177);
+    Trange        (408.0  629.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3956706  0.00147732  0);
+    Trange        (408.0  629.7);
+}
+surfaceTension   // network, screening only
+{
+    A     0.062061048;
+    B     0;
+    Tc    968.78;
+    n     1.09799;
+    Tmin  408.0;
+    Tmax  629.7;
+}

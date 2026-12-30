@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: gamma-heptalactone  (C7H12O2, CAS 105-21-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2(3H)-furanone, dihydro-5-propyl-  (C7H12O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        gammaHeptalactone;
 formula     C7H12O2;
+reviewStatus interim;
 CAS         105-21-5;
 InChIKey    VLSVVMPLPMNWBH-UHFFFAOYSA-N;
 MW          128.171;      // g/mol [origin=calculated method=formula-sum]
-Tc          611.90;      // K   [origin=predictive method=joback]
-Pc          32.467;      // bar [origin=predictive method=joback]
-omega       0.4620;      // -   [origin=predictive method=lee-kesler]
-Tb          424.72;      // K   [origin=predictive method=joback]
-HvapTb      38496.0;      // J/mol [origin=predictive method=joback]
+Tc          775.10;      // K   [origin=predictive method=Tb/0.65]
+Pc          64.775;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4222;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          503.81;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52334.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7332539  2075.2726  -64.839);
+    Trange        (240.0  523.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1300.9277 -1.0722523 0.00034770656);
+    Trange        (240.0  503.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9772382  0.00158714  0);
+    Trange        (240.0  503.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.345509;
+        B     1963.8756;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  240.0;
+        Tmax  503.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.499521;
+        D     -0.0012958;
+        E     0;
+        Tmin  240.0;
+        Tmax  503.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.061840851;
+    B     0;
+    Tc    775.10;
+    n     1.21453;
+    Tmin  240.0;
+    Tmax  503.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-28.308 0.76492 -0.0004826 1.143e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-11.89932 0.64013197 -0.00040489666 1.0148157e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -451538.0;      // J/mol ideal gas [network, indicative only]
+    s_298     423.311;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 61781.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group CH2_ring; count 2; } { group CH_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "5-propyloxolan-2-one" "2(3h)-furanone, dihydro-5-propyl-" "gamma-heptanolactone" "1,4-heptanolide" ".gamma.-heptanolactone" "4-hydroxyheptanoic acid lactone" "4-heptanolide" "heptan-4-olide" "heptanolide-4,1" "5-propyldihydrofuran-2(3h)-one" "gamma-propiobutyrolactone" "gamma-heptalactone (natural)" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -432290.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     389.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-241560.0
-}

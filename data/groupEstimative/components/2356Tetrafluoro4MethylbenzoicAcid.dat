@@ -1,25 +1,38 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,3,5,6-tetrafluoro-4-methylbenzoic acid  (C8H4F4O2, CAS 652-32-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: benzoic acid, 2,3,5,6-tetrafluoro-4-methyl-  (C8H4F4O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2356Tetrafluoro4MethylbenzoicAcid;
 formula     C8H4F4O2;
+reviewStatus interim;
 CAS         652-32-4;
 InChIKey    COOULIOYEXBFDT-UHFFFAOYSA-N;
-MW          208.11;      // g/mol [origin=calculated method=formula-sum]
-Tc          769.42;      // K   [origin=predictive method=joback]
-Pc          30.156;      // bar [origin=predictive method=joback]
-omega       0.9268;      // -   [origin=predictive method=lee-kesler]
-Tb          576.81;      // K   [origin=predictive method=joback]
-HvapTb      52884.0;      // J/mol [origin=predictive method=joback]
+MW          208.110;      // g/mol [origin=calculated method=formula-sum]
+Tc          837.76;      // K   [origin=predictive method=Tb/0.65]
+Pc          77.090;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4688;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          544.54;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61374.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6332936  1980.7739  -116.506);
+    Trange        (200.0  564.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1868.7168 -1.3395259 0.00038722292);
+    Trange        (200.0  544.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2291425  0.00150655  0);
+    Trange        (200.0  544.5);
 }
 idealGasHeatCapacity
 {
@@ -27,15 +40,15 @@ idealGasHeatCapacity
     coefficients  (62.17 0.48542 -0.0002456 3.54e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group AC; count 1; } { group ACCH3; count 1; } { group COOH; count 1; } { group ACF; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 1; } { group dC_ring; count 6; } { group F; count 4; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "2,3,5,6-tetrakis(fluoranyl)-4-methyl-benzoic acid" "2,3,5,6-tetrafluoro-p-toluic acid" "4-methyl-2,3,5,6-tetrafluorobenzoic acid" "4-carboxy-2,3,5,6-tetrafluorotoluene" "p-toluic acid, 2,3,5,6-tetrafluoro-" "benzoic acid,2,3,5,6-tetrafluoro-4-methyl-" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -1163980.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     510.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1042410.0
 }
+groups
+{
+    unifac ( { group AC; count 1; } { group ACCH3; count 1; } { group COOH; count 1; } { group ACF; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 1; } { group dC_ring; count 6; } { group F; count 4; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,3,5,6-tetrakis(fluoranyl)-4-methyl-benzoic acid" "2,3,5,6-tetrafluoro-p-toluic acid" "4-methyl-2,3,5,6-tetrafluorobenzoic acid" "4-carboxy-2,3,5,6-tetrafluorotoluene" "p-toluic acid, 2,3,5,6-tetrafluoro-" "benzoic acid,2,3,5,6-tetrafluoro-4-methyl-" );

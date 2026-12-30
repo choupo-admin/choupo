@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2',5'-dimethylacetophenone  (C10H12O, CAS 2142-73-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-(2,5-Dimethylphenyl)-ethanone  (C10H12O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        25Dimethylacetophenone;
 formula     C10H12O;
+reviewStatus interim;
 CAS         2142-73-6;
 InChIKey    AWKBVLVKQQRRFQ-UHFFFAOYSA-N;
 MW          148.205;      // g/mol [origin=calculated method=formula-sum]
-Tc          736.27;      // K   [origin=predictive method=joback]
-Pc          30.390;      // bar [origin=predictive method=joback]
-omega       0.5132;      // -   [origin=predictive method=lee-kesler]
-Tb          518.91;      // K   [origin=predictive method=joback]
-HvapTb      48200.0;      // J/mol [origin=predictive method=joback]
+Tc          762.58;      // K   [origin=predictive method=Tb/0.65]
+Pc          59.235;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3922;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          495.68;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50270.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6482559  2016.7304  -61.2749);
+    Trange        (260.0  515.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1267.7849 -1.0169265 0.00032169333);
+    Trange        (260.0  495.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1144266  0.00146428  0);
+    Trange        (260.0  495.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.364085;
+        B     1562.4154;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  495.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.665149;
+        D     -0.00099415;
+        E     0;
+        Tmin  260.0;
+        Tmax  495.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.053988375;
+    B     0;
+    Tc    762.58;
+    n     0.93647;
+    Tmin  260.0;
+    Tmax  495.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-4.15 0.72796 -0.00039862 7.446e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-46.084333 0.96035951 -0.00069934539 2.0990947e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -148720.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     453.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-2450.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH3; count 3; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-(2,5-dimethylphenyl)ethanone" "2,5-dimethylacetophenone" "1-(2,5-dimethylphenyl)ethan-1-one" "ethanone, 1-(2,5-dimethylphenyl)-" "acetophenone, 2',5'-dimethyl-" "1-acetyl-2,5-dimethylbenzene" "2-acetyl-p-xylene" "2',5'dimethylacetophenone" "2,5-dimethyl-acetophenone" "acetophenone,5'-dimethyl-" "ethanone,5-dimethylphenyl)-" "(2,5-dimethylphenyl)ethanone" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -148720.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     453.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-2450.0
-}

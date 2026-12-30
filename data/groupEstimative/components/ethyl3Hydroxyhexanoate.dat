@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: ethyl 3-hydroxyhexanoate  (C8H16O3, CAS 2305-25-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: ethyl 3-hydroxyhexanoate  (C8H16O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        ethyl3Hydroxyhexanoate;
 formula     C8H16O3;
+reviewStatus interim;
 CAS         2305-25-1;
 InChIKey    LYRIITRHDCNUHV-UHFFFAOYSA-N;
 MW          160.213;      // g/mol [origin=calculated method=formula-sum]
-Tc          701.57;      // K   [origin=predictive method=joback]
-Pc          28.263;      // bar [origin=predictive method=joback]
-omega       0.9972;      // -   [origin=predictive method=lee-kesler]
-Tb          532.60;      // K   [origin=predictive method=joback]
-HvapTb      57100.0;      // J/mol [origin=predictive method=joback]
+Tc          729.41;      // K   [origin=predictive method=Tb/0.65]
+Pc          76.198;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4737;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          474.11;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51838.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.8180403  1922.55  -74.609);
+    Trange        (260.0  494.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1283.079 -1.160624 0.00040682022);
+    Trange        (260.0  474.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2745113  0.00189433  0);
+    Trange        (260.0  474.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.140045;
+        B     2652.407;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  474.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5039216;
+        D     -0.00120407;
+        E     0;
+        Tmin  260.0;
+        Tmax  474.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.055939677;
+    B     0;
+    Tc    729.41;
+    n     1.22313;
+    Tmin  260.0;
+    Tmax  474.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (24.634 0.74894 -0.0003504 3.62e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-2.9561795 0.8722597 -0.00049941237 1.0479438e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -700559.5;      // J/mol ideal gas [network, indicative only]
+    s_298     558.053;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 61850.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 1; } { group OH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl 3-oxidanylhexanoate" "hexanoic acid, 3-hydroxy-, ethyl ester" "3-hydroxyhexanoic acid ethyl ester" "hexanoic acid,3-hydroxy-, ethyl ester, (3s)-" "ethyl 3-hydroxy-hexanoate" "ethyl beta-hydroxycaproate" "3-hydroxy-hexanoic acid ethyl ester" "s581" "we(2:0/6:0(3oh))" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -683240.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     560.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-433150.0
-}

@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinazoline, 2-dimethylamino-  (C10H11N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinazoline2Dimethylamino;
+formula     C10H11N3;
+reviewStatus interim;
+InChIKey    BJILMFOQIKLOAR-UHFFFAOYSA-N;
+MW          173.219;      // g/mol [origin=calculated method=formula-sum]
+Tc          867.46;      // K   [origin=predictive method=Tb/0.65]
+Pc          50.690;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3364;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          563.85;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55481.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4076325  2125.7392  -80.935);
+    Trange        (200.0  583.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1476.6521 -1.3035393 0.00044392752);
+    Trange        (200.0  563.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2133296  0.00129914  0);
+    Trange        (200.0  563.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.517521;
+        B     2136.7129;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  563.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.774369;
+        D     -0.00057525;
+        E     0;
+        Tmin  200.0;
+        Tmax  563.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.070467614;
+    B     0;
+    Tc    867.46;
+    n     1.33919;
+    Tmin  200.0;
+    Tmax  563.8;
+}

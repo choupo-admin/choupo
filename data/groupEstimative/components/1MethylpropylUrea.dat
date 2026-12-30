@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (1-methylpropyl)urea  (C5H12N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1MethylpropylUrea;
+formula     C5H12N2O;
+reviewStatus interim;
+InChIKey    CBRSBDUOPJQVMP-UHFFFAOYSA-N;
+MW          116.164;      // g/mol [origin=calculated method=formula-sum]
+Tc          881.75;      // K   [origin=predictive method=Tb/0.65]
+Pc          114.599;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.6041;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          573.13;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70326.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.076099  2298.9438  -119.728);
+    Trange        (450.0  593.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1447.8631 -1.3535965 0.00045301791);
+    Trange        (450.0  573.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9203957  0.0018415  0);
+    Trange        (450.0  573.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.191401;
+        B     3682.3284;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  450.0;
+        Tmax  573.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.052464304;
+    B     0;
+    Tc    881.75;
+    n     0.910389;
+    Tmin  450.0;
+    Tmax  573.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-4.0356526 0.59560341 -0.00032404205 5.7452757e-08);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4,5-tetramethylimidazole  (C7H12N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1245Tetramethylimidazole;
+formula     C7H12N2;
+reviewStatus interim;
+InChIKey    WLUJHMKCLOIRSK-UHFFFAOYSA-N;
+MW          124.187;      // g/mol [origin=calculated method=formula-sum]
+Tc          742.08;      // K   [origin=predictive method=Tb/0.65]
+Pc          59.455;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3916;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          482.35;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49277.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6049281  1912.0773  -66.6146);
+    Trange        (360.0  502.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1282.9746 -1.1526502 0.00039087712);
+    Trange        (360.0  482.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0584296  0.00164903  0);
+    Trange        (360.0  482.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.611718;
+        B     2458.8667;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  482.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.051298313;
+    B     0;
+    Tc    742.08;
+    n     0.884721;
+    Tmin  360.0;
+    Tmax  482.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-33.366053 0.8886087 -0.0005748241 1.449408e-07);
+    Trange        (298.15  1000);
+}

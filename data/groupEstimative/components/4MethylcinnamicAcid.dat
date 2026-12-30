@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-methylcinnamic acid  (C10H10O2, CAS 1866-39-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: trans-p-Methylcinnamic acid  (C10H10O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4MethylcinnamicAcid;
 formula     C10H10O2;
+reviewStatus interim;
 CAS         1866-39-3;
 InChIKey    RURHILYUWQEGOS-VOTSOKGWSA-N;
 MW          162.188;      // g/mol [origin=calculated method=formula-sum]
-Tc          840.38;      // K   [origin=predictive method=joback]
-Pc          33.763;      // bar [origin=predictive method=joback]
-omega       0.7403;      // -   [origin=predictive method=lee-kesler]
-Tb          609.73;      // K   [origin=predictive method=joback]
-HvapTb      57914.0;      // J/mol [origin=predictive method=joback]
+Tc          888.80;      // K   [origin=predictive method=Tb/0.65]
+Pc          82.962;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4957;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          577.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65799.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7556856  2190.9811  -116.455);
+    Trange        (480.0  597.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1467.5337 -1.1986537 0.00035896072);
+    Trange        (480.0  577.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1175255  0.00171032  0);
+    Trange        (480.0  577.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.185378;
+        B     2860.5796;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  480.0;
+        Tmax  577.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6655734;
+        D     -0.00060793;
+        E     0;
+        Tmin  480.0;
+        Tmax  577.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.048473836;
+    B     0;
+    Tc    888.80;
+    n     0.691614;
+    Tmin  480.0;
+    Tmax  577.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-35.39 0.88622 -0.00064076 1.838e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-36.180815 0.9121419 -0.00067395846 2.0228149e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -247491.0;      // J/mol ideal gas [network, indicative only]
+    s_298     483.439;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 92706.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group dCH; count 2; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(e)-3-(4-methylphenyl)prop-2-enoic acid" "p-methylcinnamic acid" "p-methyl cinnamic acid" "3-(p-tolyl)acrylic acid" "(2e)-3-(4-methylphenyl)acrylic acid" "(e)-3-(p-tolyl)acrylic acid" "3-(4-methylphenyl)acrylic acid" "3-(4-methylphenyl)prop-2-enoic acid" "(2e)-3-(4-methylphenyl)prop-2-enoic acid" "trans-p-methylcinnamic acid" "4-methylcinnamic acid, predominantly trans" "4-methyl-cinnamic acid" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -257720.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     479.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-127590.0
-}

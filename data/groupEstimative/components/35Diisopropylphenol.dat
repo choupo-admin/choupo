@@ -1,25 +1,81 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3,5-diisopropylphenol  (C12H18O, CAS 26886-05-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3,5-diisopropylphenol  (C12H18O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        35Diisopropylphenol;
 formula     C12H18O;
+reviewStatus interim;
 CAS         26886-05-5;
 InChIKey    YYOQJBLGFMMRLJ-UHFFFAOYSA-N;
 MW          178.275;      // g/mol [origin=calculated method=formula-sum]
-Tc          806.86;      // K   [origin=predictive method=joback]
-Pc          28.024;      // bar [origin=predictive method=joback]
-omega       0.6480;      // -   [origin=predictive method=lee-kesler]
-Tb          585.56;      // K   [origin=predictive method=joback]
-HvapTb      57482.0;      // J/mol [origin=predictive method=joback]
+Tc          815.90;      // K   [origin=predictive method=Tb/0.65]
+Pc          86.297;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5133;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          530.33;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60177.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          326.30;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8903291  2134.8829  -93.2713);
+    Trange        (326.3  550.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1228.1373 -0.97403387 0.00029806247);
+    Trange        (326.3  530.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4385708  0.00157461  0);
+    Trange        (326.3  530.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.552814;
+        B     3903.49;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  326.3;
+        Tmax  530.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6897736;
+        D     -0.00083572;
+        E     0;
+        Tmin  326.3;
+        Tmax  530.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.042593508;
+    B     0;
+    Tc    815.90;
+    n     0.817163;
+    Tmin  326.3;
+    Tmax  530.3;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -238757.0;      // J/mol ideal gas [network, indicative only]
+    s_298     520.312;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 76225.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +89,3 @@ groups
     joback ( { group CH3; count 4; } { group CH; count 2; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3,5-di(propan-2-yl)phenol" "phenol, 3,5-bis(1-methylethyl)-" "phenol, 3,5-diisopropyl-" "3,5-bis(propan-2-yl)phenol" "3,5-bis(1-methylethyl)phenol" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -253820.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     518.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-6560.0
-}

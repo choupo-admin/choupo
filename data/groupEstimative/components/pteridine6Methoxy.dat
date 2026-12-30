@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 6-methoxy-  (C7H6N4O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine6Methoxy;
+formula     C7H6N4O;
+reviewStatus interim;
+InChIKey    AWIJPALBOQNRBS-UHFFFAOYSA-N;
+MW          162.152;      // g/mol [origin=calculated method=formula-sum]
+Tc          875.43;      // K   [origin=predictive method=Tb/0.65]
+Pc          46.369;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3063;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          569.03;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54663.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3139395  2104.825  -80.4691);
+    Trange        (200.0  589.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1709.5064 -1.8259624 0.00072110162);
+    Trange        (200.0  569.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2085033  0.00138463  0);
+    Trange        (200.0  569.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.353861;
+        B     3036.166;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  569.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.085061015;
+    B     0;
+    Tc    875.43;
+    n     1.45321;
+    Tmin  200.0;
+    Tmax  569.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-14.470197 0.67474087 -0.00045747418 1.091797e-07);
+    Trange        (298.15  1000);
+}

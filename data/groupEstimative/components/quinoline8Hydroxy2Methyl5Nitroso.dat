@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinoline, 8-hydroxy-2-methyl-5-nitroso-  (C10H8N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinoline8Hydroxy2Methyl5Nitroso;
+formula     C10H8N2O2;
+reviewStatus interim;
+InChIKey    QSQNAANHYDBULV-UHFFFAOYSA-N;
+MW          188.186;      // g/mol [origin=calculated method=formula-sum]
+Tc          996.77;      // K   [origin=predictive method=Tb/0.65]
+Pc          55.187;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3593;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          647.90;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66523.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3588503  2289.2406  -122.015);
+    Trange        (200.0  667.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3402646  0.00142585  0);
+    Trange        (200.0  647.9);
+}

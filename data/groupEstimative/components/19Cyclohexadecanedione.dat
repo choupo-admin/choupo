@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,9-cyclohexadecanedione  (C16H28O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        19Cyclohexadecanedione;
+formula     C16H28O2;
+reviewStatus interim;
+InChIKey    VSQURHGSZWBWFZ-UHFFFAOYSA-N;
+MW          252.398;      // g/mol [origin=calculated method=formula-sum]
+Tc          959.98;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.150;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2630;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          623.98;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58606.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          351.20;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.119439  2152.3906  -100.762);
+    Trange        (351.2  644.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1188.5732 -0.66890409 0.00015120458);
+    Trange        (351.2  624.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7645665  0.00152657  0);
+    Trange        (351.2  624.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.892141;
+        B     3535.146;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  351.2;
+        Tmax  624.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.053750868;
+    B     0;
+    Tc    959.98;
+    n     0.935094;
+    Tmin  351.2;
+    Tmax  624.0;
+}

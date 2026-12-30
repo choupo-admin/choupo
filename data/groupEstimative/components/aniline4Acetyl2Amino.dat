@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aniline, 4-acetyl-2-amino-  (C8H10N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        aniline4Acetyl2Amino;
+formula     C8H10N2O;
+reviewStatus interim;
+InChIKey    FFVSGYAQHXJFAL-UHFFFAOYSA-N;
+MW          150.181;      // g/mol [origin=calculated method=formula-sum]
+Tc          967.58;      // K   [origin=predictive method=Tb/0.65]
+Pc          54.091;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3538;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          628.92;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63953.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3676413  2252.8795  -112.437);
+    Trange        (200.0  648.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1826.1626 -2.1741075 0.00091542335);
+    Trange        (200.0  628.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2258626  0.00151757  0);
+    Trange        (200.0  628.9);
+}
+surfaceTension   // network, screening only
+{
+    A     0.1002108;
+    B     0;
+    Tc    967.58;
+    n     1.49404;
+    Tmin  200.0;
+    Tmax  628.9;
+}

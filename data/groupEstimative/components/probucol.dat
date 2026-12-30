@@ -1,0 +1,33 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: probucol  (C31H48O2S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        probucol;
+formula     C31H48O2S2;
+reviewStatus interim;
+InChIKey    FYPMFJGVHOHGLL-UHFFFAOYSA-N;
+MW          516.843;      // g/mol [origin=calculated method=formula-sum]
+Tc          975.05;      // K   [origin=predictive method=Tb/0.65]
+Pc          5.776;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.1000;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          633.78;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      26459.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          348.60;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (2.1274184  1308.3117  -17.1471);
+    Trange        (348.6  653.8);
+}
+surfaceTension   // network, screening only
+{
+    A     0.052586617;
+    B     0;
+    Tc    975.05;
+    n     1.74219;
+    Tmin  348.6;
+    Tmax  633.8;
+}

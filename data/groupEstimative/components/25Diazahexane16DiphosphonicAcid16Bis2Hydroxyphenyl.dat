@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,5-Diazahexane-1,6-diphosphonic acid, 1,6-bis(2-hydroxyphenyl)-  (C16H22N2O8P2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        25Diazahexane16DiphosphonicAcid16Bis2Hydroxyphenyl;
+formula     C16H22N2O8P2;
+reviewStatus interim;
+InChIKey    CDUZXGZLRQGNKP-UHFFFAOYSA-N;
+MW          432.306;      // g/mol [origin=calculated method=formula-sum]

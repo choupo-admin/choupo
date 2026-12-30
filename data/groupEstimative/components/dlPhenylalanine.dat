@@ -1,31 +1,64 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: dl-phenylalanine  (C9H11NO2, CAS 150-30-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: (.+-.)-phenylalanine  (C9H11NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        dlPhenylalanine;
 formula     C9H11NO2;
+reviewStatus interim;
 CAS         150-30-1;
 InChIKey    COLNVLDHVKWLRT-UHFFFAOYSA-N;
 MW          165.192;      // g/mol [origin=calculated method=formula-sum]
-Tc          885.80;      // K   [origin=predictive method=joback]
-Pc          39.209;      // bar [origin=predictive method=joback]
-omega       0.8977;      // -   [origin=predictive method=lee-kesler]
-Tb          649.80;      // K   [origin=predictive method=joback]
-HvapTb      65321.0;      // J/mol [origin=predictive method=joback]
+Tc          902.76;      // K   [origin=predictive method=Tb/0.65]
+Pc          98.850;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5538;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          586.79;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69794.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9130318  2274.5054  -123.302);
+    Trange        (540.0  606.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1567.333 -1.4235348 0.00045541031);
+    Trange        (540.0  586.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2360594  0.00153264  0);
+    Trange        (540.0  586.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.218823;
+        B     3816.219;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  540.0;
+        Tmax  586.8;
+    }
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-29.789 0.8985 -0.0006162 1.599e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-23.450849 0.87352741 -0.00059416191 1.5872342e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -308224.0;      // J/mol ideal gas [network, indicative only]
+    s_298     503.766;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 94082.0; }
 }
 groups
 {
@@ -33,9 +66,3 @@ groups
     joback ( { group CH2; count 1; } { group CH; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-azanyl-3-phenyl-propanoic acid" "phenylalanine" "dl-3-phenylalanine" "phenylalanine, dl-" "2-amino-3-phenylpropanoic acid" "phenylalanin" "dl-.beta.-phenylalanine" "dl-2-amino-3-phenylpropanoic acid" "alpha-amino-beta-phenylpropionic acid" "phenylalanine dl-form" "h-dl-phe-oh" "alanine, phenyl-, dl-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -314320.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     495.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-142590.0
-}

@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: isobutyl stearate  (C22H44O2, CAS 646-13-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Isobutyl stearate  (C22H44O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        isobutylStearate;
 formula     C22H44O2;
+reviewStatus interim;
 CAS         646-13-9;
 InChIKey    ORFWYUFLWUWSFM-UHFFFAOYSA-N;
 MW          340.592;      // g/mol [origin=calculated method=formula-sum]
-Tc          934.75;      // K   [origin=predictive method=joback]
-Pc          9.089;      // bar [origin=predictive method=joback]
-omega       0.8418;      // -   [origin=predictive method=lee-kesler]
-Tb          760.74;      // K   [origin=predictive method=joback]
-HvapTb      71585.0;      // J/mol [origin=predictive method=joback]
+Tc          1012.73;      // K   [origin=predictive method=Tb/0.65]
+Pc          49.352;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3171;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          658.27;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66653.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1478914  2135.5015  -142.723);
+    Trange        (310.0  678.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1113.7113 -0.94801211 0.00029853543);
+    Trange        (310.0  658.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.195688  0.0011778  0);
+    Trange        (310.0  658.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.547403;
+        B     2340.1687;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  658.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5726016;
+        D     -0.00108367;
+        E     0;
+        Tmin  310.0;
+        Tmax  658.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.050604771;
+    B     0;
+    Tc    1012.73;
+    n     1.76407;
+    Tmin  310.0;
+    Tmax  658.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (6.617 2.04496 -0.0010816 1.93e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-74.132579 2.3935834 -0.0014465308 3.4319041e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -814547.5;      // J/mol ideal gas [network, indicative only]
+    s_298     1058.062;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 111989.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 3; } { group CH2; count 17; } { group CH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-methylpropyl octadecanoate" "octadecanoic acid, 2-methylpropyl ester" "stearic acid, isobutyl ester" "stearic acid, 2-methylpropyl ester" "stearicacid, isobutyl ester (6ci,7ci,8ci);2-methylpropyl stearate;estol 1476;isobutyl octadecanoate;" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -819970.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1054.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-178450.0
-}

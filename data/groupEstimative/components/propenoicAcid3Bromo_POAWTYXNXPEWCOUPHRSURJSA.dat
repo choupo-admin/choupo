@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propenoic acid, 3-bromo-  (C3H3BrO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        propenoicAcid3Bromo_POAWTYXNXPEWCOUPHRSURJSA;
+formula     C3H3BrO2;
+reviewStatus interim;
+InChIKey    POAWTYXNXPEWCO-UPHRSURJSA-N;
+MW          150.959;      // g/mol [origin=calculated method=formula-sum]
+Tc          750.62;      // K   [origin=predictive method=Tb/0.65]
+Pc          78.749;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4863;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          487.90;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53511.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8890501  2030.9595  -72.0079);
+    Trange        (200.0  507.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.5775178  0.00193621  0);
+    Trange        (200.0  487.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.126464;
+        B     1845.3491;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  487.9;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (19.657227 0.30511563 -0.00022749833 6.6279876e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -302395.0;      // J/mol ideal gas [network, indicative only]
+    s_298     368.402;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 70763.0; }
+}

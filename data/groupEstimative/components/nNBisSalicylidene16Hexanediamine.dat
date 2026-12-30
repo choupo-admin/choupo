@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N‘-Bis(salicylidene)-  1,6-hexanediamine  (C20H24N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nNBisSalicylidene16Hexanediamine;
+formula     C20H24N2O2;
+reviewStatus interim;
+InChIKey    DXVHKINVBJRBGQ-UHFFFAOYSA-N;
+MW          324.424;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1473.6236 -1.3453815 0.00045521407);
+    Trange        (350.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.1630652  0.00082079  0);
+    Trange        (350.0  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.082731924;
+    B     0;
+    Tc    1153.85;
+    n     2.40837;
+    Tmin  350.0;
+    Tmax  550.0;
+}

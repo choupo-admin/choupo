@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl thiocyanate  (C2H3NS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methylThiocyanate;
+formula     C2H3NS;
+reviewStatus interim;
+InChIKey    VYHVQEYOFIYNJP-UHFFFAOYSA-N;
+MW          73.113;      // g/mol [origin=calculated method=formula-sum]
+Tc          609.79;      // K   [origin=predictive method=Tb/0.65]
+Pc          38.544;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2486;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          396.36;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35491.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2476427  1524.9137  -36.8784);
+    Trange        (270.0  416.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1407.2721 -1.3490568 0.00050519666);
+    Trange        (270.0  396.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.5810207  0.00085506  0);
+    Trange        (270.0  396.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.731024;
+        B     1033.5526;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  396.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.0658874;
+    B     0;
+    Tc    609.79;
+    n     0.831429;
+    Tmin  270.0;
+    Tmax  396.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (3.8382468 0.29238885 -0.00019796877 4.9508017e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   167363.0;      // J/mol ideal gas [network, indicative only]
+    s_298     282.437;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 35545.0; }
+}

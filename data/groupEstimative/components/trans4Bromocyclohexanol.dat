@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trans-4-Bromocyclohexanol  (C6H11BrO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        trans4Bromocyclohexanol;
+formula     C6H11BrO;
+reviewStatus interim;
+InChIKey    GCSDUESLOKFUOP-IZLXSQMJSA-N;
+MW          179.057;      // g/mol [origin=calculated method=formula-sum]
+Tc          783.86;      // K   [origin=predictive method=Tb/0.65]
+Pc          67.269;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4313;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          509.51;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54079.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6821465  2009.8088  -79.737);
+    Trange        (360.0  529.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.248236;
+        B     3458.7769;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  509.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.05268485;
+    B     0;
+    Tc    783.86;
+    n     0.717817;
+    Tmin  360.0;
+    Tmax  509.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-8.6688149 0.64416136 -0.00042297582 1.1307433e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -279722.5;      // J/mol ideal gas [network, indicative only]
+    s_298     405.983;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 75580.0; }
+}

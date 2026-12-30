@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Alanine methyl ester  (C4H9NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        alanineMethylEster;
+formula     C4H9NO2;
+reviewStatus interim;
+InChIKey    DWKPPFQULDPWHX-VKHMYHEASA-N;
+MW          103.121;      // g/mol [origin=calculated method=formula-sum]
+Tc          620.64;      // K   [origin=predictive method=Tb/0.65]
+Pc          55.623;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3649;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          403.42;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      41087.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4348992  1487.6222  -67.5492);
+    Trange        (200.0  423.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1394.7675 -1.4337913 0.00057864696);
+    Trange        (200.0  403.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.910227  0.00142949  0);
+    Trange        (200.0  403.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.938118;
+        B     1572.2661;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  403.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.068336886;
+    B     0;
+    Tc    620.64;
+    n     1.13782;
+    Tmin  200.0;
+    Tmax  403.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (7.4796368 0.48911054 -0.00026057408 4.3480103e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -411666.5;      // J/mol ideal gas [network, indicative only]
+    s_298     415.022;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 46298.0; }
+}

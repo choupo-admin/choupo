@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3-Triazolo(5',4'-4,5)pyrimidine, 2'-methyl-6-methylamino-  (C6H8N6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        123Triazolo5445Pyrimidine2Methyl6Methylamino;
+formula     C6H8N6;
+reviewStatus interim;
+InChIKey    YKHRPNXRXNHXLZ-UHFFFAOYSA-N;
+MW          164.172;      // g/mol [origin=calculated method=formula-sum]

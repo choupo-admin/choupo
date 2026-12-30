@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-decanone  (C10H20O, CAS 928-80-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-decanone  (C10H20O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3Decanone;
 formula     C10H20O;
+reviewStatus interim;
 CAS         928-80-3;
 InChIKey    XJLDYKIEURAVBW-UHFFFAOYSA-N;
 MW          156.269;      // g/mol [origin=calculated method=formula-sum]
-Tc          655.12;      // K   [origin=predictive method=joback]
-Pc          22.355;      // bar [origin=predictive method=joback]
-omega       0.6235;      // -   [origin=predictive method=lee-kesler]
-Tb          482.27;      // K   [origin=predictive method=joback]
-HvapTb      44600.0;      // J/mol [origin=predictive method=joback]
+Tc          667.60;      // K   [origin=measured]
+Pc          23.634;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5542;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          483.95;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48228.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.45318  1838.9714  -70.4637);
+    Trange        (280.0  504.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1116.1207 -1.0917593 0.00040394325);
+    Trange        (280.0  484.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3430144  0.00147521  0);
+    Trange        (280.0  484.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.505242;
+        B     1478.1117;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  484.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4451826;
+        D     -0.00172912;
+        E     0;
+        Tmin  280.0;
+        Tmax  484.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.049203715;
+    B     0;
+    Tc    667.60;
+    n     1.07803;
+    Tmin  280.0;
+    Tmax  484.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (1.157 0.92584 -0.0005015 9.876e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-36.370309 1.1101981 -0.00069158981 1.7331722e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -362726.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     568.950;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 60199.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 7; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "decan-3-one" "ethyl heptyl ketone" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -362310.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     572.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-95600.0
-}

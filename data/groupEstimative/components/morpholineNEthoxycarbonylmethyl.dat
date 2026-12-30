@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: morpholine, N-ethoxycarbonylmethyl-  (C8H15NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        morpholineNEthoxycarbonylmethyl;
+formula     C8H15NO3;
+reviewStatus interim;
+InChIKey    SITMDWHJQROIPF-UHFFFAOYSA-N;
+MW          173.212;      // g/mol [origin=calculated method=formula-sum]
+Tc          769.70;      // K   [origin=predictive method=Tb/0.65]
+Pc          54.822;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3642;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          500.31;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50050.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5193686  1950.6036  -68.1491);
+    Trange        (200.0  520.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1354.8441 -1.0197451 0.00031026036);
+    Trange        (200.0  500.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3224812  0.00135149  0);
+    Trange        (200.0  500.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.191079;
+        B     2368.5842;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  500.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5828586;
+        D     -0.00112422;
+        E     0;
+        Tmin  200.0;
+        Tmax  500.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.062217699;
+    B     0;
+    Tc    769.70;
+    n     1.18506;
+    Tmin  200.0;
+    Tmax  500.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (0.7203606 0.81469423 -0.00046084288 9.019375e-08);
+    Trange        (298.15  1000);
+}

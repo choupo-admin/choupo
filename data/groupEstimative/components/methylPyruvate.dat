@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: methyl pyruvate  (C4H6O3, CAS 600-22-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: methyl 2-oxopropanoate  (C4H6O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        methylPyruvate;
 formula     C4H6O3;
+reviewStatus interim;
 CAS         600-22-6;
 InChIKey    CWKLZLBVOJRSOM-UHFFFAOYSA-N;
 MW          102.089;      // g/mol [origin=calculated method=formula-sum]
-Tc          591.88;      // K   [origin=predictive method=joback]
-Pc          42.496;      // bar [origin=predictive method=joback]
-omega       0.4786;      // -   [origin=predictive method=lee-kesler]
-Tb          403.21;      // K   [origin=predictive method=joback]
-HvapTb      38651.0;      // J/mol [origin=predictive method=joback]
+Tc          638.77;      // K   [origin=predictive method=Tb/0.65]
+Pc          48.051;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3155;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          415.20;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      40677.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.2837052  1484.8844  -68.1038);
+    Trange        (250.0  435.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1505.446 -1.531622 0.00060167399);
+    Trange        (250.0  415.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8311431  0.00129638  0);
+    Trange        (250.0  415.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.250117;
+        B     1295.5834;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  415.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.284288;
+        D     -0.00172965;
+        E     0;
+        Tmin  250.0;
+        Tmax  415.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.062201258;
+    B     0;
+    Tc    638.77;
+    n     1.02432;
+    Tmin  250.0;
+    Tmax  415.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (32.02 0.30104 -8.05e-05 -2.974e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (13.631487 0.39935931 -0.00023663216 4.9901797e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -517288.5;      // J/mol ideal gas [network, indicative only]
+    s_298     396.272;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 48600.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group CdO; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl 2-oxidanylidenepropanoate" "methyl 2-oxopropanoate" "pyruvic acid, methyl ester" "methylpyruvate" "pyruvic acid methyl ester" "methyl 2-oxopropionate" "propanoic acid, 2-oxo-, methyl ester" "methylglyoxylic acid methyl ester" "pyruvic acid methylester" "2-oxopropanoic acid methyl ester" "2-oxo-propionic acid methyl ester" "propanoic acid, 2-oxo-,methyl ester" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -555750.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     389.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-456490.0
-}

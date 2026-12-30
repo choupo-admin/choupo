@@ -1,25 +1,67 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-tert-butylbenzoic acid  (C11H14O2, CAS 1077-58-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-tert-butylbenzoic acid  (C11H14O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2TertButylbenzoicAcid;
 formula     C11H14O2;
+reviewStatus interim;
 CAS         1077-58-3;
 InChIKey    ZDFKSZDMHJHQHS-UHFFFAOYSA-N;
 MW          178.231;      // g/mol [origin=calculated method=formula-sum]
-Tc          855.34;      // K   [origin=predictive method=joback]
-Pc          29.218;      // bar [origin=predictive method=joback]
-omega       0.7173;      // -   [origin=predictive method=lee-kesler]
-Tb          625.22;      // K   [origin=predictive method=joback]
-HvapTb      58886.0;      // J/mol [origin=predictive method=joback]
+Tc          845.34;      // K   [origin=predictive method=Tb/0.65]
+Pc          88.313;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5200;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          549.47;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62891.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8898083  2192.3839  -100.587);
+    Trange        (360.0  569.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1325.7741 -0.97406694 0.00027708657);
+    Trange        (360.0  549.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2680592  0.0016095  0);
+    Trange        (360.0  549.5);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8076796;
+        D     -0.00056087;
+        E     0;
+        Tmin  360.0;
+        Tmax  549.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.044757469;
+    B     0;
+    Tc    845.34;
+    n     0.77777;
+    Tmin  360.0;
+    Tmax  549.5;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -387021.5;      // J/mol ideal gas [network, indicative only]
+    s_298     489.649;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 83271.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group CH3; count 3; } { group C; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(tert-butyl)benzoic acid" "2-tert-butylbenzoicacid" "tert-butylbenzoic acid" "2-tert-butyl-benzoic acid" "benzoic acid,2-(1,1-dimethylethyl)-" "benzoic acid, 2-(1,1-dimethylethyl)-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -404330.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     486.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-196550.0
-}

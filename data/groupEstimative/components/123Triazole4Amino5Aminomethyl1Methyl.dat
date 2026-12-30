@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3-Triazole, 4-amino-5-aminomethyl-1-methyl-  (C4H9N5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        123Triazole4Amino5Aminomethyl1Methyl;
+formula     C4H9N5;
+reviewStatus interim;
+InChIKey    DXUVORFIFLMDTG-UHFFFAOYSA-N;
+MW          127.151;      // g/mol [origin=calculated method=formula-sum]
+Tc          1003.82;      // K   [origin=predictive method=Tb/0.65]
+Pc          64.765;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4126;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          652.48;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69936.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5078954  2362.2685  -127.788);
+    Trange        (200.0  672.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2039727  0.00151932  0);
+    Trange        (200.0  652.5);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (0.11967451 0.63019783 -0.00031875121 3.3456907e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   219327.0;      // J/mol ideal gas [network, indicative only]
+    s_298     442.618;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 79716.0; }
+}

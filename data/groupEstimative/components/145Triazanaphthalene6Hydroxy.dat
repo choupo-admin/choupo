@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4,5-Triazanaphthalene, 6-hydroxy-  (C7H5N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        145Triazanaphthalene6Hydroxy;
+formula     C7H5N3O;
+reviewStatus interim;
+InChIKey    KGCASACLSNTYGM-UHFFFAOYSA-N;
+MW          147.137;      // g/mol [origin=calculated method=formula-sum]
+Tc          937.24;      // K   [origin=predictive method=Tb/0.65]
+Pc          50.006;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3292;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          609.21;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60273.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3310551  2205.439  -99.3181);
+    Trange        (200.0  629.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0408436  0.00156031  0);
+    Trange        (200.0  609.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.019955;
+        B     3048.915;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  609.2;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-21.124575 0.66192701 -0.00048322191 1.3138927e-07);
+    Trange        (298.15  1000);
+}

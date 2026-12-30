@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinazoline, 4-t-butyl-  (C12H14N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinazoline4TButyl;
+formula     C12H14N2;
+reviewStatus interim;
+InChIKey    DQBLDODOFYOPBJ-UHFFFAOYSA-N;
+MW          186.258;      // g/mol [origin=calculated method=formula-sum]
+Tc          862.22;      // K   [origin=predictive method=Tb/0.65]
+Pc          52.293;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3475;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          560.44;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55499.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4535687  2143.499  -78.5224);
+    Trange        (200.0  580.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1349.028 -1.091543 0.00034695462);
+    Trange        (200.0  560.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3404463  0.00134546  0);
+    Trange        (200.0  560.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.388233;
+        B     2536.7898;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  560.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.059335732;
+    B     0;
+    Tc    862.22;
+    n     1.21952;
+    Tmin  200.0;
+    Tmax  560.4;
+}

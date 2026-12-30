@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diisopentyl hexylphosphonate  (C16H35O3P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diisopentylHexylphosphonate;
+formula     C16H35O3P;
+reviewStatus interim;
+InChIKey    NWGXZZMAYKXWGX-UHFFFAOYSA-N;
+MW          306.427;      // g/mol [origin=calculated method=formula-sum]
+Tc          931.51;      // K   [origin=predictive method=Tb/0.65]
+Pc          57.164;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3713;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          605.48;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62696.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.3992245  2160.8746  -113.646);
+    Trange        (200.0  625.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1201.5105 -1.0707674 0.00036329355);
+    Trange        (200.0  605.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.0475505  0.00111324  0);
+    Trange        (200.0  605.5);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6392292;
+        D     -0.00106354;
+        E     0;
+        Tmin  200.0;
+        Tmax  605.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.053802953;
+    B     0;
+    Tc    931.51;
+    n     1.72838;
+    Tmin  200.0;
+    Tmax  605.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-18.258026 1.6704378 -0.00091019357 1.7493248e-07);
+    Trange        (298.15  1000);
+}

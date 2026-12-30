@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-acetylpyrrole  (C6H7NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Acetylpyrrole;
+formula     C6H7NO;
+reviewStatus interim;
+InChIKey    OMYOJDLCFAUIHN-UHFFFAOYSA-N;
+MW          109.128;      // g/mol [origin=calculated method=formula-sum]
+Tc          718.80;      // K   [origin=predictive method=Tb/0.65]
+Pc          52.678;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3533;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          467.22;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45820.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5461924  1880.3454  -53.0935);
+    Trange        (200.0  487.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1404.3141 -1.2488487 0.00043952563);
+    Trange        (200.0  467.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.769344  0.00168746  0);
+    Trange        (200.0  467.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.610308;
+        B     1677.7639;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  467.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.065701311;
+    B     0;
+    Tc    718.80;
+    n     0.906945;
+    Tmin  200.0;
+    Tmax  467.2;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -67111.0;      // J/mol ideal gas [network, indicative only]
+    s_298     383.974;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 53319.0; }
+}

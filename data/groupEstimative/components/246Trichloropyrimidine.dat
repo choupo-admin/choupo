@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4,6-trichloropyrimidine  (C4HCl3N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        246Trichloropyrimidine;
+formula     C4HCl3N2;
+reviewStatus interim;
+InChIKey    DPVIABCMTHHTGB-UHFFFAOYSA-N;
+MW          183.416;      // g/mol [origin=calculated method=formula-sum]
+Tc          799.70;      // K   [origin=predictive method=Tb/0.65]
+Pc          30.525;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1655;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          519.81;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44095.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8962329  1775.6462  -63.4021);
+    Trange        (300.0  539.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1959.1195 -1.516344 0.00045892203);
+    Trange        (300.0  519.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0010181  0.00103152  0);
+    Trange        (300.0  519.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.205774;
+        B     2106.823;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  519.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.069829828;
+    B     0;
+    Tc    799.70;
+    n     1.11976;
+    Tmin  300.0;
+    Tmax  519.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (25.782014 0.38727734 -0.00033957144 1.0915183e-07);
+    Trange        (298.15  1000);
+}

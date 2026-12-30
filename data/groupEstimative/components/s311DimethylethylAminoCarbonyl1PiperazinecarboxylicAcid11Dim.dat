@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (S)-3-[[(1,1-dimethylethyl)amino]carbonyl]-1-piperazinecarboxylic acid 1,1-dimethylethyl ester  (C14H27N3O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        s311DimethylethylAminoCarbonyl1PiperazinecarboxylicAcid11Dim;
+formula     C14H27N3O3;
+reviewStatus interim;
+InChIKey    NASIOHFAYPRIAC-JTQLQIEISA-N;
+MW          285.388;      // g/mol [origin=calculated method=formula-sum]
+Tc          675.13;      // K   [origin=predictive method=Tb/0.65]
+Pc          6.748;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.1000;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          438.83;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      20423.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (2.2259329  889.84925  -38.038);
+    Trange        (290.0  458.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1487.2533 -1.3424686 0.00047062849);
+    Trange        (290.0  438.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.3534028  0.00019708  0);
+    Trange        (290.0  438.8);
+}
+surfaceTension   // network, screening only
+{
+    A     0.062392693;
+    B     0;
+    Tc    675.13;
+    n     0.939962;
+    Tmin  290.0;
+    Tmax  438.8;
+}

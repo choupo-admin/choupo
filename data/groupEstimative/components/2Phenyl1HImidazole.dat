@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-phenyl-1H-imidazole  (C9H8N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Phenyl1HImidazole;
+formula     C9H8N2;
+reviewStatus interim;
+InChIKey    ZCUJYXPAKHMBAZ-UHFFFAOYSA-N;
+MW          144.177;      // g/mol [origin=calculated method=formula-sum]
+Tc          929.15;      // K   [origin=predictive method=Tb/0.65]
+Pc          46.284;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3034;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          603.95;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58458.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          419.95;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2575151  2159.4555  -96.0556);
+    Trange        (419.9  623.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1537.0569 -1.4645399 0.000497021);
+    Trange        (419.9  603.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0196552  0.00152511  0);
+    Trange        (419.9  603.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.061599;
+        B     2504.8191;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  419.9;
+        Tmax  603.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.060825913;
+    B     0;
+    Tc    929.15;
+    n     1.01515;
+    Tmin  419.9;
+    Tmax  603.9;
+}

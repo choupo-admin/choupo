@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: cyclooctanone  (C8H14O, CAS 502-49-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: cyclooctanone  (C8H14O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        cyclooctanone;
 formula     C8H14O;
+reviewStatus interim;
 CAS         502-49-8;
 InChIKey    IIRFCWANHMSDCG-UHFFFAOYSA-N;
 MW          126.199;      // g/mol [origin=calculated method=formula-sum]
-Tc          722.01;      // K   [origin=predictive method=joback]
-Pc          36.159;      // bar [origin=predictive method=joback]
-omega       0.3379;      // -   [origin=predictive method=lee-kesler]
-Tb          483.22;      // K   [origin=predictive method=joback]
-HvapTb      38731.0;      // J/mol [origin=predictive method=joback]
+Tc          726.45;      // K   [origin=predictive method=Tb/0.65]
+Pc          42.113;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2753;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          472.19;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      43896.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2551508  1755.9694  -58.9677);
+    Trange        (320.0  492.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1163.6474 -0.78394746 0.00021323747);
+    Trange        (320.0  472.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8801859  0.00185249  0);
+    Trange        (320.0  472.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.196051;
+        B     1690.3467;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  472.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6344004;
+        D     -0.00125043;
+        E     0;
+        Tmin  320.0;
+        Tmax  472.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.050239996;
+    B     0;
+    Tc    726.45;
+    n     0.754229;
+    Tmin  320.0;
+    Tmax  472.2;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +75,15 @@ idealGasHeatCapacity
     coefficients  (-49.74 0.7249 -0.000211 -5.1e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2; count 6; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH2_ring; count 7; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "cyclooctyloxy" "cyclooctan-1-one" "cyclooctanon" "oxocyclooctane" "m223" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -283810.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     440.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-98150.0
 }
+groups
+{
+    unifac ( { group CH2; count 6; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2_ring; count 7; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "cyclooctyloxy" "cyclooctan-1-one" "cyclooctanon" "oxocyclooctane" "m223" );

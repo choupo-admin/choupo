@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: succinimide  (C4H5NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        succinimide;
+formula     C4H5NO2;
+reviewStatus interim;
+InChIKey    KZNICNPSHKQLFF-UHFFFAOYSA-N;
+MW          99.089;      // g/mol [origin=calculated method=formula-sum]
+Tc          873.18;      // K   [origin=predictive method=Tb/0.65]
+Pc          72.039;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4522;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          567.57;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61697.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7021097  2204.6673  -98.1279);
+    Trange        (400.0  587.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1657.8953 -1.3848154 0.00043037443);
+    Trange        (400.0  567.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.6004328  0.00190327  0);
+    Trange        (400.0  567.6);
+}
+surfaceTension   // network, screening only
+{
+    A     0.065758487;
+    B     0;
+    Tc    873.18;
+    n     0.565554;
+    Tmin  400.0;
+    Tmax  567.6;
+}

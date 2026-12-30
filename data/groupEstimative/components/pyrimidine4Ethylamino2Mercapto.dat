@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 4-ethylamino-2-mercapto-  (C6H9N3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine4Ethylamino2Mercapto;
+formula     C6H9N3S;
+reviewStatus interim;
+InChIKey    USRSRJYWYYKJAY-UHFFFAOYSA-N;
+MW          155.219;      // g/mol [origin=calculated method=formula-sum]
+Tc          986.17;      // K   [origin=predictive method=Tb/0.65]
+Pc          39.545;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2498;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          641.01;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59468.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0848639  2201.0405  -101.424);
+    Trange        (200.0  661.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2008733  0.00150247  0);
+    Trange        (200.0  641.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.113154;
+        B     3438.9355;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  641.0;
+    }
+}

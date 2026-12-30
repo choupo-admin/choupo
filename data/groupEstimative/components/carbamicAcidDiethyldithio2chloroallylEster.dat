@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Carbamic acid, diethyldithio-2chloroallyl ester  (C8H14ClNS2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        carbamicAcidDiethyldithio2chloroallylEster;
+formula     C8H14ClNS2;
+reviewStatus interim;
+InChIKey    XJCLWVXTCRQIDI-UHFFFAOYSA-N;
+MW          223.777;      // g/mol [origin=calculated method=formula-sum]
+Tc          919.48;      // K   [origin=predictive method=Tb/0.65]
+Pc          67.102;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4291;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          597.66;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63671.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6481808  2314.8242  -99.0446);
+    Trange        (200.0  617.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1502.0029 -1.2495204 0.00040223162);
+    Trange        (200.0  597.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4839965  0.00117991  0);
+    Trange        (200.0  597.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.081526;
+        B     2377.2593;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  597.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6624268;
+        D     -0.00105126;
+        E     0;
+        Tmin  200.0;
+        Tmax  597.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.065961202;
+    B     0;
+    Tc    919.48;
+    n     1.55356;
+    Tmin  200.0;
+    Tmax  597.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (4.5462795 0.92634386 -0.00055979098 1.2455056e-07);
+    Trange        (298.15  1000);
+}

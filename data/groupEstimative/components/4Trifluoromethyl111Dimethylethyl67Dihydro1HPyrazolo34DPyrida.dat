@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-trifluoromethyl-1-(1,1-dimethylethyl)-6,7-dihydro-1H-pyrazolo[3,4-d]pyridazin-7-one  (C10H11F3N4O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Trifluoromethyl111Dimethylethyl67Dihydro1HPyrazolo34DPyrida;
+formula     C10H11F3N4O;
+reviewStatus interim;
+InChIKey    FDMLNIIACUUBSU-UHFFFAOYSA-N;
+MW          260.219;      // g/mol [origin=calculated method=formula-sum]
+Tc          896.23;      // K   [origin=predictive method=Tb/0.65]
+Pc          70.267;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4415;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          582.55;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63418.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6229739  2184.0487  -109.528);
+    Trange        (440.0  602.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1577.2002 -1.3977818 0.00044913133);
+    Trange        (440.0  582.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  6.1380853  0.0015065  0);
+    Trange        (440.0  582.5);
+}

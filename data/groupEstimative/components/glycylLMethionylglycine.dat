@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: glycyl-L-methionylglycine  (C9H17N3O4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        glycylLMethionylglycine;
+formula     C9H17N3O4S;
+reviewStatus interim;
+InChIKey    HHRODZSXDXMUHS-LURJTMIESA-N;
+MW          263.312;      // g/mol [origin=calculated method=formula-sum]
+Tc          808.55;      // K   [origin=predictive method=Tb/0.65]
+Pc          10.511;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.1000;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          525.56;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      30451.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (2.7033979  1263.7558  -57.0957);
+    Trange        (390.0  545.6);
+}

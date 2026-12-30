@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetic acid, 2-(4-fluorophenyl)sulfonyl-  (C8H7FO4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        aceticAcid24FluorophenylSulfonyl;
+formula     C8H7FO4S;
+reviewStatus interim;
+InChIKey    CMEDGBAZGURHOI-UHFFFAOYSA-N;
+MW          218.198;      // g/mol [origin=calculated method=formula-sum]
+Tc          1066.67;      // K   [origin=predictive method=Tb/0.65]
+Pc          43.708;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2788;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          693.34;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67317.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0793384  2268.6912  -136.415);
+    Trange        (200.0  713.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2051.7223 -2.3022844 0.00090947778);
+    Trange        (200.0  693.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3259272  0.00177817  0);
+    Trange        (200.0  693.3);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (21.574169 0.74827877 -0.00051294859 1.3003042e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -771629.5;      // J/mol ideal gas [network, indicative only]
+    s_298     500.786;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 122436.0; }
+}

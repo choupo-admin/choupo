@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-[(diphenylmethyl)thio]-1H-benzimidazole  (C20H16N2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2DiphenylmethylThio1HBenzimidazole;
+formula     C20H16N2S;
+reviewStatus interim;
+InChIKey    UAXGMKLORLJGIY-UHFFFAOYSA-N;
+MW          316.422;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.0145849  0.00085258  0);
+    Trange        (440.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.400536;
+        B     4374.21;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  440.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.079551205;
+    B     0;
+    Tc    1153.85;
+    n     2.32607;
+    Tmin  440.0;
+    Tmax  550.0;
+}

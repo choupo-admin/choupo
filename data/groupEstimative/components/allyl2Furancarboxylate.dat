@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Allyl 2-furancarboxylate  (C8H8O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        allyl2Furancarboxylate;
+formula     C8H8O3;
+reviewStatus interim;
+InChIKey    SJRQTHAMRUOPBJ-UHFFFAOYSA-N;
+MW          152.149;      // g/mol [origin=calculated method=formula-sum]
+Tc          751.64;      // K   [origin=predictive method=Tb/0.65]
+Pc          59.710;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3936;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          488.57;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49880.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6220714  1952.36  -65.643);
+    Trange        (200.0  508.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1505.6448 -1.3992305 0.00050716094);
+    Trange        (200.0  488.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1049884  0.00141788  0);
+    Trange        (200.0  488.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.09111;
+        B     1831.6033;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  488.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6591416;
+        D     -0.00087227;
+        E     0;
+        Tmin  200.0;
+        Tmax  488.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.068844379;
+    B     0;
+    Tc    751.64;
+    n     1.23345;
+    Tmin  200.0;
+    Tmax  488.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-12.831897 0.7774243 -0.00054987009 1.5419339e-07);
+    Trange        (298.15  1000);
+}

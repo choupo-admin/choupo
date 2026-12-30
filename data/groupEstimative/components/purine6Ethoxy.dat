@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 6-ethoxy-  (C7H8N4O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        purine6Ethoxy;
+formula     C7H8N4O;
+reviewStatus interim;
+InChIKey    BMLKPGJBYUTIHT-UHFFFAOYSA-N;
+MW          164.168;      // g/mol [origin=calculated method=formula-sum]
+Tc          1037.17;      // K   [origin=predictive method=Tb/0.65]
+Pc          32.700;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1854;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          674.16;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59217.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8817475  2207.4777  -104.638);
+    Trange        (200.0  694.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1662.256 -1.8306726 0.00071713524);
+    Trange        (200.0  674.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2848002  0.00143914  0);
+    Trange        (200.0  674.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.832596;
+        B     3742.3596;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  674.2;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-12.556063 0.7380305 -0.00047090081 1.0331633e-07);
+    Trange        (298.15  1000);
+}

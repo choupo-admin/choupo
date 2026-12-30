@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: imidazole, 4(5)-formyl-  (C4H4N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        imidazole45Formyl;
+formula     C4H4N2O;
+reviewStatus interim;
+InChIKey    ZQEXIXXJFSQPNA-UHFFFAOYSA-N;
+MW          96.089;      // g/mol [origin=calculated method=formula-sum]
+Tc          935.79;      // K   [origin=predictive method=Tb/0.65]
+Pc          56.007;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3676;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          608.26;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61988.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.450192  2257.1788  -100.403);
+    Trange        (200.0  628.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.6752162  0.00180137  0);
+    Trange        (200.0  608.3);
+}
+surfaceTension   // network, screening only
+{
+    A     0.091800174;
+    B     0;
+    Tc    935.79;
+    n     1.21546;
+    Tmin  200.0;
+    Tmax  608.3;
+}

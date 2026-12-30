@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3,4-tetrahydro-5,8-dimethyl-1-octylnaphthalene  (C20H32)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1234Tetrahydro58Dimethyl1Octylnaphthalene;
+formula     C20H32;
+reviewStatus interim;
+InChIKey    YGXXXFDZLBVJPP-UHFFFAOYSA-N;
+MW          272.476;      // g/mol [origin=calculated method=formula-sum]
+Tc          994.51;      // K   [origin=predictive method=Tb/0.65]
+Pc          45.244;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2941;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          646.43;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62551.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1953689  2244.9725  -110.591);
+    Trange        (200.0  666.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1166.6721 -0.93395092 0.00028800035);
+    Trange        (200.0  646.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.9018305  0.00116774  0);
+    Trange        (200.0  646.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.338881;
+        B     3466.5437;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  646.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.053831901;
+    B     0;
+    Tc    994.51;
+    n     1.626;
+    Tmin  200.0;
+    Tmax  646.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-97.55928 2.0175885 -0.0013573591 3.7608335e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -192760.5;      // J/mol ideal gas [network, indicative only]
+    s_298     736.249;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 97272.0; }
+}

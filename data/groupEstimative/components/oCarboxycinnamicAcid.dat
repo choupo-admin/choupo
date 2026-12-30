@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: o-Carboxycinnamic acid  (C10H8O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        oCarboxycinnamicAcid;
+formula     C10H8O4;
+reviewStatus interim;
+InChIKey    SCWPNMHQRGNQHH-UHFFFAOYSA-N;
+MW          192.170;      // g/mol [origin=calculated method=formula-sum]
+Tc          1004.33;      // K   [origin=predictive method=Tb/0.65]
+Pc          94.228;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5316;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          652.82;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      78191.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.7413152  2340.0402  -158.678);
+    Trange        (450.0  672.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1836.0792 -1.8025482 0.00061420519);
+    Trange        (450.0  652.8);
+}
+surfaceTension   // network, screening only
+{
+    A     0.062293876;
+    B     0;
+    Tc    1004.33;
+    n     1.11204;
+    Tmin  450.0;
+    Tmax  652.8;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -576767.5;      // J/mol ideal gas [network, indicative only]
+    s_298     514.399;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 119436.0; }
+}

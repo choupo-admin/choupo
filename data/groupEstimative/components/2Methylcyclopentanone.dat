@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-methylcyclopentanone  (C6H10O, CAS 1120-72-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-methylcyclopentanone  (C6H10O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Methylcyclopentanone;
 formula     C6H10O;
+reviewStatus interim;
 CAS         1120-72-5;
 InChIKey    ZIXLDMFVRPABBX-UHFFFAOYSA-N;
 MW          98.145;      // g/mol [origin=calculated method=formula-sum]
-Tc          637.72;      // K   [origin=predictive method=joback]
-Pc          40.108;      // bar [origin=predictive method=joback]
-omega       0.3098;      // -   [origin=predictive method=lee-kesler]
-Tb          419.98;      // K   [origin=predictive method=joback]
-HvapTb      33454.0;      // J/mol [origin=predictive method=joback]
+Tc          631.00;      // K   [origin=measured]
+Pc          34.441;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3143;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          421.71;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      38961.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2524104  1575.9529  -50.6088);
+    Trange        (200.0  441.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1208.5954 -1.0699481 0.00038013605);
+    Trange        (200.0  421.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.6824581  0.00167383  0);
+    Trange        (200.0  421.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.049028;
+        B     1245.3873;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  421.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.443823;
+        D     -0.00173535;
+        E     0;
+        Tmin  200.0;
+        Tmax  421.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.064299698;
+    B     0;
+    Tc    631.00;
+    n     1.10746;
+    Tmin  200.0;
+    Tmax  421.7;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +75,15 @@ idealGasHeatCapacity
     coefficients  (-26.62 0.53722 -0.000186 -1.33e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 1; } { group CH2_ring; count 3; } { group CH_ring; count 1; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "2-methylcyclopentan-1-one" "cyclopentanone, 2-methyl-" ".alpha.-methylcyclopentanone" "cyclopentanone, methyl-" "alpha-methylcyclopentanone" "2-methyl-cyclopentan-1-one" "cyclopentan-1-one, 2-methyl-" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -244390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     260.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-86400.0
 }
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 1; } { group CH2_ring; count 3; } { group CH_ring; count 1; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-methylcyclopentan-1-one" "cyclopentanone, 2-methyl-" ".alpha.-methylcyclopentanone" "cyclopentanone, methyl-" "alpha-methylcyclopentanone" "2-methyl-cyclopentan-1-one" "cyclopentan-1-one, 2-methyl-" );

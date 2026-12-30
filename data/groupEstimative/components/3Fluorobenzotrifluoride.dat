@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-fluorobenzotrifluoride  (C7H4F4, CAS 401-80-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-Fluoro-3-(trifluoromethyl)benzene  (C7H4F4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3Fluorobenzotrifluoride;
 formula     C7H4F4;
+reviewStatus interim;
 CAS         401-80-9;
 InChIKey    GBOWGKOVMBDPJF-UHFFFAOYSA-N;
 MW          164.101;      // g/mol [origin=calculated method=formula-sum]
-Tc          566.65;      // K   [origin=predictive method=joback]
-Pc          33.220;      // bar [origin=predictive method=joback]
-omega       0.3737;      // -   [origin=predictive method=lee-kesler]
-Tb          385.27;      // K   [origin=predictive method=joback]
-HvapTb      29550.0;      // J/mol [origin=predictive method=joback]
+Tc          571.35;      // K   [origin=predictive method=Tb/0.65]
+Pc          40.928;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2618;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          371.38;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      34748.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1285292  1291.612  -58.0926);
+    Trange        (200.0  391.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2139.8675 -3.4849302 0.0020425469);
+    Trange        (200.0  371.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8061026  0.00170106  0);
+    Trange        (200.0  371.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.072439;
+        B     1109.0017;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  371.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.7225214;
+        D     -0.00219438;
+        E     0;
+        Tmin  200.0;
+        Tmax  371.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.14205695;
+    B     0;
+    Tc    571.35;
+    n     2.47904;
+    Tmin  200.0;
+    Tmax  371.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-23.19 0.7034 -0.00055856 1.67e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-48.964081 0.86761331 -0.00080327862 2.9235145e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -792200.0;      // J/mol ideal gas [measured]
+    s_298     388.971;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 35266.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group C; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group F; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-fluoranyl-3-(trifluoromethyl)benzene" "m-fluorobenzotrifluoride" "1-fluoro-3-(trifluoromethyl)benzene" "alpha,alpha,alpha,3-tetrafluorotoluene" "benzene, 1-fluoro-3-(trifluoromethyl)-" "trifluoromethyl-3-fluorobenzene" "a,a,a,3-tetrafluorotoluene" "1-fluoro-3-(trifluoro-methyl)benzene" "3-(trifluoromethyl)fluorobenzene" "3-fluoro-1-(trifluoromethyl)benzene" "m-fluorotrifluorotoluene" "m-fluoro-trifluorotoluene" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -755940.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     404.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-665560.0
-}

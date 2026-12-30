@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Methyl-4-(1-methylethenylsulfonyl)benzene  (C10H12O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Methyl41MethylethenylsulfonylBenzene;
+formula     C10H12O2S;
+reviewStatus interim;
+InChIKey    FNWOMDYVPDCDJB-UHFFFAOYSA-N;
+MW          196.264;      // g/mol [origin=calculated method=formula-sum]
+Tc          904.02;      // K   [origin=predictive method=Tb/0.65]
+Pc          45.683;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3000;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          587.62;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56456.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2696932  2128.8738  -88.3465);
+    Trange        (380.0  607.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1533.866 -1.337193 0.0004295049);
+    Trange        (380.0  587.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2279686  0.00149194  0);
+    Trange        (380.0  587.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.673441;
+        B     2297.958;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  380.0;
+        Tmax  587.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7818382;
+        D     -0.00067559;
+        E     0;
+        Tmin  380.0;
+        Tmax  587.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.057184751;
+    B     0;
+    Tc    904.02;
+    n     1.17893;
+    Tmin  380.0;
+    Tmax  587.6;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -196700.0;      // J/mol ideal gas [measured]
+    s_298     464.178;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 87358.0; }
+}

@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-methoxy-2-Thiophenecarboxylic acid  (C6H6O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        5Methoxy2ThiophenecarboxylicAcid;
+formula     C6H6O3S;
+reviewStatus interim;
+InChIKey    ILLPXKQRQUSURG-UHFFFAOYSA-N;
+MW          158.171;      // g/mol [origin=calculated method=formula-sum]
+Tc          903.13;      // K   [origin=predictive method=Tb/0.65]
+Pc          89.599;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5223;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          587.03;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67947.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8472375  2275.9571  -116.942);
+    Trange        (200.0  607.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1813.5356 -1.7622857 0.00064322474);
+    Trange        (200.0  587.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9783522  0.00188396  0);
+    Trange        (200.0  587.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.126074;
+        B     2911.3293;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  587.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.078112456;
+    B     0;
+    Tc    903.13;
+    n     1.19102;
+    Tmin  200.0;
+    Tmax  587.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (17.925586 0.56585234 -0.00036910486 8.7857365e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -440527.5;      // J/mol ideal gas [network, indicative only]
+    s_298     419.730;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 91484.0; }
+}

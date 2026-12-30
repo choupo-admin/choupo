@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(4-fluorophenyl)-4-(naphthalen-1-yloxy)pyrimidin-2-amine  (C20H14FN3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n4Fluorophenyl4Naphthalen1YloxyPyrimidin2Amine;
+formula     C20H14FN3O;
+reviewStatus interim;
+InChIKey    XVJSOYQGAGIGCH-UHFFFAOYSA-N;
+MW          331.350;      // g/mol [origin=calculated method=formula-sum]
+Tm          565.33;      // K   [origin=measured]

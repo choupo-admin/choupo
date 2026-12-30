@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (R)-ketamine  (C13H16ClNO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        rKetamine;
+formula     C13H16ClNO;
+reviewStatus interim;
+InChIKey    YQEZLKZALYSWHR-CYBMUJFWSA-N;
+MW          237.727;      // g/mol [origin=calculated method=formula-sum]
+Tc          981.84;      // K   [origin=predictive method=Tb/0.65]
+Pc          39.443;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2498;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          638.20;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58982.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          394.10;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1019508  2218.2367  -96.6667);
+    Trange        (394.1  658.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5218343  0.00132097  0);
+    Trange        (394.1  638.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.3001;
+        B     3196.1001;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  394.1;
+        Tmax  638.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.052604024;
+    B     0;
+    Tc    981.84;
+    n     1.08898;
+    Tmin  394.1;
+    Tmax  638.2;
+}

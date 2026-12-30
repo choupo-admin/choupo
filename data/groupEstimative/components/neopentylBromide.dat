@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: neopentyl bromide  (C5H11Br, CAS 630-17-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-bromo-2,2-dimethylpropane  (C5H11Br)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        neopentylBromide;
 formula     C5H11Br;
+reviewStatus interim;
 CAS         630-17-1;
 InChIKey    CQWYAXCOVZKLHY-UHFFFAOYSA-N;
 MW          151.047;      // g/mol [origin=calculated method=formula-sum]
-Tc          574.79;      // K   [origin=predictive method=joback]
-Pc          38.579;      // bar [origin=predictive method=joback]
-omega       0.2803;      // -   [origin=predictive method=lee-kesler]
-Tb          376.93;      // K   [origin=predictive method=joback]
-HvapTb      31863.0;      // J/mol [origin=predictive method=joback]
+Tc          578.84;      // K   [origin=predictive method=Tb/0.65]
+Pc          34.475;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2038;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          376.24;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      33493.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.951562  1259.8328  -56.9636);
+    Trange        (200.0  396.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1602.1963 -1.5472863 0.00059864272);
+    Trange        (200.0  376.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8351704  0.00126307  0);
+    Trange        (200.0  376.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.733189;
+        B     1071.4722;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  376.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.878195;
+        D     -0.00181235;
+        E     0;
+        Tmin  200.0;
+        Tmax  376.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.071783587;
+    B     0;
+    Tc    578.84;
+    n     1.45142;
+    Tmin  200.0;
+    Tmax  376.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-17.939 0.64286 -0.0004914 1.543e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-15.238633 0.60956249 -0.00040199408 1.1086077e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -143131.0;      // J/mol ideal gas [network, indicative only]
+    s_298     371.385;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 36749.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 3; } { group CH2; count 1; } { group C; count 1; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-bromanyl-2,2-dimethyl-propane" "1-bromo-2,2-dimethylpropane" "propane, 1-bromo-2,2-dimethyl-" "neopentylbromide" "1-bromo-2,2-dimethylpropane;2,2-dimethyl-1-bromopropane;2,2-dimethylpropyl bromide;neopentyl bromide;" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -128950.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     362.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=8380.0
-}

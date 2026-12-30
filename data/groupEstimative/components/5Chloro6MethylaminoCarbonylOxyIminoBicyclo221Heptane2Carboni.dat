@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-chloro-6-[[[(methylamino)carbonyl]oxy]imino]bicyclo[2.2.1]-heptane-2-carbonitrile  (C10H12ClN3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        5Chloro6MethylaminoCarbonylOxyIminoBicyclo221Heptane2Carboni;
+formula     C10H12ClN3O2;
+reviewStatus interim;
+InChIKey    QCQPGRMMDFIQMB-UHFFFAOYSA-N;
+MW          241.675;      // g/mol [origin=calculated method=formula-sum]
+Tc          822.52;      // K   [origin=predictive method=Tb/0.65]
+Pc          10.135;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.1000;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          534.64;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      30414.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          431.60;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (2.6730807  1280.1187  -54.7192);
+    Trange        (431.6  554.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.708849  0.00109513  0);
+    Trange        (431.6  534.6);
+}

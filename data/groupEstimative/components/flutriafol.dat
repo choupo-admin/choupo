@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: flutriafol  (C16H13F2N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        flutriafol;
+formula     C16H13F2N3O;
+reviewStatus interim;
+InChIKey    JWUCHKBSVLQQCO-UHFFFAOYSA-N;
+MW          301.296;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1718.774 -1.7502606 0.00063619553);
+    Trange        (400.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.0676137  0.00080196  0);
+    Trange        (400.0  550.0);
+}

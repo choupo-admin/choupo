@@ -1,31 +1,61 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: triethylenediamine  (C6H12N2, CAS 280-57-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,4-diazabicyclo[2.2.2]octane  (C6H12N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        triethylenediamine;
 formula     C6H12N2;
+reviewStatus interim;
 CAS         280-57-9;
 InChIKey    IMNIMPAHZVJRPE-UHFFFAOYSA-N;
 MW          112.176;      // g/mol [origin=calculated method=formula-sum]
-Tc          577.69;      // K   [origin=predictive method=joback]
-Pc          46.151;      // bar [origin=predictive method=joback]
-omega       0.4035;      // -   [origin=predictive method=lee-kesler]
-Tb          384.58;      // K   [origin=predictive method=joback]
-HvapTb      33480.0;      // J/mol [origin=predictive method=joback]
+Tc          661.82;      // K   [origin=predictive method=Tb/0.65]
+Pc          31.448;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1718;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          430.18;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      37392.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          432.72;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8334144  1388.1996  -67.5104);
+    Trange        (280.2  450.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.025262;
+        B     1752.6616;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.2;
+        Tmax  430.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.059526073;
+    B     0;
+    Tc    661.82;
+    n     0.924695;
+    Tmin  280.2;
+    Tmax  430.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-136.31 1.1764 -0.001079 3.9e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-15.986301 0.49668648 -0.00030670825 7.2125052e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   154170.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     326.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=358120.0
 }
 groups
 {
@@ -33,9 +63,3 @@ groups
     joback ( { group CH2_ring; count 6; } { group N; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,4-diazabicyclo[2.2.2]octane" "dabco" "dabco 33lv" "1,4-ethylenepiperazine" "dabco crystal" "1,4-diazabicyclo-octane" "dabco eg" "n,n'-endo-ethylenepiperazine" "teda" "thancat td 33" "d 33lv" "1,4-diazabicyclo(2.2.2)octane" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   154170.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     326.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=358120.0
-}

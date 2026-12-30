@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3-Benzo-1,4-diazacyclohepta-4,6-diene, 5,7-dimethyl-  (C11H12N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        23Benzo14Diazacyclohepta46Diene57Dimethyl;
+formula     C11H12N2;
+reviewStatus interim;
+InChIKey    GRSQZGQYBQLHAW-UHFFFAOYSA-N;
+MW          172.231;      // g/mol [origin=calculated method=formula-sum]
+Tc          863.61;      // K   [origin=predictive method=Tb/0.65]
+Pc          47.164;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3121;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          561.35;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54167.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3328187  2085.2836  -79.4339);
+    Trange        (200.0  581.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2881891  0.00132346  0);
+    Trange        (200.0  561.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.460066;
+        B     2211.6758;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  561.3;
+    }
+}

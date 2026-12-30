@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Diheptylphosphinic acid  (C14H31O2P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diheptylphosphinicAcid;
+formula     C14H31O2P;
+reviewStatus interim;
+InChIKey    XGVCGGYVDCBIQH-UHFFFAOYSA-N;
+MW          262.374;      // g/mol [origin=calculated method=formula-sum]
+Tc          988.67;      // K   [origin=predictive method=Tb/0.65]
+Pc          70.939;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4390;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          642.64;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71404.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5108903  2247.3929  -143.79);
+    Trange        (200.0  662.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1236.6594 -1.1382073 0.00039211663);
+    Trange        (200.0  642.6);
+}

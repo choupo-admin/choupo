@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 9-benzyl-8-mercapto-  (C12H10N4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        purine9Benzyl8Mercapto;
+formula     C12H10N4S;
+reviewStatus interim;
+InChIKey    UWSBWJAQHYTYNO-UHFFFAOYSA-N;
+MW          242.300;      // g/mol [origin=calculated method=formula-sum]
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.158173;
+        B     4573.8467;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}

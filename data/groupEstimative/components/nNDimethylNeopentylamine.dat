@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: n,n-dimethyl neopentylamine  (C7H17N, CAS 10076-31-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: propane, 1-dimethylamino-2,2-dimethyl-  (C7H17N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nNDimethylNeopentylamine;
 formula     C7H17N;
+reviewStatus interim;
 CAS         10076-31-0;
 InChIKey    FUIRUFXAVIHAQB-UHFFFAOYSA-N;
-MW          115.22;      // g/mol [origin=calculated method=formula-sum]
-Tc          542.38;      // K   [origin=predictive method=joback]
-Pc          28.505;      // bar [origin=predictive method=joback]
-omega       0.3167;      // -   [origin=predictive method=lee-kesler]
-Tb          368.97;      // K   [origin=predictive method=joback]
-HvapTb      31923.0;      // J/mol [origin=predictive method=joback]
+MW          115.220;      // g/mol [origin=calculated method=formula-sum]
+Tc          574.57;      // K   [origin=predictive method=Tb/0.65]
+Pc          31.246;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1685;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          373.47;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      32543.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8003576  1181.5191  -62.1032);
+    Trange        (200.0  393.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1114.1378 -1.4738443 0.00073492155);
+    Trange        (200.0  373.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9553111  0.00179355  0);
+    Trange        (200.0  373.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.046097;
+        B     1029.6165;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  373.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5263846;
+        D     -0.00226007;
+        E     0;
+        Tmin  200.0;
+        Tmax  373.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.075878011;
+    B     0;
+    Tc    574.57;
+    n     1.73629;
+    Tmin  200.0;
+    Tmax  373.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-38.639 0.9186 -0.0006414 1.814e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-27.986235 0.86146854 -0.00051225584 1.1876003e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -129030.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     405.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=121680.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH3; count 5; } { group CH2; count 1; } { group C; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n,n,2,2-tetramethylpropan-1-amine" "(ch3)3cch2n(ch3)2" "2,2-dimethyl-propyl-dimethyl-amine" "1-propanamine, n,n,2,2-tetramethyl-" "dimethyl-2,2-dimethylpropylamine" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -129030.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     405.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=121680.0
-}

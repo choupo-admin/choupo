@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-Methyl-1-hexanol  (C7H16O, CAS 624-22-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-methyl-1-hexanol  (C7H16O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Methyl1Hexanol;
 formula     C7H16O;
+reviewStatus interim;
 CAS         624-22-6;
 InChIKey    LCFKURIJYIJNRU-UHFFFAOYSA-N;
 MW          116.204;      // g/mol [origin=calculated method=formula-sum]
-Tc          615.33;      // K   [origin=predictive method=joback]
-Pc          31.210;      // bar [origin=predictive method=joback]
-omega       0.7788;      // -   [origin=predictive method=lee-kesler]
-Tb          451.50;      // K   [origin=predictive method=joback]
-HvapTb      47467.0;      // J/mol [origin=predictive method=joback]
+Tc          674.78;      // K   [origin=predictive method=Tb/0.65]
+Pc          72.325;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4471;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          438.61;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48717.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5636884  1570.6004  -94.0256);
+    Trange        (230.0  458.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1126.8129 -1.1465766 0.00044984661);
+    Trange        (230.0  438.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8137766  0.00278387  0);
+    Trange        (230.0  438.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.517885;
+        B     3069.6221;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  438.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4648016;
+        D     -0.00157077;
+        E     0;
+        Tmin  230.0;
+        Tmax  438.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.053015029;
+    B     0;
+    Tc    674.78;
+    n     1.25942;
+    Tmin  230.0;
+    Tmax  438.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (0.134 0.70874 -0.0003906 8.14e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-21.439608 0.81564761 -0.00048953902 1.1666628e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -344700.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     473.635;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 63372.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-methylhexan-1-ol" "1-hexanol, 2-methyl-" "2-methylhexanol" "methylhexanol" "2-methyl-hexan-1-ol" "SB83990" "CS-0297350" "NS00042868" "en300-6506155" "Q27894765" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -345320.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     470.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-131200.0
-}

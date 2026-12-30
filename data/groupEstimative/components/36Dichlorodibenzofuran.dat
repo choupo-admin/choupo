@@ -1,0 +1,72 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,6-dichlorodibenzofuran  (C12H6Cl2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        36Dichlorodibenzofuran;
+formula     C12H6Cl2O;
+reviewStatus interim;
+InChIKey    DMOBGFAKTSXOHG-UHFFFAOYSA-N;
+MW          237.079;      // g/mol [origin=calculated method=formula-sum]
+Tc          962.70;      // K   [origin=predictive method=Tb/0.65]
+Pc          38.141;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2394;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          625.76;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57066.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          461.20;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0910878  2192.5357  -89.0784);
+    Trange        (461.2  645.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.047816;
+        B     2274.1411;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  461.2;
+        Tmax  625.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.1557856;
+        D     5.278e-05;
+        E     0;
+        Tmin  461.2;
+        Tmax  625.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.05374542;
+    B     0;
+    Tc    962.70;
+    n     0.981902;
+    Tmin  461.2;
+    Tmax  625.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-48.880687 1.1472503 -0.00098451124 3.3778819e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   99091.5;      // J/mol ideal gas [network, indicative only]
+    s_298     441.501;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 82205.0; }
+}

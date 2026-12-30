@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentafluoropropionyl hypofluorite  (C3F6O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pentafluoropropionylHypofluorite;
+formula     C3F6O2;
+reviewStatus interim;
+InChIKey    ZMKUUQIKLRGIBF-UHFFFAOYSA-N;
+MW          182.019;      // g/mol [origin=calculated method=formula-sum]
+Tc          426.58;      // K   [origin=predictive method=Tb/0.65]
+Pc          43.514;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2832;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          277.28;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      26327.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2082635  987.38865  -42.3274);
+    Trange        (200.0  297.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (3052.4519 -6.85563 0.0053584788);
+    Trange        (200.0  277.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8679168  0.00178135  0);
+    Trange        (200.0  277.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.188545;
+        B     1087.4369;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  277.3;
+    }
+}

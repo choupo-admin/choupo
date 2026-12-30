@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Phenoxybenzoic acid  (C13H10O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2PhenoxybenzoicAcid;
+formula     C13H10O3;
+reviewStatus interim;
+InChIKey    PKRSYEPBQPFNRB-UHFFFAOYSA-N;
+MW          214.220;      // g/mol [origin=calculated method=formula-sum]
+Tc          952.75;      // K   [origin=predictive method=Tb/0.65]
+Pc          67.272;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4246;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          619.29;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67160.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5313517  2239.1312  -124.522);
+    Trange        (390.0  639.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1576.0658 -1.3044605 0.00039863706);
+    Trange        (390.0  619.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4354694  0.00140129  0);
+    Trange        (390.0  619.3);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.9432448;
+        D     0.00015799;
+        E     0;
+        Tmin  390.0;
+        Tmax  619.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.057880215;
+    B     0;
+    Tc    952.75;
+    n     0.933345;
+    Tmin  390.0;
+    Tmax  619.3;
+}

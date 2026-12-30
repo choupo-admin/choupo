@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,2-dimethylpropyl pivalate  (C10H20O2, CAS 5340-26-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: neopentyl pivalate  (C10H20O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        22DimethylpropylPivalate;
 formula     C10H20O2;
+reviewStatus interim;
 CAS         5340-26-1;
 InChIKey    KEVRVUAKQLMNFS-UHFFFAOYSA-N;
 MW          172.268;      // g/mol [origin=calculated method=formula-sum]
-Tc          670.61;      // K   [origin=predictive method=joback]
-Pc          21.938;      // bar [origin=predictive method=joback]
-omega       0.4483;      // -   [origin=predictive method=lee-kesler]
-Tb          480.16;      // K   [origin=predictive method=joback]
-HvapTb      42669.0;      // J/mol [origin=predictive method=joback]
+Tc          675.50;      // K   [origin=predictive method=Tb/0.65]
+Pc          43.004;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2789;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          439.07;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      41595.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.189383  1553.0664  -67.8512);
+    Trange        (200.0  459.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1151.7795 -1.0865167 0.00040448917);
+    Trange        (200.0  439.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3257291  0.0015117  0);
+    Trange        (200.0  439.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.21015;
+        B     1339.2822;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  439.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.717464;
+        D     -0.0015796;
+        E     0;
+        Tmin  200.0;
+        Tmax  439.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.056714218;
+    B     0;
+    Tc    675.50;
+    n     1.44941;
+    Tmin  200.0;
+    Tmax  439.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-29.739 1.15072 -0.0007692 1.945e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-23.93494 1.0893058 -0.00065553059 1.53707e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -576530.0;      // J/mol ideal gas [network, indicative only]
+    s_298     537.240;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 49000.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 6; } { group CH2; count 1; } { group C; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2-dimethylpropyl 2,2-dimethylpropanoate" "neopentyl pivalate" "2, 2,2-dimethylpropyl ester" "2,2-dimethylpropyl 2,2-dimethylpropionate" "2,2-dimethyl-propionic acid 2,2-dimethyl-propyl ester" "propanoic acid,2,2-dimethyl-, 2,2-dimethylpropyl ester" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -584510.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     519.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-271370.0
-}

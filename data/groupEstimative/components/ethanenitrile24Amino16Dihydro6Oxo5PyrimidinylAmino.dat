@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethanenitrile, 2-(4-amino-1,6-dihydro-6-oxo-5-pyrimidinyl)amino-  (C6H7N5O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethanenitrile24Amino16Dihydro6Oxo5PyrimidinylAmino;
+formula     C6H7N5O;
+reviewStatus interim;
+InChIKey    YFXWNOQDWJZACS-UHFFFAOYSA-N;
+MW          165.156;      // g/mol [origin=calculated method=formula-sum]
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-1.9709837 0.69449698 -0.00041253243 7.1881996e-08);
+    Trange        (298.15  1000);
+}

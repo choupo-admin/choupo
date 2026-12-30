@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: anthranil, 3,4-dimethyl-  (C9H9NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        anthranil34Dimethyl;
+formula     C9H9NO;
+reviewStatus interim;
+InChIKey    APFAVGLVJNQZSX-UHFFFAOYSA-N;
+MW          147.177;      // g/mol [origin=calculated method=formula-sum]
+Tc          821.67;      // K   [origin=predictive method=Tb/0.65]
+Pc          50.760;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3379;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          534.09;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52382.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4346417  2044.9727  -72.3559);
+    Trange        (200.0  554.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1430.7208 -1.2122895 0.00040274072);
+    Trange        (200.0  534.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0970175  0.00137341  0);
+    Trange        (200.0  534.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.680681;
+        B     2193.7871;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  534.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.064528975;
+    B     0;
+    Tc    821.67;
+    n     1.17346;
+    Tmin  200.0;
+    Tmax  534.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-40.584863 0.8868625 -0.00065705581 1.9585088e-07);
+    Trange        (298.15  1000);
+}

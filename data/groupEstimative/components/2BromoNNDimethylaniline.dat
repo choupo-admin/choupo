@@ -1,25 +1,67 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-bromo-n,n-dimethylaniline  (C8H10BrN, CAS 698-00-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: aniline, 2-bromo-N,N-dimethyl-  (C8H10BrN)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2BromoNNDimethylaniline;
 formula     C8H10BrN;
+reviewStatus interim;
 CAS         698-00-0;
 InChIKey    ONMSBNJJCUCYED-UHFFFAOYSA-N;
 MW          200.079;      // g/mol [origin=calculated method=formula-sum]
-Tc          719.29;      // K   [origin=predictive method=joback]
-Pc          38.916;      // bar [origin=predictive method=joback]
-omega       0.4726;      // -   [origin=predictive method=lee-kesler]
-Tb          492.90;      // K   [origin=predictive method=joback]
-HvapTb      44818.0;      // J/mol [origin=predictive method=joback]
+Tc          770.36;      // K   [origin=predictive method=Tb/0.65]
+Pc          46.703;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3106;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          500.73;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47861.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3702041  1910.4708  -63.0009);
+    Trange        (200.0  520.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1676.4827 -1.1617703 0.00032998682);
+    Trange        (200.0  500.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1194428  0.00103536  0);
+    Trange        (200.0  500.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.115023;
+        B     1465.0698;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  500.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.061867204;
+    B     0;
+    Tc    770.36;
+    n     1.00537;
+    Tmin  200.0;
+    Tmax  500.7;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   88844.5;      // J/mol ideal gas [network, indicative only]
+    s_298     414.320;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 58924.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group CH3; count 2; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group Br; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-bromanyl-n,n-dimethyl-aniline" "2-bromo-n,n-dimethylbenzenamine" "o-bromo-n,n'-dimethylaniline" "(2-bromophenyl)dimethylamine" "o-bromo-n,n-dimethylaniline" "o-bromo-n,n'-dimethyl aniline" "4-bromo-2,3-dimethylbenzenamine" "onmsbnjjcucyed-uhfffaoysa-" "n,n-dimethyl-2-bromoaniline" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   110470.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     422.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=244360.0
-}

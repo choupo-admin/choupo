@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: dimethyl oxalate  (C4H6O4, CAS 553-90-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: dimethyl ethanedioate  (C4H6O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        dimethylOxalate;
 formula     C4H6O4;
+reviewStatus interim;
 CAS         553-90-2;
 InChIKey    LOMVENUNSWAXEN-UHFFFAOYSA-N;
 MW          118.088;      // g/mol [origin=calculated method=formula-sum]
-Tc          591.89;      // K   [origin=predictive method=joback]
-Pc          39.456;      // bar [origin=predictive method=joback]
-omega       0.5022;      // -   [origin=predictive method=lee-kesler]
-Tb          407.56;      // K   [origin=predictive method=joback]
-HvapTb      39312.0;      // J/mol [origin=predictive method=joback]
+Tc          628.00;      // K   [origin=measured]
+Pc          28.004;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4085;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          436.65;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      41197.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          327.15;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.3406147  1664.9537  -52.5686);
+    Trange        (327.1  456.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1635.6647 -1.7143134 0.00066999501);
+    Trange        (327.1  436.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9423546  0.00131046  0);
+    Trange        (327.1  436.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.795269;
+        B     1609.7004;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  327.1;
+        Tmax  436.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.3173868;
+        D     -0.00164021;
+        E     0;
+        Tmin  327.1;
+        Tmax  436.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.055870389;
+    B     0;
+    Tc    628.00;
+    n     0.807176;
+    Tmin  327.1;
+    Tmax  436.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (50.07 0.27424 -4.6e-06 -7.78e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (28.062315 0.37226863 -0.00019349126 2.7011186e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -760450.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     414.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-637940.0
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dimethyl ethanedioate" "oxalic acid dimethyl ester" "ethanedioic acid, dimethyl ester" "oxalic acid, dimethyl ester" "methyl oxalate" "ethanedioic acid, 1,2-dimethyl ester" "dimethyl ethane-1,2-dioate" "methyl oxalate; oxalic acid dimethyl ester" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -760450.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     414.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-637940.0
-}

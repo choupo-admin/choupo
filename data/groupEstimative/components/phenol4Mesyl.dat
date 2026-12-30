@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenol, 4-mesyl-  (C7H8O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phenol4Mesyl;
+formula     C7H8O3S;
+reviewStatus interim;
+InChIKey    KECCFSZFXLAGJS-UHFFFAOYSA-N;
+MW          172.198;      // g/mol [origin=calculated method=formula-sum]
+Tc          1026.01;      // K   [origin=predictive method=Tb/0.65]
+Pc          57.858;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3736;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          666.91;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69683.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3726887  2330.2955  -133.289);
+    Trange        (200.0  686.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1914.2332 -1.9984029 0.00075341788);
+    Trange        (200.0  666.9);
+}
+surfaceTension   // network, screening only
+{
+    A     0.090959883;
+    B     0;
+    Tc    1026.01;
+    n     1.43304;
+    Tmin  200.0;
+    Tmax  666.9;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -407577.0;      // J/mol ideal gas [network, indicative only]
+    s_298     416.158;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 103681.0; }
+}

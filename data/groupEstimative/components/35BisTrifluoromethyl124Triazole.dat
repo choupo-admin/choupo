@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,5-bis(trifluoromethyl)-1,2,4-triazole  (C4HF6N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        35BisTrifluoromethyl124Triazole;
+formula     C4HF6N3;
+reviewStatus interim;
+InChIKey    NIGUTEXYIRYTPY-UHFFFAOYSA-N;
+MW          205.061;      // g/mol [origin=calculated method=formula-sum]
+Tc          638.85;      // K   [origin=predictive method=Tb/0.65]
+Pc          48.816;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3236;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          415.25;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      40462.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3659376  1551.1088  -59.514);
+    Trange        (200.0  435.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.043633  0.00171896  0);
+    Trange        (200.0  415.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.960917;
+        B     2173.0908;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  415.3;
+    }
+}

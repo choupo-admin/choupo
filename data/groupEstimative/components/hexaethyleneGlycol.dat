@@ -1,25 +1,50 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: hexaethylene glycol  (C12H26O7, CAS 2615-15-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3,6,9,12,15-pentaoxaheptadecane-1,17-diol  (C12H26O7)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        hexaethyleneGlycol;
 formula     C12H26O7;
+reviewStatus interim;
 CAS         2615-15-8;
 InChIKey    IIRDTKBZINWQAW-UHFFFAOYSA-N;
 MW          282.333;      // g/mol [origin=calculated method=formula-sum]
-Tc          944.09;      // K   [origin=predictive method=joback]
-Pc          19.389;      // bar [origin=predictive method=joback]
-omega       1.5608;      // -   [origin=predictive method=lee-kesler]
-Tb          770.62;      // K   [origin=predictive method=joback]
-HvapTb      87714.0;      // J/mol [origin=predictive method=joback]
-
-vaporPressure
+Tc          868.00;      // K   [origin=measured]
+Tm          280.80;      // K   [origin=measured]
+liquidDensity
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         polynomial;   // measured-fit
+    coefficients  (1389.5611 -0.9629665 0.00021862774);
+    Trange        (280.8  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  6.8053038  -0.002866728  5.3292e-06);
+    Trange        (280.8  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.922167;
+        B     3562.7837;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.8;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.074422314;
+    B     0;
+    Tc    868.00;
+    n     1.19682;
+    Tmin  280.8;
+    Tmax  550.0;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +52,15 @@ idealGasHeatCapacity
     coefficients  (130.062 0.8958 -0.0001348 -1.228e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2; count 5; } { group CH2O; count 3; } { group C2H5O2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH2; count 12; } { group OH; count 2; } { group O; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "2-[2-[2-[2-[2-(2-hydroxyethyloxy)ethoxy]ethoxy]ethoxy]ethoxy]ethanol" "hexagol" "3,6,9,12,15-pentaoxaheptadecane-1,17-diol" "hexaoxyethylene glycol" "polyoxyethylene (6)" "peg-6" "ethanol, 2,2'-(oxybis(ethyleneoxyethyleneoxy))di-" "p6g" "2-[2-(2-{2-[2-(2-hydroxyethoxy)ethoxy]ethoxy}ethoxy)ethoxy]ethan-1-ol" "2-[2-[2-[2-[2-(2-hydroxyethoxy)ethoxy]ethoxy]ethoxy]ethoxy]ethanol" "3,9,12,15-pentaoxaheptadecane-1,17-diol" "ethanol,2'-[oxybis(ethyleneoxyethyleneoxy)]di-" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -1256570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     781.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-748480.0
 }
+groups
+{
+    unifac ( { group CH2; count 5; } { group CH2O; count 3; } { group C2H5O2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2; count 12; } { group OH; count 2; } { group O; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-[2-[2-[2-[2-(2-hydroxyethyloxy)ethoxy]ethoxy]ethoxy]ethoxy]ethanol" "hexagol" "3,6,9,12,15-pentaoxaheptadecane-1,17-diol" "hexaoxyethylene glycol" "polyoxyethylene (6)" "peg-6" "ethanol, 2,2'-(oxybis(ethyleneoxyethyleneoxy))di-" "p6g" "2-[2-(2-{2-[2-(2-hydroxyethoxy)ethoxy]ethoxy}ethoxy)ethoxy]ethan-1-ol" "2-[2-[2-[2-[2-(2-hydroxyethoxy)ethoxy]ethoxy]ethoxy]ethoxy]ethanol" "3,9,12,15-pentaoxaheptadecane-1,17-diol" "ethanol,2'-[oxybis(ethyleneoxyethyleneoxy)]di-" );

@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2-methyl-4-phenoxy-  (C11H10N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine2Methyl4Phenoxy;
+formula     C11H10N2O;
+reviewStatus interim;
+InChIKey    YIXSTLMFTRBPDF-UHFFFAOYSA-N;
+MW          186.214;      // g/mol [origin=calculated method=formula-sum]
+Tc          878.18;      // K   [origin=predictive method=Tb/0.65]
+Pc          47.917;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3162;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          570.82;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55556.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3200075  2089.9099  -86.3995);
+    Trange        (200.0  590.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1500.1854 -1.3151766 0.00044458571);
+    Trange        (200.0  570.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3378069  0.00130947  0);
+    Trange        (200.0  570.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.338797;
+        B     2562.3145;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  570.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.067483343;
+    B     0;
+    Tc    878.18;
+    n     1.21339;
+    Tmin  200.0;
+    Tmax  570.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-46.755436 1.0301928 -0.0007602716 2.2172884e-07);
+    Trange        (298.15  1000);
+}

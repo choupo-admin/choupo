@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(2-acetamido)-2-aminoethanesulfonic acid  (C4H10N2O4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n2Acetamido2AminoethanesulfonicAcid;
+formula     C4H10N2O4S;
+reviewStatus interim;
+InChIKey    DBXNUXBLKRLWFA-UHFFFAOYSA-N;
+MW          182.194;      // g/mol [origin=calculated method=formula-sum]

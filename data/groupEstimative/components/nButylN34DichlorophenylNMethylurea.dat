@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -butyl-N ′-(3,4-dichlorophenyl)-N -methylurea  (C12H16Cl2N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nButylN34DichlorophenylNMethylurea;
+formula     C12H16Cl2N2O;
+reviewStatus interim;
+InChIKey    CCGPUGMWYLICGL-UHFFFAOYSA-N;
+MW          275.173;      // g/mol [origin=calculated method=formula-sum]
+Tc          1084.44;      // K   [origin=predictive method=Tb/0.65]
+Pc          50.320;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3258;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          704.89;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71211.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          374.30;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2131302  2364.6792  -142.862);
+    Trange        (374.3  724.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1596.9885 -1.4453816 0.00046529012);
+    Trange        (374.3  704.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7350153  0.00127137  0);
+    Trange        (374.3  704.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.327833;
+        B     4174.2896;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  374.3;
+        Tmax  704.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7105996;
+        D     -0.00060577;
+        E     0;
+        Tmin  374.3;
+        Tmax  704.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.062203332;
+    B     0;
+    Tc    1084.44;
+    n     1.8103;
+    Tmin  374.3;
+    Tmax  704.9;
+}

@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-Isopropyl-N'-phenyl-1,4-benzenediamine  (C15H18N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nIsopropylNPhenyl14Benzenediamine;
+formula     C15H18N2;
+reviewStatus interim;
+InChIKey    OUBMGJOQLXMSNT-UHFFFAOYSA-N;
+MW          226.323;      // g/mol [origin=calculated method=formula-sum]
+Tc          986.91;      // K   [origin=predictive method=Tb/0.65]
+Pc          57.292;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3673;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          641.49;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67547.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2976952  2148.5195  -140.901);
+    Trange        (350.0  661.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1417.7284 -1.2047328 0.00037707448);
+    Trange        (350.0  641.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7420515  0.00099892  0);
+    Trange        (350.0  641.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.043262;
+        B     4085.168;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  641.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.055750911;
+    B     0;
+    Tc    986.91;
+    n     0.98463;
+    Tmin  350.0;
+    Tmax  641.5;
+}

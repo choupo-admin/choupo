@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2',2''-Nitrilotriacetonitrile  (C6H6N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        222Nitrilotriacetonitrile;
+formula     C6H6N4;
+reviewStatus interim;
+InChIKey    LJAIDEYQVIJERM-UHFFFAOYSA-N;
+MW          134.142;      // g/mol [origin=calculated method=formula-sum]
+Tc          1015.84;      // K   [origin=predictive method=Tb/0.65]
+Pc          39.309;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2472;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          660.30;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61291.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0644056  2243.374  -107.564);
+    Trange        (400.0  680.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1558.7233 -1.4168958 0.00045986461);
+    Trange        (400.0  660.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1510975  0.00143506  0);
+    Trange        (400.0  660.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.103968;
+        B     2806.4507;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  400.0;
+        Tmax  660.3;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-26.132675 0.77801466 -0.00053076121 1.302008e-07);
+    Trange        (298.15  1000);
+}

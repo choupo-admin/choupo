@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: tetrahydrothiophene  (C4H8S, CAS 110-01-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: tetrahydrothiophene  (C4H8S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        tetrahydrothiophene;
 formula     C4H8S;
+reviewStatus interim;
 CAS         110-01-0;
 InChIKey    RAOIDOHSFRTOEL-UHFFFAOYSA-N;
 MW          88.168;      // g/mol [origin=calculated method=formula-sum]
-Tc          576.38;      // K   [origin=predictive method=joback]
-Pc          51.387;      // bar [origin=predictive method=joback]
-omega       0.1932;      // -   [origin=predictive method=lee-kesler]
-Tb          358.90;      // K   [origin=predictive method=joback]
-HvapTb      30876.0;      // J/mol [origin=predictive method=joback]
+Tc          632.00;      // K   [origin=measured]
+Pc          49.890;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1827;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          394.10;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35781.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          177.00;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.1449121  1423.7901  -50.1245);
+    Trange        (200.0  414.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1282.9613 -1.0746086 0.00036760107);
+    Trange        (200.0  394.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.4909724  0.00151512  0);
+    Trange        (200.0  394.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.191773;
+        B     981.5752;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  394.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // measured-fit
+    {
+        A     0;
+        B     0;
+        C     -1.7250726;
+        D     -0.00145132;
+        E     0;
+        Tmin  200.0;
+        Tmax  394.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.067472132;
+    B     0;
+    Tc    632.00;
+    n     1.06673;
+    Tmin  200.0;
+    Tmax  394.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-45.35 0.55641 -0.0003953 1.129e-07);
-    Trange        (200 1000);
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (-8.4153981 0.4055524 -0.0002641542 7.0236545e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    dHf_298   -34200.0;      // J/mol ideal gas [measured]
+    s_298     309.360;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 39000.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH2_ring; count 4; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "thiolane" "thiophane" "tetramethylene sulfide" "thiophene, tetrahydro-" "thiacyclopentane" "thilane" "tetrahydrothiophen" "tetramethylenesulfide" "thiofan" "thiolan" "tetrahydrothiofen" "tetrahydro-thiophene" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   190.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     353.92;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=66920.0
-}

@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5,5-Diphenylbarbituric acid  (C16H12N2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        55DiphenylbarbituricAcid;
+formula     C16H12N2O3;
+reviewStatus interim;
+InChIKey    IKVPZYAOGOJTLK-UHFFFAOYSA-N;
+MW          280.283;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8349209  0.00116208  0);
+    Trange        (200.0  550.0);
+}

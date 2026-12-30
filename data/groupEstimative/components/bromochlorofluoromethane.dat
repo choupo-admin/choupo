@@ -1,31 +1,79 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: bromochlorofluoromethane  (CHBrClF, CAS 593-98-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Bromochlorofluoromethane  (CHBrClF)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        bromochlorofluoromethane;
 formula     CHBrClF;
+reviewStatus interim;
 CAS         593-98-6;
 InChIKey    YNKZSBSRKWVMEZ-UHFFFAOYSA-N;
 MW          147.371;      // g/mol [origin=calculated method=formula-sum]
-Tc          515.00;      // K   [origin=predictive method=joback]
-Pc          57.479;      // bar [origin=predictive method=joback]
-omega       0.2680;      // -   [origin=predictive method=lee-kesler]
-Tb          324.90;      // K   [origin=predictive method=joback]
-HvapTb      27435.0;      // J/mol [origin=predictive method=joback]
+Tc          476.58;      // K   [origin=predictive method=Tb/0.65]
+Pc          37.469;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2366;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          309.78;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      27764.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1538334  1138.6034  -35.2928);
+    Trange        (200.0  329.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2791.1399 -3.5469544 0.001755821);
+    Trange        (200.0  309.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.266429;
+        B     833.86511;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  309.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.62822;
+        D     -0.0024345;
+        E     0;
+        Tmin  200.0;
+        Tmax  309.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.13227231;
+    B     0;
+    Tc    476.58;
+    n     1.7945;
+    Tmin  200.0;
+    Tmax  309.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (27.47 0.1615 -0.000142 4.89e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (24.426756 0.18620532 -0.00021697683 9.213629e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -254770.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     301.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-237320.0
 }
 groups
 {
@@ -33,9 +81,3 @@ groups
     joback ( { group CH; count 1; } { group F; count 1; } { group Cl; count 1; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "bromanyl-chloranyl-fluoranyl-methane" "methane, bromochlorofluoro-" "methane, bromochlorofluoro-, (s)-" "bromo-chloro-fluoromethane" "agn-pc-03zyrm" "r 21b1" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -254770.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     301.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-237320.0
-}

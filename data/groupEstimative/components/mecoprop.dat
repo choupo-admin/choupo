@@ -1,31 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: mecoprop  (C10H11ClO3, CAS 93-65-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Mecoprop  (C10H11ClO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        mecoprop;
 formula     C10H11ClO3;
+reviewStatus interim;
 CAS         93-65-2;
 InChIKey    WNTGYJSOUMFZEP-UHFFFAOYSA-N;
 MW          214.645;      // g/mol [origin=calculated method=formula-sum]
-Tc          896.74;      // K   [origin=predictive method=joback]
-Pc          29.730;      // bar [origin=predictive method=joback]
-omega       0.8903;      // -   [origin=predictive method=lee-kesler]
-Tb          669.96;      // K   [origin=predictive method=joback]
-HvapTb      65025.0;      // J/mol [origin=predictive method=joback]
+Tc          882.94;      // K   [origin=predictive method=Tb/0.65]
+Pc          87.949;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5190;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          573.91;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65549.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8940892  2298.7673  -103.657);
+    Trange        (200.0  593.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1593.9221 -1.3167793 0.00042412957);
+    Trange        (200.0  573.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4000254  0.00145609  0);
+    Trange        (200.0  573.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7849794;
+        D     -0.00047688;
+        E     0;
+        Tmin  200.0;
+        Tmax  573.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.060764822;
+    B     0;
+    Tc    882.94;
+    n     1.09899;
+    Tmin  200.0;
+    Tmax  573.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (29.8 0.75624 -0.00040252 6.52e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-8.6310276 0.98581222 -0.00068260102 1.8766738e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -520652.5;      // J/mol ideal gas [network, indicative only]
+    s_298     556.097;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 100504.0; }
 }
 groups
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group CH3; count 2; } { group CH; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Cl; count 1; } { group O; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(4-chloranyl-2-methyl-phenoxy)propanoic acid" "2-(4-chloro-2-methylphenoxy)propanoic acid" "mecopeop" "compitox" "rankotex" "mcpp" "anicon b" "mechlorprop" "isocarnox" "kilprop" "liranox" "mecopar" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -539650.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     515.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-336810.0
-}

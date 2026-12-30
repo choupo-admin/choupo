@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-((1,1-dimethylethyl)-thio)-1-propene  (C7H14S, CAS 37850-75-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: allyl tert-butyl sulfide  (C7H14S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        311DimethylethylThio1Propene;
 formula     C7H14S;
+reviewStatus interim;
 CAS         37850-75-2;
 InChIKey    XIBMCVKDUXKQRS-UHFFFAOYSA-N;
 MW          130.249;      // g/mol [origin=calculated method=formula-sum]
-Tc          626.52;      // K   [origin=predictive method=joback]
-Pc          30.457;      // bar [origin=predictive method=joback]
-omega       0.3006;      // -   [origin=predictive method=lee-kesler]
-Tb          421.99;      // K   [origin=predictive method=joback]
-HvapTb      36027.0;      // J/mol [origin=predictive method=joback]
+Tc          651.62;      // K   [origin=predictive method=Tb/0.65]
+Pc          39.087;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2498;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          423.55;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      38595.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1686519  1542.1278  -53.1092);
+    Trange        (200.0  443.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1179.3094 -1.2075805 0.00048268403);
+    Trange        (200.0  423.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0584819  0.00142164  0);
+    Trange        (200.0  423.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.017071;
+        B     1147.1637;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  423.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6397962;
+        D     -0.00175084;
+        E     0;
+        Tmin  200.0;
+        Tmax  423.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.063264149;
+    B     0;
+    Tc    651.62;
+    n     1.46699;
+    Tmin  200.0;
+    Tmax  423.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-11.339 0.76905 -0.0005115 1.338e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-23.456446 0.83041328 -0.00052502763 1.3395284e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -46700.0;      // J/mol ideal gas [measured]
+    s_298     442.653;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 44800.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 3; } { group CH2; count 1; } { group C; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-methyl-2-prop-2-enylsulfanyl-propane" "5,5-dimethyl-4-thia-1-hexene" "tert-butyl prop-2-en-1-yl sulfide" "2-methyl-2-prop-2-enylsulfanylpropane" "3-((1,1-dimethylethyl)thio)-1-propene" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -29260.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     446.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=131860.0
-}

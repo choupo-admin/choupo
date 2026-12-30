@@ -1,25 +1,49 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: perfluoroundecanoic acid  (C11HF21O2, CAS 2058-94-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: perfluoroundecanoic acid  (C11HF21O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        perfluoroundecanoicAcid;
 formula     C11HF21O2;
+reviewStatus interim;
 CAS         2058-94-8;
 InChIKey    SIDINRCMMRKXGQ-UHFFFAOYSA-N;
 MW          564.085;      // g/mol [origin=calculated method=formula-sum]
-Tc          681.23;      // K   [origin=predictive method=joback]
-Pc          11.569;      // bar [origin=predictive method=joback]
-omega       0.9481;      // -   [origin=predictive method=lee-kesler]
-Tb          549.16;      // K   [origin=predictive method=joback]
-HvapTb      27127.0;      // J/mol [origin=predictive method=joback]
+Tc          787.26;      // K   [origin=predictive method=Tb/0.65]
+Pc          59.536;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3732;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          511.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55667.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          354.90;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.1996818  1584.016  -134.027);
+    Trange        (354.9  531.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.622692;
+        B     2839.6875;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  354.9;
+        Tmax  511.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.031966335;
+    B     0;
+    Tc    787.26;
+    n     0.877512;
+    Tmin  354.9;
+    Tmax  511.7;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +51,15 @@ idealGasHeatCapacity
     coefficients  (-119.33 2.6054 -0.0027096 9.843e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group COOH; count 1; } { group CF3; count 1; } { group CF2; count 9; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group C; count 10; } { group F; count 21; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,11-henicosakis(fluoranyl)undecanoic acid" "henicosafluoroundecanoic acid" "perfluoro-n-undecanoic acid" "eicosafluorondecanoic acid" "2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,11-heneicosafluoroundecanoic acid" "2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,11-henicosafluoroundecanoic acid" "undecanoic acid,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,11-heneicosafluoro-" "undecanoicacid, heneicosafluoro- (6ci,8ci,9ci); heneicosafluoroundecanoic acid;perfluoroundecanoic acid; perfluoroundecylic acid" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -4826450.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     914.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-4364780.0
 }
+groups
+{
+    unifac ( { group COOH; count 1; } { group CF3; count 1; } { group CF2; count 9; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group C; count 10; } { group F; count 21; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,11-henicosakis(fluoranyl)undecanoic acid" "henicosafluoroundecanoic acid" "perfluoro-n-undecanoic acid" "eicosafluorondecanoic acid" "2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,11-heneicosafluoroundecanoic acid" "2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,11-henicosafluoroundecanoic acid" "undecanoic acid,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,11-heneicosafluoro-" "undecanoicacid, heneicosafluoro- (6ci,8ci,9ci); heneicosafluoroundecanoic acid;perfluoroundecanoic acid; perfluoroundecylic acid" );

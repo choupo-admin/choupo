@@ -1,31 +1,72 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: tribromofluoromethane  (CBr3F, CAS 353-54-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: tribromofluoromethane  (CBr3F)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        tribromofluoromethane;
 formula     CBr3F;
+reviewStatus interim;
 CAS         353-54-8;
 InChIKey    IHZAEIHJPNTART-UHFFFAOYSA-N;
 MW          270.721;      // g/mol [origin=calculated method=formula-sum]
-Tc          655.30;      // K   [origin=predictive method=joback]
-Pc          77.900;      // bar [origin=predictive method=joback]
-omega       0.3908;      // -   [origin=predictive method=lee-kesler]
-Tb          417.00;      // K   [origin=predictive method=joback]
-HvapTb      35012.0;      // J/mol [origin=predictive method=joback]
+Tc          572.56;      // K   [origin=predictive method=Tb/0.65]
+Pc          35.393;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2167;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          372.16;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      32878.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0782996  1337.6785  -43.7052);
+    Trange        (200.0  392.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (3812.6535 -3.8099666 0.0015179113);
+    Trange        (200.0  372.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.5163485  0.00118865  0);
+    Trange        (200.0  372.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.289257;
+        B     1118.614;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  372.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.1479091;
+    B     0;
+    Tc    572.56;
+    n     1.98434;
+    Tmin  200.0;
+    Tmax  372.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (8.17 0.351 -0.000433 1.805e-07);
-    Trange        (200 1000);
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (54.950295 0.17347862 -0.0002916716 1.3751882e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -189840.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     340.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-191470.0
 }
 groups
 {
@@ -33,9 +74,3 @@ groups
     joback ( { group C; count 1; } { group F; count 1; } { group Br; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tris(bromanyl)-fluoranyl-methane" "fluorotribromomethane" "methane, tribromofluoro-" "tribromo(fluoro)methane" "tribromo-fluoro-methane" "tribrom(fluor)methan" "fluorotribromomethane;tribromofluoromethane;" "halon 1103, fc-11b3, r 11b3" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -189840.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     340.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-191470.0
-}

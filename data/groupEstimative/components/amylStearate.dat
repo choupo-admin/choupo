@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: amyl stearate  (C23H46O2, CAS 6382-13-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Pentyl stearate  (C23H46O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        amylStearate;
 formula     C23H46O2;
+reviewStatus interim;
 CAS         6382-13-4;
 InChIKey    MOQRZWSWPNIGMP-UHFFFAOYSA-N;
 MW          354.619;      // g/mol [origin=calculated method=formula-sum]
-Tc          960.84;      // K   [origin=predictive method=joback]
-Pc          8.545;      // bar [origin=predictive method=joback]
-omega       0.8147;      // -   [origin=predictive method=lee-kesler]
-Tb          784.06;      // K   [origin=predictive method=joback]
-HvapTb      74199.0;      // J/mol [origin=predictive method=joback]
+Tc          1045.23;      // K   [origin=predictive method=Tb/0.65]
+Pc          45.065;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2854;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          679.40;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67397.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0323999  2125.9432  -151.438);
+    Trange        (310.0  699.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1111.2637 -0.94175275 0.00029406905);
+    Trange        (310.0  679.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.2423499  0.00120409  0);
+    Trange        (310.0  679.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.275537;
+        B     2294.9658;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  679.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5523114;
+        D     -0.00107793;
+        E     0;
+        Tmin  310.0;
+        Tmax  679.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.052936181;
+    B     0;
+    Tc    1045.23;
+    n     1.87459;
+    Tmin  310.0;
+    Tmax  679.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (7.39 2.13404 -0.0011328 2.054e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-78.076204 2.494831 -0.0015079473 3.5791137e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -829965.0;      // J/mol ideal gas [network, indicative only]
+    s_298     1106.628;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 116821.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 20; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "pentyl octadecanoate" "octadecanoic acid, pentyl ester" "pentyl stearate" "octadecanoic acid,pentyl ester" "octadecanoic acid pentyl ester" "stearicacid, pentyl ester (8ci); amyl stearate; pentyl octadecanoate; pentyl stearate" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -835330.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1103.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-167590.0
-}

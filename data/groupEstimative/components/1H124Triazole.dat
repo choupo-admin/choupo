@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1H-1,2,4-triazole  (C2H3N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1H124Triazole;
+formula     C2H3N3;
+reviewStatus interim;
+InChIKey    NSPMIYGKQJPBQR-UHFFFAOYSA-N;
+MW          69.067;      // g/mol [origin=calculated method=formula-sum]
+Tc          847.98;      // K   [origin=predictive method=Tb/0.65]
+Pc          52.466;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3498;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          551.19;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54414.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          393.40;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4853807  2144.9732  -72.3623);
+    Trange        (393.4  571.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.5175672  0.00155698  0);
+    Trange        (393.4  551.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.78125;
+        B     2401.9163;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  393.4;
+        Tmax  551.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.068513829;
+    B     0;
+    Tc    847.98;
+    n     0.790113;
+    Tmin  393.4;
+    Tmax  551.2;
+}

@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,4-dimethyl-2,3-furandione  (C6H8O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        44Dimethyl23Furandione;
+formula     C6H8O3;
+reviewStatus interim;
+InChIKey    HRTOQFBQOFIFEE-UHFFFAOYSA-N;
+MW          128.127;      // g/mol [origin=calculated method=formula-sum]
+Tc          886.66;      // K   [origin=predictive method=Tb/0.65]
+Pc          51.409;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3420;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          576.33;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56766.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4417863  2204.4508  -79.3926);
+    Trange        (360.0  596.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8923001  0.00160078  0);
+    Trange        (360.0  576.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.676115;
+        B     1885.8843;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  576.3;
+    }
+}

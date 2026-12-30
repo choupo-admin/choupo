@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,3,5-tri-tert-butylbenzene  (C18H30, CAS 1460-02-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,3,5-tri-tert-butylbenzene  (C18H30)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        135TriTertButylbenzene;
 formula     C18H30;
+reviewStatus interim;
 CAS         1460-02-2;
 InChIKey    GUFMBISUSZUUCB-UHFFFAOYSA-N;
 MW          246.438;      // g/mol [origin=calculated method=formula-sum]
-Tc          856.92;      // K   [origin=predictive method=joback]
-Pc          14.930;      // bar [origin=predictive method=joback]
-omega       0.4772;      // -   [origin=predictive method=lee-kesler]
-Tb          638.39;      // K   [origin=predictive method=joback]
-HvapTb      55374.0;      // J/mol [origin=predictive method=joback]
+Tc          700.50;      // K   [origin=measured]
+Pc          14.652;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.6529;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          536.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52779.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4717808  2084.1958  -70.0499);
+    Trange        (360.0  556.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1043.2677 -0.67238271 0.00017249923);
+    Trange        (360.0  536.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.804793  0.00132171  0);
+    Trange        (360.0  536.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.846524;
+        B     2783.0137;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  536.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.0419534;
+        D     -0.00039303;
+        E     0;
+        Tmin  360.0;
+        Tmax  536.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.032561875;
+    B     0;
+    Tc    700.50;
+    n     0.489641;
+    Tmin  360.0;
+    Tmax  536.7;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +75,15 @@ idealGasHeatCapacity
     coefficients  (-92.2 1.89348 -0.00136792 3.944e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 9; } { group C; count 3; } { group ACH; count 3; } { group AC; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 9; } { group C; count 3; } { group dCH_ring; count 3; } { group dC_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "1,3,5-tritert-butylbenzene" "benzene, 1,3,5-tris(1,1-dimethylethyl)-" "benzene, 1,3,5-tri-tert-butyl-" "1,3,5-tritert-butyl-benzene" "1,3,5-tris(tert-butyl)benzene" "p167" "1460-02-2 1,3,5-tri-tert-butylbenzene" "1,3,5-tris-(1,1-dimethylethyl)benzene;benzene, 1,3,5-tris(1,1-dimethylethyl)-;benzene,1,3,5-tri(1,1-dimethylethyl)-" "benzene,1,3,5-tri-tert-butyl- (6ci,7ci,8ci);1,3,5-tri-t-butylbenzene;1,3,5-tris(tert-butyl)benzene;" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -227510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     621.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=202350.0
 }
+groups
+{
+    unifac ( { group CH3; count 9; } { group C; count 3; } { group ACH; count 3; } { group AC; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 9; } { group C; count 3; } { group dCH_ring; count 3; } { group dC_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,3,5-tritert-butylbenzene" "benzene, 1,3,5-tris(1,1-dimethylethyl)-" "benzene, 1,3,5-tri-tert-butyl-" "1,3,5-tritert-butyl-benzene" "1,3,5-tris(tert-butyl)benzene" "p167" "1460-02-2 1,3,5-tri-tert-butylbenzene" "1,3,5-tris-(1,1-dimethylethyl)benzene;benzene, 1,3,5-tris(1,1-dimethylethyl)-;benzene,1,3,5-tri(1,1-dimethylethyl)-" "benzene,1,3,5-tri-tert-butyl- (6ci,7ci,8ci);1,3,5-tri-t-butylbenzene;1,3,5-tris(tert-butyl)benzene;" );

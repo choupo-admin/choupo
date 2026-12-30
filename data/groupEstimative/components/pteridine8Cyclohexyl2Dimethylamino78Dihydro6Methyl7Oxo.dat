@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 8-cyclohexyl-2-dimethylamino-7,8-dihydro-6-methyl-7-oxo-  (C15H21N5O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine8Cyclohexyl2Dimethylamino78Dihydro6Methyl7Oxo;
+formula     C15H21N5O;
+reviewStatus interim;
+InChIKey    DGZPPFXEGMARFY-UHFFFAOYSA-N;
+MW          287.367;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.0758657  0.00080996  0);
+    Trange        (200.0  550.0);
+}

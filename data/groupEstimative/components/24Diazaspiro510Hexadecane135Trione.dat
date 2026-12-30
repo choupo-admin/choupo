@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4-Diazaspiro[5.10]hexadecane-1,3,5-trione  (C14H22N2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        24Diazaspiro510Hexadecane135Trione;
+formula     C14H22N2O3;
+reviewStatus interim;
+InChIKey    COBKAOXSLALTLT-UHFFFAOYSA-N;
+MW          266.341;      // g/mol [origin=calculated method=formula-sum]
+Tc          1116.62;      // K   [origin=predictive method=Tb/0.65]
+Pc          34.204;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1970;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          725.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65506.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8466226  2271.281  -134.461);
+    Trange        (200.0  745.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8703536  0.00122438  0);
+    Trange        (200.0  725.8);
+}

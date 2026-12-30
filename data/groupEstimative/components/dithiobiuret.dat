@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dithiobiuret  (C2H5N3S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dithiobiuret;
+formula     C2H5N3S2;
+reviewStatus interim;
+InChIKey    JIRRNZWTWJGJCT-UHFFFAOYSA-N;
+MW          135.203;      // g/mol [origin=calculated method=formula-sum]
+Tc          965.91;      // K   [origin=predictive method=Tb/0.65]
+Pc          91.728;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5272;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          627.84;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      73722.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8076494  2360.3702  -136.294);
+    Trange        (200.0  647.8);
+}

@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Benzylpenilloic acid  (C15H20N2O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzylpenilloicAcid;
+formula     C15H20N2O3S;
+reviewStatus interim;
+InChIKey    LRWFMQCGNBOTQP-UHFFFAOYSA-N;
+MW          308.396;      // g/mol [origin=calculated method=formula-sum]

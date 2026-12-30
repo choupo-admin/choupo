@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -amino-2-methylindole  (C9H10N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nAmino2Methylindole;
+formula     C9H10N2;
+reviewStatus interim;
+InChIKey    ZVEGQLNQUKGLNF-UHFFFAOYSA-N;
+MW          146.193;      // g/mol [origin=calculated method=formula-sum]
+Tc          970.01;      // K   [origin=predictive method=Tb/0.65]
+Pc          45.752;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2993;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          630.50;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60879.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          384.60;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2409394  2242.393  -101.042);
+    Trange        (384.6  650.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1463.5504 -1.2626124 0.00039783517);
+    Trange        (384.6  630.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.126258  0.00146017  0);
+    Trange        (384.6  630.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.972973;
+        B     2982.1001;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  384.6;
+        Tmax  630.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.059367073;
+    B     0;
+    Tc    970.01;
+    n     1.01228;
+    Tmin  384.6;
+    Tmax  630.5;
+}

@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propanoic acid, 3-(3-methyl-3H-diazirin-3-yl)-2-phenyl-  (C11H12N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        propanoicAcid33Methyl3HDiazirin3Yl2Phenyl;
+formula     C11H12N2O2;
+reviewStatus interim;
+InChIKey    RQQFSRJJPUZPBO-UHFFFAOYSA-N;
+MW          204.229;      // g/mol [origin=calculated method=formula-sum]
+Tc          932.43;      // K   [origin=predictive method=Tb/0.65]
+Pc          79.163;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4804;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          606.08;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68185.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7164011  2288.6821  -120.232);
+    Trange        (200.0  626.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1542.7103 -1.4114537 0.00048881378);
+    Trange        (200.0  606.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4359246  0.0014168  0);
+    Trange        (200.0  606.1);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7136656;
+        D     -0.00045342;
+        E     0;
+        Tmin  200.0;
+        Tmax  606.1;
+    }
+}

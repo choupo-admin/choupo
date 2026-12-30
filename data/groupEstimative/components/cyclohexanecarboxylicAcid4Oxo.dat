@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyclohexanecarboxylic acid, 4-oxo-  (C7H10O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cyclohexanecarboxylicAcid4Oxo;
+formula     C7H10O3;
+reviewStatus interim;
+InChIKey    OWLXUYGCLDGHJJ-UHFFFAOYSA-N;
+MW          142.154;      // g/mol [origin=calculated method=formula-sum]
+Tc          878.32;      // K   [origin=predictive method=Tb/0.65]
+Pc          80.157;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4890;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          570.91;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63528.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8297663  2285.7697  -97.0786);
+    Trange        (200.0  590.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1476.6314 -1.0555136 0.00030251116);
+    Trange        (200.0  570.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9097543  0.00194007  0);
+    Trange        (200.0  570.9);
+}

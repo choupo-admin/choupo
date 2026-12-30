@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: fenbendazole  (C15H13N3O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        fenbendazole;
+formula     C15H13N3O2S;
+reviewStatus interim;
+InChIKey    HDDSHPAODJUKPD-UHFFFAOYSA-N;
+MW          299.348;      // g/mol [origin=calculated method=formula-sum]

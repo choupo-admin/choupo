@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N1-(5-methoxy-2-pyrimidinyl)sulfanilamide  (C11H12N4O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n15Methoxy2PyrimidinylSulfanilamide;
+formula     C11H12N4O3S;
+reviewStatus interim;
+InChIKey    GPTONYMQFTZPKC-UHFFFAOYSA-N;
+MW          280.302;      // g/mol [origin=calculated method=formula-sum]

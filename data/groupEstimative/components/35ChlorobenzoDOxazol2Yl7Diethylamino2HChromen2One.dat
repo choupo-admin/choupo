@@ -1,0 +1,18 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-(5-chlorobenzo[d]oxazol-2-yl)-7-(diethylamino)-2H-chromen-2-one  (C20H17ClN2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        35ChlorobenzoDOxazol2Yl7Diethylamino2HChromen2One;
+formula     C20H17ClN2O3;
+reviewStatus interim;
+InChIKey    CBNSBRVOBGWOBM-UHFFFAOYSA-N;
+MW          368.817;      // g/mol [origin=calculated method=formula-sum]
+Tm          468.15;      // K   [origin=measured]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.1794935  0.00084019  0);
+    Trange        (468.1  550.0);
+}

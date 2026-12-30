@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,2,2-tetrafluoro-1,2-dinitroethane  (C2F4N2O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1122Tetrafluoro12Dinitroethane;
+formula     C2F4N2O4;
+reviewStatus interim;
+InChIKey    NELYAMNMZQGYAJ-UHFFFAOYSA-N;
+MW          192.024;      // g/mol [origin=calculated method=formula-sum]
+Tc          599.90;      // K   [origin=predictive method=Tb/0.65]
+Pc          16.087;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.0515;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          389.93;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      26569.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: boiling point within 25 K for half of the compounds
+    coefficients  (3.2210574  1132.6704  -37.6632);
+    Trange        (240.0  409.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2128.7533 -1.7370373 0.00057590117);
+    Trange        (240.0  389.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5298671  -0.00011365  0);
+    Trange        (240.0  389.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.312697;
+        B     1294.2205;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  240.0;
+        Tmax  389.9;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (69.583593 0.27185456 -0.00019478388 3.142883e-08);
+    Trange        (298.15  1000);
+}

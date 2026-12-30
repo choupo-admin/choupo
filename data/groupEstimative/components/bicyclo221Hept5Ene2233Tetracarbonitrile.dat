@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Bicyclo[2.2.1]hept-5-ene-2,2,3,3-tetracarbonitrile  (C11H6N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        bicyclo221Hept5Ene2233Tetracarbonitrile;
+formula     C11H6N4;
+reviewStatus interim;
+InChIKey    OTRJLHGHUSIRSP-UHFFFAOYSA-N;
+MW          194.197;      // g/mol [origin=calculated method=formula-sum]
+Tc          924.38;      // K   [origin=predictive method=Tb/0.65]
+Pc          9.258;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.1000;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          600.85;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      32648.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (2.5932626  1417.4063  -53.0676);
+    Trange        (200.0  620.8);
+}

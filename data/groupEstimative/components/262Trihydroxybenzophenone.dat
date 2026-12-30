@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,6,2'-Trihydroxybenzophenone  (C13H10O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        262Trihydroxybenzophenone;
+formula     C13H10O4;
+reviewStatus interim;
+InChIKey    FOAFTBKIDRMIGZ-UHFFFAOYSA-N;
+MW          230.219;      // g/mol [origin=calculated method=formula-sum]
+Tc          991.51;      // K   [origin=predictive method=Tb/0.65]
+Pc          50.528;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3308;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          644.48;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64365.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2977868  2275.8978  -114.225);
+    Trange        (410.0  664.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5991682  0.00118488  0);
+    Trange        (410.0  644.5);
+}

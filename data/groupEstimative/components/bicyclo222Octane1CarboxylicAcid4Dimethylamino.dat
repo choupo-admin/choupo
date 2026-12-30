@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bicyclo[2.2.2]octane-1-carboxylic acid, 4-dimethylamino-  (C11H19NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        bicyclo222Octane1CarboxylicAcid4Dimethylamino;
+formula     C11H19NO2;
+reviewStatus interim;
+InChIKey    BZUQEBLDGGPFQE-UHFFFAOYSA-N;
+MW          197.278;      // g/mol [origin=calculated method=formula-sum]
+Tc          915.56;      // K   [origin=predictive method=Tb/0.65]
+Pc          58.619;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3816;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          595.11;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61652.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4653089  2187.2012  -104.665);
+    Trange        (200.0  615.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1341.2423 -0.99291382 0.00029114041);
+    Trange        (200.0  595.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4050128  0.00147684  0);
+    Trange        (200.0  595.1);
+}
+surfaceTension   // network, screening only
+{
+    A     0.055151474;
+    B     0;
+    Tc    915.56;
+    n     1.15275;
+    Tmin  200.0;
+    Tmax  595.1;
+}

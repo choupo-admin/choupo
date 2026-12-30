@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (2,6-Dihydroxy-4-methoxy-phenyl)phenylmethanone  (C14H12O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        26Dihydroxy4MethoxyPhenylPhenylmethanone;
+formula     C14H12O4;
+reviewStatus interim;
+InChIKey    HNJZOHHIXSIJFG-UHFFFAOYSA-N;
+MW          244.246;      // g/mol [origin=calculated method=formula-sum]
+Tc          1046.92;      // K   [origin=predictive method=Tb/0.65]
+Pc          55.813;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3616;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          680.50;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70420.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3384163  2363.3076  -135.04);
+    Trange        (410.0  700.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1656.1325 -1.4470982 0.00045270231);
+    Trange        (410.0  680.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7265386  0.00108445  0);
+    Trange        (410.0  680.5);
+}
+surfaceTension   // network, screening only
+{
+    A     0.063489192;
+    B     0;
+    Tc    1046.92;
+    n     1.1968;
+    Tmin  410.0;
+    Tmax  680.5;
+}

@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Phenylalanine amide  (C9H12N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phenylalanineAmide;
+formula     C9H12N2O;
+reviewStatus interim;
+InChIKey    OBSIQMZKFXFYLV-QMMMGPOBSA-N;
+MW          164.208;      // g/mol [origin=calculated method=formula-sum]
+Tc          961.03;      // K   [origin=predictive method=Tb/0.65]
+Pc          85.701;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5052;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          624.67;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72012.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.757398  2342.2825  -131.733);
+    Trange        (360.0  644.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1653.1365 -1.7410147 0.00064283891);
+    Trange        (360.0  624.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3253568  0.00143909  0);
+    Trange        (360.0  624.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.179316;
+        B     4305.1729;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  624.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5142746;
+        D     -0.00049897;
+        E     0;
+        Tmin  360.0;
+        Tmax  624.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.069360784;
+    B     0;
+    Tc    961.03;
+    n     1.14517;
+    Tmin  360.0;
+    Tmax  624.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-29.896121 0.90371057 -0.00060484487 1.5716921e-07);
+    Trange        (298.15  1000);
+}

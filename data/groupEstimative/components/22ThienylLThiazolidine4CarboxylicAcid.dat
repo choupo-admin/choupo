@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(2-Thienyl)-l-thiazolidine-4-carboxylic acid  (C8H9NO2S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        22ThienylLThiazolidine4CarboxylicAcid;
+formula     C8H9NO2S2;
+reviewStatus interim;
+InChIKey    ZUDFHYZUQCNUJF-UHFFFAOYSA-N;
+MW          215.285;      // g/mol [origin=calculated method=formula-sum]
+Tc          1056.57;      // K   [origin=predictive method=Tb/0.65]
+Pc          50.307;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3266;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          686.77;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69168.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2316907  2331.4327  -135.083);
+    Trange        (200.0  706.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.809075;
+        B     4502.3301;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  686.8;
+    }
+}

@@ -1,25 +1,41 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 11alpha-hydroxyprogesterone  (C21H30O3, CAS 80-75-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 11α-Hydroxyprogesterone  (C21H30O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        11alphaHydroxyprogesterone;
 formula     C21H30O3;
+reviewStatus interim;
 CAS         80-75-1;
 InChIKey    BFZHCUBIASXHPK-QJSKAATBSA-N;
 MW          330.468;      // g/mol [origin=calculated method=formula-sum]
-Tc          1169.28;      // K   [origin=predictive method=joback]
-Pc          17.551;      // bar [origin=predictive method=joback]
-omega       1.1724;      // -   [origin=predictive method=lee-kesler]
-Tb          932.87;      // K   [origin=predictive method=joback]
-HvapTb      88249.0;      // J/mol [origin=predictive method=joback]
+Tc          789.15;      // K   [origin=predictive method=Tb/0.65]
+Pc          5.558;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.1000;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          512.95;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      21156.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (2.0436156  988.83807  -27.7261);
+    Trange        (200.0  533.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.5316632  -0.00022738  0);
+    Trange        (200.0  513.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.071428148;
+    B     0;
+    Tc    789.15;
+    n     1.29018;
+    Tmin  200.0;
+    Tmax  513.0;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +43,15 @@ idealGasHeatCapacity
     coefficients  (-253.78 2.78096 -0.00235434 8.6486e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 2; } { group CH2; count 6; } { group CH; count 5; } { group C; count 2; } { group CH=C; count 1; } { group OH; count 1; } { group CH3CO; count 1; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 3; } { group CH2_ring; count 7; } { group CH_ring; count 5; } { group C_ring; count 2; } { group dCH_ring; count 1; } { group dC_ring; count 1; } { group OH; count 1; } { group CdO; count 1; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "(8s,9s,10r,11r,13s,14s,17s)-17-ethanoyl-10,13-dimethyl-11-oxidanyl-1,2,6,7,8,9,11,12,14,15,16,17-dodecahydrocyclopenta[a]phenanthren-3-one" "progesterone, 11alpha-hydroxy-" "11alpha-hydroxypregn-4-ene-3,20-dione" "4-pregnen-11alpha-ol-3,20-dione" "(11alpha)-11-hydroxypregn-4-ene-3,20-dione" "11-alpha-hydroxypregn-4-ene-3,20-dione" "11alpha-hydroxy-4-pregnene-3,20-dione" "pregn-4-ene-3,20-dione, 11alpha-hydroxy- (8ci)" "pregn-4-ene-3,20-dione, 11-hydroxy-, (11alpha)- (9ci)" "11a-hydroxy-progesterone" "11" "a-hydroxyprogesterone" "11-alpha-hydroxyprogesterone" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -603110.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     679.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-93670.0
 }
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 6; } { group CH; count 5; } { group C; count 2; } { group CH=C; count 1; } { group OH; count 1; } { group CH3CO; count 1; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2_ring; count 7; } { group CH_ring; count 5; } { group C_ring; count 2; } { group dCH_ring; count 1; } { group dC_ring; count 1; } { group OH; count 1; } { group CdO; count 1; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(8s,9s,10r,11r,13s,14s,17s)-17-ethanoyl-10,13-dimethyl-11-oxidanyl-1,2,6,7,8,9,11,12,14,15,16,17-dodecahydrocyclopenta[a]phenanthren-3-one" "progesterone, 11alpha-hydroxy-" "11alpha-hydroxypregn-4-ene-3,20-dione" "4-pregnen-11alpha-ol-3,20-dione" "(11alpha)-11-hydroxypregn-4-ene-3,20-dione" "11-alpha-hydroxypregn-4-ene-3,20-dione" "11alpha-hydroxy-4-pregnene-3,20-dione" "pregn-4-ene-3,20-dione, 11alpha-hydroxy- (8ci)" "pregn-4-ene-3,20-dione, 11-hydroxy-, (11alpha)- (9ci)" "11a-hydroxy-progesterone" "11" "a-hydroxyprogesterone" "11-alpha-hydroxyprogesterone" );

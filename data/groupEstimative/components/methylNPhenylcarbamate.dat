@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl N-phenylcarbamate  (C8H9NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methylNPhenylcarbamate;
+formula     C8H9NO2;
+reviewStatus interim;
+InChIKey    IAGUPODHENSJEZ-UHFFFAOYSA-N;
+MW          151.165;      // g/mol [origin=calculated method=formula-sum]
+Tc          829.22;      // K   [origin=predictive method=Tb/0.65]
+Pc          64.724;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4176;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          538.99;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56781.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          325.00;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.626579  2091.4954  -86.3717);
+    Trange        (325.0  559.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1553.8918 -1.3615152 0.00045004026);
+    Trange        (325.0  539.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0318067  0.00172245  0);
+    Trange        (325.0  539.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.388454;
+        B     2743.0259;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  325.0;
+        Tmax  539.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7066156;
+        D     -0.00047002;
+        E     0;
+        Tmin  325.0;
+        Tmax  539.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.06163617;
+    B     0;
+    Tc    829.22;
+    n     0.888721;
+    Tmin  325.0;
+    Tmax  539.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-18.553087 0.7403627 -0.00051204351 1.3870759e-07);
+    Trange        (298.15  1000);
+}

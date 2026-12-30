@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (4-(trifluoromethyl)phenyl)-[3-thia-1-aza-bicyclo[3.3.1]non-2-ylidene]amine  (C14H15F3N2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4TrifluoromethylPhenyl3Thia1AzaBicyclo331Non2YlideneAmine;
+formula     C14H15F3N2S;
+reviewStatus interim;
+InChIKey    MTKOFXNCXFASBC-UHFFFAOYSA-N;
+MW          300.342;      // g/mol [origin=calculated method=formula-sum]
+Tc          1037.83;      // K   [origin=predictive method=Tb/0.65]
+Pc          52.668;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3433;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          674.59;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68487.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          364.30;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3049244  2351.2368  -127.691);
+    Trange        (364.3  694.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1562.4631 -1.2099457 0.00034869424);
+    Trange        (364.3  674.6);
+}

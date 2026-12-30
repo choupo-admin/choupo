@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenothiazine, 10-(2-dimethylamino-2-methylpropyl)-  (C18H22N2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phenothiazine102Dimethylamino2Methylpropyl;
+formula     C18H22N2S;
+reviewStatus interim;
+InChIKey    WAOPHTAIVSNOGX-UHFFFAOYSA-N;
+MW          298.448;      // g/mol [origin=calculated method=formula-sum]
+Tc          1130.91;      // K   [origin=predictive method=Tb/0.65]
+Pc          26.983;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1187;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          735.09;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61282.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.6409277  2230.7994  -121.428);
+    Trange        (200.0  755.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1351.3925 -0.96912553 0.0002681555);
+    Trange        (200.0  735.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8982018  0.00093103  0);
+    Trange        (200.0  735.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.697294;
+        B     3784.354;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  735.1;
+    }
+}

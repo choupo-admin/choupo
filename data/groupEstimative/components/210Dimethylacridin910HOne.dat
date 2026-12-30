@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,10-dimethylacridin-9(10H )-one  (C15H13NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        210Dimethylacridin910HOne;
+formula     C15H13NO;
+reviewStatus interim;
+InChIKey    ZGBGIUWKRHIBSQ-UHFFFAOYSA-N;
+MW          223.275;      // g/mol [origin=calculated method=formula-sum]
+Tc          1107.82;      // K   [origin=predictive method=Tb/0.65]
+Pc          33.093;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1878;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          720.08;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63863.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          426.00;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.857741  2306.4366  -121.324);
+    Trange        (426.0  740.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4956205  0.00117407  0);
+    Trange        (426.0  720.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.555869;
+        B     3085.3774;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  426.0;
+        Tmax  720.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.055468343;
+    B     0;
+    Tc    1107.82;
+    n     1.31748;
+    Tmin  426.0;
+    Tmax  720.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-74.360094 1.3536525 -0.0010357182 3.2030111e-07);
+    Trange        (298.15  1000);
+}

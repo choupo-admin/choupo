@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Guanidinophosphonic acid, 3-benzyl-3-methyl-  (C9H14N3O3P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1GuanidinophosphonicAcid3Benzyl3Methyl;
+formula     C9H14N3O3P;
+reviewStatus interim;
+InChIKey    GHOLBPBRWNBQKM-UHFFFAOYSA-N;
+MW          243.203;      // g/mol [origin=calculated method=formula-sum]

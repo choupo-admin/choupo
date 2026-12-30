@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: itaconic acid 1-n-docosyl ester  (C27H50O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        itaconicAcid1NDocosylEster;
+formula     C27H50O4;
+reviewStatus interim;
+InChIKey    NXUJQEDEZOWYEM-UHFFFAOYSA-N;
+MW          438.693;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1205.7686 -1.0080803 0.00031913692);
+    Trange        (340.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.4682898  0.00110179  0);
+    Trange        (340.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.439224;
+        B     3120.2095;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4717632;
+        D     -0.00108479;
+        E     0;
+        Tmin  340.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.070663264;
+    B     0;
+    Tc    1153.85;
+    n     2.61603;
+    Tmin  340.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-76.055202 2.8711293 -0.0017362763 4.0698422e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1139668.0;      // J/mol ideal gas [network, indicative only]
+    s_298     1317.745;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 164687.0; }
+}

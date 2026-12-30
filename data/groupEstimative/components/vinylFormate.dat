@@ -1,36 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: vinyl formate  (C3H4O2, CAS 692-45-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
-  WARNING: Joback fragmentation INCOMPLETE -- group atoms do not close the
-  formula C3H4O2 (delta C+1H+1O+2; Joback lacks these groups).  The `joback`
-  block AND every property estimate below are therefore UNRELIABLE for this
-  compound.  Identity and UNIFAC groups are still valid.
+  Component: Vinyl formate  (C3H4O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        vinylFormate;
 formula     C3H4O2;
+reviewStatus interim;
 CAS         692-45-5;
 InChIKey    GFJVXXWOPWLRNU-UHFFFAOYSA-N;
-jobackIncomplete   true;   // group atoms do not close the formula
 MW          72.063;      // g/mol [origin=calculated method=formula-sum]
-Tc          397.75;      // K   [origin=predictive method=joback]
-Pc          47.431;      // bar [origin=predictive method=joback]
-omega       0.0982;      // -   [origin=predictive method=lee-kesler]
-Tb          241.34;      // K   [origin=predictive method=joback]
-HvapTb      19229.0;      // J/mol [origin=predictive method=joback]
+Tc          498.77;      // K   [origin=predictive method=Tb/0.65]
+Pc          45.574;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3007;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          324.20;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      30959.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3040611  1200.8212  -44.8307);
+    Trange        (200.0  344.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1478.5899 -2.0054704 0.0010398414);
+    Trange        (200.0  324.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.6127501  0.00104827  0);
+    Trange        (200.0  324.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.988773;
+        B     933.78125;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  324.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.2300698;
+        D     -0.00196916;
+        E     0;
+        Tmin  200.0;
+        Tmax  324.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.08141735;
+    B     0;
+    Tc    498.77;
+    n     1.292;
+    Tmin  200.0;
+    Tmax  324.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-22.33 0.2769 -0.0003153 1.386e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (4.2362441 0.30918426 -0.00020872394 5.5715238e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -247282.5;      // J/mol ideal gas [network, indicative only]
+    s_298     318.909;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 31327.0; }
 }
 groups
 {
@@ -38,9 +88,3 @@ groups
     joback ( { group dCH2; count 1; } { group dCH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethenyl methanoate" "formic acid, vinyl ester" "formic acid, ethenyl ester" "vinyl methanoate" "ethenyl formate" "vinylester kyseliny mravenci" "gfjvxxwopwlrnu-uhfffaoysa-" "formic acid, ethenylester (9ci)" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   96630.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     451.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=106180.0
-}

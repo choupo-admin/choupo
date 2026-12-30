@@ -1,31 +1,60 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3,5-dibromophenol  (C6H4Br2O, CAS 626-41-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3,5-dibromophenol  (C6H4Br2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        35Dibromophenol;
 formula     C6H4Br2O;
+reviewStatus interim;
 CAS         626-41-5;
 InChIKey    PZFMWYNHJFZBPO-UHFFFAOYSA-N;
 MW          251.905;      // g/mol [origin=calculated method=formula-sum]
-Tc          850.09;      // K   [origin=predictive method=joback]
-Pc          70.498;      // bar [origin=predictive method=joback]
-omega       0.6994;      // -   [origin=predictive method=lee-kesler]
-Tb          581.48;      // K   [origin=predictive method=joback]
-HvapTb      57772.0;      // J/mol [origin=predictive method=joback]
+Tc          904.01;      // K   [origin=predictive method=Tb/0.65]
+Pc          57.702;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3784;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          587.61;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60199.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4981911  2216.1929  -94.2963);
+    Trange        (350.0  607.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.484444;
+        B     2660.8013;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  587.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.071321875;
+    B     0;
+    Tc    904.01;
+    n     0.962005;
+    Tmin  350.0;
+    Tmax  587.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-14.71 0.6664 -0.00066592 2.621e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-4.3298825 0.57688771 -0.00049805567 1.7083305e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -66760.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     405.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-23560.0
 }
 groups
 {
@@ -33,9 +62,3 @@ groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Br; count 2; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3,5-bis(bromanyl)phenol" "phenol, 3,5-dibromo-" "626-41-5 3,5-dibromophenol" "o158" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -66760.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     405.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-23560.0
-}

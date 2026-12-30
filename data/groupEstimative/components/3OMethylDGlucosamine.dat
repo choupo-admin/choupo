@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-O-Methyl-D-glucosamine-  (C7H15NO5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3OMethylDGlucosamine;
+formula     C7H15NO5;
+reviewStatus interim;
+InChIKey    WEGAZRQPNJDIJL-YDEIVXIUSA-N;
+MW          193.199;      // g/mol [origin=calculated method=formula-sum]
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (36.504934 0.8064641 -0.00037075795 3.1155707e-08);
+    Trange        (298.15  1000);
+}

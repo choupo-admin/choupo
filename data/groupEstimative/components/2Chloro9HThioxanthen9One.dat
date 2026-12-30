@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Chloro-9H-thioxanthen-9-one  (C13H7ClOS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Chloro9HThioxanthen9One;
+formula     C13H7ClOS;
+reviewStatus interim;
+InChIKey    ZCDADJXRUCOCJE-UHFFFAOYSA-N;
+MW          246.708;      // g/mol [origin=calculated method=formula-sum]
+Tc          1066.57;      // K   [origin=predictive method=Tb/0.65]
+Pc          37.129;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2273;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          693.27;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63454.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9907506  2302.7846  -115.411);
+    Trange        (430.0  713.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.402582  0.00130206  0);
+    Trange        (430.0  693.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.579368;
+        B     2709.6372;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  430.0;
+        Tmax  693.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.1270842;
+        D     0.00025471;
+        E     0;
+        Tmin  430.0;
+        Tmax  693.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.06186836;
+    B     0;
+    Tc    1066.57;
+    n     1.29778;
+    Tmin  430.0;
+    Tmax  693.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-47.164979 1.0942218 -0.00091267801 3.0319749e-07);
+    Trange        (298.15  1000);
+}

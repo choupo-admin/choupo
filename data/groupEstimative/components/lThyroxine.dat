@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: L-Thyroxine  (C15H11I4NO4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        lThyroxine;
+formula     C15H11I4NO4;
+reviewStatus interim;
+InChIKey    XUIIKFGFIJCVMT-LBPRGKRZSA-N;
+MW          776.872;      // g/mol [origin=calculated method=formula-sum]

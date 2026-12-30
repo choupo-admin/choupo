@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (racemic) 3-(2-iodophenoxy)propane-1,2-diol  (C9H11IO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        racemic32IodophenoxyPropane12Diol;
+formula     C9H11IO3;
+reviewStatus interim;
+InChIKey    DLPOCIHSSIBNQB-UHFFFAOYSA-N;
+MW          294.088;      // g/mol [origin=calculated method=formula-sum]
+Tc          1054.36;      // K   [origin=predictive method=Tb/0.65]
+Pc          50.040;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3247;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          685.33;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68942.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          373.00;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2247762  2321.6726  -135.053);
+    Trange        (373.0  705.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8037144  0.00133207  0);
+    Trange        (373.0  685.3);
+}
+surfaceTension   // network, screening only
+{
+    A     0.07242353;
+    B     0;
+    Tc    1054.36;
+    n     1.38285;
+    Tmin  373.0;
+    Tmax  685.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-2.2693164 0.93532786 -0.00064178267 1.7414913e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,46 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: α-cyclopropyl-α-(4-methoxyphenyl)-5-pyrimidinemethanol  (C15H16N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cyclopropyl4Methoxyphenyl5Pyrimidinemethanol;
+formula     C15H16N2O2;
+reviewStatus interim;
+InChIKey    HUTDUHSNJYTCAR-UHFFFAOYSA-N;
+MW          256.305;      // g/mol [origin=calculated method=formula-sum]
+Tm          383.10;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1646.5731 -1.6133442 0.0005718307);
+    Trange        (383.1  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8726805  0.00092112  0);
+    Trange        (383.1  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.08456628;
+    B     0;
+    Tc    1153.85;
+    n     2.32063;
+    Tmin  383.1;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-52.40137 1.395192 -0.00097894297 2.7043367e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   28608.0;      // J/mol ideal gas [network, indicative only]
+    s_298     632.416;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 121824.0; }
+}

@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: pentyl methacrylate  (C9H16O2, CAS 2849-98-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-propenoic acid, 2-methyl-, pentyl ester  (C9H16O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        pentylMethacrylate;
 formula     C9H16O2;
+reviewStatus interim;
 CAS         2849-98-1;
 InChIKey    GYDSPAVLTMAXHT-UHFFFAOYSA-N;
 MW          156.225;      // g/mol [origin=calculated method=formula-sum]
-Tc          637.37;      // K   [origin=predictive method=joback]
-Pc          24.267;      // bar [origin=predictive method=joback]
-omega       0.5459;      // -   [origin=predictive method=lee-kesler]
-Tb          460.30;      // K   [origin=predictive method=joback]
-HvapTb      42445.0;      // J/mol [origin=predictive method=joback]
+Tc          706.29;      // K   [origin=predictive method=Tb/0.65]
+Pc          48.853;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3232;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          459.09;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44849.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.350296  1698.1682  -68.2191);
+    Trange        (230.0  479.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1220.3473 -1.2252824 0.00047266875);
+    Trange        (230.0  459.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2764366  0.00139277  0);
+    Trange        (230.0  459.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.423109;
+        B     1389.981;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  459.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.464941;
+        D     -0.0018138;
+        E     0;
+        Tmin  230.0;
+        Tmax  459.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.061745542;
+    B     0;
+    Tc    706.29;
+    n     1.50756;
+    Tmin  230.0;
+    Tmax  459.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (17.434 0.78394 -0.0003964 5.8e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-22.467814 0.96543514 -0.00060469827 1.5001846e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -423959.0;      // J/mol ideal gas [network, indicative only]
+    s_298     558.837;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 53350.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 4; } { group dCH2; count 1; } { group dC; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "pentyl 2-methylprop-2-enoate" "amyl methacrylate" "methacrylic acid, pentyl ester" "pentyl 2-methyl-2-propenoate" "2-propenoic acid, 2-methyl-, pentyl ester" "methacrylic acid, pentyl ester (8ci)" "2-propenoic acid,2-methyl-, pentyl ester" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -430730.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     549.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-206180.0
-}

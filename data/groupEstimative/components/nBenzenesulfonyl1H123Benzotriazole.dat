@@ -1,0 +1,18 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-benzenesulfonyl-1H-1,2,3-benzotriazole  (C12H9N3O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nBenzenesulfonyl1H123Benzotriazole;
+formula     C12H9N3O2S;
+reviewStatus interim;
+InChIKey    ZMGFTNXUMSRNMD-UHFFFAOYSA-N;
+MW          259.283;      // g/mol [origin=calculated method=formula-sum]
+Tm          400.10;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1790.8199 -1.8107942 0.00065466324);
+    Trange        (400.1  550.0);
+}

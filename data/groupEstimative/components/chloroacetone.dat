@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: chloroacetone  (C3H5ClO, CAS 78-95-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: chloroacetone  (C3H5ClO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        chloroacetone;
 formula     C3H5ClO;
+reviewStatus interim;
 CAS         78-95-5;
 InChIKey    BULLHNJGPPOUOX-UHFFFAOYSA-N;
 MW          92.522;      // g/mol [origin=calculated method=formula-sum]
-Tc          548.07;      // K   [origin=predictive method=joback]
-Pc          45.654;      // bar [origin=predictive method=joback]
-omega       0.3388;      // -   [origin=predictive method=lee-kesler]
-Tb          359.54;      // K   [origin=predictive method=joback]
-HvapTb      33403.0;      // J/mol [origin=predictive method=joback]
+Tc          586.48;      // K   [origin=predictive method=Tb/0.65]
+Pc          43.260;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2842;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          381.21;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35737.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2775057  1420.6413  -48.6497);
+    Trange        (230.0  401.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1450.6727 -1.2708867 0.00044919608);
+    Trange        (230.0  381.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7384912  0.000949  0);
+    Trange        (230.0  381.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.775657;
+        B     1065.6298;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  381.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.3643076;
+        D     -0.00171112;
+        E     0;
+        Tmin  230.0;
+        Tmax  381.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.062675743;
+    B     0;
+    Tc    586.48;
+    n     0.9082;
+    Tmin  230.0;
+    Tmax  381.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (20.411 0.26762 -0.0001411 2.446e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (5.9312968 0.34688065 -0.00023795309 6.760229e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -237280.5;      // J/mol ideal gas [network, indicative only]
+    s_298     342.882;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 39874.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group Cl; count 1; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-chloranylpropan-2-one" "1-chloropropan-2-one" "2-propanone, 1-chloro-" "chloropropanone" "acetonyl chloride" "monochloroacetone" "1-chloroacetone" "tonite" "monochloracetone" "3-chloro-2-propanone" "1-chloro-2-propanone" "acetone, chloro-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -233570.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     332.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-166470.0
-}

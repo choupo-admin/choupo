@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzoic acid, 4-(3-hydroxy-3-phenyltriazen-1-yl)-  (C13H11N3O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzoicAcid43Hydroxy3Phenyltriazen1Yl;
+formula     C13H11N3O3;
+reviewStatus interim;
+InChIKey    SRWOFDTVVMATQK-UHFFFAOYSA-N;
+MW          257.249;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1808.0678 -1.9724994 0.00079645431);
+    Trange        (200.0  550.0);
+}

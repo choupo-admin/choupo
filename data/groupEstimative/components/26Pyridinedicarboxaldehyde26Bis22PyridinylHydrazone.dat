@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,6-pyridinedicarboxaldehyde, 2,6-bis[2-(2-pyridinyl)hydrazone]  (C17H15N7)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        26Pyridinedicarboxaldehyde26Bis22PyridinylHydrazone;
+formula     C17H15N7;
+reviewStatus interim;
+InChIKey    MWAQGYLWJDSLGV-ZIOPAAQOSA-N;
+MW          317.356;      // g/mol [origin=calculated method=formula-sum]

@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentane, 1-(N-2-hydroxyethyl-N-2-hydroxypropyl)amino-  (C10H23NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pentane1N2HydroxyethylN2HydroxypropylAmino;
+formula     C10H23NO2;
+reviewStatus interim;
+InChIKey    QVOKLMUIDYYXJU-UHFFFAOYSA-N;
+MW          189.299;      // g/mol [origin=calculated method=formula-sum]
+Tc          834.74;      // K   [origin=predictive method=Tb/0.65]
+Pc          78.687;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4775;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          542.58;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61118.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6914934  2024.75  -110.478);
+    Trange        (200.0  562.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1268.4689 -1.2178791 0.00044599886);
+    Trange        (200.0  542.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5266707  0.00192629  0);
+    Trange        (200.0  542.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -18.773252;
+        B     4716.5518;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  542.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.061950134;
+    B     0;
+    Tc    834.74;
+    n     1.51524;
+    Tmin  200.0;
+    Tmax  542.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-16.720115 1.1922654 -0.00066437495 1.3250151e-07);
+    Trange        (298.15  1000);
+}

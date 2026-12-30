@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Peroxyacetic acid  (C2H4O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        peroxyaceticAcid;
+formula     C2H4O3;
+reviewStatus interim;
+InChIKey    KFSLWBXXFJQRDL-UHFFFAOYSA-N;
+MW          76.051;      // g/mol [origin=calculated method=formula-sum]
+Tc          568.15;      // K   [origin=predictive method=Tb/0.65]
+Pc          54.666;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3617;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          369.29;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      37104.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4799564  1408.6551  -54.4577);
+    Trange        (280.0  389.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1541.867 -1.4859653 0.0005617448);
+    Trange        (280.0  369.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.5501649  0.00158215  0);
+    Trange        (280.0  369.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.437327;
+        B     1386.1249;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  369.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4050818;
+        D     -0.00094061;
+        E     0;
+        Tmin  280.0;
+        Tmax  369.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.055579419;
+    B     0;
+    Tc    568.15;
+    n     0.74547;
+    Tmin  280.0;
+    Tmax  369.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (21.96937 0.17625966 -7.9063466e-05 4.981699e-09);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -367702.5;      // J/mol ideal gas [network, indicative only]
+    s_298     312.549;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 42242.0; }
+}

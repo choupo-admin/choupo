@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: bromoethane  (C2H5Br, CAS 74-96-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: bromoethane  (C2H5Br)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        bromoethane;
 formula     C2H5Br;
+reviewStatus interim;
 CAS         74-96-4;
 InChIKey    RDHPKYGYEGBMSE-UHFFFAOYSA-N;
 MW          108.966;      // g/mol [origin=calculated method=formula-sum]
-Tc          497.21;      // K   [origin=predictive method=joback]
-Pc          55.609;      // bar [origin=predictive method=joback]
-omega       0.2353;      // -   [origin=predictive method=lee-kesler]
-Tb          311.52;      // K   [origin=predictive method=joback]
-HvapTb      26481.0;      // J/mol [origin=predictive method=joback]
+Tc          504.00;      // K   [origin=measured]
+Pc          52.459;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1615;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          310.85;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      28155.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1171016  1110.6167  -40.719);
+    Trange        (200.0  330.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1983.3587 -2.13178 0.00092045646);
+    Trange        (200.0  310.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  5.0140446  -0.0012959  0);
+    Trange        (200.0  310.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.266769;
+        B     729.53162;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  310.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6651696;
+        D     -0.00215232;
+        E     0;
+        Tmin  200.0;
+        Tmax  310.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.09577216;
+    B     0;
+    Tc    504.00;
+    n     1.54839;
+    Tmin  200.0;
+    Tmax  310.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (9.261 0.23202 -0.0001564 4.67e-08);
-    Trange        (200 1000);
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (-2.3442157 0.27919968 -0.00020250304 6.3463833e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    dHf_298   -64270.0;      // J/mol ideal gas [measured]
+    s_298     287.095;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 27626.0; }
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "bromanylethane" "ethyl bromide" "ethane, bromo-" "1-bromoethane" "monobromoethane" "bromic ether" "bromure d'ethyle" "hydrobromic ether" "ethylbromide" "bromo-ethane" "etylu bromek" "bromoethane (ethyl bromide)" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -58280.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     284.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-19720.0
-}

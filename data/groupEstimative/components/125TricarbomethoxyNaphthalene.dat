@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,5-tricarbomethoxy naphthalene  (C16H14O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        125TricarbomethoxyNaphthalene;
+formula     C16H14O6;
+reviewStatus interim;
+InChIKey    RMRICAQKLFKTGZ-UHFFFAOYSA-N;
+MW          302.282;      // g/mol [origin=calculated method=formula-sum]
+Tc          1054.28;      // K   [origin=predictive method=Tb/0.65]
+Pc          60.255;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3870;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          685.28;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72416.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          363.00;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.4080342  2406.1148  -138.726);
+    Trange        (363.0  705.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1650.6108 -1.4554613 0.00046257782);
+    Trange        (363.0  685.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8877487  0.00112092  0);
+    Trange        (363.0  685.3);
+}
+surfaceTension   // network, screening only
+{
+    A     0.06586866;
+    B     0;
+    Tc    1054.28;
+    n     1.62151;
+    Tmin  363.0;
+    Tmax  685.3;
+}

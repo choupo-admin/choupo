@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-dibromo-2,5-bis(bromomethyl)benzene  (C8H6Br4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        14Dibromo25BisBromomethylBenzene;
+formula     C8H6Br4;
+reviewStatus interim;
+InChIKey    UOCMTKLYRROETA-UHFFFAOYSA-N;
+MW          421.752;      // g/mol [origin=calculated method=formula-sum]
+Tc          980.76;      // K   [origin=predictive method=Tb/0.65]
+Pc          54.790;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3611;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          637.49;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64392.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          430.10;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4492956  2385.7938  -100.586);
+    Trange        (430.1  657.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.173035;
+        B     2787.3459;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  430.1;
+        Tmax  637.5;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-3.1153588 0.84092585 -0.0007365615 2.5693848e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   148633.0;      // J/mol ideal gas [network, indicative only]
+    s_298     484.926;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 84845.0; }
+}

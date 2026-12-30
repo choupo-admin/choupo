@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: roflumilast  (C17H14Cl2F2N2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        roflumilast;
+formula     C17H14Cl2F2N2O3;
+reviewStatus interim;
+InChIKey    MNDBXUUTURYVHR-UHFFFAOYSA-N;
+MW          403.206;      // g/mol [origin=calculated method=formula-sum]
+Tc          1121.19;      // K   [origin=predictive method=Tb/0.65]
+Pc          43.469;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2773;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          728.77;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70564.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          432.40;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0811659  2393.3074  -141.521);
+    Trange        (432.4  748.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.2369291  0.00086251  0);
+    Trange        (432.4  728.8);
+}

@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4-Triazine, 6-benzyl-3-hydrazino-2,5-dihydro-5-oxo-  (C10H11N5O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        124Triazine6Benzyl3Hydrazino25Dihydro5Oxo;
+formula     C10H11N5O;
+reviewStatus interim;
+InChIKey    NEKXLDHACYGHCD-UHFFFAOYSA-N;
+MW          217.232;      // g/mol [origin=calculated method=formula-sum]

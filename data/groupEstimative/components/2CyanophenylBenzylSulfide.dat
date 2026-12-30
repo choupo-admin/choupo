@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-cyanophenyl benzyl sulfide  (C14H11NS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2CyanophenylBenzylSulfide;
+formula     C14H11NS;
+reviewStatus interim;
+InChIKey    LCVQODRQKCOTDJ-UHFFFAOYSA-N;
+MW          225.309;      // g/mol [origin=calculated method=formula-sum]
+Tc          1086.27;      // K   [origin=predictive method=Tb/0.65]
+Pc          24.820;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0918;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          706.08;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56969.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.586967  2148.7553  -106.077);
+    Trange        (200.0  726.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1475.0593 -1.1704438 0.00035323804);
+    Trange        (200.0  706.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5065393  0.00129981  0);
+    Trange        (200.0  706.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.242321;
+        B     2731.9766;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  706.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.0015942;
+        D     0.00013736;
+        E     0;
+        Tmin  200.0;
+        Tmax  706.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.070441248;
+    B     0;
+    Tc    1086.27;
+    n     1.52371;
+    Tmin  200.0;
+    Tmax  706.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-71.619073 1.2970437 -0.0010151382 3.1933835e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: lactic acid N -pentylamide  (C8H17NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        lacticAcidNPentylamide;
+formula     C8H17NO2;
+reviewStatus interim;
+InChIKey    CBHYPXXMQKAMNM-UHFFFAOYSA-N;
+MW          159.229;      // g/mol [origin=calculated method=formula-sum]
+Tc          864.38;      // K   [origin=predictive method=Tb/0.65]
+Pc          92.440;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5307;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          561.84;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65916.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8339112  2137.2442  -119.185);
+    Trange        (200.0  581.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1331.8004 -1.2229751 0.00042999084);
+    Trange        (200.0  561.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3135453  0.00180864  0);
+    Trange        (200.0  561.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.772629;
+        B     4642.8584;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  561.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.3368966;
+        D     -0.00128982;
+        E     0;
+        Tmin  200.0;
+        Tmax  561.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.059840522;
+    B     0;
+    Tc    864.38;
+    n     1.30982;
+    Tmin  200.0;
+    Tmax  561.8;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -512818.5;      // J/mol ideal gas [network, indicative only]
+    s_298     541.097;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 95373.0; }
+}

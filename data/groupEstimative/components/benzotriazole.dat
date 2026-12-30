@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzotriazole  (C6H5N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzotriazole;
+formula     C6H5N3;
+reviewStatus interim;
+InChIKey    QRUDEWIWKLJBPS-UHFFFAOYSA-N;
+MW          119.127;      // g/mol [origin=calculated method=formula-sum]
+Tc          926.24;      // K   [origin=predictive method=Tb/0.65]
+Pc          60.065;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3908;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          602.05;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62558.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          370.77;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.512783  2253.3197  -102.101);
+    Trange        (370.8  622.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1579.2713 -1.5710757 0.00055751759);
+    Trange        (370.8  602.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9006397  0.00154951  0);
+    Trange        (370.8  602.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.948219;
+        B     2901.5869;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.8;
+        Tmax  602.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.067710714;
+    B     0;
+    Tc    926.24;
+    n     1.15207;
+    Tmin  370.8;
+    Tmax  602.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-29.027638 0.6389756 -0.00047147772 1.3210791e-07);
+    Trange        (298.15  1000);
+}

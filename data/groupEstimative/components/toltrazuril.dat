@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: toltrazuril  (C18H14F3N3O4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        toltrazuril;
+formula     C18H14F3N3O4S;
+reviewStatus interim;
+InChIKey    OCINXEZVIIVXFU-UHFFFAOYSA-N;
+MW          425.381;      // g/mol [origin=calculated method=formula-sum]

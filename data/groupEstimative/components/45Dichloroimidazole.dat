@@ -1,0 +1,56 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,5-dichloroimidazole  (C3H2Cl2N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        45Dichloroimidazole;
+formula     C3H2Cl2N2;
+reviewStatus interim;
+InChIKey    QAJJXHRQPLATMK-UHFFFAOYSA-N;
+MW          136.963;      // g/mol [origin=calculated method=formula-sum]
+Tc          828.49;      // K   [origin=predictive method=Tb/0.65]
+Pc          44.004;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2904;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          538.52;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50651.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          456.70;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3054213  2026.4503  -67.2195);
+    Trange        (456.7  558.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7924447  0.00139349  0);
+    Trange        (456.7  538.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.723526;
+        B     2363.7153;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  456.7;
+        Tmax  538.5;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (16.480852 0.34770369 -0.00027029072 7.7663419e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   59144.5;      // J/mol ideal gas [network, indicative only]
+    s_298     298.318;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 78709.0; }
+}

@@ -1,31 +1,87 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-anilinopropionitrile  (C9H10N2, CAS 1075-76-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-anilinopropanenitrile  (C9H10N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3Anilinopropionitrile;
 formula     C9H10N2;
+reviewStatus interim;
 CAS         1075-76-9;
 InChIKey    FENJKTQEFUPECW-UHFFFAOYSA-N;
 MW          146.193;      // g/mol [origin=calculated method=formula-sum]
-Tc          811.15;      // K   [origin=predictive method=joback]
-Pc          32.173;      // bar [origin=predictive method=joback]
-omega       0.6703;      // -   [origin=predictive method=lee-kesler]
-Tb          584.45;      // K   [origin=predictive method=joback]
-HvapTb      54818.0;      // J/mol [origin=predictive method=joback]
+Tc          918.70;      // K   [origin=predictive method=Tb/0.65]
+Pc          60.812;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3938;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          597.16;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62480.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          323.50;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4995036  2206.5213  -106.139);
+    Trange        (323.5  617.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1417.0374 -1.2883726 0.00043208573);
+    Trange        (323.5  597.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  23.274348  -0.05124256  0);
+    Trange        (323.5  597.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.206753;
+        B     2674.6611;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  323.5;
+        Tmax  597.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6549598;
+        D     -0.00041836;
+        E     0;
+        Tmin  323.5;
+        Tmax  597.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.065337685;
+    B     0;
+    Tc    918.70;
+    n     1.03636;
+    Tmin  323.5;
+    Tmax  597.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-23.408 0.7909 -0.0005146 1.256e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-46.10173 0.90626898 -0.00065760306 1.905109e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   209163.5;      // J/mol ideal gas [network, indicative only]
+    s_298     445.900;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 81585.0; }
 }
 groups
 {
@@ -33,9 +89,3 @@ groups
     joback ( { group CH2; count 2; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group NH; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-phenylazanylpropanenitrile" "3-(phenylamino)propanenitrile" "propanenitrile, 3-(phenylamino)-" "n-(2-cyanoethyl)aniline" "propionitrile, 3-anilino-" "beta-anilinopropionitrile" "2-phenylaminopropionitrile" "n-cyanoethyl aniline" "n-(cyanoethyl)aniline" "3-anilinopropanenitrile" "beta-anilinopropanenitrile" "propanenitrile, 3-anilino-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   225790.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     446.92;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=359880.0
-}

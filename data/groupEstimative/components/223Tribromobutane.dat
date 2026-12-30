@@ -1,31 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,2,3-tribromobutane  (C4H7Br3, CAS 62127-47-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,2,3-tribromobutane  (C4H7Br3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        223Tribromobutane;
 formula     C4H7Br3;
+reviewStatus interim;
 CAS         62127-47-3;
 InChIKey    JDWNTZIECWWBAO-UHFFFAOYSA-N;
 MW          294.812;      // g/mol [origin=calculated method=formula-sum]
-Tc          732.16;      // K   [origin=predictive method=joback]
-Pc          53.435;      // bar [origin=predictive method=joback]
-omega       0.4423;      // -   [origin=predictive method=lee-kesler]
-Tb          485.93;      // K   [origin=predictive method=joback]
-HvapTb      42119.0;      // J/mol [origin=predictive method=joback]
+Tc          748.49;      // K   [origin=predictive method=Tb/0.65]
+Pc          44.056;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2921;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          486.52;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45553.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3410421  1869.6992  -55.2492);
+    Trange        (280.0  506.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2614.0927 -1.4962811 0.00035693936);
+    Trange        (280.0  486.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8532466  0.0014165  0);
+    Trange        (280.0  486.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.914378;
+        B     1944.8018;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  486.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.069814595;
+    B     0;
+    Tc    748.49;
+    n     1.22933;
+    Tmin  280.0;
+    Tmax  486.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-2.33 0.63014 -0.000583 2.101e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (14.975607 0.52922867 -0.00039724277 1.2387517e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -28177.0;      // J/mol ideal gas [network, indicative only]
+    s_298     437.419;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 56914.0; }
 }
 groups
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group CH3; count 2; } { group CH; count 1; } { group C; count 1; } { group Br; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2,3-tris(bromanyl)butane" "butane, 2,2,3-tribromo-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -60930.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     416.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=26160.0
-}

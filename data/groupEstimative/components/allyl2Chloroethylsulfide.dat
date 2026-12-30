@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: allyl 2-chloroethylsulfide  (C5H9ClS, CAS 19155-35-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: (2-chloroethyl) allyl sulfide  (C5H9ClS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        allyl2Chloroethylsulfide;
 formula     C5H9ClS;
+reviewStatus interim;
 CAS         19155-35-2;
 InChIKey    OLEMZWBORONVDW-UHFFFAOYSA-N;
 MW          136.637;      // g/mol [origin=calculated method=formula-sum]
-Tc          619.44;      // K   [origin=predictive method=joback]
-Pc          35.600;      // bar [origin=predictive method=joback]
-omega       0.3556;      // -   [origin=predictive method=lee-kesler]
-Tb          416.89;      // K   [origin=predictive method=joback]
-HvapTb      37256.0;      // J/mol [origin=predictive method=joback]
+Tc          701.94;      // K   [origin=predictive method=Tb/0.65]
+Pc          49.093;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3293;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          456.26;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      43926.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4687968  1807.2558  -51.3238);
+    Trange        (200.0  476.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1426.2157 -1.227416 0.00042189149);
+    Trange        (200.0  456.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0642511  0.00102987  0);
+    Trange        (200.0  456.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.459702;
+        B     1428.5647;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  456.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5840006;
+        D     -0.00136347;
+        E     0;
+        Tmin  200.0;
+        Tmax  456.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.065578801;
+    B     0;
+    Tc    701.94;
+    n     1.17869;
+    Tmin  200.0;
+    Tmax  456.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (27.843 0.45999 -0.0002513 4.71e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-1.7515689 0.59582426 -0.00039084714 1.0418619e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -7361.5;      // J/mol ideal gas [network, indicative only]
+    s_298     437.181;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 51559.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH2; count 3; } { group dCH2; count 1; } { group dCH; count 1; } { group Cl; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-(2-chloroethylsulfanyl)prop-1-ene" "sulfide, allyl 2-chloroethyl" "allyl 2-chloroethyl sulfide" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   5030.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     440.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=100250.0
-}

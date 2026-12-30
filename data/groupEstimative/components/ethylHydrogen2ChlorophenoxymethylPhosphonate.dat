@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethyl hydrogen (2-chlorophenoxymethyl)phosphonate  (C9H12ClO4P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethylHydrogen2ChlorophenoxymethylPhosphonate;
+formula     C9H12ClO4P;
+reviewStatus interim;
+InChIKey    WQUZCRXSFMQLPI-UHFFFAOYSA-N;
+MW          250.615;      // g/mol [origin=calculated method=formula-sum]
+Tc          1027.09;      // K   [origin=predictive method=Tb/0.65]
+Pc          62.813;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4011;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          667.61;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71285.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.4511049  2365.4608  -135.495);
+    Trange        (200.0  687.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1726.3218 -1.6461408 0.00057894055);
+    Trange        (200.0  667.6);
+}

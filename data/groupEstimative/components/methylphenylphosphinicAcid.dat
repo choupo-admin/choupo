@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methylphenylphosphinic acid  (C7H9O2P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methylphenylphosphinicAcid;
+formula     C7H9O2P;
+reviewStatus interim;
+InChIKey    RMJCJLHZCBFPDN-UHFFFAOYSA-N;
+MW          156.121;      // g/mol [origin=calculated method=formula-sum]
+Tc          940.01;      // K   [origin=predictive method=Tb/0.65]
+Pc          80.397;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4849;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          611.01;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69141.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          409.35;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7171898  2294.6751  -123.968);
+    Trange        (409.4  631.0);
+}

@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tri-2-tolyl phosphate  (C21H21O4P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tri2TolylPhosphate;
+formula     C21H21O4P;
+reviewStatus interim;
+InChIKey    YSMRWXYRXBRSND-UHFFFAOYSA-N;
+MW          368.369;      // g/mol [origin=calculated method=formula-sum]
+Tc          1064.04;      // K   [origin=predictive method=Tb/0.65]
+Pc          42.188;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2697;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          691.63;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65827.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1053639  2338.1991  -121.287);
+    Trange        (290.0  711.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1514.2253 -1.298421 0.00040971328);
+    Trange        (290.0  691.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.1146543  0.00096258  0);
+    Trange        (290.0  691.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.723881;
+        B     3924.8979;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  691.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.062127224;
+    B     0;
+    Tc    1064.04;
+    n     1.62048;
+    Tmin  290.0;
+    Tmax  691.6;
+}

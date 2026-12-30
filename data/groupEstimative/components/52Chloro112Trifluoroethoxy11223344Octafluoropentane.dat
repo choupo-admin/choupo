@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-(2-chloro-1,1,2-trifluoroethoxy)-1,1,2,2,3,3,4,4-octafluoropentane  (C7H4ClF11O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        52Chloro112Trifluoroethoxy11223344Octafluoropentane;
+formula     C7H4ClF11O;
+reviewStatus interim;
+InChIKey    OTKAYRTUWWTDJN-UHFFFAOYSA-N;
+MW          348.536;      // g/mol [origin=calculated method=formula-sum]
+Tc          660.04;      // K   [origin=predictive method=Tb/0.65]
+Pc          47.762;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3123;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          429.03;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      42139.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2499288  1506.333  -74.1118);
+    Trange        (200.0  449.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2223.3565 -2.1385292 0.00081125363);
+    Trange        (200.0  429.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6143948  0.00127747  0);
+    Trange        (200.0  429.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.612201;
+        B     2024.7335;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  429.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.1151248;
+        D     -0.00135731;
+        E     0;
+        Tmin  200.0;
+        Tmax  429.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.063931729;
+    B     0;
+    Tc    660.04;
+    n     1.7085;
+    Tmin  200.0;
+    Tmax  429.0;
+}

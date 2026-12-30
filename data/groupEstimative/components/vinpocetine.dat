@@ -1,0 +1,27 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: vinpocetine  (C22H26N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        vinpocetine;
+formula     C22H26N2O2;
+reviewStatus interim;
+InChIKey    DDNCQMVWWZOMLN-IRLDBZIGSA-N;
+MW          350.462;      // g/mol [origin=calculated method=formula-sum]
+Tm          422.15;      // K   [origin=measured]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.2608918  0.00052016  0);
+    Trange        (422.1  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.068361967;
+    B     0;
+    Tc    1153.85;
+    n     2.36109;
+    Tmin  422.1;
+    Tmax  550.0;
+}

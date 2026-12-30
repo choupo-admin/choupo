@@ -1,31 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 8-aminooctanoic acid  (C8H17NO2, CAS 1002-57-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 8-aminooctanoic acid  (C8H17NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        8AminooctanoicAcid;
 formula     C8H17NO2;
+reviewStatus interim;
 CAS         1002-57-9;
 InChIKey    UQXNEWQGGVUVQA-UHFFFAOYSA-N;
 MW          159.229;      // g/mol [origin=calculated method=formula-sum]
-Tc          794.66;      // K   [origin=predictive method=joback]
-Pc          29.537;      // bar [origin=predictive method=joback]
-omega       0.9857;      // -   [origin=predictive method=lee-kesler]
-Tb          600.68;      // K   [origin=predictive method=joback]
-HvapTb      61207.0;      // J/mol [origin=predictive method=joback]
+Tc          864.57;      // K   [origin=predictive method=Tb/0.65]
+Pc          115.516;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.6055;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          561.97;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69340.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.056038  2224.0015  -121.605);
+    Trange        (200.0  582.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1329.7268 -1.2276112 0.00043343531);
+    Trange        (200.0  562.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2425409  0.00189696  0);
+    Trange        (200.0  562.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.390265;
+        B     3010.4346;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  562.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.062126402;
+    B     0;
+    Tc    864.57;
+    n     1.22011;
+    Tmin  200.0;
+    Tmax  562.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (6.707 0.8765 -0.0005274 1.23e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-10.135226 0.92166994 -0.00052428468 1.0737388e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -517393.5;      // J/mol ideal gas [network, indicative only]
+    s_298     575.406;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 99557.0; }
 }
 groups
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group CH2; count 7; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "8-azanyloctanoic acid" "8-aminocaprylic acid" "omega-aminocaprylic acid" "octanoic acid, 8-amino-" "8-amino-octanoic acid" ".omega.-aminocaprylic acid" "8-amino capylic acid" "8ac" "gamma-aminocaprylic acid" "4e709dfa-3a0e-43bb-abac-b157b44a07f9" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -524930.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     572.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-260980.0
-}

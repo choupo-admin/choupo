@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Acronine  (C20H19NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        acronine;
+formula     C20H19NO3;
+reviewStatus interim;
+InChIKey    SMPZPKRDRQOOHT-UHFFFAOYSA-N;
+MW          321.376;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.1151119  0.00061818  0);
+    Trange        (200.0  550.0);
+}

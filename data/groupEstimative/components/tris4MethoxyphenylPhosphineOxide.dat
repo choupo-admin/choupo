@@ -1,0 +1,18 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tris(4-methoxyphenyl)phosphine oxide  (C21H21O4P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tris4MethoxyphenylPhosphineOxide;
+formula     C21H21O4P;
+reviewStatus interim;
+InChIKey    KSTMQPBYFFFVFI-UHFFFAOYSA-N;
+MW          368.369;      // g/mol [origin=calculated method=formula-sum]
+Tm          417.25;      // K   [origin=measured]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.2438551  0.00084899  0);
+    Trange        (417.2  550.0);
+}

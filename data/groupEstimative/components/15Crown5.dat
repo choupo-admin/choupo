@@ -1,25 +1,61 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 15-crown-5  (C10H20O5, CAS 33100-27-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,4,7,10,13-pentaoxacyclopentadecane  (C10H20O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        15Crown5;
 formula     C10H20O5;
+reviewStatus interim;
 CAS         33100-27-5;
 InChIKey    VFTFKUDGYRBSAL-UHFFFAOYSA-N;
 MW          220.265;      // g/mol [origin=calculated method=formula-sum]
-Tc          886.92;      // K   [origin=predictive method=joback]
-Pc          32.283;      // bar [origin=predictive method=joback]
-omega       0.5465;      // -   [origin=predictive method=lee-kesler]
-Tb          625.80;      // K   [origin=predictive method=joback]
-HvapTb      62690.0;      // J/mol [origin=predictive method=joback]
+Tc          878.57;      // K   [origin=predictive method=Tb/0.65]
+Pc          58.034;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3815;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          571.07;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58353.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          253.00;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5328105  2192.7785  -86.6996);
+    Trange        (253.0  591.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1426.4701 -0.9202648 0.00023968786);
+    Trange        (253.0  571.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5218495  0.00153288  0);
+    Trange        (253.0  571.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.808531;
+        B     3451.8608;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  253.0;
+        Tmax  571.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.060639926;
+    B     0;
+    Tc    878.57;
+    n     0.901425;
+    Tmin  253.0;
+    Tmax  571.1;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +63,15 @@ idealGasHeatCapacity
     coefficients  (-37.23 1.001 -0.0001695 -1.67e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2; count 5; } { group FCH2O; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH2_ring; count 10; } { group O_ring; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "1,4,7,10,13-pentaoxacyclopentadecane" "15-crown-5 ether" "1,4,10,13-pentaoxacyclopentadecane" "15-crown 5-ether" "1,4,7,10,13pentaoxa-cyclopentadecane" "10caf7bc-91ec-44df-a9eb-501ea2c83e15" "15-crown-5(1,4,7,10,13-pentaoxacyclopentadecane)" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -890510.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     480.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-474020.0
 }
+groups
+{
+    unifac ( { group CH2; count 5; } { group FCH2O; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2_ring; count 10; } { group O_ring; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,4,7,10,13-pentaoxacyclopentadecane" "15-crown-5 ether" "1,4,10,13-pentaoxacyclopentadecane" "15-crown 5-ether" "1,4,7,10,13pentaoxa-cyclopentadecane" "10caf7bc-91ec-44df-a9eb-501ea2c83e15" "15-crown-5(1,4,7,10,13-pentaoxacyclopentadecane)" );

@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-chloro-3-methyl-2-butene  (C5H9Cl, CAS 503-60-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-Chloro-3-methyl-2-butene  (C5H9Cl)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Chloro3Methyl2Butene;
 formula     C5H9Cl;
+reviewStatus interim;
 CAS         503-60-6;
 InChIKey    JKXQKGNGJVZKFA-UHFFFAOYSA-N;
 MW          104.577;      // g/mol [origin=calculated method=formula-sum]
-Tc          541.41;      // K   [origin=predictive method=joback]
-Pc          35.515;      // bar [origin=predictive method=joback]
-omega       0.2567;      // -   [origin=predictive method=lee-kesler]
-Tb          355.47;      // K   [origin=predictive method=joback]
-HvapTb      31147.0;      // J/mol [origin=predictive method=joback]
+Tc          585.79;      // K   [origin=predictive method=Tb/0.65]
+Pc          39.541;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2493;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          380.77;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35387.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0733143  1297.7463  -61.7214);
+    Trange        (200.0  400.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1270.2073 -1.3409222 0.00055706406);
+    Trange        (200.0  380.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8678776  0.00110619  0);
+    Trange        (200.0  380.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.846423;
+        B     968.62494;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  380.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4029774;
+        D     -0.00219418;
+        E     0;
+        Tmin  200.0;
+        Tmax  380.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.073862771;
+    B     0;
+    Tc    585.79;
+    n     1.43058;
+    Tmin  200.0;
+    Tmax  380.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-2.639 0.50554 -0.0003547 1.065e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-16.522715 0.56180312 -0.00038934874 1.1400942e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -70076.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     381.401;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 39093.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group dCH; count 1; } { group dC; count 1; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-chloranyl-3-methyl-but-2-ene" "prenyl chloride" "2-butene, 1-chloro-3-methyl-" "1-chloro-3-methylbut-2-ene" "3,3-dimethylallyl chloride" "3-methylcrotyl chloride" "3-methyl-2-butenyl chloride" "gamma,gamma-dimethylallyl chloride" ".gamma.,.gamma.-dimethylallyl chloride" "agn-pc-00a6kv" "3-methylbut-2-en-1-yl chloride" "1,1-dimethyl-3-chloro-1-propene;1-chloro-3-methyl-2-butene; 2-methyl-4-chloro-2-butene; 3,3-dimethylallylchloride; 3-methyl-1-chloro-2-butene; 3-methyl-2-butenyl chloride;3-methylcrotyl chloride; 4-chloro-2-methyl-2-butene; isoprenyl chloride; prenylchloride; g,g-dimethylallyl chloride" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -54840.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     373.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=50960.0
-}

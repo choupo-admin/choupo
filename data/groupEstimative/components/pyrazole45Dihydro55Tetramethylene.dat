@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrazole, 4,5-dihydro-5,5-tetramethylene-  (C6H10N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazole45Dihydro55Tetramethylene;
+formula     C6H10N2;
+reviewStatus interim;
+InChIKey    ADYQKKDKIWQEKJ-UHFFFAOYSA-N;
+MW          110.160;      // g/mol [origin=calculated method=formula-sum]
+Tc          744.79;      // K   [origin=predictive method=Tb/0.65]
+Pc          59.893;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3947;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          484.11;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49444.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6284208  1939.2012  -64.6185);
+    Trange        (200.0  504.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1330.9007 -1.100583 0.0003633355);
+    Trange        (200.0  484.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8131426  0.001649  0);
+    Trange        (200.0  484.1);
+}
+surfaceTension   // network, screening only
+{
+    A     0.060822207;
+    B     0;
+    Tc    744.79;
+    n     0.793012;
+    Tmin  200.0;
+    Tmax  484.1;
+}

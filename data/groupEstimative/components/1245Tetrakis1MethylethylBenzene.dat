@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4,5-tetrakis(1-methylethyl)benzene  (C18H30)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1245Tetrakis1MethylethylBenzene;
+formula     C18H30;
+reviewStatus interim;
+InChIKey    ROXLYQQDLJJEBE-UHFFFAOYSA-N;
+MW          246.438;      // g/mol [origin=calculated method=formula-sum]
+Tc          703.00;      // K   [origin=measured]
+Pc          17.191;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.7516;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          538.44;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56255.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          393.00;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6842055  2159.5414  -76.8456);
+    Trange        (393.0  558.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1093.8749 -0.73643484 0.00019438994);
+    Trange        (393.0  538.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.840531  0.00117631  0);
+    Trange        (393.0  538.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.762141;
+        B     3171.1816;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  393.0;
+        Tmax  538.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.031785703;
+    B     0;
+    Tc    703.00;
+    n     0.474777;
+    Tmin  393.0;
+    Tmax  538.4;
+}

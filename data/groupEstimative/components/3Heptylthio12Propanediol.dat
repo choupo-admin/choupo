@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-(heptylthio)-1,2-propanediol  (C10H22O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Heptylthio12Propanediol;
+formula     C10H22O2S;
+reviewStatus interim;
+InChIKey    YUHCJNLPKUKDSQ-UHFFFAOYSA-N;
+MW          206.344;      // g/mol [origin=calculated method=formula-sum]
+Tc          921.84;      // K   [origin=predictive method=Tb/0.65]
+Pc          76.055;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4662;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          599.20;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66912.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          292.50;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6606003  2225.8623  -121.018);
+    Trange        (292.5  619.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1294.8104 -1.1494316 0.00038095577);
+    Trange        (292.5  599.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6378426  0.00174514  0);
+    Trange        (292.5  599.2);
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.059493548;
+    B     0;
+    Tc    921.84;
+    n     1.42772;
+    Tmin  292.5;
+    Tmax  599.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-7.869451 1.1647932 -0.00065304388 1.3249826e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -531889.0;      // J/mol ideal gas [network, indicative only]
+    s_298     687.806;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 115100.0; }
+}

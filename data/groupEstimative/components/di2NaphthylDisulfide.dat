@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Di-2-naphthyl disulfide  (C20H14S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        di2NaphthylDisulfide;
+formula     C20H14S2;
+reviewStatus interim;
+InChIKey    SUPMWVVVBKKGEL-UHFFFAOYSA-N;
+MW          318.452;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1567.3324 -1.207483 0.00035208278);
+    Trange        (420.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8365383  0.00106351  0);
+    Trange        (420.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.49206;
+        B     3195.7112;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  420.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.079175378;
+    B     0;
+    Tc    1153.85;
+    n     2.09191;
+    Tmin  420.0;
+    Tmax  550.0;
+}

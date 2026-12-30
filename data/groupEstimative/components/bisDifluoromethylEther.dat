@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Bis(difluoromethyl) ether  (C2H2F4O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        bisDifluoromethylEther;
+formula     C2H2F4O;
+reviewStatus interim;
+InChIKey    IOCGMLSHRBHNCM-UHFFFAOYSA-N;
+MW          118.029;      // g/mol [origin=calculated method=formula-sum]
+Tc          423.80;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.504;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2702;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          275.47;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      25523.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.234435  1017.8018  -34.7795);
+    Trange        (200.0  295.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2656.6142 -5.9383242 0.0046295557);
+    Trange        (200.0  275.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7403951  0.001345  0);
+    Trange        (200.0  275.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.320204;
+        B     1080.8441;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  275.5;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (3.9923936 0.40268604 -0.00038136184 1.3852184e-07);
+    Trange        (298.15  1000);
+}

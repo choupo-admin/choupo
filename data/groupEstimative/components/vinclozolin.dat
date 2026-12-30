@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Vinclozolin  (C12H9Cl2NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        vinclozolin;
+formula     C12H9Cl2NO3;
+reviewStatus interim;
+InChIKey    FSCWZHGZWWDELK-UHFFFAOYSA-N;
+MW          286.108;      // g/mol [origin=calculated method=formula-sum]
+Tc          1039.57;      // K   [origin=predictive method=Tb/0.65]
+Pc          48.939;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3194;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          675.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67062.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2501747  2348.2549  -122.466);
+    Trange        (200.0  695.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1718.6597 -1.4446675 0.00045963668);
+    Trange        (200.0  675.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5541395  0.00138788  0);
+    Trange        (200.0  675.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.438086;
+        B     2927.4189;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  675.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9006426;
+        D     -0.00034597;
+        E     0;
+        Tmin  200.0;
+        Tmax  675.7;
+    }
+}

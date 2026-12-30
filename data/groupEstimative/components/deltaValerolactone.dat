@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: delta-valerolactone  (C5H8O2, CAS 542-28-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-oxacyclohexan-2-one  (C5H8O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        deltaValerolactone;
 formula     C5H8O2;
+reviewStatus interim;
 CAS         542-28-9;
 InChIKey    OZJPLYNZGCXSJM-UHFFFAOYSA-N;
 MW          100.117;      // g/mol [origin=calculated method=formula-sum]
-Tc          586.61;      // K   [origin=predictive method=joback]
-Pc          44.150;      // bar [origin=predictive method=joback]
-omega       0.3594;      // -   [origin=predictive method=lee-kesler]
-Tb          387.90;      // K   [origin=predictive method=joback]
-HvapTb      34525.0;      // J/mol [origin=predictive method=joback]
+Tc          758.88;      // K   [origin=predictive method=Tb/0.65]
+Pc          61.101;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4042;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          493.27;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50175.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.719115  2062.5128  -55.6867);
+    Trange        (250.0  513.3);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1494.3178 -1.5144151 0.00057929908);
+    Trange        (250.0  493.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.6768332  0.0015706  0);
+    Trange        (250.0  493.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -11.911805;
+        B     1838.4894;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  493.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5418728;
+        D     -0.00097306;
+        E     0;
+        Tmin  250.0;
+        Tmax  493.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.061987392;
+    B     0;
+    Tc    758.88;
+    n     0.796131;
+    Tmin  250.0;
+    Tmax  493.3;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -379600.0;      // J/mol ideal gas [measured]
+    s_298     330.294;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 54032.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH2_ring; count 4; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "oxan-2-one" "5-valerolactone" "2h-pyran-2-one, tetrahydro-" "tetrahydro-2h-pyran-2-one" ".delta.-valerolactone" "penta-1,5-lactone" "tetrahydro-2-pyranone" "2-perhydropyranone" "tetrahydro-2h-2-pyranone" "3h-4,5,6-trihydropyran-2-one" "a-valerolactone" "delta-valeryllactone" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -376830.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     374.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-262790.0
-}

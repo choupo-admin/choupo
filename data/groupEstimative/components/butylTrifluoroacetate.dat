@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: butyl trifluoroacetate  (C6H9F3O2, CAS 367-64-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: butyl trifluoroacetate  (C6H9F3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        butylTrifluoroacetate;
 formula     C6H9F3O2;
+reviewStatus interim;
 CAS         367-64-6;
 InChIKey    CLDYDTBRUJPBGU-UHFFFAOYSA-N;
-MW          170.13;      // g/mol [origin=calculated method=formula-sum]
-Tc          547.23;      // K   [origin=predictive method=joback]
-Pc          27.556;      // bar [origin=predictive method=joback]
-omega       0.5255;      // -   [origin=predictive method=lee-kesler]
-Tb          389.68;      // K   [origin=predictive method=joback]
-HvapTb      32610.0;      // J/mol [origin=predictive method=joback]
+MW          170.130;      // g/mol [origin=calculated method=formula-sum]
+Tc          586.73;      // K   [origin=predictive method=Tb/0.65]
+Pc          45.739;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2956;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          381.37;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      37301.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1573169  1286.6426  -71.4572);
+    Trange        (200.0  401.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1828.9538 -2.7768813 0.0015361489);
+    Trange        (200.0  381.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0389712  0.00170937  0);
+    Trange        (200.0  381.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.325033;
+        B     1214.1826;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  381.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5924408;
+        D     -0.00239891;
+        E     0;
+        Tmin  200.0;
+        Tmax  381.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.11644143;
+    B     0;
+    Tc    586.73;
+    n     2.41211;
+    Tmin  200.0;
+    Tmax  381.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (16.643 0.68022 -0.000429 9.18e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-4.9911385 0.7746029 -0.00055751938 1.6084961e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1125059.0;      // J/mol ideal gas [network, indicative only]
+    s_298     496.016;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 39194.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 3; } { group C; count 1; } { group F; count 3; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "butyl 2,2,2-tris(fluoranyl)ethanoate" "n-butyl trifluoroacetate" "butyl 2,2,2-trifluoroacetate" "n-butyltrifluoroacetate" "1-butyl trifluoroacetate" "2,2,2-trifluoroacetic acid butyl ester" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -1081530.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     497.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-892320.0
-}

@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidin-4(1H)-one, 2-benzyl-6-hydroxy-  (C11H10N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidin41HOne2Benzyl6Hydroxy;
+formula     C11H10N2O2;
+reviewStatus interim;
+InChIKey    GOLXNPRSAZFLNL-UHFFFAOYSA-N;
+MW          202.213;      // g/mol [origin=calculated method=formula-sum]

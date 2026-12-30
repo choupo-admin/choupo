@@ -1,0 +1,65 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: imidazole, 1-benzyl-  (C10H10N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        imidazole1Benzyl;
+formula     C10H10N2;
+reviewStatus interim;
+InChIKey    KKKDZZRICRFGSD-UHFFFAOYSA-N;
+MW          158.204;      // g/mol [origin=calculated method=formula-sum]
+Tc          926.92;      // K   [origin=predictive method=Tb/0.65]
+Pc          50.056;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3300;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          602.50;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59542.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          343.90;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3414942  2194.1611  -96.4382);
+    Trange        (343.9  622.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1497.17 -1.4087127 0.00048212175);
+    Trange        (343.9  602.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1586789  0.00150296  0);
+    Trange        (343.9  602.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.615412;
+        B     2750.3542;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  343.9;
+        Tmax  602.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.064228879;
+    B     0;
+    Tc    926.92;
+    n     1.1223;
+    Tmin  343.9;
+    Tmax  602.5;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   215895.0;      // J/mol ideal gas [network, indicative only]
+    s_298     463.500;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 79200.0; }
+}

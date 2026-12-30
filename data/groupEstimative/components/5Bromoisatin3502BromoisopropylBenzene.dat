@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-Bromoisatin 350  (2-Bromoisopropyl)-benzene  (C8H4BrNO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        5Bromoisatin3502BromoisopropylBenzene;
+formula     C8H4BrNO2;
+reviewStatus interim;
+InChIKey    MBVCESWADCIXJN-UHFFFAOYSA-N;
+MW          226.029;      // g/mol [origin=calculated method=formula-sum]
+Tc          1089.41;      // K   [origin=predictive method=Tb/0.65]
+Pc          35.658;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2125;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          708.12;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64345.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9215371  2287.6347  -123.914);
+    Trange        (530.0  728.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0561278  0.00180841  0);
+    Trange        (530.0  708.1);
+}

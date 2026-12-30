@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2-amino-4-methoxy-  (C5H7N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine2Amino4Methoxy;
+formula     C5H7N3O;
+reviewStatus interim;
+InChIKey    YNXLSFXQTQKQEF-UHFFFAOYSA-N;
+MW          125.131;      // g/mol [origin=calculated method=formula-sum]
+Tc          1029.52;      // K   [origin=predictive method=Tb/0.65]
+Pc          71.038;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4414;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          669.18;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      73922.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5528093  2397.9057  -141.836);
+    Trange        (200.0  689.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1825.4667 -2.2094528 0.00093010378);
+    Trange        (200.0  669.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0024185  0.00163062  0);
+    Trange        (200.0  669.2);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-4.3850992 0.48998663 -0.0002999007 6.1606182e-08);
+    Trange        (298.15  1000);
+}

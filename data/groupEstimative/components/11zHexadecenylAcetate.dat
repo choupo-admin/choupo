@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 11z-hexadecenyl acetate  (C18H34O2, CAS 34010-21-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: (Z )-11-hexadecenyl acetate  (C18H34O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        11zHexadecenylAcetate;
 formula     C18H34O2;
+reviewStatus interim;
 CAS         34010-21-4;
 InChIKey    BTKXLQSCEOHKTF-SREVYHEPSA-N;
 MW          282.468;      // g/mol [origin=calculated method=formula-sum]
-Tc          843.69;      // K   [origin=predictive method=joback]
-Pc          11.981;      // bar [origin=predictive method=joback]
-omega       0.8791;      // -   [origin=predictive method=lee-kesler]
-Tb          673.82;      // K   [origin=predictive method=joback]
-HvapTb      63027.0;      // J/mol [origin=predictive method=joback]
+Tc          943.96;      // K   [origin=predictive method=Tb/0.65]
+Pc          59.955;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3825;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          613.57;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65374.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3421817  2073.215  -135.483);
+    Trange        (200.0  633.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1128.1244 -0.97351473 0.00032130954);
+    Trange        (200.0  613.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.0103002  0.00115494  0);
+    Trange        (200.0  613.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.054588;
+        B     2035.6177;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  613.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.517784;
+        D     -0.00124375;
+        E     0;
+        Tmin  200.0;
+        Tmax  613.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.056557877;
+    B     0;
+    Tc    943.96;
+    n     1.69004;
+    Tmin  200.0;
+    Tmax  613.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-2.247 1.67904 -0.0009446 1.933e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-60.020605 1.9321961 -0.0011903855 2.9014082e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -609901.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     903.229;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 99200.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 13; } { group dCH; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "[(z)-hexadec-11-enyl] ethanoate" "11-hexadecen-1-ol, acetate, (z)-" "(z)-11-hexadecen-1-yl acetate" "z-11-hexadecen-1-yl acetate" "(z)-11-hexadecenyl acetate" "(z)-11-hexadecen-1-ol acetate" "11-hexadecen-1-ol, 1-acetate, (11z)-" "(z)-hexadec-11-enyl acetate" "z-11-hda" "[(z)-hexadec-11-enyl] acetate" "(z)-hexadec-11-en-1-yl acetate" "(11z)-hexadec-11-en-1-yl acetate" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -614910.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     901.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-129470.0
-}

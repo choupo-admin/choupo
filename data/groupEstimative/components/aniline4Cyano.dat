@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aniline, 4-cyano-  (C7H6N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        aniline4Cyano;
+formula     C7H6N2;
+reviewStatus interim;
+InChIKey    YBAZINRZQSAIAY-UHFFFAOYSA-N;
+MW          118.139;      // g/mol [origin=calculated method=formula-sum]
+Tc          884.67;      // K   [origin=predictive method=Tb/0.65]
+Pc          51.491;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3413;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          575.03;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56900.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4139037  2161.9226  -84.6014);
+    Trange        (200.0  595.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1544.8355 -1.4687625 0.00052879925);
+    Trange        (200.0  575.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.862406  0.00169203  0);
+    Trange        (200.0  575.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.0284;
+        B     2217.677;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  575.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.0776596;
+    B     0;
+    Tc    884.67;
+    n     0.98637;
+    Tmin  200.0;
+    Tmax  575.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   226077.5;      // J/mol ideal gas [network, indicative only]
+    s_298     336.727;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 75709.0; }
+}

@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2H-1,2,3-Triazolo[4,5-d]pyrimidin-7(6H)-one, 5-methoxy-2-methyl-  (C6H7N5O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2H123Triazolo45DPyrimidin76HOne5Methoxy2Methyl;
+formula     C6H7N5O2;
+reviewStatus interim;
+InChIKey    SYMGPOYGBYAVQQ-UHFFFAOYSA-N;
+MW          181.155;      // g/mol [origin=calculated method=formula-sum]
+Tc          978.41;      // K   [origin=predictive method=Tb/0.65]
+Pc          32.584;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1831;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          635.97;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56034.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.853117  2045.5092  -104.309);
+    Trange        (200.0  656.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.364145;
+        B     3546.5352;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  636.0;
+    }
+}

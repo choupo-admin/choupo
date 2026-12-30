@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aniline, 4-bromo-N-t-butyl-  (C10H14BrN)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        aniline4BromoNTButyl;
+formula     C10H14BrN;
+reviewStatus interim;
+InChIKey    XJQHZOAOQPUDOL-UHFFFAOYSA-N;
+MW          228.133;      // g/mol [origin=calculated method=formula-sum]
+Tc          854.89;      // K   [origin=predictive method=Tb/0.65]
+Pc          65.168;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4198;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          555.68;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58659.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.631242  2156.1735  -89.5317);
+    Trange        (200.0  575.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1561.6895 -1.0924324 0.00030867667);
+    Trange        (200.0  555.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3582457  0.00137279  0);
+    Trange        (200.0  555.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.756025;
+        B     2785.1172;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  555.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.054248038;
+    B     0;
+    Tc    854.89;
+    n     0.932689;
+    Tmin  200.0;
+    Tmax  555.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-39.754843 1.0250929 -0.00072231308 2.0715265e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   25235.5;      // J/mol ideal gas [network, indicative only]
+    s_298     467.932;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 72542.0; }
+}

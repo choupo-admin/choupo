@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-[(1-Naphthylamino)-carbonyl] benzoic  acid  (C18H13NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        21NaphthylaminoCarbonylBenzoicAcid;
+formula     C18H13NO3;
+reviewStatus interim;
+InChIKey    JXTHEWSKYLZVJC-UHFFFAOYSA-N;
+MW          291.306;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.0324826  0.00059507  0);
+    Trange        (460.0  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.094133468;
+    B     0;
+    Tc    1153.85;
+    n     2.57743;
+    Tmin  460.0;
+    Tmax  550.0;
+}

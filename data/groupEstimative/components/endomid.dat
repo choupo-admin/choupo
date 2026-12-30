@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Endomid  (C17H28N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        endomid;
+formula     C17H28N2O2;
+reviewStatus interim;
+InChIKey    BXAMVNHBXFXFSK-UHFFFAOYSA-N;
+MW          292.423;      // g/mol [origin=calculated method=formula-sum]
+Tc          1061.67;      // K   [origin=predictive method=Tb/0.65]
+Pc          56.792;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3644;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          690.08;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72466.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2916811  2311.0565  -150.868);
+    Trange        (200.0  710.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1340.7498 -1.0208336 0.00029931939);
+    Trange        (200.0  690.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.9791011  0.0009106  0);
+    Trange        (200.0  690.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.298763;
+        B     4492.3096;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  690.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.061193313;
+    B     0;
+    Tc    1061.67;
+    n     1.74746;
+    Tmin  200.0;
+    Tmax  690.1;
+}

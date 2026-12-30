@@ -1,31 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: pentafluoropropionic acid  (C3HF5O2, CAS 422-64-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: perfluoropropanoic acid  (C3HF5O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        pentafluoropropionicAcid;
 formula     C3HF5O2;
+reviewStatus interim;
 CAS         422-64-0;
 InChIKey    LRMSQVBRUNSOJL-UHFFFAOYSA-N;
 MW          164.029;      // g/mol [origin=calculated method=formula-sum]
-Tc          572.61;      // K   [origin=predictive method=joback]
-Pc          38.868;      // bar [origin=predictive method=joback]
-omega       0.6241;      // -   [origin=predictive method=lee-kesler]
-Tb          403.64;      // K   [origin=predictive method=joback]
-HvapTb      32759.0;      // J/mol [origin=predictive method=joback]
+Tc          585.03;      // K   [origin=predictive method=Tb/0.65]
+Pc          55.788;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3663;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          380.27;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      38714.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4460397  1409.9122  -62.7468);
+    Trange        (200.0  400.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2607.2153 -4.062131 0.0022931034);
+    Trange        (200.0  380.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.6391418  0.00243601  0);
+    Trange        (200.0  380.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.599063;
+        B     1609.2267;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  380.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.13780671;
+    B     0;
+    Tc    585.03;
+    n     2.75568;
+    Tmin  200.0;
+    Tmax  380.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-13.73 0.6502 -0.0006376 2.243e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (15.529896 0.51208558 -0.00050441819 1.828904e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1475710.0;      // J/mol ideal gas [network, indicative only]
+    s_298     424.011;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 49059.0; }
 }
 groups
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group C; count 2; } { group F; count 5; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2,3,3,3-pentakis(fluoranyl)propanoic acid" "perfluoropropionic acid" "pentafluoropropanoic acid" "propanoic acid, pentafluoro-" "2,2,3,3,3-pentafluoropropionic acid" "ipc-pffa-3" "2,2,3,3,3-pentafluoropropanoic acid" "propionic acid, pentafluoro-" "propanoic acid, 2,2,3,3,3-pentafluoro-" "pentafluoro-propionic acid" "perfluoropropanoic acid" "378-76-7 (potassium salt)" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -1453570.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     406.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1337900.0
-}

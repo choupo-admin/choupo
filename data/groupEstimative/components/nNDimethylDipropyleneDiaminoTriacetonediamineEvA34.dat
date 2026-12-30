@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N-dimethyl-dipropylene-diamino-triacetonediamine [EvA34]  (C17H38N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nNDimethylDipropyleneDiaminoTriacetonediamineEvA34;
+formula     C17H38N4;
+reviewStatus interim;
+InChIKey    YCCWCOKAIDIFBP-UHFFFAOYSA-N;
+MW          298.519;      // g/mol [origin=calculated method=formula-sum]
+Tc          987.11;      // K   [origin=predictive method=Tb/0.65]
+Pc          24.645;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0915;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          641.62;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51183.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (3.6316195  2024.4425  -83.2909);
+    Trange        (430.0  661.6);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1138.4254 -0.83287191 0.00015272338);
+    Trange        (430.0  641.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  5.9049253  0.00171685  0);
+    Trange        (430.0  641.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -17.82283;
+        B     4366.5088;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  430.0;
+        Tmax  641.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.041918714;
+    B     0;
+    Tc    987.11;
+    n     1.25648;
+    Tmin  430.0;
+    Tmax  641.6;
+}

@@ -1,31 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,3-dibromoheptane  (C7H14Br2, CAS 21266-88-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,3-Dibromoheptane  (C7H14Br2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        23Dibromoheptane;
 formula     C7H14Br2;
+reviewStatus interim;
 CAS         21266-88-6;
 InChIKey    JEFHWRMJALOCDT-UHFFFAOYSA-N;
 MW          257.997;      // g/mol [origin=calculated method=formula-sum]
-Tc          699.29;      // K   [origin=predictive method=joback]
-Pc          33.182;      // bar [origin=predictive method=joback]
-omega       0.5339;      // -   [origin=predictive method=lee-kesler]
-Tb          491.20;      // K   [origin=predictive method=joback]
-HvapTb      43270.0;      // J/mol [origin=predictive method=joback]
+Tc          754.04;      // K   [origin=predictive method=Tb/0.65]
+Pc          48.134;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3205;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          490.13;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47293.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3930758  1871.8535  -63.4799);
+    Trange        (200.0  510.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1862.6847 -1.3742559 0.00041231531);
+    Trange        (200.0  490.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.998745;
+        B     1813.9141;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  490.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.0692854;
+        D     -0.00100508;
+        E     0;
+        Tmin  200.0;
+        Tmax  490.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.060273822;
+    B     0;
+    Tc    754.04;
+    n     1.23445;
+    Tmin  200.0;
+    Tmax  490.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (9.543 0.75704 -0.0005062 1.393e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-13.319904 0.84131562 -0.00055901654 1.535471e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -168687.0;      // J/mol ideal gas [network, indicative only]
+    s_298     509.767;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 59006.0; }
 }
 groups
 {
@@ -33,9 +82,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 3; } { group CH; count 2; } { group Br; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3-bis(bromanyl)heptane" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -145710.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     511.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=31820.0
-}

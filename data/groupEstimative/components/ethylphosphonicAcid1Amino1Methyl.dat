@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethylphosphonic acid, 1-amino-1-methyl-  (C3H10NO3P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethylphosphonicAcid1Amino1Methyl;
+formula     C3H10NO3P;
+reviewStatus interim;
+InChIKey    DYGRPJWAYXRMQZ-UHFFFAOYSA-N;
+MW          139.091;      // g/mol [origin=calculated method=formula-sum]
+Tc          948.56;      // K   [origin=predictive method=Tb/0.65]
+Pc          93.694;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5351;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          616.56;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72584.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8451672  2348.2735  -131.326);
+    Trange        (200.0  636.6);
+}

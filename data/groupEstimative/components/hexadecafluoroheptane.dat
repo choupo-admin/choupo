@@ -1,25 +1,74 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: hexadecafluoroheptane  (C7F16, CAS 335-57-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: hexadecafluoroheptane  (C7F16)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        hexadecafluoroheptane;
 formula     C7F16;
+reviewStatus interim;
 CAS         335-57-9;
 InChIKey    LGUZHRODIJCVOC-UHFFFAOYSA-N;
 MW          388.045;      // g/mol [origin=calculated method=formula-sum]
-Tc          433.82;      // K   [origin=predictive method=joback]
-Pc          16.299;      // bar [origin=predictive method=joback]
-omega       0.5731;      // -   [origin=predictive method=lee-kesler]
-Tb          325.47;      // K   [origin=predictive method=joback]
-HvapTb      9032.0;      // J/mol [origin=predictive method=joback]
+Tc          475.70;      // K   [origin=measured]
+Pc          15.205;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5100;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          355.00;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      33692.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          221.88;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (3.8987679  1085.2968  -76.2206);
+    Trange        (221.9  375.0);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (2555.7559 -3.3119013 0.0016235676);
+    Trange        (221.9  355.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5253082  0.00159564  0);
+    Trange        (221.9  355.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.384665;
+        B     1298.9452;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  221.9;
+        Tmax  355.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.11068;
+        D     -0.00232285;
+        E     0;
+        Tmin  221.9;
+        Tmax  355.0;
+    }
+}
+surfaceTension   // measured-fit
+{
+    A     0.049830377;
+    B     0;
+    Tc    475.70;
+    n     1.28801;
+    Tmin  221.9;
+    Tmax  355.0;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +76,15 @@ idealGasHeatCapacity
     coefficients  (-77.33 1.7382 -0.001822 6.65e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CF3; count 2; } { group CF2; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group C; count 7; } { group F; count 16; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,7-hexadecakis(fluoranyl)heptane" "perfluoro-n-heptane" "heptane, hexadecafluoro-" "perfluoroheptane (mixed isomers)" "1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,7-hexadecafluoroheptane" "heptane, 1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,7-hexadecafluoro-" "perfluoroheptanes" "perfluoroheptane(s)" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -3386820.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     663.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-3089020.0
 }
+groups
+{
+    unifac ( { group CF3; count 2; } { group CF2; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group C; count 7; } { group F; count 16; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,7-hexadecakis(fluoranyl)heptane" "perfluoro-n-heptane" "heptane, hexadecafluoro-" "perfluoroheptane (mixed isomers)" "1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,7-hexadecafluoroheptane" "heptane, 1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,7-hexadecafluoro-" "perfluoroheptanes" "perfluoroheptane(s)" );

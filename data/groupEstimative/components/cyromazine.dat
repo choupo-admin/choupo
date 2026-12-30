@@ -1,0 +1,19 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyromazine  (C6H10N6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cyromazine;
+formula     C6H10N6;
+reviewStatus interim;
+InChIKey    LVQDKIWDGQRHTE-UHFFFAOYSA-N;
+MW          166.188;      // g/mol [origin=calculated method=formula-sum]
+Tm          492.42;      // K   [origin=measured]
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   362061.0;      // J/mol ideal gas [network, indicative only]
+    s_298     344.686;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 -5643.0; }
+}

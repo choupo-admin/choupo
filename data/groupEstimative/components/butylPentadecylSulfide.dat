@@ -1,0 +1,82 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: butyl pentadecyl sulfide  (C19H40S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        butylPentadecylSulfide;
+formula     C19H40S;
+reviewStatus interim;
+InChIKey    LYDAIEHVJWBKTD-UHFFFAOYSA-N;
+MW          300.589;      // g/mol [origin=calculated method=formula-sum]
+Tc          992.69;      // K   [origin=predictive method=Tb/0.65]
+Pc          47.191;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3028;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          645.25;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64397.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1172219  2092.3647  -136.343);
+    Trange        (290.0  665.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1100.0163 -0.96840869 0.00031540858);
+    Trange        (290.0  645.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.0801858  0.00121139  0);
+    Trange        (290.0  645.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.504182;
+        B     2271.4683;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  645.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5573676;
+        D     -0.00114237;
+        E     0;
+        Tmin  290.0;
+        Tmax  645.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.052526186;
+    B     0;
+    Tc    992.69;
+    n     1.76203;
+    Tmin  290.0;
+    Tmax  645.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (-70.162685 2.1297362 -0.0012880398 3.0788737e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    dHf_298   -394050.0;      // J/mol ideal gas [measured]
+    s_298     960.690;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 107052.0; }
+}

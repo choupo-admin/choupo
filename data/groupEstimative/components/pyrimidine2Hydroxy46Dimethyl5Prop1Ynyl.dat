@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2-hydroxy-4,6-dimethyl-5-(prop-1-ynyl)-  (C9H10N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine2Hydroxy46Dimethyl5Prop1Ynyl;
+formula     C9H10N2O;
+reviewStatus interim;
+InChIKey    ACZZWOHFRQJMMV-UHFFFAOYSA-N;
+MW          162.192;      // g/mol [origin=calculated method=formula-sum]
+Tc          863.51;      // K   [origin=predictive method=Tb/0.65]
+Pc          31.078;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1714;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          561.28;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47914.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9101125  1918.8945  -69.8081);
+    Trange        (200.0  581.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1413.7767 -1.2763972 0.00044283821);
+    Trange        (200.0  561.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2048255  0.0015727  0);
+    Trange        (200.0  561.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.54883;
+        B     2478.2661;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  561.3;
+    }
+}

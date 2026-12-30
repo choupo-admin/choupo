@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bis(Di-n-hexyl-phosphinyl)ethane  (C26H56O2P2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        bisDiNHexylPhosphinylEthane;
+formula     C26H56O2P2;
+reviewStatus interim;
+InChIKey    VSTWVXHTOUQNMS-UHFFFAOYSA-N;
+MW          462.680;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.7104178  0.00067928  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.086771038;
+    B     0;
+    Tc    1153.85;
+    n     3.27934;
+    Tmin  200.0;
+    Tmax  550.0;
+}

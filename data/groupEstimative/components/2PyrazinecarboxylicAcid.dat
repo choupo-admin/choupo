@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-pyrazinecarboxylic acid  (C5H4N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2PyrazinecarboxylicAcid;
+formula     C5H4N2O2;
+reviewStatus interim;
+InChIKey    NIPZZXUFJPQHNH-UHFFFAOYSA-N;
+MW          124.099;      // g/mol [origin=calculated method=formula-sum]
+Tc          881.79;      // K   [origin=predictive method=Tb/0.65]
+Pc          66.290;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4229;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          573.16;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61282.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5884775  2155.3812  -102.84);
+    Trange        (500.0  593.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.758845  0.00188512  0);
+    Trange        (500.0  573.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.987467;
+        B     2943.8745;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  500.0;
+        Tmax  573.2;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (0.48749982 0.46951906 -0.00032095966 7.7974223e-08);
+    Trange        (298.15  1000);
+}

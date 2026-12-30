@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-isopropylbarbituric acid  (C7H10N2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        5IsopropylbarbituricAcid;
+formula     C7H10N2O3;
+reviewStatus interim;
+InChIKey    GFPIGNBQTXNNAG-UHFFFAOYSA-N;
+MW          170.168;      // g/mol [origin=calculated method=formula-sum]
+Tc          1030.44;      // K   [origin=predictive method=Tb/0.65]
+Pc          59.404;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3811;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          669.78;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70782.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3698041  2310.8954  -140.259);
+    Trange        (500.0  689.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1692.5728 -1.5764634 0.00050894761);
+    Trange        (500.0  669.8);
+}

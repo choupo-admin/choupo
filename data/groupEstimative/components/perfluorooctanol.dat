@@ -1,25 +1,55 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: perfluorooctanol  (C8H3F15O, CAS 307-30-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecafluoro-1-octanol  (C8H3F15O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        perfluorooctanol;
 formula     C8H3F15O;
+reviewStatus interim;
 CAS         307-30-2;
 InChIKey    PJDOLCGOTSNFJM-UHFFFAOYSA-N;
 MW          400.081;      // g/mol [origin=calculated method=formula-sum]
-Tc          561.55;      // K   [origin=predictive method=joback]
-Pc          16.852;      // bar [origin=predictive method=joback]
-omega       0.9770;      // -   [origin=predictive method=lee-kesler]
-Tb          441.26;      // K   [origin=predictive method=joback]
-HvapTb      28754.0;      // J/mol [origin=predictive method=joback]
+Tc          680.93;      // K   [origin=predictive method=Tb/0.65]
+Pc          60.014;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3808;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          442.61;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47477.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          319.17;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.3029154  1458.6985  -103.153);
+    Trange        (319.2  462.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7180105  0.00157681  0);
+    Trange        (319.2  442.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.758453;
+        B     2626.9126;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  319.2;
+        Tmax  442.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.042091721;
+    B     0;
+    Tc    680.93;
+    n     1.15471;
+    Tmin  319.2;
+    Tmax  442.6;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +57,15 @@ idealGasHeatCapacity
     coefficients  (-79.039 1.8554 -0.0018904 6.811e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2; count 1; } { group OH; count 1; } { group CF3; count 1; } { group CF2; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH2; count 1; } { group C; count 7; } { group F; count 15; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecakis(fluoranyl)octan-1-ol" "1h,1h-perfluoro-1-octanol" "1h,1h-pentadecafluoro-1-octanol" "2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecafluoro-1-octanol" "1h,1h-perfluorooctan-1-ol" "1-octanol, 2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecafluoro-" "2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecafluorooctan-1-ol" "1h,1h-perfluorooctanol" "pentadecafluoro-1-octanol" "1h,1h-perfluorooctane-1-ol" "1-octanol,2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecafluoro-" "2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecafluorooctyl alcohol" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -3363580.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     721.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-3022610.0
 }
+groups
+{
+    unifac ( { group CH2; count 1; } { group OH; count 1; } { group CF3; count 1; } { group CF2; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2; count 1; } { group C; count 7; } { group F; count 15; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecakis(fluoranyl)octan-1-ol" "1h,1h-perfluoro-1-octanol" "1h,1h-pentadecafluoro-1-octanol" "2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecafluoro-1-octanol" "1h,1h-perfluorooctan-1-ol" "1-octanol, 2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecafluoro-" "2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecafluorooctan-1-ol" "1h,1h-perfluorooctanol" "pentadecafluoro-1-octanol" "1h,1h-perfluorooctane-1-ol" "1-octanol,2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecafluoro-" "2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecafluorooctyl alcohol" );

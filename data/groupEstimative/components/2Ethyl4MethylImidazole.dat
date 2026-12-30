@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Ethyl-4-methyl-imidazole  (C6H10N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Ethyl4MethylImidazole;
+formula     C6H10N2;
+reviewStatus interim;
+InChIKey    ULKLGIFJWFIQFF-UHFFFAOYSA-N;
+MW          110.160;      // g/mol [origin=calculated method=formula-sum]
+Tc          806.06;      // K   [origin=predictive method=Tb/0.65]
+Pc          61.701;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4038;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          523.94;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54102.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6344545  2081.2246  -74.3089);
+    Trange        (200.0  543.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1359.634 -1.4404823 0.00057315826);
+    Trange        (200.0  523.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9121006  0.0017242  0);
+    Trange        (200.0  523.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.627634;
+        B     2494.8198;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  523.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.06330032;
+    B     0;
+    Tc    806.06;
+    n     1.20556;
+    Tmin  200.0;
+    Tmax  523.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-27.105557 0.72451768 -0.00047349848 1.2030497e-07);
+    Trange        (298.15  1000);
+}

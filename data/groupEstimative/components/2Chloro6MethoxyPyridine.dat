@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Chloro-6-methoxy-pyridine  (C6H6ClNO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Chloro6MethoxyPyridine;
+formula     C6H6ClNO;
+reviewStatus interim;
+InChIKey    VAVGOGHLNAJECD-UHFFFAOYSA-N;
+MW          143.570;      // g/mol [origin=calculated method=formula-sum]
+Tc          760.14;      // K   [origin=predictive method=Tb/0.65]
+Pc          52.080;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3483;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          494.09;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48512.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5030248  1948.5496  -60.8183);
+    Trange        (200.0  514.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1583.931 -1.2942407 0.00042196989);
+    Trange        (200.0  494.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.01507  0.00107497  0);
+    Trange        (200.0  494.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.871881;
+        B     1758.5417;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  494.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.06764146;
+    B     0;
+    Tc    760.14;
+    n     1.09969;
+    Tmin  200.0;
+    Tmax  494.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-9.0153813 0.58400672 -0.00042823335 1.2458341e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Diethyl 2-(1,2,3,4-tetrahydro-2-oxopteridin-4-yl)propanedioate  (C13H16N4O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diethyl21234Tetrahydro2Oxopteridin4YlPropanedioate;
+formula     C13H16N4O5;
+reviewStatus interim;
+InChIKey    VCWFXAWMHCDDQZ-UHFFFAOYSA-N;
+MW          308.294;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1935.0087 -2.4242293 0.0010881705);
+    Trange        (200.0  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (9.78596 1.1578079 -0.0006763569 1.2523993e-07);
+    Trange        (298.15  1000);
+}

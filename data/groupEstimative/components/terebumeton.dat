@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Terebumeton  (C10H19N5O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        terebumeton;
+formula     C10H19N5O;
+reviewStatus interim;
+InChIKey    BCQMBFHBDZVHKU-UHFFFAOYSA-N;
+MW          225.296;      // g/mol [origin=calculated method=formula-sum]
+Tc          1113.81;      // K   [origin=predictive method=Tb/0.65]
+Pc          34.772;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2025;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          723.98;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65669.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.862658  2273.1469  -134.614);
+    Trange        (200.0  744.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1477.9078 -1.4769342 0.00053016652);
+    Trange        (200.0  724.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7251698  0.0012751  0);
+    Trange        (200.0  724.0);
+}

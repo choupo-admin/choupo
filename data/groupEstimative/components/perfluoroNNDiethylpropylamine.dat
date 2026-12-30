@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: perfluoro-N, N -diethylpropylamine  (C7F17N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        perfluoroNNDiethylpropylamine;
+formula     C7F17N;
+reviewStatus interim;
+InChIKey    DMCQAUFFUCJXEL-UHFFFAOYSA-N;
+MW          421.050;      // g/mol [origin=calculated method=formula-sum]
+Tc          560.51;      // K   [origin=predictive method=Tb/0.65]
+Pc          36.162;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2134;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          364.33;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      33727.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8513121  1114.2629  -74.5791);
+    Trange        (200.0  384.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6280785  0.00144109  0);
+    Trange        (200.0  364.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.433243;
+        B     1352.7694;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  364.3;
+    }
+}

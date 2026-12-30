@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N-diethyl-4-pentenylamine  (C9H19N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nNDiethyl4Pentenylamine;
+formula     C9H19N;
+reviewStatus interim;
+InChIKey    LADWJVRVWWFPKV-UHFFFAOYSA-N;
+MW          141.258;      // g/mol [origin=calculated method=formula-sum]
+Tc          661.69;      // K   [origin=predictive method=Tb/0.65]
+Pc          36.709;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2233;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          430.10;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      39256.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.975856  1421.9219  -71.9417);
+    Trange        (200.0  450.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1127.6608 -1.3076875 0.00057592673);
+    Trange        (200.0  430.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3064505  0.00135661  0);
+    Trange        (200.0  430.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.225488;
+        B     1185.7733;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  430.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4611516;
+        D     -0.00192767;
+        E     0;
+        Tmin  200.0;
+        Tmax  430.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.067318707;
+    B     0;
+    Tc    661.69;
+    n     1.66488;
+    Tmin  200.0;
+    Tmax  430.1;
+}

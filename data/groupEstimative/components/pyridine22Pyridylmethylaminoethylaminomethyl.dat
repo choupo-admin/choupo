@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 2-(2-pyridylmethylaminoethylaminomethyl)-  (C14H18N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine22Pyridylmethylaminoethylaminomethyl;
+formula     C14H18N4;
+reviewStatus interim;
+InChIKey    RJTZQPTVNWCDBI-UHFFFAOYSA-N;
+MW          242.326;      // g/mol [origin=calculated method=formula-sum]
+Tc          1059.75;      // K   [origin=predictive method=Tb/0.65]
+Pc          32.363;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1793;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          688.83;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60929.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8111251  2159.0289  -121.477);
+    Trange        (200.0  708.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1474.0318 -1.5198913 0.00056412913);
+    Trange        (200.0  688.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8759496  0.00103575  0);
+    Trange        (200.0  688.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.472195;
+        B     4454.3887;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  688.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.072561179;
+    B     0;
+    Tc    1059.75;
+    n     1.74486;
+    Tmin  200.0;
+    Tmax  688.8;
+}

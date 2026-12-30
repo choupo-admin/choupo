@@ -1,25 +1,51 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,1,1,2,2,3,4,4,5,5,5-undecafluoro-3-(trifluoromethyl)pentane  (C6F14, CAS 865-71-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: tetradecafluoro-3-methylpentane  (C6F14)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        11122344555Undecafluoro3TrifluoromethylPentane;
 formula     C6F14;
+reviewStatus interim;
 CAS         865-71-4;
 InChIKey    GXSFAIDPYIEIEF-UHFFFAOYSA-N;
 MW          338.038;      // g/mol [origin=calculated method=formula-sum]
-Tc          418.36;      // K   [origin=predictive method=joback]
-Pc          18.740;      // bar [origin=predictive method=joback]
-omega       0.5150;      // -   [origin=predictive method=lee-kesler]
-Tb          307.28;      // K   [origin=predictive method=joback]
-HvapTb      9736.0;      // J/mol [origin=predictive method=joback]
+Tc          450.00;      // K   [origin=measured]
+Pc          17.720;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4404;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          327.63;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      30608.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9121177  1024.5501  -65.3582);
+    Trange        (200.0  347.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2996.0666 -5.4499405 0.0035433099);
+    Trange        (200.0  327.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.322419  0.0018255  0);
+    Trange        (200.0  327.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.313158;
+        B     1187.9308;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  327.6;
+    }
 }
 idealGasHeatCapacity
 {
@@ -27,15 +53,15 @@ idealGasHeatCapacity
     coefficients  (-64.13 1.4938 -0.001563 5.7e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CF3; count 3; } { group CF2; count 2; } { group CF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group C; count 6; } { group F; count 14; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "1,1,1,2,2,3,4,4,5,5,5-undecakis(fluoranyl)-3-(trifluoromethyl)pentane" "perfluoro-3-methylpentane" "pentane, 1,1,1,2,2,3,4,4,5,5,5-undecafluoro-3-(trifluoromethyl)-" "pentane,1,1,1,2,2,3,4,4,5,5,5-undecafluoro-3-(trifluoromethyl)-" "pentane,undecafluoro-3-(trifluoromethyl)- (7ci,8ci); perfluoro-3-methylpentane" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -2965210.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     600.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-2710660.0
 }
+groups
+{
+    unifac ( { group CF3; count 3; } { group CF2; count 2; } { group CF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group C; count 6; } { group F; count 14; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,1,2,2,3,4,4,5,5,5-undecakis(fluoranyl)-3-(trifluoromethyl)pentane" "perfluoro-3-methylpentane" "pentane, 1,1,1,2,2,3,4,4,5,5,5-undecafluoro-3-(trifluoromethyl)-" "pentane,1,1,1,2,2,3,4,4,5,5,5-undecafluoro-3-(trifluoromethyl)-" "pentane,undecafluoro-3-(trifluoromethyl)- (7ci,8ci); perfluoro-3-methylpentane" );

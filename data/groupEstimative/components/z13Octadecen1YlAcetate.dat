@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: (z)-13-octadecen-1-yl acetate  (C20H38O2, CAS 60037-58-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: (Z)-octadec-13-en-1-yl acetate  (C20H38O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        z13Octadecen1YlAcetate;
 formula     C20H38O2;
+reviewStatus interim;
 CAS         60037-58-3;
 InChIKey    PPNRRQMJESAXGJ-SREVYHEPSA-N;
 MW          310.522;      // g/mol [origin=calculated method=formula-sum]
-Tc          891.21;      // K   [origin=predictive method=joback]
-Pc          10.535;      // bar [origin=predictive method=joback]
-omega       0.8858;      // -   [origin=predictive method=lee-kesler]
-Tb          719.58;      // K   [origin=predictive method=joback]
-HvapTb      67479.0;      // J/mol [origin=predictive method=joback]
+Tc          978.62;      // K   [origin=predictive method=Tb/0.65]
+Pc          55.195;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3545;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          636.11;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66390.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.2553323  2107.1964  -140.25);
+    Trange        (260.0  656.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1125.5589 -0.96254048 0.00030928485);
+    Trange        (260.0  636.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.1114763  0.00115501  0);
+    Trange        (260.0  636.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.143069;
+        B     2147.7209;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  636.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.525366;
+        D     -0.0011735;
+        E     0;
+        Tmin  260.0;
+        Tmax  636.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.054423951;
+    B     0;
+    Tc    978.62;
+    n     1.69796;
+    Tmin  260.0;
+    Tmax  636.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-4.065 1.86904 -0.0010534 2.171e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-68.396861 2.1497842 -0.0013223054 3.2172884e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -650525.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     980.731;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 108800.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 15; } { group dCH; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "[(z)-octadec-13-enyl] ethanoate" "13-octadecen-1-ol, 1-acetate, (13z)-" "z-13-octadecen-1-ol acetate" "13z-octadecenyl acetate" "z-13-octadecen-1-yl acetate" "[(z)-octadec-13-enyl] acetate" "13-octadecen-1-ol, acetate, (13z)-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -656190.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     979.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-112630.0
-}

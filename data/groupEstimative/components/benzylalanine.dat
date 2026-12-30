@@ -1,0 +1,56 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzylalanine  (C10H13NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzylalanine;
+formula     C10H13NO2;
+reviewStatus interim;
+InChIKey    RLIHXKPTGKETCC-UHFFFAOYSA-N;
+MW          179.219;      // g/mol [origin=calculated method=formula-sum]
+Tc          890.64;      // K   [origin=predictive method=Tb/0.65]
+Pc          111.510;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5938;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          578.92;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70840.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          528.50;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.0243949  2281.2967  -124.357);
+    Trange        (528.5  598.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1476.2015 -1.2925534 0.00040391338);
+    Trange        (528.5  578.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3404512  0.0014561  0);
+    Trange        (528.5  578.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.204464;
+        B     3696.2046;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  528.5;
+        Tmax  578.9;
+    }
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -297473.0;      // J/mol ideal gas [network, indicative only]
+    s_298     529.561;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 95419.0; }
+}

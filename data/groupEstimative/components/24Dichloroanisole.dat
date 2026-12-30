@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,4-dichloroanisole  (C7H6Cl2O, CAS 553-82-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,4-dichloro-1-methoxybenzene  (C7H6Cl2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        24Dichloroanisole;
 formula     C7H6Cl2O;
+reviewStatus interim;
 CAS         553-82-2;
 InChIKey    CICQUFBZCADHHX-UHFFFAOYSA-N;
 MW          177.024;      // g/mol [origin=calculated method=formula-sum]
-Tc          720.74;      // K   [origin=predictive method=joback]
-Pc          35.431;      // bar [origin=predictive method=joback]
-omega       0.4331;      // -   [origin=predictive method=lee-kesler]
-Tb          493.68;      // K   [origin=predictive method=joback]
-HvapTb      45956.0;      // J/mol [origin=predictive method=joback]
+Tc          788.18;      // K   [origin=predictive method=Tb/0.65]
+Pc          48.832;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3264;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          512.32;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49441.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4351806  1994.0684  -62.1337);
+    Trange        (310.0  532.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1639.3067 -1.1990117 0.00034646551);
+    Trange        (310.0  512.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1116014  0.00100913  0);
+    Trange        (310.0  512.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.467625;
+        B     1653.9424;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  512.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.812295;
+        D     -0.0009034;
+        E     0;
+        Tmin  310.0;
+        Tmax  512.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.058331217;
+    B     0;
+    Tc    788.18;
+    n     0.968212;
+    Tmin  310.0;
+    Tmax  512.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (42.5 0.42132 -0.00018392 1.1e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-7.5655375 0.7185276 -0.00056604038 1.8181697e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -133735.0;      // J/mol ideal gas [network, indicative only]
+    s_298     424.029;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 62800.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Cl; count 2; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,4-bis(chloranyl)-1-methoxy-benzene" "2,4-dichloro-1-methoxybenzene" "benzene, 2,4-dichloro-1-methoxy-" "2,4-dichloro-1-methoxy-benzene" "anisole, 2,4-dichloro-" "2,4-dichloromethoxybenzene" "1,5-dichloro-2-methoxybenzene" "anisole,4-dichloro-" "benzene,4-dichloro-1-methoxy-" "anisole, 2,4-dichloro- (8ci)" "1,3-dichloro-4-methoxybenzene" "l061" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -137920.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     388.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-27650.0
-}

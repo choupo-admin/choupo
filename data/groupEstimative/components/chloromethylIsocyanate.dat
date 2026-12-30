@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Chloromethyl isocyanate  (C2H2ClNO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        chloromethylIsocyanate;
+formula     C2H2ClNO;
+reviewStatus interim;
+InChIKey    XKQTZYDZYSXGBD-UHFFFAOYSA-N;
+MW          91.494;      // g/mol [origin=calculated method=formula-sum]
+Tc          545.61;      // K   [origin=predictive method=Tb/0.65]
+Pc          45.443;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3010;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          354.65;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      33687.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3326211  1338.2335  -45.3658);
+    Trange        (200.0  374.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1826.6054 -2.1690901 0.00099981273);
+    Trange        (200.0  354.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8010475  0.00016023  0);
+    Trange        (200.0  354.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.458964;
+        B     913.9148;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  354.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.07288992;
+    B     0;
+    Tc    545.61;
+    n     1.0783;
+    Tmin  200.0;
+    Tmax  354.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (16.481054 0.21891422 -0.0001563506 4.1172261e-08);
+    Trange        (298.15  1000);
+}

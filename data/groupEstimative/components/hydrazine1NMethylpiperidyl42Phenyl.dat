@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hydrazine, 1-[N-methylpiperidyl-(4')]-2-phenyl-  (C12H19N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        hydrazine1NMethylpiperidyl42Phenyl;
+formula     C12H19N3;
+reviewStatus interim;
+InChIKey    WRCUZXDKTPJURL-UHFFFAOYSA-N;
+MW          205.305;      // g/mol [origin=calculated method=formula-sum]
+Tc          973.23;      // K   [origin=predictive method=Tb/0.65]
+Pc          39.901;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2511;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          632.60;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59216.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0538271  2120.1769  -108.855);
+    Trange        (200.0  652.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1362.5387 -1.1634492 0.00037891927);
+    Trange        (200.0  632.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6195336  0.00118204  0);
+    Trange        (200.0  632.6);
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.061097827;
+    B     0;
+    Tc    973.23;
+    n     1.27957;
+    Tmin  200.0;
+    Tmax  632.6;
+}

@@ -1,0 +1,59 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 9,10-dibromophenanthrene  (C14H8Br2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        910Dibromophenanthrene;
+formula     C14H8Br2;
+reviewStatus interim;
+InChIKey    WZVDACBKJRRYBN-UHFFFAOYSA-N;
+MW          336.026;      // g/mol [origin=calculated method=formula-sum]
+Tc          1131.07;      // K   [origin=predictive method=Tb/0.65]
+Pc          28.856;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1424;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          735.20;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62337.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          451.20;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7343753  2307.8691  -116.243);
+    Trange        (451.2  755.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.911972;
+        B     2845.4797;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  451.2;
+        Tmax  735.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.060152305;
+    B     0;
+    Tc    1131.07;
+    n     1.37662;
+    Tmin  451.2;
+    Tmax  735.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-71.708835 1.2508178 -0.0010851142 3.7742109e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   266228.0;      // J/mol ideal gas [network, indicative only]
+    s_298     428.334;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 98165.0; }
+}

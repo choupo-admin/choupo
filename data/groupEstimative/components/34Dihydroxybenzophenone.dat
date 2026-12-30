@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,4’-Dihydroxybenzophenone  (C13H10O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        34Dihydroxybenzophenone;
+formula     C13H10O3;
+reviewStatus interim;
+InChIKey    LJQVLJXQHTULEP-UHFFFAOYSA-N;
+MW          214.220;      // g/mol [origin=calculated method=formula-sum]
+Tc          1085.04;      // K   [origin=predictive method=Tb/0.65]
+Pc          70.517;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4353;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          705.28;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      78653.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.4719515  2415.1048  -164.529);
+    Trange        (480.0  725.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1920.0631 -2.055411 0.00073257423);
+    Trange        (480.0  705.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7810716  0.00075288  0);
+    Trange        (480.0  705.3);
+}
+surfaceTension   // network, screening only
+{
+    A     0.076108772;
+    B     0;
+    Tc    1085.04;
+    n     1.56211;
+    Tmin  480.0;
+    Tmax  705.3;
+}

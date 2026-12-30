@@ -1,0 +1,27 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diphenyl anilinophosphonate  (C18H16NO3P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diphenylAnilinophosphonate;
+formula     C18H16NO3P;
+reviewStatus interim;
+InChIKey    FZNQHYXSPNEFAI-UHFFFAOYSA-N;
+MW          325.304;      // g/mol [origin=calculated method=formula-sum]
+Tm          406.90;      // K   [origin=measured]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.9838371  0.00109174  0);
+    Trange        (406.9  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.081060672;
+    B     0;
+    Tc    1153.85;
+    n     2.20902;
+    Tmin  406.9;
+    Tmax  550.0;
+}

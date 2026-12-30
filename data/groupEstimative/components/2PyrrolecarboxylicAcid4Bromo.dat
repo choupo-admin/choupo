@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Pyrrolecarboxylic acid, 4-bromo-  (C5H4BrNO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2PyrrolecarboxylicAcid4Bromo;
+formula     C5H4BrNO2;
+reviewStatus interim;
+InChIKey    YUWKEVJEMKKVGQ-UHFFFAOYSA-N;
+MW          189.996;      // g/mol [origin=calculated method=formula-sum]
+Tc          941.89;      // K   [origin=predictive method=Tb/0.65]
+Pc          72.509;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4514;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          612.23;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67308.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.640122  2289.8113  -118.142);
+    Trange        (200.0  632.2);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (10.521479 0.51383392 -0.00037845819 1.0524548e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -242090.0;      // J/mol ideal gas [network, indicative only]
+    s_298     353.707;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 92432.0; }
+}

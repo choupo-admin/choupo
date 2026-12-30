@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Brucine  (C23H26N2O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        brucine;
+formula     C23H26N2O4;
+reviewStatus interim;
+InChIKey    RRKTZKIUPZVBMF-IBTVXLQLSA-N;
+MW          394.471;      // g/mol [origin=calculated method=formula-sum]

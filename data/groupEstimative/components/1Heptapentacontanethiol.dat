@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-heptapentacontanethiol  (C57H116S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Heptapentacontanethiol;
+formula     C57H116S;
+reviewStatus interim;
+InChIKey    IKBLKVOCZHLGFK-UHFFFAOYSA-N;
+MW          833.615;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  7.3282066  0.00092884  0);
+    Trange        (200.0  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-229.94873 6.2934842 -0.0038130802 9.1267529e-07);
+    Trange        (298.15  1000);
+}

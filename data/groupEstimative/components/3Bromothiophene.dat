@@ -1,31 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-bromothiophene  (C4H3BrS, CAS 872-31-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-bromothiophene  (C4H3BrS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3Bromothiophene;
 formula     C4H3BrS;
+reviewStatus interim;
 CAS         872-31-1;
 InChIKey    XCMISAPCWHTVNG-UHFFFAOYSA-N;
 MW          163.032;      // g/mol [origin=calculated method=formula-sum]
-Tc          676.42;      // K   [origin=predictive method=joback]
-Pc          62.098;      // bar [origin=predictive method=joback]
-omega       0.3043;      // -   [origin=predictive method=lee-kesler]
-Tb          428.36;      // K   [origin=predictive method=joback]
-HvapTb      38557.0;      // J/mol [origin=predictive method=joback]
+Tc          662.26;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.699;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2746;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          430.47;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      39525.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3124195  1664.7418  -43.9211);
+    Trange        (200.0  450.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2453.1367 -2.4123159 0.00093123642);
+    Trange        (200.0  430.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.6002168  0.00107802  0);
+    Trange        (200.0  430.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.601694;
+        B     1192.3379;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  430.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.086820313;
+    B     0;
+    Tc    662.26;
+    n     1.19403;
+    Tmin  200.0;
+    Tmax  430.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-7.3 0.42311 -0.00037422 1.305e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-2.6259716 0.38059193 -0.00032923368 1.1319971e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   98856.0;      // J/mol ideal gas [network, indicative only]
+    s_298     309.279;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 44733.0; }
 }
 groups
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 1; } { group Br; count 1; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-bromanylthiophene" "3-thienyl bromide" "thiophene, 3-bromo-" "3-bromo thiophene" ".beta.-bromothiophene" "beta-bromothiophene" "3-bromo-thiophene" "bromothiophene(3-)" "3-bromothiophene 97%" "3-bromo thiophene;3-bromothiophene anhydrous;beta-bromothiophene;thiophene, 3-bromo-;3-thienyl bromide;" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   130610.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     324.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=131530.0
-}

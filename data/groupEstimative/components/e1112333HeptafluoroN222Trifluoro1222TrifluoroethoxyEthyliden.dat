@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (E)-1,1,1,2,3,3,3-heptafluoro-N -[2,2,2-trifluoro-1-(2,2,2-trifluoroethoxy)ethylidene]-2-propanamine  (C7H2F13NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        e1112333HeptafluoroN222Trifluoro1222TrifluoroethoxyEthyliden;
+formula     C7H2F13NO;
+reviewStatus interim;
+InChIKey    OZFBXXGKQLTAAI-WKOHNKLBSA-N;
+MW          363.073;      // g/mol [origin=calculated method=formula-sum]
+Tc          558.12;      // K   [origin=predictive method=Tb/0.65]
+Pc          30.040;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1536;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          362.78;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      31442.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.7213034  1106.2795  -65.0359);
+    Trange        (200.0  382.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (2788.961 -4.791763 0.0029359993);
+    Trange        (200.0  362.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5349008  0.00145294  0);
+    Trange        (200.0  362.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.248253;
+        B     1178.2596;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  362.8;
+    }
+}

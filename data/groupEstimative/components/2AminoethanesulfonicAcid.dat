@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-aminoethanesulfonic acid  (C2H7NO3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2AminoethanesulfonicAcid;
+formula     C2H7NO3S;
+reviewStatus interim;
+InChIKey    XOAAWQZATWQOTB-UHFFFAOYSA-N;
+MW          125.142;      // g/mol [origin=calculated method=formula-sum]
+Tc          992.57;      // K   [origin=predictive method=Tb/0.65]
+Pc          75.479;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4628;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          645.17;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72088.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          594.80;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6363254  2370.3254  -133.288);
+    Trange        (594.8  665.2);
+}

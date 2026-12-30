@@ -1,31 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-butene, 2-bromo-  (C4H7Br, CAS 23074-36-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-bromo-1-butene  (C4H7Br)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Butene2Bromo;
 formula     C4H7Br;
+reviewStatus interim;
 CAS         23074-36-4;
 InChIKey    HQMXRIGBXOFKIU-UHFFFAOYSA-N;
 MW          135.004;      // g/mol [origin=calculated method=formula-sum]
-Tc          547.68;      // K   [origin=predictive method=joback]
-Pc          45.286;      // bar [origin=predictive method=joback]
-omega       0.2782;      // -   [origin=predictive method=lee-kesler]
-Tb          353.84;      // K   [origin=predictive method=joback]
-HvapTb      30343.0;      // J/mol [origin=predictive method=joback]
+Tc          549.18;      // K   [origin=predictive method=Tb/0.65]
+Pc          36.800;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2277;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          356.97;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      32163.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.064684  1249.6113  -49.1023);
+    Trange        (200.0  377.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1829.4531 -2.0343429 0.0008886383);
+    Trange        (200.0  357.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.416987;
+        B     814.6427;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  357.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7073614;
+        D     -0.00210508;
+        E     0;
+        Tmin  200.0;
+        Tmax  357.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.090268492;
+    B     0;
+    Tc    549.18;
+    n     1.59948;
+    Tmin  200.0;
+    Tmax  357.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (4.761 0.40192 -0.0002904 8.97e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-14.26737 0.49479095 -0.00036226093 1.1217586e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   24448.5;      // J/mol ideal gas [network, indicative only]
+    s_298     337.170;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 37358.0; }
 }
 groups
 {
@@ -33,9 +82,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH2; count 1; } { group dC; count 1; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-bromanylbut-1-ene" "2-bromo-1-butene" "2-bromobut-1-ene" "sjphabimsp@" "2-bromo-1-butene;2-bromobutene;" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   16080.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     354.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=76410.0
-}

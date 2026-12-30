@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bicaret  (C12H22N4O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        bicaret;
+formula     C12H22N4O2;
+reviewStatus interim;
+InChIKey    GQQNHTGDXFWLHO-UHFFFAOYSA-N;
+MW          254.334;      // g/mol [origin=calculated method=formula-sum]
+Tc          785.59;      // K   [origin=predictive method=Tb/0.65]
+Pc          5.832;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.1000;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          510.63;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      22567.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          384.67;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (1.9620412  846.56612  -77.9018);
+    Trange        (384.7  530.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1412.7606 -1.2775274 0.00042971687);
+    Trange        (384.7  510.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7323345  0.00130378  0);
+    Trange        (384.7  510.6);
+}

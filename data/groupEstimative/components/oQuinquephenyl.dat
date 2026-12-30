@@ -1,0 +1,18 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: o-quinquephenyl  (C30H22)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        oQuinquephenyl;
+formula     C30H22;
+reviewStatus interim;
+InChIKey    KXUNJFGMPLAPPY-UHFFFAOYSA-N;
+MW          382.506;      // g/mol [origin=calculated method=formula-sum]
+Tm          428.80;      // K   [origin=measured]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.3401055  0.00035703  0);
+    Trange        (428.8  550.0);
+}

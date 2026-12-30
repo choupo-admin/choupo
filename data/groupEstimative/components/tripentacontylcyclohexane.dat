@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Tripentacontylcyclohexane  (C59H118)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tripentacontylcyclohexane;
+formula     C59H118;
+reviewStatus interim;
+InChIKey    NTKZAWUFGWGOPA-UHFFFAOYSA-N;
+MW          827.593;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  7.3189844  0.00091289  0);
+    Trange        (200.0  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-250.45306 6.3899815 -0.0039160198 9.5622829e-07);
+    Trange        (298.15  1000);
+}

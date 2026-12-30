@@ -1,0 +1,43 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,5-diethoxy-1,4-benzoquinone  (C10H12O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        25Diethoxy14Benzoquinone;
+formula     C10H12O4;
+reviewStatus interim;
+InChIKey    XMTVIMLHAWZAAB-UHFFFAOYSA-N;
+MW          196.202;      // g/mol [origin=calculated method=formula-sum]
+Tc          891.66;      // K   [origin=predictive method=Tb/0.65]
+Pc          46.526;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3026;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          579.58;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56687.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          459.30;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2042037  1999.7145  -103.283);
+    Trange        (459.3  599.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3948519  0.00152483  0);
+    Trange        (459.3  579.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.941956;
+        B     2513.6487;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  459.3;
+        Tmax  579.6;
+    }
+}

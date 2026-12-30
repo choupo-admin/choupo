@@ -1,25 +1,59 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: perfluoropentane  (C5F12, CAS 678-26-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: perfluoropentane  (C5F12)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        perfluoropentane;
 formula     C5F12;
+reviewStatus interim;
 CAS         678-26-2;
 InChIKey    NJCBUSHGCBERSK-UHFFFAOYSA-N;
 MW          288.031;      // g/mol [origin=calculated method=formula-sum]
-Tc          403.15;      // K   [origin=predictive method=joback]
-Pc          21.775;      // bar [origin=predictive method=joback]
-omega       0.4529;      // -   [origin=predictive method=lee-kesler]
-Tb          289.09;      // K   [origin=predictive method=joback]
-HvapTb      10440.0;      // J/mol [origin=predictive method=joback]
+Tc          421.10;      // K   [origin=measured]
+Pc          19.726;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3969;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          301.33;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      27775.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          205.47;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9571688  977.19948  -54.025);
+    Trange        (205.5  321.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (3198.0162 -6.8452062 0.0050826612);
+    Trange        (205.5  301.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.119585  0.00204599  0);
+    Trange        (205.5  301.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.273335;
+        B     1090.8513;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  205.5;
+        Tmax  301.3;
+    }
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -2586289.5;      // J/mol ideal gas [network, indicative only]
+    s_298     553.494;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 26600.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +67,3 @@ groups
     joback ( { group C; count 5; } { group F; count 12; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,1,2,2,3,3,4,4,5,5,5-dodecafluoropentane" "dodecafluoropentane" "fc 4112" "fc 87" "fluorinert fc 87" "fluorinert pf 5050" "flutec pp 50" "nvx 108" "pf 5050" "pfc 41-12" "pentane, 1,1,1,2,2,3,3,4,4,5,5,5-dodecafluoro-" "pentane, dodecafluoro-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -2543600.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     536.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-2332300.0
-}

@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,2,2-tetramethoxyethane  (C6H14O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1122Tetramethoxyethane;
+formula     C6H14O4;
+reviewStatus interim;
+InChIKey    IVXUXKRSTIMKOE-UHFFFAOYSA-N;
+MW          150.174;      // g/mol [origin=calculated method=formula-sum]
+Tc          679.60;      // K   [origin=predictive method=Tb/0.65]
+Pc          57.245;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3818;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          441.74;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44236.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6411999  1814.638  -50.2713);
+    Trange        (200.0  461.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1340.6923 -1.2681427 0.00047275956);
+    Trange        (200.0  441.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3635487  0.00092483  0);
+    Trange        (200.0  441.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.706055;
+        B     1494.0323;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  441.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.059577668;
+    B     0;
+    Tc    679.60;
+    n     1.26737;
+    Tmin  200.0;
+    Tmax  441.7;
+}

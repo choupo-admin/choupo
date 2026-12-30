@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1-dicyclohexyltetradecane  (C26H50)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        11Dicyclohexyltetradecane;
+formula     C26H50;
+reviewStatus interim;
+InChIKey    COJYJGCWESKHMR-UHFFFAOYSA-N;
+MW          362.686;      // g/mol [origin=calculated method=formula-sum]
+Tc          1110.33;      // K   [origin=predictive method=Tb/0.65]
+Pc          34.421;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1947;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          721.71;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66377.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7575266  2114.6731  -158.074);
+    Trange        (200.0  741.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1101.4024 -0.86330355 0.00025708036);
+    Trange        (200.0  721.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.2897256  0.00105158  0);
+    Trange        (200.0  721.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.153685;
+        B     3561.8391;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  721.7;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-111.72157 2.68743 -0.0016913359 4.3050616e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -506713.0;      // J/mol ideal gas [network, indicative only]
+    s_298     1015.164;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 118852.0; }
+}

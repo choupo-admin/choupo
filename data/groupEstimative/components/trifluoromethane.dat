@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trifluoromethane  (CHF3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        trifluoromethane;
+formula     CHF3;
+reviewStatus interim;
+InChIKey    XPDWGBQVDMORPB-UHFFFAOYSA-N;
+MW          70.013;      // g/mol [origin=calculated method=formula-sum]
+Tc          299.01;      // K   [origin=measured]
+Pc          46.336;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2559;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          191.22;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      17209.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          118.01;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.4504617  803.5716  -10.4266);
+    Trange        (200.0  230.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2777.5198 -8.5392796 0.0086518766);
+    Trange        (200.0  230.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.30656623;
+    B     0;
+    Tc    299.01;
+    n     2.00251;
+    Tmin  200.0;
+    Tmax  230.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (-8.4091916 0.27767625 -0.00029849721 1.2052923e-07);
+    Trange        (298.15  1000);
+}

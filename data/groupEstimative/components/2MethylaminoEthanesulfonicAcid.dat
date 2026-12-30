@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(Methylamino)-ethanesulfonic acid  (C3H9NO3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2MethylaminoEthanesulfonicAcid;
+formula     C3H9NO3S;
+reviewStatus interim;
+InChIKey    SUZRRICLUFMAQD-UHFFFAOYSA-N;
+MW          139.169;      // g/mol [origin=calculated method=formula-sum]
+Tc          994.96;      // K   [origin=predictive method=Tb/0.65]
+Pc          72.705;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4503;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          646.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71606.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5987268  2359.0111  -133.115);
+    Trange        (520.0  666.7);
+}

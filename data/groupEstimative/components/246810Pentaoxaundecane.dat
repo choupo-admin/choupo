@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4,6,8,10-pentaoxaundecane  (C6H14O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        246810Pentaoxaundecane;
+formula     C6H14O5;
+reviewStatus interim;
+InChIKey    ZWVWZUHELWJLMG-UHFFFAOYSA-N;
+MW          166.173;      // g/mol [origin=calculated method=formula-sum]
+Tc          721.40;      // K   [origin=predictive method=Tb/0.65]
+Pc          59.521;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3928;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          468.91;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47790.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6255992  1879.9431  -61.984);
+    Trange        (220.0  488.9);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1381.0748 -1.1657695 0.00039098877);
+    Trange        (220.0  468.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5579389  0.00068881  0);
+    Trange        (220.0  468.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -11.264371;
+        B     1482.6901;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  220.0;
+        Tmax  468.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.049387772;
+    B     0;
+    Tc    721.40;
+    n     0.827858;
+    Tmin  220.0;
+    Tmax  468.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (33.720532 0.63296644 -0.00028202623 2.1687725e-08);
+    Trange        (298.15  1000);
+}

@@ -1,31 +1,27 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: decachlorobiphenyl  (C12Cl10, CAS 2051-24-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Decachlorobiphenyl  (C12Cl10)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        decachlorobiphenyl;
 formula     C12Cl10;
+reviewStatus interim;
 CAS         2051-24-3;
 InChIKey    ONXPZLFXDMAPRO-UHFFFAOYSA-N;
 MW          498.632;      // g/mol [origin=calculated method=formula-sum]
-Tc          1228.83;      // K   [origin=predictive method=joback]
-Pc          20.145;      // bar [origin=predictive method=joback]
-omega       0.9612;      // -   [origin=predictive method=lee-kesler]
-Tb          951.62;      // K   [origin=predictive method=joback]
-HvapTb      97328.0;      // J/mol [origin=predictive method=joback]
-
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
+Tm          579.02;      // K   [origin=measured]
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (196.07 0.459 -0.000225 2.36e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (100.08307 1.162736 -0.0012395565 4.8365646e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -90050.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     683.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=59380.0
 }
 groups
 {
@@ -33,9 +29,3 @@ groups
     joback ( { group dC_ring; count 12; } { group Cl; count 10; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2,3,4,5-pentakis(chloranyl)-6-[2,3,4,5,6-pentakis(chloranyl)phenyl]benzene" "pcb no 209 solution" "decachlorobiphenyl solution" "decachloro-1,1'-biphenyl" "1,1'-biphenyl, 2,2',3,3',4,4',5,5',6,6'-decachloro-" "perchlorobiphenyl" "2,2',3,3',4,4',5,5',6,6'-decachlorobiphenyl" "2,3,4,5,6,2',3',4',5',6'-decachloro-biphenyl" "2,2',3,3',4,4',5,5',6,6'-decachloro-1,1'-biphenyl" "1,2,3,4,5-pentachloro-6-(2,3,4,5,6-pentachlorophenyl)benzene" "2,2',3,3',4,4',5,5',6,6'-pcb" "2,2',3,3',4,4',5,5',6,6'&#8722;pcb" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -90050.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     683.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=59380.0
-}

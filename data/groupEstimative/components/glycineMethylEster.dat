@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Glycine methyl ester  (C3H7NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        glycineMethylEster;
+formula     C3H7NO2;
+reviewStatus interim;
+InChIKey    KQSSATDQUYCRGS-UHFFFAOYSA-N;
+MW          89.094;      // g/mol [origin=calculated method=formula-sum]
+Tc          623.22;      // K   [origin=predictive method=Tb/0.65]
+Pc          62.903;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4084;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          405.09;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      42302.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6083382  1573.2493  -63.2742);
+    Trange        (200.0  425.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1492.6262 -1.6104674 0.00067541091);
+    Trange        (200.0  405.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8189901  0.00125363  0);
+    Trange        (200.0  405.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.67709;
+        B     1496.2083;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  405.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.2397734;
+        D     -0.00143613;
+        E     0;
+        Tmin  200.0;
+        Tmax  405.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.072924456;
+    B     0;
+    Tc    623.22;
+    n     1.01438;
+    Tmin  200.0;
+    Tmax  405.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (12.202381 0.3784595 -0.00019281789 2.6908126e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -373193.0;      // J/mol ideal gas [network, indicative only]
+    s_298     380.906;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 47211.0; }
+}

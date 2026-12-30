@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinazoline, 7-fluoro-3,4-dihydro-4-hydroxy-  (C8H7FN2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinazoline7Fluoro34Dihydro4Hydroxy;
+formula     C8H7FN2O;
+reviewStatus interim;
+InChIKey    IJGLZSIHCAOGMD-UHFFFAOYSA-N;
+MW          166.155;      // g/mol [origin=calculated method=formula-sum]
+Tc          1023.38;      // K   [origin=predictive method=Tb/0.65]
+Pc          36.281;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2202;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          665.20;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60312.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9838032  2222.7544  -106.446);
+    Trange        (200.0  685.2);
+}

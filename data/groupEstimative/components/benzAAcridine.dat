@@ -1,0 +1,65 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Benz[a]acridine  (C17H11N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzAAcridine;
+formula     C17H11N;
+reviewStatus interim;
+InChIKey    JEGZRTMZYUDVBF-UHFFFAOYSA-N;
+MW          229.282;      // g/mol [origin=calculated method=formula-sum]
+Tc          1115.83;      // K   [origin=predictive method=Tb/0.65]
+Pc          29.909;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1539;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          725.29;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62327.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          402.80;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7581038  2275.1242  -118.976);
+    Trange        (402.8  745.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4753412  0.00116706  0);
+    Trange        (402.8  725.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.633606;
+        B     2692.9602;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  402.8;
+        Tmax  725.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.057544787;
+    B     0;
+    Tc    1115.83;
+    n     1.24985;
+    Tmin  402.8;
+    Tmax  725.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-102.5563 1.458258 -0.0011977846 3.9673303e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   325594.0;      // J/mol ideal gas [network, indicative only]
+    s_298     483.127;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 99961.0; }
+}

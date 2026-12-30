@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trans-Cyclohexane-1,4-dicarboxylic acid  (C8H12O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        transCyclohexane14DicarboxylicAcid;
+formula     C8H12O4;
+reviewStatus interim;
+InChIKey    PXGZQGDTEZPERC-IZLXSQMJSA-N;
+MW          172.180;      // g/mol [origin=calculated method=formula-sum]
+Tc          951.16;      // K   [origin=predictive method=Tb/0.65]
+Pc          128.169;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.6361;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          618.26;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      78957.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.0735557  2380.3299  -148.563);
+    Trange        (200.0  638.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1591.382 -1.2516793 0.0003832444);
+    Trange        (200.0  618.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2830496  0.00129173  0);
+    Trange        (200.0  618.3);
+}
+surfaceTension   // network, screening only
+{
+    A     0.059084336;
+    B     0;
+    Tc    951.16;
+    n     0.987733;
+    Tmin  200.0;
+    Tmax  618.3;
+}

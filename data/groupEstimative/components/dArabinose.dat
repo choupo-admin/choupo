@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: D-(-)-arabinose  (C5H10O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dArabinose;
+formula     C5H10O5;
+reviewStatus interim;
+InChIKey    PYMYPHUHKUWMLA-WDCZJNDASA-N;
+MW          150.130;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (2192.8123 -2.8112589 0.00120065);
+    Trange        (440.0  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.14438329;
+    B     0;
+    Tc    1153.85;
+    n     2.52194;
+    Tmin  440.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (44.099302 0.57678766 -0.00025484895 1.5350908e-08);
+    Trange        (298.15  1000);
+}

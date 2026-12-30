@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3,5-Trichlorophenoxyacetic acid  (C8H5Cl3O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        235TrichlorophenoxyaceticAcid;
+formula     C8H5Cl3O3;
+reviewStatus interim;
+InChIKey    GFMRARCDRIKDAV-UHFFFAOYSA-N;
+MW          255.475;      // g/mol [origin=calculated method=formula-sum]
+Tc          974.15;      // K   [origin=predictive method=Tb/0.65]
+Pc          64.416;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4121;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          633.20;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67477.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.532516  2331.0621  -118.252);
+    Trange        (200.0  653.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4543245  0.00143694  0);
+    Trange        (200.0  633.2);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (36.708201 0.74650135 -0.00057135731 1.7036674e-07);
+    Trange        (298.15  1000);
+}

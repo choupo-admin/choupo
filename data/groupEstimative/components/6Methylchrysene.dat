@@ -1,31 +1,56 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 6-methylchrysene  (C19H14, CAS 1705-85-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 6-methylchrysene  (C19H14)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        6Methylchrysene;
 formula     C19H14;
+reviewStatus interim;
 CAS         1705-85-7;
 InChIKey    ASVDRLYVNFOSCI-UHFFFAOYSA-N;
 MW          242.321;      // g/mol [origin=calculated method=formula-sum]
-Tc          991.09;      // K   [origin=predictive method=joback]
-Pc          24.483;      // bar [origin=predictive method=joback]
-omega       0.7035;      // -   [origin=predictive method=lee-kesler]
-Tb          732.88;      // K   [origin=predictive method=joback]
-HvapTb      67070.0;      // J/mol [origin=predictive method=joback]
-
-vaporPressure
+Tm          432.52;      // K   [origin=measured]
+liquidHeatCapacity
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6610678  0.00091031  0);
+    Trange        (432.5  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.501999;
+        B     3216.3735;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  432.5;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.058390288;
+    B     0;
+    Tc    1153.85;
+    n     1.32098;
+    Tmin  432.5;
+    Tmax  550.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-99.72 1.54032 -0.00125004 4.09e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-117.66152 1.6617331 -0.0013524046 4.4936078e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   248624.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     486.062;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 107596.0; }
 }
 groups
 {
@@ -33,9 +58,3 @@ groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 11; } { group dC_ring; count 7; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "chrysene, 6-methyl-" "chrysene, methyl-" "methylchrysene" "6-methyl chrysene" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   339840.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     444.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=512570.0
-}

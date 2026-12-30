@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Triphenylmethylamine  (C19H17N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        triphenylmethylamine;
+formula     C19H17N;
+reviewStatus interim;
+InChIKey    BZVJOYBTLHNRDW-UHFFFAOYSA-N;
+MW          259.352;      // g/mol [origin=calculated method=formula-sum]
+Tc          1004.12;      // K   [origin=predictive method=Tb/0.65]
+Pc          35.962;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2166;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          652.68;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59163.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9602371  2155.6951  -107.558);
+    Trange        (380.0  672.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1430.5372 -1.1579001 0.0003459106);
+    Trange        (380.0  652.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6779459  0.0011724  0);
+    Trange        (380.0  652.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.873545;
+        B     3104.2197;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  380.0;
+        Tmax  652.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.05421994;
+    B     0;
+    Tc    1004.12;
+    n     1.03418;
+    Tmin  380.0;
+    Tmax  652.7;
+}

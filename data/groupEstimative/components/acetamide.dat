@@ -1,31 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: acetamide  (C2H5NO, CAS 60-35-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: ethanamide  (C2H5NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        acetamide;
 formula     C2H5NO;
+reviewStatus interim;
 CAS         60-35-5;
 InChIKey    DLFVBJFMPXGRIB-UHFFFAOYSA-N;
 MW          59.068;      // g/mol [origin=calculated method=formula-sum]
-Tc          570.28;      // K   [origin=predictive method=joback]
-Pc          60.093;      // bar [origin=predictive method=joback]
-omega       0.4054;      // -   [origin=predictive method=lee-kesler]
-Tb          371.76;      // K   [origin=predictive method=joback]
-HvapTb      37433.0;      // J/mol [origin=predictive method=joback]
+Tc          758.13;      // K   [origin=predictive method=Tb/0.65]
+Pc          80.934;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4980;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          492.78;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53993.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          353.50;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9771115  2128.0309  -64.7292);
+    Trange        (353.5  512.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1434.2591 -1.3098866 0.00044947949);
+    Trange        (353.5  492.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.3102258  0.00190086  0);
+    Trange        (353.5  492.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.360357;
+        B     1813.9041;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  353.5;
+        Tmax  492.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.056058623;
+    B     0;
+    Tc    758.13;
+    n     0.525775;
+    Tmin  353.5;
+    Tmax  492.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (14.92 0.22772 -0.0001097 1.456e-08);
-    Trange        (200 1000);
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (2.6176897 0.24178857 -0.00013717819 2.6686442e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    dHf_298   -238300.0;      // J/mol ideal gas [measured]
+    s_298     272.210;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 67400.0; }
 }
 groups
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group CH3; count 1; } { group CdO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethanamide" "acetic acid amide" "acetimidic acid" "methanecarboxamide" "ethanimidic acid" "amide c2" "acetamid" "acetimidic acid (van)" "acetoamide" "essigsaeureamid" "azetamid" "ethanamid" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -163400.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     312.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-96510.0
-}

@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (S,E)-4-hydroxy-3-(2-((1R,4aS,5R,6R,8aS)-6-hydroxy-5-(hydroxymethyl)-5,8a-dimethyl-2-methylenedecahydronaphthalen-1-yl)ethylidene)dihydrofuran-2(3H)-one  (C20H30O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        sE4Hydroxy321R4aS5R6R8aS6Hydroxy5Hydroxymethyl58aDimethyl2Me;
+formula     C20H30O5;
+reviewStatus interim;
+InChIKey    BOJKULTULYSRAS-OTESTREVSA-N;
+MW          350.455;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1667.2789 -1.657445 0.00058302278);
+    Trange        (460.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  7.012411  -0.00096215  0);
+    Trange        (460.0  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.089002303;
+    B     0;
+    Tc    1153.85;
+    n     2.80684;
+    Tmin  460.0;
+    Tmax  550.0;
+}

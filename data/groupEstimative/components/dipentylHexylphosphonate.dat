@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dipentyl hexylphosphonate  (C16H35O3P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dipentylHexylphosphonate;
+formula     C16H35O3P;
+reviewStatus interim;
+InChIKey    PKEVSGVJYNIGSU-UHFFFAOYSA-N;
+MW          306.427;      // g/mol [origin=calculated method=formula-sum]
+Tc          950.12;      // K   [origin=predictive method=Tb/0.65]
+Pc          56.299;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3656;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          617.58;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63831.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.3698984  2178.7636  -118.342);
+    Trange        (200.0  637.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1200.6641 -1.067362 0.00036026087);
+    Trange        (200.0  617.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.0477243  0.00114965  0);
+    Trange        (200.0  617.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.432339;
+        B     2197.2781;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  617.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5978204;
+        D     -0.00109463;
+        E     0;
+        Tmin  200.0;
+        Tmax  617.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.056506575;
+    B     0;
+    Tc    950.12;
+    n     1.80459;
+    Tmin  200.0;
+    Tmax  617.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-18.169939 1.6623787 -0.0009058023 1.7408851e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,82 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Pentylnaphthalene  (C15H18)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Pentylnaphthalene;
+formula     C15H18;
+reviewStatus interim;
+InChIKey    QCMRTPFHMFJUDP-UHFFFAOYSA-N;
+MW          198.309;      // g/mol [origin=calculated method=formula-sum]
+Tc          898.14;      // K   [origin=predictive method=Tb/0.65]
+Pc          51.670;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3411;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          583.79;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58096.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3846201  2153.5113  -91.9995);
+    Trange        (290.0  603.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1259.3777 -1.055861 0.00033609023);
+    Trange        (290.0  583.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4302343  0.00133174  0);
+    Trange        (290.0  583.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.457655;
+        B     2142.2607;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  583.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.8429172;
+        D     -0.00056409;
+        E     0;
+        Tmin  290.0;
+        Tmax  583.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.053705028;
+    B     0;
+    Tc    898.14;
+    n     1.19117;
+    Tmin  290.0;
+    Tmax  583.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (-82.118862 1.4085539 -0.0010375639 3.169807e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    dHf_298   31670.0;      // J/mol ideal gas [measured]
+    s_298     539.280;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 77015.0; }
+}

@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cis-1,2-Cyclopropanedicarboxylic acid, 3,3-dimethyl-  (C7H10O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cis12CyclopropanedicarboxylicAcid33Dimethyl;
+formula     C7H10O4;
+reviewStatus interim;
+InChIKey    MSPJNHHBNOLHOC-ZXZARUISSA-N;
+MW          158.153;      // g/mol [origin=calculated method=formula-sum]
+Tc          895.67;      // K   [origin=predictive method=Tb/0.65]
+Pc          103.466;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5702;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          582.19;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69732.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9833402  2305.606  -118.992);
+    Trange        (200.0  602.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1539.2085 -1.1164386 0.00032295637);
+    Trange        (200.0  582.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0957292  0.00158302  0);
+    Trange        (200.0  582.2);
+}

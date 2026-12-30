@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: D-Glucuronic acid  (C6H10O7)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dGlucuronicAcid;
+formula     C6H10O7;
+reviewStatus interim;
+InChIKey    IAJILQKETJEXLJ-QTBDOELSSA-N;
+MW          194.139;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (2577.9709 -3.6926756 0.0017094246);
+    Trange        (440.0  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (71.421894 0.61924379 -0.00024501353 -7.4079809e-09);
+    Trange        (298.15  1000);
+}

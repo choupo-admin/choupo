@@ -1,0 +1,18 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6,7,8,9-tetrahydro-6-(hydroxymethyl)1,6-dimethylphenanthro-[1,2-b]-furan-10,11-dione  (C19H18O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        6789Tetrahydro6Hydroxymethyl16Dimethylphenanthro12BFuran1011;
+formula     C19H18O4;
+reviewStatus interim;
+InChIKey    XDUXBBDRILEIEZ-UHFFFAOYSA-N;
+MW          310.349;      // g/mol [origin=calculated method=formula-sum]
+Tm          479.70;      // K   [origin=measured]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.2295342  0.00037265  0);
+    Trange        (479.7  550.0);
+}

@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Diethylcarbamoyl chloride  (C5H10ClNO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diethylcarbamoylChloride;
+formula     C5H10ClNO;
+reviewStatus interim;
+InChIKey    OFCCYDUUBNUJIB-UHFFFAOYSA-N;
+MW          135.591;      // g/mol [origin=calculated method=formula-sum]
+Tc          713.73;      // K   [origin=predictive method=Tb/0.65]
+Pc          52.975;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3537;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          463.93;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45804.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.513417  1827.8891  -58.423);
+    Trange        (250.0  483.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1323.0809 -0.9786303 0.0002926914);
+    Trange        (250.0  463.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0822087  0.00111645  0);
+    Trange        (250.0  463.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.211361;
+        B     1359.5535;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  463.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4579836;
+        D     -0.00158072;
+        E     0;
+        Tmin  250.0;
+        Tmax  463.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.058291695;
+    B     0;
+    Tc    713.73;
+    n     1.07954;
+    Tmin  250.0;
+    Tmax  463.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (2.3540771 0.59147746 -0.00035314129 7.8776354e-08);
+    Trange        (298.15  1000);
+}

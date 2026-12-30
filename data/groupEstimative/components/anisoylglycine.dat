@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: anisoylglycine  (C10H11NO4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        anisoylglycine;
+formula     C10H11NO4;
+reviewStatus interim;
+InChIKey    SIEIOUWSTGWJGE-UHFFFAOYSA-N;
+MW          209.201;      // g/mol [origin=calculated method=formula-sum]
+Tc          640.00;      // K   [origin=predictive method=Tb/0.65]
+Pc          15.095;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.0783;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          416.00;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      28390.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.0225796  1062.1064  -63.9435);
+    Trange        (200.0  436.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2023.5968 -2.6277048 0.0012709085);
+    Trange        (200.0  416.0);
+}

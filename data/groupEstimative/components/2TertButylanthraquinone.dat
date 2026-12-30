@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-tert-butylanthraquinone  (C18H16O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2TertButylanthraquinone;
+formula     C18H16O2;
+reviewStatus interim;
+InChIKey    YTPSFXZMJKMUJE-UHFFFAOYSA-N;
+MW          264.324;      // g/mol [origin=calculated method=formula-sum]
+Tc          1031.46;      // K   [origin=predictive method=Tb/0.65]
+Pc          46.587;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3037;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          670.45;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65460.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          374.17;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2191804  2333.8833  -116.537);
+    Trange        (374.2  690.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6811233  0.0011178  0);
+    Trange        (374.2  670.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.645449;
+        B     3208.7698;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  374.2;
+        Tmax  670.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.052935484;
+    B     0;
+    Tc    1031.46;
+    n     1.13082;
+    Tmin  374.2;
+    Tmax  670.4;
+}

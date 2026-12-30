@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: n-methyl perfluorooctane sulfonamide  (C9H4F17NO2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nMethylPerfluorooctaneSulfonamide;
+formula     C9H4F17NO2S;
+reviewStatus interim;
+InChIKey    SRMWNTGHXHOWBT-UHFFFAOYSA-N;
+MW          513.162;      // g/mol [origin=calculated method=formula-sum]
+Tc          778.48;      // K   [origin=predictive method=Tb/0.65]
+Pc          56.292;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3571;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          506.01;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53795.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1947895  1599.0726  -124.289);
+    Trange        (380.0  526.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.9911895  0.00133629  0);
+    Trange        (380.0  506.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.692821;
+        B     2799.9111;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  380.0;
+        Tmax  506.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.034296426;
+    B     0;
+    Tc    778.48;
+    n     0.860348;
+    Tmin  380.0;
+    Tmax  506.0;
+}

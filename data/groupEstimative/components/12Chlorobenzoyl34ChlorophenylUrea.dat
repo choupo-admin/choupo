@@ -1,0 +1,27 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(2-chlorobenzoyl)-3-(4-chlorophenyl)urea  (C14H10Cl2N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        12Chlorobenzoyl34ChlorophenylUrea;
+formula     C14H10Cl2N2O2;
+reviewStatus interim;
+InChIKey    YPSCQJTUAKNUNF-UHFFFAOYSA-N;
+MW          309.146;      // g/mol [origin=calculated method=formula-sum]
+Tm          471.00;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1936.1046 -2.0935274 0.0007822846);
+    Trange        (471.0  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.098596235;
+    B     0;
+    Tc    1153.85;
+    n     2.66384;
+    Tmin  471.0;
+    Tmax  550.0;
+}

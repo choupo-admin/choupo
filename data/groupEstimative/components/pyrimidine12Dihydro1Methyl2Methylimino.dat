@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 1,2-dihydro-1-methyl-2-methylimino-  (C6H9N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine12Dihydro1Methyl2Methylimino;
+formula     C6H9N3;
+reviewStatus interim;
+InChIKey    ZIRXYOXXJCSBFA-UHFFFAOYSA-N;
+MW          123.159;      // g/mol [origin=calculated method=formula-sum]
+Tc          842.19;      // K   [origin=predictive method=Tb/0.65]
+Pc          63.847;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4162;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          547.42;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56866.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6902361  2213.9569  -74.8127);
+    Trange        (200.0  567.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1464.7104 -1.466052 0.00055398035);
+    Trange        (200.0  547.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9576313  0.00147203  0);
+    Trange        (200.0  547.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.69846;
+        B     2119.853;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  547.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.075916494;
+    B     0;
+    Tc    842.19;
+    n     1.3505;
+    Tmin  200.0;
+    Tmax  547.4;
+}

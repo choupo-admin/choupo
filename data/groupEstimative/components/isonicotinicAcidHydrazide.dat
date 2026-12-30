@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: isonicotinic acid hydrazide  (C6H7N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        isonicotinicAcidHydrazide;
+formula     C6H7N3O;
+reviewStatus interim;
+InChIKey    QRXWMOHMRWLFEY-UHFFFAOYSA-N;
+MW          137.142;      // g/mol [origin=calculated method=formula-sum]
+Tc          1133.79;      // K   [origin=predictive method=Tb/0.65]
+Pc          19.892;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0163;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          736.97;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55348.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          445.84;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.3390418  2087.3592  -110.756);
+    Trange        (445.8  757.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2083022  0.00133712  0);
+    Trange        (445.8  737.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-11.679873 0.62540106 -0.00040782546 9.4989021e-08);
+    Trange        (298.15  1000);
+}

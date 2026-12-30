@@ -1,31 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: spiropentane  (C5H8, CAS 157-40-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: spiropentane  (C5H8)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        spiropentane;
 formula     C5H8;
+reviewStatus interim;
 CAS         157-40-4;
 InChIKey    OGNAOIGAPPSUMG-UHFFFAOYSA-N;
 MW          68.119;      // g/mol [origin=calculated method=formula-sum]
-Tc          525.24;      // K   [origin=predictive method=joback]
-Pc          52.132;      // bar [origin=predictive method=joback]
-omega       0.2074;      // -   [origin=predictive method=lee-kesler]
-Tb          328.12;      // K   [origin=predictive method=joback]
-HvapTb      25536.0;      // J/mol [origin=predictive method=joback]
+Tc          478.09;      // K   [origin=predictive method=Tb/0.65]
+Pc          33.692;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1948;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          310.76;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      27611.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          166.10;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8975076  1014.1815  -50.1648);
+    Trange        (200.0  330.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1247.8796 -1.8614226 0.0010462207);
+    Trange        (200.0  310.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.3764769  0.00176165  0);
+    Trange        (200.0  310.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.550401;
+        B     763.09412;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  310.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.10876501;
+    B     0;
+    Tc    478.09;
+    n     1.60201;
+    Tmin  200.0;
+    Tmax  310.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-152.95 1.1086 -0.001323 6.03e-07);
-    Trange        (200 1000);
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (-26.377336 0.47814439 -0.00034758288 1.0702026e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    dHf_298   185180.0;      // J/mol ideal gas [measured]
+    s_298     282.210;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 27495.0; }
 }
 groups
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group CH2_ring; count 4; } { group C_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "spiro[2.2]pentane" "spiropentane(6ci,7ci,8ci); [2]triangulane" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   40810.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     262.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=127040.0
-}

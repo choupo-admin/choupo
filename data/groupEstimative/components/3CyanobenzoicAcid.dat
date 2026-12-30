@@ -1,0 +1,49 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-cyanobenzoic acid  (C8H5NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3CyanobenzoicAcid;
+formula     C8H5NO2;
+reviewStatus interim;
+InChIKey    GYLKKXHEIIFTJH-UHFFFAOYSA-N;
+MW          147.133;      // g/mol [origin=calculated method=formula-sum]
+Tc          955.97;      // K   [origin=predictive method=Tb/0.65]
+Pc          55.535;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3607;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          621.38;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64059.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          496.00;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3494961  2177.2629  -120.141);
+    Trange        (496.0  641.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8777325  0.00193771  0);
+    Trange        (496.0  621.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.606032;
+        B     2347.3003;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  496.0;
+        Tmax  621.4;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-28.084951 0.79529556 -0.00062123172 1.9008726e-07);
+    Trange        (298.15  1000);
+}

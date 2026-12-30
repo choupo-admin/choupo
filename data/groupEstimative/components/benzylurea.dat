@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Benzylurea  (C8H10N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzylurea;
+formula     C8H10N2O;
+reviewStatus interim;
+InChIKey    RJNJWHFSKNJCTB-UHFFFAOYSA-N;
+MW          150.181;      // g/mol [origin=calculated method=formula-sum]
+Tc          986.69;      // K   [origin=predictive method=Tb/0.65]
+Pc          85.501;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5022;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          641.35;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      74405.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7077161  2339.9013  -143.709);
+    Trange        (430.0  661.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1668.3885 -1.757746 0.00063586961);
+    Trange        (430.0  641.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.149144  0.0016278  0);
+    Trange        (430.0  641.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.066515;
+        B     3900.1057;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  430.0;
+        Tmax  641.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.069859407;
+    B     0;
+    Tc    986.69;
+    n     1.26815;
+    Tmin  430.0;
+    Tmax  641.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-23.479275 0.72640275 -0.00049271372 1.2931479e-07);
+    Trange        (298.15  1000);
+}

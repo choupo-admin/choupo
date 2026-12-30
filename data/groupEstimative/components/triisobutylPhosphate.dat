@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: triisobutyl phosphate  (C12H27O4P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        triisobutylPhosphate;
+formula     C12H27O4P;
+reviewStatus interim;
+InChIKey    HRKAMJBPFPHCSD-UHFFFAOYSA-N;
+MW          266.318;      // g/mol [origin=calculated method=formula-sum]
+Tc          827.42;      // K   [origin=predictive method=Tb/0.65]
+Pc          62.060;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4057;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          537.82;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55635.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.6382537  2136.0507  -76.7226);
+    Trange        (200.0  557.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1252.1258 -1.0809778 0.00036419565);
+    Trange        (200.0  537.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.9082122  0.00087843  0);
+    Trange        (200.0  537.8);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7038594;
+        D     -0.00118138;
+        E     0;
+        Tmin  200.0;
+        Tmax  537.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.05077261;
+    B     0;
+    Tc    827.42;
+    n     1.48671;
+    Tmin  200.0;
+    Tmax  537.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (10.053909 1.2486492 -0.00062968031 9.6246943e-08);
+    Trange        (298.15  1000);
+}

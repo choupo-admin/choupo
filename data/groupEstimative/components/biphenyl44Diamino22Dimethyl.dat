@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: biphenyl, 4,4-diamino-2,2'-dimethyl-  (C14H16N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        biphenyl44Diamino22Dimethyl;
+formula     C14H16N2;
+reviewStatus interim;
+InChIKey    QYIMZXITLDTULQ-UHFFFAOYSA-N;
+MW          212.296;      // g/mol [origin=calculated method=formula-sum]
+Tc          1148.58;      // K   [origin=predictive method=Tb/0.65]
+Pc          14.422;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.0907;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          746.57;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49290.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.0494516  2005.6067  -87.6449);
+    Trange        (200.0  766.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.727498  0.00091951  0);
+    Trange        (200.0  746.6);
+}
+surfaceTension   // network, screening only
+{
+    A     0.075188516;
+    B     0;
+    Tc    1148.58;
+    n     1.60739;
+    Tmin  200.0;
+    Tmax  746.6;
+}

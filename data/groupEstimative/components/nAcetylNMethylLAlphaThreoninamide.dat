@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-acetyl-N'-methyl-L-alpha-threoninamide  (C7H14N2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nAcetylNMethylLAlphaThreoninamide;
+formula     C7H14N2O3;
+reviewStatus interim;
+InChIKey    RMHVNEMFKIWSIN-XINAWCOVSA-N;
+MW          174.200;      // g/mol [origin=calculated method=formula-sum]
+Tc          1087.44;      // K   [origin=predictive method=Tb/0.65]
+Pc          18.154;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.0171;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          706.83;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51972.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          440.15;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.1867256  1862.2844  -121.396);
+    Trange        (440.1  726.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1855.5173 -2.1606809 0.00082565105);
+    Trange        (440.1  706.8);
+}

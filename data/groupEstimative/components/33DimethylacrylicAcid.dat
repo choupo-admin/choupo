@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3,3-dimethylacrylic acid  (C5H8O2, CAS 541-47-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-Butenoic acid, 3-methyl-  (C5H8O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        33DimethylacrylicAcid;
 formula     C5H8O2;
+reviewStatus interim;
 CAS         541-47-9;
 InChIKey    YYPNJNDODFVZLE-UHFFFAOYSA-N;
 MW          100.117;      // g/mol [origin=calculated method=formula-sum]
-Tc          668.05;      // K   [origin=predictive method=joback]
-Pc          41.516;      // bar [origin=predictive method=joback]
-omega       0.5636;      // -   [origin=predictive method=lee-kesler]
-Tb          463.55;      // K   [origin=predictive method=joback]
-HvapTb      43926.0;      // J/mol [origin=predictive method=joback]
+Tc          718.40;      // K   [origin=predictive method=Tb/0.65]
+Pc          86.648;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5177;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          466.96;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52543.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9658885  1954.7493  -72.8728);
+    Trange        (350.0  487.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1357.8266 -1.2584569 0.00044020152);
+    Trange        (350.0  467.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.5955196  0.00228643  0);
+    Trange        (350.0  467.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.771418;
+        B     1738.694;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  467.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4538504;
+        D     -0.00149413;
+        E     0;
+        Tmin  350.0;
+        Tmax  467.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.048480055;
+    B     0;
+    Tc    718.40;
+    n     0.94974;
+    Tmin  350.0;
+    Tmax  467.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-10.93 0.54954 -0.0004069 1.255e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-4.9143147 0.5067719 -0.00032648262 8.3363466e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -382538.5;      // J/mol ideal gas [network, indicative only]
+    s_298     401.853;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 62867.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group dCH; count 1; } { group dC; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-methylbut-2-enoic acid" "senecioic acid" "3-methylcrotonic acid" "3-methyl-2-butenoic acid" "2-butenoic acid, 3-methyl-" "senecic acid" "crotonic acid, 3-methyl-" "beta,beta-dimethylacrylic acid" "beta,beta-dimethacrylic acid" "beta-methylcrotonic acid" "beta,beta-dimethyl acrylic acid" ".beta.-methylcrotonic acid" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -389370.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     393.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-281020.0
-}

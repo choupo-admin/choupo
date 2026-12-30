@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: anabasine  (C10H14N2, CAS 13078-04-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: (.+-.)-anabasine  (C10H14N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        anabasine;
 formula     C10H14N2;
+reviewStatus interim;
 CAS         13078-04-1;
 InChIKey    MTXSIJUGVMTTMU-UHFFFAOYSA-N;
 MW          162.236;      // g/mol [origin=calculated method=formula-sum]
-Tc          840.96;      // K   [origin=predictive method=joback]
-Pc          38.293;      // bar [origin=predictive method=joback]
-omega       0.4713;      // -   [origin=predictive method=lee-kesler]
-Tb          576.88;      // K   [origin=predictive method=joback]
-HvapTb      53527.0;      // J/mol [origin=predictive method=joback]
+Tc          853.88;      // K   [origin=predictive method=Tb/0.65]
+Pc          56.464;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3703;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          555.02;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56695.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.4569327  2061.0024  -92.0021);
+    Trange        (360.0  575.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1383.0798 -1.2019118 0.00038992824);
+    Trange        (360.0  555.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2276956  0.00149116  0);
+    Trange        (360.0  555.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.88286;
+        B     2849.1582;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  555.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7836278;
+        D     -0.00043931;
+        E     0;
+        Tmin  360.0;
+        Tmax  555.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.053939532;
+    B     0;
+    Tc    853.88;
+    n     0.832432;
+    Tmin  360.0;
+    Tmax  555.0;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +75,15 @@ idealGasHeatCapacity
     coefficients  (-78.73 1.01736 -0.00058106 1.118e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2; count 3; } { group CH; count 1; } { group CH2NH; count 1; } { group C5H4N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH2_ring; count 4; } { group CH_ring; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 1; } { group NH_ring; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "3-piperidin-2-ylpyridine" "neonicotine" "3-(piperidin-2-yl)pyridine" "anabasin" "dl-anabasine" "anabazin" "(+/-)-anabasine" "3-(2-piperidinyl)pyridine" "(+-)-anabasine" "s-(-)-anabasine" "l-3-(2'-piperidyl)pyridine" "piperidine, 2-(3-pyridyl)-" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   111720.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     415.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=334940.0
 }
+groups
+{
+    unifac ( { group CH2; count 3; } { group CH; count 1; } { group CH2NH; count 1; } { group C5H4N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2_ring; count 4; } { group CH_ring; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 1; } { group NH_ring; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "3-piperidin-2-ylpyridine" "neonicotine" "3-(piperidin-2-yl)pyridine" "anabasin" "dl-anabasine" "anabazin" "(+/-)-anabasine" "3-(2-piperidinyl)pyridine" "(+-)-anabasine" "s-(-)-anabasine" "l-3-(2'-piperidyl)pyridine" "piperidine, 2-(3-pyridyl)-" );

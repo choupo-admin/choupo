@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: triazen-3-ol, 1-(4-bromophenyl)-3-phenyl-  (C12H10BrN3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        triazen3Ol14Bromophenyl3Phenyl;
+formula     C12H10BrN3O;
+reviewStatus interim;
+InChIKey    YQLWQOIGWIONAD-UHFFFAOYSA-N;
+MW          292.136;      // g/mol [origin=calculated method=formula-sum]
+Tc          1106.49;      // K   [origin=predictive method=Tb/0.65]
+Pc          52.431;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3397;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          719.22;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      73443.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2557441  2435.6047  -146.142);
+    Trange        (200.0  739.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1860.0428 -1.7119871 0.00057793745);
+    Trange        (200.0  719.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.514176  0.00148676  0);
+    Trange        (200.0  719.2);
+}

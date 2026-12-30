@@ -1,0 +1,33 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6,6,9-trimethyl-3-pentyl-6H-benzo[c]chromen-1-ol  (C21H26O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        669Trimethyl3Pentyl6HBenzoCChromen1Ol;
+formula     C21H26O2;
+reviewStatus interim;
+InChIKey    VBGLYOIFKLUMQG-UHFFFAOYSA-N;
+MW          310.437;      // g/mol [origin=calculated method=formula-sum]
+Tm          351.17;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1320.376 -1.0067834 0.00029554335);
+    Trange        (351.2  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.2033849  0.00051404  0);
+    Trange        (351.2  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.058608619;
+    B     0;
+    Tc    1153.85;
+    n     1.92564;
+    Tmin  351.2;
+    Tmax  550.0;
+}

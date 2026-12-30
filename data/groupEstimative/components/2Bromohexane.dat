@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-bromohexane  (C6H13Br, CAS 3377-86-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-Bromohexane  (C6H13Br)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Bromohexane;
 formula     C6H13Br;
+reviewStatus interim;
 CAS         3377-86-4;
 InChIKey    NEBYCXAKZCQWAW-UHFFFAOYSA-N;
 MW          165.074;      // g/mol [origin=calculated method=formula-sum]
-Tc          590.79;      // K   [origin=predictive method=joback]
-Pc          33.920;      // bar [origin=predictive method=joback]
-omega       0.3920;      // -   [origin=predictive method=lee-kesler]
-Tb          402.60;      // K   [origin=predictive method=joback]
-HvapTb      34997.0;      // J/mol [origin=predictive method=joback]
+Tc          638.25;      // K   [origin=predictive method=Tb/0.65]
+Pc          37.846;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2354;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          414.86;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      37946.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0494907  1419.9296  -63.7245);
+    Trange        (200.0  434.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1516.3381 -1.4143483 0.00052553859);
+    Trange        (200.0  414.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0524296  0.00108735  0);
+    Trange        (200.0  414.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.887589;
+        B     1134.8628;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  414.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.8254402;
+        D     -0.00163264;
+        E     0;
+        Tmin  200.0;
+        Tmax  414.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.067324673;
+    B     0;
+    Tc    638.25;
+    n     1.44621;
+    Tmin  200.0;
+    Tmax  414.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (3.943 0.61794 -0.0003772 9.38e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-19.608923 0.72399754 -0.00047147768 1.2754206e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -157839.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     441.248;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 44122.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 3; } { group CH; count 1; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-bromanylhexane" "hexane, 2-bromo-" "2-hexyl bromide" "2-bromo-hexane" "nebycxakzcqwaw-uhfffaoysa-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -146120.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     431.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=11520.0
-}

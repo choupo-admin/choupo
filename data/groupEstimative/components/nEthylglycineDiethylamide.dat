@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-Ethylglycine diethylamide  (C8H18N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nEthylglycineDiethylamide;
+formula     C8H18N2O;
+reviewStatus interim;
+InChIKey    NVSDUTPNZRIEMZ-UHFFFAOYSA-N;
+MW          158.245;      // g/mol [origin=calculated method=formula-sum]
+Tc          836.93;      // K   [origin=predictive method=Tb/0.65]
+Pc          58.591;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3819;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          544.00;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56255.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.476433  2013.0054  -93.7397);
+    Trange        (200.0  564.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1253.1159 -1.1505211 0.00040648921);
+    Trange        (200.0  544.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3474814  0.00151029  0);
+    Trange        (200.0  544.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.784721;
+        B     2602.394;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  544.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4549682;
+        D     -0.00118524;
+        E     0;
+        Tmin  200.0;
+        Tmax  544.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.059468139;
+    B     0;
+    Tc    836.93;
+    n     1.36689;
+    Tmin  200.0;
+    Tmax  544.0;
+}

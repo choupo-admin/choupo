@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: flavone, 3'-amino-  (C15H11NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        flavone3Amino;
+formula     C15H11NO2;
+reviewStatus interim;
+InChIKey    CJQJCQCJBRYFJB-UHFFFAOYSA-N;
+MW          237.258;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6820393  0.00106153  0);
+    Trange        (200.0  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-64.259916 1.2996595 -0.0010071986 3.1191157e-07);
+    Trange        (298.15  1000);
+}

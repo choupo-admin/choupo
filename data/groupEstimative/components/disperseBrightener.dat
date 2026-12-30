@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Disperse brightener  (C18H10N2O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        disperseBrightener;
+formula     C18H10N2O2S;
+reviewStatus interim;
+InChIKey    UGFSLKRMHPGLFU-UHFFFAOYSA-N;
+MW          318.350;      // g/mol [origin=calculated method=formula-sum]
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.480202;
+        B     3560.5112;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}

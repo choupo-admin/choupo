@@ -1,0 +1,33 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-(2-propenyloxy)phenyl 5-cyano-2-thiophene carboxylate  (C15H11NO3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        42PropenyloxyPhenyl5Cyano2ThiopheneCarboxylate;
+formula     C15H11NO3S;
+reviewStatus interim;
+InChIKey    CKRSDULFKUNDMK-UHFFFAOYSA-N;
+MW          285.317;      // g/mol [origin=calculated method=formula-sum]
+Tm          361.50;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1636.1409 -1.4559424 0.00048157945);
+    Trange        (361.5  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7829764  0.00136956  0);
+    Trange        (361.5  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.087743726;
+    B     0;
+    Tc    1153.85;
+    n     2.12231;
+    Tmin  361.5;
+    Tmax  550.0;
+}

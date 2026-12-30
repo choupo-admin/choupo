@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2,4-trichloro-5-[(4-chlorophenyl)amino]-4-cyclopentene-1,3-dione  (C11H5Cl4NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        224Trichloro54ChlorophenylAmino4Cyclopentene13Dione;
+formula     C11H5Cl4NO2;
+reviewStatus interim;
+InChIKey    SVTYJJPTTGPYQT-UHFFFAOYSA-N;
+MW          324.966;      // g/mol [origin=calculated method=formula-sum]
+Tc          1056.66;      // K   [origin=predictive method=Tb/0.65]
+Pc          45.127;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2928;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          686.83;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66502.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1840698  2370.926  -119.396);
+    Trange        (200.0  706.8);
+}

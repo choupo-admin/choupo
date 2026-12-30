@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: triphenylcarbinol, 4-diisopropylamino-  (C25H29NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        triphenylcarbinol4Diisopropylamino;
+formula     C25H29NO;
+reviewStatus interim;
+InChIKey    CANFPKDDUAQIKW-UHFFFAOYSA-N;
+MW          359.513;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1397.2483 -1.1807909 0.00038977427);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.3543493  0.00035594  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.074828117;
+    B     0;
+    Tc    1153.85;
+    n     2.46079;
+    Tmin  200.0;
+    Tmax  550.0;
+}

@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-methyl-4-heptanol  (C8H18O, CAS 21570-35-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-methyl-4-heptanol  (C8H18O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Methyl4Heptanol;
 formula     C8H18O;
+reviewStatus interim;
 CAS         21570-35-4;
 InChIKey    QXPLZEKPCGUWEM-UHFFFAOYSA-N;
 MW          130.231;      // g/mol [origin=calculated method=formula-sum]
-Tc          640.20;      // K   [origin=predictive method=joback]
-Pc          28.354;      // bar [origin=predictive method=joback]
-omega       0.7923;      // -   [origin=predictive method=lee-kesler]
-Tb          473.94;      // K   [origin=predictive method=joback]
-HvapTb      49305.0;      // J/mol [origin=predictive method=joback]
+Tc          670.30;      // K   [origin=predictive method=Tb/0.65]
+Pc          68.007;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4253;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          435.69;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47832.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4793037  1520.5653  -95.7949);
+    Trange        (200.0  455.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1140.1593 -1.2547328 0.00052917415);
+    Trange        (200.0  435.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9838189  0.00274128  0);
+    Trange        (200.0  435.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.998991;
+        B     3179.728;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  435.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5358518;
+        D     -0.00154651;
+        E     0;
+        Tmin  200.0;
+        Tmax  435.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.053507706;
+    B     0;
+    Tc    670.30;
+    n     1.33322;
+    Tmin  200.0;
+    Tmax  435.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-2.457 0.80966 -0.0004482 9.28e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-25.740258 0.92923565 -0.00055839247 1.3315432e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -382739.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     493.395;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 63946.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 3; } { group CH2; count 3; } { group CH; count 2; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-methylheptan-4-ol" "4-heptanol, 2-methyl-" "4-heptanol, 2-methyl-, (s)-" "(?a'a a'a currency)-2-methyl-4-heptanol;2-methyl-4-heptanol; 6-methyl-4-heptanol" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -371240.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     499.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-125220.0
-}

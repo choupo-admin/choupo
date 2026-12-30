@@ -1,0 +1,18 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(2,4-difluorophenyl)-2-(3-(trifluoromethyl)phenoxy)nicotinamide  (C19H11F5N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n24Difluorophenyl23TrifluoromethylPhenoxyNicotinamide;
+formula     C19H11F5N2O2;
+reviewStatus interim;
+InChIKey    WYEHFWKAOXOVJD-UHFFFAOYSA-N;
+MW          394.299;      // g/mol [origin=calculated method=formula-sum]
+Tm          435.51;      // K   [origin=measured]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.1806766  0.00099778  0);
+    Trange        (435.5  550.0);
+}

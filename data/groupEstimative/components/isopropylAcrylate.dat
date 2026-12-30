@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: isopropyl acrylate  (C6H10O2, CAS 689-12-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-methylethyl 2-propenoate  (C6H10O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        isopropylAcrylate;
 formula     C6H10O2;
+reviewStatus interim;
 CAS         689-12-3;
 InChIKey    LYBIZMNPXTXVMV-UHFFFAOYSA-N;
 MW          114.144;      // g/mol [origin=calculated method=formula-sum]
-Tc          572.85;      // K   [origin=predictive method=joback]
-Pc          33.067;      // bar [origin=predictive method=joback]
-omega       0.3933;      // -   [origin=predictive method=lee-kesler]
-Tb          391.34;      // K   [origin=predictive method=joback]
-HvapTb      35299.0;      // J/mol [origin=predictive method=joback]
+Tc          588.08;      // K   [origin=predictive method=Tb/0.65]
+Pc          43.024;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2794;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          382.25;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      36169.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1986235  1359.6863  -57.9697);
+    Trange        (200.0  402.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1328.5438 -1.6412679 0.00077289606);
+    Trange        (200.0  382.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8758901  0.00168087  0);
+    Trange        (200.0  382.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.340481;
+        B     1195.1916;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  382.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.3916606;
+        D     -0.00220262;
+        E     0;
+        Tmin  200.0;
+        Tmax  382.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.078746813;
+    B     0;
+    Tc    588.08;
+    n     1.62354;
+    Tmin  200.0;
+    Tmax  382.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (18.17 0.50494 -0.0002341 2e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-9.5171969 0.63623724 -0.00040547741 1.0241408e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -389633.0;      // J/mol ideal gas [network, indicative only]
+    s_298     418.506;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 41316.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group CH; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "propan-2-yl prop-2-enoate" "2-propenoic acid, 1-methylethyl ester" "acrylic acid, isopropyl ester" "isopropyl 2-propenoate" "isopropyl prop-2-enoate" "2-propenoic acid,1-methylethyl ester" "acrylic acid, isopropyl ester (8ci)" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -364300.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     426.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-225330.0
-}

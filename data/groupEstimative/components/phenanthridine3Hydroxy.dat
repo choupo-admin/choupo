@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenanthridine, 3-hydroxy-  (C13H9NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phenanthridine3Hydroxy;
+formula     C13H9NO;
+reviewStatus interim;
+InChIKey    PVRBBNVBVWFJSC-UHFFFAOYSA-N;
+MW          195.221;      // g/mol [origin=calculated method=formula-sum]
+Tc          1076.22;      // K   [origin=predictive method=Tb/0.65]
+Pc          38.066;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2338;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          699.54;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64948.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9732663  2270.668  -127.234);
+    Trange        (200.0  719.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4701498  0.00112841  0);
+    Trange        (200.0  699.5);
+}
+surfaceTension   // network, screening only
+{
+    A     0.072259783;
+    B     0;
+    Tc    1076.22;
+    n     1.33722;
+    Tmin  200.0;
+    Tmax  699.5;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   90660.5;      // J/mol ideal gas [network, indicative only]
+    s_298     446.353;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 105792.0; }
+}

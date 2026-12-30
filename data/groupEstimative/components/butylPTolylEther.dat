@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: butyl p-tolyl ether  (C11H16O, CAS 10519-06-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-Butoxy-4-methylbenzene  (C11H16O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        butylPTolylEther;
 formula     C11H16O;
+reviewStatus interim;
 CAS         10519-06-9;
 InChIKey    AGARRLZBNOJWLG-UHFFFAOYSA-N;
 MW          164.248;      // g/mol [origin=calculated method=formula-sum]
-Tc          707.00;      // K   [origin=predictive method=joback]
-Pc          25.637;      // bar [origin=predictive method=joback]
-omega       0.5130;      // -   [origin=predictive method=lee-kesler]
-Tb          505.36;      // K   [origin=predictive method=joback]
-HvapTb      45428.0;      // J/mol [origin=predictive method=joback]
+Tc          777.77;      // K   [origin=predictive method=Tb/0.65]
+Pc          49.073;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3264;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          505.55;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49158.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3959061  1918.4293  -68.5692);
+    Trange        (200.0  525.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1236.5313 -1.1413578 0.00040942624);
+    Trange        (200.0  505.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2860058  0.00134427  0);
+    Trange        (200.0  505.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.706779;
+        B     1620.8319;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  505.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.657677;
+        D     -0.0011721;
+        E     0;
+        Tmin  200.0;
+        Tmax  505.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.059763358;
+    B     0;
+    Tc    777.77;
+    n     1.36026;
+    Tmin  200.0;
+    Tmax  505.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-1.217 0.84724 -0.00042776 6.55e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-47.377329 1.0994058 -0.00075722177 2.1444375e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -173716.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     520.450;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 63384.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 3; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-butoxy-4-methyl-benzene" "p-butoxytoluene" "n-butyl p-tolyl ether" "1-butoxy-4-methylbenzene" "benzene, 1-butoxy-4-methyl-" "4-butoxytoluene" "4-(n-butoxy)toluene" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -177530.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     483.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=39520.0
-}

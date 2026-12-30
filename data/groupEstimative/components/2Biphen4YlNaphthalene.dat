@@ -1,0 +1,27 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(biphen-4-yl)naphthalene  (C22H16)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Biphen4YlNaphthalene;
+formula     C22H16;
+reviewStatus interim;
+InChIKey    NLTKCRFWOKREQZ-UHFFFAOYSA-N;
+MW          280.370;      // g/mol [origin=calculated method=formula-sum]
+Tm          489.50;      // K   [origin=measured]
+surfaceTension   // network, screening only
+{
+    A     0.06289602;
+    B     0;
+    Tc    1153.85;
+    n     1.48997;
+    Tmin  489.5;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-134.99555 1.9077219 -0.0015506962 5.1411805e-07);
+    Trange        (298.15  1000);
+}

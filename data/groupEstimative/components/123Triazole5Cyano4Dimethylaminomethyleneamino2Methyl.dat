@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3-Triazole, 5-cyano-4-dimethylaminomethyleneamino-2-methyl-  (C7H10N6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        123Triazole5Cyano4Dimethylaminomethyleneamino2Methyl;
+formula     C7H10N6;
+reviewStatus interim;
+InChIKey    DGPLXZCUMAPOTB-UHFFFAOYSA-N;
+MW          178.199;      // g/mol [origin=calculated method=formula-sum]
+Tc          1087.95;      // K   [origin=predictive method=Tb/0.65]
+Pc          20.842;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0329;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          707.17;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53778.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.4076308  2060.3057  -101.537);
+    Trange        (200.0  727.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1540.0782 -1.5119704 0.00053793438);
+    Trange        (200.0  707.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.363264  0.00146793  0);
+    Trange        (200.0  707.2);
+}

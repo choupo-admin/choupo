@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Adenosine-3'-(dihydrogen phosphate)  (C10H14N5O7P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        adenosine3DihydrogenPhosphate;
+formula     C10H14N5O7P;
+reviewStatus interim;
+InChIKey    LNQVTSROQXJCDD-KQYNXXCUSA-N;
+MW          347.224;      // g/mol [origin=calculated method=formula-sum]

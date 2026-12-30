@@ -1,0 +1,65 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(perfluoro-n-octyl)ethylthiomethyl biphenyl-4-yl ether  (C23H15F17OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2PerfluoroNOctylEthylthiomethylBiphenyl4YlEther;
+formula     C23H15F17OS;
+reviewStatus interim;
+InChIKey    ARLKMZWFNVIKLA-UHFFFAOYSA-N;
+MW          662.398;      // g/mol [origin=calculated method=formula-sum]
+Tc          982.22;      // K   [origin=predictive method=Tb/0.65]
+Pc          52.255;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3348;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          638.44;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65986.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          362.10;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1729145  2053.6399  -145.629);
+    Trange        (362.1  658.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.5519941  0.00099266  0);
+    Trange        (362.1  638.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.97805;
+        B     3498.3208;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  362.1;
+        Tmax  638.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.3009506;
+        D     0.00035403;
+        E     0;
+        Tmin  362.1;
+        Tmax  638.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.038152877;
+    B     0;
+    Tc    982.22;
+    n     1.03621;
+    Tmin  362.1;
+    Tmax  638.4;
+}

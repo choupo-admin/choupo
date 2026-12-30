@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: l-Arabinose diphenylhydrazone  (C17H20N2O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        lArabinoseDiphenylhydrazone;
+formula     C17H20N2O4;
+reviewStatus interim;
+InChIKey    IHTGGLAKTYJQIY-YESZJQIVSA-N;
+MW          316.357;      // g/mol [origin=calculated method=formula-sum]

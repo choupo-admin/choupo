@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidino[5,4-e]-1,2,4-triazin-5(1H)-one, 3-methyl-  (C6H5N5O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidino54E124Triazin51HOne3Methyl;
+formula     C6H5N5O;
+reviewStatus interim;
+InChIKey    ABKQRFLLYWKELO-UHFFFAOYSA-N;
+MW          163.140;      // g/mol [origin=calculated method=formula-sum]
+Tc          1069.91;      // K   [origin=predictive method=Tb/0.65]
+Pc          24.203;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0842;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          695.44;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55422.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.5838805  2138.9601  -97.6583);
+    Trange        (200.0  715.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.816868;
+        B     3803.4912;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  695.4;
+    }
+}

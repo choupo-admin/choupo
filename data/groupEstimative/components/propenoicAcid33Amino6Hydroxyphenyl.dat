@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propenoic acid, 3-(3-amino-6-hydroxyphenyl)-  (C9H9NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        propenoicAcid33Amino6Hydroxyphenyl;
+formula     C9H9NO3;
+reviewStatus interim;
+InChIKey    MKFYOQCXVFXJLY-RJRFIUFISA-N;
+MW          179.175;      // g/mol [origin=calculated method=formula-sum]
+Tc          1053.67;      // K   [origin=predictive method=Tb/0.65]
+Pc          80.147;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4769;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          684.89;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      79095.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5728489  2368.226  -166.35);
+    Trange        (200.0  704.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2097.7481 -2.6473248 0.0011437017);
+    Trange        (200.0  684.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5188455  0.00095151  0);
+    Trange        (200.0  684.9);
+}

@@ -1,36 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: tert-butyl formate  (C5H10O2, CAS 762-75-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
-  WARNING: Joback fragmentation INCOMPLETE -- group atoms do not close the
-  formula C5H10O2 (delta C+1H+1O+2; Joback lacks these groups).  The `joback`
-  block AND every property estimate below are therefore UNRELIABLE for this
-  compound.  Identity and UNIFAC groups are still valid.
+  Component: tert-Butyl formate  (C5H10O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        tertButylFormate;
 formula     C5H10O2;
+reviewStatus interim;
 CAS         762-75-4;
 InChIKey    RUPAXCPQAAOIPB-UHFFFAOYSA-N;
-jobackIncomplete   true;   // group atoms do not close the formula
 MW          102.133;      // g/mol [origin=calculated method=formula-sum]
-Tc          456.67;      // K   [origin=predictive method=joback]
-Pc          35.986;      // bar [origin=predictive method=joback]
-omega       0.1203;      // -   [origin=predictive method=lee-kesler]
-Tb          287.19;      // K   [origin=predictive method=joback]
-HvapTb      23055.0;      // J/mol [origin=predictive method=joback]
+Tc          575.23;      // K   [origin=predictive method=Tb/0.65]
+Pc          46.026;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3033;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          373.90;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35900.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2957408  1372.0733  -54.0707);
+    Trange        (200.0  393.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1301.1223 -1.5513496 0.00071240734);
+    Trange        (200.0  373.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7828596  0.0016979  0);
+    Trange        (200.0  373.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.330326;
+        B     1230.4082;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  373.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4519342;
+        D     -0.00204729;
+        E     0;
+        Tmin  200.0;
+        Tmax  373.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.073041437;
+    B     0;
+    Tc    575.23;
+    n     1.50826;
+    Tmin  200.0;
+    Tmax  373.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-45.63 0.61276 -0.000573 2.169e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-2.8644442 0.55512384 -0.00033142245 7.5972636e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -458291.0;      // J/mol ideal gas [network, indicative only]
+    s_298     382.524;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 36913.0; }
 }
 groups
 {
@@ -38,9 +88,3 @@ groups
     joback ( { group CH3; count 3; } { group C; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tert-butyl methanoate" "t-butyl formate" "formic acid, 1,1-dimethylethyl ester" "formate, t-butyl-" "formic acid, tert-butyl ester" "tert-butyloxycarbonyl group" "formic acid tert-butylester" "1,1-dimethylethyl ester" "tet.-butyl formate" "formic acid tert-butyl ester" "formic acid,1,1-dimethylethyl ester" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -78830.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     495.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=38020.0
-}

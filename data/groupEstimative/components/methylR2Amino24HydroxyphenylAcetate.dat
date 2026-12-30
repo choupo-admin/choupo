@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl (R)-2-amino-2-(4-hydroxyphenyl)acetate  (C9H11NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methylR2Amino24HydroxyphenylAcetate;
+formula     C9H11NO3;
+reviewStatus interim;
+InChIKey    SZBDOFWNZVHVGR-MRVPVSSYSA-N;
+MW          181.191;      // g/mol [origin=calculated method=formula-sum]
+Tc          956.58;      // K   [origin=predictive method=Tb/0.65]
+Pc          78.507;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4768;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          621.78;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69967.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6925779  2323.7743  -125.974);
+    Trange        (490.0  641.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1728.6833 -1.6260888 0.00053575446);
+    Trange        (490.0  621.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3850962  0.00142941  0);
+    Trange        (490.0  621.8);
+}
+surfaceTension   // network, screening only
+{
+    A     0.061875917;
+    B     0;
+    Tc    956.58;
+    n     0.918907;
+    Tmin  490.0;
+    Tmax  621.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-10.563372 0.88917921 -0.00058074366 1.4405162e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -411442.5;      // J/mol ideal gas [network, indicative only]
+    s_298     514.492;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 101343.0; }
+}

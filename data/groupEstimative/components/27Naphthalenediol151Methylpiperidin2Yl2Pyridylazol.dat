@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,7-Naphthalenediol, 1-(5-(1-methylpiperidin-2-yl)-2-pyridylazol)-  (C21H22N4O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        27Naphthalenediol151Methylpiperidin2Yl2Pyridylazol;
+formula     C21H22N4O2;
+reviewStatus interim;
+InChIKey    PHPZXKMLZVNFDB-UHFFFAOYSA-N;
+MW          362.433;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1659.4396 -1.7137398 0.00066310827);
+    Trange        (200.0  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.12459873;
+    B     0;
+    Tc    1153.85;
+    n     3.39418;
+    Tmin  200.0;
+    Tmax  550.0;
+}

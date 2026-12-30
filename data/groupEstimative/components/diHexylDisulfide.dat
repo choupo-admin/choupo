@@ -1,0 +1,82 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: di-hexyl disulfide  (C12H26S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diHexylDisulfide;
+formula     C12H26S2;
+reviewStatus interim;
+InChIKey    GJPDBURPGLWRPW-UHFFFAOYSA-N;
+MW          234.460;      // g/mol [origin=calculated method=formula-sum]
+Tc          868.56;      // K   [origin=predictive method=Tb/0.65]
+Pc          57.820;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3782;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          564.57;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58040.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4796745  2104.4248  -94.1945);
+    Trange        (240.0  584.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1172.1166 -1.0273801 0.00034444283);
+    Trange        (240.0  564.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7486179  0.00121549  0);
+    Trange        (240.0  564.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.486526;
+        B     2098.428;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  240.0;
+        Tmax  564.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6226338;
+        D     -0.00114186;
+        E     0;
+        Tmin  240.0;
+        Tmax  564.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.054002362;
+    B     0;
+    Tc    868.56;
+    n     1.48301;
+    Tmin  240.0;
+    Tmax  564.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (-27.880147 1.4049405 -0.00082547882 1.855142e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    dHf_298   -240830.0;      // J/mol ideal gas [measured]
+    s_298     728.640;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 80546.0; }
+}

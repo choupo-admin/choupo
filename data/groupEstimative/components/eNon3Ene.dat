@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: (e)-non-3-ene  (C9H18, CAS 20063-92-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: (E)-3-nonene  (C9H18)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        eNon3Ene;
 formula     C9H18;
+reviewStatus interim;
 CAS         20063-92-7;
 InChIKey    YCBSHDKATAPNIA-FNORWQNLSA-N;
 MW          126.243;      // g/mol [origin=calculated method=formula-sum]
-Tc          580.90;      // K   [origin=predictive method=joback]
-Pc          24.267;      // bar [origin=predictive method=joback]
-omega       0.4161;      // -   [origin=predictive method=lee-kesler]
-Tb          409.68;      // K   [origin=predictive method=joback]
-HvapTb      35586.0;      // J/mol [origin=predictive method=joback]
+Tc          647.42;      // K   [origin=predictive method=Tb/0.65]
+Pc          37.378;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2279;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          420.83;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      38838.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9588126  1364.1461  -75.7421);
+    Trange        (200.0  440.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1090.7029 -1.4107511 0.00067902614);
+    Trange        (200.0  420.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0748927  0.00174983  0);
+    Trange        (200.0  420.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.976148;
+        B     1027.0389;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  420.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4038954;
+        D     -0.00222523;
+        E     0;
+        Tmin  200.0;
+        Tmax  420.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.073575464;
+    B     0;
+    Tc    647.42;
+    n     1.81033;
+    Tmin  200.0;
+    Tmax  420.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-19.475 0.87884 -0.0005496 1.433e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-42.863991 0.98430492 -0.00063688343 1.7040071e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -114519.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     499.107;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 45532.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 5; } { group dCH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-nonene, (e)-" "(e)-3-c9h18" "3-nonene" "non-3-ene" "(3e)-3-nonene" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -111870.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     499.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=105120.0
-}

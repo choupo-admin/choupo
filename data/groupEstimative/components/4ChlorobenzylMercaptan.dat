@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-chlorobenzyl mercaptan  (C7H7ClS, CAS 6258-66-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 4-Chlorobenzyl mercaptan cl4 1-Chloro-1,3-butadiene  (C7H7ClS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4ChlorobenzylMercaptan;
 formula     C7H7ClS;
+reviewStatus interim;
 CAS         6258-66-8;
 InChIKey    GKQXPTHQTXCXEV-UHFFFAOYSA-N;
 MW          158.643;      // g/mol [origin=calculated method=formula-sum]
-Tc          738.53;      // K   [origin=predictive method=joback]
-Pc          41.785;      // bar [origin=predictive method=joback]
-omega       0.3684;      // -   [origin=predictive method=lee-kesler]
-Tb          491.71;      // K   [origin=predictive method=joback]
-HvapTb      45236.0;      // J/mol [origin=predictive method=joback]
+Tc          784.95;      // K   [origin=predictive method=Tb/0.65]
+Pc          50.449;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3378;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          510.22;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49609.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4786865  2009.9397  -60.8635);
+    Trange        (300.0  530.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1597.9651 -1.3225959 0.00042343247);
+    Trange        (300.0  510.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9675349  0.00126261  0);
+    Trange        (300.0  510.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.36351;
+        B     1571.8865;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  510.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.838358;
+        D     -0.0007476;
+        E     0;
+        Tmin  300.0;
+        Tmax  510.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.062035063;
+    B     0;
+    Tc    784.95;
+    n     0.97454;
+    Tmin  300.0;
+    Tmax  510.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (4.701 0.5645 -0.00036396 8.73e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-18.319823 0.67866126 -0.00052224163 1.6419726e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   60973.5;      // J/mol ideal gas [network, indicative only]
+    s_298     397.496;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 61593.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH2; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group Cl; count 1; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(4-chlorophenyl)methanethiol" "4-chlorobenzenemethanethiol" "p-chlorobenzyl mercaptan" "4-chlorobenzylmercaptan" "4-chloro benzyl mercaptan" "4-chlor-benzylthiol" "p-chlorotoluene-alpha-thiol" "benzenemethanethiol, 4-chloro-" "benzenemethanethiol, 4-chloro- (9ci)" "l694" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   59990.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     412.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=128300.0
-}

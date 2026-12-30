@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-benzoylpyridine  (C12H9NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Benzoylpyridine;
+formula     C12H9NO;
+reviewStatus interim;
+InChIKey    GCSHUYKULREZSJ-UHFFFAOYSA-N;
+MW          183.210;      // g/mol [origin=calculated method=formula-sum]
+Tc          918.19;      // K   [origin=predictive method=Tb/0.65]
+Pc          54.036;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3557;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          596.82;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60216.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          316.50;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.417656  2204.3836  -97.1835);
+    Trange        (316.5  616.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1490.1419 -1.2208764 0.00037814032);
+    Trange        (316.5  596.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  5.086578  0.00199999  0);
+    Trange        (316.5  596.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.616677;
+        B     2406.6567;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  316.5;
+        Tmax  596.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.063037956;
+    B     0;
+    Tc    918.19;
+    n     1.06651;
+    Tmin  316.5;
+    Tmax  596.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-56.911291 1.0191458 -0.00080178289 2.5344457e-07);
+    Trange        (298.15  1000);
+}

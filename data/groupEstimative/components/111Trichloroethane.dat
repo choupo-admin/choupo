@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,1,1-trichloroethane  (C2H3Cl3, CAS 71-55-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,1,1-trichloroethane  (C2H3Cl3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        111Trichloroethane;
 formula     C2H3Cl3;
+reviewStatus interim;
 CAS         71-55-6;
 InChIKey    UOCLXMDMGBRAIB-UHFFFAOYSA-N;
 MW          133.396;      // g/mol [origin=calculated method=formula-sum]
-Tc          561.03;      // K   [origin=predictive method=joback]
-Pc          44.326;      // bar [origin=predictive method=joback]
-omega       0.1955;      // -   [origin=predictive method=lee-kesler]
-Tb          354.42;      // K   [origin=predictive method=joback]
-HvapTb      31905.0;      // J/mol [origin=predictive method=joback]
+Tc          545.00;      // K   [origin=measured]
+Pc          41.414;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1982;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          347.44;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      31208.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          241.47;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.0753655  1226.4775  -46.0707);
+    Trange        (241.5  367.4);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1865.7097 -2.070193 0.00089340069);
+    Trange        (241.5  347.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.6995453  0.00091533  0);
+    Trange        (241.5  347.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -10.35038;
+        B     955.76038;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  241.5;
+        Tmax  347.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.750733;
+        D     -0.0019666;
+        E     0;
+        Tmin  241.5;
+        Tmax  347.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.069506471;
+    B     0;
+    Tc    545.00;
+    n     1.26943;
+    Tmin  241.5;
+    Tmax  347.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (15.27 0.34002 -0.000318 1.115e-07);
-    Trange        (200 1000);
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (34.413241 0.25288171 -0.00020478996 7.1105789e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    dHf_298   -145000.0;      // J/mol ideal gas [measured]
+    s_298     323.100;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 32500.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group C; count 1; } { group Cl; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,1-tris(chloranyl)ethane" "methylchloroform" "trichloroethane" "ethane, 1,1,1-trichloro-" "inhibisol" "chlorothene nu" "chlorothene vg" "aerothene tt" "chlorotene" "chlorothene" "alpha-trichloroethane" "methyltrichloromethane" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -140580.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     295.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-66990.0
-}

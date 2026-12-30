@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyclopropane, trans-1-amino-2-(4-bromo)phenyl-  (C9H10BrN)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cyclopropaneTrans1Amino24BromoPhenyl;
+formula     C9H10BrN;
+reviewStatus interim;
+InChIKey    XRLLHILOPOQXRW-UHFFFAOYSA-N;
+MW          212.090;      // g/mol [origin=calculated method=formula-sum]
+Tc          834.98;      // K   [origin=predictive method=Tb/0.65]
+Pc          50.506;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3361;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          542.74;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53178.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4267836  2072.7569  -73.9026);
+    Trange        (200.0  562.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1809.6069 -1.4168722 0.00044050996);
+    Trange        (200.0  542.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.076701;
+        B     2486.0061;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  542.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.066864935;
+    B     0;
+    Tc    834.98;
+    n     1.00998;
+    Tmin  200.0;
+    Tmax  542.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-38.934037 0.8969835 -0.00067406152 2.0589837e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   202528.0;      // J/mol ideal gas [network, indicative only]
+    s_298     429.048;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 70673.0; }
+}

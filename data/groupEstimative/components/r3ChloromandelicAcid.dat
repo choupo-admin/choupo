@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (R)-3-chloromandelic acid  (C8H7ClO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        r3ChloromandelicAcid;
+formula     C8H7ClO3;
+reviewStatus interim;
+InChIKey    SAMVPMGKGGLIPF-SSDOTTSWSA-N;
+MW          186.591;      // g/mol [origin=calculated method=formula-sum]
+Tc          925.18;      // K   [origin=predictive method=Tb/0.65]
+Pc          85.314;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5055;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          601.37;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68877.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          377.60;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7910437  2301.8502  -120.345);
+    Trange        (377.6  621.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1792.2242 -1.5587768 0.00049840888);
+    Trange        (377.6  601.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.182685  0.00160709  0);
+    Trange        (377.6  601.4);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7268616;
+        D     -0.00043652;
+        E     0;
+        Tmin  377.6;
+        Tmax  601.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.06076984;
+    B     0;
+    Tc    925.18;
+    n     0.920212;
+    Tmin  377.6;
+    Tmax  601.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (1.430998 0.71211763 -0.00051533886 1.4723918e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -522624.5;      // J/mol ideal gas [network, indicative only]
+    s_298     480.897;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 102313.0; }
+}

@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Anthracenesulfonic acid, 9,10-dihydro-1,4-dihydroxy-9,10-dioxo-  (C14H8O7S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2AnthracenesulfonicAcid910Dihydro14Dihydroxy910Dioxo;
+formula     C14H8O7S;
+reviewStatus interim;
+InChIKey    CCQSBGJULPBARL-UHFFFAOYSA-N;
+MW          320.271;      // g/mol [origin=calculated method=formula-sum]

@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trans-2-Butenenitrile  (C4H5N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        trans2Butenenitrile;
+formula     C4H5N;
+reviewStatus interim;
+InChIKey    NKKMVIVFRUYPLQ-NSCUHMNNSA-N;
+MW          67.091;      // g/mol [origin=calculated method=formula-sum]
+Tc          610.68;      // K   [origin=predictive method=Tb/0.65]
+Pc          47.989;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3204;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          396.94;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      38146.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4130642  1536.0205  -48.4252);
+    Trange        (230.0  416.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1225.0981 -1.4286705 0.00063311124);
+    Trange        (230.0  396.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.4988252  0.00141272  0);
+    Trange        (230.0  396.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.047374;
+        B     1034.7019;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  396.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.2021666;
+        D     -0.00213347;
+        E     0;
+        Tmin  230.0;
+        Tmax  396.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.073280924;
+    B     0;
+    Tc    610.68;
+    n     1.35017;
+    Tmin  230.0;
+    Tmax  396.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-24.562869 0.46290781 -0.00034757039 1.0634892e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   137405.0;      // J/mol ideal gas [measured]
+    s_298     313.132;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 39450.0; }
+}

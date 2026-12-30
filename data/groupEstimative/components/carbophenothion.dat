@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Carbophenothion  (C11H16ClO2PS3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        carbophenothion;
+formula     C11H16ClO2PS3;
+reviewStatus interim;
+InChIKey    VEDTXTNSFWUXGQ-UHFFFAOYSA-N;
+MW          342.851;      // g/mol [origin=calculated method=formula-sum]
+Tc          992.89;      // K   [origin=predictive method=Tb/0.65]
+Pc          25.987;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1074;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          645.38;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52832.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.637062  1990.3093  -97.2899);
+    Trange        (200.0  665.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1733.3919 -1.6761706 0.00059954807);
+    Trange        (200.0  645.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8500981  0.00116918  0);
+    Trange        (200.0  645.4);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (39.312073 0.95149764 -0.0005234983 9.0532972e-08);
+    Trange        (298.15  1000);
+}

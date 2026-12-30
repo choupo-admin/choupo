@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: butamben  (C11H15NO2, CAS 94-25-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: aniline, 4-butoxycarbonyl-  (C11H15NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        butamben;
 formula     C11H15NO2;
+reviewStatus interim;
 CAS         94-25-7;
 InChIKey    IUWVALYLNVXWKX-UHFFFAOYSA-N;
 MW          193.246;      // g/mol [origin=calculated method=formula-sum]
-Tc          829.78;      // K   [origin=predictive method=joback]
-Pc          27.818;      // bar [origin=predictive method=joback]
-omega       0.7746;      // -   [origin=predictive method=lee-kesler]
-Tb          613.69;      // K   [origin=predictive method=joback]
-HvapTb      61066.0;      // J/mol [origin=predictive method=joback]
+Tc          918.67;      // K   [origin=predictive method=Tb/0.65]
+Pc          63.569;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4103;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          597.13;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62872.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          330.60;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5794307  2271.2666  -100.542);
+    Trange        (330.6  617.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1435.5245 -1.2759378 0.00041977789);
+    Trange        (330.6  597.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4011535  0.00155316  0);
+    Trange        (330.6  597.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.041943;
+        B     3012.9727;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.6;
+        Tmax  597.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6848108;
+        D     -0.00049161;
+        E     0;
+        Tmin  330.6;
+        Tmax  597.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.060590185;
+    B     0;
+    Tc    918.67;
+    n     1.17481;
+    Tmin  330.6;
+    Tmax  597.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (5.183 0.91752 -0.00048756 7.42e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-32.443138 1.1078122 -0.00073623763 1.9275215e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -328800.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     574.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-99400.0
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 3; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group COO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "butyl 4-azanylbenzoate" "butyl 4-aminobenzoate" "butylcaine" "butesin" "butyl aminobenzoate" "butesine" "butoform" "planoform" "scuroform" "scuroforme" "butyl keloform" "n-butyl-p-aminobenzoate" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -328800.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     574.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-99400.0
-}

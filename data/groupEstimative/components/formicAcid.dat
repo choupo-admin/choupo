@@ -1,36 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: formic acid  (CH2O2, CAS 64-18-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
-  WARNING: Joback fragmentation INCOMPLETE -- group atoms do not close the
-  formula CH2O2 (delta H+1; Joback lacks these groups).  The `joback`
-  block AND every property estimate below are therefore UNRELIABLE for this
-  compound.  Identity and UNIFAC groups are still valid.
+  Component: formic acid  (CH2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        formicAcid;
 formula     CH2O2;
+reviewStatus interim;
 CAS         64-18-6;
 InChIKey    BDAGIHXWWSANSR-UHFFFAOYSA-N;
-jobackIncomplete   true;   // group atoms do not close the formula
 MW          46.025;      // g/mol [origin=calculated method=formula-sum]
-Tc          561.54;      // K   [origin=predictive method=joback]
-Pc          67.964;      // bar [origin=predictive method=joback]
-omega       0.4607;      // -   [origin=predictive method=lee-kesler]
-Tb          367.29;      // K   [origin=predictive method=joback]
-HvapTb      34837.0;      // J/mol [origin=predictive method=joback]
+Tc          584.00;      // K   [origin=measured]
+Pc          69.382;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3806;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          373.99;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      38809.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          281.45;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.6293806  1474.9914  -54.9758);
+    Trange        (281.4  394.0);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1683.1047 -1.7850201 0.0007273301);
+    Trange        (281.4  374.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.2220826  0.00125219  0);
+    Trange        (281.4  374.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -11.881512;
+        B     1615.9917;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  281.4;
+        Tmax  374.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.3537196;
+        D     8.858e-05;
+        E     0;
+        Tmin  281.4;
+        Tmax  374.0;
+    }
+}
+surfaceTension   // measured-fit
+{
+    A     0.043469538;
+    B     0;
+    Tc    584.00;
+    n     0.182319;
+    Tmin  281.4;
+    Tmax  374.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-13.83 0.2527 -0.0003106 1.373e-07);
-    Trange        (200 1000);
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (16.60822 0.11380475 -6.3072599e-05 1.1229887e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    dHf_298   -378635.0;      // J/mol ideal gas [measured]
+    s_298     248.740;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 19891.0; }
 }
 groups
 {
@@ -38,9 +88,3 @@ groups
     joback ( { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methanoic acid" "formylic acid" "aminic acid" "hydrogen carboxylic acid" "bilorin" "formisoton" "formira" "myrmicyl" "collo-bueglatt" "collo-didax" "add-f" "acide formique" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -358430.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     259.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-333990.0
-}

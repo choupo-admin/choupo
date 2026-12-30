@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 5-acetamido-2,4-diamino-6-hydroxy-  (C6H9N5O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine5Acetamido24Diamino6Hydroxy;
+formula     C6H9N5O2;
+reviewStatus interim;
+InChIKey    UEHJBHRJWPYURG-UHFFFAOYSA-N;
+MW          183.171;      // g/mol [origin=calculated method=formula-sum]

@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-isopropyl-5-methylcyclohexa-2,5-diene-1,4-dione  (C10H12O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Isopropyl5Methylcyclohexa25Diene14Dione;
+formula     C10H12O2;
+reviewStatus interim;
+InChIKey    KEQHJBNSCLWCAE-UHFFFAOYSA-N;
+MW          164.204;      // g/mol [origin=calculated method=formula-sum]
+Tc          800.00;      // K   [origin=predictive method=Tb/0.65]
+Pc          49.329;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3271;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          520.00;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50812.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          317.67;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3767763  1946.5255  -74.6804);
+    Trange        (317.7  540.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1280.932 -0.80782959 0.00020602949);
+    Trange        (317.7  520.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1905065  0.00152099  0);
+    Trange        (317.7  520.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.357324;
+        B     1702.3434;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  317.7;
+        Tmax  520.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.052202914;
+    B     0;
+    Tc    800.00;
+    n     0.748876;
+    Tmin  317.7;
+    Tmax  520.0;
+}

@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3-bis(bromomethyl)quinoxaline  (C10H8Br2N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        23BisBromomethylQuinoxaline;
+formula     C10H8Br2N2;
+reviewStatus interim;
+InChIKey    LHKFFORGJVELPC-UHFFFAOYSA-N;
+MW          315.996;      // g/mol [origin=calculated method=formula-sum]
+Tc          1011.42;      // K   [origin=predictive method=Tb/0.65]
+Pc          46.459;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3034;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          657.42;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63981.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          423.60;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2324824  2310.478  -110.792);
+    Trange        (423.6  677.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2131.4923 -1.883214 0.00059551376);
+    Trange        (423.6  657.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4445615  0.00142829  0);
+    Trange        (423.6  657.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.254278;
+        B     3169.752;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  423.6;
+        Tmax  657.4;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-32.762536 0.99317344 -0.00078277862 2.4339157e-07);
+    Trange        (298.15  1000);
+}

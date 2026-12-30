@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Phosphatidylserine  (C13H24NO10P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phosphatidylserine;
+formula     C13H24NO10P;
+reviewStatus interim;
+InChIKey    UNJJBGNPUUVVFQ-ZJUUUORDSA-N;
+MW          385.306;      // g/mol [origin=calculated method=formula-sum]
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (86.585523 1.2002876 -0.000483078 -3.2354493e-09);
+    Trange        (298.15  1000);
+}

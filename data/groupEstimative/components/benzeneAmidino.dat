@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzene, amidino-  (C7H8N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzeneAmidino;
+formula     C7H8N2;
+reviewStatus interim;
+InChIKey    PXXJHWLDUBFPOL-UHFFFAOYSA-N;
+MW          120.155;      // g/mol [origin=calculated method=formula-sum]
+Tc          864.73;      // K   [origin=predictive method=Tb/0.65]
+Pc          74.115;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4620;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          562.07;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61487.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.73589  2200.9417  -96.7764);
+    Trange        (360.0  582.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1650.6958 -1.6570832 0.00059984049);
+    Trange        (360.0  562.1);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-34.15885 0.70437268 -0.00050806569 1.4529484e-07);
+    Trange        (298.15  1000);
+}

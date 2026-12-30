@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,1-dimethoxyethane  (C4H10O2, CAS 534-15-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-methyl-2,4-dioxapentane  (C4H10O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        11Dimethoxyethane;
 formula     C4H10O2;
+reviewStatus interim;
 CAS         534-15-6;
 InChIKey    SPEUIVXLLWOEMJ-UHFFFAOYSA-N;
 MW          90.122;      // g/mol [origin=calculated method=formula-sum]
-Tc          504.88;      // K   [origin=predictive method=joback]
-Pc          37.730;      // bar [origin=predictive method=joback]
-omega       0.3243;      // -   [origin=predictive method=lee-kesler]
-Tb          335.52;      // K   [origin=predictive method=joback]
-HvapTb      28930.0;      // J/mol [origin=predictive method=joback]
+Tc          511.60;      // K   [origin=measured]
+Pc          36.001;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2798;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          337.91;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      31362.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1106858  1174.5314  -51.7874);
+    Trange        (200.0  357.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1328.7998 -1.9323686 0.0010525708);
+    Trange        (200.0  337.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8092866  0.00133687  0);
+    Trange        (200.0  337.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.211931;
+        B     986.76093;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  337.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.2209062;
+        D     -0.00272849;
+        E     0;
+        Tmin  200.0;
+        Tmax  337.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.096034472;
+    B     0;
+    Tc    511.60;
+    n     1.68451;
+    Tmin  200.0;
+    Tmax  337.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (48.57 0.26336 2.5e-05 -7.37e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (3.4253439 0.47298322 -0.00025826812 5.0296796e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -395610.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     324.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-229640.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH3; count 3; } { group CH; count 1; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dimethyl acetal" "ethane, 1,1-dimethoxy-" "dimethylacetal" "acetaldehyde dimethyl acetal" "acetaldehyde, dimethyl acetal" "methyl formyl" "ethylidene dimethyl ether" "dimethoxy ethane" "dimethyl aldehyde" "acetaldehyde methyl acetal" "3-methyl-2,4-dioxapentane" "dimethoxyethan" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -395610.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     324.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-229640.0
-}

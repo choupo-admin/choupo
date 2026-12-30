@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-Benzenedicarboxylic acid 4-methoxy-  (C9H8O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        12BenzenedicarboxylicAcid4Methoxy;
+formula     C9H8O5;
+reviewStatus interim;
+InChIKey    JKZSIEDAEHZAHQ-UHFFFAOYSA-N;
+MW          196.158;      // g/mol [origin=calculated method=formula-sum]
+Tc          999.46;      // K   [origin=predictive method=Tb/0.65]
+Pc          101.720;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5588;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          649.65;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      78817.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8478082  2403.5159  -153.266);
+    Trange        (200.0  669.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1910.0464 -2.0083021 0.00076506186);
+    Trange        (200.0  649.6);
+}
+surfaceTension   // network, screening only
+{
+    A     0.081982474;
+    B     0;
+    Tc    999.46;
+    n     1.45401;
+    Tmin  200.0;
+    Tmax  649.6;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -798141.5;      // J/mol ideal gas [network, indicative only]
+    s_298     498.675;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 120720.0; }
+}

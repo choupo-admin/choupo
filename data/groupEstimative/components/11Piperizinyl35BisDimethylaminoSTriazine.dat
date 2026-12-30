@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(1-Piperizinyl)-3,5-bis(dimethylamino)-s-triazine  (C11H21N7)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        11Piperizinyl35BisDimethylaminoSTriazine;
+formula     C11H21N7;
+reviewStatus interim;
+InChIKey    ITMCMQWEYOKJJJ-UHFFFAOYSA-N;
+MW          251.338;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1507.7734 -1.5408502 0.00059134376);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7767248  0.00128753  0);
+    Trange        (200.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.39633;
+        B     4368.8345;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.090381972;
+    B     0;
+    Tc    1153.85;
+    n     2.73506;
+    Tmin  200.0;
+    Tmax  550.0;
+}

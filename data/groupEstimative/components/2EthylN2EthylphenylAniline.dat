@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Ethyl-N-(2-ethylphenyl)-aniline  (C16H19N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2EthylN2EthylphenylAniline;
+formula     C16H19N;
+reviewStatus interim;
+InChIKey    RZFNPHWOOGJMQE-UHFFFAOYSA-N;
+MW          225.335;      // g/mol [origin=calculated method=formula-sum]
+Tc          885.59;      // K   [origin=predictive method=Tb/0.65]
+Pc          50.357;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3310;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          575.64;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57175.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3245437  2069.5124  -96.4512);
+    Trange        (310.0  595.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1283.3966 -0.98715913 0.00029271344);
+    Trange        (310.0  575.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6161899  0.0012293  0);
+    Trange        (310.0  575.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.815018;
+        B     2847.4363;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  575.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9328388;
+        D     -0.00011771;
+        E     0;
+        Tmin  310.0;
+        Tmax  575.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.049938966;
+    B     0;
+    Tc    885.59;
+    n     0.907175;
+    Tmin  310.0;
+    Tmax  575.6;
+}

@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-ethylbutanoic acid  (C6H12O2, CAS 88-09-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-ethylbutanoic acid  (C6H12O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2EthylbutanoicAcid;
 formula     C6H12O2;
+reviewStatus interim;
 CAS         88-09-5;
 InChIKey    OXQGTIUCKGYOAA-UHFFFAOYSA-N;
-MW          116.16;      // g/mol [origin=calculated method=formula-sum]
-Tc          675.22;      // K   [origin=predictive method=joback]
-Pc          34.725;      // bar [origin=predictive method=joback]
-omega       0.6476;      // -   [origin=predictive method=lee-kesler]
-Tb          481.95;      // K   [origin=predictive method=joback]
-HvapTb      45726.0;      // J/mol [origin=predictive method=joback]
+MW          116.160;      // g/mol [origin=calculated method=formula-sum]
+Tc          709.94;      // K   [origin=predictive method=Tb/0.65]
+Pc          88.024;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5229;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          461.46;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52130.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.980063  1935.0631  -72.4498);
+    Trange        (260.0  481.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1270.4016 -1.1946561 0.00043349333);
+    Trange        (260.0  461.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8083241  0.00223201  0);
+    Trange        (260.0  461.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.781199;
+        B     2076.9995;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  461.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.536399;
+        D     -0.0014979;
+        E     0;
+        Tmin  260.0;
+        Tmax  461.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.052028982;
+    B     0;
+    Tc    709.94;
+    n     1.18173;
+    Tmin  260.0;
+    Tmax  461.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (0.352 0.63054 -0.0003784 8.77e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-7.0367553 0.65093712 -0.00038966729 9.0014731e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -515782.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     445.320;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 66310.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-ethylbutyric acid" "diethylacetic acid" "butanoic acid, 2-ethyl-" "acetic acid, diethyl-" "3-pentanecarboxylic acid" "butyric acid, 2-ethyl-" "a-ethylbutyric acid" "2-ethyl-butyric acid" "2-ethyl butanoic acid" "alpha-ethylbutyric acid" "alpha-ethylbuytyric acid" "3-pentane-carboxylic acid" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -522720.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     433.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-346710.0
-}

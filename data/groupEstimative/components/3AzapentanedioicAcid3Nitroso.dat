@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Azapentanedioic acid, 3-nitroso-  (C4H6N2O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3AzapentanedioicAcid3Nitroso;
+formula     C4H6N2O5;
+reviewStatus interim;
+InChIKey    XLYVHYXTFHZCNY-UHFFFAOYSA-N;
+MW          162.101;      // g/mol [origin=calculated method=formula-sum]
+Tc          878.06;      // K   [origin=predictive method=Tb/0.65]
+Pc          23.341;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0705;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          570.74;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45239.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.5090494  1691.8972  -87.8015);
+    Trange        (200.0  590.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2053.3553 -2.3748468 0.00099640959);
+    Trange        (200.0  570.7);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (53.950931 0.36849503 -0.00012382283 -2.6852614e-08);
+    Trange        (298.15  1000);
+}

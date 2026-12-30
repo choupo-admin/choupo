@@ -1,36 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: decyl formate  (C11H22O2, CAS 5451-52-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
-  WARNING: Joback fragmentation INCOMPLETE -- group atoms do not close the
-  formula C11H22O2 (delta C+1H+1O+2; Joback lacks these groups).  The `joback`
-  block AND every property estimate below are therefore UNRELIABLE for this
-  compound.  Identity and UNIFAC groups are still valid.
+  Component: Decyl formate  (C11H22O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        decylFormate;
 formula     C11H22O2;
+reviewStatus interim;
 CAS         5451-52-5;
 InChIKey    BCLJZFLDSCTULJ-UHFFFAOYSA-N;
-jobackIncomplete   true;   // group atoms do not close the formula
 MW          186.295;      // g/mol [origin=calculated method=formula-sum]
-Tc          587.64;      // K   [origin=predictive method=joback]
-Pc          19.544;      // bar [origin=predictive method=joback]
-omega       0.4827;      // -   [origin=predictive method=lee-kesler]
-Tb          427.70;      // K   [origin=predictive method=joback]
-HvapTb      37707.0;      // J/mol [origin=predictive method=joback]
+Tc          782.51;      // K   [origin=predictive method=Tb/0.65]
+Pc          59.799;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3892;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          508.63;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52812.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5053483  1898.758  -86.6487);
+    Trange        (200.0  528.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1157.3192 -1.0552631 0.00037451878);
+    Trange        (200.0  508.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5186406  0.00133913  0);
+    Trange        (200.0  508.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.705191;
+        B     1653.3903;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  508.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4968164;
+        D     -0.00152638;
+        E     0;
+        Tmin  200.0;
+        Tmax  508.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.058113197;
+    B     0;
+    Tc    782.51;
+    n     1.48623;
+    Tmin  200.0;
+    Tmax  508.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-26.611 1.05692 -0.0007276 2.164e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-28.308832 1.2056186 -0.0007260413 1.7057881e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -546191.0;      // J/mol ideal gas [network, indicative only]
+    s_298     652.314;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 68410.0; }
 }
 groups
 {
@@ -38,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 9; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "decyl methanoate" "formic acid, decyl ester" "n-decyl methanoate" "n-decyl formate" "formic acid, decylester" "formic acid decyl ester" "we(10:0/1:0)" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -193920.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     767.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=85700.0
-}

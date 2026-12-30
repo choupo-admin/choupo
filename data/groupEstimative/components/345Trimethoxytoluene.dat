@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3,4,5-trimethoxytoluene  (C10H14O3, CAS 6443-69-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3,4,5-trimethoxytoluene  (C10H14O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        345Trimethoxytoluene;
 formula     C10H14O3;
+reviewStatus interim;
 CAS         6443-69-2;
 InChIKey    KCIZTNZGSBSSRM-UHFFFAOYSA-N;
 MW          182.219;      // g/mol [origin=calculated method=formula-sum]
-Tc          740.52;      // K   [origin=predictive method=joback]
-Pc          26.488;      // bar [origin=predictive method=joback]
-omega       0.6180;      // -   [origin=predictive method=lee-kesler]
-Tb          537.28;      // K   [origin=predictive method=joback]
-HvapTb      49346.0;      // J/mol [origin=predictive method=joback]
+Tc          821.01;      // K   [origin=predictive method=Tb/0.65]
+Pc          63.405;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4134;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          533.65;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55412.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.673065  2143.4099  -74.4193);
+    Trange        (200.0  553.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1401.8507 -1.127438 0.0003590951);
+    Trange        (200.0  533.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3779668  0.00135921  0);
+    Trange        (200.0  533.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.165019;
+        B     2455.2422;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  533.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6580564;
+        D     -0.00072288;
+        E     0;
+        Tmin  200.0;
+        Tmax  533.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.062084167;
+    B     0;
+    Tc    821.01;
+    n     1.12828;
+    Tmin  200.0;
+    Tmax  533.7;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +75,15 @@ idealGasHeatCapacity
     coefficients  (79.29 0.50688 -1.728e-05 -1.058e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group ACH; count 2; } { group AC; count 3; } { group ACCH3; count 1; } { group CH3O; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 4; } { group dCH_ring; count 2; } { group dC_ring; count 4; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "1,2,3-trimethoxy-5-methyl-benzene" "1,2,3-trimethoxy-5-methylbenzene" "5-methylpyrogallol trimethyl ether" "benzene, 1,2,3-trimethoxy-5-methyl-" "1,2,3-trimethoxy-5-methylbenzol" "toluene, 3,4,5-trimethoxy-" "1,2,3-trimethoxy-5-methylbenzene;trimethoxytoluene;" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -444270.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     454.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-198160.0
 }
+groups
+{
+    unifac ( { group ACH; count 2; } { group AC; count 3; } { group ACCH3; count 1; } { group CH3O; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 4; } { group dCH_ring; count 2; } { group dC_ring; count 4; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2,3-trimethoxy-5-methyl-benzene" "1,2,3-trimethoxy-5-methylbenzene" "5-methylpyrogallol trimethyl ether" "benzene, 1,2,3-trimethoxy-5-methyl-" "1,2,3-trimethoxy-5-methylbenzol" "toluene, 3,4,5-trimethoxy-" "1,2,3-trimethoxy-5-methylbenzene;trimethoxytoluene;" );

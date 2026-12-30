@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-iodo-m-xylene  (C8H9I, CAS 4214-28-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-iodo-2,4-dimethylbenzene  (C8H9I)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4IodoMXylene;
 formula     C8H9I;
+reviewStatus interim;
 CAS         4214-28-2;
 InChIKey    BUNKQJAMHYKQIM-UHFFFAOYSA-N;
-MW          232.06;      // g/mol [origin=calculated method=formula-sum]
-Tc          762.07;      // K   [origin=predictive method=joback]
-Pc          34.319;      // bar [origin=predictive method=joback]
-omega       0.3382;      // -   [origin=predictive method=lee-kesler]
-Tb          512.42;      // K   [origin=predictive method=joback]
-HvapTb      46375.0;      // J/mol [origin=predictive method=joback]
+MW          232.064;      // g/mol [origin=calculated method=formula-sum]
+Tc          772.05;      // K   [origin=predictive method=Tb/0.65]
+Pc          44.448;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2944;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          501.83;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47231.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3309877  1909.6817  -60.3157);
+    Trange        (330.0  521.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2047.3954 -1.6019555 0.00048782856);
+    Trange        (330.0  501.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9974653  0.00121433  0);
+    Trange        (330.0  501.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.051078;
+        B     1448.896;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  501.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -2.0855742;
+        D     -0.00087954;
+        E     0;
+        Tmin  330.0;
+        Tmax  501.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.06004505;
+    B     0;
+    Tc    772.05;
+    n     1.03805;
+    Tmin  330.0;
+    Tmax  501.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (2.0 0.60494 -0.00038992 9.96e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-39.415315 0.82277818 -0.00064553149 2.1002847e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   105385.0;      // J/mol ideal gas [network, indicative only]
+    s_298     398.700;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 57700.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-iodanyl-2,4-dimethyl-benzene" "1-iodo-2,4-dimethylbenzene" "m-xylene, 4-iodo-" "1,3-dimethyl-4-iodobenzene" "2,4-dimethyliodobenzene" "benzene, 1-iodo-2,4-dimethyl-" "2,4-dimethyl-1-iodobenzene" "2-iodo-1,5-dimethylbenzene" "agn-pc-00accx" "4-iodo-meta-xylene" "m-xylene, 4-iodo- (8ci)" "1-iodanyl-2,4-dimethylbenzene" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   82010.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     404.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=167750.0
-}

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 2-piperidino-  (C10H13N5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        purine2Piperidino;
+formula     C10H13N5;
+reviewStatus interim;
+InChIKey    MZMXZDWSVQWARY-UHFFFAOYSA-N;
+MW          203.249;      // g/mol [origin=calculated method=formula-sum]
+Tc          1136.91;      // K   [origin=predictive method=Tb/0.65]
+Pc          20.722;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0306;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          738.99;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56169.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.3935896  2136.4048  -108.389);
+    Trange        (200.0  759.0);
+}

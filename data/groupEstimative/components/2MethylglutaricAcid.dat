@@ -1,31 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-methylglutaric acid  (C6H10O4, CAS 18069-17-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: pentanedioic acid, 2-methyl-  (C6H10O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2MethylglutaricAcid;
 formula     C6H10O4;
+reviewStatus interim;
 CAS         18069-17-5;
 InChIKey    AQYCMVICBNBXNA-UHFFFAOYSA-N;
 MW          146.142;      // g/mol [origin=calculated method=formula-sum]
-Tc          835.20;      // K   [origin=predictive method=joback]
-Pc          38.675;      // bar [origin=predictive method=joback]
-omega       1.0913;      // -   [origin=predictive method=lee-kesler]
-Tb          627.46;      // K   [origin=predictive method=joback]
-HvapTb      62890.0;      // J/mol [origin=predictive method=joback]
+Tc          891.86;      // K   [origin=predictive method=Tb/0.65]
+Pc          150.000;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.6894;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          579.71;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      76382.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          349.00;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.2619427  2327.154  -136.967);
+    Trange        (349.0  599.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1556.6774 -1.3049727 0.00041020867);
+    Trange        (349.0  579.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0392117  0.00170834  0);
+    Trange        (349.0  579.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.372035;
+        B     3418.147;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  349.0;
+        Tmax  579.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.050395458;
+    B     0;
+    Tc    891.86;
+    n     0.773461;
+    Tmin  349.0;
+    Tmax  579.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (4.952 0.68132 -0.000451 1.157e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (17.684788 0.59697033 -0.00033109438 6.0769895e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -872990.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     486.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-690620.0
 }
 groups
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-methylpentanedioic acid" "pentanedioic acid, 2-methyl-" "alpha-methylglutaric acid" ".alpha.-methylglutaric acid" "glutaric acid, 2-methyl-" "2-methylpentanedioate" "a-methylglutarate" "2-methylglutarate" "alpha-methylglutarate" "a-methylglutaric acid" "a-methylglutaric acid" "2-methyl glutaric acid" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -872990.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     486.45;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-690620.0
-}

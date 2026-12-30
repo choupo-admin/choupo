@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: proline-leucine  (C11H20N2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        prolineLeucine;
+formula     C11H20N2O3;
+reviewStatus interim;
+InChIKey    ZKQOUHVVXABNDG-IUCAKERBSA-N;
+MW          228.292;      // g/mol [origin=calculated method=formula-sum]
+Tc          1016.34;      // K   [origin=predictive method=Tb/0.65]
+Pc          39.075;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2397;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          660.62;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62476.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9350792  2064.8219  -135.136);
+    Trange        (470.0  680.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1657.2963 -1.6341756 0.00055518193);
+    Trange        (470.0  660.6);
+}

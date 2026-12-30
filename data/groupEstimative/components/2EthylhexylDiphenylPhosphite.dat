@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Ethylhexyl diphenyl phosphite  (C20H27O3P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2EthylhexylDiphenylPhosphite;
+formula     C20H27O3P;
+reviewStatus interim;
+InChIKey    XKZGIJICHCVXFV-UHFFFAOYSA-N;
+MW          346.407;      // g/mol [origin=calculated method=formula-sum]
+Tc          1021.50;      // K   [origin=predictive method=Tb/0.65]
+Pc          54.016;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3526;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          663.98;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67658.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3500759  2354.4219  -122.028);
+    Trange        (200.0  684.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1376.1829 -1.2092207 0.00039951533);
+    Trange        (200.0  664.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.0312565  0.00106313  0);
+    Trange        (200.0  664.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.944308;
+        D     -0.00026105;
+        E     0;
+        Tmin  200.0;
+        Tmax  664.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.060672812;
+    B     0;
+    Tc    1021.50;
+    n     1.75834;
+    Tmin  200.0;
+    Tmax  664.0;
+}

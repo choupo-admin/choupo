@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Amino-1-pheny]-2-pyrazolin-S-one  (C9H9N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Amino1Pheny2PyrazolinSOne;
+formula     C9H9N3O;
+reviewStatus interim;
+InChIKey    LPOVZHYARSAVIZ-UHFFFAOYSA-N;
+MW          175.191;      // g/mol [origin=calculated method=formula-sum]
+Tc          1031.55;      // K   [origin=predictive method=Tb/0.65]
+Pc          44.286;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2847;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          670.50;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65006.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1238423  2245.4074  -125.255);
+    Trange        (490.0  690.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1844333  0.00159961  0);
+    Trange        (490.0  670.5);
+}

@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Tris(p-tolyl) phosphite  (C21H21O3P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        trisPTolylPhosphite;
+formula     C21H21O3P;
+reviewStatus interim;
+InChIKey    FEVFLQDDNUQKRY-UHFFFAOYSA-N;
+MW          352.370;      // g/mol [origin=calculated method=formula-sum]
+Tc          1128.30;      // K   [origin=predictive method=Tb/0.65]
+Pc          43.290;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2769;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          733.40;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70688.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0979979  2439.5589  -137.259);
+    Trange        (200.0  753.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1509.5805 -1.3933657 0.00046966382);
+    Trange        (200.0  733.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.9815163  0.00111146  0);
+    Trange        (200.0  733.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.469024;
+        B     3266.7505;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  733.4;
+    }
+}

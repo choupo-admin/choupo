@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: eicosapentaenoic acid, ethyl ester  (C22H34O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        eicosapentaenoicAcidEthylEster;
+formula     C22H34O2;
+reviewStatus interim;
+InChIKey    DTEMJWLYSQBXEL-UHFFFAOYSA-N;
+MW          330.512;      // g/mol [origin=calculated method=formula-sum]
+Tc          992.98;      // K   [origin=predictive method=Tb/0.65]
+Pc          43.815;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2776;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          645.43;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63173.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0375341  2052.199  -136.433);
+    Trange        (340.0  665.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1206.47 -1.0313157 0.00032468745);
+    Trange        (340.0  645.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.1446911  0.00107413  0);
+    Trange        (340.0  645.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.848688;
+        B     2528.6956;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  645.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5630844;
+        D     -0.00099373;
+        E     0;
+        Tmin  340.0;
+        Tmax  645.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.05104284;
+    B     0;
+    Tc    992.98;
+    n     1.47867;
+    Tmin  340.0;
+    Tmax  645.4;
+}

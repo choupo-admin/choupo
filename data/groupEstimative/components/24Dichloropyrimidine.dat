@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4-dichloropyrimidine  (C4H2Cl2N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        24Dichloropyrimidine;
+formula     C4H2Cl2N2;
+reviewStatus interim;
+InChIKey    BTTNYQZNBZNDOR-UHFFFAOYSA-N;
+MW          148.974;      // g/mol [origin=calculated method=formula-sum]
+Tc          784.34;      // K   [origin=predictive method=Tb/0.65]
+Pc          37.130;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2333;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          509.82;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45605.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1393405  1864.38  -58.7951);
+    Trange        (340.0  529.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1855.026 -1.5415892 0.00049050737);
+    Trange        (340.0  509.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8728365  0.00110465  0);
+    Trange        (340.0  509.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.072802;
+        B     1973.2144;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  509.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.0666079;
+    B     0;
+    Tc    784.34;
+    n     1.0039;
+    Tmin  340.0;
+    Tmax  509.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (6.9945057 0.3977948 -0.00032576593 1.0049294e-07);
+    Trange        (298.15  1000);
+}

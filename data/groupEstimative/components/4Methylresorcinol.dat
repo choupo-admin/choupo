@@ -1,25 +1,47 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-methylresorcinol  (C7H8O2, CAS 496-73-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,3-benzenediol, 4-methyl-  (C7H8O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4Methylresorcinol;
 formula     C7H8O2;
+reviewStatus interim;
 CAS         496-73-1;
 InChIKey    FNYDIAAMUCQQDE-UHFFFAOYSA-N;
 MW          124.139;      // g/mol [origin=calculated method=formula-sum]
-Tc          791.14;      // K   [origin=predictive method=joback]
-Pc          62.888;      // bar [origin=predictive method=joback]
-omega       0.7236;      // -   [origin=predictive method=lee-kesler]
-Tb          547.68;      // K   [origin=predictive method=joback]
-HvapTb      59480.0;      // J/mol [origin=predictive method=joback]
+Tc          852.59;      // K   [origin=predictive method=Tb/0.65]
+Pc          104.089;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5724;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          554.18;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66443.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9920751  2200.2338  -112.932);
+    Trange        (380.0  574.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1576.0897 -1.3679518 0.00044140988);
+    Trange        (380.0  554.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.08003  0.00152728  0);
+    Trange        (380.0  554.2);
+}
+surfaceTension   // network, screening only
+{
+    A     0.055812038;
+    B     0;
+    Tc    852.59;
+    n     0.50181;
+    Tmin  380.0;
+    Tmax  554.2;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +49,15 @@ idealGasHeatCapacity
     coefficients  (-55.22 0.89912 -0.00090092 3.638e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group ACH; count 3; } { group ACCH3; count 1; } { group ACOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "4-methylbenzene-1,3-diol" "2,4-toluenediol" "1,3-benzenediol, 4-methyl-" "2,4-dihydroxytoluene" "2,4-dihydroxyphenylmethane" "4-methyl-1,3-benzenediol" "1,3-dihydroxy-4-methylbenzene" "1,3-benzenediol,4-methyl-" "ghl.pd_mitscher_leg0.301" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -305900.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     375.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-188770.0
 }
+groups
+{
+    unifac ( { group ACH; count 3; } { group ACCH3; count 1; } { group ACOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-methylbenzene-1,3-diol" "2,4-toluenediol" "1,3-benzenediol, 4-methyl-" "2,4-dihydroxytoluene" "2,4-dihydroxyphenylmethane" "4-methyl-1,3-benzenediol" "1,3-dihydroxy-4-methylbenzene" "1,3-benzenediol,4-methyl-" "ghl.pd_mitscher_leg0.301" );

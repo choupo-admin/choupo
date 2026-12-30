@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,5,6-Trichloro-2-pyridinol  (C5H2Cl3NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        356Trichloro2Pyridinol;
+formula     C5H2Cl3NO;
+reviewStatus interim;
+InChIKey    WCYYAQFQZQEUEN-UHFFFAOYSA-N;
+MW          198.427;      // g/mol [origin=calculated method=formula-sum]
+Tc          859.76;      // K   [origin=predictive method=Tb/0.65]
+Pc          42.386;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2765;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          558.85;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52249.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.23535  2047.1925  -74.8353);
+    Trange        (200.0  578.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.022004  0.0011543  0);
+    Trange        (200.0  558.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.03857;
+        B     2115.3765;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  558.8;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (31.709068 0.49180293 -0.00041743966 1.3486966e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -139139.0;      // J/mol ideal gas [network, indicative only]
+    s_298     383.095;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 67286.0; }
+}

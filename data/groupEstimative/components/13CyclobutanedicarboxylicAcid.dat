@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3-Cyclobutanedicarboxylic acid  (C6H8O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        13CyclobutanedicarboxylicAcid;
+formula     C6H8O4;
+reviewStatus interim;
+InChIKey    WYHYNUWZLKTEEY-ZXZARUISSA-N;
+MW          144.126;      // g/mol [origin=calculated method=formula-sum]
+Tc          948.92;      // K   [origin=predictive method=Tb/0.65]
+Pc          125.673;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.6295;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          616.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      78453.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.0528156  2364.8868  -148.237);
+    Trange        (200.0  636.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1745.4276 -1.4675343 0.0004740748);
+    Trange        (200.0  616.8);
+}
+surfaceTension   // network, screening only
+{
+    A     0.062559398;
+    B     0;
+    Tc    948.92;
+    n     0.895545;
+    Tmin  200.0;
+    Tmax  616.8;
+}

@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: n-ethylethylenediamine  (C4H12N2, CAS 110-72-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: N-ethylethane-1,2-diamine  (C4H12N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nEthylethylenediamine;
 formula     C4H12N2;
+reviewStatus interim;
 CAS         110-72-5;
 InChIKey    SCZVXVGZMZRGRU-UHFFFAOYSA-N;
 MW          88.154;      // g/mol [origin=calculated method=formula-sum]
-Tc          600.86;      // K   [origin=predictive method=joback]
-Pc          42.607;      // bar [origin=predictive method=joback]
-omega       0.5346;      // -   [origin=predictive method=lee-kesler]
-Tb          413.82;      // K   [origin=predictive method=joback]
-HvapTb      41575.0;      // J/mol [origin=predictive method=joback]
+Tc          618.65;      // K   [origin=predictive method=Tb/0.65]
+Pc          54.197;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3562;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          402.12;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      40674.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.4088897  1475.6317  -66.9927);
+    Trange        (270.0  422.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1238.2474 -1.5326298 0.00070119462);
+    Trange        (270.0  402.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9522178  0.00171111  0);
+    Trange        (270.0  402.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.185251;
+        B     1594.8166;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  402.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.417275;
+        D     -0.0008973;
+        E     0;
+        Tmin  270.0;
+        Tmax  402.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.055640788;
+    B     0;
+    Tc    618.65;
+    n     0.924931;
+    Tmin  270.0;
+    Tmax  402.1;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -37488.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     400.598;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 47087.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 3; } { group NH2; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n'-ethylethane-1,2-diamine" "1,2-ethanediamine, n-ethyl-" "2-aminoethyl(ethyl)amine" "ethylenediamine, n-ethyl-" "2-ethylaminoethylamine" "1,2-ethanediamine, n1-ethyl-" "1,2-ethanediamine,n-ethyl- (9ci);ethylenediamine, n-ethyl- (6ci,7ci,8ci);1-ethylethylenediamine;2-(ethylamino)ethylamine;n-(2-aminoethyl)ethylamine;n-ethyl-1,2-diaminoethane;n-ethyl-1,2-ethanediamine;" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -38630.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     404.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=138640.0
-}

@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: cyclohexyl acrylate  (C9H14O2, CAS 3066-71-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-propenoic acid, cyclohexyl ester  (C9H14O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        cyclohexylAcrylate;
 formula     C9H14O2;
+reviewStatus interim;
 CAS         3066-71-5;
 InChIKey    KBLWLMPSVYBVDK-UHFFFAOYSA-N;
 MW          154.209;      // g/mol [origin=calculated method=formula-sum]
-Tc          689.91;      // K   [origin=predictive method=joback]
-Pc          29.861;      // bar [origin=predictive method=joback]
-omega       0.4383;      // -   [origin=predictive method=lee-kesler]
-Tb          479.97;      // K   [origin=predictive method=joback]
-HvapTb      42794.0;      // J/mol [origin=predictive method=joback]
+Tc          733.11;      // K   [origin=predictive method=Tb/0.65]
+Pc          43.896;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2876;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          476.52;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45108.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2539986  1739.3333  -67.1025);
+    Trange        (220.0  496.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1280.0816 -1.0881617 0.00036629887);
+    Trange        (220.0  476.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0955015  0.00158415  0);
+    Trange        (220.0  476.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.891844;
+        B     1740.7594;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  220.0;
+        Tmax  476.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6074998;
+        D     -0.00145461;
+        E     0;
+        Tmin  220.0;
+        Tmax  476.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.062864651;
+    B     0;
+    Tc    733.11;
+    n     1.31816;
+    Tmin  220.0;
+    Tmax  476.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-48.48 0.9061 -0.0004751 6.58e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-23.000946 0.8596828 -0.00056232409 1.4761897e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -394054.5;      // J/mol ideal gas [network, indicative only]
+    s_298     471.111;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 56474.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group dCH2; count 1; } { group dCH; count 1; } { group CH2_ring; count 5; } { group CH_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "cyclohexyl prop-2-enoate" "2-propenoic acid, cyclohexyl ester" "acrylic acid cyclohexyl ester" "kblwlmpsvybvdk-uhfffaoysa-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -366620.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     522.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-173180.0
-}

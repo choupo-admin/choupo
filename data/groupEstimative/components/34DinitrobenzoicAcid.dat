@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,4-dinitrobenzoic acid  (C7H4N2O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        34DinitrobenzoicAcid;
+formula     C7H4N2O6;
+reviewStatus interim;
+InChIKey    OMVRRHJJQILIJX-UHFFFAOYSA-N;
+MW          212.117;      // g/mol [origin=calculated method=formula-sum]
+Tc          1125.90;      // K   [origin=predictive method=Tb/0.65]
+Pc          18.784;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0048;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          731.83;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51877.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          438.17;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (3.4896594  2399.065  -43.2285);
+    Trange        (438.2  751.8);
+}

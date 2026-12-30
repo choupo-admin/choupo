@@ -1,31 +1,87 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-chloro-4-fluorobenzene  (C6H4ClF, CAS 352-33-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-chloro-4-fluorobenzene  (C6H4ClF)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Chloro4Fluorobenzene;
 formula     C6H4ClF;
+reviewStatus interim;
 CAS         352-33-0;
 InChIKey    RJCGZNCCVKIBHO-UHFFFAOYSA-N;
 MW          130.546;      // g/mol [origin=calculated method=formula-sum]
-Tc          616.61;      // K   [origin=predictive method=joback]
-Pc          41.091;      // bar [origin=predictive method=joback]
-omega       0.3101;      // -   [origin=predictive method=lee-kesler]
-Tb          405.24;      // K   [origin=predictive method=joback]
-HvapTb      35456.0;      // J/mol [origin=predictive method=joback]
+Tc          620.10;      // K   [origin=measured]
+Pc          42.537;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2328;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          397.93;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      36088.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          245.67;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.2071309  1482.8249  -44.9976);
+    Trange        (245.7  417.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1778.0504 -2.0473998 0.00089346843);
+    Trange        (245.7  397.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7099684  0.00119035  0);
+    Trange        (245.7  397.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.759396;
+        B     1079.8948;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  245.7;
+        Tmax  397.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6848418;
+        D     -0.00154536;
+        E     0;
+        Tmin  245.7;
+        Tmax  397.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.08575967;
+    B     0;
+    Tc    620.10;
+    n     1.4977;
+    Tmin  245.7;
+    Tmax  397.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-3.19 0.454 -0.00030356 7.54e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-29.943908 0.612726 -0.00054297329 1.9391363e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -144354.0;      // J/mol ideal gas [network, indicative only]
+    s_298     329.542;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 42800.0; }
 }
 groups
 {
@@ -33,9 +89,3 @@ groups
     joback ( { group dCH_ring; count 4; } { group dC_ring; count 2; } { group F; count 1; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-chloranyl-4-fluoranyl-benzene" "p-chlorofluorobenzene" "p-fluorochlorobenzene" "benzene, 1-chloro-4-fluoro-" "4-chlorofluorobenzene" "4-fluorochlorobenzene" "1-fluoro-4-chlorobenzene" "1,4-fluorochlorobenzene" "1-chloro-4-flurobenzene" "1-chloro-4-fluoro-benzene" "1-fluoro-4-chlorobenzene;" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -153960.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     342.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-104320.0
-}

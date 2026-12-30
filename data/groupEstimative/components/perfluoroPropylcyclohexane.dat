@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: perfluoro(propylcyclohexane)  (C9F18)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        perfluoroPropylcyclohexane;
+formula     C9F18;
+reviewStatus interim;
+InChIKey    ITPKQVFBLQIXLT-UHFFFAOYSA-N;
+MW          450.063;      // g/mol [origin=calculated method=formula-sum]
+Tc          609.51;      // K   [origin=predictive method=Tb/0.65]
+Pc          37.556;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2259;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          396.18;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      37111.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.884761  1218.4009  -82.0859);
+    Trange        (200.0  416.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6927561  0.00137221  0);
+    Trange        (200.0  396.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.852322;
+        B     1728.0701;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  396.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.1987366;
+        D     -0.00175467;
+        E     0;
+        Tmin  200.0;
+        Tmax  396.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.076600253;
+    B     0;
+    Tc    609.51;
+    n     2.10621;
+    Tmin  200.0;
+    Tmax  396.2;
+}

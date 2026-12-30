@@ -1,25 +1,48 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: tert-butylhydroquinone  (C10H14O2, CAS 1948-33-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-tert-butyl-1,4-dihydroxybenzene  (C10H14O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        tertButylhydroquinone;
 formula     C10H14O2;
+reviewStatus interim;
 CAS         1948-33-0;
 InChIKey    BGNXCDMCOKJUMV-UHFFFAOYSA-N;
-MW          166.22;      // g/mol [origin=calculated method=formula-sum]
-Tc          856.65;      // K   [origin=predictive method=joback]
-Pc          42.719;      // bar [origin=predictive method=joback]
-omega       0.7629;      // -   [origin=predictive method=lee-kesler]
-Tb          613.09;      // K   [origin=predictive method=joback]
-HvapTb      64862.0;      // J/mol [origin=predictive method=joback]
+MW          166.220;      // g/mol [origin=calculated method=formula-sum]
+Tc          870.50;      // K   [origin=predictive method=Tb/0.65]
+Pc          91.137;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5298;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          565.83;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65394.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          376.02;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9042421  2249.0686  -106.694);
+    Trange        (376.0  585.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1397.3984 -1.0887514 0.00032220657);
+    Trange        (376.0  565.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4955915  0.00116957  0);
+    Trange        (376.0  565.8);
+}
+surfaceTension   // network, screening only
+{
+    A     0.046269246;
+    B     0;
+    Tc    870.50;
+    n     0.610672;
+    Tmin  376.0;
+    Tmax  565.8;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +50,15 @@ idealGasHeatCapacity
     coefficients  (-82.42 1.30996 -0.00123592 4.714e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 3; } { group C; count 1; } { group ACH; count 3; } { group AC; count 1; } { group ACOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 3; } { group C; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "2-tert-butylbenzene-1,4-diol" "tbhq" "2-tert-butylhydroquinone" "t-butylhydroquinone" "hydroquinone, tert-butyl-" "mtbhq" "mono-tert-butylhydroquinone" "t-butyl hydroquinone" "1,4-benzenediol, 2-(1,1-dimethylethyl)-" "2-tert-butyl-1,4-benzenediol" "tenox tbhq" "tert-butyl-1,4-benzenediol" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -376570.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     453.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-160670.0
 }
+groups
+{
+    unifac ( { group CH3; count 3; } { group C; count 1; } { group ACH; count 3; } { group AC; count 1; } { group ACOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group C; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-tert-butylbenzene-1,4-diol" "tbhq" "2-tert-butylhydroquinone" "t-butylhydroquinone" "hydroquinone, tert-butyl-" "mtbhq" "mono-tert-butylhydroquinone" "t-butyl hydroquinone" "1,4-benzenediol, 2-(1,1-dimethylethyl)-" "2-tert-butyl-1,4-benzenediol" "tenox tbhq" "tert-butyl-1,4-benzenediol" );

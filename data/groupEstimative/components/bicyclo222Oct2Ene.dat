@@ -1,25 +1,60 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: bicyclo[2.2.2]oct-2-ene  (C8H12, CAS 931-64-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: bicyclo[2,2,2]oct-2-ene  (C8H12)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        bicyclo222Oct2Ene;
 formula     C8H12;
+reviewStatus interim;
 CAS         931-64-6;
 InChIKey    VIQRCOQXIHFJND-UHFFFAOYSA-N;
 MW          108.184;      // g/mol [origin=calculated method=formula-sum]
-Tc          616.10;      // K   [origin=predictive method=joback]
-Pc          37.180;      // bar [origin=predictive method=joback]
-omega       0.2659;      // -   [origin=predictive method=lee-kesler]
-Tb          403.82;      // K   [origin=predictive method=joback]
-HvapTb      33864.0;      // J/mol [origin=predictive method=joback]
+Tc          612.91;      // K   [origin=predictive method=Tb/0.65]
+Pc          35.393;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2122;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          398.39;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35817.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9654742  1330.1665  -62.4671);
+    Trange        (240.0  418.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1254.39 -1.4385696 0.00062681003);
+    Trange        (240.0  398.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.613431  0.00188891  0);
+    Trange        (240.0  398.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.179661;
+        B     1220.9536;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  240.0;
+        Tmax  398.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.076645561;
+    B     0;
+    Tc    612.91;
+    n     1.44935;
+    Tmin  240.0;
+    Tmax  398.4;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +62,15 @@ idealGasHeatCapacity
     coefficients  (-107.33 0.9904 -0.00074628 2.27e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2; count 4; } { group CH; count 2; } { group CH=CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH2_ring; count 4; } { group CH_ring; count 2; } { group dCH_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "bicyclo[2.2.2]octene" "bicyclo(2.2.2)oct-2-ene" "2,2,2-bicyclo-2-octene" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -17390.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     289.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=143740.0
 }
+groups
+{
+    unifac ( { group CH2; count 4; } { group CH; count 2; } { group CH=CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2_ring; count 4; } { group CH_ring; count 2; } { group dCH_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "bicyclo[2.2.2]octene" "bicyclo(2.2.2)oct-2-ene" "2,2,2-bicyclo-2-octene" );

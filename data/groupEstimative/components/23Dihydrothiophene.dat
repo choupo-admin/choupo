@@ -1,31 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,3-dihydrothiophene  (C4H6S, CAS 1120-59-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,3-Dihydrothiophene  (C4H6S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        23Dihydrothiophene;
 formula     C4H6S;
+reviewStatus interim;
 CAS         1120-59-8;
 InChIKey    OXBLVCZKDOZZOJ-UHFFFAOYSA-N;
 MW          86.152;      // g/mol [origin=calculated method=formula-sum]
-Tc          577.99;      // K   [origin=predictive method=joback]
-Pc          54.145;      // bar [origin=predictive method=joback]
-omega       0.1922;      // -   [origin=predictive method=lee-kesler]
-Tb          358.06;      // K   [origin=predictive method=joback]
-HvapTb      31168.0;      // J/mol [origin=predictive method=joback]
+Tc          583.01;      // K   [origin=predictive method=Tb/0.65]
+Pc          38.178;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2430;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          378.96;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      34142.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1749379  1399.717  -43.2291);
+    Trange        (200.0  399.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1425.4271 -1.3952283 0.00054533453);
+    Trange        (200.0  379.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.4547699  0.00129585  0);
+    Trange        (200.0  379.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.480843;
+        B     957.62659;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  379.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.075846874;
+    B     0;
+    Tc    583.01;
+    n     1.06172;
+    Tmin  200.0;
+    Tmax  379.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-37.57 0.50041 -0.00038258 1.171e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-9.6282113 0.34194566 -0.00024472791 7.228513e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   90700.0;      // J/mol ideal gas [measured]
+    s_298     292.411;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 37720.0; }
 }
 groups
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group CH2_ring; count 2; } { group dCH_ring; count 2; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "thiophene, 2,3-dihydro-" "dihydrothiophene" "2,3-dihydrothiophene;4,5-dihydrothiophene" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   57970.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     316.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=96880.0
-}

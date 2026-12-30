@@ -1,0 +1,65 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -dodecanoyl-(l)-leucine  (C18H35NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nDodecanoylLLeucine;
+formula     C18H35NO3;
+reviewStatus interim;
+InChIKey    CDOCNWRWMUMCLP-INIZCTEOSA-N;
+MW          313.482;      // g/mol [origin=calculated method=formula-sum]
+Tc          1044.61;      // K   [origin=predictive method=Tb/0.65]
+Pc          35.380;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2057;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          679.00;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62544.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          369.85;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8212928  2054.5471  -140.533);
+    Trange        (369.9  699.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1338.5479 -1.2294025 0.00040302288);
+    Trange        (369.9  679.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.2353613  0.00075762  0);
+    Trange        (369.9  679.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -18.01687;
+        B     5156.8486;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  369.9;
+        Tmax  679.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.052257645;
+    B     0;
+    Tc    1044.61;
+    n     1.71588;
+    Tmin  369.9;
+    Tmax  679.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -911739.5;      // J/mol ideal gas [network, indicative only]
+    s_298     940.699;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 142835.0; }
+}

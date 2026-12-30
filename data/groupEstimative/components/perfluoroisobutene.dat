@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Perfluoroisobutene  (C4F8)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        perfluoroisobutene;
+formula     C4F8;
+reviewStatus interim;
+InChIKey    DAFIBNSJXIGBQB-UHFFFAOYSA-N;
+MW          200.028;      // g/mol [origin=calculated method=formula-sum]
+Tc          423.70;      // K   [origin=predictive method=Tb/0.65]
+Pc          37.576;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2312;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          275.41;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      25309.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9995689  915.1575  -46.2648);
+    Trange        (200.0  295.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (3519.775 -9.6632681 0.0087682817);
+    Trange        (200.0  275.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7952593  0.00216089  0);
+    Trange        (200.0  275.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.161447;
+        B     892.21167;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  275.4;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-28.893948 0.90372684 -0.00099625129 3.9617213e-07);
+    Trange        (298.15  1000);
+}

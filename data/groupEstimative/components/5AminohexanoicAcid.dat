@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 5-aminohexanoic acid  (C6H13NO2, CAS 628-47-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 5-Aminohexanoic acid  (C6H13NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        5AminohexanoicAcid;
 formula     C6H13NO2;
+reviewStatus interim;
 CAS         628-47-7;
 InChIKey    IPCUHQYGWOKSLR-UHFFFAOYSA-N;
 MW          131.175;      // g/mol [origin=calculated method=formula-sum]
-Tc          757.90;      // K   [origin=predictive method=joback]
-Pc          37.180;      // bar [origin=predictive method=joback]
-omega       0.8493;      // -   [origin=predictive method=lee-kesler]
-Tb          554.48;      // K   [origin=predictive method=joback]
-HvapTb      56367.0;      // J/mol [origin=predictive method=joback]
+Tc          805.14;      // K   [origin=predictive method=Tb/0.65]
+Pc          115.113;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.6093;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          523.34;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63615.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.1597076  2189.5198  -98.522);
+    Trange        (440.0  543.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1342.0328 -1.2061891 0.00039728617);
+    Trange        (440.0  523.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0169566  0.00199402  0);
+    Trange        (440.0  523.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.671271;
+        B     2903.7766;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  440.0;
+        Tmax  523.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4005192;
+        D     -0.00126964;
+        E     0;
+        Tmin  440.0;
+        Tmax  523.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.045556247;
+    B     0;
+    Tc    805.14;
+    n     0.796041;
+    Tmin  440.0;
+    Tmax  523.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (6.843 0.69242 -0.0004218 9.87e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-1.4860381 0.70251846 -0.0003910564 7.5291745e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -491004.5;      // J/mol ideal gas [network, indicative only]
+    s_298     493.015;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 80495.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 3; } { group CH; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "5-azanylhexanoic acid" "5-aminocaproic acid" "hexanoic acid, 5-amino-" "delta-aminocaproic acid" "5-aminocaproicacid; 5-aminohexanoic acid; d-aminocaproic acid" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -488930.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     484.92;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-280260.0
-}

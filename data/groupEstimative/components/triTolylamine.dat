@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tri-tolylamine  (C21H21N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        triTolylamine;
+formula     C21H21N;
+reviewStatus interim;
+InChIKey    YXYUIABODWXVIK-UHFFFAOYSA-N;
+MW          287.406;      // g/mol [origin=calculated method=formula-sum]
+Tc          1039.74;      // K   [origin=predictive method=Tb/0.65]
+Pc          31.480;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1727;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          675.83;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58630.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          388.44;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8479337  2201.7324  -102.794);
+    Trange        (388.4  695.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1346.0419 -0.95517361 0.00025579669);
+    Trange        (388.4  675.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.714593  0.00113648  0);
+    Trange        (388.4  675.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.854902;
+        B     2641.3091;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  388.4;
+        Tmax  675.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.051917841;
+    B     0;
+    Tc    1039.74;
+    n     1.23828;
+    Tmin  388.4;
+    Tmax  675.8;
+}

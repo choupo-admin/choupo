@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 9(10H)-anthracenone  (C14H10O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        910HAnthracenone;
+formula     C14H10O;
+reviewStatus interim;
+InChIKey    RJGDLRCDCYRQOQ-UHFFFAOYSA-N;
+MW          194.233;      // g/mol [origin=calculated method=formula-sum]
+Tc          984.62;      // K   [origin=predictive method=Tb/0.65]
+Pc          47.055;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3083;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          640.00;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62373.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          429.25;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2592445  2274.6559  -105.235);
+    Trange        (429.2  660.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.269351  0.00133376  0);
+    Trange        (429.2  640.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.090954;
+        B     2371.4189;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  429.2;
+        Tmax  640.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.054564462;
+    B     0;
+    Tc    984.62;
+    n     0.913471;
+    Tmin  429.2;
+    Tmax  640.0;
+}

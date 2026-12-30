@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: myristyl lactate  (C17H34O3, CAS 1323-03-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Tetradecyllactate  (C17H34O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        myristylLactate;
 formula     C17H34O3;
+reviewStatus interim;
 CAS         1323-03-1;
 InChIKey    BORJONZPSTVSFP-UHFFFAOYSA-N;
 MW          286.456;      // g/mol [origin=calculated method=formula-sum]
-Tc          909.61;      // K   [origin=predictive method=joback]
-Pc          13.271;      // bar [origin=predictive method=joback]
-omega       1.1492;      // -   [origin=predictive method=lee-kesler]
-Tb          738.52;      // K   [origin=predictive method=joback]
-HvapTb      77134.0;      // J/mol [origin=predictive method=joback]
+Tc          959.50;      // K   [origin=predictive method=Tb/0.65]
+Pc          50.591;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3285;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          623.67;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62917.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2363637  2118.381  -122.951);
+    Trange        (200.0  643.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1169.1982 -0.97863874 0.00031445803);
+    Trange        (200.0  623.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.9938249  0.00143309  0);
+    Trange        (200.0  623.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -14.1585;
+        B     3041.6562;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  623.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5171536;
+        D     -0.00105702;
+        E     0;
+        Tmin  200.0;
+        Tmax  623.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.056463373;
+    B     0;
+    Tc    959.50;
+    n     1.63789;
+    Tmin  200.0;
+    Tmax  623.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (16.453 1.60394 -0.00084 1.433e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-41.521285 1.8607184 -0.0010994574 2.4882017e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -867660.0;      // J/mol ideal gas [network, indicative only]
+    s_298     912.191;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 111754.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 13; } { group CH; count 1; } { group OH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tetradecyl 2-oxidanylpropanoate" "tetradecyl lactate" "tetradecyl 2-hydroxypropanoate" "propanoic acid, 2-hydroxy-, tetradecyl ester" "lactic acid tetradecyl ester" "tetradecyl 2-hydroxypropionate" "lactic acid, n-tetradecyl ester" "2-hydroxypropanoic acid, tetradecyl ester" "propanoic acid,2-hydroxy-, tetradecyl ester" "lacticacid, tetradecyl ester (8ci);cegesoft c 17;ceraphyl 50;crodamol ml;dermolml;myristyl lactate;tetradecyl lactate;" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -869000.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     910.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-357370.0
-}

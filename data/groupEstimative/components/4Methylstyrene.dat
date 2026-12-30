@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-methylstyrene  (C9H10, CAS 622-97-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: para-Methylstyrene  (C9H10)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4Methylstyrene;
 formula     C9H10;
+reviewStatus interim;
 CAS         622-97-9;
 InChIKey    JLBJTVDPSNHSKJ-UHFFFAOYSA-N;
 MW          118.179;      // g/mol [origin=calculated method=formula-sum]
-Tc          647.29;      // K   [origin=predictive method=joback]
-Pc          33.645;      // bar [origin=predictive method=joback]
-omega       0.3177;      // -   [origin=predictive method=lee-kesler]
-Tb          433.86;      // K   [origin=predictive method=joback]
-HvapTb      37896.0;      // J/mol [origin=predictive method=joback]
+Tc          680.32;      // K   [origin=predictive method=Tb/0.65]
+Pc          44.773;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2943;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          442.21;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      42091.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2744917  1620.7455  -62.5333);
+    Trange        (240.0  462.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1268.1129 -1.3806489 0.00056919904);
+    Trange        (240.0  442.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8730965  0.00150393  0);
+    Trange        (240.0  442.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.935614;
+        B     1135.5717;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  240.0;
+        Tmax  442.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5612838;
+        D     -0.00157566;
+        E     0;
+        Tmin  240.0;
+        Tmax  442.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.067303946;
+    B     0;
+    Tc    680.32;
+    n     1.32031;
+    Tmin  240.0;
+    Tmax  442.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-27.89 0.70042 -0.00045286 1.139e-07);
-    Trange        (200 1000);
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (-52.414573 0.83593978 -0.00064214057 2.0530066e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    dHf_298   114640.0;      // J/mol ideal gas [measured]
+    s_298     383.670;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 47060.0; }
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH3; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-ethenyl-4-methyl-benzene" "p-methylstyrene" "1-methyl-4-vinylbenzene" "benzene, 1-ethenyl-4-methyl-" "4-vinyltoluene" "styrene, p-methyl-" "p-vinyltoluene" "p-methyl styrene" "1-ethenyl-4-methylbenzene" "1-p-tolylethene" "para-methylstyrene" "methyl styrene" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   121400.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     389.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=215520.0
-}

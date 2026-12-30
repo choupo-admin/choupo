@@ -1,25 +1,61 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,3,4,5,6-pentafluorotoluene  (C7H3F5, CAS 771-56-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: methylpentafluorobenzene  (C7H3F5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        23456Pentafluorotoluene;
 formula     C7H3F5;
+reviewStatus interim;
 CAS         771-56-2;
 InChIKey    SXPRVMIZFRCAGC-UHFFFAOYSA-N;
 MW          182.091;      // g/mol [origin=calculated method=formula-sum]
-Tc          574.36;      // K   [origin=predictive method=joback]
-Pc          28.936;      // bar [origin=predictive method=joback]
-omega       0.5302;      // -   [origin=predictive method=lee-kesler]
-Tb          407.69;      // K   [origin=predictive method=joback]
-HvapTb      32677.0;      // J/mol [origin=predictive method=joback]
+Tc          566.50;      // K   [origin=measured]
+Pc          32.272;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3559;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          384.83;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      36935.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          243.50;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1252481  1302.7004  -68.605);
+    Trange        (243.5  404.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2080.1665 -2.3015934 0.00097806317);
+    Trange        (243.5  384.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0009483  0.0014424  0);
+    Trange        (243.5  384.8);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8788916;
+        D     -0.00151157;
+        E     0;
+        Tmin  243.5;
+        Tmax  384.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.081042158;
+    B     0;
+    Tc    566.50;
+    n     1.49138;
+    Tmin  243.5;
+    Tmax  384.8;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +63,15 @@ idealGasHeatCapacity
     coefficients  (64.57 0.35142 -0.000135 1.1e-09);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group ACCH3; count 1; } { group ACF; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 1; } { group dC_ring; count 6; } { group F; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "1,2,3,4,5-pentakis(fluoranyl)-6-methyl-benzene" "benzene, pentafluoromethyl-" "pentafluorotoluene" "methylpentafluorobenzene" "pentafluoromethylbenzene" "methyl pentafluorobenzene" "toluene, 2,3,4,5,6-pentafluoro-" "2,3,4,5,6-pentafluoro-toluene" "benzene, 1,2,3,4,5-pentafluoro-6-methyl-" "1,2,3,4,5-pentafluoro-6-methylbenzene" "2,4,5,6-pentafluorotoluene" "sxprvmizfrcagc-uhfffaoysa-" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -989180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     449.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-901730.0
 }
+groups
+{
+    unifac ( { group ACCH3; count 1; } { group ACF; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 1; } { group dC_ring; count 6; } { group F; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2,3,4,5-pentakis(fluoranyl)-6-methyl-benzene" "benzene, pentafluoromethyl-" "pentafluorotoluene" "methylpentafluorobenzene" "pentafluoromethylbenzene" "methyl pentafluorobenzene" "toluene, 2,3,4,5,6-pentafluoro-" "2,3,4,5,6-pentafluoro-toluene" "benzene, 1,2,3,4,5-pentafluoro-6-methyl-" "1,2,3,4,5-pentafluoro-6-methylbenzene" "2,4,5,6-pentafluorotoluene" "sxprvmizfrcagc-uhfffaoysa-" );

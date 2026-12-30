@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: thiobarbituric acid  (C4H4N2O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        thiobarbituricAcid;
+formula     C4H4N2O2S;
+reviewStatus interim;
+InChIKey    RVBUGGBMJDPOST-UHFFFAOYSA-N;
+MW          144.148;      // g/mol [origin=calculated method=formula-sum]
+Tm          516.40;      // K   [origin=measured]

@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Thiazolidinecarboxylic acid, 2,2ʹ-(1,4-phenylene)bis-  (C14H16N2O4S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4ThiazolidinecarboxylicAcid2214PhenyleneBis;
+formula     C14H16N2O4S2;
+reviewStatus interim;
+InChIKey    ARVKFUAPAAJAPI-UHFFFAOYSA-N;
+MW          340.412;      // g/mol [origin=calculated method=formula-sum]

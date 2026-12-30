@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-Cyclopropanedicarboxylic acid, 1-phenyl-  (C11H10O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        12CyclopropanedicarboxylicAcid1Phenyl;
+formula     C11H10O4;
+reviewStatus interim;
+InChIKey    CPBWKVACBJABJR-GZMMTYOYSA-N;
+MW          206.197;      // g/mol [origin=calculated method=formula-sum]
+Tc          978.96;      // K   [origin=predictive method=Tb/0.65]
+Pc          93.511;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5317;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          636.32;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      75479.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7874868  2348.3096  -145.227);
+    Trange        (200.0  656.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1704.8304 -1.5338878 0.00052002609);
+    Trange        (200.0  636.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4344781  0.00124328  0);
+    Trange        (200.0  636.3);
+}
+surfaceTension   // network, screening only
+{
+    A     0.066388863;
+    B     0;
+    Tc    978.96;
+    n     1.17166;
+    Tmin  200.0;
+    Tmax  636.3;
+}

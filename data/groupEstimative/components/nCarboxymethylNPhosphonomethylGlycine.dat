@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(carboxymethyl)-N-(phosphonomethyl)glycine  (C5H10NO7P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nCarboxymethylNPhosphonomethylGlycine;
+formula     C5H10NO7P;
+reviewStatus interim;
+InChIKey    AZIHIQIVLANVKD-UHFFFAOYSA-N;
+MW          227.109;      // g/mol [origin=calculated method=formula-sum]

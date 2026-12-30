@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-methylbenzothiazole  (C8H7NS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Methylbenzothiazole;
+formula     C8H7NS;
+reviewStatus interim;
+InChIKey    DXYYSGDWQCSKKO-UHFFFAOYSA-N;
+MW          149.211;      // g/mol [origin=calculated method=formula-sum]
+Tc          778.82;      // K   [origin=predictive method=Tb/0.65]
+Pc          47.691;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3189;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          506.23;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48457.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          287.10;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4228154  1975.4376  -59.0085);
+    Trange        (287.1  526.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1512.601 -1.3125164 0.00043817804);
+    Trange        (287.1  506.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0411127  0.00132292  0);
+    Trange        (287.1  506.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.08143;
+        B     1891.6013;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  287.1;
+        Tmax  506.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.062350383;
+    B     0;
+    Tc    778.82;
+    n     0.99356;
+    Tmin  287.1;
+    Tmax  506.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-34.130246 0.76404537 -0.00058553556 1.7904678e-07);
+    Trange        (298.15  1000);
+}

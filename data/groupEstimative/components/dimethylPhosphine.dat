@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dimethyl phosphine  (C2H7P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dimethylPhosphine;
+formula     C2H7P;
+reviewStatus interim;
+InChIKey    YOTZYFSGUCFUKA-UHFFFAOYSA-N;
+MW          62.052;      // g/mol [origin=calculated method=formula-sum]
+Tc          459.77;      // K   [origin=predictive method=Tb/0.65]
+Pc          39.735;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2554;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          298.85;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      27358.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1866717  1092.5163  -37.545);
+    Trange        (200.0  318.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1073.9752 -1.8580387 0.0011783325);
+    Trange        (200.0  298.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.4217061  0.00178632  0);
+    Trange        (200.0  298.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.057357;
+        B     729.80322;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  298.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.11015322;
+    B     0;
+    Tc    459.77;
+    n     2.10351;
+    Tmin  200.0;
+    Tmax  298.9;
+}

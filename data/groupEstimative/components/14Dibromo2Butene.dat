@@ -1,31 +1,67 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,4-dibromo-2-butene  (C4H6Br2, CAS 821-06-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: trans-1,4-Dibromo-2-butene  (C4H6Br2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        14Dibromo2Butene;
 formula     C4H6Br2;
+reviewStatus interim;
 CAS         821-06-7;
 InChIKey    RMXLHIUHKIVPAB-OWOJBTEDSA-N;
-MW          213.9;      // g/mol [origin=calculated method=formula-sum]
-Tc          645.04;      // K   [origin=predictive method=joback]
-Pc          50.157;      // bar [origin=predictive method=joback]
-omega       0.4147;      // -   [origin=predictive method=lee-kesler]
-Tb          427.60;      // K   [origin=predictive method=joback]
-HvapTb      37326.0;      // J/mol [origin=predictive method=joback]
+MW          213.900;      // g/mol [origin=calculated method=formula-sum]
+Tc          738.17;      // K   [origin=predictive method=Tb/0.65]
+Pc          54.263;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3635;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          479.81;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47405.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5807301  1946.0023  -54.4553);
+    Trange        (330.0  499.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7698979  0.00120312  0);
+    Trange        (330.0  479.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.319809;
+        B     1543.894;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  479.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.068999149;
+    B     0;
+    Tc    738.17;
+    n     1.07285;
+    Tmin  330.0;
+    Tmax  479.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (1.452 0.4802 -0.0004204 1.52e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-1.9766821 0.49529162 -0.00038560049 1.2518436e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   30064.5;      // J/mol ideal gas [network, indicative only]
+    s_298     407.696;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 51857.0; }
 }
 groups
 {
@@ -33,9 +69,3 @@ groups
     joback ( { group CH2; count 2; } { group dCH; count 2; } { group Br; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(e)-1,4-bis(bromanyl)but-2-ene" "(e)-1,4-dibromo-2-butene" "(e)-1,4-dibromobut-2-ene" "2-butene, 1,4-dibromo-" "dibromobutene" "(2e)-1,4-dibromobut-2-ene" "1,4-dibromobut-2-ene" "trans-1,4-dibromobut-2-ene" "tl 80" "2-butene, 1,4-dibromo-, (2e)-" "2-butene, 1,4-dibromo-, (e)-" "2-butene, 1,4-dibromo-, trans-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   43990.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     407.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=91660.0
-}

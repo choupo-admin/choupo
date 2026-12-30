@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-pyrrolidinepropionitrile  (C7H12N2, CAS 26165-45-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-(pyrrolidin-1-yl)propanenitrile  (C7H12N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Pyrrolidinepropionitrile;
 formula     C7H12N2;
+reviewStatus interim;
 CAS         26165-45-7;
 InChIKey    PDVYZQGNSCSKPG-UHFFFAOYSA-N;
 MW          124.187;      // g/mol [origin=calculated method=formula-sum]
-Tc          697.52;      // K   [origin=predictive method=joback]
-Pc          33.451;      // bar [origin=predictive method=joback]
-omega       0.5375;      // -   [origin=predictive method=lee-kesler]
-Tb          489.96;      // K   [origin=predictive method=joback]
-HvapTb      44091.0;      // J/mol [origin=predictive method=joback]
+Tc          777.93;      // K   [origin=predictive method=Tb/0.65]
+Pc          49.036;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3280;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          505.66;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48829.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4430639  1973.882  -60.8223);
+    Trange        (200.0  525.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1226.7188 -0.96905005 0.00030638538);
+    Trange        (200.0  505.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0223264  0.00150579  0);
+    Trange        (200.0  505.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.039518;
+        B     1958.7212;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  505.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.528046;
+        D     -0.0011547;
+        E     0;
+        Tmin  200.0;
+        Tmax  505.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.062385653;
+    B     0;
+    Tc    777.93;
+    n     1.05716;
+    Tmin  200.0;
+    Tmax  505.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-58.468 0.8953 -0.0006678 2.008e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-27.035199 0.72000466 -0.00046575734 1.1743982e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   131580.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     422.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=308380.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH2; count 2; } { group CH2_ring; count 4; } { group N; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-pyrrolidin-1-ylpropanenitrile" "1-pyrrolidinepropanenitrile" "3-(1-pyrrolidino)propionitrile" "beta-pyrrolidinopropionitrile" "n-(2-cyanoethyl)pyrrolidine" "pyrrolidine-1-propiononitrile" "n-(beta-cyanoethyl)pyrrolidine" "3-(1-pyrrolidine)propionitrile" "3-(1-pyrrolidinyl)propionitrile" "3-(pyrrolidin-1-yl)propanenitrile" "beta-n-pyrrolidinopropionitrile" "3-pyrrolidinylpropanenitrile" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   131580.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     422.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=308380.0
-}

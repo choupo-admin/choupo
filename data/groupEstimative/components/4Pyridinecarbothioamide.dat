@@ -1,0 +1,65 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-pyridinecarbothioamide  (C6H6N2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Pyridinecarbothioamide;
+formula     C6H6N2S;
+reviewStatus interim;
+InChIKey    KPIIGXWUNXGGCP-UHFFFAOYSA-N;
+MW          138.188;      // g/mol [origin=calculated method=formula-sum]
+Tc          966.55;      // K   [origin=predictive method=Tb/0.65]
+Pc          57.991;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3777;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          628.26;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64961.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          475.90;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4484826  2296.0462  -111.453);
+    Trange        (475.9  648.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9171304  0.00184732  0);
+    Trange        (475.9  628.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.003561;
+        B     2974.9849;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  475.9;
+        Tmax  628.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.074203669;
+    B     0;
+    Tc    966.55;
+    n     1.11492;
+    Tmin  475.9;
+    Tmax  628.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-16.079104 0.59980766 -0.00042676996 1.15437e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   255464.0;      // J/mol ideal gas [network, indicative only]
+    s_298     375.725;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 76269.0; }
+}

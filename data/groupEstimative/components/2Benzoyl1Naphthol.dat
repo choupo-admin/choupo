@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-benzoyl-1-naphthol  (C17H12O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Benzoyl1Naphthol;
+formula     C17H12O2;
+reviewStatus interim;
+InChIKey    TUJPRNXFVUWZAR-UHFFFAOYSA-N;
+MW          248.281;      // g/mol [origin=calculated method=formula-sum]
+Tc          1099.99;      // K   [origin=predictive method=Tb/0.65]
+Pc          37.680;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2306;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          714.99;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66138.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          343.90;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9674038  2322.5229  -128.749);
+    Trange        (343.9  735.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1518.1421 -1.1425233 0.00032052665);
+    Trange        (343.9  715.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6117925  0.00116097  0);
+    Trange        (343.9  715.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.353125;
+        B     3192.1321;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  343.9;
+        Tmax  715.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.061975746;
+    B     0;
+    Tc    1099.99;
+    n     1.33445;
+    Tmin  343.9;
+    Tmax  715.0;
+}

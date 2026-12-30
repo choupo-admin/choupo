@@ -1,0 +1,18 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Oxacarbazepine  (C15H12N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        oxacarbazepine;
+formula     C15H12N2O2;
+reviewStatus interim;
+InChIKey    CTRLABGOLIVAIY-UHFFFAOYSA-N;
+MW          252.273;      // g/mol [origin=calculated method=formula-sum]
+Tm          491.40;      // K   [origin=measured]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6231464  0.00126451  0);
+    Trange        (491.4  550.0);
+}

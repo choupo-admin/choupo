@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 1,4-dihydro-1,5-dimethyl-4-oxo-  (C6H8N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine14Dihydro15Dimethyl4Oxo;
+formula     C6H8N2O;
+reviewStatus interim;
+InChIKey    NKVCWXBOVUSSMU-UHFFFAOYSA-N;
+MW          124.143;      // g/mol [origin=calculated method=formula-sum]
+Tc          884.46;      // K   [origin=predictive method=Tb/0.65]
+Pc          49.814;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3306;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          574.90;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56291.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3911545  2161.8267  -81.945);
+    Trange        (200.0  594.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1512.5222 -1.4774736 0.00054336331);
+    Trange        (200.0  574.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9026954  0.00164257  0);
+    Trange        (200.0  574.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.793163;
+        B     2310.3337;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  574.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.077052337;
+    B     0;
+    Tc    884.46;
+    n     1.38312;
+    Tmin  200.0;
+    Tmax  574.9;
+}

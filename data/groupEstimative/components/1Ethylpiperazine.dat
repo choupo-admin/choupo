@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-ethylpiperazine  (C6H14N2, CAS 5308-25-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-Ethylpiperazine  (C6H14N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Ethylpiperazine;
 formula     C6H14N2;
+reviewStatus interim;
 CAS         5308-25-8;
 InChIKey    WGCYRFWNGRMRJA-UHFFFAOYSA-N;
 MW          114.192;      // g/mol [origin=calculated method=formula-sum]
-Tc          621.10;      // K   [origin=predictive method=joback]
-Pc          41.197;      // bar [origin=predictive method=joback]
-omega       0.4080;      // -   [origin=predictive method=lee-kesler]
-Tb          417.82;      // K   [origin=predictive method=joback]
-HvapTb      38317.0;      // J/mol [origin=predictive method=joback]
+Tc          665.23;      // K   [origin=predictive method=Tb/0.65]
+Pc          38.846;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2420;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          432.40;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      40178.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0246386  1438.9652  -74.3549);
+    Trange        (200.0  452.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1221.1774 -1.2132991 0.00047200481);
+    Trange        (200.0  432.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0087086  0.00164077  0);
+    Trange        (200.0  432.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.448716;
+        B     1875.2178;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  432.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5452648;
+        D     -0.00120941;
+        E     0;
+        Tmin  200.0;
+        Tmax  432.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.05857784;
+    B     0;
+    Tc    665.23;
+    n     1.03832;
+    Tmin  200.0;
+    Tmax  432.4;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +75,15 @@ idealGasHeatCapacity
     coefficients  (-62.759 0.84252 -0.0005374 1.324e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH2NH; count 1; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH2_ring; count 4; } { group NH_ring; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "piperazine, 1-ethyl-" "n-ethylpiperazine" "1-ethylpiperazin" "1-ethyl-piperazine" "ethylpiperazine" "1-ethyl-piperazin" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   18990.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     391.51;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=242390.0
 }
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH2NH; count 1; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH2_ring; count 4; } { group NH_ring; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "piperazine, 1-ethyl-" "n-ethylpiperazine" "1-ethylpiperazin" "1-ethyl-piperazine" "ethylpiperazine" "1-ethyl-piperazin" );

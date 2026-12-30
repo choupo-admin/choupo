@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diethylenetriamine, 1,7-bis(3'-pentyl)-  (C14H33N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diethylenetriamine17Bis3Pentyl;
+formula     C14H33N3;
+reviewStatus interim;
+InChIKey    GFNWXOHIUOFNSO-UHFFFAOYSA-N;
+MW          243.439;      // g/mol [origin=calculated method=formula-sum]
+Tc          888.62;      // K   [origin=predictive method=Tb/0.65]
+Pc          47.390;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3051;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          577.60;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57524.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1411416  1898.847  -118.434);
+    Trange        (200.0  597.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1181.4709 -1.1628523 0.00042985766);
+    Trange        (200.0  577.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.9797629  0.00123756  0);
+    Trange        (200.0  577.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.193626;
+        B     3166.2612;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  577.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.04892035;
+    B     0;
+    Tc    888.62;
+    n     1.24139;
+    Tmin  200.0;
+    Tmax  577.6;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -213105.0;      // J/mol ideal gas [network, indicative only]
+    s_298     799.771;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 84763.0; }
+}

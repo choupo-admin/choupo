@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (2-propynylsulfonyl)benzene  (C9H8O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2PropynylsulfonylBenzene;
+formula     C9H8O2S;
+reviewStatus interim;
+InChIKey    XRZMPJGMAIXQRM-UHFFFAOYSA-N;
+MW          180.221;      // g/mol [origin=calculated method=formula-sum]
+Tc          950.00;      // K   [origin=predictive method=Tb/0.65]
+Pc          49.315;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3240;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          617.50;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60972.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3049805  2212.9717  -102.765);
+    Trange        (370.0  637.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1635.053 -1.5110203 0.00050509873);
+    Trange        (370.0  617.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1695514  0.00169646  0);
+    Trange        (370.0  617.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.350549;
+        B     2710.6528;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  617.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.066714344;
+    B     0;
+    Tc    950.00;
+    n     1.15674;
+    Tmin  370.0;
+    Tmax  617.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-18.535765 0.86995002 -0.00063937133 1.864681e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   36200.0;      // J/mol ideal gas [measured]
+    s_298     440.790;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 93184.0; }
+}

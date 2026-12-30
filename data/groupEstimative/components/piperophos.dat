@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Piperophos  (C14H28NO3PS2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        piperophos;
+formula     C14H28NO3PS2;
+reviewStatus interim;
+InChIKey    UNLYSVIDNRIVFJ-UHFFFAOYSA-N;
+MW          353.476;      // g/mol [origin=calculated method=formula-sum]
+Tc          1066.28;      // K   [origin=predictive method=Tb/0.65]
+Pc          34.746;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2018;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          693.08;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62979.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8502576  2158.2975  -131.69);
+    Trange        (200.0  713.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1446.0826 -1.3284053 0.000450858);
+    Trange        (200.0  693.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.0828607  0.00118223  0);
+    Trange        (200.0  693.1);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7386128;
+        D     -0.00061436;
+        E     0;
+        Tmin  200.0;
+        Tmax  693.1;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (18.929382 1.3370773 -0.00068406233 1.0178891e-07);
+    Trange        (298.15  1000);
+}

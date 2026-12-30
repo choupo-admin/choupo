@@ -1,31 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: allyl mercaptan  (C3H6S, CAS 870-23-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-propene-1-thiol  (C3H6S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        allylMercaptan;
 formula     C3H6S;
+reviewStatus interim;
 CAS         870-23-5;
 InChIKey    ULIKDJVNUXNQHS-UHFFFAOYSA-N;
 MW          74.141;      // g/mol [origin=calculated method=formula-sum]
-Tc          523.24;      // K   [origin=predictive method=joback]
-Pc          51.020;      // bar [origin=predictive method=joback]
-omega       0.2100;      // -   [origin=predictive method=lee-kesler]
-Tb          327.78;      // K   [origin=predictive method=joback]
-HvapTb      28339.0;      // J/mol [origin=predictive method=joback]
+Tc          531.69;      // K   [origin=predictive method=Tb/0.65]
+Pc          42.908;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2802;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          345.60;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      32472.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2378199  1261.2475  -47.5818);
+    Trange        (200.0  365.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1259.139 -1.4743536 0.00067416035);
+    Trange        (200.0  345.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.5074752  0.00132846  0);
+    Trange        (200.0  345.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.88405;
+        B     881.15356;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  345.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.084809;
+    B     0;
+    Tc    531.69;
+    n     1.4123;
+    Tmin  200.0;
+    Tmax  345.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (12.061 0.2961 -0.0001847 4.75e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-5.6430179 0.37669486 -0.00025089486 6.8683068e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   60528.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     324.181;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 32101.0; }
 }
 groups
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group CH2; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "prop-2-ene-1-thiol" "2-propene-1-thiol" "allylthiol" "allyl sulfhydrate" "ulikdjvnuxnqhs-uhfffaoysa-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   58660.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     330.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=91610.0
-}

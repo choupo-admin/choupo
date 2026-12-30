@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: maleic diamide  (C4H6N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        maleicDiamide;
+formula     C4H6N2O2;
+reviewStatus interim;
+InChIKey    BSSNZUFKXJJCBG-UPHRSURJSA-N;
+MW          114.104;      // g/mol [origin=calculated method=formula-sum]
+Tc          1008.72;      // K   [origin=predictive method=Tb/0.65]
+Pc          91.508;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5244;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          655.67;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      77398.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.7648627  2408.4717  -149.596);
+    Trange        (200.0  675.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8344838  0.00176601  0);
+    Trange        (200.0  655.7);
+}

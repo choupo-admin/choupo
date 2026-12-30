@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-aminoflavone  (C15H11NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        6Aminoflavone;
+formula     C15H11NO2;
+reviewStatus interim;
+InChIKey    YWHKBWPNCFDUPQ-UHFFFAOYSA-N;
+MW          237.258;      // g/mol [origin=calculated method=formula-sum]
+Tm          471.90;      // K   [origin=measured]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6935099  0.00104575  0);
+    Trange        (471.9  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-64.253277 1.2995252 -0.0010070945 3.1187935e-07);
+    Trange        (298.15  1000);
+}

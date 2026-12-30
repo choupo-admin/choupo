@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methanedithioic acid, cyclopentylamino-  (C6H11NS2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methanedithioicAcidCyclopentylamino;
+formula     C6H11NS2;
+reviewStatus interim;
+InChIKey    MTDZMEOZFIZQDE-UHFFFAOYSA-N;
+MW          161.281;      // g/mol [origin=calculated method=formula-sum]
+Tc          847.02;      // K   [origin=predictive method=Tb/0.65]
+Pc          52.464;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3488;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          550.56;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54535.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4612678  2112.4525  -76.445);
+    Trange        (200.0  570.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1446.4979 -1.0026798 0.00028152956);
+    Trange        (200.0  550.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0682973  0.00144108  0);
+    Trange        (200.0  550.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.594848;
+        B     2243.0598;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.061958797;
+    B     0;
+    Tc    847.02;
+    n     0.998703;
+    Tmin  200.0;
+    Tmax  550.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (0.33958727 0.61200935 -0.00036431311 7.7833473e-08);
+    Trange        (298.15  1000);
+}

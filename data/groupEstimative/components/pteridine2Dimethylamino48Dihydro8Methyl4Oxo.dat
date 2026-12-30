@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 2-dimethylamino-4,8-dihydro-8-methyl-4-oxo-  (C9H11N5O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine2Dimethylamino48Dihydro8Methyl4Oxo;
+formula     C9H11N5O;
+reviewStatus interim;
+InChIKey    ADLYPRGEWFGTLX-UHFFFAOYSA-N;
+MW          205.221;      // g/mol [origin=calculated method=formula-sum]
+Tc          1006.67;      // K   [origin=predictive method=Tb/0.65]
+Pc          38.332;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2390;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          654.33;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60242.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0446357  2219.6278  -104.775);
+    Trange        (200.0  674.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4345576  0.00142148  0);
+    Trange        (200.0  654.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.995624;
+        B     3383.791;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  654.3;
+    }
+}

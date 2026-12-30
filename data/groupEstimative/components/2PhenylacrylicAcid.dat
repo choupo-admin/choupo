@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-phenylacrylic acid  (C9H8O2, CAS 492-38-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Atropic acid  (C9H8O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2PhenylacrylicAcid;
 formula     C9H8O2;
+reviewStatus interim;
 CAS         492-38-6;
 InChIKey    ONPJWQSDZCGSQM-UHFFFAOYSA-N;
 MW          148.161;      // g/mol [origin=calculated method=formula-sum]
-Tc          807.56;      // K   [origin=predictive method=joback]
-Pc          38.340;      // bar [origin=predictive method=joback]
-omega       0.6708;      // -   [origin=predictive method=lee-kesler]
-Tb          574.27;      // K   [origin=predictive method=joback]
-HvapTb      54478.0;      // J/mol [origin=predictive method=joback]
+Tc          852.82;      // K   [origin=predictive method=Tb/0.65]
+Pc          75.609;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4661;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          554.33;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61451.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.695736  2105.7396  -105.347);
+    Trange        (390.0  574.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1452.9065 -1.1457214 0.00034215693);
+    Trange        (390.0  554.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9408928  0.00184207  0);
+    Trange        (390.0  554.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.365675;
+        B     2298.5291;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  390.0;
+        Tmax  554.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.7561782;
+        D     -0.00058299;
+        E     0;
+        Tmin  390.0;
+        Tmax  554.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.05082499;
+    B     0;
+    Tc    852.82;
+    n     0.778644;
+    Tmin  390.0;
+    Tmax  554.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-37.28 0.8106 -0.0005948 1.686e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-31.824278 0.79847062 -0.0006056582 1.861369e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -227190.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     444.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-127310.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group dCH2; count 1; } { group dC; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-phenylprop-2-enoic acid" "atropic acid" ".alpha.-phenyl acrylic acid" "benzeneacetic acid, .alpha.-methylene-" "acrylic acid, 2-phenyl-" "2-propenoic acid, 2-phenyl-" "2-phenylpropenoic acid" "alpha-phenylacrylic acid" "alpha-phenyl acrylic acid" "alpha-toluic acid, alpha-methylene-" "benzeneacetic acid, alpha-methylene-" ".alpha.-toluic acid, .alpha.-methylene-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -227190.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     444.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-127310.0
-}

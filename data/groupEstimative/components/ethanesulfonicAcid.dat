@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethanesulfonic acid  (C2H6O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethanesulfonicAcid;
+formula     C2H6O3S;
+reviewStatus interim;
+InChIKey    CCIVGXIOQKPBKL-UHFFFAOYSA-N;
+MW          110.127;      // g/mol [origin=calculated method=formula-sum]
+Tc          894.76;      // K   [origin=predictive method=Tb/0.65]
+Pc          77.144;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4747;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          581.59;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64415.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7573807  2269.8149  -103.905);
+    Trange        (260.0  601.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1807.28 -1.716741 0.00060728965);
+    Trange        (260.0  581.6);
+}
+surfaceTension   // network, screening only
+{
+    A     0.071187257;
+    B     0;
+    Tc    894.76;
+    n     1.04066;
+    Tmin  260.0;
+    Tmax  581.6;
+}

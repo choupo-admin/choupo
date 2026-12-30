@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4-Triazine-3,5(2H,4H)-dione, 4,6-dimethyl-  (C5H7N3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        124Triazine352H4HDione46Dimethyl;
+formula     C5H7N3O2;
+reviewStatus interim;
+InChIKey    YDZNYNCVEANOBE-UHFFFAOYSA-N;
+MW          141.130;      // g/mol [origin=calculated method=formula-sum]
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (9.3484802 0.57561524 -0.00032498328 5.2284013e-08);
+    Trange        (298.15  1000);
+}

@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: pristane  (C19H40, CAS 1921-70-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,6,10,14-Tetra-methylpentadecane  (C19H40)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        pristane;
 formula     C19H40;
+reviewStatus interim;
 CAS         1921-70-6;
 InChIKey    XOJVVFBFDXDTEG-UHFFFAOYSA-N;
 MW          268.529;      // g/mol [origin=calculated method=formula-sum]
-Tc          800.21;      // K   [origin=predictive method=joback]
-Pc          11.037;      // bar [origin=predictive method=joback]
-omega       0.7178;      // -   [origin=predictive method=lee-kesler]
-Tb          632.56;      // K   [origin=predictive method=joback]
-HvapTb      56336.0;      // J/mol [origin=predictive method=joback]
+Tc          875.33;      // K   [origin=predictive method=Tb/0.65]
+Pc          50.530;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3264;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          568.96;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57711.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1992932  1888.5414  -118.621);
+    Trange        (200.0  589.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1030.7056 -0.91214895 0.00031082288);
+    Trange        (200.0  569.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.9509052  0.00132707  0);
+    Trange        (200.0  569.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.569807;
+        B     2140.2019;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  569.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.643674;
+        D     -0.0012484;
+        E     0;
+        Tmin  200.0;
+        Tmax  569.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.046941836;
+    B     0;
+    Tc    875.33;
+    n     1.50407;
+    Tmin  200.0;
+    Tmax  569.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-21.111 1.83252 -0.0010226 2.129e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-83.264813 2.1303495 -0.0013097691 3.2387985e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -456610.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     857.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=99340.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH3; count 6; } { group CH2; count 9; } { group CH; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,6,10,14-tetramethylpentadecane" "bute hydrocarbon" "norphytan" "norphytane" "pristan" "pentadecane, 2,6,10,14-tetramethyl-" "2,6,10,10-tetramethylpentadecane" "tetramethylpentadecane" "2,6,10,14-tetramethyl-pentadecane" "2,10,14-tetramethylpentadecane" "2,6,10,14-tetramethylpentadecan" "pentadecane,6,10,14-tetramethyl-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -456610.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     857.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=99340.0
-}

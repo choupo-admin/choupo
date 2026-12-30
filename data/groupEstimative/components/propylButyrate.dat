@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: propyl butyrate  (C7H14O2, CAS 105-66-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: propyl butanoate  (C7H14O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        propylButyrate;
 formula     C7H14O2;
+reviewStatus interim;
 CAS         105-66-8;
 InChIKey    HUAZGNHGCJGYNP-UHFFFAOYSA-N;
 MW          130.187;      // g/mol [origin=calculated method=formula-sum]
-Tc          590.78;      // K   [origin=predictive method=joback]
-Pc          28.143;      // bar [origin=predictive method=joback]
-omega       0.4996;      // -   [origin=predictive method=lee-kesler]
-Tb          417.98;      // K   [origin=predictive method=joback]
-HvapTb      38583.0;      // J/mol [origin=predictive method=joback]
+Tc          596.70;      // K   [origin=measured]
+Pc          26.211;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3973;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          416.40;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      39746.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.0934504  1395.5135  -75.0054);
+    Trange        (200.0  436.4);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1236.3345 -1.420954 0.00062433769);
+    Trange        (200.0  416.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.9385516  0.00197185  0);
+    Trange        (200.0  416.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.235315;
+        B     1201.9966;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  416.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4085998;
+        D     -0.00202086;
+        E     0;
+        Tmin  200.0;
+        Tmax  416.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.069845536;
+    B     0;
+    Tc    596.70;
+    n     1.43569;
+    Tmin  200.0;
+    Tmax  416.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (21.934 0.61404 -0.0002624 1.5e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-11.238464 0.75844625 -0.00045488607 1.0564967e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -501290.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     487.213;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 46570.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 4; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "propyl butanoate" "butanoic acid, propyl ester" "butyric acid, propyl ester" "propyl n-butyrate" "n-propanol butyrate" "n-propyl butanoate" "n-propyl-n-butanoate" "1-propyl butyrate" "n-propyl butyrate" "n-propyl n-butyrate" "butyric acid propyl ester" "n-butyric acid n-propyl ester" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -505090.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     479.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-302310.0
-}

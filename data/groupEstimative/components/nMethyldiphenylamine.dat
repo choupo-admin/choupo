@@ -1,25 +1,60 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: n-methyldiphenylamine  (C13H13N, CAS 552-82-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: N-Methyl-N-phenylaniline  (C13H13N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nMethyldiphenylamine;
 formula     C13H13N;
+reviewStatus interim;
 CAS         552-82-9;
 InChIKey    DYFFAVRFJWYYQO-UHFFFAOYSA-N;
 MW          183.254;      // g/mol [origin=calculated method=formula-sum]
-Tc          803.38;      // K   [origin=predictive method=joback]
-Pc          30.659;      // bar [origin=predictive method=joback]
-omega       0.4853;      // -   [origin=predictive method=lee-kesler]
-Tb          562.84;      // K   [origin=predictive method=joback]
-HvapTb      51127.0;      // J/mol [origin=predictive method=joback]
+Tc          859.77;      // K   [origin=predictive method=Tb/0.65]
+Pc          54.183;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3577;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          558.85;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56206.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4473022  2098.589  -86.3629);
+    Trange        (270.0  578.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1328.9326 -0.96204268 0.00027513129);
+    Trange        (270.0  558.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  5.3196985  0.00130217  0);
+    Trange        (270.0  558.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.879766;
+        B     1981.3423;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  558.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.055336336;
+    B     0;
+    Tc    859.77;
+    n     0.812146;
+    Tmin  270.0;
+    Tmax  558.8;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +62,15 @@ idealGasHeatCapacity
     coefficients  (-87.43 1.20492 -0.0008584 2.319e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group ACH; count 10; } { group AC; count 2; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 1; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "n-methyl-n-phenyl-aniline" "n-methyl-n-phenylaniline" "benzenamine, n-methyl-n-phenyl-" "methyldiphenylamine" "diphenylamine, n-methyl-" "n,n-diphenylmethylamine" "diphenyl methylamine" "methyl-diphenyl-amine" "n-methyl diphenylamine" "n,n-diphenyl methylamine" "diphenylamine, n-methyl- (8ci)" "i672" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   228940.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     465.62;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=394180.0
 }
+groups
+{
+    unifac ( { group ACH; count 10; } { group AC; count 2; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 1; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-methyl-n-phenyl-aniline" "n-methyl-n-phenylaniline" "benzenamine, n-methyl-n-phenyl-" "methyldiphenylamine" "diphenylamine, n-methyl-" "n,n-diphenylmethylamine" "diphenyl methylamine" "methyl-diphenyl-amine" "n-methyl diphenylamine" "n,n-diphenyl methylamine" "diphenylamine, n-methyl- (8ci)" "i672" );

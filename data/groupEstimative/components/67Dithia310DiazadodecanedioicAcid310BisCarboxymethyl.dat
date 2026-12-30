@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6,7-Dithia-3,10-diazadodecanedioic acid, 3,10-bis(carboxymethyl)-  (C12H20N2O8S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        67Dithia310DiazadodecanedioicAcid310BisCarboxymethyl;
+formula     C12H20N2O8S2;
+reviewStatus interim;
+InChIKey    NCLFHODVXHJYEO-UHFFFAOYSA-N;
+MW          384.418;      // g/mol [origin=calculated method=formula-sum]

@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-dinitrobenzene  (C6H4N2O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        14Dinitrobenzene;
+formula     C6H4N2O4;
+reviewStatus interim;
+InChIKey    FYFDQJRXFWGIBS-UHFFFAOYSA-N;
+MW          168.108;      // g/mol [origin=calculated method=formula-sum]
+Tc          1003.74;      // K   [origin=predictive method=Tb/0.65]
+Pc          20.035;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0263;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          652.43;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47409.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          445.62;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: boiling point within 25 K for half of the compounds
+    coefficients  (3.5484104  2157.374  -43.4677);
+    Trange        (445.6  672.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -9.911069;
+        B     1345.9004;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  445.6;
+        Tmax  652.4;
+    }
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   57988.0;      // J/mol ideal gas [measured]
+    s_298     405.817;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 72388.0; }
+}

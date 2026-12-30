@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2-amino-5-(4-aminophenyl)-4,6-dimethyl-  (C12H14N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine2Amino54Aminophenyl46Dimethyl;
+formula     C12H14N4;
+reviewStatus interim;
+InChIKey    IFHIAOJUYOXPRM-UHFFFAOYSA-N;
+MW          214.272;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8953254  0.00064133  0);
+    Trange        (200.0  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-50.911283 1.1984811 -0.00082201125 2.1648114e-07);
+    Trange        (298.15  1000);
+}

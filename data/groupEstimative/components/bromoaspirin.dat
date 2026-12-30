@@ -1,31 +1,60 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: bromoaspirin  (C9H7BrO4, CAS 1503-53-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-(Acetyloxy)-5-bromobenzoic acid  (C9H7BrO4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        bromoaspirin;
 formula     C9H7BrO4;
+reviewStatus interim;
 CAS         1503-53-3;
 InChIKey    VRJBEVQGJOSGOX-UHFFFAOYSA-N;
 MW          259.055;      // g/mol [origin=calculated method=formula-sum]
-Tc          950.67;      // K   [origin=predictive method=joback]
-Pc          38.198;      // bar [origin=predictive method=joback]
-omega       1.0565;      // -   [origin=predictive method=lee-kesler]
-Tb          712.05;      // K   [origin=predictive method=joback]
-HvapTb      70234.0;      // J/mol [origin=predictive method=joback]
+Tc          954.77;      // K   [origin=predictive method=Tb/0.65]
+Pc          98.337;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5533;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          620.60;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      73450.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9351669  2439.3562  -125.746);
+    Trange        (340.0  640.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2040.9158 -1.8926966 0.00063827542);
+    Trange        (340.0  620.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3268505  0.00173998  0);
+    Trange        (340.0  620.6);
+}
+surfaceTension   // network, screening only
+{
+    A     0.070185086;
+    B     0;
+    Tc    954.77;
+    n     1.27021;
+    Tmin  340.0;
+    Tmax  620.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (27.6 0.69512 -0.00041232 7.66e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (8.3948343 0.8136174 -0.00059293724 1.6716075e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -616174.0;      // J/mol ideal gas [network, indicative only]
+    s_298     507.769;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 104217.0; }
 }
 groups
 {
@@ -33,9 +62,3 @@ groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Br; count 1; } { group COOH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-acetyloxy-5-bromanyl-benzoic acid" "sedasprin" "2-(acetyloxy)-5-bromobenzoic acid" "5-bromosalicylic acid acetate" "5-bromoacetylsalicylic acid" "acetyl 5-bromosalicylic acid" "2-acetoxy-5-bromobenzoic acid" "benzoic acid, 2-(acetyloxy)-5-bromo-" "5-bromo-2-acetylsalicylic acid" "acetyl-5-bromosalicylic acid" "2-acetyloxy-5-bromobenzoic acid" "salicylic acid, 5-bromo-, acetate" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -656720.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     543.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-521910.0
-}

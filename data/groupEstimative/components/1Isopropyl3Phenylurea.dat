@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-isopropyl-3-phenylurea  (C10H14N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Isopropyl3Phenylurea;
+formula     C10H14N2O;
+reviewStatus interim;
+InChIKey    CIBUQXSYGPGEGX-UHFFFAOYSA-N;
+MW          178.235;      // g/mol [origin=calculated method=formula-sum]
+Tc          970.98;      // K   [origin=predictive method=Tb/0.65]
+Pc          90.770;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5200;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          631.14;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      74739.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          429.30;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7228061  2270.3734  -149.829);
+    Trange        (429.3  651.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1491.643 -1.3376414 0.00042985643);
+    Trange        (429.3  631.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4099802  0.00135572  0);
+    Trange        (429.3  631.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.567986;
+        B     4393.4463;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  429.3;
+        Tmax  631.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.054848519;
+    B     0;
+    Tc    970.98;
+    n     1.05645;
+    Tmin  429.3;
+    Tmax  631.1;
+}

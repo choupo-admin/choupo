@@ -1,25 +1,68 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: butyramide  (C4H9NO, CAS 541-35-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: butanamide  (C4H9NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        butyramide;
 formula     C4H9NO;
+reviewStatus interim;
 CAS         541-35-5;
 InChIKey    DNSISZSEWVHGLH-UHFFFAOYSA-N;
 MW          87.122;      // g/mol [origin=calculated method=formula-sum]
-Tc          612.95;      // K   [origin=predictive method=joback]
-Pc          45.531;      // bar [origin=predictive method=joback]
-omega       0.5049;      // -   [origin=predictive method=lee-kesler]
-Tb          417.52;      // K   [origin=predictive method=joback]
-HvapTb      41885.0;      // J/mol [origin=predictive method=joback]
+Tc          777.40;      // K   [origin=predictive method=Tb/0.65]
+Pc          83.535;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5082;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          505.31;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55872.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          387.90;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.9976806  2180.2762  -68.551);
+    Trange        (387.9  525.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1337.1172 -1.2293913 0.00041914242);
+    Trange        (387.9  505.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.5839328  0.00211527  0);
+    Trange        (387.9  505.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.042599;
+        B     2062.4502;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  387.9;
+        Tmax  505.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.051043262;
+    B     0;
+    Tc    777.40;
+    n     0.760136;
+    Tmin  387.9;
+    Tmax  505.3;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -279200.0;      // J/mol ideal gas [measured]
+    s_298     346.311;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 72300.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +76,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group CdO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "butanamide" "n-butyramide" "n-butylamide" "butanimidic acid" "butanoic acid, amide" "butyroamide" "amide c4" "butyrylamide" "butyramid" "n-butanamide" "n-c3h7c(o)nh2" "c3h7c(o)nh2" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -204680.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     390.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-79670.0
-}

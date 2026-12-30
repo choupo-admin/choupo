@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Bromothioanisole  (C7H7BrS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Bromothioanisole;
+formula     C7H7BrS;
+reviewStatus interim;
+InChIKey    NKYFJZAKUPSUSH-UHFFFAOYSA-N;
+MW          203.097;      // g/mol [origin=calculated method=formula-sum]
+Tc          814.25;      // K   [origin=predictive method=Tb/0.65]
+Pc          49.245;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3296;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          529.26;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51136.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4520404  2073.3125  -62.9663);
+    Trange        (320.0  549.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1977.7248 -1.6214974 0.00051037747);
+    Trange        (320.0  529.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9878452  0.00122936  0);
+    Trange        (320.0  529.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.561628;
+        B     1709.0698;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  529.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9955256;
+        D     -0.00065487;
+        E     0;
+        Tmin  320.0;
+        Tmax  529.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.063656021;
+    B     0;
+    Tc    814.25;
+    n     1.02329;
+    Tmin  320.0;
+    Tmax  529.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-19.209072 0.67985853 -0.00053136673 1.688927e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   117772.0;      // J/mol ideal gas [network, indicative only]
+    s_298     386.361;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 62063.0; }
+}

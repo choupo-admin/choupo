@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (22E)-stigmasta-5,22-dien-3.beta.-ol  (C29H48O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        22EStigmasta522Dien3BetaOl;
+formula     C29H48O;
+reviewStatus interim;
+InChIKey    HCXVJBMSMIARIN-PHZDYDNGSA-N;
+MW          412.702;      // g/mol [origin=calculated method=formula-sum]
+Tc          1137.14;      // K   [origin=predictive method=Tb/0.65]
+Pc          8.573;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.1000;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          739.14;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      39665.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          435.07;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (2.4112024  1525.7951  -104.84);
+    Trange        (435.1  759.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.8657281  -0.00052728  0);
+    Trange        (435.1  739.1);
+}
+surfaceTension   // network, screening only
+{
+    A     0.045611331;
+    B     0;
+    Tc    1137.14;
+    n     1.92484;
+    Tmin  435.1;
+    Tmax  739.1;
+}

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methylphosphonic acid, dichloro-  (CH3Cl2O3P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methylphosphonicAcidDichloro;
+formula     CH3Cl2O3P;
+reviewStatus interim;
+InChIKey    IXTGXVWLIBNABC-UHFFFAOYSA-N;
+MW          164.906;      // g/mol [origin=calculated method=formula-sum]
+Tc          957.42;      // K   [origin=predictive method=Tb/0.65]
+Pc          62.019;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3973;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          622.32;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66124.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4493921  2214.144  -124.056);
+    Trange        (200.0  642.3);
+}

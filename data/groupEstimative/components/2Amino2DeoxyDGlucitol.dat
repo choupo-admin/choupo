@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Amino-2-deoxy-D-glucitol-  (C6H15NO5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Amino2DeoxyDGlucitol;
+formula     C6H15NO5;
+reviewStatus interim;
+InChIKey    FQORWEQXRQVPBZ-SLPGGIOYSA-N;
+MW          181.188;      // g/mol [origin=calculated method=formula-sum]
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (45.418974 0.76632843 -0.00031341745 5.1297195e-09);
+    Trange        (298.15  1000);
+}

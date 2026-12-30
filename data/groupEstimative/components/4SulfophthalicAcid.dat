@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Sulfophthalic acid  (C8H6O7S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4SulfophthalicAcid;
+formula     C8H6O7S;
+reviewStatus interim;
+InChIKey    WNKQDGLSQUASME-UHFFFAOYSA-N;
+MW          246.189;      // g/mol [origin=calculated method=formula-sum]
+Tc          1145.56;      // K   [origin=predictive method=Tb/0.65]
+Pc          66.714;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4142;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          744.62;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      82594.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3654929  2442.8102  -184.309);
+    Trange        (420.0  764.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (2585.2279 -3.3822189 0.0013981562);
+    Trange        (420.0  744.6);
+}

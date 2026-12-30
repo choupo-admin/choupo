@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2',4,4'-tetrabromodiphenyl ether  (C12H6Br4O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2244TetrabromodiphenylEther;
+formula     C12H6Br4O;
+reviewStatus interim;
+InChIKey    XYBSIYMGXVUVGY-UHFFFAOYSA-N;
+MW          485.795;      // g/mol [origin=calculated method=formula-sum]
+Tc          1049.65;      // K   [origin=predictive method=Tb/0.65]
+Pc          47.690;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3130;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          682.27;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66701.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          356.90;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2763809  2436.7769  -111.685);
+    Trange        (356.9  702.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.275985;
+        B     2974.3174;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  356.9;
+        Tmax  682.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.087718199;
+    B     0;
+    Tc    1049.65;
+    n     2.11559;
+    Tmin  356.9;
+    Tmax  682.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-19.547565 1.1344603 -0.0010072694 3.5066374e-07);
+    Trange        (298.15  1000);
+}

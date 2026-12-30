@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Chloro-2ʹ,3ʹ-dideoxyadenosine  (C10H12ClN5O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Chloro23Dideoxyadenosine;
+formula     C10H12ClN5O2;
+reviewStatus interim;
+InChIKey    FNLILOONPKMGST-NTSWFWBYSA-N;
+MW          269.689;      // g/mol [origin=calculated method=formula-sum]

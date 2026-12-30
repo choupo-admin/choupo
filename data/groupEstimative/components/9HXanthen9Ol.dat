@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 9H-xanthen-9-ol  (C13H10O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        9HXanthen9Ol;
+formula     C13H10O2;
+reviewStatus interim;
+InChIKey    JFRMYMMIJXLMBB-UHFFFAOYSA-N;
+MW          198.221;      // g/mol [origin=calculated method=formula-sum]
+Tc          908.35;      // K   [origin=predictive method=Tb/0.65]
+Pc          49.831;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3286;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          590.42;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58243.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3408692  2153.4592  -93.6808);
+    Trange        (400.0  610.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4168047  0.00116848  0);
+    Trange        (400.0  590.4);
+}
+surfaceTension   // network, screening only
+{
+    A     0.053638565;
+    B     0;
+    Tc    908.35;
+    n     0.708555;
+    Tmin  400.0;
+    Tmax  590.4;
+}

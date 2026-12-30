@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Temozolomide  (C6H6N6O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        temozolomide;
+formula     C6H6N6O2;
+reviewStatus interim;
+InChIKey    BPEGJWRSRHCHSN-UHFFFAOYSA-N;
+MW          194.154;      // g/mol [origin=calculated method=formula-sum]

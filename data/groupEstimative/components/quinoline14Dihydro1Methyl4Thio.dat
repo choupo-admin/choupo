@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinoline, 1,4-dihydro-1-methyl-4-thio-  (C10H9NS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinoline14Dihydro1Methyl4Thio;
+formula     C10H9NS;
+reviewStatus interim;
+InChIKey    UHFHXGARFLWEAF-UHFFFAOYSA-N;
+MW          175.249;      // g/mol [origin=calculated method=formula-sum]
+Tc          1029.71;      // K   [origin=predictive method=Tb/0.65]
+Pc          35.287;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2106;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          669.31;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60245.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9497406  2214.4258  -107.846);
+    Trange        (200.0  689.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1550.9977 -1.2172812 0.00036744693);
+    Trange        (200.0  669.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1664929  0.00140018  0);
+    Trange        (200.0  669.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.884037;
+        B     2649.427;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  669.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.071400586;
+    B     0;
+    Tc    1029.71;
+    n     1.31563;
+    Tmin  200.0;
+    Tmax  669.3;
+}

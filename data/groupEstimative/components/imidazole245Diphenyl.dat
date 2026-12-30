@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: imidazole, 2,4(5)-diphenyl-  (C15H12N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        imidazole245Diphenyl;
+formula     C15H12N2;
+reviewStatus interim;
+InChIKey    FHHCKYIBYRNHOZ-UHFFFAOYSA-N;
+MW          220.275;      // g/mol [origin=calculated method=formula-sum]
+Tc          1148.62;      // K   [origin=predictive method=Tb/0.65]
+Pc          24.293;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0827;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          746.60;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60306.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.519555  2184.8972  -124.807);
+    Trange        (200.0  766.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5354895  0.0011971  0);
+    Trange        (200.0  746.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.422148;
+        B     3417.418;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  746.6;
+    }
+}

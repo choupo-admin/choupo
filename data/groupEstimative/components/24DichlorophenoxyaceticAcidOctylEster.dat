@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4-dichlorophenoxyacetic acid, octyl ester  (C16H22Cl2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        24DichlorophenoxyaceticAcidOctylEster;
+formula     C16H22Cl2O3;
+reviewStatus interim;
+InChIKey    JWEDKKSQRXHXJD-UHFFFAOYSA-N;
+MW          333.249;      // g/mol [origin=calculated method=formula-sum]
+Tc          1016.50;      // K   [origin=predictive method=Tb/0.65]
+Pc          57.759;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3755;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          660.73;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68450.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.4243519  2383.9217  -121.212);
+    Trange        (200.0  680.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1467.0431 -1.2114207 0.00038150143);
+    Trange        (200.0  660.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.9341923  0.00117322  0);
+    Trange        (200.0  660.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.165243;
+        B     3043.4614;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  660.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.872161;
+        D     -0.00043325;
+        E     0;
+        Tmin  200.0;
+        Tmax  660.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.06537018;
+    B     0;
+    Tc    1016.50;
+    n     1.81802;
+    Tmin  200.0;
+    Tmax  660.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-23.408704 1.636734 -0.0010792396 2.8308552e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -613768.5;      // J/mol ideal gas [network, indicative only]
+    s_298     823.125;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 106212.0; }
+}

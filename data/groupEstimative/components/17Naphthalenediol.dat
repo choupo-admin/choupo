@@ -1,25 +1,47 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,7-naphthalenediol  (C10H8O2, CAS 575-38-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,7-Naphthalenediol  (C10H8O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        17Naphthalenediol;
 formula     C10H8O2;
+reviewStatus interim;
 CAS         575-38-2;
 InChIKey    ZUVBIBLYOCVYJU-UHFFFAOYSA-N;
 MW          160.172;      // g/mol [origin=calculated method=formula-sum]
-Tc          895.85;      // K   [origin=predictive method=joback]
-Pc          58.809;      // bar [origin=predictive method=joback]
-omega       0.8497;      // -   [origin=predictive method=lee-kesler]
-Tb          635.30;      // K   [origin=predictive method=joback]
-HvapTb      67798.0;      // J/mol [origin=predictive method=joback]
+Tc          956.15;      // K   [origin=predictive method=Tb/0.65]
+Pc          66.048;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4182;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          621.50;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67149.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5072097  2231.5374  -125.766);
+    Trange        (460.0  641.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1641.7533 -1.3887488 0.000424951);
+    Trange        (460.0  621.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3095298  0.00124081  0);
+    Trange        (460.0  621.5);
+}
+surfaceTension   // network, screening only
+{
+    A     0.056475273;
+    B     0;
+    Tc    956.15;
+    n     0.593446;
+    Tmin  460.0;
+    Tmax  621.5;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +49,15 @@ idealGasHeatCapacity
     coefficients  (-89.39 1.1804 -0.00120084 4.806e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group ACH; count 6; } { group AC; count 2; } { group ACOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group dCH_ring; count 6; } { group dC_ring; count 4; } { group OH_phenol; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "naphthalene-1,7-diol" "1,7-dihydroxynaphthalene" "napthalene-1,7-diol" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -176750.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     383.15;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-56860.0
 }
+groups
+{
+    unifac ( { group ACH; count 6; } { group AC; count 2; } { group ACOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group dCH_ring; count 6; } { group dC_ring; count 4; } { group OH_phenol; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "naphthalene-1,7-diol" "1,7-dihydroxynaphthalene" "napthalene-1,7-diol" );

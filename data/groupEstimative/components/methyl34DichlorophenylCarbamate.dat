@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Methyl (3,4-dichlorophenyl)-carbamate  (C8H7Cl2NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methyl34DichlorophenylCarbamate;
+formula     C8H7Cl2NO2;
+reviewStatus interim;
+InChIKey    WOZQBERUBLYCEG-UHFFFAOYSA-N;
+MW          220.049;      // g/mol [origin=calculated method=formula-sum]
+Tc          972.40;      // K   [origin=predictive method=Tb/0.65]
+Pc          57.349;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3720;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          632.06;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65604.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3923622  2243.3749  -120.651);
+    Trange        (390.0  652.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1827.0318 -1.6125113 0.00051624691);
+    Trange        (390.0  632.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3098908  0.00155356  0);
+    Trange        (390.0  632.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.581536;
+        B     3509.3218;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  390.0;
+        Tmax  632.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7624628;
+        D     -0.00052261;
+        E     0;
+        Tmin  390.0;
+        Tmax  632.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.065186922;
+    B     0;
+    Tc    972.40;
+    n     1.28968;
+    Tmin  390.0;
+    Tmax  632.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (7.9683366 0.79678378 -0.00057478909 1.6113108e-07);
+    Trange        (298.15  1000);
+}

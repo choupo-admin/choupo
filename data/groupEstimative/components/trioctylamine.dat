@@ -1,25 +1,65 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: trioctylamine  (C24H51N, CAS 1116-76-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: trioctylamine  (C24H51N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        trioctylamine;
 formula     C24H51N;
+reviewStatus interim;
 CAS         1116-76-3;
 InChIKey    XTAZYLNFDRKIHJ-UHFFFAOYSA-N;
 MW          353.679;      // g/mol [origin=calculated method=formula-sum]
-Tc          932.67;      // K   [origin=predictive method=joback]
-Pc          8.052;      // bar [origin=predictive method=joback]
-omega       0.7623;      // -   [origin=predictive method=lee-kesler]
-Tb          761.16;      // K   [origin=predictive method=joback]
-HvapTb      71061.0;      // J/mol [origin=predictive method=joback]
+Tc          1044.80;      // K   [origin=predictive method=Tb/0.65]
+Pc          37.081;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2194;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          679.12;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63902.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          238.69;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8259906  2016.5692  -151.258);
+    Trange        (238.7  699.1);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (997.28924 -0.68984327 0.00018630808);
+    Trange        (238.7  679.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  6.0488188  0.00218963  -9.05e-07);
+    Trange        (238.7  679.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -14.774566;
+        B     2979.7426;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  238.7;
+        Tmax  679.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5567272;
+        D     -0.00112664;
+        E     0;
+        Tmin  238.7;
+        Tmax  679.1;
+    }
 }
 idealGasHeatCapacity
 {
@@ -27,15 +67,15 @@ idealGasHeatCapacity
     coefficients  (-29.619 2.40776 -0.0013944 3.118e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 3; } { group CH2; count 20; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 3; } { group CH2; count 21; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "n,n-dioctyloctan-1-amine" "tri-n-octylamine" "tricaprylamine" "tricaprylylamine" "1-octanamine, n,n-dioctyl-" "tri-n-caprylylamine" "alamine 336s" "tri-normal-octylamine" "farmin 08" "tri(n-octyl)amine" "1-octanamine,n-dioctyl-" "n,n-dioctyl-1-octanamine" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -471160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1106.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=261980.0
 }
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 20; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2; count 21; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n,n-dioctyloctan-1-amine" "tri-n-octylamine" "tricaprylamine" "tricaprylylamine" "1-octanamine, n,n-dioctyl-" "tri-n-caprylylamine" "alamine 336s" "tri-normal-octylamine" "farmin 08" "tri(n-octyl)amine" "1-octanamine,n-dioctyl-" "n,n-dioctyl-1-octanamine" );

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyclohexane, 4,6-diamino-1,2,3-trihydroxy- -  (C6H14N2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cyclohexane46Diamino123Trihydroxy;
+formula     C6H14N2O3;
+reviewStatus interim;
+InChIKey    DTFAJAKTSMLKAT-UHFFFAOYSA-N;
+MW          162.189;      // g/mol [origin=calculated method=formula-sum]
+Tc          1120.83;      // K   [origin=predictive method=Tb/0.65]
+Pc          25.836;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1031;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          728.54;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60136.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.574032  2151.5008  -125.592);
+    Trange        (200.0  748.5);
+}

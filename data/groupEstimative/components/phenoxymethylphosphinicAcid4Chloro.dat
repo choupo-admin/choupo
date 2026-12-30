@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenoxymethylphosphinic acid, 4-chloro-  (C7H8ClO3P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phenoxymethylphosphinicAcid4Chloro;
+formula     C7H8ClO3P;
+reviewStatus interim;
+InChIKey    CWAYJBCRJNOWLY-UHFFFAOYSA-N;
+MW          206.562;      // g/mol [origin=calculated method=formula-sum]
+Tc          1096.22;      // K   [origin=predictive method=Tb/0.65]
+Pc          42.632;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2712;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          712.54;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68524.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0699255  2343.023  -136.042);
+    Trange        (200.0  732.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1847.0159 -1.8769167 0.00068445998);
+    Trange        (200.0  712.5);
+}

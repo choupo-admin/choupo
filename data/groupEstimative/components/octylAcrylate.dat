@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: octyl acrylate  (C11H20O2, CAS 2499-59-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Octyl acrylate  (C11H20O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        octylAcrylate;
 formula     C11H20O2;
+reviewStatus interim;
 CAS         2499-59-4;
 InChIKey    ANISOHQJBAQUQP-UHFFFAOYSA-N;
 MW          184.279;      // g/mol [origin=calculated method=formula-sum]
-Tc          677.42;      // K   [origin=predictive method=joback]
-Pc          20.163;      // bar [origin=predictive method=joback]
-omega       0.6685;      // -   [origin=predictive method=lee-kesler]
-Tb          506.18;      // K   [origin=predictive method=joback]
-HvapTb      46817.0;      // J/mol [origin=predictive method=joback]
+Tc          779.44;      // K   [origin=predictive method=Tb/0.65]
+Pc          53.850;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3547;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          506.64;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51037.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4186153  1875.0124  -81.7435);
+    Trange        (200.0  526.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1184.0068 -1.1107277 0.00040351362);
+    Trange        (200.0  506.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4604886  0.00141405  0);
+    Trange        (200.0  506.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.787727;
+        B     1663.705;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  506.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4964504;
+        D     -0.00159213;
+        E     0;
+        Tmin  200.0;
+        Tmax  506.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.059637025;
+    B     0;
+    Tc    779.44;
+    n     1.56227;
+    Tmin  200.0;
+    Tmax  506.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (15.307 0.97402 -0.0005029 8e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-30.718948 1.1741288 -0.00073093931 1.8016946e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -465635.0;      // J/mol ideal gas [network, indicative only]
+    s_298     630.929;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 65075.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 7; } { group dCH2; count 1; } { group dCH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "octyl prop-2-enoate" "2-propenoic acid, octyl ester" "acrylic acid, octyl ester" "n-octyl acrylate" "acrylic acid octyl ester" "acrylic acid, octyl ester (8ci)" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -462220.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     631.16;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-180790.0
-}

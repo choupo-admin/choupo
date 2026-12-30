@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Brompyrazone  (C10H8BrN3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        brompyrazone;
+formula     C10H8BrN3O;
+reviewStatus interim;
+InChIKey    ODNZLRLWXRXPOH-UHFFFAOYSA-N;
+MW          266.098;      // g/mol [origin=calculated method=formula-sum]

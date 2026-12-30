@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dibromofluoromethane  (CHBr2F)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dibromofluoromethane;
+formula     CHBr2F;
+reviewStatus interim;
+InChIKey    LTUTVFXOEGMHMP-UHFFFAOYSA-N;
+MW          191.825;      // g/mol [origin=calculated method=formula-sum]
+Tc          514.26;      // K   [origin=predictive method=Tb/0.65]
+Pc          37.170;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2337;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          334.27;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      29907.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1412688  1223.2916  -38.4713);
+    Trange        (200.0  354.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (3505.5808 -4.126517 0.0019027893);
+    Trange        (200.0  334.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.325425;
+        B     988.57483;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  334.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.14559123;
+    B     0;
+    Tc    514.26;
+    n     1.78721;
+    Tmin  200.0;
+    Tmax  334.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (23.652582 0.20251252 -0.00024400727 1.0409733e-07);
+    Trange        (298.15  1000);
+}

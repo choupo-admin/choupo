@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-bromo-7-amino-9-fluorenol  (C13H10BrNO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Bromo7Amino9Fluorenol;
+formula     C13H10BrNO;
+reviewStatus interim;
+InChIKey    PUQGLFHFIJAAOI-UHFFFAOYSA-N;
+MW          276.133;      // g/mol [origin=calculated method=formula-sum]

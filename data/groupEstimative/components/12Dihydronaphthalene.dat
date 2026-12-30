@@ -1,25 +1,81 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,2-dihydronaphthalene  (C10H10, CAS 447-53-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,2-dihydronaphthalene  (C10H10)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        12Dihydronaphthalene;
 formula     C10H10;
+reviewStatus interim;
 CAS         447-53-0;
 InChIKey    KEIFWROAQVVDBN-UHFFFAOYSA-N;
-MW          130.19;      // g/mol [origin=calculated method=formula-sum]
-Tc          710.06;      // K   [origin=predictive method=joback]
-Pc          37.271;      // bar [origin=predictive method=joback]
-omega       0.3461;      // -   [origin=predictive method=lee-kesler]
-Tb          474.90;      // K   [origin=predictive method=joback]
-HvapTb      41478.0;      // J/mol [origin=predictive method=joback]
+MW          130.190;      // g/mol [origin=calculated method=formula-sum]
+Tc          743.56;      // K   [origin=predictive method=Tb/0.65]
+Pc          48.536;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3231;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          483.32;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      46773.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          264.38;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.397027  1843.7591  -63.4506);
+    Trange        (264.4  503.3);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1303.9647 -1.1501636 0.00039365543);
+    Trange        (264.4  483.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.6783966  0.00257306  -1.1105e-06);
+    Trange        (264.4  483.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.309492;
+        B     1513.9513;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  264.4;
+        Tmax  483.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.7690538;
+        D     -0.00079406;
+        E     0;
+        Tmin  264.4;
+        Tmax  483.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.061744034;
+    B     0;
+    Tc    743.56;
+    n     1.00328;
+    Tmin  264.4;
+    Tmax  483.3;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   144718.5;      // J/mol ideal gas [network, indicative only]
+    s_298     352.968;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 51900.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +89,3 @@ groups
     joback ( { group CH2_ring; count 2; } { group dCH_ring; count 6; } { group dC_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dialin" "1,2-dialin" "diolin" "delta1-dialin" "naphthalene, 1,2-dihydro-" "dialin (van)" "dihydronaphthalene" "1,2-dihydro-naphthalene" "naphthalene, dihydro-" "delta(1)-dialin" " currency1-dialin" "naphthalene,2-dihydro-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   120090.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     367.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=222420.0
-}

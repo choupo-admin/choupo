@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Camphenamine  (C10H17N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        camphenamine;
+formula     C10H17N;
+reviewStatus interim;
+InChIKey    DMELIBGVYFEADI-UHFFFAOYSA-N;
+MW          151.253;      // g/mol [origin=calculated method=formula-sum]
+Tc          729.25;      // K   [origin=predictive method=Tb/0.65]
+Pc          38.418;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2421;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          474.01;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      43287.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1033293  1668.5352  -66.8166);
+    Trange        (200.0  494.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1188.4441 -0.98785625 0.00032840047);
+    Trange        (200.0  474.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1402495  0.00154221  0);
+    Trange        (200.0  474.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.889853;
+        B     1757.5609;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  474.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7796576;
+        D     -0.00115192;
+        E     0;
+        Tmin  200.0;
+        Tmax  474.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.053901543;
+    B     0;
+    Tc    729.25;
+    n     1.09323;
+    Tmin  200.0;
+    Tmax  474.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -8192.0;      // J/mol ideal gas [network, indicative only]
+    s_298     451.935;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 56004.0; }
+}

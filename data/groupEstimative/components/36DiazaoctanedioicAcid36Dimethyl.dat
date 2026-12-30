@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,6-Diazaoctanedioic acid, 3,6-dimethyl-  (C8H16N2O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        36DiazaoctanedioicAcid36Dimethyl;
+formula     C8H16N2O4;
+reviewStatus interim;
+InChIKey    AVHSSMVTBDPMIP-UHFFFAOYSA-N;
+MW          204.226;      // g/mol [origin=calculated method=formula-sum]
+Tc          972.42;      // K   [origin=predictive method=Tb/0.65]
+Pc          116.732;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.6049;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          632.07;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      79076.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9833997  2396.5769  -150.609);
+    Trange        (200.0  652.1);
+}

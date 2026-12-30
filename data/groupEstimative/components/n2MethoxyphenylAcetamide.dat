@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(2-Methoxyphenyl)-acetamide  (C9H11NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n2MethoxyphenylAcetamide;
+formula     C9H11NO2;
+reviewStatus interim;
+InChIKey    FGOFNVXHDGQVBG-UHFFFAOYSA-N;
+MW          165.192;      // g/mol [origin=calculated method=formula-sum]
+Tc          873.37;      // K   [origin=predictive method=Tb/0.65]
+Pc          84.395;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5046;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          567.69;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64316.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8401767  2242.0656  -103.925);
+    Trange        (370.0  587.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1482.2451 -1.23607 0.00038623069);
+    Trange        (370.0  567.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2278506  0.00157958  0);
+    Trange        (370.0  567.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.177244;
+        B     3147.2695;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  567.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.684741;
+        D     -0.0003811;
+        E     0;
+        Tmin  370.0;
+        Tmax  567.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.057886599;
+    B     0;
+    Tc    873.37;
+    n     0.879512;
+    Tmin  370.0;
+    Tmax  567.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-23.057846 0.85888832 -0.00058420459 1.5606344e-07);
+    Trange        (298.15  1000);
+}

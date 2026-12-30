@@ -1,0 +1,43 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,5,5,11,11,15,15-octamethylcycloeicosane  (C28H56)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        115511111515Octamethylcycloeicosane;
+formula     C28H56;
+reviewStatus interim;
+InChIKey    FYZUWFKIDZBPTE-UHFFFAOYSA-N;
+MW          392.756;      // g/mol [origin=calculated method=formula-sum]
+Tc          1034.24;      // K   [origin=predictive method=Tb/0.65]
+Pc          36.874;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2202;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          672.26;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62516.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          439.20;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8774045  2074.5654  -136.427);
+    Trange        (439.2  692.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.3954791  0.00089861  0);
+    Trange        (439.2  672.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.620445;
+        B     4226.1709;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  439.2;
+        Tmax  672.3;
+    }
+}

@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: α-Oxo-1H-indole-3-propanoic acid  (C11H9NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        oxo1HIndole3PropanoicAcid;
+formula     C11H9NO3;
+reviewStatus interim;
+InChIKey    RSTKLPZEZYGQPY-UHFFFAOYSA-N;
+MW          203.197;      // g/mol [origin=calculated method=formula-sum]
+Tc          1098.36;      // K   [origin=predictive method=Tb/0.65]
+Pc          55.896;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3590;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          713.93;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      74693.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2732318  2379.1843  -156.421);
+    Trange        (490.0  733.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4532501  0.00125988  0);
+    Trange        (490.0  713.9);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -343111.0;      // J/mol ideal gas [network, indicative only]
+    s_298     533.990;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 115915.0; }
+}

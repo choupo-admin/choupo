@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tris(2,4-dimethylphenyl) phosphate  (C24H27O4P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tris24DimethylphenylPhosphate;
+formula     C24H27O4P;
+reviewStatus interim;
+InChIKey    KOWVWXQNQNCRRS-UHFFFAOYSA-N;
+MW          410.450;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1484.9221 -1.3326664 0.00046161161);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.2964326  0.00080891  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.078313381;
+    B     0;
+    Tc    1153.85;
+    n     2.53853;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-69.136694 2.2008262 -0.0014982324 4.0559456e-07);
+    Trange        (298.15  1000);
+}

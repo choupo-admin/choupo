@@ -1,31 +1,87 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: methyl lignocerate  (C25H50O2, CAS 2442-49-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: methyl tetracosanoate  (C25H50O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        methylLignocerate;
 formula     C25H50O2;
+reviewStatus interim;
 CAS         2442-49-1;
 InChIKey    XUDJZDNUVZHSKZ-UHFFFAOYSA-N;
 MW          382.673;      // g/mol [origin=calculated method=formula-sum]
-Tc          1016.05;      // K   [origin=predictive method=joback]
-Pc          7.661;      // bar [origin=predictive method=joback]
-omega       0.7246;      // -   [origin=predictive method=lee-kesler]
-Tb          829.82;      // K   [origin=predictive method=joback]
-HvapTb      78651.0;      // J/mol [origin=predictive method=joback]
+Tc          1103.30;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.395;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2568;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          717.14;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69524.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          331.20;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9443071  2196.8916  -159.357);
+    Trange        (331.2  737.1);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1089.2467 -0.84829513 0.00024490514);
+    Trange        (331.2  717.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.3295612  0.00118642  0);
+    Trange        (331.2  717.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -12.105028;
+        B     2309.14;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  331.2;
+        Tmax  717.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5527206;
+        D     -0.00102032;
+        E     0;
+        Tmin  331.2;
+        Tmax  717.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.053941558;
+    B     0;
+    Tc    1103.30;
+    n     2.00019;
+    Tmin  331.2;
+    Tmax  717.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (5.572 2.32404 -0.0012416 2.292e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-86.772233 2.7231452 -0.0016463863 3.9105747e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -863101.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     1189.046;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 135700.0; }
 }
 groups
 {
@@ -33,9 +89,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 22; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl tetracosanoate" "lignoceric acid methyl ester" "tetracosanoic acid methyl ester" "tetracosanoic acid, methyl ester" "methyl tetracosanoic acid" "tetracosanoic acid,methyl ester" "a(3/4)a ea(1/4)xo yen" "tetracosanoic acid methyl ester (fame mix)" "2450b6fa-63f4-4631-86de-6cdf98a1449a" "lignocericacid methyl ester; methyl lignocerate; methyl tetracosanoate" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -876610.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1181.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-150750.0
-}

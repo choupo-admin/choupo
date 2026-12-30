@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 4-amino-7-hydroxy-2-methylmercapto-  (C7H7N5OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine4Amino7Hydroxy2Methylmercapto;
+formula     C7H7N5OS;
+reviewStatus interim;
+InChIKey    KARNFFCWBOOONH-UHFFFAOYSA-N;
+MW          209.227;      // g/mol [origin=calculated method=formula-sum]

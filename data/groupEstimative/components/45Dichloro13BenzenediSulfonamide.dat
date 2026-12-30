@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,5-Dichloro-1,3-benzenedi-sulfonamide  (C6H6Cl2N2O4S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        45Dichloro13BenzenediSulfonamide;
+formula     C6H6Cl2N2O4S2;
+reviewStatus interim;
+InChIKey    GJQPMPFPNINLKP-UHFFFAOYSA-N;
+MW          305.144;      // g/mol [origin=calculated method=formula-sum]
+Tc          1082.78;      // K   [origin=predictive method=Tb/0.65]
+Pc          11.242;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.1000;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          703.81;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      42205.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (2.753542  1696.5745  -86.3854);
+    Trange        (510.0  723.8);
+}

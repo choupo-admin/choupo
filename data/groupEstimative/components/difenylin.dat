@@ -1,31 +1,72 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: difenylin  (C12H12N2, CAS 492-17-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: [1,1'-Biphenyl]-2,4'-diamine  (C12H12N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        difenylin;
 formula     C12H12N2;
+reviewStatus interim;
 CAS         492-17-1;
 InChIKey    RDMFEHLCCOQUMH-UHFFFAOYSA-N;
 MW          184.242;      // g/mol [origin=calculated method=formula-sum]
-Tc          947.94;      // K   [origin=predictive method=joback]
-Pc          37.916;      // bar [origin=predictive method=joback]
-omega       0.7460;      // -   [origin=predictive method=lee-kesler]
-Tb          682.54;      // K   [origin=predictive method=joback]
-HvapTb      69464.0;      // J/mol [origin=predictive method=joback]
+Tc          1028.10;      // K   [origin=predictive method=Tb/0.65]
+Pc          26.042;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1087;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          668.27;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54616.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.6526363  2081.9963  -97.3746);
+    Trange        (330.0  688.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1655.3059 -1.6818015 0.00060190439);
+    Trange        (330.0  668.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.477504  0.00121974  0);
+    Trange        (330.0  668.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.220934;
+        B     3960.3647;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  668.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.07362639;
+    B     0;
+    Tc    1028.10;
+    n     1.17523;
+    Tmin  330.0;
+    Tmax  668.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-34.25 0.9908 -0.00064412 1.548e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-63.480336 1.1521051 -0.0008560237 2.5540211e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   226690.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     501.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=388620.0
 }
 groups
 {
@@ -33,9 +74,3 @@ groups
     joback ( { group dCH_ring; count 8; } { group dC_ring; count 4; } { group NH2; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(4-aminophenyl)aniline" "2,4'-diaminobiphenyl" "2,4'-diphenyldiamine" "diphenyline" "o,p'-bianiline" "o,p'-dianiline" "2,4'-biphenyldiamine" "o,p'-diaminobiphenyl" "ortho,para'-bianiline" "2,4'-diaminodiphenyl" "ortho,para'-diaminobiphenyl" "2,4'-diamino-1,1'-biphenyl" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   226690.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     501.44;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=388620.0
-}

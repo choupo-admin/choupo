@@ -1,31 +1,67 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-bromo-2-propanol  (C3H7BrO, CAS 19686-73-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-Bromo-2-propanol  (C3H7BrO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Bromo2Propanol;
 formula     C3H7BrO;
+reviewStatus interim;
 CAS         19686-73-8;
 InChIKey    WEGOLYBUWCMMMY-UHFFFAOYSA-N;
 MW          138.992;      // g/mol [origin=calculated method=formula-sum]
-Tc          611.13;      // K   [origin=predictive method=joback]
-Pc          55.942;      // bar [origin=predictive method=joback]
-omega       0.7182;      // -   [origin=predictive method=lee-kesler]
-Tb          426.14;      // K   [origin=predictive method=joback]
-HvapTb      44998.0;      // J/mol [origin=predictive method=joback]
+Tc          638.70;      // K   [origin=predictive method=Tb/0.65]
+Pc          66.103;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4237;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          415.15;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44108.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6252991  1596.4404  -69.5712);
+    Trange        (200.0  435.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1833.0348 -1.2095557 0.00033643249);
+    Trange        (200.0  415.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.574453;
+        B     2462.9707;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  415.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.059860313;
+    B     0;
+    Tc    638.70;
+    n     0.793476;
+    Tmin  200.0;
+    Tmax  415.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (11.961 0.36692 -0.0002444 6.79e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (6.980018 0.39793237 -0.00025063869 6.3748998e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -249262.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     367.909;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 52332.0; }
 }
 groups
 {
@@ -33,9 +69,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group Br; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-bromanylpropan-2-ol" "2-propanol, 1-bromo-" "1-bromopropan-2-ol" "2-hydroxypropyl bromide" "2-propanol, 1-bromo-, (r)-" "propylene bromohydrin" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -236430.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     365.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-150560.0
-}

@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,8-dioxa-9-cyclopentadecanone  (C13H24O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        18Dioxa9Cyclopentadecanone;
+formula     C13H24O3;
+reviewStatus interim;
+InChIKey    VKYKDLZDIGOHEM-UHFFFAOYSA-N;
+MW          228.332;      // g/mol [origin=calculated method=formula-sum]
+Tc          896.28;      // K   [origin=predictive method=Tb/0.65]
+Pc          49.972;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3279;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          582.58;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57850.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3047815  2075.9194  -99.7069);
+    Trange        (200.0  602.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1247.364 -0.76807017 0.0001940345);
+    Trange        (200.0  582.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.552675  0.00166152  0);
+    Trange        (200.0  582.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.508069;
+        B     3075.0398;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  582.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.061315202;
+    B     0;
+    Tc    896.28;
+    n     1.07889;
+    Tmin  200.0;
+    Tmax  582.6;
+}

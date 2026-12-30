@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-chloroanthracene  (C14H9Cl, CAS 4985-70-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-Chloroanthracene  (C14H9Cl)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Chloroanthracene;
 formula     C14H9Cl;
+reviewStatus interim;
 CAS         4985-70-0;
 InChIKey    SRIHSAFSOOUEGL-UHFFFAOYSA-N;
 MW          212.676;      // g/mol [origin=calculated method=formula-sum]
-Tc          889.98;      // K   [origin=predictive method=joback]
-Pc          30.592;      // bar [origin=predictive method=joback]
-omega       0.5579;      // -   [origin=predictive method=lee-kesler]
-Tb          631.95;      // K   [origin=predictive method=joback]
-HvapTb      58023.0;      // J/mol [origin=predictive method=joback]
+Tc          989.63;      // K   [origin=predictive method=Tb/0.65]
+Pc          38.295;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2393;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          643.26;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59053.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0599285  2204.8736  -99.4087);
+    Trange        (360.0  663.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1527.6535 -1.0061329 0.00025704547);
+    Trange        (360.0  643.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.268677  0.00125973  0);
+    Trange        (360.0  643.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.671831;
+        B     2147.2793;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  643.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.1969822;
+        D     0.00031291;
+        E     0;
+        Tmin  360.0;
+        Tmax  643.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.056877882;
+    B     0;
+    Tc    989.63;
+    n     0.940483;
+    Tmin  360.0;
+    Tmax  643.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-65.14 1.1353 -0.00092876 3.023e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-80.55859 1.2450784 -0.0010458583 3.5672149e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   190262.5;      // J/mol ideal gas [network, indicative only]
+    s_298     429.354;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 86740.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group dCH_ring; count 9; } { group dC_ring; count 5; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-chloranylanthracene" "anthracene, 1-chloro-" "1-chloro-anthracene" "chloroanthracene" "anthracene, 1-chloro- (8ci)" "srihsafsoouegl-uhfffaoysa-" "anthracene, 1-chloro- (8ci)(9ci)" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   247700.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     398.21;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=361520.0
-}

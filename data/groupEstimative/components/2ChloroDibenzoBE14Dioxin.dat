@@ -1,0 +1,65 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-chloro-dibenzo[b,e][1,4]dioxin  (C12H7ClO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2ChloroDibenzoBE14Dioxin;
+formula     C12H7ClO2;
+reviewStatus interim;
+InChIKey    GIUGGRUEPHPVNR-UHFFFAOYSA-N;
+MW          218.636;      // g/mol [origin=calculated method=formula-sum]
+Tc          892.68;      // K   [origin=predictive method=Tb/0.65]
+Pc          46.738;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3092;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          580.24;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55806.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          362.20;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3290868  2158.8961  -80.8873);
+    Trange        (362.2  600.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3373948  0.00108221  0);
+    Trange        (362.2  580.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.748037;
+        B     2088.8997;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  362.2;
+        Tmax  580.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.125256;
+        D     0.00021215;
+        E     0;
+        Tmin  362.2;
+        Tmax  580.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.058753062;
+    B     0;
+    Tc    892.68;
+    n     0.905528;
+    Tmin  362.2;
+    Tmax  580.2;
+}

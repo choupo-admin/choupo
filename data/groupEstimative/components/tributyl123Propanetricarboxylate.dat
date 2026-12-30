@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Tributyl 1,2,3-propanetricarboxylate  (C18H32O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tributyl123Propanetricarboxylate;
+formula     C18H32O6;
+reviewStatus interim;
+InChIKey    HNICOURSUYWHPJ-UHFFFAOYSA-N;
+MW          344.448;      // g/mol [origin=calculated method=formula-sum]
+Tc          969.78;      // K   [origin=predictive method=Tb/0.65]
+Pc          66.749;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4224;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          630.36;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68151.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5310125  2285.8157  -125.239);
+    Trange        (200.0  650.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1331.415 -1.1630196 0.00038585703);
+    Trange        (200.0  630.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.0701745  0.00129132  0);
+    Trange        (200.0  630.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -14.165386;
+        B     2991.4614;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  630.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6983718;
+        D     -0.00076121;
+        E     0;
+        Tmin  200.0;
+        Tmax  630.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.058116512;
+    B     0;
+    Tc    969.78;
+    n     1.69428;
+    Tmin  200.0;
+    Tmax  630.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-11.751117 1.8436707 -0.0010642075 2.229034e-07);
+    Trange        (298.15  1000);
+}

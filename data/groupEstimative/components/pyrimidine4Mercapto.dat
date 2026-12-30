@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 4-mercapto-  (C4H4N2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine4Mercapto;
+formula     C4H4N2S;
+reviewStatus interim;
+InChIKey    MGAXHFMCFLLMNG-UHFFFAOYSA-N;
+MW          112.150;      // g/mol [origin=calculated method=formula-sum]
+Tc          769.53;      // K   [origin=predictive method=Tb/0.65]
+Pc          49.337;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3306;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          500.20;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48294.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4628574  1970.3767  -58.1256);
+    Trange        (200.0  520.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7797706  0.00140027  0);
+    Trange        (200.0  500.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.281991;
+        B     2016.9933;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  500.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.075983886;
+    B     0;
+    Tc    769.53;
+    n     0.962939;
+    Tmin  200.0;
+    Tmax  500.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-4.0802395 0.36805445 -0.00025648386 6.50679e-08);
+    Trange        (298.15  1000);
+}

@@ -1,25 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: heptyl isocyanate  (C8H15NO, CAS 4747-81-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: heptyl isocyanate  (C8H15NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        heptylIsocyanate;
 formula     C8H15NO;
+reviewStatus interim;
 CAS         4747-81-3;
 InChIKey    RFXBSYPBSRSQDU-UHFFFAOYSA-N;
 MW          141.214;      // g/mol [origin=calculated method=formula-sum]
-Tc          624.83;      // K   [origin=predictive method=joback]
-Pc          27.354;      // bar [origin=predictive method=joback]
-omega       0.5789;      // -   [origin=predictive method=lee-kesler]
-Tb          449.31;      // K   [origin=predictive method=joback]
-HvapTb      42934.0;      // J/mol [origin=predictive method=joback]
+Tc          702.05;      // K   [origin=predictive method=Tb/0.65]
+Pc          54.738;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3628;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          456.33;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45765.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4968782  1757.0801  -65.1014);
+    Trange        (200.0  476.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1246.7885 -1.3920475 0.00058978695);
+    Trange        (200.0  456.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1841876  0.00133993  0);
+    Trange        (200.0  456.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.180309;
+        B     1275.7911;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  456.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4463306;
+        D     -0.00188427;
+        E     0;
+        Tmin  200.0;
+        Tmax  456.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.07125856;
+    B     0;
+    Tc    702.05;
+    n     1.69803;
+    Tmin  200.0;
+    Tmax  456.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-25.466641 0.9143279 -0.00056825164 1.3770258e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -212962.5;      // J/mol ideal gas [network, indicative only]
+    s_298     521.599;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 54658.0; }
 }
 groups
 {
@@ -28,4 +89,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 6; } { group dCd; count 1; } { group dO_oth; count 1; } { group Nd; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-isocyanatoheptane" "n-heptyl isocyanate" "n-heptyl isocyanate;" "isocyanic acid heptyl ester" );
-// formation datum unavailable (element entropy missing): dHf_298=-213860.0 dGf_298=None

@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Tetrapropyl hydrazine  (C12H28N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tetrapropylHydrazine;
+formula     C12H28N2;
+reviewStatus interim;
+InChIKey    XKPVXZNDGXOCOB-UHFFFAOYSA-N;
+MW          200.370;      // g/mol [origin=calculated method=formula-sum]
+Tc          757.59;      // K   [origin=predictive method=Tb/0.65]
+Pc          38.363;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2388;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          492.44;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45414.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.036229  1660.6616  -80.414);
+    Trange        (200.0  512.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1125.28 -1.1453233 0.00044586889);
+    Trange        (200.0  492.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.659043  0.00119447  0);
+    Trange        (200.0  492.4);
+}

@@ -1,25 +1,39 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: succinamide  (C4H8N2O2, CAS 110-14-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: butanedioic acid, diamide  (C4H8N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        succinamide;
 formula     C4H8N2O2;
+reviewStatus interim;
 CAS         110-14-5;
 InChIKey    SNCZNSNPXMPCGN-UHFFFAOYSA-N;
-MW          116.12;      // g/mol [origin=calculated method=formula-sum]
-Tc          761.43;      // K   [origin=predictive method=joback]
-Pc          53.907;      // bar [origin=predictive method=joback]
-omega       0.8602;      // -   [origin=predictive method=lee-kesler]
-Tb          543.92;      // K   [origin=predictive method=joback]
-HvapTb      59272.0;      // J/mol [origin=predictive method=joback]
+MW          116.120;      // g/mol [origin=calculated method=formula-sum]
+Tc          984.53;      // K   [origin=predictive method=Tb/0.65]
+Pc          103.401;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5665;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          639.95;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      77422.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          526.08;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9094015  2435.0707  -143.366);
+    Trange        (526.1  659.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1967.3897 -2.4506578 0.000980077);
+    Trange        (526.1  639.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9589473  0.00168998  0);
+    Trange        (526.1  639.9);
 }
 idealGasHeatCapacity
 {
@@ -27,15 +41,15 @@ idealGasHeatCapacity
     coefficients  (26.952 0.4516 -0.0002432 4.032e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2; count 2; } { group CONH2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH2; count 2; } { group CdO; count 2; } { group NH2; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "butanediamide" "succindiamide" "succinic amide" "succinic acid diamide" "succinic diamide" "ethane-1,2-dicarboxamide" "succinamide(6ci,8ci);succindiamide;succinic acid diamide;succinic amide;" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -283470.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     468.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-142140.0
 }
+groups
+{
+    unifac ( { group CH2; count 2; } { group CONH2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2; count 2; } { group CdO; count 2; } { group NH2; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "butanediamide" "succindiamide" "succinic amide" "succinic acid diamide" "succinic diamide" "ethane-1,2-dicarboxamide" "succinamide(6ci,8ci);succindiamide;succinic acid diamide;succinic amide;" );

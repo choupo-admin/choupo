@@ -1,31 +1,87 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: nonadecanoic acid  (C19H38O2, CAS 646-30-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: nonadecanoic acid  (C19H38O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nonadecanoicAcid;
 formula     C19H38O2;
+reviewStatus interim;
 CAS         646-30-0;
 InChIKey    ISYWECDDZWTKFF-UHFFFAOYSA-N;
 MW          298.511;      // g/mol [origin=calculated method=formula-sum]
-Tc          960.17;      // K   [origin=predictive method=joback]
-Pc          11.468;      // bar [origin=predictive method=joback]
-omega       1.0248;      // -   [origin=predictive method=lee-kesler]
-Tb          779.83;      // K   [origin=predictive method=joback]
-HvapTb      75052.0;      // J/mol [origin=predictive method=joback]
+Tc          1010.26;      // K   [origin=predictive method=Tb/0.65]
+Pc          70.751;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4353;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          656.67;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      73562.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          341.20;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.4518819  2218.4653  -157.705);
+    Trange        (341.2  676.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1154.4489 -1.0037511 0.00031923917);
+    Trange        (341.2  656.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.0247419  0.00147028  0);
+    Trange        (341.2  656.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.133442;
+        B     2906.5435;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  341.2;
+        Tmax  656.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.3308606;
+        D     -0.00148047;
+        E     0;
+        Tmin  341.2;
+        Tmax  656.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.052168475;
+    B     0;
+    Tc    1010.26;
+    n     1.66301;
+    Tmin  341.2;
+    Tmax  656.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-9.783 1.85962 -0.0010824 2.429e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-61.484415 2.0636411 -0.0012464462 2.9526962e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -785300.0;      // J/mol ideal gas [measured]
+    s_298     961.728;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 138000.0; }
 }
 groups
 {
@@ -33,9 +89,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 17; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-nonadecanoic acid" "nonadecylic acid" "nonadecanoate" "fatty acids, c16-22" "n-nonadecanoate" "n-nonadecylate" "n-nonadecylic acid" "nonadecans&#xe4;ure" "agn-pc-00smjc" "(c16-c22)alkylcarboxylic acid" "(c16-c22) alkylcarboxylic acid" "c19:0" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -785760.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     949.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-234810.0
-}

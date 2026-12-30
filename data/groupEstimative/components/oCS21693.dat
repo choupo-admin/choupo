@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: OCS-21693  (C11H9Cl4NO4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        oCS21693;
+formula     C11H9Cl4NO4;
+reviewStatus interim;
+InChIKey    CWOBGOXHYZMVNY-UHFFFAOYSA-N;
+MW          360.996;      // g/mol [origin=calculated method=formula-sum]
+Tc          1104.77;      // K   [origin=predictive method=Tb/0.65]
+Pc          35.705;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2130;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          718.10;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65250.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9254192  2324.5731  -125.054);
+    Trange        (200.0  738.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.867853  0.00105498  0);
+    Trange        (200.0  718.1);
+}

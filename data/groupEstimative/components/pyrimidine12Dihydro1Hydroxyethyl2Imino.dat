@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 1,2-dihydro-1-β-hydroxyethyl-2-imino-  (C6H9N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine12Dihydro1Hydroxyethyl2Imino;
+formula     C6H9N3O;
+reviewStatus interim;
+InChIKey    GYNFOJNSZJTWOF-UHFFFAOYSA-N;
+MW          139.158;      // g/mol [origin=calculated method=formula-sum]
+Tc          1149.35;      // K   [origin=predictive method=Tb/0.65]
+Pc          34.176;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1963;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          747.07;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67530.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8354456  2320.6833  -141.11);
+    Trange        (200.0  767.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1774.4308 -2.0528318 0.00081654961);
+    Trange        (200.0  747.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3201649  0.00132139  0);
+    Trange        (200.0  747.1);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-8.3167755 0.58919756 -0.00036004207 7.6098937e-08);
+    Trange        (298.15  1000);
+}

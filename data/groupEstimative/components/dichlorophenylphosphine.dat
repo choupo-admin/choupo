@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dichlorophenylphosphine  (C6H5Cl2P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dichlorophenylphosphine;
+formula     C6H5Cl2P;
+reviewStatus interim;
+InChIKey    IMDXZWRLUZPMDH-UHFFFAOYSA-N;
+MW          178.980;      // g/mol [origin=calculated method=formula-sum]
+Tc          761.92;      // K   [origin=predictive method=Tb/0.65]
+Pc          49.084;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3299;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          495.25;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47563.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.4863271  1981.989  -52.9008);
+    Trange        (230.0  515.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1757.4867 -1.4490866 0.00047226462);
+    Trange        (230.0  495.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9984536  0.00104481  0);
+    Trange        (230.0  495.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.188498;
+        B     1459.5991;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  495.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8736982;
+        D     -0.00092859;
+        E     0;
+        Tmin  230.0;
+        Tmax  495.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.067824445;
+    B     0;
+    Tc    761.92;
+    n     1.1729;
+    Tmin  230.0;
+    Tmax  495.2;
+}

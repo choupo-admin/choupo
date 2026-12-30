@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acridine, 3-chloro-9-(2-diethylaminoethylamino)-7-methoxy-  (C20H24ClN3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        acridine3Chloro92Diethylaminoethylamino7Methoxy;
+formula     C20H24ClN3O;
+reviewStatus interim;
+InChIKey    FZCGXILNOXYREX-UHFFFAOYSA-N;
+MW          357.882;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.2611892  0.00069844  0);
+    Trange        (200.0  550.0);
+}

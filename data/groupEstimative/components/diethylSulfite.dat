@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diethyl sulfite  (C4H10O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diethylSulfite;
+formula     C4H10O3S;
+reviewStatus interim;
+InChIKey    NVJBFARDFTXOTO-UHFFFAOYSA-N;
+MW          138.181;      // g/mol [origin=calculated method=formula-sum]
+Tc          667.51;      // K   [origin=predictive method=Tb/0.65]
+Pc          56.589;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3781;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          433.88;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      43291.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6338426  1783.1752  -48.5894);
+    Trange        (210.0  453.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1439.2084 -1.3997453 0.00053345455);
+    Trange        (210.0  433.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1643939  0.00109486  0);
+    Trange        (210.0  433.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.729359;
+        B     1476.1968;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  433.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.064775013;
+    B     0;
+    Tc    667.51;
+    n     1.28332;
+    Tmin  210.0;
+    Tmax  433.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (32.616099 0.443032 -0.0001896994 9.5058708e-09);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -552200.0;      // J/mol ideal gas [measured]
+    s_298     413.126;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 46500.0; }
+}

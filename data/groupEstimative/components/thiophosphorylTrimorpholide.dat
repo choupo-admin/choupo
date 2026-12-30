@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Thiophosphoryl trimorpholide  (C12H24N3O3PS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        thiophosphorylTrimorpholide;
+formula     C12H24N3O3PS;
+reviewStatus interim;
+InChIKey    JXAVLJWUECDWKI-UHFFFAOYSA-N;
+MW          321.376;      // g/mol [origin=calculated method=formula-sum]

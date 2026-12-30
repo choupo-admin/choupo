@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 2,6,7-trimethyl-  (C9H10N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine267Trimethyl;
+formula     C9H10N4;
+reviewStatus interim;
+InChIKey    ZGWOCNDIGLJDDX-UHFFFAOYSA-N;
+MW          174.207;      // g/mol [origin=calculated method=formula-sum]
+Tc          880.38;      // K   [origin=predictive method=Tb/0.65]
+Pc          49.600;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3282;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          572.25;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56150.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3639424  2120.7134  -85.6456);
+    Trange        (200.0  592.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1515.3815 -1.5572965 0.00059629313);
+    Trange        (200.0  572.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3696604  0.00141463  0);
+    Trange        (200.0  572.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.949121;
+        B     3627.3374;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  572.2;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-38.321631 0.97079567 -0.00066463995 1.7099665e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzoic acid, 2,3,5,6-tetrafluoro-4-mercapto-  (C7H2F4O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzoicAcid2356Tetrafluoro4Mercapto;
+formula     C7H2F4O2S;
+reviewStatus interim;
+InChIKey    USFMEWZQIHKRDP-UHFFFAOYSA-N;
+MW          226.143;      // g/mol [origin=calculated method=formula-sum]
+Tc          932.45;      // K   [origin=predictive method=Tb/0.65]
+Pc          66.977;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4206;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          606.09;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66202.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4724444  2119.5221  -131.581);
+    Trange        (200.0  626.1);
+}

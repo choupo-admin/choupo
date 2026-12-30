@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: piperidine, 1-(1-methyl-3,3-dithienyl)prop-2-enyl-  (C17H21NS2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        piperidine11Methyl33DithienylProp2Enyl;
+formula     C17H21NS2;
+reviewStatus interim;
+InChIKey    FQRWJLVMJCKSME-UHFFFAOYSA-N;
+MW          303.482;      // g/mol [origin=calculated method=formula-sum]
+Tc          1125.73;      // K   [origin=predictive method=Tb/0.65]
+Pc          29.047;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1438;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          731.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62377.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7219927  2269.5114  -121.03);
+    Trange        (200.0  751.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1420.9474 -1.1125781 0.00033024942);
+    Trange        (200.0  731.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.9355804  0.00099498  0);
+    Trange        (200.0  731.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.258881;
+        B     4079.29;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  731.7;
+    }
+}

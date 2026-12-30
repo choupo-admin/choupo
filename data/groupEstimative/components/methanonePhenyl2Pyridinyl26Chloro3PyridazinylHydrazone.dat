@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methanone, phenyl-2-pyridinyl-, 2-(6-chloro-3-pyridazinyl)hydrazone  (C16H12ClN5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methanonePhenyl2Pyridinyl26Chloro3PyridazinylHydrazone;
+formula     C16H12ClN5;
+reviewStatus interim;
+InChIKey    LSQJSBBLFRSSCA-JWGURIENSA-N;
+MW          309.757;      // g/mol [origin=calculated method=formula-sum]
+Tm          440.30;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1614.5299 -1.5778135 0.00055045981);
+    Trange        (440.3  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.477699;
+        B     4304.6113;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  440.3;
+        Tmax  550.0;
+    }
+}

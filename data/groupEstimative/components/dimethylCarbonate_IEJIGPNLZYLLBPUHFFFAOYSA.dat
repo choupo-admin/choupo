@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dimethyl carbonate  (C3H6O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dimethylCarbonate_IEJIGPNLZYLLBPUHFFFAOYSA;
+formula     C3H6O3;
+reviewStatus interim;
+InChIKey    IEJIGPNLZYLLBP-UHFFFAOYSA-N;
+MW          90.078;      // g/mol [origin=calculated method=formula-sum]
+Tc          557.00;      // K   [origin=measured]
+Pc          44.956;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3037;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          363.10;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35207.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          277.59;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.2175787  1271.7487  -61.151);
+    Trange        (277.6  383.1);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1365.7385 -0.7038783 -0.0010397208);
+    Trange        (277.6  363.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.8320525  0.00093081  0);
+    Trange        (277.6  363.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -11.0174;
+        B     1064.0872;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  277.6;
+        Tmax  363.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.1960682;
+        D     -0.00221399;
+        E     0;
+        Tmin  277.6;
+        Tmax  363.1;
+    }
+}
+surfaceTension   // measured-fit
+{
+    A     0.067800828;
+    B     0;
+    Tc    557.00;
+    n     1.1534;
+    Tmin  277.6;
+    Tmax  363.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (20.860213 0.33171201 -0.00016863164 2.4075821e-08);
+    Trange        (298.15  1000);
+}

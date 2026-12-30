@@ -1,0 +1,21 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: glibenclamide  (C23H28ClN3O5S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        glibenclamide;
+formula     C23H28ClN3O5S;
+reviewStatus interim;
+InChIKey    ZNNLBTZKUZBEKO-UHFFFAOYSA-N;
+MW          494.003;      // g/mol [origin=calculated method=formula-sum]
+Tm          446.98;      // K   [origin=measured]
+surfaceTension   // network, screening only
+{
+    A     0.2134335;
+    B     0;
+    Tc    1153.85;
+    n     4.94201;
+    Tmin  447.0;
+    Tmax  550.0;
+}

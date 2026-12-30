@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,1,2,2,3-hexafluoropropane  (C3H2F6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        111223Hexafluoropropane;
+formula     C3H2F6;
+reviewStatus interim;
+InChIKey    SUAMPXQALWYDBK-UHFFFAOYSA-N;
+MW          152.037;      // g/mol [origin=calculated method=formula-sum]
+Tc          403.15;      // K   [origin=measured]
+Pc          33.526;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3214;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          270.61;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      25146.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2178162  989.12763  -35.7774);
+    Trange        (200.0  290.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (3155.7443 -8.2538837 0.007248942);
+    Trange        (200.0  270.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.5679832  0.00228142  0);
+    Trange        (200.0  270.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.260181;
+        B     952.24744;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  270.6;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-17.874734 0.65617672 -0.00066195385 2.5283342e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1325574.0;      // J/mol ideal gas [network, indicative only]
+    s_298     387.786;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 26202.0; }
+}

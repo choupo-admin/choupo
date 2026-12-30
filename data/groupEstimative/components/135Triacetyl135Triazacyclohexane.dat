@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3,5-triacetyl-1,3,5-triazacyclohexane  (C9H15N3O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        135Triacetyl135Triazacyclohexane;
+formula     C9H15N3O3;
+reviewStatus interim;
+InChIKey    OAQRIDXOGCNRLX-UHFFFAOYSA-N;
+MW          213.237;      // g/mol [origin=calculated method=formula-sum]
+Tc          969.67;      // K   [origin=predictive method=Tb/0.65]
+Pc          23.544;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0729;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          630.29;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50213.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.5060328  1855.7492  -100.121);
+    Trange        (370.0  650.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5563321  0.00141584  0);
+    Trange        (370.0  630.3);
+}
+surfaceTension   // network, screening only
+{
+    A     0.075747495;
+    B     0;
+    Tc    969.67;
+    n     1.53649;
+    Tmin  370.0;
+    Tmax  630.3;
+}

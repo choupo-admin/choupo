@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-formylmorpholine  (C5H9NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nFormylmorpholine;
+formula     C5H9NO2;
+reviewStatus interim;
+InChIKey    LCEDQNDDFOCWGG-UHFFFAOYSA-N;
+MW          115.132;      // g/mol [origin=calculated method=formula-sum]
+Tc          779.15;      // K   [origin=measured]
+Pc          51.123;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3853;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          511.92;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51160.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.5456969  2021.2706  -66.7021);
+    Trange        (300.0  531.9);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1437.5725 -1.0707433 0.000314734);
+    Trange        (300.0  511.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.6441884  0.00188918  0);
+    Trange        (300.0  511.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -12.774964;
+        B     2355.4962;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  511.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.062258443;
+    B     0;
+    Tc    779.15;
+    n     0.695401;
+    Tmin  300.0;
+    Tmax  511.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (0.74820597 0.48272308 -0.00028328755 5.9098019e-08);
+    Trange        (298.15  1000);
+}

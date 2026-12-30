@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-aminononadecane  (C19H41N, CAS 14130-05-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Nonadecylamine  (C19H41N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Aminononadecane;
 formula     C19H41N;
+reviewStatus interim;
 CAS         14130-05-3;
 InChIKey    INAMEDPXUAWNKL-UHFFFAOYSA-N;
 MW          283.544;      // g/mol [origin=calculated method=formula-sum]
-Tc          876.97;      // K   [origin=predictive method=joback]
-Pc          11.223;      // bar [origin=predictive method=joback]
-omega       0.9208;      // -   [origin=predictive method=lee-kesler]
-Tb          706.85;      // K   [origin=predictive method=joback]
-HvapTb      68529.0;      // J/mol [origin=predictive method=joback]
+Tc          1003.35;      // K   [origin=predictive method=Tb/0.65]
+Pc          36.345;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2137;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          652.18;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60783.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8266433  1955.8435  -140.299);
+    Trange        (200.0  672.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1081.6628 -0.97771705 0.00033126929);
+    Trange        (200.0  652.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.0501176  0.00137047  0);
+    Trange        (200.0  652.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.738465;
+        B     2429.479;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  652.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.465644;
+        D     -0.00121145;
+        E     0;
+        Tmin  200.0;
+        Tmax  652.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.058905745;
+    B     0;
+    Tc    1003.35;
+    n     1.83746;
+    Tmin  200.0;
+    Tmax  652.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-7.892 1.87072 -0.0010532 2.259e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-78.282047 2.1739189 -0.0013080207 3.0930004e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -400481.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     943.735;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 111226.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 18; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "nonadecan-1-amine" "n-nonadecylamine" "nonadecylamine" "1-nonadecanamine" "amines, c16-22-alkyl" "(c16-c22)alkylamine" "nonadecylamine(6ci,7ci,8ci);1-nonadecylamine;" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -401700.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     947.69;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=175550.0
-}

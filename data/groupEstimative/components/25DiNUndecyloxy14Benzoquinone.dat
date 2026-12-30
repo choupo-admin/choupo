@@ -1,0 +1,59 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,5-di-n-undecyloxy-1,4-benzoquinone  (C28H48O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        25DiNUndecyloxy14Benzoquinone;
+formula     C28H48O4;
+reviewStatus interim;
+InChIKey    WPEYLDBMGHOHHM-UHFFFAOYSA-N;
+MW          448.688;      // g/mol [origin=calculated method=formula-sum]
+Tm          397.20;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1202.9436 -0.91427976 0.00026504283);
+    Trange        (397.2  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.5272171  0.00089392  0);
+    Trange        (397.2  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.983442;
+        B     3594.0356;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  397.2;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.694696;
+        D     -0.00052305;
+        E     0;
+        Tmin  397.2;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.0664446;
+    B     0;
+    Tc    1153.85;
+    n     2.48369;
+    Tmin  397.2;
+    Tmax  550.0;
+}

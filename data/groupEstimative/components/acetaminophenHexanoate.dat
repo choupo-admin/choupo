@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Acetaminophen hexanoate  (C14H19NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        acetaminophenHexanoate;
+formula     C14H19NO3;
+reviewStatus interim;
+InChIKey    GTOMOLIKAAXJAC-UHFFFAOYSA-N;
+MW          249.310;      // g/mol [origin=calculated method=formula-sum]
+Tc          997.56;      // K   [origin=predictive method=Tb/0.65]
+Pc          93.070;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5315;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          648.41;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      76515.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8110082  2429.0667  -142.913);
+    Trange        (200.0  668.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1465.5657 -1.3201139 0.00044651041);
+    Trange        (200.0  648.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7350678  0.0013585  0);
+    Trange        (200.0  648.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.574217;
+        B     3922.2007;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  648.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.068935331;
+    B     0;
+    Tc    997.56;
+    n     1.5522;
+    Tmin  200.0;
+    Tmax  648.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-33.639884 1.3414328 -0.00087620608 2.2301359e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -558339.0;      // J/mol ideal gas [network, indicative only]
+    s_298     678.663;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 120348.0; }
+}

@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinazoline, 4-carbamoyl-  (C9H7N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinazoline4Carbamoyl;
+formula     C9H7N3O;
+reviewStatus interim;
+InChIKey    CBFHHXZSENSSMA-UHFFFAOYSA-N;
+MW          173.175;      // g/mol [origin=calculated method=formula-sum]
+Tc          1030.85;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.626;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2652;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          670.05;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63517.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0932054  2260.9061  -116.923);
+    Trange        (200.0  690.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1840498  0.00160113  0);
+    Trange        (200.0  670.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.097031;
+        B     3332.5166;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  670.1;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-31.566211 0.82429805 -0.00060410553 1.6868503e-07);
+    Trange        (298.15  1000);
+}

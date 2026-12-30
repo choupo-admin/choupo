@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinoline, 2,4-dihydroxy-  (C9H7NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinoline24Dihydroxy;
+formula     C9H7NO2;
+reviewStatus interim;
+InChIKey    HDHQZCHIXUUSMK-UHFFFAOYSA-N;
+MW          161.160;      // g/mol [origin=calculated method=formula-sum]
+Tc          980.45;      // K   [origin=predictive method=Tb/0.65]
+Pc          58.635;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3783;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          637.29;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66771.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3907228  2239.1159  -126.663);
+    Trange        (490.0  657.3);
+}

@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trivinylphosphine  (C6H9P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        trivinylphosphine;
+formula     C6H9P;
+reviewStatus interim;
+InChIKey    OZHUWVSXUOMDDU-UHFFFAOYSA-N;
+MW          112.112;      // g/mol [origin=calculated method=formula-sum]
+Tc          584.60;      // K   [origin=predictive method=Tb/0.65]
+Pc          37.655;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2334;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          379.99;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      34745.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0368262  1292.8073  -59.28);
+    Trange        (200.0  400.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1253.9813 -1.6794874 0.00084350991);
+    Trange        (200.0  380.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9295223  0.00145544  0);
+    Trange        (200.0  380.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.064208;
+        B     945.83167;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  380.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.091603043;
+    B     0;
+    Tc    584.60;
+    n     1.87251;
+    Tmin  200.0;
+    Tmax  380.0;
+}

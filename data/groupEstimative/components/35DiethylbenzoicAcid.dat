@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3,5-diethylbenzoic acid  (C11H14O2, CAS 3854-90-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3,5-Diethylbenzoic acid  (C11H14O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        35DiethylbenzoicAcid;
 formula     C11H14O2;
+reviewStatus interim;
 CAS         3854-90-8;
 InChIKey    MSWNGSGXXVLVPG-UHFFFAOYSA-N;
 MW          178.231;      // g/mol [origin=calculated method=formula-sum]
-Tc          851.43;      // K   [origin=predictive method=joback]
-Pc          28.173;      // bar [origin=predictive method=joback]
-omega       0.8262;      // -   [origin=predictive method=lee-kesler]
-Tb          633.43;      // K   [origin=predictive method=joback]
-HvapTb      60844.0;      // J/mol [origin=predictive method=joback]
+Tc          870.79;      // K   [origin=predictive method=Tb/0.65]
+Pc          91.690;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5283;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          566.01;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66212.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8331273  2158.7243  -118.834);
+    Trange        (350.0  586.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1370.8731 -1.1827876 0.00038143992);
+    Trange        (350.0  566.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.266324  0.00170891  0);
+    Trange        (350.0  566.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.468484;
+        B     2789.1658;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  566.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5764082;
+        D     -0.00092619;
+        E     0;
+        Tmin  350.0;
+        Tmax  566.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.051263525;
+    B     0;
+    Tc    870.79;
+    n     0.997014;
+    Tmin  350.0;
+    Tmax  566.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-7.818 0.90174 -0.00054432 1.234e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-39.08541 1.0944488 -0.00076051618 2.1455197e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -407800.0;      // J/mol ideal gas [measured]
+    s_298     503.145;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 93230.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "benzoic acid,3,5-diethyl-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -407050.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     518.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-209020.0
-}

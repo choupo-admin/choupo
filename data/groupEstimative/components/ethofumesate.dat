@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethofumesate  (C13H18O5S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethofumesate;
+formula     C13H18O5S;
+reviewStatus interim;
+InChIKey    IRCMYGHHKLLGHV-UHFFFAOYSA-N;
+MW          286.342;      // g/mol [origin=calculated method=formula-sum]
+Tc          1121.91;      // K   [origin=predictive method=Tb/0.65]
+Pc          28.006;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1315;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          729.24;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61452.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.6850559  2242.8341  -119.668);
+    Trange        (200.0  749.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1573.8551 -1.3446173 0.00042749363);
+    Trange        (200.0  729.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8787812  0.00114567  0);
+    Trange        (200.0  729.2);
+}

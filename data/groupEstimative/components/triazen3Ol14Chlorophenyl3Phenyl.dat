@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: triazen-3-ol, 1-(4-chlorophenyl)-3-phenyl-  (C12H10ClN3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        triazen3Ol14Chlorophenyl3Phenyl;
+formula     C12H10ClN3O;
+reviewStatus interim;
+InChIKey    HIPYNQOEOFLFTP-UHFFFAOYSA-N;
+MW          247.682;      // g/mol [origin=calculated method=formula-sum]
+Tc          1081.37;      // K   [origin=predictive method=Tb/0.65]
+Pc          55.161;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3574;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          702.89;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72589.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3200726  2425.4172  -140.717);
+    Trange        (200.0  722.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1653.0186 -1.4679566 0.00048412009);
+    Trange        (200.0  702.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.488222  0.00137352  0);
+    Trange        (200.0  702.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.952502;
+        D     -0.00010975;
+        E     0;
+        Tmin  200.0;
+        Tmax  702.9;
+    }
+}

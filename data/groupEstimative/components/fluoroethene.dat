@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: fluoroethene  (C2H3F)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        fluoroethene;
+formula     C2H3F;
+reviewStatus interim;
+InChIKey    XUCNUKMRBVNAPB-UHFFFAOYSA-N;
+MW          46.044;      // g/mol [origin=calculated method=formula-sum]
+Tc          327.80;      // K   [origin=measured]
+Pc          54.206;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1866;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          202.40;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      17935.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3555202  827.34387  -12.1972);
+    Trange        (200.0  230.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1653.564 -4.5139011 0.0041914758);
+    Trange        (200.0  230.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.041603  0.00165161  0);
+    Trange        (200.0  230.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.41078;
+        B     625.02734;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  230.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (-15.709646 0.28838529 -0.00024968448 8.9907802e-08);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-methylthio-3,5-xylyl methylcarbamate  (C11H15NO2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Methylthio35XylylMethylcarbamate;
+formula     C11H15NO2S;
+reviewStatus interim;
+InChIKey    YFBPRJGDJKVWAH-UHFFFAOYSA-N;
+MW          225.306;      // g/mol [origin=calculated method=formula-sum]
+Tc          1151.07;      // K   [origin=predictive method=Tb/0.65]
+Pc          19.831;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0154;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          748.20;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56079.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          394.23;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.3406613  2125.4603  -110.866);
+    Trange        (394.2  768.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1535.026 -1.3770032 0.00043415404);
+    Trange        (394.2  748.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6718062  0.00119955  0);
+    Trange        (394.2  748.2);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5886514;
+        D     -0.00059353;
+        E     0;
+        Tmin  394.2;
+        Tmax  748.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.059573905;
+    B     0;
+    Tc    1151.07;
+    n     1.75238;
+    Tmin  394.2;
+    Tmax  748.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-18.119685 1.1404505 -0.0007354696 1.8113667e-07);
+    Trange        (298.15  1000);
+}

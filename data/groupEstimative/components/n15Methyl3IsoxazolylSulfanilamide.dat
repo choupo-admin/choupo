@@ -1,0 +1,18 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N1-(5-methyl-3-isoxazolyl)sulfanilamide  (C10H11N3O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n15Methyl3IsoxazolylSulfanilamide;
+formula     C10H11N3O3S;
+reviewStatus interim;
+InChIKey    JLKIGFTWXXRPMT-UHFFFAOYSA-N;
+MW          253.276;      // g/mol [origin=calculated method=formula-sum]
+Tm          441.00;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2045.5302 -2.5565503 0.0010714209);
+    Trange        (441.0  550.0);
+}

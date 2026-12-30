@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Pentynoic acid, 4,4-dimethyl-  (C7H10O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2PentynoicAcid44Dimethyl;
+formula     C7H10O2;
+reviewStatus interim;
+InChIKey    NAQCQFVKNLZQHE-UHFFFAOYSA-N;
+MW          126.155;      // g/mol [origin=calculated method=formula-sum]
+Tc          752.18;      // K   [origin=predictive method=Tb/0.65]
+Pc          109.259;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5927;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          488.92;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58568.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.1300874  2051.8133  -88.5162);
+    Trange        (200.0  508.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1321.0252 -1.279351 0.00047924235);
+    Trange        (200.0  488.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8377562  0.00227024  0);
+    Trange        (200.0  488.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.700436;
+        B     2201.6418;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  488.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5174526;
+        D     -0.00151157;
+        E     0;
+        Tmin  200.0;
+        Tmax  488.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.059110908;
+    B     0;
+    Tc    752.18;
+    n     1.4017;
+    Tmin  200.0;
+    Tmax  488.9;
+}

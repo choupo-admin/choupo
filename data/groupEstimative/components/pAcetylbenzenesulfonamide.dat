@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: p-Acetylbenzenesulfonamide  (C8H9NO3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pAcetylbenzenesulfonamide;
+formula     C8H9NO3S;
+reviewStatus interim;
+InChIKey    CSATVXJBGFVJES-UHFFFAOYSA-N;
+MW          199.224;      // g/mol [origin=calculated method=formula-sum]
+Tc          1070.25;      // K   [origin=predictive method=Tb/0.65]
+Pc          30.480;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1585;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          695.66;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60565.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7361003  2128.7559  -125.007);
+    Trange        (200.0  715.7);
+}

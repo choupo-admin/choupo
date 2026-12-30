@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-Ethylhydroxylamine, 2,2,2-trifluoro-  (C2H4F3NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nEthylhydroxylamine222Trifluoro;
+formula     C2H4F3NO;
+reviewStatus interim;
+InChIKey    BOONQKDIECLPKH-UHFFFAOYSA-N;
+MW          115.054;      // g/mol [origin=calculated method=formula-sum]
+Tc          644.33;      // K   [origin=predictive method=Tb/0.65]
+Pc          99.681;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5610;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          418.81;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49269.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.0169263  1711.5781  -77.2625);
+    Trange        (200.0  438.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1944.333 -2.4935222 0.0011931325);
+    Trange        (200.0  418.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.5903285  0.00254984  0);
+    Trange        (200.0  418.8);
+}
+surfaceTension   // network, screening only
+{
+    A     0.094537424;
+    B     0;
+    Tc    644.33;
+    n     1.7993;
+    Tmin  200.0;
+    Tmax  418.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (8.801675 0.37631282 -0.00028141029 8.0750724e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -798822.5;      // J/mol ideal gas [network, indicative only]
+    s_298     329.996;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 48026.0; }
+}

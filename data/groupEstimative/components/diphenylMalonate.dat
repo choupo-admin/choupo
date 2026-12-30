@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Diphenyl malonate  (C15H12O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diphenylMalonate;
+formula     C15H12O4;
+reviewStatus interim;
+InChIKey    HCWOVPZEAFLXPL-UHFFFAOYSA-N;
+MW          256.257;      // g/mol [origin=calculated method=formula-sum]
+Tc          950.07;      // K   [origin=predictive method=Tb/0.65]
+Pc          62.907;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4050;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          617.55;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65222.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5287403  2290.0624  -111.234);
+    Trange        (330.0  637.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1557.6622 -1.3240712 0.00041873785);
+    Trange        (330.0  617.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.61846  0.00143938  0);
+    Trange        (330.0  617.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.75314;
+        B     2999.6685;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  617.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.0487296;
+        D     0.00037918;
+        E     0;
+        Tmin  330.0;
+        Tmax  617.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.062590455;
+    B     0;
+    Tc    950.07;
+    n     1.05758;
+    Tmin  330.0;
+    Tmax  617.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-40.254504 1.2416116 -0.00092432029 2.7415174e-07);
+    Trange        (298.15  1000);
+}

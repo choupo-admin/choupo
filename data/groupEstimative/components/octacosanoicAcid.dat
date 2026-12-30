@@ -1,31 +1,74 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: octacosanoic acid  (C28H56O2, CAS 506-48-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Octacosanoic acid  (C28H56O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        octacosanoicAcid;
 formula     C28H56O2;
+reviewStatus interim;
 CAS         506-48-9;
 InChIKey    UTOPWMOLSKOLTQ-UHFFFAOYSA-N;
 MW          424.754;      // g/mol [origin=calculated method=formula-sum]
-Tc          1222.44;      // K   [origin=predictive method=joback]
-Pc          6.864;      // bar [origin=predictive method=joback]
-omega       0.5102;      // -   [origin=predictive method=lee-kesler]
-Tb          985.75;      // K   [origin=predictive method=joback]
-HvapTb      95086.0;      // J/mol [origin=predictive method=joback]
-
-vaporPressure
+liquidDensity
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         polynomial;   // network, screening only
+    coefficients  (1146.9607 -1.0053066 0.00032797215);
+    Trange        (370.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.4905749  0.0011532  0);
+    Trange        (370.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.908606;
+        B     3005.8096;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.2818294;
+        D     -0.00149718;
+        E     0;
+        Tmin  370.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.076022935;
+    B     0;
+    Tc    1153.85;
+    n     2.90642;
+    Tmin  370.0;
+    Tmax  550.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-17.964 2.71462 -0.001572 3.5e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-99.237852 3.047304 -0.0018429748 4.3814818e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -969981.5;      // J/mol ideal gas [network, indicative only]
+    s_298     1311.203;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 184990.0; }
 }
 groups
 {
@@ -33,9 +76,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 26; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "montanic acid" "octacosoic acid" "n-octacosanoic acid" "montanate" "n-octacosanoate" "octacosoate" "octacosansaeure" "octaeicosanoic acid" "octacosancarbonsaeure" "1-octacosanoic acid" "n-octaeicosanoic acid" "masculineoa masculineea" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -971520.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1299.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-159030.0
-}

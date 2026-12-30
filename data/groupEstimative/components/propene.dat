@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propene  (C3H6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        propene;
+formula     C3H6;
+reviewStatus interim;
+InChIKey    QQONPFPTGQHPMA-UHFFFAOYSA-N;
+MW          42.081;      // g/mol [origin=calculated method=formula-sum]
+Tc          365.00;      // K   [origin=measured]
+Pc          48.330;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1517;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          225.64;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      19685.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          87.95;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.1638738  856.104  -19.7496);
+    Trange        (200.0  245.6);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (818.68098 -0.4058011 -0.0022883782);
+    Trange        (200.0  230.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.1027955  0.00170383  0);
+    Trange        (200.0  230.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.25474;
+        B     600.56299;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  230.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (-18.120425 0.34332789 -0.00024704899 7.6527159e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    dHf_298   19760.0;      // J/mol ideal gas [measured]
+    s_298     266.600;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 14240.0; }
+}

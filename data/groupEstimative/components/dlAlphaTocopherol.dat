@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dl-.alpha.-tocopherol  (C29H50O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dlAlphaTocopherol;
+formula     C29H50O2;
+reviewStatus interim;
+InChIKey    GVJHHUAWPYXKBD-UHFFFAOYSA-N;
+MW          430.717;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1285.9898 -1.1039121 0.00035433042);
+    Trange        (370.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.8906576  -0.00026958  0);
+    Trange        (370.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -29.898779;
+        B     9218.2469;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.064180654;
+    B     0;
+    Tc    1153.85;
+    n     2.68646;
+    Tmin  370.0;
+    Tmax  550.0;
+}

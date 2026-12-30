@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: perfluoro(isobutylcyclohexane)  (C10F20)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        perfluoroIsobutylcyclohexane;
+formula     C10F20;
+reviewStatus interim;
+InChIKey    KOIDEQKLBFUNQU-UHFFFAOYSA-N;
+MW          500.070;      // g/mol [origin=calculated method=formula-sum]
+Tc          643.12;      // K   [origin=predictive method=Tb/0.65]
+Pc          37.414;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2241;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          418.03;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      39191.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8697622  1274.5459  -88.1802);
+    Trange        (200.0  438.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8455584  0.00123292  0);
+    Trange        (200.0  418.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.949752;
+        B     1823.1349;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  418.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.2675926;
+        D     -0.00147502;
+        E     0;
+        Tmin  200.0;
+        Tmax  418.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.062186335;
+    B     0;
+    Tc    643.12;
+    n     1.89708;
+    Tmin  200.0;
+    Tmax  418.0;
+}

@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bisphenol S  (C12H10O4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        bisphenolS;
+formula     C12H10O4S;
+reviewStatus interim;
+InChIKey    VPWNQTHUCYMVMZ-UHFFFAOYSA-N;
+MW          250.268;      // g/mol [origin=calculated method=formula-sum]
+Tm          513.65;      // K   [origin=measured]

@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-benzoylpyridine 6 -chloro-4 -pyrimidinylhydrazone  (C16H12ClN5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Benzoylpyridine6Chloro4Pyrimidinylhydrazone;
+formula     C16H12ClN5;
+reviewStatus interim;
+InChIKey    JDPHMKIKVPGTDG-UHFFFAOYSA-N;
+MW          309.757;      // g/mol [origin=calculated method=formula-sum]
+Tm          456.30;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1629.8145 -1.5911984 0.0005526106);
+    Trange        (456.3  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.450634;
+        B     4293.2061;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  456.3;
+        Tmax  550.0;
+    }
+}

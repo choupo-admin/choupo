@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4,5-tribromostyrene  (C8H5Br3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        245Tribromostyrene;
+formula     C8H5Br3;
+reviewStatus interim;
+InChIKey    ZFYXTBYFHIVKEC-UHFFFAOYSA-N;
+MW          340.840;      // g/mol [origin=calculated method=formula-sum]
+Tc          897.76;      // K   [origin=predictive method=Tb/0.65]
+Pc          42.413;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2778;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          583.54;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54353.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          340.30;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2630146  2173.8882  -72.9177);
+    Trange        (340.3  603.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2746.7081 -1.8497825 0.00048897512);
+    Trange        (340.3  583.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.727798;
+        B     2015.7104;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.3;
+        Tmax  583.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.074010992;
+    B     0;
+    Tc    897.76;
+    n     1.38767;
+    Tmin  340.3;
+    Tmax  583.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-20.080239 0.79856147 -0.00071509314 2.5435117e-07);
+    Trange        (298.15  1000);
+}

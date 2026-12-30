@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: C.I. Disperse red 3  (C16H13NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cIDisperseRed3;
+formula     C16H13NO3;
+reviewStatus interim;
+InChIKey    DQIHOZJLTDMMSG-UHFFFAOYSA-N;
+MW          267.284;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.0891445  0.00047995  0);
+    Trange        (200.0  550.0);
+}

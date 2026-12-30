@@ -1,0 +1,43 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2H -1,4-benzoxazin-3(4H )-one  (C8H7NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2H14Benzoxazin34HOne;
+formula     C8H7NO2;
+reviewStatus interim;
+InChIKey    QRCGFTXRXYMJOS-UHFFFAOYSA-N;
+MW          149.149;      // g/mol [origin=calculated method=formula-sum]
+Tc          891.71;      // K   [origin=predictive method=Tb/0.65]
+Pc          61.667;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4001;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          579.61;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60555.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          445.60;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5486353  2191.9752  -97.1068);
+    Trange        (445.6  599.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0226415  0.00161505  0);
+    Trange        (445.6  579.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.346987;
+        B     2454.5032;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  445.6;
+        Tmax  579.6;
+    }
+}

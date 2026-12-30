@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: leucrose  (C12H22O11)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        leucrose;
+formula     C12H22O11;
+reviewStatus interim;
+InChIKey    DXALOGXSFLZLLN-WTZPKTTFSA-N;
+MW          342.297;      // g/mol [origin=calculated method=formula-sum]

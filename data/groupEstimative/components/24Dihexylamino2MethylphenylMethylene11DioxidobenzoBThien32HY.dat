@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ([2-[[4-(dihexylamino)-2-methylphenyl]methylene]-1,1-dioxidobenzo[b]thien-3(2H)-ylidene]propanedinitrile)  (C31H37N3O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        24Dihexylamino2MethylphenylMethylene11DioxidobenzoBThien32HY;
+formula     C31H37N3O2S;
+reviewStatus interim;
+InChIKey    ZRLYFONGBAKSBB-OFWBYEQRSA-N;
+MW          515.716;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1505.9558 -1.4604323 0.00053790538);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.6717663  0.00063513  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.12593673;
+    B     0;
+    Tc    1153.85;
+    n     3.8254;
+    Tmin  200.0;
+    Tmax  550.0;
+}

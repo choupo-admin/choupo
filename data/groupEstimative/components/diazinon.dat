@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Diazinon  (C12H21N2O3PS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diazinon;
+formula     C12H21N2O3PS;
+reviewStatus interim;
+InChIKey    FHIVAFMUCKRCQO-UHFFFAOYSA-N;
+MW          304.345;      // g/mol [origin=calculated method=formula-sum]
+Tc          957.18;      // K   [origin=predictive method=Tb/0.65]
+Pc          36.742;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2254;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          622.16;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56416.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0192373  2115.9502  -94.9593);
+    Trange        (200.0  642.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1512.1922 -1.4509944 0.00051924089);
+    Trange        (200.0  622.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8697874  0.00111201  0);
+    Trange        (200.0  622.2);
+}
+surfaceTension   // network, screening only
+{
+    A     0.065885743;
+    B     0;
+    Tc    957.18;
+    n     1.86487;
+    Tmin  200.0;
+    Tmax  622.2;
+}

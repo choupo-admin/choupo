@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -caproyl-pyrazinamide  (C11H15N3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nCaproylPyrazinamide;
+formula     C11H15N3O2;
+reviewStatus interim;
+InChIKey    VFERHMSEQXQHNH-UHFFFAOYSA-N;
+MW          221.260;      // g/mol [origin=calculated method=formula-sum]
+Tc          1023.53;      // K   [origin=predictive method=Tb/0.65]
+Pc          67.448;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4239;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          665.30;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72583.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          351.70;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.4985485  2356.5991  -140.773);
+    Trange        (351.7  685.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1536.2488 -1.5202987 0.00053118723);
+    Trange        (351.7  665.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6350566  0.00138268  0);
+    Trange        (351.7  665.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.413694;
+        B     4416.1909;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  351.7;
+        Tmax  665.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.065547014;
+    B     0;
+    Tc    1023.53;
+    n     1.63052;
+    Tmin  351.7;
+    Tmax  665.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-21.062303 1.0431407 -0.00065887592 1.5268224e-07);
+    Trange        (298.15  1000);
+}

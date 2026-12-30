@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N-dimethylthioformamide  (C3H7NS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nNDimethylthioformamide;
+formula     C3H7NS;
+reviewStatus interim;
+InChIKey    SKECXRFZFFAANN-UHFFFAOYSA-N;
+MW          89.156;      // g/mol [origin=calculated method=formula-sum]
+Tc          766.04;      // K   [origin=predictive method=Tb/0.65]
+Pc          52.513;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3528;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          497.93;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48698.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5571401  2019.0959  -54.3066);
+    Trange        (270.0  517.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1366.9318 -1.0582569 0.00032430556);
+    Trange        (270.0  497.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.6780174  0.00131415  0);
+    Trange        (270.0  497.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.401434;
+        B     1494.4919;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  497.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.316723;
+        D     -0.00139015;
+        E     0;
+        Tmin  270.0;
+        Tmax  497.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.063891375;
+    B     0;
+    Tc    766.04;
+    n     0.928807;
+    Tmin  270.0;
+    Tmax  497.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (0.54575416 0.38448441 -0.00022408097 4.658024e-08);
+    Trange        (298.15  1000);
+}

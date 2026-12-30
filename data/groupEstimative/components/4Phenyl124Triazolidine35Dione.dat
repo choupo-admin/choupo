@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Phenyl-1,2,4-triazolidine-3,5-dione  (C8H7N3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Phenyl124Triazolidine35Dione;
+formula     C8H7N3O2;
+reviewStatus interim;
+InChIKey    GOSUFRDROXZXLN-UHFFFAOYSA-N;
+MW          177.163;      // g/mol [origin=calculated method=formula-sum]

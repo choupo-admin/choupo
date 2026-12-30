@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl nonyl malonate  (C13H24O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methylNonylMalonate;
+formula     C13H24O4;
+reviewStatus interim;
+InChIKey    ZBWNOMJETNRIIZ-UHFFFAOYSA-N;
+MW          244.331;      // g/mol [origin=calculated method=formula-sum]
+Tc          881.36;      // K   [origin=predictive method=Tb/0.65]
+Pc          69.101;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4375;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          572.89;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61770.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6444454  2188.7958  -101.033);
+    Trange        (270.0  592.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1281.7723 -1.0821243 0.00034890787);
+    Trange        (270.0  572.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7493724  0.00127041  0);
+    Trange        (270.0  572.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.591436;
+        B     2193.3406;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  572.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5678784;
+        D     -0.00116193;
+        E     0;
+        Tmin  270.0;
+        Tmax  572.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.055649013;
+    B     0;
+    Tc    881.36;
+    n     1.46721;
+    Tmin  270.0;
+    Tmax  572.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-13.764249 1.3578994 -0.00079425915 1.7273022e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -913473.5;      // J/mol ideal gas [network, indicative only]
+    s_298     778.258;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 85781.0; }
+}

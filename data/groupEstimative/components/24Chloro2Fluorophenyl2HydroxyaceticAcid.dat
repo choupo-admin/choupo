@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(4-chloro-2-fluorophenyl)-2-hydroxyacetic acid  (C8H6ClFO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        24Chloro2Fluorophenyl2HydroxyaceticAcid;
+formula     C8H6ClFO3;
+reviewStatus interim;
+InChIKey    HBKBYSVGPUCTEK-UHFFFAOYSA-N;
+MW          204.581;      // g/mol [origin=calculated method=formula-sum]
+Tc          922.43;      // K   [origin=predictive method=Tb/0.65]
+Pc          78.864;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4802;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          599.58;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67159.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          363.60;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7371022  2294.1072  -114.71);
+    Trange        (363.6  619.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1870.667 -1.5417674 0.00047446732);
+    Trange        (363.6  599.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2320473  0.00153952  0);
+    Trange        (363.6  599.6);
+}
+surfaceTension   // network, screening only
+{
+    A     0.061096638;
+    B     0;
+    Tc    922.43;
+    n     0.964631;
+    Tmin  363.6;
+    Tmax  599.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (2.6999809 0.77249763 -0.00059209931 1.7867725e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -694629.5;      // J/mol ideal gas [network, indicative only]
+    s_298     495.994;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 103665.0; }
+}

@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: phenethyl phenylacetate  (C16H16O2, CAS 102-20-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-Phenylethyl phenylacetate  (C16H16O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        phenethylPhenylacetate;
 formula     C16H16O2;
+reviewStatus interim;
 CAS         102-20-5;
 InChIKey    ZOZIRNMDEZKZHM-UHFFFAOYSA-N;
 MW          240.302;      // g/mol [origin=calculated method=formula-sum]
-Tc          908.51;      // K   [origin=predictive method=joback]
-Pc          22.959;      // bar [origin=predictive method=joback]
-omega       0.7257;      // -   [origin=predictive method=lee-kesler]
-Tb          677.26;      // K   [origin=predictive method=joback]
-HvapTb      63169.0;      // J/mol [origin=predictive method=joback]
+Tc          948.13;      // K   [origin=predictive method=Tb/0.65]
+Pc          63.182;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4064;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          616.28;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65175.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.531677  2285.3186  -111.349);
+    Trange        (300.0  636.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1396.9793 -1.1614363 0.00036353327);
+    Trange        (300.0  616.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6125034  0.00130219  0);
+    Trange        (300.0  616.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.294569;
+        B     2635.998;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  616.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.946463;
+        D     -6.2e-05;
+        E     0;
+        Tmin  300.0;
+        Tmax  616.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.058726515;
+    B     0;
+    Tc    948.13;
+    n     1.18988;
+    Tmin  300.0;
+    Tmax  616.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-54.057 1.3112 -0.0008144 1.731e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-66.14504 1.3935356 -0.0010316587 3.1116799e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -195587.5;      // J/mol ideal gas [network, indicative only]
+    s_298     619.739;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 86628.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH2; count 3; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-phenylethyl 2-phenylethanoate" "2-phenylethyl phenylacetate" "benzeneacetic acid, 2-phenylethyl ester" "phenylethyl phenylacetate" "phenethyl 2-phenylacetate" "phenethyl alpha-toluate" "phenylacetic acid, phenethyl ester" "benzylcarbinyl phenylacetate" "benzylcarbinyl alpha-toluate" "2-phenylethyl alpha-toluate" "2-phenylethyl benzeneacetate" "phenethyl .alpha.-toluate" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -217790.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     617.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1710.0
-}

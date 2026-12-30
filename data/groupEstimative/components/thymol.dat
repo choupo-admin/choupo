@@ -1,25 +1,81 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: thymol  (C10H14O, CAS 89-83-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-methyl-6-isopropylphenol  (C10H14O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        thymol;
 formula     C10H14O;
+reviewStatus interim;
 CAS         89-83-8;
 InChIKey    MGSRCZKZVOBKFT-UHFFFAOYSA-N;
 MW          150.221;      // g/mol [origin=calculated method=formula-sum]
-Tc          764.80;      // K   [origin=predictive method=joback]
-Pc          34.399;      // bar [origin=predictive method=joback]
-omega       0.5814;      // -   [origin=predictive method=lee-kesler]
-Tb          540.24;      // K   [origin=predictive method=joback]
-HvapTb      53418.0;      // J/mol [origin=predictive method=joback]
+Tc          698.00;      // K   [origin=measured]
+Pc          30.155;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.6596;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          504.78;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53946.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          322.80;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7539237  2038.6729  -75.4225);
+    Trange        (322.8  524.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1243.2573 -1.0496338 0.00034000864);
+    Trange        (322.8  504.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  5.2778013  0.0016353  0);
+    Trange        (322.8  504.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.962919;
+        B     2640.217;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  322.8;
+        Tmax  504.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.751455;
+        D     -0.0007738;
+        E     0;
+        Tmin  322.8;
+        Tmax  504.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.042535959;
+    B     0;
+    Tc    698.00;
+    n     0.619637;
+    Tmin  322.8;
+    Tmax  504.8;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -203151.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     459.205;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 70500.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +89,3 @@ groups
     joback ( { group CH3; count 3; } { group CH; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "5-methyl-2-propan-2-yl-phenol" "2-isopropyl-5-methylphenol" "5-methyl-2-isopropylphenol" "6-isopropyl-m-cresol" "3-p-cymenol" "thyme camphor" "thymic acid" "isopropyl cresol" "6-isopropyl-3-methylphenol" "p-cymen-3-ol" "3-hydroxy-p-cymene" "5-methyl-2-(1-methylethyl)phenol" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -207260.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     449.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-20960.0
-}

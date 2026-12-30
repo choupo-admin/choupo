@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,5-diazabicyclo[4.3.0]non-5-ene  (C7H12N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        15Diazabicyclo430Non5Ene;
+formula     C7H12N2;
+reviewStatus interim;
+InChIKey    SGUVLZREKBPKCE-UHFFFAOYSA-N;
+MW          124.187;      // g/mol [origin=calculated method=formula-sum]
+Tc          766.49;      // K   [origin=predictive method=Tb/0.65]
+Pc          47.475;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3165;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          498.22;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47781.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.395325  1916.3435  -61.6522);
+    Trange        (280.0  518.2);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1302.7818 -0.9921434 0.00029928288);
+    Trange        (280.0  498.2);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-22.351324 0.59526312 -0.00038506441 9.7093255e-08);
+    Trange        (298.15  1000);
+}

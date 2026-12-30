@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethane, 1-benzylcarbonyl-2-diethylamino-  (C14H21NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethane1Benzylcarbonyl2Diethylamino;
+formula     C14H21NO;
+reviewStatus interim;
+InChIKey    ZGVJIUVYXLPXMG-UHFFFAOYSA-N;
+MW          219.328;      // g/mol [origin=calculated method=formula-sum]
+Tc          895.84;      // K   [origin=predictive method=Tb/0.65]
+Pc          57.818;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3792;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          582.29;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59660.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.503192  2200.8193  -92.9489);
+    Trange        (200.0  602.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1276.3496 -1.1040681 0.00036812844);
+    Trange        (200.0  582.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.626901  0.0012095  0);
+    Trange        (200.0  582.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.059939;
+        B     2341.7788;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  582.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6871222;
+        D     -0.00086734;
+        E     0;
+        Tmin  200.0;
+        Tmax  582.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.059710127;
+    B     0;
+    Tc    895.84;
+    n     1.49539;
+    Tmin  200.0;
+    Tmax  582.3;
+}

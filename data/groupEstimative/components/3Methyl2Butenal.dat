@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-methyl-2-butenal  (C5H8O, CAS 107-86-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-Methyl-2-butenal  (C5H8O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3Methyl2Butenal;
 formula     C5H8O;
+reviewStatus interim;
 CAS         107-86-8;
 InChIKey    SEPQTYODOKLVSB-UHFFFAOYSA-N;
 MW          84.118;      // g/mol [origin=calculated method=formula-sum]
-Tc          552.84;      // K   [origin=predictive method=joback]
-Pc          40.725;      // bar [origin=predictive method=joback]
-omega       0.3437;      // -   [origin=predictive method=lee-kesler]
-Tb          366.70;      // K   [origin=predictive method=joback]
-HvapTb      33482.0;      // J/mol [origin=predictive method=joback]
+Tc          614.84;      // K   [origin=predictive method=Tb/0.65]
+Pc          49.630;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3296;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          399.64;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      39062.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3925711  1506.4015  -56.2549);
+    Trange        (200.0  419.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1224.9668 -1.2999654 0.00053895251);
+    Trange        (200.0  399.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.6720777  0.00159748  0);
+    Trange        (200.0  399.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.245717;
+        B     1169.1182;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  399.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.2579676;
+        D     -0.00200512;
+        E     0;
+        Tmin  200.0;
+        Tmax  399.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.069765;
+    B     0;
+    Tc    614.84;
+    n     1.29314;
+    Tmin  200.0;
+    Tmax  399.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-4.13 0.47324 -0.0003273 9.54e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-18.186618 0.54138117 -0.00037230936 1.0593574e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -129506.5;      // J/mol ideal gas [network, indicative only]
+    s_298     369.930;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 37868.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group dCH; count 1; } { group dC; count 1; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-methylbut-2-enal" "senecialdehyde" "prenal" "3-methylcrotonaldehyde" "3,3-dimethylacrolein" "senecioaldehyde" "2-butenal, 3-methyl-" "crotonaldehyde, 3-methyl-" "beta-methylcrotonaldehyde" "beta,beta-dimethylacrolein" "3,3-dimethyl-acrylaldehyde" "beta,beta-dimethylacrylic aldehyde" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -124680.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     358.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-36630.0
-}

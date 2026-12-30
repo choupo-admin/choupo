@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ametycine  (C15H18N4O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ametycine;
+formula     C15H18N4O5;
+reviewStatus interim;
+InChIKey    NWIBSHFKIJFRCO-WUDYKRTCSA-N;
+MW          334.332;      // g/mol [origin=calculated method=formula-sum]
+Tc          752.10;      // K   [origin=predictive method=Tb/0.65]
+Pc          7.405;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.1000;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          488.86;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      23559.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          633.15;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (2.3869966  1101.2238  -26.4137);
+    Trange        (338.9  508.9);
+}

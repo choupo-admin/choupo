@@ -1,36 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: benzyl formate  (C8H8O2, CAS 104-57-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
-  WARNING: Joback fragmentation INCOMPLETE -- group atoms do not close the
-  formula C8H8O2 (delta C+1H+1O+2; Joback lacks these groups).  The `joback`
-  block AND every property estimate below are therefore UNRELIABLE for this
-  compound.  Identity and UNIFAC groups are still valid.
+  Component: benzyl formate  (C8H8O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        benzylFormate;
 formula     C8H8O2;
+reviewStatus interim;
 CAS         104-57-4;
 InChIKey    UYWQUFXKFGHYNT-UHFFFAOYSA-N;
-jobackIncomplete   true;   // group atoms do not close the formula
-MW          136.15;      // g/mol [origin=calculated method=formula-sum]
-Tc          593.36;      // K   [origin=predictive method=joback]
-Pc          37.045;      // bar [origin=predictive method=joback]
-omega       0.2352;      // -   [origin=predictive method=lee-kesler]
-Tb          385.74;      // K   [origin=predictive method=joback]
-HvapTb      33305.0;      // J/mol [origin=predictive method=joback]
+MW          136.150;      // g/mol [origin=calculated method=formula-sum]
+Tc          732.47;      // K   [origin=predictive method=Tb/0.65]
+Pc          56.136;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3716;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          476.11;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48013.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5308674  1850.8267  -67.0996);
+    Trange        (200.0  496.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1448.4634 -1.3433638 0.00048788807);
+    Trange        (200.0  476.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0170985  0.00132632  0);
+    Trange        (200.0  476.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.569288;
+        B     1568.6948;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  476.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6924822;
+        D     -0.00078879;
+        E     0;
+        Tmin  200.0;
+        Tmax  476.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.067022059;
+    B     0;
+    Tc    732.47;
+    n     1.07843;
+    Tmin  200.0;
+    Tmax  476.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-57.789 0.693 -0.0005956 2.062e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-23.965299 0.69636087 -0.00051384699 1.537122e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -247050.5;      // J/mol ideal gas [network, indicative only]
+    s_298     412.868;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 57736.0; }
 }
 groups
 {
@@ -38,9 +88,3 @@ groups
     joback ( { group CH2; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(phenylmethyl) methanoate" "formic acid, phenylmethyl ester" "benzyl methanoate" "benzyl alcohol, formate" "phenylmethyl formate" "formic acid benzyl ester" "benzyl formiat" "formic acid, benzyl ester" "benzylformate" "ameisensaeurebenzylester" "carbobenzoxy group" "benzylester kyseliny mravenci" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   104530.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     544.63;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=172850.0
-}

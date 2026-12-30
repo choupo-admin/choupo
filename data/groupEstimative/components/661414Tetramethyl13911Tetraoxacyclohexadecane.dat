@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6,6,14,14-tetramethyl-1,3,9,11-tetraoxacyclohexadecane  (C16H32O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        661414Tetramethyl13911Tetraoxacyclohexadecane;
+formula     C16H32O4;
+reviewStatus interim;
+InChIKey    PHMMKSVKIIUOTL-UHFFFAOYSA-N;
+MW          288.428;      // g/mol [origin=calculated method=formula-sum]
+Tc          925.74;      // K   [origin=predictive method=Tb/0.65]
+Pc          46.289;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3035;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          601.73;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58230.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          358.60;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2594191  2153.9615  -95.3591);
+    Trange        (358.6  621.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1293.0483 -0.92502498 0.0002547352);
+    Trange        (358.6  601.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.808743  0.00137541  0);
+    Trange        (358.6  601.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.380241;
+        B     3577.7092;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  358.6;
+        Tmax  601.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.049399891;
+    B     0;
+    Tc    925.74;
+    n     1.22576;
+    Tmin  358.6;
+    Tmax  601.7;
+}

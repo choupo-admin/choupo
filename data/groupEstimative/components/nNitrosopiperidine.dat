@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-Nitrosopiperidine  (C5H10N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nNitrosopiperidine;
+formula     C5H10N2O;
+reviewStatus interim;
+InChIKey    UWSDONTXWQOZFN-UHFFFAOYSA-N;
+MW          114.148;      // g/mol [origin=calculated method=formula-sum]
+Tc          784.90;      // K   [origin=predictive method=Tb/0.65]
+Pc          54.354;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3623;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          510.18;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50731.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5379013  2017.5998  -65.0108);
+    Trange        (270.0  530.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1315.5985 -0.92620533 0.00026184337);
+    Trange        (270.0  510.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8095522  0.00165097  0);
+    Trange        (270.0  510.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.535858;
+        B     1887.1174;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  510.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.063014699;
+    B     0;
+    Tc    784.90;
+    n     0.880836;
+    Tmin  270.0;
+    Tmax  510.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-5.3811565 0.50089768 -0.00029035607 5.837921e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   16600.0;      // J/mol ideal gas [measured]
+    s_298     358.808;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 47320.0; }
+}

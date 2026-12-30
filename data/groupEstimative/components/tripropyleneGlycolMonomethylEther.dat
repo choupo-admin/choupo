@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: tripropylene glycol monomethyl ether  (C10H22O4, CAS 10213-77-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: tripropylene glycol monomethyl ether  (C10H22O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        tripropyleneGlycolMonomethylEther;
 formula     C10H22O4;
+reviewStatus interim;
 CAS         10213-77-1;
 InChIKey    WAEVWDZKMBQDEJ-UHFFFAOYSA-N;
 MW          206.282;      // g/mol [origin=calculated method=formula-sum]
-Tc          753.39;      // K   [origin=predictive method=joback]
-Pc          22.398;      // bar [origin=predictive method=joback]
-omega       1.0864;      // -   [origin=predictive method=lee-kesler]
-Tb          586.52;      // K   [origin=predictive method=joback]
-HvapTb      60599.0;      // J/mol [origin=predictive method=joback]
+Tc          792.61;      // K   [origin=predictive method=Tb/0.65]
+Pc          75.493;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4709;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          515.20;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56139.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8170475  2095.3884  -79.687);
+    Trange        (200.0  535.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1247.3729 -0.98957534 0.00031319049);
+    Trange        (200.0  515.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6511409  0.0013395  0);
+    Trange        (200.0  515.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.644456;
+        B     2530.5132;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  515.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6244782;
+        D     -0.00096904;
+        E     0;
+        Tmin  200.0;
+        Tmax  515.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.053972805;
+    B     0;
+    Tc    792.61;
+    n     1.2755;
+    Tmin  200.0;
+    Tmax  515.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (70.543 0.81598 -0.0002272 -4.83e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (3.4969338 1.154645 -0.00061961685 1.1257106e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -814460.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     601.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-425820.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH3; count 4; } { group CH2; count 3; } { group CH; count 3; } { group OH; count 1; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-[2-(2-methoxypropoxy)propoxy]propan-1-ol" "1-propanol, 2-(2-(2-methoxypropoxy)propoxy)-" "1-propanol, 2-[2-(2-methoxypropoxy)propoxy]-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -814460.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     601.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-425820.0
-}

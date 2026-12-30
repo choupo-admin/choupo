@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 3,4-dihydro-  (C6H6N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine34Dihydro;
+formula     C6H6N4;
+reviewStatus interim;
+InChIKey    JBNBYKWDFWNCFV-UHFFFAOYSA-N;
+MW          134.142;      // g/mol [origin=calculated method=formula-sum]
+Tc          1020.06;      // K   [origin=predictive method=Tb/0.65]
+Pc          32.832;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1875;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          663.04;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58139.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9040367  2199.9772  -98.7015);
+    Trange        (200.0  683.0);
+}

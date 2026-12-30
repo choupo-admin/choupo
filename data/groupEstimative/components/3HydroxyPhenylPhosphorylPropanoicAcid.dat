@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-(hydroxy(phenyl)phosphoryl)propanoic acid  (C9H11O4P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3HydroxyPhenylPhosphorylPropanoicAcid;
+formula     C9H11O4P;
+reviewStatus interim;
+InChIKey    MORLYCDUFHDZKO-UHFFFAOYSA-N;
+MW          214.157;      // g/mol [origin=calculated method=formula-sum]
+Tc          1072.47;      // K   [origin=predictive method=Tb/0.65]
+Pc          78.216;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4686;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          697.10;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      80089.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          432.66;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5447414  2393.2697  -169.837);
+    Trange        (432.7  717.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1846.8324 -1.9919619 0.00072276722);
+    Trange        (432.7  697.1);
+}
+surfaceTension   // network, screening only
+{
+    A     0.068845282;
+    B     0;
+    Tc    1072.47;
+    n     1.65825;
+    Tmin  432.7;
+    Tmax  697.1;
+}

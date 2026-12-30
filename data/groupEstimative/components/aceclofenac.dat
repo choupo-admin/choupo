@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Aceclofenac  (C16H13Cl2NO4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        aceclofenac;
+formula     C16H13Cl2NO4;
+reviewStatus interim;
+InChIKey    MNIPYSSQXLZQLJ-UHFFFAOYSA-N;
+MW          354.183;      // g/mol [origin=calculated method=formula-sum]
+Tc          1128.78;      // K   [origin=predictive method=Tb/0.65]
+Pc          40.698;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2547;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          733.71;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69847.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          425.95;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.005428  2360.4946  -143.541);
+    Trange        (425.9  753.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.0430406  0.00103204  0);
+    Trange        (425.9  733.7);
+}
+surfaceTension   // network, screening only
+{
+    A     0.064031461;
+    B     0;
+    Tc    1128.78;
+    n     1.92194;
+    Tmin  425.9;
+    Tmax  733.7;
+}

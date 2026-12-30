@@ -1,0 +1,27 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Sulfasalazine  (C18H14N4O5S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        sulfasalazine;
+formula     C18H14N4O5S;
+reviewStatus interim;
+InChIKey    NCEXYHBECQHGNR-UHFFFAOYSA-N;
+MW          398.393;      // g/mol [origin=calculated method=formula-sum]
+Tm          493.15;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2484.4387 -3.63574 0.0016848512);
+    Trange        (493.1  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.19541936;
+    B     0;
+    Tc    1153.85;
+    n     4.22455;
+    Tmin  493.1;
+    Tmax  550.0;
+}

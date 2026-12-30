@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-(4-heptyl-1-piperidinyl)benzonitrile  (C19H28N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        44Heptyl1PiperidinylBenzonitrile;
+formula     C19H28N2;
+reviewStatus interim;
+InChIKey    BAYAQNJMFFUIML-UHFFFAOYSA-N;
+MW          284.447;      // g/mol [origin=calculated method=formula-sum]
+Tc          1113.83;      // K   [origin=predictive method=Tb/0.65]
+Pc          36.021;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2149;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          723.99;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66241.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          326.20;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9086524  2307.6267  -132.733);
+    Trange        (326.2  744.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1257.4125 -1.0017103 0.00029416657);
+    Trange        (326.2  724.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.9036575  0.00113856  0);
+    Trange        (326.2  724.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.841193;
+        B     3413.6636;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  326.2;
+        Tmax  724.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.056937643;
+    B     0;
+    Tc    1113.83;
+    n     1.81426;
+    Tmin  326.2;
+    Tmax  724.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-89.632222 1.949934 -0.0013108605 3.5430185e-07);
+    Trange        (298.15  1000);
+}

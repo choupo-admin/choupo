@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -iodo-bis(trifluoromethyl)amine  (C2F6IN)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nIodoBisTrifluoromethylAmine;
+formula     C2F6IN;
+reviewStatus interim;
+InChIKey    JCWSVTPOXATFHL-UHFFFAOYSA-N;
+MW          278.921;      // g/mol [origin=calculated method=formula-sum]
+Tc          482.81;      // K   [origin=predictive method=Tb/0.65]
+Pc          36.119;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2206;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          313.83;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      28216.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0236458  1078.7721  -45.3389);
+    Trange        (200.0  333.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9040023  0.0017367  0);
+    Trange        (200.0  313.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.970524;
+        B     1016.6646;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  313.8;
+    }
+}

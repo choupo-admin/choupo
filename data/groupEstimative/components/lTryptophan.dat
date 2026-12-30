@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: L-tryptophan  (C11H12N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        lTryptophan;
+formula     C11H12N2O2;
+reviewStatus interim;
+InChIKey    QIVBCDIJIAJPQS-VIFPVBQESA-N;
+MW          204.229;      // g/mol [origin=calculated method=formula-sum]
+Tc          1117.05;      // K   [origin=predictive method=Tb/0.65]
+Pc          60.550;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3836;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          726.08;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      78111.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3078503  2391.5117  -170.192);
+    Trange        (618.4  746.1);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -215390.0;      // J/mol ideal gas [network, indicative only]
+    s_298     544.322;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 125060.0; }
+}

@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2-amino-  (C4H5N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine2Amino;
+formula     C4H5N3;
+reviewStatus interim;
+InChIKey    LJXQPZWIHJMPQQ-UHFFFAOYSA-N;
+MW          95.105;      // g/mol [origin=calculated method=formula-sum]
+Tc          976.49;      // K   [origin=predictive method=Tb/0.65]
+Pc          80.809;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4868;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          634.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71868.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7265227  2391.6843  -128.091);
+    Trange        (400.0  654.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1780.4023 -2.1023918 0.00083463459);
+    Trange        (400.0  634.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.6912575  0.00175359  0);
+    Trange        (400.0  634.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.753019;
+        B     3507.449;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  400.0;
+        Tmax  634.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.078696703;
+    B     0;
+    Tc    976.49;
+    n     1.27493;
+    Tmin  400.0;
+    Tmax  634.7;
+}

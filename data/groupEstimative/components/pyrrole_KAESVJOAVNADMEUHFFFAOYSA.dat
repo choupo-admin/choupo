@@ -1,0 +1,65 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrrole  (C4H5N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrrole_KAESVJOAVNADMEUHFFFAOYSA;
+formula     C4H5N;
+reviewStatus interim;
+InChIKey    KAESVJOAVNADME-UHFFFAOYSA-N;
+MW          67.091;      // g/mol [origin=calculated method=formula-sum]
+Tc          639.70;      // K   [origin=measured]
+Pc          61.365;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2822;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          403.14;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      39292.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          249.70;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.4236636  1545.622  -53.2916);
+    Trange        (249.7  423.1);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1120.9452 -0.21027727 -0.0010405405);
+    Trange        (249.7  403.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.3171936  0.00176035  0);
+    Trange        (249.7  403.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.552671;
+        B     1422.5559;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  249.7;
+        Tmax  403.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.069235096;
+    B     0;
+    Tc    639.70;
+    n     0.970442;
+    Tmin  249.7;
+    Tmax  403.1;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   108296.0;      // J/mol ideal gas [measured]
+    s_298     260.920;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 45118.0; }
+}

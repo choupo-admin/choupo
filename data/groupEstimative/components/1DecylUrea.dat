@@ -1,0 +1,84 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-decyl urea  (C11H24N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1DecylUrea;
+formula     C11H24N2O;
+reviewStatus interim;
+InChIKey    HHCZYYBKCPWBMS-UHFFFAOYSA-N;
+MW          200.326;      // g/mol [origin=calculated method=formula-sum]
+Tc          945.72;      // K   [origin=predictive method=Tb/0.65]
+Pc          89.921;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5161;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          614.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72808.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          385.30;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6978315  2187.5532  -148.501);
+    Trange        (385.3  634.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1300.5263 -1.2168905 0.00040949541);
+    Trange        (385.3  614.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5830546  0.00160366  0);
+    Trange        (385.3  614.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.057855;
+        B     3789.2607;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  385.3;
+        Tmax  614.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.2448738;
+        D     -0.00145511;
+        E     0;
+        Tmin  385.3;
+        Tmax  614.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.056229793;
+    B     0;
+    Tc    945.72;
+    n     1.38341;
+    Tmin  385.3;
+    Tmax  614.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-28.776822 1.2515815 -0.00072099167 1.5206263e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -430398.5;      // J/mol ideal gas [network, indicative only]
+    s_298     661.129;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 96097.0; }
+}

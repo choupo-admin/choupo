@@ -1,31 +1,52 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: l-aspartic acid  (C4H7NO4, CAS 56-84-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: L-aminosuccinic acid  (C4H7NO4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        lAsparticAcid;
 formula     C4H7NO4;
+reviewStatus interim;
 CAS         56-84-8;
 InChIKey    CKLJMWTZIZZHCS-REOHCLBHSA-N;
 MW          133.103;      // g/mol [origin=calculated method=formula-sum]
-Tc          876.11;      // K   [origin=predictive method=joback]
-Pc          54.145;      // bar [origin=predictive method=joback]
-omega       1.2296;      // -   [origin=predictive method=lee-kesler]
-Tb          654.23;      // K   [origin=predictive method=joback]
-HvapTb      69079.0;      // J/mol [origin=predictive method=joback]
+Tc          930.09;      // K   [origin=predictive method=Tb/0.65]
+Pc          124.670;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.6289;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          604.56;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      76314.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          543.65;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.0871257  2367.5089  -138.644);
+    Trange        (543.6  624.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.300241;
+        B     3881.6431;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  543.6;
+        Tmax  604.6;
+    }
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (13.261 0.5532 -0.0003856 1.029e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (35.044797 0.41601056 -0.00018607931 8.1076328e-09);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -797920.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     460.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-641010.0
 }
 groups
 {
@@ -33,9 +54,3 @@ groups
     joback ( { group CH2; count 1; } { group CH; count 1; } { group COOH; count 2; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2s)-2-azanylbutanedioic acid" "aspartic acid" "h-asp-oh" "asparagic acid" "l-asparaginic acid" "l-aspartate" "asparaginic acid" "l-asparagic acid" "(2s)-aspartic acid" "aspatofort" "(s)-2-aminosuccinic acid" "aspartate" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -797920.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     460.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-641010.0
-}

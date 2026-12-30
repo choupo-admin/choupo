@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-chlorobutyronitrile  (C4H6ClN, CAS 628-20-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 4-Chlorobutyronitrile 87 4-Chlorobutyryl chlo-  ride  (C4H6ClN)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4Chlorobutyronitrile;
 formula     C4H6ClN;
+reviewStatus interim;
 CAS         628-20-6;
 InChIKey    ZFCFBWSVQWGOJJ-UHFFFAOYSA-N;
 MW          103.549;      // g/mol [origin=calculated method=formula-sum]
-Tc          630.43;      // K   [origin=predictive method=joback]
-Pc          36.115;      // bar [origin=predictive method=joback]
-omega       0.4276;      // -   [origin=predictive method=lee-kesler]
-Tb          430.63;      // K   [origin=predictive method=joback]
-HvapTb      39361.0;      // J/mol [origin=predictive method=joback]
+Tc          727.14;      // K   [origin=predictive method=Tb/0.65]
+Pc          54.184;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3634;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          472.64;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      46612.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5899662  1928.1674  -52.0333);
+    Trange        (200.0  492.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1394.656 -1.1466913 0.00037795002);
+    Trange        (200.0  472.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8112351  0.00125133  0);
+    Trange        (200.0  472.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.193857;
+        B     1510.9619;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  472.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5231776;
+        D     -0.00112942;
+        E     0;
+        Tmin  200.0;
+        Tmax  472.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.064061357;
+    B     0;
+    Tc    727.14;
+    n     0.896468;
+    Tmin  200.0;
+    Tmax  472.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (29.143 0.3254 -0.0001832 3.91e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-9.6782779 0.49472458 -0.00034963086 1.0021396e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   8644.0;      // J/mol ideal gas [network, indicative only]
+    s_298     361.171;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 54309.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH2; count 3; } { group Cl; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-chloranylbutanenitrile" "4-chlorobutanenitrile" "butanenitrile, 4-chloro-" "butyronitrile, 4-chloro-" "1-chloro-3-cyanopropane" "gamma-chlorobutyronitrile" "4-chloro-butyronitrile" ".gamma.-chlorobutyronitrile" "4-chlorobutanenitrile 98%" "l695" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   23250.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     351.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=104050.0
-}

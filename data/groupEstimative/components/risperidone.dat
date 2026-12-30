@@ -1,0 +1,18 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: risperidone  (C23H27FN4O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        risperidone;
+formula     C23H27FN4O2;
+reviewStatus interim;
+InChIKey    RAPZEAPATHNIPO-UHFFFAOYSA-N;
+MW          410.493;      // g/mol [origin=calculated method=formula-sum]
+Tm          442.38;      // K   [origin=measured]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  6.3432642  0.00090282  0);
+    Trange        (442.4  550.0);
+}

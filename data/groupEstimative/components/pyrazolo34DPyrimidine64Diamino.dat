@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrazolo[3,4-d]pyrimidine, 6,4-diamino-  (C5H6N6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazolo34DPyrimidine64Diamino;
+formula     C5H6N6;
+reviewStatus interim;
+InChIKey    NXSAXOJMBFFHSG-UHFFFAOYSA-N;
+MW          150.145;      // g/mol [origin=calculated method=formula-sum]
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-4.2680067 0.51572124 -0.00030070296 4.6832763e-08);
+    Trange        (298.15  1000);
+}

@@ -1,25 +1,67 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-amino-n,n-dimethylaniline  (C8H12N2, CAS 2836-03-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: N,N-Dimethyl-1,2-benzenedi-amine  (C8H12N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2AminoNNDimethylaniline;
 formula     C8H12N2;
+reviewStatus interim;
 CAS         2836-03-5;
 InChIKey    HJXIRCMNJLIHQR-UHFFFAOYSA-N;
 MW          136.198;      // g/mol [origin=calculated method=formula-sum]
-Tc          720.33;      // K   [origin=predictive method=joback]
-Pc          38.340;      // bar [origin=predictive method=joback]
-omega       0.5244;      // -   [origin=predictive method=lee-kesler]
-Tb          499.27;      // K   [origin=predictive method=joback]
-HvapTb      49024.0;      // J/mol [origin=predictive method=joback]
+Tc          786.22;      // K   [origin=predictive method=Tb/0.65]
+Pc          57.696;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3810;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          511.05;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51886.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5621618  2000.6545  -71.9636);
+    Trange        (200.0  531.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1339.2196 -1.1240944 0.00037290739);
+    Trange        (200.0  511.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1065418  0.00153278  0);
+    Trange        (200.0  511.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.882235;
+        B     2287.2043;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  511.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.060525212;
+    B     0;
+    Tc    786.22;
+    n     0.819662;
+    Tmin  200.0;
+    Tmax  511.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   68006.0;      // J/mol ideal gas [network, indicative only]
+    s_298     413.426;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 63219.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group CH3; count 2; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group NH2; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n2,n2-dimethylbenzene-1,2-diamine" "n1,n1-dimethylbenzene-1,2-diamine" "1,2-benzenediamine, n,n-dimethyl-" "2-dimethylaminoaniline" "o-phenylenediamine, n,n-dimethyl-" "o-(dimethylamino)aniline" "n,n-dimethyl-o-phenylenediamine" "n,n-dimethyl-1,2-benzenediamine" "1,2-benzenediamine, n1,n1-dimethyl-" "n~1~,n~1~-dimethyl-1,2-benzenediamine" "n,n-dimethylbenzene-1,2-diamine" "1-n,1-n-dimethylbenzene-1,2-diamine" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   117930.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     422.71;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=296490.0
-}

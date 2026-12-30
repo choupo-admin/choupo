@@ -1,0 +1,59 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,5-dibromoanthracene  (C14H8Br2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        15Dibromoanthracene;
+formula     C14H8Br2;
+reviewStatus interim;
+InChIKey    DIMYVOCPPKNNPF-UHFFFAOYSA-N;
+MW          336.026;      // g/mol [origin=calculated method=formula-sum]
+Tc          1089.43;      // K   [origin=predictive method=Tb/0.65]
+Pc          34.776;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2058;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          708.13;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63431.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          482.40;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9379443  2340.1763  -113.005);
+    Trange        (482.4  728.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.244419;
+        B     2549.3872;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  482.4;
+        Tmax  708.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.06024632;
+    B     0;
+    Tc    1089.43;
+    n     1.30939;
+    Tmin  482.4;
+    Tmax  708.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-71.98797 1.2556868 -0.0010893381 3.7889024e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   260598.5;      // J/mol ideal gas [network, indicative only]
+    s_298     436.605;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 98736.0; }
+}

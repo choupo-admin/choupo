@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-amino-N-methylbenzenesulfonamide  (C7H10N2O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4AminoNMethylbenzenesulfonamide;
+formula     C7H10N2O2S;
+reviewStatus interim;
+InChIKey    OISQSDKFWKJEBA-UHFFFAOYSA-N;
+MW          186.229;      // g/mol [origin=calculated method=formula-sum]
+Tc          1082.41;      // K   [origin=predictive method=Tb/0.65]
+Pc          53.835;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3479;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          703.57;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72517.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          382.20;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2675221  2373.5856  -146.622);
+    Trange        (382.2  723.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1988.3254 -2.3017262 0.00088816624);
+    Trange        (382.2  703.6);
+}
+surfaceTension   // network, screening only
+{
+    A     0.08623665;
+    B     0;
+    Tc    1082.41;
+    n     1.79617;
+    Tmin  382.2;
+    Tmax  703.6;
+}

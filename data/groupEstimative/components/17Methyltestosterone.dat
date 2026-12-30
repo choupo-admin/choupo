@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 17-methyltestosterone  (C20H30O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        17Methyltestosterone;
+formula     C20H30O2;
+reviewStatus interim;
+InChIKey    GCKMFJBGXUYNAG-HLXURNFRSA-N;
+MW          302.458;      // g/mol [origin=calculated method=formula-sum]
+Tc          1000.09;      // K   [origin=predictive method=Tb/0.65]
+Pc          8.415;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.1000;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          650.06;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      33984.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          437.32;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (2.4586287  1432.306  -66.137);
+    Trange        (437.3  670.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.3009825  0.00018248  0);
+    Trange        (437.3  650.1);
+}
+surfaceTension   // network, screening only
+{
+    A     0.047156324;
+    B     0;
+    Tc    1000.09;
+    n     1.20794;
+    Tmin  437.3;
+    Tmax  650.1;
+}

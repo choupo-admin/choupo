@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-Benzoquinone, 2,3,5,6-tetrahydroxy-  (C6H4O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        14Benzoquinone2356Tetrahydroxy;
+formula     C6H4O6;
+reviewStatus interim;
+InChIKey    DGQOCLATAPFASR-UHFFFAOYSA-N;
+MW          172.092;      // g/mol [origin=calculated method=formula-sum]
+Tc          1056.47;      // K   [origin=predictive method=Tb/0.65]
+Pc          38.877;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2410;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          686.71;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64125.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9965962  2242.3472  -124.839);
+    Trange        (200.0  706.7);
+}

@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-amino-4,6-dimethoxypyrimidine  (C6H9N3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Amino46Dimethoxypyrimidine;
+formula     C6H9N3O2;
+reviewStatus interim;
+InChIKey    LVFRCHIUUKWBLR-UHFFFAOYSA-N;
+MW          155.157;      // g/mol [origin=calculated method=formula-sum]
+Tc          1012.24;      // K   [origin=predictive method=Tb/0.65]
+Pc          52.598;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3438;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          657.95;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66550.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          371.00;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3254887  2323.8635  -119.994);
+    Trange        (371.0  678.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1778.1851 -1.9668378 0.0007447269);
+    Trange        (371.0  658.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1909822  0.00164575  0);
+    Trange        (371.0  658.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.080819069;
+    B     0;
+    Tc    1012.24;
+    n     1.5326;
+    Tmin  371.0;
+    Tmax  658.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (3.8333554 0.6150964 -0.00035199083 6.2003837e-08);
+    Trange        (298.15  1000);
+}

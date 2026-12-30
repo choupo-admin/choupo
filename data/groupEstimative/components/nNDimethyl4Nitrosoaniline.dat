@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N-dimethyl-4-nitrosoaniline  (C8H10N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nNDimethyl4Nitrosoaniline;
+formula     C8H10N2O;
+reviewStatus interim;
+InChIKey    CMEWLCATCRTSGF-UHFFFAOYSA-N;
+MW          150.181;      // g/mol [origin=calculated method=formula-sum]
+Tc          858.30;      // K   [origin=predictive method=Tb/0.65]
+Pc          75.848;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4720;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          557.90;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60955.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8102512  2256.5884  -88.2188);
+    Trange        (360.0  577.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1439.2987 -1.1844369 0.00036794309);
+    Trange        (360.0  557.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0664396  0.00151722  0);
+    Trange        (360.0  557.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.186695;
+        B     2079.3284;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  557.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6045152;
+        D     -0.00077744;
+        E     0;
+        Tmin  360.0;
+        Tmax  557.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.063192463;
+    B     0;
+    Tc    858.30;
+    n     1.02239;
+    Tmin  360.0;
+    Tmax  557.9;
+}

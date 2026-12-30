@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methanedithioic acid, dipropylamino-  (C7H15NS2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methanedithioicAcidDipropylamino;
+formula     C7H15NS2;
+reviewStatus interim;
+InChIKey    BQCRLWBELMWYQA-UHFFFAOYSA-N;
+MW          177.324;      // g/mol [origin=calculated method=formula-sum]
+Tc          844.18;      // K   [origin=predictive method=Tb/0.65]
+Pc          56.691;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3752;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          548.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55436.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.546598  2144.0563  -76.5503);
+    Trange        (200.0  568.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1325.2721 -1.0069995 0.00030505344);
+    Trange        (200.0  548.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3058215  0.00125514  0);
+    Trange        (200.0  548.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.219188;
+        B     1940.5784;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  548.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6302676;
+        D     -0.00113502;
+        E     0;
+        Tmin  200.0;
+        Tmax  548.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.058926445;
+    B     0;
+    Tc    844.18;
+    n     1.26157;
+    Tmin  200.0;
+    Tmax  548.7;
+}

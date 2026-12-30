@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(4-methylphenyl)-1H-pyrrole  (C11H11N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        14Methylphenyl1HPyrrole;
+formula     C11H11N;
+reviewStatus interim;
+InChIKey    VYUNLDVEMSMJNP-UHFFFAOYSA-N;
+MW          157.216;      // g/mol [origin=calculated method=formula-sum]
+Tc          833.50;      // K   [origin=predictive method=Tb/0.65]
+Pc          50.735;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3376;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          541.77;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53163.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4295405  2068.5701  -74.1755);
+    Trange        (310.0  561.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1372.1512 -1.1589061 0.0003731934);
+    Trange        (310.0  541.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1218334  0.0014476  0);
+    Trange        (310.0  541.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.024034;
+        B     1951.3225;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  541.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.05604354;
+    B     0;
+    Tc    833.50;
+    n     0.847257;
+    Tmin  310.0;
+    Tmax  541.8;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   169772.5;      // J/mol ideal gas [network, indicative only]
+    s_298     446.427;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 70026.0; }
+}

@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5,5,8,8,16,16,19,19-octamethylcyclodocosane-1,12-dione  (C30H56O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        558816161919Octamethylcyclodocosane112Dione;
+formula     C30H56O2;
+reviewStatus interim;
+InChIKey    XNAMFSGZVGWZSH-UHFFFAOYSA-N;
+MW          448.776;      // g/mol [origin=calculated method=formula-sum]
+Tc          1153.31;      // K   [origin=predictive method=Tb/0.65]
+Pc          25.469;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0975;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          749.65;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61790.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          442.20;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.5420119  2177.4045  -133.919);
+    Trange        (442.2  769.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.7139946  0.000318  0);
+    Trange        (442.2  749.6);
+}
+surfaceTension   // network, screening only
+{
+    A     0.043541644;
+    B     0;
+    Tc    1153.31;
+    n     1.81385;
+    Tmin  442.2;
+    Tmax  749.6;
+}

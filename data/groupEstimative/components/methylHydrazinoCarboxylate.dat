@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Methyl hydrazino-carboxylate  (C2H6N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methylHydrazinoCarboxylate;
+formula     C2H6N2O2;
+reviewStatus interim;
+InChIKey    WFJRIDQGVSJLLH-UHFFFAOYSA-N;
+MW          90.082;      // g/mol [origin=calculated method=formula-sum]
+Tc          758.63;      // K   [origin=predictive method=Tb/0.65]
+Pc          56.993;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3761;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          493.11;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50037.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5303797  1904.6423  -72.1612);
+    Trange        (350.0  513.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1630.4644 -1.6710428 0.00062771525);
+    Trange        (350.0  493.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.6156773  0.00192519  0);
+    Trange        (350.0  493.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.117149;
+        B     2508.7144;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  493.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.255324;
+        D     -0.0010638;
+        E     0;
+        Tmin  350.0;
+        Tmax  493.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.063683892;
+    B     0;
+    Tc    758.63;
+    n     0.835223;
+    Tmin  350.0;
+    Tmax  493.1;
+}

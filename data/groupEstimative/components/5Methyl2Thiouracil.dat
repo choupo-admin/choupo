@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-methyl-2-thiouracil  (C5H6N2OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        5Methyl2Thiouracil;
+formula     C5H6N2OS;
+reviewStatus interim;
+InChIKey    ZLAQATDNGLKIEV-UHFFFAOYSA-N;
+MW          142.176;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0743556  0.00153544  0);
+    Trange        (520.0  550.0);
+}

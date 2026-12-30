@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cinnoline, 3-hydroxy-  (C8H6N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cinnoline3Hydroxy;
+formula     C8H6N2O;
+reviewStatus interim;
+InChIKey    CXUGAWWYKSOLEL-UHFFFAOYSA-N;
+MW          146.149;      // g/mol [origin=calculated method=formula-sum]
+Tc          953.19;      // K   [origin=predictive method=Tb/0.65]
+Pc          49.563;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3253;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          619.57;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61343.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3010805  2210.3719  -104.977);
+    Trange        (200.0  639.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.018962  0.00154512  0);
+    Trange        (200.0  619.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.136003;
+        B     2662.7727;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  619.6;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-32.255267 0.75521988 -0.00057265118 1.6912378e-07);
+    Trange        (298.15  1000);
+}

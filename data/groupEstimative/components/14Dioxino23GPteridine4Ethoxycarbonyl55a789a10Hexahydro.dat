@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-Dioxino[2,3-g]pteridine, 4-ethoxycarbonyl-5,5a,7,8,9a,10-hexahydro-  (C11H14N4O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        14Dioxino23GPteridine4Ethoxycarbonyl55a789a10Hexahydro;
+formula     C11H14N4O4;
+reviewStatus interim;
+InChIKey    XOEJKCLBTRQYKW-UHFFFAOYSA-N;
+MW          266.257;      // g/mol [origin=calculated method=formula-sum]

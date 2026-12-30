@@ -1,25 +1,68 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: hexachlorocyclopropane  (C3Cl6, CAS 2065-35-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: hexachlorocyclopropane  (C3Cl6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        hexachlorocyclopropane;
 formula     C3Cl6;
+reviewStatus interim;
 CAS         2065-35-2;
 InChIKey    AVFQBLKYJWKKJP-UHFFFAOYSA-N;
 MW          248.733;      // g/mol [origin=calculated method=formula-sum]
-Tc          753.86;      // K   [origin=predictive method=joback]
-Pc          42.775;      // bar [origin=predictive method=joback]
-omega       0.2889;      // -   [origin=predictive method=lee-kesler]
-Tb          490.94;      // K   [origin=predictive method=joback]
-HvapTb      44424.0;      // J/mol [origin=predictive method=joback]
+Tc          719.74;      // K   [origin=predictive method=Tb/0.65]
+Pc          34.426;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2065;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          467.83;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      41115.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          376.00;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.029253  1649.8367  -57.7858);
+    Trange        (376.0  487.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0505254  0.00087592  0);
+    Trange        (376.0  467.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.746586;
+        B     1465.9408;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  376.0;
+        Tmax  467.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9044508;
+        D     -0.00150041;
+        E     0;
+        Tmin  376.0;
+        Tmax  467.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.0537997;
+    B     0;
+    Tc    719.74;
+    n     0.936336;
+    Tmin  376.0;
+    Tmax  467.8;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +70,15 @@ idealGasHeatCapacity
     coefficients  (-110.83 1.3032 -0.001969 1.0154e-06);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CCl2; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group C_ring; count 3; } { group Cl; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "1,1,2,2,3,3-hexakis(chloranyl)cyclopropane" "cyclopropane, hexachloro-" "1,1,2,2,3,3-hexachlorocyclopropane" "cyclopropane,1,1,2,2,3,3-hexachloro-" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -121850.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     506.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-68340.0
 }
+groups
+{
+    unifac ( { group CCl2; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group C_ring; count 3; } { group Cl; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,2,2,3,3-hexakis(chloranyl)cyclopropane" "cyclopropane, hexachloro-" "1,1,2,2,3,3-hexachlorocyclopropane" "cyclopropane,1,1,2,2,3,3-hexachloro-" );

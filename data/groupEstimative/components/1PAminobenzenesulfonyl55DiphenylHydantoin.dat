@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(p-Aminobenzenesulfonyl)-5,5-diphenyl-hydantoin  (C21H17N3O4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1PAminobenzenesulfonyl55DiphenylHydantoin;
+formula     C21H17N3O4S;
+reviewStatus interim;
+InChIKey    ITBLMBSISZAGFF-UHFFFAOYSA-N;
+MW          407.444;      // g/mol [origin=calculated method=formula-sum]

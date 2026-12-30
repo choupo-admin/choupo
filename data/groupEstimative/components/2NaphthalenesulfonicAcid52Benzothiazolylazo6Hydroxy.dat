@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Naphthalenesulfonic acid, 5-(2-benzothiazolylazo)-6-hydroxy-  (C17H11N3O4S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2NaphthalenesulfonicAcid52Benzothiazolylazo6Hydroxy;
+formula     C17H11N3O4S2;
+reviewStatus interim;
+InChIKey    PSYYYXJLEUGMEW-UHFFFAOYSA-N;
+MW          385.412;      // g/mol [origin=calculated method=formula-sum]

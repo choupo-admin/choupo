@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: piperazine, 1-(p-toluene)sulphonyl-  (C11H16N2O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        piperazine1PTolueneSulphonyl;
+formula     C11H16N2O2S;
+reviewStatus interim;
+InChIKey    VHFDYFUMWJSVCA-UHFFFAOYSA-N;
+MW          240.321;      // g/mol [origin=calculated method=formula-sum]
+Tc          1084.29;      // K   [origin=predictive method=Tb/0.65]
+Pc          26.103;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1084;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          704.79;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57916.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.6280344  2154.47  -110.015);
+    Trange        (200.0  724.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1669.0586 -1.6002418 0.00055950727);
+    Trange        (200.0  704.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5459741  0.00143381  0);
+    Trange        (200.0  704.8);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-10.427689 1.0372345 -0.00063900264 1.4301337e-07);
+    Trange        (298.15  1000);
+}

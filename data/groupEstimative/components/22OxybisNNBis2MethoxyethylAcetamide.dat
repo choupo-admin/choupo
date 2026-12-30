@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2'-oxybis(N,N-bis(2-methoxyethyl)acetamide)  (C16H32N2O7)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        22OxybisNNBis2MethoxyethylAcetamide;
+formula     C16H32N2O7;
+reviewStatus interim;
+InChIKey    DRXHWAJLKSDUDZ-UHFFFAOYSA-N;
+MW          364.439;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1504.7845 -1.4254707 0.00050371057);
+    Trange        (290.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.2030663  0.00115783  0);
+    Trange        (290.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.692724;
+        B     3849.3267;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6833334;
+        D     -0.00051518;
+        E     0;
+        Tmin  290.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.081805977;
+    B     0;
+    Tc    1153.85;
+    n     2.52449;
+    Tmin  290.0;
+    Tmax  550.0;
+}

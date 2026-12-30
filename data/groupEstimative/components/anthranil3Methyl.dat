@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: anthranil, 3-methyl-  (C8H7NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        anthranil3Methyl;
+formula     C8H7NO;
+reviewStatus interim;
+InChIKey    ZOQDGMRYMRFKRV-UHFFFAOYSA-N;
+MW          133.150;      // g/mol [origin=calculated method=formula-sum]
+Tc          763.44;      // K   [origin=predictive method=Tb/0.65]
+Pc          53.163;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3553;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          496.23;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48980.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5261054  1966.7566  -61.1491);
+    Trange        (200.0  516.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1464.0177 -1.2683624 0.00043346573);
+    Trange        (200.0  496.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.969061  0.00132555  0);
+    Trange        (200.0  496.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.863423;
+        B     1791.3589;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  496.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.067715774;
+    B     0;
+    Tc    763.44;
+    n     1.09723;
+    Tmin  200.0;
+    Tmax  496.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-35.343735 0.75295184 -0.00057399645 1.7535943e-07);
+    Trange        (298.15  1000);
+}

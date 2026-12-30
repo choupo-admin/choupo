@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propane, 1-cyano-3-diethylamino-1,1-diphenyl-  (C20H24N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        propane1Cyano3Diethylamino11Diphenyl;
+formula     C20H24N2;
+reviewStatus interim;
+InChIKey    HONARVMECIZMMD-UHFFFAOYSA-N;
+MW          292.426;      // g/mol [origin=calculated method=formula-sum]
+Tc          1068.82;      // K   [origin=predictive method=Tb/0.65]
+Pc          33.938;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1960;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          694.73;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62169.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8751796  2225.4127  -119.613);
+    Trange        (200.0  714.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1298.4591 -1.0234739 0.00030810317);
+    Trange        (200.0  694.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8913528  0.00111963  0);
+    Trange        (200.0  694.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.68733;
+        B     3266.7388;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  694.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9519562;
+        D     -8.604e-05;
+        E     0;
+        Tmin  200.0;
+        Tmax  694.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.060048892;
+    B     0;
+    Tc    1068.82;
+    n     1.66528;
+    Tmin  200.0;
+    Tmax  694.7;
+}

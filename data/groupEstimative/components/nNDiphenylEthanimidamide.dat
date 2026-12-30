@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N ,N -diphenyl ethanimidamide  (C14H14N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nNDiphenylEthanimidamide;
+formula     C14H14N2;
+reviewStatus interim;
+InChIKey    DXFZMBRFLWIORG-UHFFFAOYSA-N;
+MW          210.280;      // g/mol [origin=calculated method=formula-sum]
+Tc          941.43;      // K   [origin=predictive method=Tb/0.65]
+Pc          35.327;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2128;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          611.93;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54709.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9951161  2085.4825  -89.1718);
+    Trange        (200.0  631.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4099085  0.00126791  0);
+    Trange        (200.0  611.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.675869;
+        B     2519.0012;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  611.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.059561185;
+    B     0;
+    Tc    941.43;
+    n     0.901999;
+    Tmin  200.0;
+    Tmax  611.9;
+}

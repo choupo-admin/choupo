@@ -1,31 +1,46 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-iodobenzoic acid  (C7H5IO2, CAS 619-58-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 4-iodobenzoic acid  (C7H5IO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4IodobenzoicAcid;
 formula     C7H5IO2;
+reviewStatus interim;
 CAS         619-58-9;
 InChIKey    GHICCUXQJBDNRN-UHFFFAOYSA-N;
-MW          248.015;      // g/mol [origin=calculated method=formula-sum]
-Tc          894.42;      // K   [origin=predictive method=joback]
-Pc          44.033;      // bar [origin=predictive method=joback]
-omega       0.6758;      // -   [origin=predictive method=lee-kesler]
-Tb          630.07;      // K   [origin=predictive method=joback]
-HvapTb      60651.0;      // J/mol [origin=predictive method=joback]
+MW          248.019;      // g/mol [origin=calculated method=formula-sum]
+Tc          954.37;      // K   [origin=predictive method=Tb/0.65]
+Pc          72.715;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4525;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          620.34;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68204.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          543.77;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6472961  2327.139  -118.97);
+    Trange        (543.8  640.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2373.8316 -1.8986242 0.0005472106);
+    Trange        (543.8  620.3);
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-6.79 0.6202 -0.00047516 1.406e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-10.313872 0.68323701 -0.00055422835 1.7933479e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -228200.0;      // J/mol ideal gas [measured]
+    s_298     399.081;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 91961.0; }
 }
 groups
 {
@@ -33,9 +48,3 @@ groups
     joback ( { group dCH_ring; count 4; } { group dC_ring; count 2; } { group I; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-iodanylbenzoic acid" "p-iodobenzoic acid" "benzoic acid, 4-iodo-" "benzoic acid, p-iodo-" "4-iodo-benzoic acid" "p-iodobenzenecarboxylic acid" "4-jodbenzoesaeure [german]" "4-jodbenzoesaeure" "4-iodo benzoic acid" "agn-pc-00e068" "619-58-9 4-iodobenzoic acid" "t346" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -236150.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     424.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-174950.0
-}

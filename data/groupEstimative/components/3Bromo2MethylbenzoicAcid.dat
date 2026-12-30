@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-bromo-2-methylbenzoic acid  (C8H7BrO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Bromo2MethylbenzoicAcid;
+formula     C8H7BrO2;
+reviewStatus interim;
+InChIKey    BJGKVCKGUBYULR-UHFFFAOYSA-N;
+MW          215.046;      // g/mol [origin=calculated method=formula-sum]
+Tc          887.83;      // K   [origin=predictive method=Tb/0.65]
+Pc          70.553;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4447;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          577.09;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62505.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          425.20;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6700775  2219.2189  -101.305);
+    Trange        (425.2  597.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1935.8807 -1.3794083 0.00037552834);
+    Trange        (425.2  577.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0123581  0.00172498  0);
+    Trange        (425.2  577.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.684415;
+        B     2612.8435;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  425.2;
+        Tmax  577.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.055007661;
+    B     0;
+    Tc    887.83;
+    n     0.80502;
+    Tmin  425.2;
+    Tmax  577.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-14.709511 0.76383881 -0.00058604022 1.8073379e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenothiazine, 10-[2-(N-methyl)piperidinyl]ethyl-2-methylthio-  (C21H26N2S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phenothiazine102NMethylPiperidinylEthyl2Methylthio;
+formula     C21H26N2S2;
+reviewStatus interim;
+InChIKey    KLBQZWRITKRQQV-UHFFFAOYSA-N;
+MW          370.573;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1415.1662 -1.1152647 0.00034793407);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.1907922  0.00079495  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.090199073;
+    B     0;
+    Tc    1153.85;
+    n     2.88814;
+    Tmin  200.0;
+    Tmax  550.0;
+}

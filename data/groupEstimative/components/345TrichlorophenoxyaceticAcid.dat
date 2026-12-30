@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,4,5-Trichlorophenoxyacetic acid  (C8H5Cl3O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        345TrichlorophenoxyaceticAcid;
+formula     C8H5Cl3O3;
+reviewStatus interim;
+InChIKey    DAIMSMGGQIIQPI-UHFFFAOYSA-N;
+MW          255.475;      // g/mol [origin=calculated method=formula-sum]
+Tc          987.38;      // K   [origin=predictive method=Tb/0.65]
+Pc          65.302;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4164;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          641.79;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68704.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5388281  2358.5744  -121.495);
+    Trange        (200.0  661.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4505889  0.00145862  0);
+    Trange        (200.0  641.8);
+}
+surfaceTension   // network, screening only
+{
+    A     0.081701692;
+    B     0;
+    Tc    987.38;
+    n     1.64005;
+    Tmin  200.0;
+    Tmax  641.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (36.726124 0.74686584 -0.00057163628 1.7044992e-07);
+    Trange        (298.15  1000);
+}

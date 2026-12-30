@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N, N -difluorobenzylamine  (C7H7F2N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nNDifluorobenzylamine;
+formula     C7H7F2N;
+reviewStatus interim;
+InChIKey    QSSYZZLBAAQNKO-UHFFFAOYSA-N;
+MW          143.136;      // g/mol [origin=calculated method=formula-sum]
+Tc          677.27;      // K   [origin=predictive method=Tb/0.65]
+Pc          46.364;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3080;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          440.22;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      42025.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3573637  1671.8394  -56.0381);
+    Trange        (200.0  460.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1659.4145 -1.851288 0.0007880789);
+    Trange        (200.0  440.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9437971  0.00127834  0);
+    Trange        (200.0  440.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.563382;
+        B     1441.8198;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  440.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6895104;
+        D     -0.00137668;
+        E     0;
+        Tmin  200.0;
+        Tmax  440.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.082784521;
+    B     0;
+    Tc    677.27;
+    n     1.60699;
+    Tmin  200.0;
+    Tmax  440.2;
+}

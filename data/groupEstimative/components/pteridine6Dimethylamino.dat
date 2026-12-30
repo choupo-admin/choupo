@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 6-dimethylamino-  (C8H9N5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine6Dimethylamino;
+formula     C8H9N5;
+reviewStatus interim;
+InChIKey    DLUHCVGLAZSJQG-UHFFFAOYSA-N;
+MW          175.195;      // g/mol [origin=calculated method=formula-sum]
+Tc          906.02;      // K   [origin=predictive method=Tb/0.65]
+Pc          46.426;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3066;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          588.91;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56607.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3134123  2176.5325  -83.6469);
+    Trange        (200.0  608.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1594.8043 -1.6661152 0.00064295236);
+    Trange        (200.0  588.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3118872  0.00139636  0);
+    Trange        (200.0  588.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.657919;
+        B     3110.595;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  588.9;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-25.531058 0.82176129 -0.0005392588 1.2520911e-07);
+    Trange        (298.15  1000);
+}

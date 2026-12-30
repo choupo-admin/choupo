@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3,4-tetrahydrodibenzothiophene  (C12H12S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1234Tetrahydrodibenzothiophene;
+formula     C12H12S;
+reviewStatus interim;
+InChIKey    JCLPOPNXITXHOR-UHFFFAOYSA-N;
+MW          188.288;      // g/mol [origin=calculated method=formula-sum]
+Tc          915.27;      // K   [origin=predictive method=Tb/0.65]
+Pc          42.925;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2803;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          594.93;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55916.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          275.01;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.2367906  2169.3985  -82.1985);
+    Trange        (275.0  614.9);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1418.5799 -0.99727411 0.00027593982);
+    Trange        (275.0  594.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  5.1246202  0.00159486  0);
+    Trange        (275.0  594.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.292852;
+        B     2675.6946;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  275.0;
+        Tmax  594.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9752578;
+        D     -0.00013356;
+        E     0;
+        Tmin  275.0;
+        Tmax  594.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.059179905;
+    B     0;
+    Tc    915.27;
+    n     1.06203;
+    Tmin  275.0;
+    Tmax  594.9;
+}

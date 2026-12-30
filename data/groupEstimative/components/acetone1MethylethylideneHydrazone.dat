@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Acetone (1-methylethylidene)-hydrazone  (C6H12N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        acetone1MethylethylideneHydrazone;
+formula     C6H12N2;
+reviewStatus interim;
+InChIKey    PFLUPZGCTVGDLV-UHFFFAOYSA-N;
+MW          112.176;      // g/mol [origin=calculated method=formula-sum]
+Tc          662.91;      // K   [origin=predictive method=Tb/0.65]
+Pc          43.625;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2852;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          430.89;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      40765.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2398202  1563.1866  -61.6999);
+    Trange        (270.0  450.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1158.2054 -1.2418249 0.00050313767);
+    Trange        (270.0  430.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1061526  0.00118526  0);
+    Trange        (270.0  430.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.093024;
+        B     1119.2074;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  430.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.059727612;
+    B     0;
+    Tc    662.91;
+    n     1.36612;
+    Tmin  270.0;
+    Tmax  430.9;
+}

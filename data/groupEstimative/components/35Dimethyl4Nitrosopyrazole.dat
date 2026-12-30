@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,5-dimethyl-4-nitrosopyrazole  (C5H7N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        35Dimethyl4Nitrosopyrazole;
+formula     C5H7N3O;
+reviewStatus interim;
+InChIKey    YATNSGHJIRFYKI-UHFFFAOYSA-N;
+MW          125.131;      // g/mol [origin=calculated method=formula-sum]
+Tc          851.24;      // K   [origin=predictive method=Tb/0.65]
+Pc          44.271;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2914;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          553.30;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52329.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2852066  2051.2191  -73.9901);
+    Trange        (200.0  573.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9735193  0.00164993  0);
+    Trange        (200.0  553.3);
+}

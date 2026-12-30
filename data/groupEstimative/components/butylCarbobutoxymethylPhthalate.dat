@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: butyl carbobutoxymethyl phthalate  (C18H24O6, CAS 85-70-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Butylphthalyl butyl glycolate  (C18H24O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        butylCarbobutoxymethylPhthalate;
 formula     C18H24O6;
+reviewStatus interim;
 CAS         85-70-1;
 InChIKey    GOJCZVPJCKEBQV-UHFFFAOYSA-N;
 MW          336.384;      // g/mol [origin=calculated method=formula-sum]
-Tc          1018.03;      // K   [origin=predictive method=joback]
-Pc          14.624;      // bar [origin=predictive method=joback]
-omega       1.1038;      // -   [origin=predictive method=lee-kesler]
-Tb          817.76;      // K   [origin=predictive method=joback]
-HvapTb      80821.0;      // J/mol [origin=predictive method=joback]
+Tc          1037.55;      // K   [origin=predictive method=Tb/0.65]
+Pc          53.244;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3466;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          674.40;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68737.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3092118  2346.077  -129.248);
+    Trange        (200.0  694.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1424.9997 -1.2091158 0.00038766421);
+    Trange        (200.0  674.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.0129147  0.00126207  0);
+    Trange        (200.0  674.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.545471;
+        B     3697.811;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  674.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.8024234;
+        D     -0.00038228;
+        E     0;
+        Tmin  200.0;
+        Tmax  674.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.063412809;
+    B     0;
+    Tc    1037.55;
+    n     1.75754;
+    Tmin  200.0;
+    Tmax  674.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (43.147 1.41104 -0.00063576 3.23e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-21.121398 1.7388094 -0.0011014197 2.665426e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1091375.5;      // J/mol ideal gas [network, indicative only]
+    s_298     833.609;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 111389.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 7; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group COO; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "o2-(2-butoxy-2-oxidanylidene-ethyl) o1-butyl benzene-1,2-dicarboxylate" "butyl phthalyl butyl glycolate" "butoxycarbonylmethyl butyl phthalate" "reomol 4pg" "santicizer b-16" "2-butoxy-2-oxoethyl butyl phthalate" "phthalic acid, butyl ester, ester with butyl glycolate" "butyl glycolyl butyl phthalate" "butyl phthalate butyl glycolate" "butylcarbobutoxymethyl phthalate" "dibutyl o-carboxybenzoyloxyacetate" "butylphthalyl butylglycolate(bpbg)" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -1141630.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     898.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-727650.0
-}

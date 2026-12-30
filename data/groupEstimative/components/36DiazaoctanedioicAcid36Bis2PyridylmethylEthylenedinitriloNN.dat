@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,6-Diazaoctanedioic acid, 3,6-bis(2-pyridylmethyl)- (Ethylenedinitrilo-NN'-bis(2-pyridylmethyl)-NN'-diacetic acid)-  (C18H22N4O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        36DiazaoctanedioicAcid36Bis2PyridylmethylEthylenedinitriloNN;
+formula     C18H22N4O4;
+reviewStatus interim;
+InChIKey    UESLFMHJYRIKHA-UHFFFAOYSA-N;
+MW          358.398;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.4825678  0.00045175  0);
+    Trange        (200.0  550.0);
+}

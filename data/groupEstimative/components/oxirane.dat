@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: oxirane  (C2H4O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        oxirane;
+formula     C2H4O;
+reviewStatus interim;
+InChIKey    IAYPIBMASNFSPL-UHFFFAOYSA-N;
+MW          44.053;      // g/mol [origin=calculated method=formula-sum]
+Tc          468.90;      // K   [origin=measured]
+Pc          69.892;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1821;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          283.82;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      26952.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          161.27;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.2661376  1038.5574  -40.0477);
+    Trange        (200.0  303.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1368.9204 -2.0013325 0.0011200192);
+    Trange        (200.0  283.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.1311296  0.00086188  0);
+    Trange        (200.0  283.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.653378;
+        B     694.73065;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  283.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.10202953;
+    B     0;
+    Tc    468.90;
+    n     1.50336;
+    Tmin  200.0;
+    Tmax  283.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (-2.4137502 0.20908146 -0.00014327513 4.1214486e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    dHf_298   -52600.0;      // J/mol ideal gas [measured]
+    s_298     242.420;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 25325.0; }
+}

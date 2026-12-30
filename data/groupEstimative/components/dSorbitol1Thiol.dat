@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: d-Sorbitol, 1-thiol-  (C6H14O5S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dSorbitol1Thiol;
+formula     C6H14O5S;
+reviewStatus interim;
+InChIKey    DYIOSHGVFJTOAR-JGWLITMVSA-N;
+MW          198.233;      // g/mol [origin=calculated method=formula-sum]
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (59.174015 0.72861194 -0.0002906322 -1.4118526e-11);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-hydroxypropane-1,3-diyl bis(decanoate)  (C23H44O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Hydroxypropane13DiylBisDecanoate;
+formula     C23H44O5;
+reviewStatus interim;
+InChIKey    BPYWNJQNVNYQSQ-UHFFFAOYSA-N;
+MW          400.600;      // g/mol [origin=calculated method=formula-sum]
+Tc          1116.58;      // K   [origin=predictive method=Tb/0.65]
+Pc          36.517;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2185;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          725.78;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66910.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (3.9013832  2287.2988  -138.638);
+    Trange        (300.0  745.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1225.5975 -0.97190112 0.00028580708);
+    Trange        (300.0  725.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.3595681  0.0011663  0);
+    Trange        (300.0  725.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.963393;
+        B     3152.9431;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  725.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5904066;
+        D     -0.00078062;
+        E     0;
+        Tmin  300.0;
+        Tmax  725.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.056662207;
+    B     0;
+    Tc    1116.58;
+    n     1.93273;
+    Tmin  300.0;
+    Tmax  725.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-44.005046 2.4475933 -0.0014313101 3.1418987e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1302710.0;      // J/mol ideal gas [network, indicative only]
+    s_298     1191.649;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 139583.0; }
+}

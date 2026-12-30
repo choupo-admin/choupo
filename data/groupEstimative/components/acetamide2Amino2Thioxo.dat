@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetamide, 2-amino-2-thioxo-  (C2H4N2OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        acetamide2Amino2Thioxo;
+formula     C2H4N2OS;
+reviewStatus interim;
+InChIKey    PJKKDRZVAVHJNB-UHFFFAOYSA-N;
+MW          104.127;      // g/mol [origin=calculated method=formula-sum]
+Tc          892.83;      // K   [origin=predictive method=Tb/0.65]
+Pc          80.358;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4901;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          580.34;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64579.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8367193  2330.2179  -97.9943);
+    Trange        (200.0  600.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.5071676  0.00220102  0);
+    Trange        (200.0  580.3);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (24.410341 0.25197675 -0.00010929669 -1.7527092e-09);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -55742.0;      // J/mol ideal gas [network, indicative only]
+    s_298     322.950;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 71444.0; }
+}

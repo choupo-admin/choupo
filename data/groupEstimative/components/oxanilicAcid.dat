@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Oxanilic acid  (C8H7NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        oxanilicAcid;
+formula     C8H7NO3;
+reviewStatus interim;
+InChIKey    PQJZHMCWDKOPQG-UHFFFAOYSA-N;
+MW          165.148;      // g/mol [origin=calculated method=formula-sum]
+Tc          957.58;      // K   [origin=predictive method=Tb/0.65]
+Pc          70.417;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4399;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          622.43;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68290.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5752549  2267.8432  -126.132);
+    Trange        (430.0  642.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1712.6933 -1.4369355 0.00043964809);
+    Trange        (430.0  622.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9790122  0.00190248  0);
+    Trange        (430.0  622.4);
+}
+surfaceTension   // network, screening only
+{
+    A     0.058424899;
+    B     0;
+    Tc    957.58;
+    n     0.754678;
+    Tmin  430.0;
+    Tmax  622.4;
+}

@@ -1,0 +1,74 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 11-(2,5-dimethylphenyl)-10-heneicosene  (C29H50)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1125Dimethylphenyl10Heneicosene;
+formula     C29H50;
+reviewStatus interim;
+InChIKey    HSENBQKKQBBBPT-UHFFFAOYSA-N;
+MW          398.719;      // g/mol [origin=calculated method=formula-sum]
+Tc          1144.82;      // K   [origin=predictive method=Tb/0.65]
+Pc          31.188;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1630;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          744.14;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66080.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.6884317  2175.7789  -153.327);
+    Trange        (200.0  764.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1135.9627 -0.97229058 0.00030841791);
+    Trange        (200.0  744.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.3987076  0.0009865  0);
+    Trange        (200.0  744.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -14.630393;
+        B     3309.7983;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  744.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6241074;
+        D     -0.00084403;
+        E     0;
+        Tmin  200.0;
+        Tmax  744.1;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-137.67299 3.0521126 -0.0019874498 5.2803587e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -313615.5;      // J/mol ideal gas [network, indicative only]
+    s_298     1144.058;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 137393.0; }
+}

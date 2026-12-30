@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Prilocaine  (C13H20N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        prilocaine;
+formula     C13H20N2O;
+reviewStatus interim;
+InChIKey    MVFGUOIZUNYYSO-UHFFFAOYSA-N;
+MW          220.316;      // g/mol [origin=calculated method=formula-sum]
+Tc          900.40;      // K   [origin=predictive method=Tb/0.65]
+Pc          75.687;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4661;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          585.26;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64952.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6906882  2215.9838  -112.261);
+    Trange        (320.0  605.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1340.4375 -1.1279048 0.0003574556);
+    Trange        (320.0  585.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6656376  0.00123555  0);
+    Trange        (320.0  585.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.082342;
+        B     3865.3015;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  585.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.049945383;
+    B     0;
+    Tc    900.40;
+    n     1.00661;
+    Tmin  320.0;
+    Tmax  585.3;
+}

@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: L-isoserine  (C3H7NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        lIsoserine;
+formula     C3H7NO3;
+reviewStatus interim;
+InChIKey    BMYNFMYTOJXKLE-REOHCLBHSA-N;
+MW          105.093;      // g/mol [origin=calculated method=formula-sum]
+Tc          866.44;      // K   [origin=predictive method=Tb/0.65]
+Pc          114.131;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.6028;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          563.18;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69032.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.0730902  2258.7255  -117.446);
+    Trange        (200.0  583.2);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (28.025186 0.37883694 -0.00016243897 5.1063443e-09);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -574203.5;      // J/mol ideal gas [network, indicative only]
+    s_298     422.807;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 92834.0; }
+}

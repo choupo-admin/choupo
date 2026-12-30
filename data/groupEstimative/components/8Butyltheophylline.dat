@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 8-butyltheophylline  (C11H16N4O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        8Butyltheophylline;
+formula     C11H16N4O2;
+reviewStatus interim;
+InChIKey    VPISOLDSBFMXDM-UHFFFAOYSA-N;
+MW          236.275;      // g/mol [origin=calculated method=formula-sum]
+Tm          509.20;      // K   [origin=measured]

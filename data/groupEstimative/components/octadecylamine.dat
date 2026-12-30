@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: octadecylamine  (C18H39N, CAS 124-30-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: octadecane, 1-amino-  (C18H39N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        octadecylamine;
 formula     C18H39N;
+reviewStatus interim;
 CAS         124-30-1;
 InChIKey    REYJJPSVUYRZGE-UHFFFAOYSA-N;
 MW          269.517;      // g/mol [origin=calculated method=formula-sum]
-Tc          853.12;      // K   [origin=predictive method=joback]
-Pc          11.981;      // bar [origin=predictive method=joback]
-omega       0.9185;      // -   [origin=predictive method=lee-kesler]
-Tb          683.97;      // K   [origin=predictive method=joback]
-HvapTb      66303.0;      // J/mol [origin=predictive method=joback]
+Tc          977.87;      // K   [origin=predictive method=Tb/0.65]
+Pc          38.380;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2325;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          635.62;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60063.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8920906  1944.9827  -135.154);
+    Trange        (330.0  655.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1075.0819 -0.95992579 0.00031397748);
+    Trange        (330.0  635.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.9957656  0.00138703  0);
+    Trange        (330.0  635.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.741697;
+        B     2391.5698;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  635.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4690634;
+        D     -0.00121953;
+        E     0;
+        Tmin  330.0;
+        Tmax  635.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.050267464;
+    B     0;
+    Tc    977.87;
+    n     1.57309;
+    Tmin  330.0;
+    Tmax  635.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-6.983 1.77572 -0.0009988 2.14e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-74.091539 2.0646723 -0.0012417744 2.9343478e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -379986.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     904.801;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 106117.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 17; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "octadecan-1-amine" "1-octadecanamine" "stearylamine" "1-aminooctadecane" "octadecanamine" "stearamine" "n-octadecylamine" "n-stearylamine" "armofilm" "stearyl amine" "1-octadecylamine" "monooctadecylamine" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -381060.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     908.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=167130.0
-}

@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Clarithromycin  (C38H69NO13)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        clarithromycin;
+formula     C38H69NO13;
+reviewStatus interim;
+InChIKey    AGOYDEPGAOXOCK-KCBOHYOISA-N;
+MW          747.964;      // g/mol [origin=calculated method=formula-sum]
+Tc          1143.70;      // K   [origin=predictive method=Tb/0.65]
+Pc          5.000;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.1000;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          743.40;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      14313.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          498.85;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (1.0089259  743.91528  -1.86798);
+    Trange        (498.9  763.4);
+}

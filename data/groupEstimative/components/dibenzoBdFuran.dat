@@ -1,0 +1,84 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dibenzo[bd]furan  (C12H8O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dibenzoBdFuran;
+formula     C12H8O;
+reviewStatus interim;
+InChIKey    TXCDCPKCNAJMEE-UHFFFAOYSA-N;
+MW          168.195;      // g/mol [origin=calculated method=formula-sum]
+Tc          824.00;      // K   [origin=measured]
+Pc          32.005;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3621;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          560.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53190.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          355.27;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.2241187  2013.7697  -83.3449);
+    Trange        (355.3  580.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1433.5664 -0.95353063 0.00024998093);
+    Trange        (355.3  560.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1711711  0.00123318  0);
+    Trange        (355.3  560.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.873171;
+        B     2060.1687;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  355.3;
+        Tmax  560.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.1100506;
+        D     0.00031943;
+        E     0;
+        Tmin  355.3;
+        Tmax  560.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.052029879;
+    B     0;
+    Tc    824.00;
+    n     0.619754;
+    Tmin  355.3;
+    Tmax  560.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-66.527413 1.0477771 -0.00086199881 2.8749643e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   145151.5;      // J/mol ideal gas [network, indicative only]
+    s_298     384.933;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 70789.0; }
+}

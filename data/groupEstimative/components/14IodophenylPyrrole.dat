@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(4-iodophenyl)pyrrole  (C10H8IN)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        14IodophenylPyrrole;
+formula     C10H8IN;
+reviewStatus interim;
+InChIKey    FMURNAZHVQDQQN-UHFFFAOYSA-N;
+MW          269.085;      // g/mol [origin=calculated method=formula-sum]
+Tc          926.92;      // K   [origin=predictive method=Tb/0.65]
+Pc          43.976;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2886;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          602.50;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56981.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2655986  2213.2056  -82.9532);
+    Trange        (370.0  622.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.673668;
+        B     2042.666;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  602.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.066389397;
+    B     0;
+    Tc    926.92;
+    n     0.987808;
+    Tmin  370.0;
+    Tmax  602.5;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   288070.0;      // J/mol ideal gas [network, indicative only]
+    s_298     460.617;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 81052.0; }
+}

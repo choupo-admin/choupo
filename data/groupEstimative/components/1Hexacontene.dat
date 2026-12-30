@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-hexacontene  (C60H120)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Hexacontene;
+formula     C60H120;
+reviewStatus interim;
+InChIKey    BIKNBCLBACEKIM-UHFFFAOYSA-N;
+MW          841.620;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  7.3227501  0.00097681  0);
+    Trange        (200.0  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-257.50156 6.5720782 -0.0040269184 9.8299975e-07);
+    Trange        (298.15  1000);
+}

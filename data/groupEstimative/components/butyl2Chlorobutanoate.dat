@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: butyl 2-chlorobutanoate  (C8H15ClO2, CAS 62108-74-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: butyl 2-chlorobutanoate  (C8H15ClO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        butyl2Chlorobutanoate;
 formula     C8H15ClO2;
+reviewStatus interim;
 CAS         62108-74-1;
 InChIKey    NULLMNSLPQGSMJ-UHFFFAOYSA-N;
 MW          178.656;      // g/mol [origin=calculated method=formula-sum]
-Tc          659.49;      // K   [origin=predictive method=joback]
-Pc          24.752;      // bar [origin=predictive method=joback]
-omega       0.5756;      // -   [origin=predictive method=lee-kesler]
-Tb          477.85;      // K   [origin=predictive method=joback]
-HvapTb      44806.0;      // J/mol [origin=predictive method=joback]
+Tc          735.37;      // K   [origin=predictive method=Tb/0.65]
+Pc          51.290;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3408;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          477.99;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47112.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4301307  1817.4647  -67.2102);
+    Trange        (230.0  498.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1298.515 -1.0666837 0.00034817337);
+    Trange        (230.0  478.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3686699  0.00122095  0);
+    Trange        (230.0  478.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.986692;
+        B     1712.0188;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  478.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.608015;
+        D     -0.0014475;
+        E     0;
+        Tmin  230.0;
+        Tmax  478.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.055911348;
+    B     0;
+    Tc    735.37;
+    n     1.29604;
+    Tmin  230.0;
+    Tmax  478.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (32.234 0.72174 -0.0003404 3.54e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-3.6743158 0.87229792 -0.00052915313 1.2469724e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -602600.0;      // J/mol ideal gas [measured]
+    s_298     555.653;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 57171.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 1; } { group Cl; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "butyl 2-chloranylbutanoate" "butyl 2-chlorobutyrate" "butanoic acid, 2-chloro, butyl ester" "butanoic acid, 2-chloro-, butyl ester" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -546750.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     542.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-308260.0
-}

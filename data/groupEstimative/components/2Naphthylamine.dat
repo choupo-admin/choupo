@@ -1,31 +1,87 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-naphthylamine  (C10H9N, CAS 91-59-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-naphthalenamine  (C10H9N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Naphthylamine;
 formula     C10H9N;
+reviewStatus interim;
 CAS         91-59-8;
 InChIKey    JBIJLHTVPXGSAM-UHFFFAOYSA-N;
 MW          143.189;      // g/mol [origin=calculated method=formula-sum]
-Tc          800.87;      // K   [origin=predictive method=joback]
-Pc          41.091;      // bar [origin=predictive method=joback]
-omega       0.5198;      // -   [origin=predictive method=lee-kesler]
-Tb          551.57;      // K   [origin=predictive method=joback]
-HvapTb      53073.0;      // J/mol [origin=predictive method=joback]
+Tc          887.80;      // K   [origin=predictive method=Tb/0.65]
+Pc          47.633;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3136;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          577.07;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56186.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          384.15;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3002796  2092.723  -89.7744);
+    Trange        (384.1  597.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1491.5816 -1.2886241 0.00041166238);
+    Trange        (384.1  577.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0540496  0.00153368  0);
+    Trange        (384.1  577.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.733803;
+        B     2510.8547;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  384.1;
+        Tmax  577.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8858232;
+        D     9.286e-05;
+        E     0;
+        Tmin  384.1;
+        Tmax  577.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.05900014;
+    B     0;
+    Tc    887.80;
+    n     0.674;
+    Tmin  384.1;
+    Tmax  577.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-50.76 0.8736 -0.00066448 2.005e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-56.350237 0.90443518 -0.00070567711 2.2392984e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   148312.5;      // J/mol ideal gas [network, indicative only]
+    s_298     361.192;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 75624.0; }
 }
 groups
 {
@@ -33,9 +89,3 @@ groups
     joback ( { group dCH_ring; count 7; } { group dC_ring; count 3; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "naphthalen-2-amine" "2-naphthalenamine" "2-aminonaphthalene" "beta-naphthylamine" "6-naphthylamine" "beta-naftilamina" "2-naphthalamine" "2-naphthylamin" "2-naphtylamine" "beta-naphthylamin" "naphthalen-2-ylamine" "fast scarlet base b" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   200190.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     375.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=309200.0
-}

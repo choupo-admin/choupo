@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,4,5-trimethylnaphthalene  (C13H14, CAS 2131-41-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,4,5-Trimethylnaphthalene  (C13H14)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        145Trimethylnaphthalene;
 formula     C13H14;
+reviewStatus interim;
 CAS         2131-41-1;
 InChIKey    FSAWRQYDMHSDRN-UHFFFAOYSA-N;
 MW          170.255;      // g/mol [origin=calculated method=formula-sum]
-Tc          786.05;      // K   [origin=predictive method=joback]
-Pc          26.708;      // bar [origin=predictive method=joback]
-omega       0.4903;      // -   [origin=predictive method=lee-kesler]
-Tb          557.64;      // K   [origin=predictive method=joback]
-HvapTb      50434.0;      // J/mol [origin=predictive method=joback]
+Tc          867.22;      // K   [origin=predictive method=Tb/0.65]
+Pc          44.199;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2897;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          563.70;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53501.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2563195  2054.366  -80.3846);
+    Trange        (200.0  583.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1267.6452 -0.92371715 0.00026940921);
+    Trange        (200.0  563.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2583652  0.00134739  0);
+    Trange        (200.0  563.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.457315;
+        B     2187.5107;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  563.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9210812;
+        D     -0.00035119;
+        E     0;
+        Tmin  200.0;
+        Tmax  563.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.051571308;
+    B     0;
+    Tc    867.22;
+    n     0.918561;
+    Tmin  200.0;
+    Tmax  563.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-31.38 0.97776 -0.0006502 1.754e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-75.247794 1.2138348 -0.00092341491 2.9110966e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   62023.0;      // J/mol ideal gas [network, indicative only]
+    s_298     439.028;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 70279.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 3; } { group dCH_ring; count 5; } { group dC_ring; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "naphthalene, 1,4,5-trimethyl-" "1,4,5-trimethyl naphthalene" "1,4,5-trimethylnaphthalene;" "ambap2131-41-1" "naphthalene,1,4,5-trimethyl-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   81540.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     428.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=248750.0
-}

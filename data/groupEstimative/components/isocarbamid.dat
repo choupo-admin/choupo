@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Isocarbamid  (C8H15N3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        isocarbamid;
+formula     C8H15N3O2;
+reviewStatus interim;
+InChIKey    SBYAVOHNDJTVPA-UHFFFAOYSA-N;
+MW          185.227;      // g/mol [origin=calculated method=formula-sum]
+Tc          728.37;      // K   [origin=predictive method=Tb/0.65]
+Pc          10.954;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.1000;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          473.44;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      28314.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (2.688655  1090.9534  -66.8174);
+    Trange        (200.0  493.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1605.1582 -1.6777608 0.00067100535);
+    Trange        (200.0  473.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5675198  0.0011104  0);
+    Trange        (200.0  473.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.657324;
+        B     5095.6914;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  473.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.087537484;
+    B     0;
+    Tc    728.37;
+    n     1.27922;
+    Tmin  200.0;
+    Tmax  473.4;
+}

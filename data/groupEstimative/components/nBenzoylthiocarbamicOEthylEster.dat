@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-benzoylthiocarbamic-o-ethyl ester  (C10H11NO2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nBenzoylthiocarbamicOEthylEster;
+formula     C10H11NO2S;
+reviewStatus interim;
+InChIKey    GCMIBRWGMZXOOW-UHFFFAOYSA-N;
+MW          209.263;      // g/mol [origin=calculated method=formula-sum]
+Tc          992.84;      // K   [origin=predictive method=Tb/0.65]
+Pc          80.300;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4828;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          645.35;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      73386.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6800945  2373.9355  -137.485);
+    Trange        (380.0  665.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1598.966 -1.4201197 0.00045642109);
+    Trange        (380.0  645.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3589808  0.00160424  0);
+    Trange        (380.0  645.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.296959;
+        B     3425.9229;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  380.0;
+        Tmax  645.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.060887322;
+    B     0;
+    Tc    992.84;
+    n     1.26479;
+    Tmin  380.0;
+    Tmax  645.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-14.549081 0.89889937 -0.00061101395 1.5976549e-07);
+    Trange        (298.15  1000);
+}

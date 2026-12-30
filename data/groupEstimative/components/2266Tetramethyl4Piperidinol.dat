@@ -1,0 +1,78 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2,6,6-tetramethyl-4-piperidinol  (C9H19NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2266Tetramethyl4Piperidinol;
+formula     C9H19NO;
+reviewStatus interim;
+InChIKey    VDVUCLWJZJHFAV-UHFFFAOYSA-N;
+MW          157.257;      // g/mol [origin=calculated method=formula-sum]
+Tc          760.57;      // K   [origin=predictive method=Tb/0.65]
+Pc          75.055;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4651;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          494.37;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54446.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          405.92;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7222753  1911.8046  -89.0346);
+    Trange        (405.9  514.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1203.8614 -1.0216905 0.00032666098);
+    Trange        (405.9  494.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3357527  0.00186427  0);
+    Trange        (405.9  494.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -19.202629;
+        B     4876.8569;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  405.9;
+        Tmax  494.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6869224;
+        D     -0.00096713;
+        E     0;
+        Tmin  405.9;
+        Tmax  494.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.039672698;
+    B     0;
+    Tc    760.57;
+    n     0.839532;
+    Tmin  405.9;
+    Tmax  494.4;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -342513.0;      // J/mol ideal gas [network, indicative only]
+    s_298     489.396;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 77550.0; }
+}

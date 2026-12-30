@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethyl D-lactate  (C5H10O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethylDLactate;
+formula     C5H10O3;
+reviewStatus interim;
+InChIKey    LZCLXQDLBQLTDK-SCSAIBSYSA-N;
+MW          118.132;      // g/mol [origin=calculated method=formula-sum]
+Tc          653.77;      // K   [origin=predictive method=Tb/0.65]
+Pc          61.224;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3957;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          424.95;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44594.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.4979036  1564.4569  -76.6876);
+    Trange        (250.0  444.9);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1408.9348 -1.4462732 0.00057048858);
+    Trange        (250.0  424.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9075802  0.00197346  0);
+    Trange        (250.0  424.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -13.68878;
+        B     2282.7672;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  424.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.506204;
+        D     -0.0012514;
+        E     0;
+        Tmin  250.0;
+        Tmax  424.9;
+    }
+}
+surfaceTension   // measured-fit
+{
+    A     0.060906467;
+    B     0;
+    Tc    653.77;
+    n     1.19107;
+    Tmin  250.0;
+    Tmax  424.9;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -630450.5;      // J/mol ideal gas [network, indicative only]
+    s_298     447.234;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 49371.0; }
+}

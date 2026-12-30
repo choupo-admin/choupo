@@ -1,25 +1,61 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: n-methylacetamide  (C3H7NO, CAS 79-16-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: N-methylacetamide  (C3H7NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nMethylacetamide;
 formula     C3H7NO;
+reviewStatus interim;
 CAS         79-16-3;
 InChIKey    OHLUUHNLEMFGTQ-UHFFFAOYSA-N;
 MW          73.095;      // g/mol [origin=calculated method=formula-sum]
-Tc          557.98;      // K   [origin=predictive method=joback]
-Pc          48.902;      // bar [origin=predictive method=joback]
-omega       0.4341;      // -   [origin=predictive method=lee-kesler]
-Tb          372.28;      // K   [origin=predictive method=joback]
-HvapTb      35454.0;      // J/mol [origin=predictive method=joback]
+Tc          698.77;      // K   [origin=measured]
+Pc          46.185;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5453;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          479.15;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51155.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          303.75;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.730791  1918.29  -73.1691);
+    Trange        (303.8  499.1);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1263.8323 -1.1474122 0.00039827757);
+    Trange        (303.8  479.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.4749571  0.00198388  0);
+    Trange        (303.8  479.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -12.841669;
+        B     2207.8378;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  303.8;
+        Tmax  479.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.050888025;
+    B     0;
+    Tc    698.77;
+    n     0.715158;
+    Tmin  303.8;
+    Tmax  479.1;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +63,15 @@ idealGasHeatCapacity
     coefficients  (6.31 0.33704 -0.0001693 2.596e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 1; } { group CONHCH3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 2; } { group CdO; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "n-methylethanamide" "methylacetamide" "acetamide, n-methyl-" "monomethylacetamide" "acetylmethylamine" "methyl acetamide" "n-methyl acetamide" "n-methyl-acetamide" "acetamide, methyl-" "n-monomethylacetamide" "n-acetyl-n-methylamine" "x 44" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -164360.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     340.22;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-65150.0
 }
+groups
+{
+    unifac ( { group CH3; count 1; } { group CONHCH3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 2; } { group CdO; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-methylethanamide" "methylacetamide" "acetamide, n-methyl-" "monomethylacetamide" "acetylmethylamine" "methyl acetamide" "n-methyl acetamide" "n-methyl-acetamide" "acetamide, methyl-" "n-monomethylacetamide" "n-acetyl-n-methylamine" "x 44" );

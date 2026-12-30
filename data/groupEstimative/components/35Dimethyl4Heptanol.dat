@@ -1,31 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3,5-dimethyl-4-heptanol  (C9H20O, CAS 19549-79-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3,5-Dimethyl-4-heptanol  (C9H20O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        35Dimethyl4Heptanol;
 formula     C9H20O;
+reviewStatus interim;
 CAS         19549-79-2;
 InChIKey    ZKXITRNXHWEQJU-UHFFFAOYSA-N;
 MW          144.258;      // g/mol [origin=calculated method=formula-sum]
-Tc          664.87;      // K   [origin=predictive method=joback]
-Pc          25.872;      // bar [origin=predictive method=joback]
-omega       0.8051;      // -   [origin=predictive method=lee-kesler]
-Tb          496.38;      // K   [origin=predictive method=joback]
-HvapTb      51143.0;      // J/mol [origin=predictive method=joback]
+Tc          690.28;      // K   [origin=predictive method=Tb/0.65]
+Pc          58.369;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3758;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          448.68;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47108.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3650564  1554.7979  -92.0251);
+    Trange        (200.0  468.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1100.0576 -1.0589878 0.00039960197);
+    Trange        (200.0  448.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2559801  0.00199685  0);
+    Trange        (200.0  448.7);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6457186;
+        D     -0.00131597;
+        E     0;
+        Tmin  200.0;
+        Tmax  448.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.047934557;
+    B     0;
+    Tc    690.28;
+    n     1.1413;
+    Tmin  200.0;
+    Tmax  448.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-5.048 0.91058 -0.0005058 1.042e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-30.112253 1.0448715 -0.00062848403 1.4993848e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -402996.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     524.250;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 67657.0; }
 }
 groups
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 3; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3,5-dimethylheptan-4-ol" "3,5-dimethyl-heptan-4-ol" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -397160.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     528.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-119240.0
-}

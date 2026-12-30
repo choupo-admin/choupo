@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,6-bis(dimethylamino)phthalimide  (C12H15N3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        36BisDimethylaminoPhthalimide;
+formula     C12H15N3O2;
+reviewStatus interim;
+InChIKey    DVPKTCDGEYAOSB-UHFFFAOYSA-N;
+MW          233.271;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6454644  0.00120756  0);
+    Trange        (200.0  550.0);
+}

@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: butan-1-ol  (C4H10O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        butan1Ol;
+formula     C4H10O;
+reviewStatus interim;
+InChIKey    LRHPLDYGYMQRHN-UHFFFAOYSA-N;
+MW          74.123;      // g/mol [origin=calculated method=formula-sum]
+Tc          562.95;      // K   [origin=measured]
+Pc          45.734;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.6070;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          390.90;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44324.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          183.70;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.5345199  1353.6332  -92.0026);
+    Trange        (200.0  410.9);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (906.18724 0.06934111 -0.0013601927);
+    Trange        (200.0  390.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.234964  0.002271874  2.9729e-06);
+    Trange        (200.0  390.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -13.721376;
+        B     2312.8977;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  390.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.433036;
+        D     -0.0015352;
+        E     0;
+        Tmin  200.0;
+        Tmax  390.9;
+    }
+}
+surfaceTension   // measured-fit
+{
+    A     0.055782481;
+    B     0;
+    Tc    562.95;
+    n     1.08446;
+    Tmin  200.0;
+    Tmax  390.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (-8.7315234 0.47698958 -0.00028431435 6.7528797e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    dHf_298   -275010.0;      // J/mol ideal gas [measured]
+    s_298     363.170;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 52340.0; }
+}

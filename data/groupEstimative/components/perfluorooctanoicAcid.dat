@@ -1,25 +1,55 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: perfluorooctanoic acid  (C8HF15O2, CAS 335-67-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: pentadecafluorooctanoic acid  (C8HF15O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        perfluorooctanoicAcid;
 formula     C8HF15O2;
+reviewStatus interim;
 CAS         335-67-1;
 InChIKey    SNGREZUHAYWORS-UHFFFAOYSA-N;
 MW          414.064;      // g/mol [origin=calculated method=formula-sum]
-Tc          633.52;      // K   [origin=predictive method=joback]
-Pc          16.810;      // bar [origin=predictive method=joback]
-omega       0.9119;      // -   [origin=predictive method=lee-kesler]
-Tb          494.59;      // K   [origin=predictive method=joback]
-HvapTb      29239.0;      // J/mol [origin=predictive method=joback]
+Tc          717.24;      // K   [origin=predictive method=Tb/0.65]
+Pc          62.135;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3929;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          466.20;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50376.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          311.57;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.3466753  1556.4997  -107.643);
+    Trange        (311.6  486.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7212951  0.00159161  0);
+    Trange        (311.6  466.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.21806;
+        B     2557.2122;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  311.6;
+        Tmax  466.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.042895917;
+    B     0;
+    Tc    717.24;
+    n     1.23932;
+    Tmin  311.6;
+    Tmax  466.2;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +57,15 @@ idealGasHeatCapacity
     coefficients  (-79.73 1.8722 -0.0019326 6.993e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group COOH; count 1; } { group CF3; count 1; } { group CF2; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group C; count 7; } { group F; count 15; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecakis(fluoranyl)octanoic acid" "pentadecafluorooctanoic acid" "perfluorocaprylic acid" "pfoa" "octanoic acid, pentadecafluoro-" "perfluoroctanoic acid" "perfluoroheptanecarboxylic acid" "pentadecafluoro-1-octanoic acid" "pentadecafluoro-n-octanoic acid" "perfluoro-n-octanoic acid" "ipc-pffa-8 hg" "n-perfluorooctanoic acid" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -3561620.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     724.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-3229700.0
 }
+groups
+{
+    unifac ( { group COOH; count 1; } { group CF3; count 1; } { group CF2; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group C; count 7; } { group F; count 15; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecakis(fluoranyl)octanoic acid" "pentadecafluorooctanoic acid" "perfluorocaprylic acid" "pfoa" "octanoic acid, pentadecafluoro-" "perfluoroctanoic acid" "perfluoroheptanecarboxylic acid" "pentadecafluoro-1-octanoic acid" "pentadecafluoro-n-octanoic acid" "perfluoro-n-octanoic acid" "ipc-pffa-8 hg" "n-perfluorooctanoic acid" );

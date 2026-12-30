@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dicumylmethane  (C19H24)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dicumylmethane;
+formula     C19H24;
+reviewStatus interim;
+InChIKey    LBXZRSZSZYXKLR-UHFFFAOYSA-N;
+MW          252.401;      // g/mol [origin=calculated method=formula-sum]
+Tc          920.85;      // K   [origin=predictive method=Tb/0.65]
+Pc          46.260;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3029;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          598.55;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58000.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2487202  2128.9578  -96.7948);
+    Trange        (200.0  618.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1179.255 -0.77254271 0.00020476518);
+    Trange        (200.0  598.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.767487  0.00108879  0);
+    Trange        (200.0  598.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -14.089924;
+        B     3023.6113;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  598.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.046086295;
+    B     0;
+    Tc    920.85;
+    n     0.881555;
+    Tmin  200.0;
+    Tmax  598.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-96.802244 1.7269344 -0.0012456188 3.7191515e-07);
+    Trange        (298.15  1000);
+}

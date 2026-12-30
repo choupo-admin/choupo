@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentafluoroacetamide  (C2F5NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pentafluoroacetamide;
+formula     C2F5NO;
+reviewStatus interim;
+InChIKey    YHAZNDQZLCVLNS-UHFFFAOYSA-N;
+MW          149.018;      // g/mol [origin=calculated method=formula-sum]
+Tc          375.09;      // K   [origin=predictive method=Tb/0.65]
+Pc          34.415;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2091;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          243.81;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      21206.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0976127  898.51669  -24.2218);
+    Trange        (200.0  263.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2919.2134 -6.9251033 0.0057450218);
+    Trange        (200.0  243.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7865266  0.00134361  0);
+    Trange        (200.0  243.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.903238;
+        B     841.47546;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  243.8;
+    }
+}

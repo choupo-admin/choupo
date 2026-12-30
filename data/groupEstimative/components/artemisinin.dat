@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: artemisinin  (C15H22O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        artemisinin;
+formula     C15H22O5;
+reviewStatus interim;
+InChIKey    BLUAFEHZUWYNDE-NNWCWBAJSA-N;
+MW          282.336;      // g/mol [origin=calculated method=formula-sum]
+Tc          1060.15;      // K   [origin=predictive method=Tb/0.65]
+Pc          23.915;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0798;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          689.10;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54803.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          425.51;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.5607296  2096.4459  -99.3829);
+    Trange        (425.5  709.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8911758  0.00092409  0);
+    Trange        (425.5  689.1);
+}

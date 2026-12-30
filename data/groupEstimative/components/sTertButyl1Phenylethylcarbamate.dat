@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (S)-tert-butyl-1-phenylethylcarbamate  (C13H19NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        sTertButyl1Phenylethylcarbamate;
+formula     C13H19NO2;
+reviewStatus interim;
+InChIKey    WOIRCKJMSPMDAM-JTQLQIEISA-N;
+MW          221.300;      // g/mol [origin=calculated method=formula-sum]
+Tc          849.80;      // K   [origin=predictive method=Tb/0.65]
+Pc          24.005;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0748;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          552.37;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45176.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          359.50;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.4213436  1508.4695  -110.73);
+    Trange        (359.5  572.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1303.4548 -0.99424866 0.00029126263);
+    Trange        (359.5  552.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5857176  0.00145107  0);
+    Trange        (359.5  552.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.929758;
+        B     3739.8843;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  359.5;
+        Tmax  552.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.04591589;
+    B     0;
+    Tc    849.80;
+    n     0.959169;
+    Tmin  359.5;
+    Tmax  552.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-38.111991 1.2344554 -0.00080787005 2.0859261e-07);
+    Trange        (298.15  1000);
+}

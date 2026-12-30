@@ -1,31 +1,74 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: tritriacontane, 2-methyl-  (C34H70, CAS 66214-27-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-methyltritriacontane  (C34H70)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        tritriacontane2Methyl;
 formula     C34H70;
+reviewStatus interim;
 CAS         66214-27-5;
 InChIKey    HRSSMXMUGSEGEK-UHFFFAOYSA-N;
 MW          478.934;      // g/mol [origin=calculated method=formula-sum]
-Tc          1227.02;      // K   [origin=predictive method=joback]
-Pc          4.996;      // bar [origin=predictive method=joback]
-omega       0.1602;      // -   [origin=predictive method=lee-kesler]
-Tb          977.08;      // K   [origin=predictive method=joback]
-HvapTb      90890.0;      // J/mol [origin=predictive method=joback]
-
-vaporPressure
+liquidDensity
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         polynomial;   // network, screening only
+    coefficients  (1077.9589 -0.9945217 0.00035213663);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.6239203  0.00114536  0);
+    Trange        (200.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.459035;
+        B     2592.3955;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4363292;
+        D     -0.00127484;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.08900051;
+    B     0;
+    Tc    1153.85;
+    n     3.45963;
+    Tmin  200.0;
+    Tmax  550.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-29.7 3.23976 -0.001829 3.929e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-145.83785 3.76055 -0.0022984535 5.6072736e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -748898.5;      // J/mol ideal gas [network, indicative only]
+    s_298     1469.649;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 169917.0; }
 }
 groups
 {
@@ -33,9 +76,3 @@ groups
     joback ( { group CH3; count 3; } { group CH2; count 30; } { group CH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-methyltritriacontane" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -750370.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1470.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=232960.0
-}

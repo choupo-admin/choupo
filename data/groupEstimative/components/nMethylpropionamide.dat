@@ -1,25 +1,60 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: n-methylpropionamide  (C4H9NO, CAS 1187-58-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: N-Methylpropanamide  (C4H9NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nMethylpropionamide;
 formula     C4H9NO;
+reviewStatus interim;
 CAS         1187-58-2;
 InChIKey    QJQAMHYHNCADNR-UHFFFAOYSA-N;
 MW          87.122;      // g/mol [origin=calculated method=formula-sum]
-Tc          579.88;      // K   [origin=predictive method=joback]
-Pc          42.943;      // bar [origin=predictive method=joback]
-omega       0.4842;      // -   [origin=predictive method=lee-kesler]
-Tb          395.16;      // K   [origin=predictive method=joback]
-HvapTb      37680.0;      // J/mol [origin=predictive method=joback]
+Tc          756.72;      // K   [origin=predictive method=Tb/0.65]
+Pc          62.984;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4077;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          491.87;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51576.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5825585  1881.175  -80.8488);
+    Trange        (250.0  511.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1257.2558 -1.1011115 0.00037523213);
+    Trange        (250.0  491.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.5787422  0.0020429  0);
+    Trange        (250.0  491.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.817183;
+        B     2223.0137;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  491.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.054306957;
+    B     0;
+    Tc    756.72;
+    n     1.017;
+    Tmin  250.0;
+    Tmax  491.9;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +62,15 @@ idealGasHeatCapacity
     coefficients  (5.401 0.43204 -0.0002237 3.786e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CONHCH3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 2; } { group CH2; count 1; } { group CdO; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "n-methylpropanamide" "propanamide, n-methyl-" "propionamide, n-methyl-" "methyl propionic acid amide" "n-methylpropionic acid amide" "n-methylpropionsaureamid [german]" "n-methylpropionsaureamid" "agn-pc-0d2fbu" "n-methyl propionamide" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -185000.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     379.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-56730.0
 }
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CONHCH3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 2; } { group CH2; count 1; } { group CdO; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-methylpropanamide" "propanamide, n-methyl-" "propionamide, n-methyl-" "methyl propionic acid amide" "n-methylpropionic acid amide" "n-methylpropionsaureamid [german]" "n-methylpropionsaureamid" "agn-pc-0d2fbu" "n-methyl propionamide" );

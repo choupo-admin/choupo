@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Quinoline-2,4-dicarboxylic acid  (C11H7NO4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinoline24DicarboxylicAcid;
+formula     C11H7NO4;
+reviewStatus interim;
+InChIKey    JPGZDTDZZDLVHW-UHFFFAOYSA-N;
+MW          217.180;      // g/mol [origin=calculated method=formula-sum]
+Tc          1135.55;      // K   [origin=predictive method=Tb/0.65]
+Pc          60.064;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3812;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          738.11;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      79180.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3047012  2434.4642  -171.818);
+    Trange        (520.0  758.1);
+}

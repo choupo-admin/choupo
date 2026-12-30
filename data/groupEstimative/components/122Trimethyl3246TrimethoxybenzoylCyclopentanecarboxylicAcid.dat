@@ -1,0 +1,18 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,2-trimethyl-3-(2,4,6-trimethoxybenzoyl)cyclopentanecarboxylic acid  (C19H26O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        122Trimethyl3246TrimethoxybenzoylCyclopentanecarboxylicAcid;
+formula     C19H26O6;
+reviewStatus interim;
+InChIKey    ALNYCQUIIZGBGT-UHFFFAOYSA-N;
+MW          350.411;      // g/mol [origin=calculated method=formula-sum]
+Tm          432.20;      // K   [origin=measured]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.4009533  0.00023531  0);
+    Trange        (432.2  550.0);
+}

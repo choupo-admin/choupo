@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: alanine, 3-triazolyl-  (C5H8N4O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        alanine3Triazolyl;
+formula     C5H8N4O2;
+reviewStatus interim;
+InChIKey    YCHNJQXUYMPHNB-BYPYZUCNSA-N;
+MW          156.145;      // g/mol [origin=calculated method=formula-sum]
+Tc          1148.23;      // K   [origin=predictive method=Tb/0.65]
+Pc          24.971;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0916;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          746.35;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60925.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.5395251  2185.8624  -127.793);
+    Trange        (200.0  766.3);
+}

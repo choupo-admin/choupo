@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: m-Sulfobenzoic acid  (C7H6O5S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        mSulfobenzoicAcid;
+formula     C7H6O5S;
+reviewStatus interim;
+InChIKey    QMWGSOMVXSRXQX-UHFFFAOYSA-N;
+MW          202.180;      // g/mol [origin=calculated method=formula-sum]
+Tc          1060.72;      // K   [origin=predictive method=Tb/0.65]
+Pc          73.011;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4469;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          689.47;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      77558.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5053561  2375.7855  -161.476);
+    Trange        (420.0  709.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2209.8964 -2.5343102 0.00096632205);
+    Trange        (420.0  689.5);
+}
+surfaceTension   // network, screening only
+{
+    A     0.084246615;
+    B     0;
+    Tc    1060.72;
+    n     1.62717;
+    Tmin  420.0;
+    Tmax  689.5;
+}

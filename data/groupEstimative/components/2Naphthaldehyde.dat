@@ -1,36 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-naphthaldehyde  (C11H8O, CAS 66-99-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
-  WARNING: Joback fragmentation INCOMPLETE -- group atoms do not close the
-  formula C11H8O (delta C+1H+1O+1; Joback lacks these groups).  The `joback`
-  block AND every property estimate below are therefore UNRELIABLE for this
-  compound.  Identity and UNIFAC groups are still valid.
+  Component: .beta.-naphthaldehyde  (C11H8O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Naphthaldehyde;
 formula     C11H8O;
+reviewStatus interim;
 CAS         66-99-9;
 InChIKey    PJKVFARRVXDXAD-UHFFFAOYSA-N;
-jobackIncomplete   true;   // group atoms do not close the formula
 MW          156.184;      // g/mol [origin=calculated method=formula-sum]
-Tc          713.16;      // K   [origin=predictive method=joback]
-Pc          35.899;      // bar [origin=predictive method=joback]
-omega       0.3443;      // -   [origin=predictive method=lee-kesler]
-Tb          478.34;      // K   [origin=predictive method=joback]
-HvapTb      42285.0;      // J/mol [origin=predictive method=joback]
+Tc          884.60;      // K   [origin=predictive method=Tb/0.65]
+Pc          46.933;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3065;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          574.99;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56192.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          334.21;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2338113  2013.6435  -98.7369);
+    Trange        (334.2  595.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1458.051 -1.0666981 0.00030234335);
+    Trange        (334.2  575.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0283167  0.00152349  0);
+    Trange        (334.2  575.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.383274;
+        B     1903.8054;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  334.2;
+        Tmax  575.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9403568;
+        D     -4.11e-06;
+        E     0;
+        Tmin  334.2;
+        Tmax  575.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.060122618;
+    B     0;
+    Tc    884.60;
+    n     0.728925;
+    Tmin  334.2;
+    Tmax  575.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-77.66 0.9148 -0.00082848 2.981e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-58.797497 0.96346108 -0.00078190428 2.5810572e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   222210.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     443.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=295130.0
 }
 groups
 {
@@ -38,9 +88,3 @@ groups
     joback ( { group dCH_ring; count 7; } { group dC_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "naphthalene-2-carbaldehyde" "2-naphthalenecarboxaldehyde" "beta-naphthaldehyde" "2-formylnaphthalene" "beta-formylnaphthalene" "beta-naphthylaldehyde" "beta-naphthylcarboxaldehyde" "a-naphthaldehyde" ".beta.-naphthaldehyde" ".beta.-naphthylaldehyde" ".beta.-formylnaphthalene" ".beta.-naphthylcarboxaldehyde" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   222210.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     443.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=295130.0
-}

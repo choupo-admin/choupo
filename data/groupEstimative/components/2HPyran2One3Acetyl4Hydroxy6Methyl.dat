@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2H-Pyran-2-one, 3-acetyl-4-hydroxy-6-methyl-  (C8H8O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2HPyran2One3Acetyl4Hydroxy6Methyl;
+formula     C8H8O4;
+reviewStatus interim;
+InChIKey    PKLPQOJFHFGVBS-UHFFFAOYSA-N;
+MW          168.148;      // g/mol [origin=calculated method=formula-sum]
+Tc          916.92;      // K   [origin=predictive method=Tb/0.65]
+Pc          65.497;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4212;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          596.00;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63064.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6285033  2304.4401  -97.5044);
+    Trange        (200.0  616.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1625.213 -1.3935013 0.0004597117);
+    Trange        (200.0  596.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1752437  0.00168048  0);
+    Trange        (200.0  596.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.068280825;
+    B     0;
+    Tc    916.92;
+    n     1.10401;
+    Tmin  200.0;
+    Tmax  596.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (2.121329 0.72833345 -0.00049097886 1.267695e-07);
+    Trange        (298.15  1000);
+}

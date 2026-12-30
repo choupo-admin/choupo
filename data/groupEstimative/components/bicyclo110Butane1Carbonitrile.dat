@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bicyclo[1.1.0]butane-1-carbonitrile  (C5H5N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        bicyclo110Butane1Carbonitrile;
+formula     C5H5N;
+reviewStatus interim;
+InChIKey    BPPMXXJOMACYJD-UHFFFAOYSA-N;
+MW          79.102;      // g/mol [origin=calculated method=formula-sum]
+Tc          667.16;      // K   [origin=predictive method=Tb/0.65]
+Pc          34.231;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2046;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          433.65;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      38042.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0240076  1528.0583  -53.3756);
+    Trange        (200.0  453.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1338.043 -1.2628479 0.00047109148);
+    Trange        (200.0  433.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.4716325  0.00134257  0);
+    Trange        (200.0  433.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.700592;
+        B     1152.8922;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  433.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.071867804;
+    B     0;
+    Tc    667.16;
+    n     1.15622;
+    Tmin  200.0;
+    Tmax  433.7;
+}

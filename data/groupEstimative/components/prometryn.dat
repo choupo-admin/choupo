@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Prometryn  (C10H19N5S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        prometryn;
+formula     C10H19N5S;
+reviewStatus interim;
+InChIKey    AAEVYOVXGOFMJO-UHFFFAOYSA-N;
+MW          241.357;      // g/mol [origin=calculated method=formula-sum]
+Tc          1080.02;      // K   [origin=predictive method=Tb/0.65]
+Pc          25.184;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0957;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          702.01;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57161.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.5773583  2105.5801  -112.485);
+    Trange        (400.0  722.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1512.9698 -1.5260441 0.00053018405);
+    Trange        (400.0  702.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8174711  0.00113109  0);
+    Trange        (400.0  702.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.059549896;
+    B     0;
+    Tc    1080.02;
+    n     1.84784;
+    Tmin  400.0;
+    Tmax  702.0;
+}

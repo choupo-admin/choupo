@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Chloroethyl acetaminophen  (C11H12ClNO4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        chloroethylAcetaminophen;
+formula     C11H12ClNO4;
+reviewStatus interim;
+InChIKey    XCTSINFZDDMBOI-UHFFFAOYSA-N;
+MW          257.670;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1784.8484 -1.7136453 0.00062620428);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6274806  0.00157059  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.095566568;
+    B     0;
+    Tc    1153.85;
+    n     2.14998;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (5.4661677 1.0358372 -0.00067731478 1.6581889e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -678719.5;      // J/mol ideal gas [network, indicative only]
+    s_298     582.803;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 129532.0; }
+}

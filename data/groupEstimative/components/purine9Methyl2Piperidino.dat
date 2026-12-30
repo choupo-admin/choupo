@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 9-methyl-2-piperidino-  (C11H15N5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        purine9Methyl2Piperidino;
+formula     C11H15N5;
+reviewStatus interim;
+InChIKey    OCEVVYAYSOQJPH-UHFFFAOYSA-N;
+MW          217.276;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6841702  0.0011932  0);
+    Trange        (200.0  550.0);
+}

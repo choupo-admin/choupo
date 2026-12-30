@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N'-Bis(2-chloroethyl)-N-nitrosourea  (C5H9Cl2N3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nNBis2ChloroethylNNitrosourea;
+formula     C5H9Cl2N3O2;
+reviewStatus interim;
+InChIKey    DLGOEMSEDOSKAD-UHFFFAOYSA-N;
+MW          214.046;      // g/mol [origin=calculated method=formula-sum]
+Tc          805.22;      // K   [origin=predictive method=Tb/0.65]
+Pc          23.900;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0754;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          523.39;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      42371.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.4621091  1478.6688  -95.5832);
+    Trange        (310.0  543.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1792.6874 -1.6988911 0.00060179399);
+    Trange        (310.0  523.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3106193  0.00174372  0);
+    Trange        (310.0  523.4);
+}
+surfaceTension   // network, screening only
+{
+    A     0.078832578;
+    B     0;
+    Tc    805.22;
+    n     1.18812;
+    Tmin  310.0;
+    Tmax  523.4;
+}

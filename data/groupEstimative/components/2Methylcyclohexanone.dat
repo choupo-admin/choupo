@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-methylcyclohexanone  (C7H12O, CAS 583-60-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-methylcyclohexanone  (C7H12O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Methylcyclohexanone;
 formula     C7H12O;
+reviewStatus interim;
 CAS         583-60-8;
 InChIKey    LFSAPCRASZRSKS-UHFFFAOYSA-N;
 MW          112.172;      // g/mol [origin=calculated method=formula-sum]
-Tc          670.95;      // K   [origin=predictive method=joback]
-Pc          36.731;      // bar [origin=predictive method=joback]
-omega       0.3261;      // -   [origin=predictive method=lee-kesler]
-Tb          447.13;      // K   [origin=predictive method=joback]
-HvapTb      35852.0;      // J/mol [origin=predictive method=joback]
+Tc          673.35;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.544;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2724;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          437.68;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      40289.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.282854  1665.2265  -48.3436);
+    Trange        (260.0  457.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1194.215 -1.0069177 0.00033678837);
+    Trange        (260.0  437.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7859317  0.00174557  0);
+    Trange        (260.0  437.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.317505;
+        B     1433.5526;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  437.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5201332;
+        D     -0.00161799;
+        E     0;
+        Tmin  260.0;
+        Tmax  437.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.058305133;
+    B     0;
+    Tc    673.35;
+    n     1.06661;
+    Tmin  260.0;
+    Tmax  437.7;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +75,15 @@ idealGasHeatCapacity
     coefficients  (-32.65 0.62262 -0.000194 -3.13e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH; count 1; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 1; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "2-methylcyclohexan-1-one" "cyclohexanone, 2-methyl-" "2-metilcicloesanone" "o-methylcyclohexanone" "methylanon" "2-methyl-1-cyclohexanone" "sexton b" ".alpha.-methylcyclohexanone" "alpha-methylcyclohexanone" "2-methyl cyclohexanone" "tetrahydro-o-cresol" "2-methyl-cyclohexanon [german, dutch]" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -271190.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     319.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-90080.0
 }
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH; count 1; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 1; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-methylcyclohexan-1-one" "cyclohexanone, 2-methyl-" "2-metilcicloesanone" "o-methylcyclohexanone" "methylanon" "2-methyl-1-cyclohexanone" "sexton b" ".alpha.-methylcyclohexanone" "alpha-methylcyclohexanone" "2-methyl cyclohexanone" "tetrahydro-o-cresol" "2-methyl-cyclohexanon [german, dutch]" );

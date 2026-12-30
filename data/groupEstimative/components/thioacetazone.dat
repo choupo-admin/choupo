@@ -1,0 +1,18 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Thioacetazone  (C10H12N4OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        thioacetazone;
+formula     C10H12N4OS;
+reviewStatus interim;
+InChIKey    SRVJKTDHMYAMHA-WUXMJOGZSA-N;
+MW          236.293;      // g/mol [origin=calculated method=formula-sum]
+Tm          502.15;      // K   [origin=measured]
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-13.134342 1.0415362 -0.00065768268 1.4469703e-07);
+    Trange        (298.15  1000);
+}

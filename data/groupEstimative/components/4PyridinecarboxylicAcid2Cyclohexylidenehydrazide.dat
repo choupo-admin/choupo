@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-pyridinecarboxylic acid, 2-cyclohexylidenehydrazide  (C12H15N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4PyridinecarboxylicAcid2Cyclohexylidenehydrazide;
+formula     C12H15N3O;
+reviewStatus interim;
+InChIKey    NGFVJSNUQFGXDF-UHFFFAOYSA-N;
+MW          217.272;      // g/mol [origin=calculated method=formula-sum]
+Tc          1133.41;      // K   [origin=predictive method=Tb/0.65]
+Pc          43.522;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2770;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          736.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71546.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.066366  2394.7133  -146.981);
+    Trange        (430.0  756.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1512.4074 -1.3659872 0.00043083439);
+    Trange        (430.0  736.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5933837  0.00136925  0);
+    Trange        (430.0  736.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.636921;
+        B     4201.3872;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  430.0;
+        Tmax  736.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.06447631;
+    B     0;
+    Tc    1133.41;
+    n     1.69222;
+    Tmin  430.0;
+    Tmax  736.7;
+}

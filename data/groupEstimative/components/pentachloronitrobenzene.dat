@@ -1,0 +1,56 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentachloronitrobenzene  (C6Cl5NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pentachloronitrobenzene;
+formula     C6Cl5NO2;
+reviewStatus interim;
+InChIKey    LKPLKUMXSAEKID-UHFFFAOYSA-N;
+MW          295.321;      // g/mol [origin=calculated method=formula-sum]
+Tc          928.27;      // K   [origin=predictive method=Tb/0.65]
+Pc          38.599;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2495;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          603.37;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53970.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          418.00;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: boiling point within 25 K for half of the compounds
+    coefficients  (4.2596423  2336.9344  -54.0154);
+    Trange        (418.0  623.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.521368;
+        B     2084.1467;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  418.0;
+        Tmax  603.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8920352;
+        D     -0.00091394;
+        E     0;
+        Tmin  418.0;
+        Tmax  603.4;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (97.559784 0.49510421 -0.00046716937 1.5489155e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl N -(4,6-dimethoxypyrimidin-2-yl)carbamate  (C8H11N3O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methylN46Dimethoxypyrimidin2YlCarbamate;
+formula     C8H11N3O4;
+reviewStatus interim;
+InChIKey    XLJBDAKTFZJTAY-UHFFFAOYSA-N;
+MW          213.193;      // g/mol [origin=calculated method=formula-sum]
+Tc          1061.56;      // K   [origin=predictive method=Tb/0.65]
+Pc          55.231;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3573;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          690.01;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71412.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          357.20;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3097577  2364.5352  -140.637);
+    Trange        (357.2  710.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1740.9454 -1.8044447 0.00064779453);
+    Trange        (357.2  690.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5406334  0.00146726  0);
+    Trange        (357.2  690.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5183002;
+        D     -0.00065024;
+        E     0;
+        Tmin  357.2;
+        Tmax  690.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.07614473;
+    B     0;
+    Tc    1061.56;
+    n     1.82332;
+    Tmin  357.2;
+    Tmax  690.0;
+}

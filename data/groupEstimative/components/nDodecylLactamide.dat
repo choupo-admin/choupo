@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -dodecyl lactamide  (C15H31NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nDodecylLactamide;
+formula     C15H31NO2;
+reviewStatus interim;
+InChIKey    RXDLDIAVKHIASM-UHFFFAOYSA-N;
+MW          257.418;      // g/mol [origin=calculated method=formula-sum]
+Tc          977.97;      // K   [origin=predictive method=Tb/0.65]
+Pc          64.726;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4073;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          635.68;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69256.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4000749  2157.0145  -144.817);
+    Trange        (200.0  655.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1247.7559 -1.1390945 0.00039066634);
+    Trange        (200.0  635.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.9351389  0.00139285  0);
+    Trange        (200.0  635.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.110779;
+        B     4524.9268;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  635.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.272583;
+        D     -0.0014458;
+        E     0;
+        Tmin  200.0;
+        Tmax  635.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.062182289;
+    B     0;
+    Tc    977.97;
+    n     1.71837;
+    Tmin  200.0;
+    Tmax  635.7;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -655982.5;      // J/mol ideal gas [network, indicative only]
+    s_298     814.199;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 128443.0; }
+}

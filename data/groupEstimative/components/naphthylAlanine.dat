@@ -1,0 +1,49 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: α-(β-Naphthyl)-α-alanine  (C13H13NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        naphthylAlanine;
+formula     C13H13NO2;
+reviewStatus interim;
+InChIKey    SDCLSFGGVIPFIB-LBPRGKRZSA-N;
+MW          215.252;      // g/mol [origin=calculated method=formula-sum]
+Tc          1004.26;      // K   [origin=predictive method=Tb/0.65]
+Pc          61.157;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3915;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          652.77;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69366.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.4112388  2282.4817  -134.67);
+    Trange        (200.0  672.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.568521  0.00110636  0);
+    Trange        (200.0  652.8);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6951428;
+        D     -0.00030751;
+        E     0;
+        Tmin  200.0;
+        Tmax  652.8;
+    }
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -139186.5;      // J/mol ideal gas [network, indicative only]
+    s_298     562.305;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 115777.0; }
+}

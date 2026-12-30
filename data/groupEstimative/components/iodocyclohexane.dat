@@ -1,31 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: iodocyclohexane  (C6H11I, CAS 626-62-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: iodocyclohexane  (C6H11I)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        iodocyclohexane;
 formula     C6H11I;
+reviewStatus interim;
 CAS         626-62-0;
 InChIKey    FUCOMWZKWIEKRK-UHFFFAOYSA-N;
-MW          210.054;      // g/mol [origin=calculated method=formula-sum]
-Tc          696.12;      // K   [origin=predictive method=joback]
-Pc          38.531;      // bar [origin=predictive method=joback]
-omega       0.2250;      // -   [origin=predictive method=lee-kesler]
-Tb          449.57;      // K   [origin=predictive method=joback]
-HvapTb      38752.0;      // J/mol [origin=predictive method=joback]
+MW          210.058;      // g/mol [origin=calculated method=formula-sum]
+Tc          717.58;      // K   [origin=predictive method=Tb/0.65]
+Pc          40.759;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2640;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          466.43;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      43010.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2131702  1714.2738  -58.9903);
+    Trange        (260.0  486.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1961.6594 -1.3030833 0.0003553649);
+    Trange        (260.0  466.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.252155;
+        B     1628.2435;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  466.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.0646822;
+        D     -0.00115514;
+        E     0;
+        Tmin  260.0;
+        Tmax  466.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.066302041;
+    B     0;
+    Tc    717.58;
+    n     1.0608;
+    Tmin  260.0;
+    Tmax  466.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-56.48 0.7349 -0.000465 1.097e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-19.330999 0.60703861 -0.00042418733 1.2450784e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -50000.0;      // J/mol ideal gas [measured]
+    s_298     384.237;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 48950.0; }
 }
 groups
 {
@@ -33,9 +82,3 @@ groups
     joback ( { group CH2_ring; count 5; } { group CH_ring; count 1; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "iodanylcyclohexane" "cyclohexyl iodide" "cyclohexane, iodo-" "cyclohexyliodide" "iodo-cyclohexane" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -35980.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     414.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=82210.0
-}

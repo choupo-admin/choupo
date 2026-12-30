@@ -1,31 +1,66 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 11h-benzo[a]fluorene  (C17H12, CAS 238-84-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 11H-Benzo[a]fluorene  (C17H12)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        11hBenzoAFluorene;
 formula     C17H12;
+reviewStatus interim;
 CAS         238-84-6;
 InChIKey    HKMTVMBEALTRRR-UHFFFAOYSA-N;
 MW          216.283;      // g/mol [origin=calculated method=formula-sum]
-Tc          937.49;      // K   [origin=predictive method=joback]
-Pc          28.444;      // bar [origin=predictive method=joback]
-omega       0.6399;      // -   [origin=predictive method=lee-kesler]
-Tb          678.71;      // K   [origin=predictive method=joback]
-HvapTb      61492.0;      // J/mol [origin=predictive method=joback]
+Tc          1090.22;      // K   [origin=predictive method=Tb/0.65]
+Pc          29.241;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1467;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          708.64;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60377.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7439562  2225.1714  -113.397);
+    Trange        (470.0  728.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4634163  0.00108571  0);
+    Trange        (470.0  708.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.77775;
+        B     2779.9871;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  470.0;
+        Tmax  708.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.050271259;
+    B     0;
+    Tc    1090.22;
+    n     0.928065;
+    Tmin  470.0;
+    Tmax  708.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-114.86 1.4754 -0.0012674 4.358e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-113.31906 1.5713392 -0.0012927325 4.3362763e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   340970.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     390.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=487500.0
 }
 groups
 {
@@ -33,9 +68,3 @@ groups
     joback ( { group CH2_ring; count 1; } { group dCH_ring; count 10; } { group dC_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2-benzofluorene" "chrysofluorene" "benzo(a)fluorene" "benzo[a]fluorene" "alpha-naphthofluorene" "11h-benzo(a)fluorene" "benzo(a)fluorene (van)" "2,3-benzopyrene" "hkmtvmbealtrrr-uhfffaoysa-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   340970.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     390.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=487500.0
-}

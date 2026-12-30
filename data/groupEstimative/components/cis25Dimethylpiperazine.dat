@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cis-2,5-dimethylpiperazine  (C6H14N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cis25Dimethylpiperazine;
+formula     C6H14N2;
+reviewStatus interim;
+InChIKey    NSMWYRLQHIXVAP-WDSKDSINSA-N;
+MW          114.192;      // g/mol [origin=calculated method=formula-sum]
+Tc          667.31;      // K   [origin=predictive method=Tb/0.65]
+Pc          56.742;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3706;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          433.75;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44559.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4320541  1583.7671  -75.9493);
+    Trange        (390.0  453.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1271.6782 -1.3598991 0.00053086529);
+    Trange        (390.0  433.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0613802  0.00173869  0);
+    Trange        (390.0  433.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.866716;
+        B     2438.7466;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  390.0;
+        Tmax  433.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.043745044;
+    B     0;
+    Tc    667.31;
+    n     0.742631;
+    Tmin  390.0;
+    Tmax  433.8;
+}

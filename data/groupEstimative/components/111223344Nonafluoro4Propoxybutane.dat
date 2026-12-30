@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,1,2,2,3,3,4,4-nonafluoro-4-propoxybutane  (C7H7F9O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        111223344Nonafluoro4Propoxybutane;
+formula     C7H7F9O;
+reviewStatus interim;
+InChIKey    TVOMDPDLBZJPTG-UHFFFAOYSA-N;
+MW          278.114;      // g/mol [origin=calculated method=formula-sum]
+Tc          564.71;      // K   [origin=predictive method=Tb/0.65]
+Pc          43.015;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2754;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          367.06;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35234.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1059385  1230.7787  -66.89);
+    Trange        (200.0  387.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2291.2052 -3.5417961 0.0019983614);
+    Trange        (200.0  367.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.358047  0.00157514  0);
+    Trange        (200.0  367.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.324825;
+        B     1219.9515;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  367.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.929659;
+        D     -0.0023419;
+        E     0;
+        Tmin  200.0;
+        Tmax  367.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.11702174;
+    B     0;
+    Tc    564.71;
+    n     2.58031;
+    Tmin  200.0;
+    Tmax  367.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-18.590968 1.1872848 -0.0010402066 3.5725474e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -2147139.5;      // J/mol ideal gas [network, indicative only]
+    s_298     600.670;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 37900.0; }
+}

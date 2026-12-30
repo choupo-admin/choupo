@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridazine, 3-n-butyl-  (C8H12N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridazine3NButyl;
+formula     C8H12N2;
+reviewStatus interim;
+InChIKey    XHQORXRKXJXPBL-UHFFFAOYSA-N;
+MW          136.198;      // g/mol [origin=calculated method=formula-sum]
+Tc          774.54;      // K   [origin=predictive method=Tb/0.65]
+Pc          55.837;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3720;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          503.45;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50321.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5801972  2017.8645  -62.3365);
+    Trange        (200.0  523.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1306.4776 -1.3276326 0.00051445166);
+    Trange        (200.0  503.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1162264  0.00140485  0);
+    Trange        (200.0  503.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.258628;
+        B     1840.1945;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  503.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.066547599;
+    B     0;
+    Tc    774.54;
+    n     1.39301;
+    Tmin  200.0;
+    Tmax  503.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-35.660367 0.84685678 -0.00056896835 1.5101965e-07);
+    Trange        (298.15  1000);
+}

@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: (e)-3-methyl-3-hexene  (C7H14, CAS 3899-36-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-methyl-trans-3-hexene  (C7H14)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        e3Methyl3Hexene;
 formula     C7H14;
+reviewStatus interim;
 CAS         3899-36-3;
 InChIKey    FHHSSXNRVNXTBG-VOTSOKGWSA-N;
 MW          98.189;      // g/mol [origin=calculated method=formula-sum]
-Tc          539.70;      // K   [origin=predictive method=joback]
-Pc          29.763;      // bar [origin=predictive method=joback]
-omega       0.2952;      // -   [origin=predictive method=lee-kesler]
-Tb          363.80;      // K   [origin=predictive method=joback]
-HvapTb      31214.0;      // J/mol [origin=predictive method=joback]
+Tc          567.49;      // K   [origin=predictive method=Tb/0.65]
+Pc          36.396;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2196;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          368.87;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      33697.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.946519  1200.4873  -64.2357);
+    Trange        (200.0  388.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1089.0482 -1.4763285 0.00075175493);
+    Trange        (200.0  368.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8743995  0.00159847  0);
+    Trange        (200.0  368.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.768637;
+        B     827.23816;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  368.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.348845;
+        D     -0.0024755;
+        E     0;
+        Tmin  200.0;
+        Tmax  368.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.080888472;
+    B     0;
+    Tc    567.49;
+    n     1.76812;
+    Tmin  200.0;
+    Tmax  368.9;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -78115.0;      // J/mol ideal gas [measured]
+    s_298     418.661;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 35946.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 3; } { group CH2; count 2; } { group dCH; count 1; } { group dC; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(e)-3-methylhex-3-ene" "3-methyl-3-hexene" "3-hexene, 3-methyl-, (e)-" "3-methyl-2-hexene (c,t)" "chilte" "3-methyl-trans-3-hexene" "chilte (cnidoscolus (also known as jatropha) spp.)" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -80380.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     417.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=79730.0
-}

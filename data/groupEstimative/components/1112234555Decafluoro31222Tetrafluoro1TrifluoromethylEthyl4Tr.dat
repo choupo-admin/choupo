@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,1,2,2,3,4,5,5,5-decafluoro-3-[1,2,2,2-tetrafluoro-1-(trifluoromethyl)ethyl]-4-(trifluoromethyl)pentane  (C9F20)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1112234555Decafluoro31222Tetrafluoro1TrifluoromethylEthyl4Tr;
+formula     C9F20;
+reviewStatus interim;
+InChIKey    GEXSLRJJTOFEMA-UHFFFAOYSA-N;
+MW          488.059;      // g/mol [origin=calculated method=formula-sum]
+Tc          611.79;      // K   [origin=predictive method=Tb/0.65]
+Pc          38.824;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2337;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          397.67;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      38074.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (3.8487658  1174.3758  -92.0808);
+    Trange        (290.0  417.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8453488  0.00125721  0);
+    Trange        (290.0  397.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.445414;
+        B     1443.2449;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  397.7;
+    }
+}

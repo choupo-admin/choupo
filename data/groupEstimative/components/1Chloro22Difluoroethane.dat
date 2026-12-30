@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Chloro-2,2-difluoroethane  (C2H3ClF2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Chloro22Difluoroethane;
+formula     C2H3ClF2;
+reviewStatus interim;
+InChIKey    ATEBGNALLCMSGS-UHFFFAOYSA-N;
+MW          100.492;      // g/mol [origin=calculated method=formula-sum]
+Tc          469.18;      // K   [origin=predictive method=Tb/0.65]
+Pc          40.708;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2641;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          304.97;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      28054.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2258294  1130.3278  -37.127);
+    Trange        (200.0  325.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2060.2159 -3.1404385 0.0017998491);
+    Trange        (200.0  305.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.5499208  0.00116915  0);
+    Trange        (200.0  305.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.19726;
+        B     1098.3529;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  305.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.13242231;
+    B     0;
+    Tc    469.18;
+    n     1.86934;
+    Tmin  200.0;
+    Tmax  305.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (0.67106852 0.35270452 -0.00031463446 1.1409832e-07);
+    Trange        (298.15  1000);
+}

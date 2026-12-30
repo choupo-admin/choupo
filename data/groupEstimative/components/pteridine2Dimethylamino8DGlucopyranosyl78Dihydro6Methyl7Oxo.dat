@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 2-dimethylamino-8-(β-D-glucopyranosyl)-7,8-dihydro-6-methyl-7-oxo-  (C15H21N5O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine2Dimethylamino8DGlucopyranosyl78Dihydro6Methyl7Oxo;
+formula     C15H21N5O6;
+reviewStatus interim;
+InChIKey    MZIXRLXRSAZTQG-YNXVLUOKSA-N;
+MW          367.362;      // g/mol [origin=calculated method=formula-sum]

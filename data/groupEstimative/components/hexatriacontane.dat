@@ -1,31 +1,76 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: hexatriacontane  (C36H74, CAS 630-06-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: hexatriacontane  (C36H74)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        hexatriacontane;
 formula     C36H74;
+reviewStatus interim;
 CAS         630-06-8;
 InChIKey    YDLYQMBWCWFRAI-UHFFFAOYSA-N;
 MW          506.988;      // g/mol [origin=calculated method=formula-sum]
-Tc          1309.63;      // K   [origin=predictive method=joback]
-Pc          4.577;      // bar [origin=predictive method=joback]
-omega       -0.0078;      // -   [origin=predictive method=lee-kesler]
-Tb          1023.28;      // K   [origin=predictive method=joback]
-HvapTb      95730.0;      // J/mol [origin=predictive method=joback]
-
-vaporPressure
+Tc          880.00;      // K   [origin=measured]
+Tm          349.20;      // K   [origin=measured]
+liquidDensity
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         polynomial;   // network, screening only
+    coefficients  (1071.1651 -0.97592074 0.00032973748);
+    Trange        (349.2  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  6.7531985  0.00103383  0);
+    Trange        (349.2  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.934343;
+        B     2447.1501;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  349.2;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4029966;
+        D     -0.00132322;
+        E     0;
+        Tmin  349.2;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.068404359;
+    B     0;
+    Tc    880.00;
+    n     2.04954;
+    Tmin  349.2;
+    Tmax  550.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-29.836 3.42384 -0.0019346 4.172e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-153.90887 3.9709007 -0.0024259913 5.9125974e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -782932.5;      // J/mol ideal gas [network, indicative only]
+    s_298     1557.396;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 182800.0; }
 }
 groups
 {
@@ -33,9 +78,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 34; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-hexatriacontane" "CH3-[CH2]34-ch3" "ai3-52389" "CH3-(CH2)34-CH3" "hexatriacontane, analytical standard" "hexatriacontane; nsc 407536; n-hexatriacontane" "hexatriacontane, 98%" "nhexatriacontane" "hexatriacontane, n-" "N-c-36" "NSC407536" "HY-W131353" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -786370.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1558.28;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=252240.0
-}

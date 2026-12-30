@@ -1,0 +1,18 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 8-(hydroxymethyl)-6-phenyl-2-oxo-2H -1-benzopyran-3-carboxylic acid, ethyl ester  (C19H16O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        8Hydroxymethyl6Phenyl2Oxo2H1Benzopyran3CarboxylicAcidEthylEs;
+formula     C19H16O5;
+reviewStatus interim;
+InChIKey    JSUXRAIFQJXNIV-UHFFFAOYSA-N;
+MW          324.332;      // g/mol [origin=calculated method=formula-sum]
+Tm          474.80;      // K   [origin=measured]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.1996404  0.00061875  0);
+    Trange        (474.8  550.0);
+}

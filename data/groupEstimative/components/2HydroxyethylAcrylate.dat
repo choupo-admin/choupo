@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-hydroxyethyl acrylate  (C5H8O3, CAS 818-61-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-Hydroxyethyl acrylate  (C5H8O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2HydroxyethylAcrylate;
 formula     C5H8O3;
+reviewStatus interim;
 CAS         818-61-1;
 InChIKey    OMIGHNLMNHATMP-UHFFFAOYSA-N;
 MW          116.116;      // g/mol [origin=calculated method=formula-sum]
-Tc          633.51;      // K   [origin=predictive method=joback]
-Pc          41.144;      // bar [origin=predictive method=joback]
-omega       0.8630;      // -   [origin=predictive method=lee-kesler]
-Tb          461.08;      // K   [origin=predictive method=joback]
-HvapTb      50140.0;      // J/mol [origin=predictive method=joback]
+Tc          761.22;      // K   [origin=predictive method=Tb/0.65]
+Pc          67.028;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4312;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          494.79;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52281.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.704947  1979.6896  -73.5108);
+    Trange        (200.0  514.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1433.454 -1.116342 0.00034983299);
+    Trange        (200.0  494.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8664092  0.00186176  0);
+    Trange        (200.0  494.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.03688;
+        B     2332.3108;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  494.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4927962;
+        D     -0.00079404;
+        E     0;
+        Tmin  200.0;
+        Tmax  494.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.063451504;
+    B     0;
+    Tc    761.22;
+    n     0.992204;
+    Tmin  200.0;
+    Tmax  494.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (26.052 0.438 -0.0002069 1.84e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (8.6397126 0.51069603 -0.00030428855 6.6274772e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -496442.0;      // J/mol ideal gas [network, indicative only]
+    s_298     437.730;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 61806.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH2; count 2; } { group dCH2; count 1; } { group dCH; count 1; } { group OH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-hydroxyethyl prop-2-enoate" "hydroxyethyl acrylate" "ethylene glycol monoacrylate" "2-propenoic acid, 2-hydroxyethyl ester" "acrylic acid 2-hydroxyethyl ester" "acrylic acid, 2-hydroxyethyl ester" "bisomer 2hea" "2-(acryloyloxy)ethanol" "ethylene glycol, acrylate" "ethylene glycol, monoacrylate" "poly(2-hydroxyethyl acrylate)" "2-propenoic acid, 2-hydroxyethyl ester, homopolymer" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -490610.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     448.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-368130.0
-}

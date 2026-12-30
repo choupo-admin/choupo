@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: phenanthrene, tetradecahydro-  (C14H24, CAS 5743-97-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Perhydrophenanthrene  (C14H24)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        phenanthreneTetradecahydro;
 formula     C14H24;
+reviewStatus interim;
 CAS         5743-97-5;
 InChIKey    GNMCGMFNBARSIY-UHFFFAOYSA-N;
 MW          192.346;      // g/mol [origin=calculated method=formula-sum]
-Tc          789.31;      // K   [origin=predictive method=joback]
-Pc          23.114;      // bar [origin=predictive method=joback]
-omega       0.3957;      // -   [origin=predictive method=lee-kesler]
-Tb          556.82;      // K   [origin=predictive method=joback]
-HvapTb      47048.0;      // J/mol [origin=predictive method=joback]
+Tc          843.54;      // K   [origin=predictive method=Tb/0.65]
+Pc          35.996;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2175;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          548.30;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49604.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9749792  1828.0409  -87.7521);
+    Trange        (280.0  568.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1173.4936 -0.87265752 0.00025513241);
+    Trange        (280.0  548.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  5.0666118  0.00225594  0);
+    Trange        (280.0  548.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.430156;
+        B     2565.2944;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  548.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8635876;
+        D     -0.00085742;
+        E     0;
+        Tmin  280.0;
+        Tmax  548.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.051493112;
+    B     0;
+    Tc    843.54;
+    n     1.17648;
+    Tmin  280.0;
+    Tmax  548.3;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +75,15 @@ idealGasHeatCapacity
     coefficients  (-180.23 1.712 -0.001111 2.756e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2; count 10; } { group CH; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH2_ring; count 10; } { group CH_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "1,2,3,4,4a,4b,5,6,7,8,8a,9,10,10a-tetradecahydrophenanthrene" "tetradecahydrophenanthrene" "perhydrophenanthrene" "cis,syn,cis-perhydrophenanthrene" "perhydrophenanthrene, (4a.alpha., 4b.alpha., 8a.alpha., 10a.beta.)-" "perhydrophenanthrene, (4a.alpha., 4b.alpha., 8a.beta., 10a.beta)-" "perhydrophenanthrene, (4a.alpha., 4b.beta., 8a.alpha., 10a.alpha)-" "perhydrophenanthrene, (4a.alpha., 4b.beta., 8a.alpha., 10a.beta.)-" "perhydrophenanthrene, (4a.alpha., 4b.beta., 8a.beta., 10a.alpha.)-" "trans,anti,trans-perhydrophenanthrene" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -165030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     487.8;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=181040.0
 }
+groups
+{
+    unifac ( { group CH2; count 10; } { group CH; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2_ring; count 10; } { group CH_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2,3,4,4a,4b,5,6,7,8,8a,9,10,10a-tetradecahydrophenanthrene" "tetradecahydrophenanthrene" "perhydrophenanthrene" "cis,syn,cis-perhydrophenanthrene" "perhydrophenanthrene, (4a.alpha., 4b.alpha., 8a.alpha., 10a.beta.)-" "perhydrophenanthrene, (4a.alpha., 4b.alpha., 8a.beta., 10a.beta)-" "perhydrophenanthrene, (4a.alpha., 4b.beta., 8a.alpha., 10a.alpha)-" "perhydrophenanthrene, (4a.alpha., 4b.beta., 8a.alpha., 10a.beta.)-" "perhydrophenanthrene, (4a.alpha., 4b.beta., 8a.beta., 10a.alpha.)-" "trans,anti,trans-perhydrophenanthrene" );

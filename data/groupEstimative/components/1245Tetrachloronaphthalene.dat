@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4,5-tetrachloronaphthalene  (C10H4Cl4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1245Tetrachloronaphthalene;
+formula     C10H4Cl4;
+reviewStatus interim;
+InChIKey    BIVDISPRSYAHQQ-UHFFFAOYSA-N;
+MW          265.942;      // g/mol [origin=calculated method=formula-sum]
+Tc          979.44;      // K   [origin=predictive method=Tb/0.65]
+Pc          33.292;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1936;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          636.64;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55734.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9547554  2171.1855  -86.8367);
+    Trange        (200.0  656.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.050034;
+        B     2243.4133;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  636.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.070432033;
+    B     0;
+    Tc    979.44;
+    n     1.46913;
+    Tmin  200.0;
+    Tmax  636.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-19.446642 1.0024451 -0.00091299301 3.2919003e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   52298.0;      // J/mol ideal gas [network, indicative only]
+    s_298     449.753;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 81417.0; }
+}

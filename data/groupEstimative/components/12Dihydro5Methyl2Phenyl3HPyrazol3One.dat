@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-Dihydro-5-methyl-2-phenyl-3H-pyrazol-3-one  (C10H10N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        12Dihydro5Methyl2Phenyl3HPyrazol3One;
+formula     C10H10N2O;
+reviewStatus interim;
+InChIKey    KZQYIMCESJLPQH-UHFFFAOYSA-N;
+MW          174.203;      // g/mol [origin=calculated method=formula-sum]
+Tc          980.81;      // K   [origin=predictive method=Tb/0.65]
+Pc          45.067;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2918;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          637.52;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61822.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1706814  2183.3392  -113.309);
+    Trange        (410.0  657.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1530.1545 -1.3591174 0.00043477755);
+    Trange        (410.0  637.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2589212  0.00144764  0);
+    Trange        (410.0  637.5);
+}
+surfaceTension   // network, screening only
+{
+    A     0.061346531;
+    B     0;
+    Tc    980.81;
+    n     1.158;
+    Tmin  410.0;
+    Tmax  637.5;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   31295.0;      // J/mol ideal gas [network, indicative only]
+    s_298     445.106;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 85828.0; }
+}

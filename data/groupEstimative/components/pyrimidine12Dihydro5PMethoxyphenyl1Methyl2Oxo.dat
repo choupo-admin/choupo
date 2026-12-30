@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 1,2-dihydro-5-p-methoxyphenyl-1-methyl-2-oxo-  (C12H12N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine12Dihydro5PMethoxyphenyl1Methyl2Oxo;
+formula     C12H12N2O2;
+reviewStatus interim;
+InChIKey    MPFYYACMNFMYOO-UHFFFAOYSA-N;
+MW          216.240;      // g/mol [origin=calculated method=formula-sum]
+Tc          1092.04;      // K   [origin=predictive method=Tb/0.65]
+Pc          43.729;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2799;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          709.82;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68702.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0997099  2353.2573  -135.015);
+    Trange        (200.0  729.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4727436  0.00139425  0);
+    Trange        (200.0  709.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.543921;
+        B     3480.7524;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  709.8;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-39.17945 1.1626829 -0.00081957667 2.2515908e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-hydroxy-1,2,3-propanetricarboxylic acid 1,2-dibutyl ester  (C14H24O7)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Hydroxy123PropanetricarboxylicAcid12DibutylEster;
+formula     C14H24O7;
+reviewStatus interim;
+InChIKey    WBKYGCZSBGEBFP-UHFFFAOYSA-N;
+MW          304.339;      // g/mol [origin=calculated method=formula-sum]
+Tc          1009.74;      // K   [origin=predictive method=Tb/0.65]
+Pc          81.485;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4865;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          656.33;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      75181.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.668967  2385.4401  -144.793);
+    Trange        (320.0  676.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1491.6217 -1.3210345 0.0004281817);
+    Trange        (320.0  656.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.0316879  0.0011852  0);
+    Trange        (320.0  656.3);
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.057515024;
+    B     0;
+    Tc    1009.74;
+    n     1.47495;
+    Tmin  320.0;
+    Tmax  656.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (19.607267 1.4006038 -0.00076856811 1.3923953e-07);
+    Trange        (298.15  1000);
+}

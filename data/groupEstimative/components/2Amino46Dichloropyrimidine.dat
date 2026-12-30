@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-amino-4,6-dichloropyrimidine  (C4H3Cl2N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Amino46Dichloropyrimidine;
+formula     C4H3Cl2N3;
+reviewStatus interim;
+InChIKey    JPZOAVGMSDSWSW-UHFFFAOYSA-N;
+MW          163.989;      // g/mol [origin=calculated method=formula-sum]
+Tc          1064.07;      // K   [origin=predictive method=Tb/0.65]
+Pc          43.795;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2812;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          691.65;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66775.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          496.40;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1194551  2321.015  -127.437);
+    Trange        (496.4  711.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0874497  0.00165272  0);
+    Trange        (496.4  691.6);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (12.635597 0.39107804 -0.0002794661 7.0337042e-08);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-pyridinecarboxaldehyde, 2-(2-pyridinyl)hydrazone  (C11H10N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Pyridinecarboxaldehyde22PyridinylHydrazone;
+formula     C11H10N4;
+reviewStatus interim;
+InChIKey    KYDLWVBNCQERCD-NTEUORMPSA-N;
+MW          198.229;      // g/mol [origin=calculated method=formula-sum]
+Tm          455.30;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1575.6815 -1.5754237 0.00055720955);
+    Trange        (455.3  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5081922  0.00129792  0);
+    Trange        (455.3  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.692873;
+        B     3880.5127;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  455.3;
+        Tmax  550.0;
+    }
+}

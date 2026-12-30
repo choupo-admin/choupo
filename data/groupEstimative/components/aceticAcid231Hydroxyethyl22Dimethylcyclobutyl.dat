@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetic acid, 2-(3-(1-hydroxyethyl)-2,2-dimethylcyclobutyl)-  (C10H18O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        aceticAcid231Hydroxyethyl22Dimethylcyclobutyl;
+formula     C10H18O3;
+reviewStatus interim;
+InChIKey    JYNRDUMRXYBIKG-UHFFFAOYSA-N;
+MW          186.251;      // g/mol [origin=calculated method=formula-sum]
+Tc          909.87;      // K   [origin=predictive method=Tb/0.65]
+Pc          71.767;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4461;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          591.42;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65226.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5907401  2158.2322  -120.703);
+    Trange        (200.0  611.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1370.6925 -1.0262882 0.00030398265);
+    Trange        (200.0  591.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6433663  0.00095558  0);
+    Trange        (200.0  591.4);
+}
+surfaceTension   // network, screening only
+{
+    A     0.051792079;
+    B     0;
+    Tc    909.87;
+    n     1.11557;
+    Tmin  200.0;
+    Tmax  591.4;
+}

@@ -1,25 +1,60 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: pentapropyleneglycol (6ci,8ci)  (C15H32O6, CAS 21482-12-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,5,8,11-Tetramethyl-3,6,9,12-tetraoxapentadecane-1,14-diol  (C15H32O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        pentapropyleneglycol6ci8ci;
 formula     C15H32O6;
+reviewStatus interim;
 CAS         21482-12-2;
 InChIKey    AQRQHYITOOVBTO-UHFFFAOYSA-N;
 MW          308.415;      // g/mol [origin=calculated method=formula-sum]
-Tc          997.84;      // K   [origin=predictive method=joback]
-Pc          15.974;      // bar [origin=predictive method=joback]
-omega       1.3878;      // -   [origin=predictive method=lee-kesler]
-Tb          814.64;      // K   [origin=predictive method=joback]
-HvapTb      90042.0;      // J/mol [origin=predictive method=joback]
+Tc          977.27;      // K   [origin=predictive method=Tb/0.65]
+Pc          55.693;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3618;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          635.23;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65500.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3558303  2231.8224  -122.176);
+    Trange        (200.0  655.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1347.756 -1.1400347 0.0003682903);
+    Trange        (200.0  635.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  6.0595184  0.00156968  0);
+    Trange        (200.0  635.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.82057;
+        B     4123.3442;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  635.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.0586959;
+    B     0;
+    Tc    977.27;
+    n     1.52347;
+    Tmin  200.0;
+    Tmax  635.2;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +62,15 @@ idealGasHeatCapacity
     coefficients  (93.425 1.2736 -0.000425 -3.48e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 5; } { group CH2; count 1; } { group CH; count 3; } { group CH2O; count 2; } { group C2H4O2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 5; } { group CH2; count 5; } { group CH; count 5; } { group OH; count 2; } { group O; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "2-[2-[2-[2-(2-oxidanylpropoxy)propoxy]propoxy]propoxy]propan-1-ol" "3,6,9,12-tetraoxapentadecane-1,14-diol, 2,5,8,11-tetramethyl-" "3,6,9,12-tetraoxapentadecane-1,14-diol,2,5,8,11-tetramethyl-" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -1212670.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     839.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-630420.0
 }
+groups
+{
+    unifac ( { group CH3; count 5; } { group CH2; count 1; } { group CH; count 3; } { group CH2O; count 2; } { group C2H4O2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 5; } { group CH2; count 5; } { group CH; count 5; } { group OH; count 2; } { group O; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-[2-[2-[2-(2-oxidanylpropoxy)propoxy]propoxy]propoxy]propan-1-ol" "3,6,9,12-tetraoxapentadecane-1,14-diol, 2,5,8,11-tetramethyl-" "3,6,9,12-tetraoxapentadecane-1,14-diol,2,5,8,11-tetramethyl-" );

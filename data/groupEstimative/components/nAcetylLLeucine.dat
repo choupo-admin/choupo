@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-acetyl-L-leucine  (C8H15NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nAcetylLLeucine;
+formula     C8H15NO3;
+reviewStatus interim;
+InChIKey    WXNXCEHXYPACJF-ZETCQYMHSA-N;
+MW          173.212;      // g/mol [origin=calculated method=formula-sum]
+Tc          916.34;      // K   [origin=predictive method=Tb/0.65]
+Pc          78.076;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4741;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          595.62;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67121.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          457.20;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.667886  2199.4119  -123.864);
+    Trange        (457.2  615.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1473.3468 -1.2670283 0.00039514571);
+    Trange        (457.2  595.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3895732  0.00134854  0);
+    Trange        (457.2  595.6);
+}
+surfaceTension   // network, screening only
+{
+    A     0.045837806;
+    B     0;
+    Tc    916.34;
+    n     0.918615;
+    Tmin  457.2;
+    Tmax  595.6;
+}

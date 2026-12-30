@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6,9-Diazatetradecan-7-one, 6,9-bis(5-hydroxypentyl)-1,14 dihydroxy-8-thioxo-  (C22H44N2O5S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        69Diazatetradecan7One69Bis5Hydroxypentyl114Dihydroxy8Thioxo;
+formula     C22H44N2O5S;
+reviewStatus interim;
+InChIKey    NYEHGFFHEPVKIJ-UHFFFAOYSA-N;
+MW          448.663;      // g/mol [origin=calculated method=formula-sum]

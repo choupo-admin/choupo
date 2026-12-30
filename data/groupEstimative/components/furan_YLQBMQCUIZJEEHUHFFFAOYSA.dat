@@ -1,0 +1,78 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: furan  (C4H4O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        furan_YLQBMQCUIZJEEHUHFFFAOYSA;
+formula     C4H4O;
+reviewStatus interim;
+InChIKey    YLQBMQCUIZJEEH-UHFFFAOYSA-N;
+MW          68.075;      // g/mol [origin=calculated method=formula-sum]
+Tc          490.17;      // K   [origin=measured]
+Pc          51.880;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1779;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          304.48;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      28043.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          187.60;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.1005224  1061.2157  -45.3179);
+    Trange        (200.0  324.5);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1435.3077 -2.0130414 0.0010805371);
+    Trange        (200.0  304.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.3245974  0.00119327  0);
+    Trange        (200.0  304.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.767474;
+        B     859.32019;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  304.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4521422;
+        D     -0.00174394;
+        E     0;
+        Tmin  200.0;
+        Tmax  304.5;
+    }
+}
+surfaceTension   // measured-fit
+{
+    A     0.095872698;
+    B     0;
+    Tc    490.17;
+    n     1.54208;
+    Tmin  200.0;
+    Tmax  304.5;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -34517.0;      // J/mol ideal gas [measured]
+    s_298     245.428;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 27716.0; }
+}

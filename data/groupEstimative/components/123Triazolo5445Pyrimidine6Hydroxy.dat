@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3-Triazolo(5',4'-4,5)pyrimidine, 6-hydroxy-  (C4H3N5O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        123Triazolo5445Pyrimidine6Hydroxy;
+formula     C4H3N5O;
+reviewStatus interim;
+InChIKey    OEEYCNOOAHGFHL-UHFFFAOYSA-N;
+MW          137.102;      // g/mol [origin=calculated method=formula-sum]

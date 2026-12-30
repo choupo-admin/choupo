@@ -1,25 +1,68 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-bromoaniline  (C6H6BrN, CAS 106-40-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 4-bromoaniline  (C6H6BrN)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4Bromoaniline;
 formula     C6H6BrN;
+reviewStatus interim;
 CAS         106-40-1;
 InChIKey    WDFQBORIUYODSI-UHFFFAOYSA-N;
 MW          172.025;      // g/mol [origin=calculated method=formula-sum]
-Tc          757.36;      // K   [origin=predictive method=joback]
-Pc          54.707;      // bar [origin=predictive method=joback]
-omega       0.4924;      // -   [origin=predictive method=lee-kesler]
-Tb          507.23;      // K   [origin=predictive method=joback]
-HvapTb      48964.0;      // J/mol [origin=predictive method=joback]
+Tc          807.23;      // K   [origin=predictive method=Tb/0.65]
+Pc          60.469;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3985;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          524.70;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53632.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          339.45;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6507327  2120.3735  -68.2133);
+    Trange        (339.4  544.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2010.7701 -1.7444373 0.0005722111);
+    Trange        (339.4  524.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8580729  0.00162778  0);
+    Trange        (339.4  524.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.199631;
+        B     2151.188;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  339.4;
+        Tmax  524.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.066335659;
+    B     0;
+    Tc    807.23;
+    n     0.768135;
+    Tmin  339.4;
+    Tmax  524.7;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   101491.0;      // J/mol ideal gas [network, indicative only]
+    s_298     322.355;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 63655.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +76,3 @@ groups
     joback ( { group dCH_ring; count 4; } { group dC_ring; count 2; } { group Br; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-bromanylaniline" "p-bromoaniline" "4-bromobenzenamine" "benzenamine, 4-bromo-" "aniline, p-bromo-" "p-bromophenylamine" "4-bromo-aniline" "4-bromobenzenamide" "para bromo aniline" "bromoaniline(4-)" "4-bromobenzeneamine" "4-bromo-phenylamine" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   118010.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     379.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=183190.0
-}

@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-penten-4-olide  (C5H6O2, CAS 591-11-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 5-Methyl-2(5H)-furanone  (C5H6O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Penten4Olide;
 formula     C5H6O2;
+reviewStatus interim;
 CAS         591-11-7;
 InChIKey    BGLUXFNVVSVEET-UHFFFAOYSA-N;
 MW          98.101;      // g/mol [origin=calculated method=formula-sum]
-Tc          569.99;      // K   [origin=predictive method=joback]
-Pc          42.887;      // bar [origin=predictive method=joback]
-omega       0.3625;      // -   [origin=predictive method=lee-kesler]
-Tb          378.12;      // K   [origin=predictive method=joback]
-HvapTb      34336.0;      // J/mol [origin=predictive method=joback]
+Tc          694.50;      // K   [origin=predictive method=Tb/0.65]
+Pc          44.706;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2973;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          451.43;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      42408.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3618014  1745.6744  -50.6828);
+    Trange        (200.0  471.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1435.9456 -1.2631259 0.00044261192);
+    Trange        (200.0  451.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7199683  0.00136555  0);
+    Trange        (200.0  451.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.142509;
+        B     1351.98;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  451.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4569574;
+        D     -0.00112483;
+        E     0;
+        Tmin  200.0;
+        Tmax  451.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.066281617;
+    B     0;
+    Tc    694.50;
+    n     0.998475;
+    Tmin  200.0;
+    Tmax  451.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-18.71 0.51892 -0.00036108 9.47e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-6.3032189 0.41470396 -0.00029091255 8.2118973e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -333230.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     274.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-228440.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH3; count 1; } { group CH_ring; count 1; } { group dCH_ring; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-methyl-2h-furan-5-one" "5-methyl-2(5h)-furanone" "5-methylfuran-2(5h)-one" "2(5h)-furanone, 5-methyl-" "alpha,beta-angelica lactone" ".alpha.,.beta.-angelica lactone" "delta1-angelica lactone" "gamma-methyl-alpha,beta-crotonolactone" "delta(sup1)-angelica lactone" "4-hydroxy-2-pentenoic acid gamma-lactone" "delta(sup 1)-angelica lactone" "4-hydroxypent-2-enoic acid lactone" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -333230.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     274.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-228440.0
-}

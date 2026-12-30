@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzohydroxamic acid, 4-fluoro-  (C7H6FNO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzohydroxamicAcid4Fluoro;
+formula     C7H6FNO2;
+reviewStatus interim;
+InChIKey    TXWGRZYCKOMFFZ-UHFFFAOYSA-N;
+MW          155.128;      // g/mol [origin=calculated method=formula-sum]
+Tc          1074.95;      // K   [origin=predictive method=Tb/0.65]
+Pc          40.011;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2499;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          698.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65991.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0067821  2267.3383  -132.034);
+    Trange        (200.0  718.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1796.36 -1.8798178 0.00070359474);
+    Trange        (200.0  698.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2171963  0.0014168  0);
+    Trange        (200.0  698.7);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-13.665147 0.65236451 -0.00048961379 1.4345662e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -294435.0;      // J/mol ideal gas [network, indicative only]
+    s_298     379.644;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 96613.0; }
+}

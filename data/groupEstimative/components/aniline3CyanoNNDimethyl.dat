@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aniline, 3-cyano-N,N-dimethyl-  (C9H10N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        aniline3CyanoNNDimethyl;
+formula     C9H10N2;
+reviewStatus interim;
+InChIKey    FEOIEIQLXALHPJ-UHFFFAOYSA-N;
+MW          146.193;      // g/mol [origin=calculated method=formula-sum]
+Tc          864.98;      // K   [origin=predictive method=Tb/0.65]
+Pc          56.086;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3699;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          562.24;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56969.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4942877  2140.2238  -85.4192);
+    Trange        (200.0  582.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1349.23 -1.0882125 0.00034484177);
+    Trange        (200.0  562.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0785184  0.00146115  0);
+    Trange        (200.0  562.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.890862;
+        B     1902.0623;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  562.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.625384;
+        D     -0.00085815;
+        E     0;
+        Tmin  200.0;
+        Tmax  562.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.067675936;
+    B     0;
+    Tc    864.98;
+    n     1.17053;
+    Tmin  200.0;
+    Tmax  562.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-49.236307 0.96788858 -0.00070231522 2.0346423e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   214584.5;      // J/mol ideal gas [network, indicative only]
+    s_298     435.750;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 75828.0; }
+}

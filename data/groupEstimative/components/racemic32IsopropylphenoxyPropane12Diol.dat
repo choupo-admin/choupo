@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (racemic) 3-(2-isopropylphenoxy)-propane-1,2-diol  (C12H18O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        racemic32IsopropylphenoxyPropane12Diol;
+formula     C12H18O3;
+reviewStatus interim;
+InChIKey    MUNHNZSWOMILSF-UHFFFAOYSA-N;
+MW          210.273;      // g/mol [origin=calculated method=formula-sum]
+Tc          910.07;      // K   [origin=predictive method=Tb/0.65]
+Pc          72.220;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4504;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          591.55;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64886.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          349.35;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6450769  2222.2236  -112.553);
+    Trange        (349.4  611.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1402.6716 -1.1558986 0.00035747481);
+    Trange        (349.4  591.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7487456  0.00113224  0);
+    Trange        (349.4  591.5);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6596478;
+        D     -0.00033256;
+        E     0;
+        Tmin  349.4;
+        Tmax  591.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.053660345;
+    B     0;
+    Tc    910.07;
+    n     1.03848;
+    Tmin  349.4;
+    Tmax  591.5;
+}

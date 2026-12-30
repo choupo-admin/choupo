@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 8-chloro-  (C5H3ClN4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        purine8Chloro;
+formula     C5H3ClN4;
+reviewStatus interim;
+InChIKey    QVCWUHVQEGPLHI-UHFFFAOYSA-N;
+MW          154.557;      // g/mol [origin=calculated method=formula-sum]
+Tc          977.52;      // K   [origin=predictive method=Tb/0.65]
+Pc          33.297;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1927;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          635.38;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55854.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.929238  2130.1909  -92.4565);
+    Trange        (200.0  655.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1393017  0.0014915  0);
+    Trange        (200.0  635.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.334517;
+        B     3679.8979;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  635.4;
+    }
+}

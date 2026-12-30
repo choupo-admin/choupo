@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Glycerol monosalicylate  (C10H12O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        glycerolMonosalicylate;
+formula     C10H12O5;
+reviewStatus interim;
+InChIKey    OGFSIPREEZAEMY-UHFFFAOYSA-N;
+MW          212.201;      // g/mol [origin=calculated method=formula-sum]
+Tc          1022.30;      // K   [origin=predictive method=Tb/0.65]
+Pc          60.583;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3891;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          664.49;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70249.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.4197532  2344.5451  -133.336);
+    Trange        (350.0  684.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1709.5985 -1.6031708 0.00053812955);
+    Trange        (350.0  664.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7464253  0.00103957  0);
+    Trange        (350.0  664.5);
+}
+surfaceTension   // network, screening only
+{
+    A     0.07188163;
+    B     0;
+    Tc    1022.30;
+    n     1.31179;
+    Tmin  350.0;
+    Tmax  664.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (7.0412774 0.96713391 -0.00060884234 1.4216299e-07);
+    Trange        (298.15  1000);
+}

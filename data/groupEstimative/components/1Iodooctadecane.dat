@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-iodooctadecane  (C18H37I, CAS 629-93-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-Iodooctadecane  (C18H37I)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Iodooctadecane;
 formula     C18H37I;
+reviewStatus interim;
 CAS         629-93-6;
 InChIKey    ZNJOCVLVYVOUGB-UHFFFAOYSA-N;
-MW          380.394;      // g/mol [origin=calculated method=formula-sum]
-Tc          883.90;      // K   [origin=predictive method=joback]
-Pc          11.352;      // bar [origin=predictive method=joback]
-omega       0.8170;      // -   [origin=predictive method=lee-kesler]
-Tb          704.58;      // K   [origin=predictive method=joback]
-HvapTb      65035.0;      // J/mol [origin=predictive method=joback]
+MW          380.398;      // g/mol [origin=calculated method=formula-sum]
+Tc          1021.64;      // K   [origin=predictive method=Tb/0.65]
+Pc          47.775;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3076;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          664.07;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66343.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1436031  2178.886  -137.498);
+    Trange        (310.0  684.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1298.0111 -1.069301 0.00032783042);
+    Trange        (310.0  664.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.1168188  0.00120765  0);
+    Trange        (310.0  664.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.435253;
+        B     2354.019;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  664.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.8011438;
+        D     -0.00073641;
+        E     0;
+        Tmin  310.0;
+        Tmax  664.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.05332775;
+    B     0;
+    Tc    1021.64;
+    n     1.66032;
+    Tmin  310.0;
+    Tmax  664.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-1.783 1.75282 -0.0010368 2.429e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-69.954215 2.0344702 -0.0012713174 3.2119015e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -339244.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     920.445;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 109592.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 17; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-iodanyloctadecane" "octadecyl iodide" "octadecane, 1-iodo-" "stearyl iodide" "iodooctadecane" "u365" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -337980.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     912.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=158800.0
-}

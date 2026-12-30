@@ -1,31 +1,77 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-methyl-2-pyrrolidinone  (C5H9NO, CAS 872-50-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: N-methylpyrrolidone  (C5H9NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Methyl2Pyrrolidinone;
 formula     C5H9NO;
+reviewStatus interim;
 CAS         872-50-4;
 InChIKey    SECXISVLQFMRJM-UHFFFAOYSA-N;
 MW          99.133;      // g/mol [origin=calculated method=formula-sum]
-Tc          618.98;      // K   [origin=predictive method=joback]
-Pc          45.839;      // bar [origin=predictive method=joback]
-omega       0.3790;      // -   [origin=predictive method=lee-kesler]
-Tb          409.94;      // K   [origin=predictive method=joback]
-HvapTb      33408.0;      // J/mol [origin=predictive method=joback]
+Tc          732.97;      // K   [origin=predictive method=Tb/0.65]
+Pc          50.939;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3409;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          476.43;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      46482.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          248.88;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.4829048  1873.982  -57.8666);
+    Trange        (248.9  496.4);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1233.0068 -0.52500586 -0.00055268354);
+    Trange        (248.9  476.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  6.4147714  -0.009670338  1.79187e-05);
+    Trange        (248.9  476.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -11.027977;
+        B     1382.1511;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  248.9;
+        Tmax  476.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.355384;
+        D     -0.00144885;
+        E     0;
+        Tmin  248.9;
+        Tmax  476.4;
+    }
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-37.22 0.60222 -0.000346 7.03e-08);
-    Trange        (200 1000);
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (-11.034907 0.51303239 -0.00032350399 7.8920548e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -129720.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     260.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=35770.0
 }
 groups
 {
@@ -33,9 +79,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2_ring; count 3; } { group CdO_ring; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-methylpyrrolidin-2-one" "n-methyl-2-pyrrolidone" "m-pyrol" "n-methylpyrrolidone" "1-methyl-2-pyrrolidone" "2-pyrrolidinone, 1-methyl-" "n-methyl-2-pyrrolidinone" "methylpyrrolidone" "1-methylpyrrolidinone" "1-methylazacyclopentan-2-one" "1-methyl-5-pyrrolidinone" "1-methylpyrrolidone" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -129720.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     260.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=35770.0
-}

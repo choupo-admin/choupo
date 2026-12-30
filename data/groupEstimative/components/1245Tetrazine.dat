@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4,5-Tetrazine  (C2H2N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1245Tetrazine;
+formula     C2H2N4;
+reviewStatus interim;
+InChIKey    HTJMXYRLEDBSLT-UHFFFAOYSA-N;
+MW          82.066;      // g/mol [origin=calculated method=formula-sum]
+Tc          769.11;      // K   [origin=predictive method=Tb/0.65]
+Pc          36.958;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2339;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          499.92;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44285.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1924096  1893.788  -47.5867);
+    Trange        (380.0  519.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1702.389 -2.0847748 0.00088746276);
+    Trange        (380.0  499.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7243143  0.00122176  0);
+    Trange        (380.0  499.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.585028;
+        B     2057.5469;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  380.0;
+        Tmax  499.9;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (0.92329582 0.22333794 -0.00013325884 1.8915612e-08);
+    Trange        (298.15  1000);
+}

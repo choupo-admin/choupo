@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-(Acetylamino)benzenesulfo-nyl chloride  (C8H8ClNO3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4AcetylaminoBenzenesulfoNylChloride;
+formula     C8H8ClNO3S;
+reviewStatus interim;
+InChIKey    OSZFJGLXXUAMEJ-UHFFFAOYSA-N;
+MW          233.666;      // g/mol [origin=calculated method=formula-sum]
+Tc          988.27;      // K   [origin=predictive method=Tb/0.65]
+Pc          53.144;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3480;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          642.38;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64986.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3528488  2297.2528  -113.923);
+    Trange        (430.0  662.4);
+}

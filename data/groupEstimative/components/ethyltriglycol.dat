@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: ethyltriglycol  (C8H18O4, CAS 112-50-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-(2-(2-ethoxyethoxy)ethoxy)ethanol  (C8H18O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        ethyltriglycol;
 formula     C8H18O4;
+reviewStatus interim;
 CAS         112-50-5;
 InChIKey    WFSMVVDJSNMRAR-UHFFFAOYSA-N;
 MW          178.228;      // g/mol [origin=calculated method=formula-sum]
-Tc          702.15;      // K   [origin=predictive method=joback]
-Pc          26.434;      // bar [origin=predictive method=joback]
-omega       1.1149;      // -   [origin=predictive method=lee-kesler]
-Tb          542.08;      // K   [origin=predictive method=joback]
-HvapTb      57311.0;      // J/mol [origin=predictive method=joback]
+Tc          813.89;      // K   [origin=predictive method=Tb/0.65]
+Pc          70.831;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4482;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          529.03;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56972.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7226458  2092.4787  -85.4176);
+    Trange        (240.0  549.0);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1293.2685 -1.0228969 0.00031874404);
+    Trange        (240.0  529.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5422142  0.00135561  0);
+    Trange        (240.0  529.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -14.304407;
+        B     2782.5488;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  240.0;
+        Tmax  529.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5950808;
+        D     -0.00065251;
+        E     0;
+        Tmin  240.0;
+        Tmax  529.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.054846469;
+    B     0;
+    Tc    813.89;
+    n     1.06514;
+    Tmin  240.0;
+    Tmax  529.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (77.407 0.60822 -0.0001088 -7.06e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (12.25152 0.90030152 -0.00046707163 7.6788822e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -757340.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     552.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-435340.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 7; } { group OH; count 1; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-[2-(2-ethoxyethoxy)ethoxy]ethanol" "triethylene glycol monoethyl ether" "dowanol te" "ethoxytriglycol" "triglycol monoethyl ether" "ethoxy triglycol" "poly-solv te" "ethanol, 2-[2-(2-ethoxyethoxy)ethoxy]-" "ethoxytriethylene glycol" "3,6,9-trioxaundecan-1-ol" "triethylene glycol ethyl ether" "triethylene glycol, monoethyl ether" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -757340.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     552.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-435340.0
-}

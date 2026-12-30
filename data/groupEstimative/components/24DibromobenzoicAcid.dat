@@ -1,31 +1,52 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,4-dibromobenzoic acid  (C7H4Br2O2, CAS 611-00-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,4-Dibromobenzoic acid  (C7H4Br2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        24DibromobenzoicAcid;
 formula     C7H4Br2O2;
+reviewStatus interim;
 CAS         611-00-7;
 InChIKey    NAGGYODWMPFKJQ-UHFFFAOYSA-N;
 MW          279.915;      // g/mol [origin=calculated method=formula-sum]
-Tc          934.95;      // K   [origin=predictive method=joback]
-Pc          53.907;      // bar [origin=predictive method=joback]
-omega       0.9293;      // -   [origin=predictive method=lee-kesler]
-Tb          674.23;      // K   [origin=predictive method=joback]
-HvapTb      64810.0;      // J/mol [origin=predictive method=joback]
+Tc          980.23;      // K   [origin=predictive method=Tb/0.65]
+Pc          66.605;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4233;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          637.15;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68483.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5650421  2359.1035  -119.725);
+    Trange        (450.0  657.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.643044;
+        B     2794.4717;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  450.0;
+        Tmax  637.1;
+    }
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (12.2 0.5981 -0.00046952 1.44e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (3.9539259 0.64181108 -0.00054191254 1.7927998e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -238754.0;      // J/mol ideal gas [network, indicative only]
+    s_298     387.753;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 90299.0; }
 }
 groups
 {
@@ -33,9 +54,3 @@ groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Br; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,4-bis(bromanyl)benzoic acid" "2,4-dibromobenzoicacid" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -271830.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     465.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-214060.0
-}

@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4’,6-trichlorobiphenyl  (C12H7Cl3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        246Trichlorobiphenyl_IHIDFKLAWYPTKBUHFFFAOYSA;
+formula     C12H7Cl3;
+reviewStatus interim;
+InChIKey    IHIDFKLAWYPTKB-UHFFFAOYSA-N;
+MW          257.538;      // g/mol [origin=calculated method=formula-sum]
+Tc          928.11;      // K   [origin=predictive method=Tb/0.65]
+Pc          30.606;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1642;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          603.27;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51693.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8414597  1983.083  -86.2708);
+    Trange        (200.0  623.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.374218;
+        B     1816.6558;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  603.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.1413226;
+        D     -0.00030797;
+        E     0;
+        Tmin  200.0;
+        Tmax  603.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.066453723;
+    B     0;
+    Tc    928.11;
+    n     1.31131;
+    Tmin  200.0;
+    Tmax  603.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-45.706528 1.1488305 -0.00098372566 3.3993362e-07);
+    Trange        (298.15  1000);
+}

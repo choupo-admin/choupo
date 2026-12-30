@@ -1,31 +1,87 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: cinnamyl alcohol  (C9H10O, CAS 104-54-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: trans-cinnamyl alcohol  (C9H10O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        cinnamylAlcohol;
 formula     C9H10O;
+reviewStatus interim;
 CAS         104-54-1;
 InChIKey    OOCCDEMITAIZTP-QPJJXVBHSA-N;
 MW          134.178;      // g/mol [origin=calculated method=formula-sum]
-Tc          732.36;      // K   [origin=predictive method=joback]
-Pc          38.723;      // bar [origin=predictive method=joback]
-omega       0.7721;      // -   [origin=predictive method=lee-kesler]
-Tb          528.54;      // K   [origin=predictive method=joback]
-HvapTb      54541.0;      // J/mol [origin=predictive method=joback]
+Tc          823.98;      // K   [origin=predictive method=Tb/0.65]
+Pc          58.062;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3781;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          535.59;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55404.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          306.78;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.448801  1956.7562  -95.1829);
+    Trange        (306.8  555.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1364.8253 -1.0855571 0.00033402141);
+    Trange        (306.8  535.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0286552  0.00177019  0);
+    Trange        (306.8  535.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.369081;
+        B     2981.2341;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  306.8;
+        Tmax  535.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.7153556;
+        D     -0.00029852;
+        E     0;
+        Tmin  306.8;
+        Tmax  535.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.055379231;
+    B     0;
+    Tc    823.98;
+    n     0.754995;
+    Tmin  306.8;
+    Tmax  535.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-48.089 0.8339 -0.0006112 1.786e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-40.989069 0.83170217 -0.00061932764 1.900204e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -25239.5;      // J/mol ideal gas [network, indicative only]
+    s_298     433.853;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 77033.0; }
 }
 groups
 {
@@ -33,9 +89,3 @@ groups
     joback ( { group CH2; count 1; } { group dCH; count 2; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(e)-3-phenylprop-2-en-1-ol" "cinnamic alcohol" "3-phenyl-2-propen-1-ol" "zimtalcohol" "styryl carbinol" "3-phenylprop-2-en-1-ol" "styrone" "3-phenylallyl alcohol" "styryl alcohol" "2-propen-1-ol, 3-phenyl-" "3-phenyl-2-propenol" "phenyl-2-propen-1-ol" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -27570.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     444.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=80710.0
-}

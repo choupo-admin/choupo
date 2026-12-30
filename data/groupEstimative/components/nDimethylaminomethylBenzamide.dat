@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(Dimethylaminomethyl)benzamide  (C10H14N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nDimethylaminomethylBenzamide;
+formula     C10H14N2O;
+reviewStatus interim;
+InChIKey    VEROGXNNWXHGRF-UHFFFAOYSA-N;
+MW          178.235;      // g/mol [origin=calculated method=formula-sum]
+Tc          1053.04;      // K   [origin=predictive method=Tb/0.65]
+Pc          33.001;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1850;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          684.48;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61111.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8109965  2125.2811  -125.967);
+    Trange        (200.0  704.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1483.4661 -1.3699973 0.00046794555);
+    Trange        (200.0  684.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3895716  0.0013451  0);
+    Trange        (200.0  684.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.433296;
+        B     4178.9805;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  684.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5899896;
+        D     -0.00065277;
+        E     0;
+        Tmin  200.0;
+        Tmax  684.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.071681656;
+    B     0;
+    Tc    1053.04;
+    n     1.7363;
+    Tmin  200.0;
+    Tmax  684.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-31.827525 0.94523897 -0.00062602486 1.6137515e-07);
+    Trange        (298.15  1000);
+}

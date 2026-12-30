@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyclohexanecarboxylic acid, 4-hydroxy-  (C7H12O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cyclohexanecarboxylicAcid4Hydroxy;
+formula     C7H12O3;
+reviewStatus interim;
+InChIKey    HCFRWBBJISAZNK-IZLXSQMJSA-N;
+MW          144.170;      // g/mol [origin=calculated method=formula-sum]
+Tc          904.34;      // K   [origin=predictive method=Tb/0.65]
+Pc          97.121;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5467;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          587.82;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69875.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8708332  2240.7933  -127.238);
+    Trange        (200.0  607.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1462.9807 -1.0575266 0.00030465283);
+    Trange        (200.0  587.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1819035  0.00143682  0);
+    Trange        (200.0  587.8);
+}
+surfaceTension   // network, screening only
+{
+    A     0.058354687;
+    B     0;
+    Tc    904.34;
+    n     0.963427;
+    Tmin  200.0;
+    Tmax  587.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-0.61361641 0.69265784 -0.00041507198 9.3340264e-08);
+    Trange        (298.15  1000);
+}

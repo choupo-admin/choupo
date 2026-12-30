@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine-4,7(3H,8H)-dione, 3-methyl-2-thiomethyl-  (C8H8N4O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine473H8HDione3Methyl2Thiomethyl;
+formula     C8H8N4O2S;
+reviewStatus interim;
+InChIKey    KVLVSMMUZYGMTE-UHFFFAOYSA-N;
+MW          224.238;      // g/mol [origin=calculated method=formula-sum]

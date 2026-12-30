@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,5-benzo-1,2-dithiole-3-thione  (C7H4S3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        45Benzo12Dithiole3Thione;
+formula     C7H4S3;
+reviewStatus interim;
+InChIKey    XFAOKAPNQBVYFX-UHFFFAOYSA-N;
+MW          184.289;      // g/mol [origin=calculated method=formula-sum]
+Tc          954.58;      // K   [origin=predictive method=Tb/0.65]
+Pc          38.140;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2389;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          620.48;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56696.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0782431  2156.1254  -91.0465);
+    Trange        (200.0  640.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1907.8832 -1.7395629 0.00059847302);
+    Trange        (200.0  620.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9905031  0.00164684  0);
+    Trange        (200.0  620.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.995747;
+        B     2248.5391;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  620.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9025298;
+        D     -0.00014776;
+        E     0;
+        Tmin  200.0;
+        Tmax  620.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.085932304;
+    B     0;
+    Tc    954.58;
+    n     1.32018;
+    Tmin  200.0;
+    Tmax  620.5;
+}

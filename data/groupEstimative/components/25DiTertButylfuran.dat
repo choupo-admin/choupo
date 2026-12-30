@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,5-di-tert-butylfuran  (C12H20O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        25DiTertButylfuran;
+formula     C12H20O;
+reviewStatus interim;
+InChIKey    LHCFPVDATVVDLD-UHFFFAOYSA-N;
+MW          180.291;      // g/mol [origin=calculated method=formula-sum]
+Tc          698.52;      // K   [origin=predictive method=Tb/0.65]
+Pc          48.828;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3264;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          454.04;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      43812.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4356914  1767.8193  -54.9791);
+    Trange        (200.0  474.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1149.5297 -1.0251312 0.00036298308);
+    Trange        (200.0  454.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3521957  0.00164636  0);
+    Trange        (200.0  454.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.885309;
+        B     1696.9153;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  454.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8762442;
+        D     -0.00104804;
+        E     0;
+        Tmin  200.0;
+        Tmax  454.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.051296226;
+    B     0;
+    Tc    698.52;
+    n     1.2262;
+    Tmin  200.0;
+    Tmax  454.0;
+}

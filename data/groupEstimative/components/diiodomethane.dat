@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: diiodomethane  (CH2I2, CAS 75-11-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: diiodomethane  (CH2I2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        diiodomethane;
 formula     CH2I2;
+reviewStatus interim;
 CAS         75-11-6;
 InChIKey    NZZFYRREKKOMAT-UHFFFAOYSA-N;
-MW          267.827;      // g/mol [origin=calculated method=formula-sum]
-Tc          665.40;      // K   [origin=predictive method=joback]
-Pc          54.225;      // bar [origin=predictive method=joback]
-omega       0.1677;      // -   [origin=predictive method=lee-kesler]
-Tb          408.76;      // K   [origin=predictive method=joback]
-HvapTb      36566.0;      // J/mol [origin=predictive method=joback]
+MW          267.835;      // g/mol [origin=calculated method=formula-sum]
+Tc          707.89;      // K   [origin=predictive method=Tb/0.65]
+Pc          38.166;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2438;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          460.13;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      41313.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          278.95;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.197913  1724.2758  -48.8239);
+    Trange        (278.9  480.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (4025.1999 -3.0654537 0.00093360449);
+    Trange        (278.9  460.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.3376324  0.00145792  0);
+    Trange        (278.9  460.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.39329;
+        B     1325.2294;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  278.9;
+        Tmax  460.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8007056;
+        D     -0.00203697;
+        E     0;
+        Tmin  278.9;
+        Tmax  460.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.10595678;
+    B     0;
+    Tc    707.89;
+    n     1.33582;
+    Tmin  278.9;
+    Tmax  460.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (25.361 0.1768 -0.0001934 8.05e-08);
-    Trange        (200 1000);
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (19.810577 0.17731143 -0.00019244806 8.0418807e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   89770.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     306.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=73780.0
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH2; count 1; } { group I; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "bis(iodanyl)methane" "methylene iodide" "methane, diiodo-" "methylene diiodide" "mi-gee" "di-iodomethane; methylene iodide" "dijodmethan" "methylenjodid" "diiodo-methane" "qmablzqih@" "k284" "diiodomethane, stabilized with copper chip" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   89770.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     306.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=73780.0
-}

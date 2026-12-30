@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: D-Glucose, 6-benzoate  (C13H16O7)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dGlucose6Benzoate;
+formula     C13H16O7;
+reviewStatus interim;
+InChIKey    VKUVHQLMDOUYND-IRCOFANPSA-N;
+MW          284.264;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (2244.4651 -3.0172166 0.0013484792);
+    Trange        (400.0  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (20.189418 1.28473 -0.00077376854 1.6478054e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (2S,3S)-2-acetamido-N,3-dimethylpentanamide  (C9H18N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2S3S2AcetamidoN3Dimethylpentanamide;
+formula     C9H18N2O2;
+reviewStatus interim;
+InChIKey    VFPIEHZHPRLCOB-XPUUQOCRSA-N;
+MW          186.255;      // g/mol [origin=calculated method=formula-sum]
+Tc          965.45;      // K   [origin=predictive method=Tb/0.65]
+Pc          31.002;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1630;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          627.54;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55183.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          503.87;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.7262983  1891.2297  -119.224);
+    Trange        (503.9  647.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1495.8421 -1.3972281 0.00045595533);
+    Trange        (503.9  627.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6513978  0.00092193  0);
+    Trange        (503.9  627.5);
+}

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2,4-trichloro-5-(4-morpholinyl)-4-cyclopentene-1,3-dione  (C9H8Cl3NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        224Trichloro54Morpholinyl4Cyclopentene13Dione;
+formula     C9H8Cl3NO3;
+reviewStatus interim;
+InChIKey    FDLPIFAWPWLOIK-UHFFFAOYSA-N;
+MW          284.517;      // g/mol [origin=calculated method=formula-sum]
+Tc          999.46;      // K   [origin=predictive method=Tb/0.65]
+Pc          34.044;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1999;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          649.65;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57548.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9457777  2179.6201  -96.4531);
+    Trange        (200.0  669.6);
+}

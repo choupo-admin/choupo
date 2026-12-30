@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-phenyl-4H-3,1-benzoxazin-4-one  (C14H9NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Phenyl4H31Benzoxazin4One;
+formula     C14H9NO2;
+reviewStatus interim;
+InChIKey    HTTLBYITFHMYFK-UHFFFAOYSA-N;
+MW          223.231;      // g/mol [origin=calculated method=formula-sum]
+Tc          1047.11;      // K   [origin=predictive method=Tb/0.65]
+Pc          29.671;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1524;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          680.62;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58050.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          397.15;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7795362  2175.7751  -104.076);
+    Trange        (397.1  700.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.397708  0.00133289  0);
+    Trange        (397.1  680.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.62493;
+        B     2567.3286;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  397.1;
+        Tmax  680.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.061963777;
+    B     0;
+    Tc    1047.11;
+    n     1.27369;
+    Tmin  397.1;
+    Tmax  680.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-58.343323 1.1538854 -0.000913894 2.87982e-07);
+    Trange        (298.15  1000);
+}

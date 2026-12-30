@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: decyl beta.-D-glucopyranoside  (C16H32O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        decylBetaDGlucopyranoside;
+formula     C16H32O6;
+reviewStatus interim;
+InChIKey    JDRSMPFHFNXQRB-IWQYDBTJSA-N;
+MW          320.426;      // g/mol [origin=calculated method=formula-sum]
+surfaceTension   // network, screening only
+{
+    A     0.11711231;
+    B     0;
+    Tc    1153.85;
+    n     3.11043;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (1.2136867 1.7504502 -0.00095621542 1.7864935e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenol, 3-methylsulphinyl-  (C7H8O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phenol3Methylsulphinyl;
+formula     C7H8O2S;
+reviewStatus interim;
+InChIKey    NYEJOIGPFQJXFY-UHFFFAOYSA-N;
+MW          156.199;      // g/mol [origin=calculated method=formula-sum]
+Tc          944.37;      // K   [origin=predictive method=Tb/0.65]
+Pc          88.055;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5150;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          613.84;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71059.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7999884  2333.4095  -127.136);
+    Trange        (200.0  633.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1792.1824 -1.8109587 0.00067614325);
+    Trange        (200.0  613.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1830138  0.00162334  0);
+    Trange        (200.0  613.8);
+}
+surfaceTension   // network, screening only
+{
+    A     0.082050678;
+    B     0;
+    Tc    944.37;
+    n     1.17839;
+    Tmin  200.0;
+    Tmax  613.8;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -251568.5;      // J/mol ideal gas [network, indicative only]
+    s_298     406.869;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 91953.0; }
+}

@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethyl allophanate  (C4H8N2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethylAllophanate;
+formula     C4H8N2O3;
+reviewStatus interim;
+InChIKey    PIHPSKJRLDSJPX-UHFFFAOYSA-N;
+MW          132.119;      // g/mol [origin=calculated method=formula-sum]
+Tc          817.12;      // K   [origin=predictive method=Tb/0.65]
+Pc          95.628;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5463;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          531.13;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62023.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9587648  2136.1953  -99.8403);
+    Trange        (470.0  551.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1756.8383 -1.7420436 0.00061297136);
+    Trange        (470.0  531.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.832283  0.00213354  0);
+    Trange        (470.0  531.1);
+}
+surfaceTension   // network, screening only
+{
+    A     0.059417047;
+    B     0;
+    Tc    817.12;
+    n     0.690337;
+    Tmin  470.0;
+    Tmax  531.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (24.426333 0.43900295 -0.00020050236 1.1254302e-08);
+    Trange        (298.15  1000);
+}

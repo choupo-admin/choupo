@@ -1,0 +1,43 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-benzenedicarbonitrile  (C8H4N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        14Benzenedicarbonitrile;
+formula     C8H4N2;
+reviewStatus interim;
+InChIKey    BHXFKXOIODIUJO-UHFFFAOYSA-N;
+MW          128.134;      // g/mol [origin=calculated method=formula-sum]
+Tc          903.75;      // K   [origin=predictive method=Tb/0.65]
+Pc          30.319;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1617;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          587.44;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50046.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          498.07;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8492561  1950.126  -80.0623);
+    Trange        (498.1  607.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8967409  0.00148832  0);
+    Trange        (498.1  587.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.154427;
+        B     1705.3928;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  498.1;
+        Tmax  587.4;
+    }
+}

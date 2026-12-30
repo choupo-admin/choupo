@@ -1,25 +1,68 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,3,5,6-tetrafluoroaniline  (C6H3F4N, CAS 700-17-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,3,5,6-tetrafluoroaniline  (C6H3F4N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2356Tetrafluoroaniline;
 formula     C6H3F4N;
+reviewStatus interim;
 CAS         700-17-4;
 InChIKey    SPSWJTZNOXMMMV-UHFFFAOYSA-N;
 MW          165.089;      // g/mol [origin=calculated method=formula-sum]
-Tc          642.51;      // K   [origin=predictive method=joback]
-Pc          36.910;      // bar [origin=predictive method=joback]
-omega       0.6032;      // -   [origin=predictive method=lee-kesler]
-Tb          453.09;      // K   [origin=predictive method=joback]
-HvapTb      41247.0;      // J/mol [origin=predictive method=joback]
+Tc          644.95;      // K   [origin=predictive method=Tb/0.65]
+Pc          47.245;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3097;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          419.22;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      40902.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          305.40;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2630645  1490.9183  -69.0181);
+    Trange        (305.4  439.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.951939  0.00141287  0);
+    Trange        (305.4  419.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.117225;
+        B     1867.1602;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  305.4;
+        Tmax  419.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8170944;
+        D     -0.00114713;
+        E     0;
+        Tmin  305.4;
+        Tmax  419.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.070238678;
+    B     0;
+    Tc    644.95;
+    n     1.27196;
+    Tmin  305.4;
+    Tmax  419.2;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +70,15 @@ idealGasHeatCapacity
     coefficients  (51.58 0.366 -0.00017464 1.95e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group ACH; count 1; } { group ACNH2; count 1; } { group ACF; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group dCH_ring; count 1; } { group dC_ring; count 5; } { group F; count 4; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "2,3,5,6-tetrakis(fluoranyl)aniline" "2,3,5,6-tetrafluoraniline" "2,3,5,6-tetrafluorobenzenamine" "2,3,5,6-tetrafluorophenylamine" "2,3,5,6-tetrafluoro aniline" "benzenamine,2,3,5,6-tetrafluoro-" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -727170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     437.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-639260.0
 }
+groups
+{
+    unifac ( { group ACH; count 1; } { group ACNH2; count 1; } { group ACF; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group dCH_ring; count 1; } { group dC_ring; count 5; } { group F; count 4; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,3,5,6-tetrakis(fluoranyl)aniline" "2,3,5,6-tetrafluoraniline" "2,3,5,6-tetrafluorobenzenamine" "2,3,5,6-tetrafluorophenylamine" "2,3,5,6-tetrafluoro aniline" "benzenamine,2,3,5,6-tetrafluoro-" );

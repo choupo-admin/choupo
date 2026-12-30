@@ -1,36 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-chloro-4-hydroxybenzaldehyde  (C7H5ClO2, CAS 56962-11-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
-  WARNING: Joback fragmentation INCOMPLETE -- group atoms do not close the
-  formula C7H5ClO2 (delta C+1H+1O+1; Joback lacks these groups).  The `joback`
-  block AND every property estimate below are therefore UNRELIABLE for this
-  compound.  Identity and UNIFAC groups are still valid.
+  Component: benzaldehyde, 2-chloro-4-hydroxy-  (C7H5ClO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Chloro4Hydroxybenzaldehyde;
 formula     C7H5ClO2;
+reviewStatus interim;
 CAS         56962-11-9;
 InChIKey    ZMOMCILMBYEGLD-UHFFFAOYSA-N;
-jobackIncomplete   true;   // group atoms do not close the formula
 MW          156.565;      // g/mol [origin=calculated method=formula-sum]
-Tc          723.02;      // K   [origin=predictive method=joback]
-Pc          49.733;      // bar [origin=predictive method=joback]
-omega       0.4733;      // -   [origin=predictive method=lee-kesler]
-Tb          485.89;      // K   [origin=predictive method=joback]
-HvapTb      49140.0;      // J/mol [origin=predictive method=joback]
+Tc          855.47;      // K   [origin=predictive method=Tb/0.65]
+Pc          69.583;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4413;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          556.06;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59786.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6841204  2167.0932  -92.8433);
+    Trange        (200.0  576.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1713.7431 -1.2039415 0.00034135861);
+    Trange        (200.0  556.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9688238  0.00170111  0);
+    Trange        (200.0  556.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.891762;
+        B     2513.3533;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  556.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.815056;
+        D     -7.41e-05;
+        E     0;
+        Tmin  200.0;
+        Tmax  556.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.06467023;
+    B     0;
+    Tc    855.47;
+    n     0.597694;
+    Tmin  200.0;
+    Tmax  556.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-38.61 0.6999 -0.00075092 3.115e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-9.3515521 0.68262401 -0.00053746777 1.695829e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -79350.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     456.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-11750.0
 }
 groups
 {
@@ -38,9 +87,3 @@ groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Cl; count 1; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-chloranyl-4-oxidanyl-benzaldehyde" "benzaldehyde, 2-chloro-4-hydroxy-" "2-chloro-4-hydroxy-benzaldehyde" "2 -chloro-4-hydroxybenzaldehyde" "q280" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -79350.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     456.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-11750.0
-}

@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-chloro-3-phenylphenol  (C12H9ClO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Chloro3Phenylphenol;
+formula     C12H9ClO;
+reviewStatus interim;
+InChIKey    VIIPWHMLMYZBFM-UHFFFAOYSA-N;
+MW          204.653;      // g/mol [origin=calculated method=formula-sum]
+Tc          892.50;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.024;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2643;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          580.13;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53965.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1733996  2073.831  -82.5302);
+    Trange        (200.0  600.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1520.9827 -1.0070001 0.00027036094);
+    Trange        (200.0  580.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3423138  0.00127034  0);
+    Trange        (200.0  580.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.98498;
+        B     2666.6514;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  580.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.1206026;
+        D     0.00032953;
+        E     0;
+        Tmin  200.0;
+        Tmax  580.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.056424941;
+    B     0;
+    Tc    892.50;
+    n     0.706467;
+    Tmin  200.0;
+    Tmax  580.1;
+}

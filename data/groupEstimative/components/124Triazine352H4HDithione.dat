@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4-Triazine-3,5(2H,4H)-dithione  (C3H3N3S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        124Triazine352H4HDithione;
+formula     C3H3N3S2;
+reviewStatus interim;
+InChIKey    IIYCDUJGGHBHAQ-UHFFFAOYSA-N;
+MW          145.198;      // g/mol [origin=calculated method=formula-sum]
+Tc          1125.02;      // K   [origin=predictive method=Tb/0.65]
+Pc          15.190;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.0723;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          731.26;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49056.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.1261671  2032.0444  -80.0617);
+    Trange        (200.0  751.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0266352  0.00148509  0);
+    Trange        (200.0  731.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.219175;
+        B     3049.0771;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  731.3;
+    }
+}

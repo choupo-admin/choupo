@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetylglycine anilide  (C10H12N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        acetylglycineAnilide;
+formula     C10H12N2O2;
+reviewStatus interim;
+InChIKey    WTMBVEKOTAHGAB-UHFFFAOYSA-N;
+MW          192.218;      // g/mol [origin=calculated method=formula-sum]
+Tc          1125.45;      // K   [origin=predictive method=Tb/0.65]
+Pc          46.189;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2946;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          731.55;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72840.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0747853  2328.9033  -159.202);
+    Trange        (200.0  751.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1789.4279 -2.02018 0.00079276426);
+    Trange        (200.0  731.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5912441  0.00107834  0);
+    Trange        (200.0  731.5);
+}

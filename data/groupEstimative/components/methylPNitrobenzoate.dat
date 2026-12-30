@@ -1,0 +1,65 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl p-nitrobenzoate  (C8H7NO4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methylPNitrobenzoate;
+formula     C8H7NO4;
+reviewStatus interim;
+InChIKey    YOJAHJGBFDPSDI-UHFFFAOYSA-N;
+MW          181.147;      // g/mol [origin=calculated method=formula-sum]
+Tc          895.27;      // K   [origin=predictive method=Tb/0.65]
+Pc          39.739;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2589;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          581.92;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52584.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          369.15;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.2776798  2249.9868  -55.2359);
+    Trange        (369.1  601.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1611.9836 -1.2221083 0.00035318737);
+    Trange        (369.1  581.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.052537  0.00174348  0);
+    Trange        (369.1  581.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.031032;
+        B     1632.4171;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  369.1;
+        Tmax  581.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.062008147;
+    B     0;
+    Tc    895.27;
+    n     0.944032;
+    Tmin  369.1;
+    Tmax  581.9;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -293491.5;      // J/mol ideal gas [network, indicative only]
+    s_298     446.607;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 74600.0; }
+}

@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetic acid, N,N-bis(phosphonomethyl)amino-  (C4H11NO8P2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        aceticAcidNNBisPhosphonomethylAmino;
+formula     C4H11NO8P2;
+reviewStatus interim;
+InChIKey    OXHDYFKENBXUEM-UHFFFAOYSA-N;
+MW          263.079;      // g/mol [origin=calculated method=formula-sum]

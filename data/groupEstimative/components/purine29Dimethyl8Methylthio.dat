@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 2,9-dimethyl-8-methylthio-  (C8H10N4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        purine29Dimethyl8Methylthio;
+formula     C8H10N4S;
+reviewStatus interim;
+InChIKey    GZKXPAZMQJWTQC-UHFFFAOYSA-N;
+MW          194.256;      // g/mol [origin=calculated method=formula-sum]
+Tc          967.32;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.235;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2643;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          628.76;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58963.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1353324  2189.052  -98.6719);
+    Trange        (200.0  648.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1599.8127 -1.6381705 0.000615261);
+    Trange        (200.0  628.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.429668  0.00137478  0);
+    Trange        (200.0  628.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.638187;
+        B     3561.4224;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  628.8;
+    }
+}

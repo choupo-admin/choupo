@@ -1,0 +1,62 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-bromo-3-methylbenzoic acid  (C8H7BrO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Bromo3MethylbenzoicAcid;
+formula     C8H7BrO2;
+reviewStatus interim;
+InChIKey    KWVXDZLVCISXIB-UHFFFAOYSA-N;
+MW          215.046;      // g/mol [origin=calculated method=formula-sum]
+Tc          916.15;      // K   [origin=predictive method=Tb/0.65]
+Pc          78.796;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4802;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          595.50;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66624.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          485.40;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7430285  2286.8643  -112.765);
+    Trange        (485.4  615.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1964.6401 -1.5247693 0.00043676974);
+    Trange        (485.4  595.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0019513  0.00183312  0);
+    Trange        (485.4  595.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.612677;
+        B     2651.116;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  485.4;
+        Tmax  595.5;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-14.725044 0.7646454 -0.00058665906 1.8092464e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -306558.5;      // J/mol ideal gas [network, indicative only]
+    s_298     404.675;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 90316.0; }
+}

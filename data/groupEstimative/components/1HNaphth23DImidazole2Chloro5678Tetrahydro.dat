@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1H-Naphth[2,3-d]imidazole, 2-chloro-5,6,7,8-tetrahydro-  (C11H11ClN2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1HNaphth23DImidazole2Chloro5678Tetrahydro;
+formula     C11H11ClN2;
+reviewStatus interim;
+InChIKey    OVFSGBXDUGGLTQ-UHFFFAOYSA-N;
+MW          206.673;      // g/mol [origin=calculated method=formula-sum]
+Tc          1013.05;      // K   [origin=predictive method=Tb/0.65]
+Pc          42.615;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2742;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          658.49;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62589.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1420323  2269.1878  -109.884);
+    Trange        (200.0  678.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.413957  0.00135583  0);
+    Trange        (200.0  658.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.085658;
+        B     3622.9641;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  658.5;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-47.695277 1.1155035 -0.0008249884 2.4396569e-07);
+    Trange        (298.15  1000);
+}

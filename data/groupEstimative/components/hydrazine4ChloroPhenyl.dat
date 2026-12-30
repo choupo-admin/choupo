@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hydrazine, (4-chloro)phenyl-  (C6H7ClN2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        hydrazine4ChloroPhenyl;
+formula     C6H7ClN2;
+reviewStatus interim;
+InChIKey    XXNOGQJZAOXWAQ-UHFFFAOYSA-N;
+MW          142.586;      // g/mol [origin=calculated method=formula-sum]
+Tc          901.77;      // K   [origin=predictive method=Tb/0.65]
+Pc          68.031;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4340;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          586.15;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62608.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6680828  2283.7244  -96.3288);
+    Trange        (370.0  606.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1624.4276 -1.5560164 0.00053877618);
+    Trange        (370.0  586.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.040179  0.00161765  0);
+    Trange        (370.0  586.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.222166;
+        B     3113.4006;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  586.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6685004;
+        D     -0.00037718;
+        E     0;
+        Tmin  370.0;
+        Tmax  586.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.064909404;
+    B     0;
+    Tc    901.77;
+    n     0.960317;
+    Tmin  370.0;
+    Tmax  586.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-16.90048 0.6472044 -0.00046033723 1.2830112e-07);
+    Trange        (298.15  1000);
+}

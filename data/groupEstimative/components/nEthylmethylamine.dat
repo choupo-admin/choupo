@@ -1,25 +1,60 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: n-ethylmethylamine  (C3H9N, CAS 624-78-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Ethylmethylamine  (C3H9N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nEthylmethylamine;
 formula     C3H9N;
+reviewStatus interim;
 CAS         624-78-2;
 InChIKey    LIWAQLJGPBVORC-UHFFFAOYSA-N;
 MW          59.112;      // g/mol [origin=calculated method=formula-sum]
-Tc          488.32;      // K   [origin=predictive method=joback]
-Pc          44.862;      // bar [origin=predictive method=joback]
-omega       0.3094;      // -   [origin=predictive method=lee-kesler]
-Tb          318.41;      // K   [origin=predictive method=joback]
-HvapTb      28708.0;      // J/mol [origin=predictive method=joback]
+Tc          471.06;      // K   [origin=predictive method=Tb/0.65]
+Pc          43.043;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2773;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          306.19;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      29215.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1456291  1052.948  -51.8512);
+    Trange        (200.0  326.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1142.1985 -1.8011922 0.0010595097);
+    Trange        (200.0  306.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.5269043  0.00183122  0);
+    Trange        (200.0  306.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.140527;
+        B     859.28009;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  306.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.085833861;
+    B     0;
+    Tc    471.06;
+    n     1.51179;
+    Tmin  200.0;
+    Tmax  306.2;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +62,15 @@ idealGasHeatCapacity
     coefficients  (-1.049 0.36504 -0.000188 3.5e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH3NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 2; } { group CH2; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "n-methylethanamine" "methylethylamine" "ethanamine, n-methyl-" "n-methylethylamine" "ethyl(methyl)amine" "ethylamine, n-methyl-" "(ethyl)methylamine" "n-methyl,n-ethylamine" "n-methyl-n-ethylamine" "ethyl-methyl-amine" "(methylamino)ethane" "n-ethyl methylamine" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -51780.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     313.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=63770.0
 }
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH3NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 2; } { group CH2; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-methylethanamine" "methylethylamine" "ethanamine, n-methyl-" "n-methylethylamine" "ethyl(methyl)amine" "ethylamine, n-methyl-" "(ethyl)methylamine" "n-methyl,n-ethylamine" "n-methyl-n-ethylamine" "ethyl-methyl-amine" "(methylamino)ethane" "n-ethyl methylamine" );

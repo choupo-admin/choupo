@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (αR,1R,2R,4 aS,8aS)-α-ethenyldecahydro-2-hydroxy-α,2,5,5,8a-pentamethyl-1-naphthalenepropanol  (C20H36O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        r1R2R4AS8aSEthenyldecahydro2Hydroxy2558aPentamethyl1Naphthal;
+formula     C20H36O2;
+reviewStatus interim;
+InChIKey    XVULBTBTFGYVRC-HHUCQEJWSA-N;
+MW          308.506;      // g/mol [origin=calculated method=formula-sum]
+Tc          1020.94;      // K   [origin=predictive method=Tb/0.65]
+Pc          15.592;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.0661;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          663.61;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45579.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          376.50;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.085796  1754.8225  -93.8772);
+    Trange        (376.5  683.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1237.7822 -0.91722315 0.00025537433);
+    Trange        (376.5  663.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.534522  4.695e-05  0);
+    Trange        (376.5  663.6);
+}
+surfaceTension   // network, screening only
+{
+    A     0.044702734;
+    B     0;
+    Tc    1020.94;
+    n     1.41662;
+    Tmin  376.5;
+    Tmax  663.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-70.513147 2.1063266 -0.0013197027 3.2945573e-07);
+    Trange        (298.15  1000);
+}

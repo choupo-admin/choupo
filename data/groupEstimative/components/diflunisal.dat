@@ -1,25 +1,39 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: diflunisal  (C13H8F2O3, CAS 22494-42-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2',4'-difluoro-4-hydroxy-1,1'-biphenyl-3-carboxylic acid  (C13H8F2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        diflunisal;
 formula     C13H8F2O3;
+reviewStatus interim;
 CAS         22494-42-4;
 InChIKey    HUPFGZXOMWLGNK-UHFFFAOYSA-N;
-MW          250.2;      // g/mol [origin=calculated method=formula-sum]
-Tc          1029.42;      // K   [origin=predictive method=joback]
-Pc          34.561;      // bar [origin=predictive method=joback]
-omega       1.2306;      // -   [origin=predictive method=lee-kesler]
-Tb          790.01;      // K   [origin=predictive method=joback]
-HvapTb      79614.0;      // J/mol [origin=predictive method=joback]
+MW          250.200;      // g/mol [origin=calculated method=formula-sum]
+Tc          1017.67;      // K   [origin=predictive method=Tb/0.65]
+Pc          60.713;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3892;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          661.48;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70120.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          484.93;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.4078922  2315.1469  -135.573);
+    Trange        (484.9  681.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1782.7892 -1.5161271 0.0004593784);
+    Trange        (484.9  661.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5798609  0.00126192  0);
+    Trange        (484.9  661.5);
 }
 idealGasHeatCapacity
 {
@@ -27,15 +41,15 @@ idealGasHeatCapacity
     coefficients  (-25.98 1.1315 -0.00090644 2.921e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group ACH; count 6; } { group AC; count 3; } { group ACOH; count 1; } { group COOH; count 1; } { group ACF; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group dCH_ring; count 6; } { group dC_ring; count 6; } { group F; count 2; } { group OH_phenol; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "5-[2,4-bis(fluoranyl)phenyl]-2-oxidanyl-benzoic acid" "dolobid" "dolobis" "flovacil" "fluniget" "fluodonil" "adomal" "flustar" "diflunisalum" "algobid" "citidol" "noaldol" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -792800.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     574.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-633640.0
 }
+groups
+{
+    unifac ( { group ACH; count 6; } { group AC; count 3; } { group ACOH; count 1; } { group COOH; count 1; } { group ACF; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group dCH_ring; count 6; } { group dC_ring; count 6; } { group F; count 2; } { group OH_phenol; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "5-[2,4-bis(fluoranyl)phenyl]-2-oxidanyl-benzoic acid" "dolobid" "dolobis" "flovacil" "fluniget" "fluodonil" "adomal" "flustar" "diflunisalum" "algobid" "citidol" "noaldol" );

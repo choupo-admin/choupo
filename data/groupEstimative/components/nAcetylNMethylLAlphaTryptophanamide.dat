@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-acetyl-N'-methyl-L-alpha-tryptophanamide  (C14H17N3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nAcetylNMethylLAlphaTryptophanamide;
+formula     C14H17N3O2;
+reviewStatus interim;
+InChIKey    DMEAHHGMZZKXFD-UHFFFAOYSA-N;
+MW          259.309;      // g/mol [origin=calculated method=formula-sum]
+Tm          189.00;      // K   [origin=measured]

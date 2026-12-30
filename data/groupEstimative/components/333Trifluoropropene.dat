@@ -1,31 +1,64 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3,3,3-trifluoropropene  (C3H3F3, CAS 677-21-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,1,1-trifluoro-2-propene  (C3H3F3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        333Trifluoropropene;
 formula     C3H3F3;
+reviewStatus interim;
 CAS         677-21-4;
 InChIKey    FDMFUZHCIRHGRG-UHFFFAOYSA-N;
 MW          96.051;      // g/mol [origin=calculated method=formula-sum]
-Tc          404.31;      // K   [origin=predictive method=joback]
-Pc          40.058;      // bar [origin=predictive method=joback]
-omega       0.2163;      // -   [origin=predictive method=lee-kesler]
-Tb          259.50;      // K   [origin=predictive method=joback]
-HvapTb      17855.0;      // J/mol [origin=predictive method=joback]
+Tc          377.80;      // K   [origin=measured]
+Pc          36.902;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2669;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          247.82;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      22357.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.2451811  945.19359  -24.8704);
+    Trange        (200.0  267.8);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1499291 -11462.433 22.23371);
+    Trange        (200.0  247.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.3253184  0.00222068  0);
+    Trange        (200.0  247.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.210699;
+        B     736.59711;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  247.8;
+    }
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-9.03 0.43 -0.0003833 1.306e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-22.170018 0.50554193 -0.00046741632 1.7178544e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -614200.0;      // J/mol ideal gas [measured]
+    s_298     310.474;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 22000.0; }
 }
 groups
 {
@@ -33,9 +66,3 @@ groups
     joback ( { group C; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group F; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3,3,3-tris(fluoranyl)prop-1-ene" "trifluoropropene" "1-propene, 3,3,3-trifluoro-" "trifluoromethylethene" "3,3,3-trifluoroprop-1-ene" "trifluoromethylethylene" "1,1,1-trifluoropropene" "3,3,3-trifluoro-1-propene" "3,3,3-trifluoropropylene" "propene, 3,3,3-trifluoro-" "1,1,1-trifluoroprop-2-yl" "1,1,1-trifluorprop-2-yl" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -576900.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     324.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-519370.0
-}

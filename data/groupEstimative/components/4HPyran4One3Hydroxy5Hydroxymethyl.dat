@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4H-pyran-4-one, 3-hydroxy-5-hydroxymethyl-  (C6H6O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4HPyran4One3Hydroxy5Hydroxymethyl;
+formula     C6H6O4;
+reviewStatus interim;
+InChIKey    NHBDGROGUJAWGI-UHFFFAOYSA-N;
+MW          142.110;      // g/mol [origin=calculated method=formula-sum]
+Tc          968.25;      // K   [origin=predictive method=Tb/0.65]
+Pc          53.134;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3471;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          629.36;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63861.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3325043  2223.0118  -115.584);
+    Trange        (200.0  649.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1004341  0.00161965  0);
+    Trange        (200.0  629.4);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (13.139342 0.48591067 -0.00031483354 7.4971859e-08);
+    Trange        (298.15  1000);
+}

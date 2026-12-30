@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Naphthalenesulfonyl chloride  (C10H7ClO2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2NaphthalenesulfonylChloride;
+formula     C10H7ClO2S;
+reviewStatus interim;
+InChIKey    OPECTNGATDYLSS-UHFFFAOYSA-N;
+MW          226.674;      // g/mol [origin=calculated method=formula-sum]
+Tc          959.76;      // K   [origin=predictive method=Tb/0.65]
+Pc          43.840;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2841;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          623.85;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59702.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1780939  2172.609  -103.134);
+    Trange        (360.0  643.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1830.259 -1.5782289 0.00050058049);
+    Trange        (360.0  623.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1660894  0.00170171  0);
+    Trange        (360.0  623.8);
+}
+surfaceTension   // network, screening only
+{
+    A     0.070252017;
+    B     0;
+    Tc    959.76;
+    n     1.21271;
+    Tmin  360.0;
+    Tmax  623.8;
+}

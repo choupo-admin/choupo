@@ -1,0 +1,49 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinoxaline, 2-hydroxy-3-methyl-  (C9H8N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinoxaline2Hydroxy3Methyl;
+formula     C9H8N2O;
+reviewStatus interim;
+InChIKey    BMIMNRPAEPIYDN-UHFFFAOYSA-N;
+MW          160.176;      // g/mol [origin=calculated method=formula-sum]
+Tc          935.76;      // K   [origin=predictive method=Tb/0.65]
+Pc          67.267;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4266;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          608.24;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65536.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          522.90;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5752224  2256.6141  -114.4);
+    Trange        (522.9  628.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2011379  0.00147955  0);
+    Trange        (522.9  608.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.782413;
+        B     3460.0137;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  522.9;
+        Tmax  608.2;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-33.973838 0.80693741 -0.00059467554 1.7179546e-07);
+    Trange        (298.15  1000);
+}

@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-bromo-4-fluorobenzene  (C6H4BrF, CAS 460-00-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-bromo-4-fluorobenzene  (C6H4BrF)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Bromo4Fluorobenzene;
 formula     C6H4BrF;
+reviewStatus interim;
 CAS         460-00-4;
 InChIKey    AITNMTXHTIIIBB-UHFFFAOYSA-N;
-MW          175.0;      // g/mol [origin=calculated method=formula-sum]
-Tc          658.09;      // K   [origin=predictive method=joback]
-Pc          47.301;      // bar [origin=predictive method=joback]
-omega       0.3720;      // -   [origin=predictive method=lee-kesler]
-Tb          433.97;      // K   [origin=predictive method=joback]
-HvapTb      37506.0;      // J/mol [origin=predictive method=joback]
+MW          175.000;      // g/mol [origin=calculated method=formula-sum]
+Tc          654.80;      // K   [origin=measured]
+Pc          40.673;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2746;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          426.93;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      39618.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.2239224  1567.1959  -55.4008);
+    Trange        (260.0  446.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2257.2129 -2.4195259 0.00098420009);
+    Trange        (260.0  426.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7342929  0.00118334  0);
+    Trange        (260.0  426.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.767946;
+        B     1183.6217;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  426.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8853182;
+        D     -0.00132099;
+        E     0;
+        Tmin  260.0;
+        Tmax  426.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.084455684;
+    B     0;
+    Tc    654.80;
+    n     1.45424;
+    Tmin  260.0;
+    Tmax  426.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-7.89 0.4854 -0.00035456 1.005e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-29.926143 0.59795024 -0.00053727527 1.9312555e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -92960.0;      // J/mol ideal gas [network, indicative only]
+    s_298     320.724;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 44000.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group dCH_ring; count 4; } { group dC_ring; count 2; } { group F; count 1; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-bromanyl-4-fluoranyl-benzene" "4-bromofluorobenzene" "p-fluorobromobenzene" "p-bromofluorobenzene" "4-fluorobromobenzene" "benzene, 1-bromo-4-fluoro-" "4-fluorophenyl bromide" "bromo fluorobenzene" "p-fluorophenyl bromide" "1-fluoro-4-bromobenzene" "4-fluoro-1-bromobenzene" "pbfb" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -111890.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     359.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-78070.0
-}

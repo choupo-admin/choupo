@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl-(1-thia-3-azaspiro[5.5]undec-2-en-2-yl)amine  (C10H18N2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methyl1Thia3Azaspiro55Undec2En2YlAmine;
+formula     C10H18N2S;
+reviewStatus interim;
+InChIKey    RKLUBABYJUJVIG-UHFFFAOYSA-N;
+MW          198.328;      // g/mol [origin=calculated method=formula-sum]
+Tc          940.63;      // K   [origin=predictive method=Tb/0.65]
+Pc          44.629;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2911;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          611.41;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58587.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          340.60;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2204224  2169.9462  -96.5612);
+    Trange        (340.6  631.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1342.4974 -0.97955314 0.00027446615);
+    Trange        (340.6  611.4);
+}

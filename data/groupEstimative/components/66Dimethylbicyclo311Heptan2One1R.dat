@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6,6-Dimethylbicyclo[3.1.1]-heptan-2-one, (1R)-  (C9H14O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        66Dimethylbicyclo311Heptan2One1R;
+formula     C9H14O;
+reviewStatus interim;
+InChIKey    XZFDKWMYCUEKSS-MLWJPKLSSA-N;
+MW          138.210;      // g/mol [origin=calculated method=formula-sum]
+Tc          742.96;      // K   [origin=predictive method=Tb/0.65]
+Pc          36.503;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2268;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          482.92;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      43111.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1015695  1737.3972  -58.7385);
+    Trange        (280.0  502.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1216.3861 -0.88951442 0.00026052544);
+    Trange        (280.0  482.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9761398  0.00164226  0);
+    Trange        (280.0  482.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.830444;
+        B     1776.8337;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  482.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.05172245;
+    B     0;
+    Tc    742.96;
+    n     0.974322;
+    Tmin  280.0;
+    Tmax  482.9;
+}

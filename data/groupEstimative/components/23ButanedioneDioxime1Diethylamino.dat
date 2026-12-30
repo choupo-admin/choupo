@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3-Butanedione dioxime, 1-diethylamino-  (C8H17N3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        23ButanedioneDioxime1Diethylamino;
+formula     C8H17N3O2;
+reviewStatus interim;
+InChIKey    ICQVUJDPDYNQLJ-UHFFFAOYSA-N;
+MW          187.243;      // g/mol [origin=calculated method=formula-sum]
+Tc          867.28;      // K   [origin=predictive method=Tb/0.65]
+Pc          102.688;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5694;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          563.73;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67066.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.0132644  2274.773  -109.463);
+    Trange        (200.0  583.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1400.5327 -1.3866111 0.00051701844);
+    Trange        (200.0  563.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4720172  0.00173104  0);
+    Trange        (200.0  563.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.957806;
+        B     4092.1655;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  563.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.06819434;
+    B     0;
+    Tc    867.28;
+    n     1.56499;
+    Tmin  200.0;
+    Tmax  563.7;
+}

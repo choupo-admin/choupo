@@ -1,31 +1,87 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-cyclohexylethyl acetate  (C10H18O2, CAS 21722-83-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: cyclohexylethyl acetate  (C10H18O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2CyclohexylethylAcetate;
 formula     C10H18O2;
+reviewStatus interim;
 CAS         21722-83-8;
 InChIKey    NOTFZGFABLVTIG-UHFFFAOYSA-N;
 MW          170.252;      // g/mol [origin=calculated method=formula-sum]
-Tc          708.71;      // K   [origin=predictive method=joback]
-Pc          25.820;      // bar [origin=predictive method=joback]
-omega       0.5118;      // -   [origin=predictive method=lee-kesler]
-Tb          506.17;      // K   [origin=predictive method=joback]
-HvapTb      45690.0;      // J/mol [origin=predictive method=joback]
+Tc          770.70;      // K   [origin=predictive method=Tb/0.65]
+Pc          43.617;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2835;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          500.96;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47673.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          221.45;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2001761  1773.0607  -78.2404);
+    Trange        (221.4  521.0);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1241.9082 -1.1095264 0.00038605281);
+    Trange        (221.4  501.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2635476  0.00144824  0);
+    Trange        (221.4  501.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -11.947543;
+        B     1789.1675;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  221.4;
+        Tmax  501.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.648871;
+        D     -0.0013083;
+        E     0;
+        Tmin  221.4;
+        Tmax  501.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.058508709;
+    B     0;
+    Tc    770.70;
+    n     1.30108;
+    Tmin  221.4;
+    Tmax  501.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-46.398 1.02112 -0.0005066 6.03e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-24.613229 0.98965027 -0.00061778044 1.5271972e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -522951.5;      // J/mol ideal gas [network, indicative only]
+    s_298     527.157;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 61608.0; }
 }
 groups
 {
@@ -33,9 +89,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group CH2_ring; count 5; } { group CH_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-cyclohexylethyl ethanoate" "cyclohexaneethanol, acetate" "cyclohexylethyl acetate" "cyclohexaneethyl acetate" "cyclohexane ethyl acetate" "cyclohexaneethanol acetate" "hexahydrophenethyl acetate" "hexahydrophenyl ethyl acetate" "cyclohexaneethanol, 1-acetate" "notfzgfablvtig-uhfffaoysa-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -512690.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     566.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-252600.0
-}

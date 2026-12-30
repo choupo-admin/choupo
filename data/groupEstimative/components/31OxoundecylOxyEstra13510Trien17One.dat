@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-[(1-oxoundecyl)oxy]-estra-1,3,5(10)-trien-17-one  (C29H42O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        31OxoundecylOxyEstra13510Trien17One;
+formula     C29H42O3;
+reviewStatus interim;
+InChIKey    QZPMKKHVQJRFOU-JMDODURXSA-N;
+MW          438.652;      // g/mol [origin=calculated method=formula-sum]
+Tm          345.00;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1316.912 -1.0238761 0.00030567288);
+    Trange        (345.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.6019913  0.00037799  0);
+    Trange        (345.0  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.071478232;
+    B     0;
+    Tc    1153.85;
+    n     2.61229;
+    Tmin  345.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-106.61632 2.7552775 -0.0018298537 4.8994451e-07);
+    Trange        (298.15  1000);
+}

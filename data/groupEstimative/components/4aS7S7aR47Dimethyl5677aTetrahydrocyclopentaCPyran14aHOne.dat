@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (4aS,7S,7aR)-4,7-dimethyl-5,6,7,7a-tetrahydrocyclopenta[c]pyran-1(4aH)-one  (C10H14O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4aS7S7aR47Dimethyl5677aTetrahydrocyclopentaCPyran14aHOne;
+formula     C10H14O2;
+reviewStatus interim;
+InChIKey    ZDKZHVNKFOXMND-NBEYISGCSA-N;
+MW          166.220;      // g/mol [origin=calculated method=formula-sum]
+Tc          833.16;      // K   [origin=predictive method=Tb/0.65]
+Pc          51.617;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3432;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          541.55;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53422.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4427421  2069.1418  -75.2176);
+    Trange        (330.0  561.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1332.9085 -0.94389445 0.00026278991);
+    Trange        (330.0  541.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1965925  0.00150262  0);
+    Trange        (330.0  541.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.677402;
+        B     2264.1277;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  541.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.053803187;
+    B     0;
+    Tc    833.16;
+    n     0.952099;
+    Tmin  330.0;
+    Tmax  541.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-28.374903 0.89987894 -0.00060818592 1.6619368e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -366994.0;      // J/mol ideal gas [network, indicative only]
+    s_298     453.114;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 68700.0; }
+}

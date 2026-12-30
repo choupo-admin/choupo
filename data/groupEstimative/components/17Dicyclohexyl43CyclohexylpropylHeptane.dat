@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,7-dicyclohexyl-4-(3-cyclohexylpropyl)heptane  (C28H52)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        17Dicyclohexyl43CyclohexylpropylHeptane;
+formula     C28H52;
+reviewStatus interim;
+InChIKey    IJBGDXMHVWEWQQ-UHFFFAOYSA-N;
+MW          388.724;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1114.7331 -0.8180939 0.00024079761);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.3710247  0.00090418  0);
+    Trange        (200.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.889576;
+        B     3938.2974;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.07202417;
+    B     0;
+    Tc    1153.85;
+    n     2.71926;
+    Tmin  200.0;
+    Tmax  550.0;
+}

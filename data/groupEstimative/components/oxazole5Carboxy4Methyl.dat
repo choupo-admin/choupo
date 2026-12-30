@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: oxazole, 5-carboxy-4-methyl-  (C5H5NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        oxazole5Carboxy4Methyl;
+formula     C5H5NO3;
+reviewStatus interim;
+InChIKey    ZIXUNDOOBLSXPE-UHFFFAOYSA-N;
+MW          127.099;      // g/mol [origin=calculated method=formula-sum]
+Tc          896.57;      // K   [origin=predictive method=Tb/0.65]
+Pc          58.198;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3788;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          582.77;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60337.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4493638  2127.8256  -103.924);
+    Trange        (200.0  602.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7945986  0.00183437  0);
+    Trange        (200.0  582.8);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (11.997106 0.50952638 -0.00032614999 7.3204945e-08);
+    Trange        (298.15  1000);
+}

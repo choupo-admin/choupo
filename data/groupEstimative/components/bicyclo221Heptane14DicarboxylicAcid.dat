@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Bicyclo[2.2.1]heptane-1,4-dicarboxylic acid  (C9H12O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        bicyclo221Heptane14DicarboxylicAcid;
+formula     C9H12O4;
+reviewStatus interim;
+InChIKey    XTHLMMQPSUSPPS-UHFFFAOYSA-N;
+MW          184.191;      // g/mol [origin=calculated method=formula-sum]
+Tc          992.97;      // K   [origin=predictive method=Tb/0.65]
+Pc          112.727;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5909;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          645.43;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      80663.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.903037  2371.3189  -161.223);
+    Trange        (200.0  665.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1680.9678 -1.4539416 0.00047676578);
+    Trange        (200.0  645.4);
+}

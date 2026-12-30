@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4,5-Triazanaphthalene  (C7H5N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        145Triazanaphthalene;
+formula     C7H5N3;
+reviewStatus interim;
+InChIKey    YEYHFKBVNARCNE-UHFFFAOYSA-N;
+MW          131.138;      // g/mol [origin=calculated method=formula-sum]
+Tc          819.02;      // K   [origin=predictive method=Tb/0.65]
+Pc          48.162;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3213;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          532.37;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51267.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4090074  2052.0351  -66.3428);
+    Trange        (200.0  552.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1642.588 -1.7152867 0.00067308332);
+    Trange        (200.0  532.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9357381  0.00138864  0);
+    Trange        (200.0  532.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.705834;
+        B     2202.4233;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  532.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.079341816;
+    B     0;
+    Tc    819.02;
+    n     1.24018;
+    Tmin  200.0;
+    Tmax  532.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-32.251799 0.6348571 -0.00048404936 1.4152659e-07);
+    Trange        (298.15  1000);
+}

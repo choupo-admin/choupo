@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,5-di-n-heptyloxy-1,4-benzoquinone  (C20H32O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        25DiNHeptyloxy14Benzoquinone;
+formula     C20H32O4;
+reviewStatus interim;
+InChIKey    CVEBMXPLKRGZLS-UHFFFAOYSA-N;
+MW          336.472;      // g/mol [origin=calculated method=formula-sum]
+Tc          1145.14;      // K   [origin=predictive method=Tb/0.65]
+Pc          33.119;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1860;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          744.34;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66583.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          406.20;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8097049  2305.1664  -138.352);
+    Trange        (406.2  764.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1252.4621 -0.95719197 0.00026681829);
+    Trange        (406.2  744.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.1159139  0.00116189  0);
+    Trange        (406.2  744.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.098166;
+        B     3512.6675;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  406.2;
+        Tmax  744.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.7203082;
+        D     -0.00053599;
+        E     0;
+        Tmin  406.2;
+        Tmax  744.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.05000558;
+    B     0;
+    Tc    1145.14;
+    n     1.80408;
+    Tmin  406.2;
+    Tmax  744.3;
+}

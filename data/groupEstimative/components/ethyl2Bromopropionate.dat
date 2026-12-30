@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: ethyl 2-bromopropionate  (C5H9BrO2, CAS 535-11-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Ethyl 2-bromopropanoate  (C5H9BrO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        ethyl2Bromopropionate;
 formula     C5H9BrO2;
+reviewStatus interim;
 CAS         535-11-5;
 InChIKey    ARFLASKVLJTEJD-UHFFFAOYSA-N;
 MW          181.029;      // g/mol [origin=calculated method=formula-sum]
-Tc          635.68;      // K   [origin=predictive method=joback]
-Pc          38.293;      // bar [origin=predictive method=joback]
-omega       0.4927;      // -   [origin=predictive method=lee-kesler]
-Tb          437.94;      // K   [origin=predictive method=joback]
-HvapTb      40178.0;      // J/mol [origin=predictive method=joback]
+Tc          674.39;      // K   [origin=predictive method=Tb/0.65]
+Pc          49.054;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3276;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          438.36;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      42406.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.431216  1698.9925  -54.4455);
+    Trange        (200.0  458.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1745.1542 -1.4614461 0.00049365496);
+    Trange        (200.0  438.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1344474  0.00103248  0);
+    Trange        (200.0  438.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.511698;
+        B     1498.8784;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  438.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.743558;
+        D     -0.0013799;
+        E     0;
+        Tmin  200.0;
+        Tmax  438.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.063994188;
+    B     0;
+    Tc    674.39;
+    n     1.19499;
+    Tmin  200.0;
+    Tmax  438.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (30.261 0.46814 -0.0002282 2.48e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (9.2438138 0.5528406 -0.00034453739 8.3153656e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -448050.0;      // J/mol ideal gas [network, indicative only]
+    s_298     452.426;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 50045.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group Br; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl 2-bromanylpropanoate" "ethyl 2-bromopropanoate" "ethyl alpha-bromopropionate" "ethyl-2-bromopropionate" "propanoic acid, 2-bromo-, ethyl ester" "2-bromopropanoic acid ethyl ester" "alpha-bromopropionic acid ethyl ester" "ethyl a-bromopropionate" "2-bromopropionic acid ethyl ester" "ethyl alpha-bromopropanoate" "dl-ethyl 2-bromopropionate" "ethyl (1)-2-bromopropionate" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -442760.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     443.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-307270.0
-}

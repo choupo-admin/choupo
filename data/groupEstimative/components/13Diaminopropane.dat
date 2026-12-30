@@ -1,31 +1,87 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,3-diaminopropane  (C3H10N2, CAS 109-76-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,3-propanediamine  (C3H10N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        13Diaminopropane;
 formula     C3H10N2;
+reviewStatus interim;
 CAS         109-76-2;
 InChIKey    XFNJVJPLKCPIBV-UHFFFAOYSA-N;
 MW          74.127;      // g/mol [origin=calculated method=formula-sum]
-Tc          612.73;      // K   [origin=predictive method=joback]
-Pc          51.609;      // bar [origin=predictive method=joback]
-omega       0.5049;      // -   [origin=predictive method=lee-kesler]
-Tb          413.30;      // K   [origin=predictive method=joback]
-HvapTb      43554.0;      // J/mol [origin=predictive method=joback]
+Tc          632.00;      // K   [origin=measured]
+Pc          62.384;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4323;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          413.23;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      43334.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          262.19;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.6782105  1647.0213  -60.7397);
+    Trange        (262.2  433.2);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1279.9848 -1.5496269 0.00069602718);
+    Trange        (262.2  413.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  5.1258042  0.000737866  -3.299e-07);
+    Trange        (262.2  413.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.435476;
+        B     1820.6044;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  262.2;
+        Tmax  413.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.2628722;
+        D     -0.00071009;
+        E     0;
+        Tmin  262.2;
+        Tmax  413.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.062789577;
+    B     0;
+    Tc    632.00;
+    n     0.779884;
+    Tmin  262.2;
+    Tmax  413.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (13.143 0.4126 -0.0002262 4.65e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-6.547499 0.49014888 -0.00025718436 4.2696477e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -35685.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     359.345;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 50180.0; }
 }
 groups
 {
@@ -33,9 +89,3 @@ groups
     joback ( { group CH2; count 3; } { group NH2; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "propane-1,3-diamine" "1,3-propanediamine" "trimethylenediamine" "1,3-propylenediamine" "propandiamine" "alpha,omega-propanediamine" "1,3-propane-diamine" "3-aminopropylamine" "a,w-propanediamine" "13d" "a," "o-propanediamine" "1,3-trimethylenediamine" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -37670.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     376.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=107280.0
-}

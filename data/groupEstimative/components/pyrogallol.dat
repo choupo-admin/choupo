@@ -1,25 +1,39 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: pyrogallol  (C6H6O3, CAS 87-66-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,2,3-benzenetriol  (C6H6O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        pyrogallol;
 formula     C6H6O3;
+reviewStatus interim;
 CAS         87-66-1;
 InChIKey    WQGWDDDVZFFDIG-UHFFFAOYSA-N;
 MW          126.111;      // g/mol [origin=calculated method=formula-sum]
-Tc          858.81;      // K   [origin=predictive method=joback]
-Pc          99.800;      // bar [origin=predictive method=joback]
-omega       0.9847;      // -   [origin=predictive method=lee-kesler]
-Tb          600.44;      // K   [origin=predictive method=joback]
-HvapTb      69606.0;      // J/mol [origin=predictive method=joback]
+Tc          888.56;      // K   [origin=predictive method=Tb/0.65]
+Pc          99.013;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5549;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          577.56;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68597.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          406.20;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9278369  2255.5092  -119.325);
+    Trange        (406.2  597.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1704.1498 -1.5353973 0.00050405962);
+    Trange        (406.2  577.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9707696  0.00167358  0);
+    Trange        (406.2  577.6);
 }
 idealGasHeatCapacity
 {
@@ -27,15 +41,15 @@ idealGasHeatCapacity
     coefficients  (-77.53 1.0182 -0.00116992 5.099e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group ACH; count 3; } { group ACOH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "benzene-1,2,3-triol" "1,2,3-trihydroxybenzene" "pyrogallic acid" "1,2,3-benzenetriol" "fouramine brown ap" "fourrine pg" "fourrine 85" "c.i. oxidation base 32" "piral" "fouramine base ap" "ci oxidation base 32" "benzene, 1,2,3-trihydroxy-" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -451100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     368.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-342180.0
 }
+groups
+{
+    unifac ( { group ACH; count 3; } { group ACOH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "benzene-1,2,3-triol" "1,2,3-trihydroxybenzene" "pyrogallic acid" "1,2,3-benzenetriol" "fouramine brown ap" "fourrine pg" "fourrine 85" "c.i. oxidation base 32" "piral" "fouramine base ap" "ci oxidation base 32" "benzene, 1,2,3-trihydroxy-" );

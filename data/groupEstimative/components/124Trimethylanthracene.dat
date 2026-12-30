@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4-Trimethylanthracene  (C17H16)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        124Trimethylanthracene;
+formula     C17H16;
+reviewStatus interim;
+InChIKey    KOSVJVKOCMOLKU-UHFFFAOYSA-N;
+MW          220.315;      // g/mol [origin=calculated method=formula-sum]
+Tc          1062.13;      // K   [origin=predictive method=Tb/0.65]
+Pc          26.628;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1163;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          690.38;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56818.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.6768291  2164.4081  -100.805);
+    Trange        (520.0  710.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5553191  0.0010642  0);
+    Trange        (520.0  690.4);
+}
+surfaceTension   // network, screening only
+{
+    A     0.043873233;
+    B     0;
+    Tc    1062.13;
+    n     0.795822;
+    Tmin  520.0;
+    Tmax  690.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-102.46548 1.5791849 -0.0012274732 3.9310964e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   126475.5;      // J/mol ideal gas [network, indicative only]
+    s_298     498.111;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 96538.0; }
+}

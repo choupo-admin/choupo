@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N'-Ethylene distearylamide  (C38H76N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nNEthyleneDistearylamide;
+formula     C38H76N2O2;
+reviewStatus interim;
+InChIKey    CTTQYAPJABFVMD-UHFFFAOYSA-N;
+MW          593.038;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  7.0526864  0.00058519  0);
+    Trange        (430.0  550.0);
+}

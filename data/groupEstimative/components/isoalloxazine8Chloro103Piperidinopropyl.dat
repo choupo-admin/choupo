@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: isoalloxazine, 8-chloro-10-(3-piperidinopropyl)-  (C18H20ClN5O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        isoalloxazine8Chloro103Piperidinopropyl;
+formula     C18H20ClN5O2;
+reviewStatus interim;
+InChIKey    ZPPIAJCTYOLZIQ-UHFFFAOYSA-N;
+MW          373.841;      // g/mol [origin=calculated method=formula-sum]

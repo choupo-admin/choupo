@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethanone, 1-(2-pyridinyl)-, 2-(2-quinolinyl)hydrazone  (C16H14N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethanone12Pyridinyl22QuinolinylHydrazone;
+formula     C16H14N4;
+reviewStatus interim;
+InChIKey    ZHXBMYNQHKXYCJ-XDHOZWIPSA-N;
+MW          262.316;      // g/mol [origin=calculated method=formula-sum]
+Tm          416.60;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1517.3635 -1.3759479 0.00045588447);
+    Trange        (416.6  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7808074  0.00110886  0);
+    Trange        (416.6  550.0);
+}

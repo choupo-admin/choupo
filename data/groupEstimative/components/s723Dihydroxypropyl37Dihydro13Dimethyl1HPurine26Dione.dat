@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (S)-7-(2,3-dihydroxypropyl)-3,7-dihydro-1,3-dimethyl-1H -purine-2,6-dione  (C10H14N4O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        s723Dihydroxypropyl37Dihydro13Dimethyl1HPurine26Dione;
+formula     C10H14N4O4;
+reviewStatus interim;
+InChIKey    KSCFJBIXMNOVSH-LURJTMIESA-N;
+MW          254.246;      // g/mol [origin=calculated method=formula-sum]
+Tm          438.90;      // K   [origin=measured]

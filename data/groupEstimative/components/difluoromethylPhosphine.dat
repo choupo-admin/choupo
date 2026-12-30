@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: difluoromethyl phosphine  (CH3F2P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        difluoromethylPhosphine;
+formula     CH3F2P;
+reviewStatus interim;
+InChIKey    HGVLQMWHKAMCMG-UHFFFAOYSA-N;
+MW          84.005;      // g/mol [origin=calculated method=formula-sum]
+Tc          382.76;      // K   [origin=predictive method=Tb/0.65]
+Pc          40.206;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2639;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          248.79;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      22465.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.319743  981.72459  -21.2288);
+    Trange        (200.0  268.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2078.2452 -4.4173965 0.0033635845);
+    Trange        (200.0  248.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.4398364  0.00179873  0);
+    Trange        (200.0  248.8);
+}

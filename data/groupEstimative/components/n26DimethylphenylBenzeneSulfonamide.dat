@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -(2,6-dimethylphenyl)benzene sulfonamide  (C14H15NO2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n26DimethylphenylBenzeneSulfonamide;
+formula     C14H15NO2S;
+reviewStatus interim;
+InChIKey    NRCQXFJDFRLCCW-UHFFFAOYSA-N;
+MW          261.339;      // g/mol [origin=calculated method=formula-sum]
+Tc          981.77;      // K   [origin=predictive method=Tb/0.65]
+Pc          43.772;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2825;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          638.15;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61278.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          425.50;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1520041  2187.279  -110.624);
+    Trange        (425.5  658.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1603.8278 -1.3912321 0.00043555678);
+    Trange        (425.5  638.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5835231  0.0013636  0);
+    Trange        (425.5  638.2);
+}
+surfaceTension   // network, screening only
+{
+    A     0.057546026;
+    B     0;
+    Tc    981.77;
+    n     1.18508;
+    Tmin  425.5;
+    Tmax  638.2;
+}

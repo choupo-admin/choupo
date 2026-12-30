@@ -1,31 +1,75 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: heneicosane, 11-decyl-  (C31H64, CAS 55320-06-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 11-decylheneicosane  (C31H64)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        heneicosane11Decyl;
 formula     C31H64;
+reviewStatus interim;
 CAS         55320-06-4;
 InChIKey    BCWYKEQUGMQGAP-UHFFFAOYSA-N;
 MW          436.853;      // g/mol [origin=calculated method=formula-sum]
-Tc          1122.47;      // K   [origin=predictive method=joback]
-Pc          5.707;      // bar [origin=predictive method=joback]
-omega       0.3822;      // -   [origin=predictive method=lee-kesler]
-Tb          908.44;      // K   [origin=predictive method=joback]
-HvapTb      84212.0;      // J/mol [origin=predictive method=joback]
-
-vaporPressure
+Tm          282.32;      // K   [origin=measured]
+liquidDensity
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         polynomial;   // network, screening only
+    coefficients  (1075.2206 -0.98148426 0.00033755391);
+    Trange        (282.3  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.5101567  0.00118169  0);
+    Trange        (282.3  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.95948;
+        B     2684.5908;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  282.3;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.476004;
+        D     -0.0012276;
+        E     0;
+        Tmin  282.3;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.072909438;
+    B     0;
+    Tc    1153.85;
+    n     3.03463;
+    Tmin  282.3;
+    Tmax  550.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-26.973 2.95476 -0.0016658 3.572e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-132.85901 3.422539 -0.0020934001 5.1157297e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -686232.0;      // J/mol ideal gas [network, indicative only]
+    s_298     1354.678;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 148913.0; }
 }
 groups
 {
@@ -33,9 +77,3 @@ groups
     joback ( { group CH3; count 3; } { group CH2; count 27; } { group CH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "11-decylhenicosane" "11-decylheneicosane" "11-n-decylheneicosane" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -688450.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1354.0;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=207700.0
-}

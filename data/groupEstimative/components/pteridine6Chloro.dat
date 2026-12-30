@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 6-chloro-  (C6H3ClN4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine6Chloro;
+formula     C6H3ClN4;
+reviewStatus interim;
+InChIKey    YAVYBQFUSWPIQK-UHFFFAOYSA-N;
+MW          166.568;      // g/mol [origin=calculated method=formula-sum]
+Tc          840.91;      // K   [origin=predictive method=Tb/0.65]
+Pc          33.092;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1934;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          546.59;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47428.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9938653  1918.1506  -65.6283);
+    Trange        (200.0  566.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1833.4241 -1.956524 0.00077742857);
+    Trange        (200.0  546.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1297498  0.00133638  0);
+    Trange        (200.0  546.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.838065;
+        B     2862.4231;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  546.6;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-11.177606 0.56469814 -0.00042601483 1.1567391e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzoic acid, 4-diethoxyphosphinyl-  (C11H15O5P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzoicAcid4Diethoxyphosphinyl;
+formula     C11H15O5P;
+reviewStatus interim;
+InChIKey    RJRFVLZYAYSKHD-UHFFFAOYSA-N;
+MW          258.210;      // g/mol [origin=calculated method=formula-sum]
+Tc          1031.54;      // K   [origin=predictive method=Tb/0.65]
+Pc          78.951;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4757;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          670.50;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      76268.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.6338039  2417.1353  -148.223);
+    Trange        (200.0  690.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1664.3669 -1.6804144 0.00061698128);
+    Trange        (200.0  670.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6576513  0.00145693  0);
+    Trange        (200.0  670.5);
+}
+surfaceTension   // network, screening only
+{
+    A     0.07315578;
+    B     0;
+    Tc    1031.54;
+    n     1.80403;
+    Tmin  200.0;
+    Tmax  670.5;
+}

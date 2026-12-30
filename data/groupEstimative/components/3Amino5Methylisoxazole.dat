@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-amino-5-methylisoxazole  (C4H6N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Amino5Methylisoxazole;
+formula     C4H6N2O;
+reviewStatus interim;
+InChIKey    FKPXGNGUVSHWQQ-UHFFFAOYSA-N;
+MW          98.105;      // g/mol [origin=calculated method=formula-sum]
+Tc          888.22;      // K   [origin=predictive method=Tb/0.65]
+Pc          89.739;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5250;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          577.34;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66408.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8972513  2299.2434  -107.297);
+    Trange        (340.0  597.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1700.3735 -1.8923425 0.00074131151);
+    Trange        (340.0  577.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7334001  0.0018429  0);
+    Trange        (340.0  577.3);
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.070933988;
+    B     0;
+    Tc    888.22;
+    n     0.969119;
+    Tmin  340.0;
+    Tmax  577.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-3.9050309 0.41423531 -0.00025911756 5.7525114e-08);
+    Trange        (298.15  1000);
+}

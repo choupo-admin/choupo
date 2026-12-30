@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cis-1,2,3,5-trans-4,6-cyclohexanehexol  (C6H12O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cis1235Trans46Cyclohexanehexol;
+formula     C6H12O6;
+reviewStatus interim;
+InChIKey    CDAISMWEOUEBRE-GPIVLXJGSA-N;
+MW          180.156;      // g/mol [origin=calculated method=formula-sum]
+Tm          497.73;      // K   [origin=measured]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  6.1808717  9.246e-05  0);
+    Trange        (497.7  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (53.461939 0.66746823 -0.00028300523 9.5349655e-09);
+    Trange        (298.15  1000);
+}

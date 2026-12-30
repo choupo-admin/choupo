@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 1,2-dihydro-1-isopropyl-2-oxo-  (C7H10N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine12Dihydro1Isopropyl2Oxo;
+formula     C7H10N2O;
+reviewStatus interim;
+InChIKey    LIRSRODJYLUFOX-UHFFFAOYSA-N;
+MW          138.170;      // g/mol [origin=calculated method=formula-sum]
+Tc          818.89;      // K   [origin=predictive method=Tb/0.65]
+Pc          67.116;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4332;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          532.28;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55966.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7458137  2177.6094  -72.8797);
+    Trange        (200.0  552.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1436.3792 -1.2785892 0.00044215876);
+    Trange        (200.0  532.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0139955  0.00153835  0);
+    Trange        (200.0  532.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.835835;
+        B     2257.6655;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  532.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.067896611;
+    B     0;
+    Tc    818.89;
+    n     1.19934;
+    Tmin  200.0;
+    Tmax  532.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-18.120838 0.68603857 -0.00044680886 1.1058162e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -36369.0;      // J/mol ideal gas [network, indicative only]
+    s_298     424.529;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 63349.0; }
+}

@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-Ethoxy-1,2-dihydro-2,2,4-trimethylquinoline  (C14H19NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        6Ethoxy12Dihydro224Trimethylquinoline;
+formula     C14H19NO;
+reviewStatus interim;
+InChIKey    DECIPOUIJURFOJ-UHFFFAOYSA-N;
+MW          217.312;      // g/mol [origin=calculated method=formula-sum]
+Tc          920.70;      // K   [origin=predictive method=Tb/0.65]
+Pc          53.991;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3556;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          598.45;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60318.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4223138  2217.3384  -96.406);
+    Trange        (200.0  618.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1291.1894 -0.95109978 0.0002775281);
+    Trange        (200.0  598.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5917974  0.00125057  0);
+    Trange        (200.0  598.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.252626;
+        B     3077.0212;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  598.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.054475913;
+    B     0;
+    Tc    920.70;
+    n     1.09104;
+    Tmin  200.0;
+    Tmax  598.5;
+}

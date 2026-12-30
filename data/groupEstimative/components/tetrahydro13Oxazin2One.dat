@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetrahydro-1,3-oxazin-2-one  (C4H7NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tetrahydro13Oxazin2One;
+formula     C4H7NO2;
+reviewStatus interim;
+InChIKey    OYELEBBISJGNHJ-UHFFFAOYSA-N;
+MW          101.105;      // g/mol [origin=calculated method=formula-sum]
+Tc          942.07;      // K   [origin=predictive method=Tb/0.65]
+Pc          54.844;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3589;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          612.35;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62412.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          355.30;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3904948  2211.4074  -108.01);
+    Trange        (355.3  632.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1628.7701 -1.4811008 0.0004912744);
+    Trange        (355.3  612.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.2971207  0.003388474  -1.6621e-06);
+    Trange        (355.3  612.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.373373;
+        B     2623.092;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  355.3;
+        Tmax  612.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.072319107;
+    B     0;
+    Tc    942.07;
+    n     1.00658;
+    Tmin  355.3;
+    Tmax  612.3;
+}

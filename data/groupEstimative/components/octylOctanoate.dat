@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: octyl octanoate  (C16H32O2, CAS 2306-88-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Octyl octanoate  (C16H32O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        octylOctanoate;
 formula     C16H32O2;
+reviewStatus interim;
 CAS         2306-88-9;
 InChIKey    DJNTZVRUYMHBTD-UHFFFAOYSA-N;
-MW          256.43;      // g/mol [origin=calculated method=formula-sum]
-Tc          788.70;      // K   [origin=predictive method=joback]
-Pc          13.233;      // bar [origin=predictive method=joback]
-omega       0.8619;      // -   [origin=predictive method=lee-kesler]
-Tb          623.90;      // K   [origin=predictive method=joback]
-HvapTb      58617.0;      // J/mol [origin=predictive method=joback]
+MW          256.430;      // g/mol [origin=calculated method=formula-sum]
+Tc          897.65;      // K   [origin=predictive method=Tb/0.65]
+Pc          51.489;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3338;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          583.47;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59261.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2411531  1972.9648  -117.65);
+    Trange        (260.0  603.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1120.0973 -0.9799579 0.00032487833);
+    Trange        (260.0  583.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8900072  0.00121411  0);
+    Trange        (260.0  583.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.042616;
+        B     1949.3501;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  583.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5247258;
+        D     -0.00132796;
+        E     0;
+        Tmin  260.0;
+        Tmax  583.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.052233246;
+    B     0;
+    Tc    897.65;
+    n     1.60126;
+    Tmin  260.0;
+    Tmax  583.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (13.753 1.46904 -0.000752 1.221e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-48.823711 1.7330526 -0.0010459732 2.4725807e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -684264.0;      // J/mol ideal gas [network, indicative only]
+    s_298     835.489;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 85808.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 13; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "octyl caprylate" "octanoic acid, octyl ester" "n-octyl caprylate" "octyl octylate" "octanoic acid, octylester" "octanoic acid octyl ester" "we(8:0/8:0)" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -690850.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     830.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-226530.0
-}

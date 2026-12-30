@@ -1,25 +1,74 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: cyclodecanone  (C10H18O, CAS 1502-06-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: cyclodecanone  (C10H18O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        cyclodecanone;
 formula     C10H18O;
+reviewStatus interim;
 CAS         1502-06-3;
 InChIKey    SXOZDDAFVJANJP-UHFFFAOYSA-N;
 MW          154.253;      // g/mol [origin=calculated method=formula-sum]
-Tc          785.58;      // K   [origin=predictive method=joback]
-Pc          30.693;      // bar [origin=predictive method=joback]
-omega       0.3711;      // -   [origin=predictive method=lee-kesler]
-Tb          537.52;      // K   [origin=predictive method=joback]
-HvapTb      43527.0;      // J/mol [origin=predictive method=joback]
+Tc          788.28;      // K   [origin=predictive method=Tb/0.65]
+Pc          42.272;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2757;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          512.38;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47855.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          295.52;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2344436  1878.1135  -68.247);
+    Trange        (295.5  532.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1129.4283 -0.66767698 0.00016232098);
+    Trange        (295.5  512.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1115022  0.00183713  0);
+    Trange        (295.5  512.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.738118;
+        B     2081.4841;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  295.5;
+        Tmax  512.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6875144;
+        D     -0.00104898;
+        E     0;
+        Tmin  295.5;
+        Tmax  512.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.048918691;
+    B     0;
+    Tc    788.28;
+    n     0.729923;
+    Tmin  295.5;
+    Tmax  512.4;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +76,15 @@ idealGasHeatCapacity
     coefficients  (-61.8 0.8957 -0.000227 -8.7e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2; count 8; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH2_ring; count 9; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "cyclodecanon" "cyclodecan-1-one" "sxozddafvjanjp-uhfffaoysa-" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -337410.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     558.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-105510.0
 }
+groups
+{
+    unifac ( { group CH2; count 8; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2_ring; count 9; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "cyclodecanon" "cyclodecan-1-one" "sxozddafvjanjp-uhfffaoysa-" );

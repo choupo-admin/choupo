@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Di-(2-naphthyl) hydrogen phosphate  (C20H15O4P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        di2NaphthylHydrogenPhosphate;
+formula     C20H15O4P;
+reviewStatus interim;
+InChIKey    RGSIBPFKTCKFMR-UHFFFAOYSA-N;
+MW          350.310;      // g/mol [origin=calculated method=formula-sum]

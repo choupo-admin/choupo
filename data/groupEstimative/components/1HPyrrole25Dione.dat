@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1H-Pyrrole-2,5-dione  (C4H3NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1HPyrrole25Dione;
+formula     C4H3NO2;
+reviewStatus interim;
+InChIKey    PEEHTFAAVSWFBL-UHFFFAOYSA-N;
+MW          97.073;      // g/mol [origin=calculated method=formula-sum]
+Tc          902.90;      // K   [origin=predictive method=Tb/0.65]
+Pc          59.816;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3882;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          586.88;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61154.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.48177  2160.3241  -104.243);
+    Trange        (370.0  606.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1784.5019 -1.6489635 0.00055533753);
+    Trange        (370.0  586.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.5660516  0.00186897  0);
+    Trange        (370.0  586.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.542565;
+        B     1831.8094;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  586.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.071891981;
+    B     0;
+    Tc    902.90;
+    n     0.641571;
+    Tmin  370.0;
+    Tmax  586.9;
+}

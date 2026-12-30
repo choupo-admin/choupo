@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (S)-2-(2-oxopyrrolidin-1-yl)butanamide  (C8H14N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        s22Oxopyrrolidin1YlButanamide;
+formula     C8H14N2O2;
+reviewStatus interim;
+InChIKey    HPHUVLMMVZITSG-LURJTMIESA-N;
+MW          170.212;      // g/mol [origin=calculated method=formula-sum]
+Tc          1008.39;      // K   [origin=predictive method=Tb/0.65]
+Pc          61.883;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3970;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          655.45;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69512.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          389.85;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.4560359  2343.4293  -128.878);
+    Trange        (389.9  675.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1548.9727 -1.4380284 0.00047584142);
+    Trange        (389.9  655.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2887172  0.00158166  0);
+    Trange        (389.9  655.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.049504;
+        B     3868.1658;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  389.9;
+        Tmax  655.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.066975224;
+    B     0;
+    Tc    1008.39;
+    n     1.38844;
+    Tmin  389.9;
+    Tmax  655.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-7.3704831 0.74398288 -0.00043750152 9.0893257e-08);
+    Trange        (298.15  1000);
+}

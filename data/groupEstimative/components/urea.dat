@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: urea  (CH4N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        urea;
+formula     CH4N2O;
+reviewStatus interim;
+InChIKey    XSQUKJJJFZCRTK-UHFFFAOYSA-N;
+MW          60.056;      // g/mol [origin=calculated method=formula-sum]
+Tc          851.53;      // K   [origin=predictive method=Tb/0.65]
+Pc          97.675;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5565;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          553.49;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64345.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          406.20;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.051722  2320.8952  -93.5466);
+    Trange        (406.2  573.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.2390238  0.00192807  0);
+    Trange        (406.2  553.5);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (13.64778 0.20104656 -7.9754551e-05 -3.7789663e-09);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    dHf_298   -235510.0;      // J/mol ideal gas [measured]
+    s_298     266.980;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 66357.0; }
+}

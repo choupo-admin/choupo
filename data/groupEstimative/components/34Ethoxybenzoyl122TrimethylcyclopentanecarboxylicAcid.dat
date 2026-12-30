@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-(4-ethoxybenzoyl)-1,2,2-trimethylcyclopentanecarboxylic acid  (C18H24O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        34Ethoxybenzoyl122TrimethylcyclopentanecarboxylicAcid;
+formula     C18H24O4;
+reviewStatus interim;
+InChIKey    OKBKFSVXFIEVNE-UHFFFAOYSA-N;
+MW          304.386;      // g/mol [origin=calculated method=formula-sum]
+Tc          1083.72;      // K   [origin=predictive method=Tb/0.65]
+Pc          58.084;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3729;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          704.42;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      74183.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          394.60;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3327132  2397.5838  -150.319);
+    Trange        (394.6  724.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1418.7815 -1.0727963 0.00029974507);
+    Trange        (394.6  704.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.0840666  0.00067074  0);
+    Trange        (394.6  704.4);
+}
+surfaceTension   // network, screening only
+{
+    A     0.049667654;
+    B     0;
+    Tc    1083.72;
+    n     1.35682;
+    Tmin  394.6;
+    Tmax  704.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-46.659283 1.7165096 -0.0011350833 2.9759706e-07);
+    Trange        (298.15  1000);
+}

@@ -1,31 +1,87 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: decyl laurate  (C22H44O2, CAS 36528-28-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Decyldodecanoate  (C22H44O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        decylLaurate;
 formula     C22H44O2;
+reviewStatus interim;
 CAS         36528-28-6;
 InChIKey    RAPXDXJBAYUBHI-UHFFFAOYSA-N;
 MW          340.592;      // g/mol [origin=calculated method=formula-sum]
-Tc          934.44;      // K   [origin=predictive method=joback]
-Pc          9.045;      // bar [origin=predictive method=joback]
-omega       0.8473;      // -   [origin=predictive method=lee-kesler]
-Tb          761.18;      // K   [origin=predictive method=joback]
-HvapTb      71973.0;      // J/mol [origin=predictive method=joback]
+Tc          1024.83;      // K   [origin=predictive method=Tb/0.65]
+Pc          47.021;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3001;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          666.14;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66767.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          293.20;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0822938  2114.4976  -147.446);
+    Trange        (293.2  686.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1113.0799 -0.94959667 0.00030009122);
+    Trange        (293.2  666.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.1986304  0.00120598  0);
+    Trange        (293.2  666.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.284499;
+        B     2267.5708;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  293.2;
+        Tmax  666.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5483752;
+        D     -0.00110379;
+        E     0;
+        Tmin  293.2;
+        Tmax  666.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.053338595;
+    B     0;
+    Tc    1024.83;
+    n     1.83837;
+    Tmin  293.2;
+    Tmax  666.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (8.299 2.03904 -0.0010784 1.935e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-73.895365 2.3859242 -0.0014419021 3.4209225e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -809277.5;      // J/mol ideal gas [network, indicative only]
+    s_298     1067.885;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 112222.0; }
 }
 groups
 {
@@ -33,9 +89,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 19; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "decyl dodecanoate" "dodecanoic acid, decyl ester" "n-decanyl laurate" "dodecanoic acid, decylester" "dodecanoic acid decyl ester" "lauricacid, decyl ester (6ci,7ci); decyl dodecanoate; decyl laurate" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -814690.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1064.24;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-176010.0
-}

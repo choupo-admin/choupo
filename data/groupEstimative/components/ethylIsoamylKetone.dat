@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: ethyl isoamyl ketone  (C8H16O, CAS 624-42-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 6-methyl-3-heptanone  (C8H16O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        ethylIsoamylKetone;
 formula     C8H16O;
+reviewStatus interim;
 CAS         624-42-0;
 InChIKey    CCCIYAQYQZQDIZ-UHFFFAOYSA-N;
 MW          128.215;      // g/mol [origin=calculated method=formula-sum]
-Tc          615.48;      // K   [origin=predictive method=joback]
-Pc          27.269;      // bar [origin=predictive method=joback]
-omega       0.4928;      // -   [origin=predictive method=lee-kesler]
-Tb          436.07;      // K   [origin=predictive method=joback]
-HvapTb      39760.0;      // J/mol [origin=predictive method=joback]
+Tc          671.97;      // K   [origin=predictive method=Tb/0.65]
+Pc          42.873;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2789;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          436.78;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      41194.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2101418  1567.3197  -64.0045);
+    Trange        (240.0  456.8);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1126.9108 -1.1751098 0.00046901288);
+    Trange        (240.0  436.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1267215  0.00152734  0);
+    Trange        (240.0  436.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.207754;
+        B     1231.2719;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  240.0;
+        Tmax  436.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.443603;
+        D     -0.00194135;
+        E     0;
+        Tmin  240.0;
+        Tmax  436.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.058812694;
+    B     0;
+    Tc    671.97;
+    n     1.44103;
+    Tmin  240.0;
+    Tmax  436.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (1.293 0.74176 -0.0003959 7.446e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-28.109125 0.89588338 -0.00056172685 1.4225691e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -329105.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     479.117;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 49553.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 3; } { group CH2; count 3; } { group CH; count 1; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "6-methylheptan-3-one" "3-heptanone, 6-methyl-" "2-methyl-5-heptanone" "6-methyl-3-heptanone" "ethyl iso-amyl ketone" "6-methylheptane-3-one" "2-methyl-5-heptanone;6-methyl-3-heptanone; ethyl isoamyl ketone" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -326310.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     484.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-114880.0
-}

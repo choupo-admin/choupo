@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5,6-dihydro-6-methyluracil  (C5H8N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        56Dihydro6Methyluracil;
+formula     C5H8N2O2;
+reviewStatus interim;
+InChIKey    XQLIRTZXJDEQAO-UHFFFAOYSA-N;
+MW          128.131;      // g/mol [origin=calculated method=formula-sum]
+Tc          1000.38;      // K   [origin=predictive method=Tb/0.65]
+Pc          60.583;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3872;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          650.24;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69175.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3791584  2238.1905  -138.476);
+    Trange        (460.0  670.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1739.1112 -1.745139 0.00060344423);
+    Trange        (460.0  650.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9588999  0.0017183  0);
+    Trange        (460.0  650.2);
+}

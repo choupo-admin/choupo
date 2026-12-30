@@ -1,0 +1,60 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: butadiyne  (C4H2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        butadiyne;
+formula     C4H2;
+reviewStatus interim;
+InChIKey    LLCSWKVOHICRDD-UHFFFAOYSA-N;
+MW          50.060;      // g/mol [origin=calculated method=formula-sum]
+Tc          429.17;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.980;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2748;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          278.96;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      25861.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2647465  1044.9456  -33.6103);
+    Trange        (240.0  299.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1309.3977 -2.4745324 0.0016642986);
+    Trange        (240.0  279.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.0909686  0.00197122  0);
+    Trange        (240.0  279.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.384708;
+        B     895.49426;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  240.0;
+        Tmax  279.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (-47.338761 0.53995337 -0.00050699469 1.9092356e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    dHf_298   461395.0;      // J/mol ideal gas [measured]
+    s_298     250.040;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 23262.0; }
+}

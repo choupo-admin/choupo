@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: meso-2,3-Dimethyl-1,4-butanedioic acid  (C6H10O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        meso23Dimethyl14ButanedioicAcid;
+formula     C6H10O4;
+reviewStatus interim;
+InChIKey    KLZYRCVPDWTZLH-ZXZARUISSA-N;
+MW          146.142;      // g/mol [origin=calculated method=formula-sum]
+Tc          869.54;      // K   [origin=predictive method=Tb/0.65]
+Pc          140.086;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.6703;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          565.20;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72695.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.2493321  2313.183  -124.058);
+    Trange        (410.0  585.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1533.9356 -1.1655975 0.00033579134);
+    Trange        (410.0  565.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0514327  0.00156979  0);
+    Trange        (410.0  565.2);
+}
+surfaceTension   // network, screening only
+{
+    A     0.044794793;
+    B     0;
+    Tc    869.54;
+    n     0.569943;
+    Tmin  410.0;
+    Tmax  565.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (17.901937 0.60430042 -0.00033515983 6.1516077e-08);
+    Trange        (298.15  1000);
+}

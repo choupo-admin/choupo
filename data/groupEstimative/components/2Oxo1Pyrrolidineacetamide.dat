@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-oxo-1-pyrrolidineacetamide  (C6H10N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Oxo1Pyrrolidineacetamide;
+formula     C6H10N2O2;
+reviewStatus interim;
+InChIKey    GMZVRMREEHBGGF-UHFFFAOYSA-N;
+MW          142.158;      // g/mol [origin=calculated method=formula-sum]
+Tc          1013.65;      // K   [origin=predictive method=Tb/0.65]
+Pc          61.579;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3957;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          658.87;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69688.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          417.75;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.4605769  2366.812  -127.586);
+    Trange        (417.8  678.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1676.586 -1.6654655 0.00057580666);
+    Trange        (417.8  658.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0707366  0.00176141  0);
+    Trange        (417.8  658.9);
+}
+surfaceTension   // network, screening only
+{
+    A     0.078206642;
+    B     0;
+    Tc    1013.65;
+    n     1.40966;
+    Tmin  417.8;
+    Tmax  658.9;
+}

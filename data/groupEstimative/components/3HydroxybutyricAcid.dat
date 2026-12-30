@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-hydroxybutyric acid  (C4H8O3, CAS 300-85-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: butanoic acid, 3-hydroxy-  (C4H8O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3HydroxybutyricAcid;
 formula     C4H8O3;
+reviewStatus interim;
 CAS         300-85-6;
 InChIKey    WHBMMWSBFZVSSR-UHFFFAOYSA-N;
 MW          104.105;      // g/mol [origin=calculated method=formula-sum]
-Tc          715.50;      // K   [origin=predictive method=joback]
-Pc          50.086;      // bar [origin=predictive method=joback]
-omega       1.0837;      // -   [origin=predictive method=lee-kesler]
-Tb          528.37;      // K   [origin=predictive method=joback]
-HvapTb      57953.0;      // J/mol [origin=predictive method=joback]
+Tc          779.99;      // K   [origin=predictive method=Tb/0.65]
+Pc          112.984;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.6026;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          506.99;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61438.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.1324912  2105.2054  -96.361);
+    Trange        (330.0  527.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1475.1713 -1.1897829 0.00037077311);
+    Trange        (330.0  507.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.6844033  0.00214882  0);
+    Trange        (330.0  507.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.883863;
+        B     3502.1152;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  507.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4767152;
+        D     -0.00096664;
+        E     0;
+        Tmin  330.0;
+        Tmax  507.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.050301978;
+    B     0;
+    Tc    779.99;
+    n     0.721274;
+    Tmin  330.0;
+    Tmax  507.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (7.461 0.47452 -0.0003 7.37e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (15.241186 0.43466145 -0.00023267903 4.0226245e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -633670.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     406.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-500370.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group OH; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-oxidanylbutanoic acid" "3-hydroxybutanoic acid" "butanoic acid, 3-hydroxy-" "beta-hydroxybutyric acid" "dl-beta-hydroxybutyric acid" "beta-hydroxybuttersaeure" "butyric acid, 3-hydroxy-" "beta-hydroxy-n-butyric acid" "3-hydroxybuttersaeure" "(1)-3-hydroxybutyric acid" "3-oh-butyric acid" "3-hydroxy-butanoic acid" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -633670.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     406.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-500370.0
-}

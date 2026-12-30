@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2,6,6-tetramethyl-1-hydroxy-4-oxopiperidine  (C9H17NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2266Tetramethyl1Hydroxy4Oxopiperidine;
+formula     C9H17NO2;
+reviewStatus interim;
+InChIKey    KMEUSKGEUADGET-UHFFFAOYSA-N;
+MW          171.240;      // g/mol [origin=calculated method=formula-sum]
+Tc          847.85;      // K   [origin=predictive method=Tb/0.65]
+Pc          33.837;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1974;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          551.11;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48809.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9293374  1833.945  -83.6943);
+    Trange        (200.0  571.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1264.2217 -0.86820232 0.00024186745);
+    Trange        (200.0  551.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4113874  0.00155422  0);
+    Trange        (200.0  551.1);
+}
+surfaceTension   // network, screening only
+{
+    A     0.052034088;
+    B     0;
+    Tc    847.85;
+    n     1.05446;
+    Tmin  200.0;
+    Tmax  551.1;
+}

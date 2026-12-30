@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 7-Pteridinecarboxylic acid, 1,2,3,4,5,6-hexahydro-1-methyl-2,4,6-trioxo-  (C8H6N4O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        7PteridinecarboxylicAcid123456Hexahydro1Methyl246Trioxo;
+formula     C8H6N4O5;
+reviewStatus interim;
+InChIKey    MFXMXJCPLDCVTQ-UHFFFAOYSA-N;
+MW          238.159;      // g/mol [origin=calculated method=formula-sum]

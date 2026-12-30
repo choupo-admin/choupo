@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-cyano-3-fluorophenyl 4-butylbenzoate  (C18H16FNO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Cyano3Fluorophenyl4Butylbenzoate;
+formula     C18H16FNO2;
+reviewStatus interim;
+InChIKey    IBUUMDHMTARCSQ-UHFFFAOYSA-N;
+MW          297.329;      // g/mol [origin=calculated method=formula-sum]
+Tc          1096.17;      // K   [origin=predictive method=Tb/0.65]
+Pc          42.827;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2731;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          712.51;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68514.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          288.41;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0830733  2358.3581  -134.109);
+    Trange        (288.4  732.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1475.2438 -1.190024 0.00035654002);
+    Trange        (288.4  712.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  6.3030435  -0.001864268  4.7647e-06);
+    Trange        (288.4  712.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.615519;
+        B     3455.3979;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  288.4;
+        Tmax  712.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.064478324;
+    B     0;
+    Tc    1096.17;
+    n     1.66188;
+    Tmin  288.4;
+    Tmax  712.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-84.915768 1.8329422 -0.0013848971 4.2021832e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3-indolinedione  (C8H5NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        23Indolinedione;
+formula     C8H5NO2;
+reviewStatus interim;
+InChIKey    JXDYKVIHCLTXOP-UHFFFAOYSA-N;
+MW          147.133;      // g/mol [origin=calculated method=formula-sum]
+Tc          954.63;      // K   [origin=predictive method=Tb/0.65]
+Pc          46.328;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3025;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          620.51;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60341.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2295987  2179.4797  -104.521);
+    Trange        (480.0  640.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9083067  0.0017024  0);
+    Trange        (480.0  620.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.435892;
+        B     2095.9834;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  480.0;
+        Tmax  620.5;
+    }
+}

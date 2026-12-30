@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (E)-9-(bicyclo[4.2.1]non-3-en-9-ylidene)bicyclo[4.2.1]non-3-ene  (C18H24)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        e9Bicyclo421Non3En9YlideneBicyclo421Non3Ene;
+formula     C18H24;
+reviewStatus interim;
+InChIKey    FOMRYPXETLEVJS-UHFFFAOYSA-N;
+MW          240.390;      // g/mol [origin=calculated method=formula-sum]
+Tc          979.12;      // K   [origin=predictive method=Tb/0.65]
+Pc          45.791;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2964;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          636.43;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62154.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          441.25;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1697425  2163.2022  -116.928);
+    Trange        (441.2  656.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6371373  0.0011669  0);
+    Trange        (441.2  636.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.067573;
+        B     3501.9111;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  441.2;
+        Tmax  636.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.04463725;
+    B     0;
+    Tc    979.12;
+    n     0.988929;
+    Tmin  441.2;
+    Tmax  636.4;
+}

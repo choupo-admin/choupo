@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (Z)-1-iodo-1-propene  (C3H5I)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        z1Iodo1Propene;
+formula     C3H5I;
+reviewStatus interim;
+InChIKey    QYQQTZFOFMPYCA-IHWYPQMZSA-N;
+MW          167.977;      // g/mol [origin=calculated method=formula-sum]
+Tc          566.95;      // K   [origin=predictive method=Tb/0.65]
+Pc          39.550;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2532;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          368.52;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      33771.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1655081  1332.14  -48.2732);
+    Trange        (210.0  388.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (2448.2093 -2.4713896 0.0009909087);
+    Trange        (210.0  368.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.572712  0.00099864  0);
+    Trange        (210.0  368.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.536907;
+        B     960.63672;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  368.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.09575479;
+    B     0;
+    Tc    566.95;
+    n     1.47856;
+    Tmin  210.0;
+    Tmax  368.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-9.5026503 0.37537539 -0.00029694078 9.9441694e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   89750.0;      // J/mol ideal gas [measured]
+    s_298     324.370;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 36393.0; }
+}

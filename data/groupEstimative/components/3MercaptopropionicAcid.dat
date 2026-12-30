@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-mercaptopropionic acid  (C3H6O2S, CAS 107-96-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-mercaptopropionic acid  (C3H6O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3MercaptopropionicAcid;
 formula     C3H6O2S;
+reviewStatus interim;
 CAS         107-96-0;
 InChIKey    DKIDEFUBRARXTE-UHFFFAOYSA-N;
 MW          106.139;      // g/mol [origin=calculated method=formula-sum]
-Tc          695.37;      // K   [origin=predictive method=joback]
-Pc          54.627;      // bar [origin=predictive method=joback]
-omega       0.6091;      // -   [origin=predictive method=lee-kesler]
-Tb          476.61;      // K   [origin=predictive method=joback]
-HvapTb      46173.0;      // J/mol [origin=predictive method=joback]
+Tc          767.98;      // K   [origin=predictive method=Tb/0.65]
+Pc          92.127;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5394;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          499.19;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56815.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.051983  2138.195  -75.4682);
+    Trange        (300.0  519.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1550.0021 -1.2852853 0.00041324797);
+    Trange        (300.0  499.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.5633725  0.00215254  0);
+    Trange        (300.0  499.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.303795;
+        B     1787.2279;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  499.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5666122;
+        D     -0.00092219;
+        E     0;
+        Tmin  300.0;
+        Tmax  499.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.053240448;
+    B     0;
+    Tc    767.98;
+    n     0.715844;
+    Tmin  300.0;
+    Tmax  499.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (19.652 0.3669 -0.0002344 5.81e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (23.502699 0.33069017 -0.00016924543 2.3839468e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -410243.5;      // J/mol ideal gas [network, indicative only]
+    s_298     393.468;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 69065.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH2; count 2; } { group COOH; count 1; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-sulfanylpropanoic acid" "3-mercaptopropanoic acid" "propanoic acid, 3-mercapto-" "mercaptopropionic acid" "3-thiopropionic acid" "beta-mercaptopropionic acid" "3-thiopropanoic acid" "beta-thiopropionic acid" "hydracrylic acid, 3-thio-" "propionic acid, 3-mercapto-" "2-mercaptoethanecarboxylic acid" "3-mercaptopropionate" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -417040.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     388.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-340140.0
-}

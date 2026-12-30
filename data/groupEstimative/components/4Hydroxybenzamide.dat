@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-hydroxybenzamide  (C7H7NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Hydroxybenzamide;
+formula     C7H7NO2;
+reviewStatus interim;
+InChIKey    QXSAKPUBHTZHKW-UHFFFAOYSA-N;
+MW          137.138;      // g/mol [origin=calculated method=formula-sum]
+Tc          1011.62;      // K   [origin=predictive method=Tb/0.65]
+Pc          96.280;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5398;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          657.55;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      78919.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          433.20;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.7819531  2392.7469  -156.583);
+    Trange        (433.2  677.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1983.1422 -2.2458353 0.00085276309);
+    Trange        (433.2  657.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0848204  0.00151815  0);
+    Trange        (433.2  657.6);
+}
+surfaceTension   // network, screening only
+{
+    A     0.082918445;
+    B     0;
+    Tc    1011.62;
+    n     1.24001;
+    Tmin  433.2;
+    Tmax  657.6;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -197589.5;      // J/mol ideal gas [network, indicative only]
+    s_298     387.484;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 108969.0; }
+}

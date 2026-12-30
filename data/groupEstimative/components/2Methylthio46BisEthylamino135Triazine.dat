@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-methylthio-4,6-bis(ethylamino)-1,3,5-triazine  (C8H15N5S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Methylthio46BisEthylamino135Triazine;
+formula     C8H15N5S;
+reviewStatus interim;
+InChIKey    MGLWZSOBALDPEK-UHFFFAOYSA-N;
+MW          213.303;      // g/mol [origin=calculated method=formula-sum]
+Tc          1082.43;      // K   [origin=predictive method=Tb/0.65]
+Pc          19.100;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0033;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          703.58;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51902.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          351.85;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.3153328  2000.0453  -99.2642);
+    Trange        (351.9  723.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1598.5432 -1.7533194 0.00065488915);
+    Trange        (351.9  703.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6729794  0.00125055  0);
+    Trange        (351.9  703.6);
+}
+surfaceTension   // network, screening only
+{
+    A     0.073566385;
+    B     0;
+    Tc    1082.43;
+    n     2.10233;
+    Tmin  351.9;
+    Tmax  703.6;
+}

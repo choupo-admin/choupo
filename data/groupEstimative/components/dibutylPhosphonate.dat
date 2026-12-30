@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dibutyl phosphonate  (C8H19O3P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dibutylPhosphonate;
+formula     C8H19O3P;
+reviewStatus interim;
+InChIKey    NFJPGAKRJKLOJK-UHFFFAOYSA-N;
+MW          194.211;      // g/mol [origin=calculated method=formula-sum]
+Tc          807.10;      // K   [origin=predictive method=Tb/0.65]
+Pc          83.708;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5035;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          524.62;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59004.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.8715654  2114.2929  -90.0982);
+    Trange        (200.0  544.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1284.6689 -1.1341465 0.00039044923);
+    Trange        (200.0  524.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5561273  0.00115353  0);
+    Trange        (200.0  524.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.232347;
+        B     1869.5472;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  524.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5349864;
+        D     -0.00140508;
+        E     0;
+        Tmin  200.0;
+        Tmax  524.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.057649453;
+    B     0;
+    Tc    807.10;
+    n     1.50217;
+    Tmin  200.0;
+    Tmax  524.6;
+}

@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-methoxy-N, N -bis(trifluoromethyl)vinylamine  (C5H5F6NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1MethoxyNNBisTrifluoromethylVinylamine;
+formula     C5H5F6NO;
+reviewStatus interim;
+InChIKey    DKBMXYZNECYVBN-UHFFFAOYSA-N;
+MW          209.089;      // g/mol [origin=calculated method=formula-sum]
+Tc          547.02;      // K   [origin=predictive method=Tb/0.65]
+Pc          37.558;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2314;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          355.56;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      32626.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0075956  1188.0658  -58.687);
+    Trange        (200.0  375.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2348.0435 -4.4218116 0.0029126157);
+    Trange        (200.0  355.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1113911  0.00158953  0);
+    Trange        (200.0  355.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.158382;
+        B     1035.8934;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  355.6;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-5.810625 0.83493595 -0.0007072541 2.3180685e-07);
+    Trange        (298.15  1000);
+}

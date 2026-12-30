@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: formylurea  (C2H4N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        formylurea;
+formula     C2H4N2O2;
+reviewStatus interim;
+InChIKey    JOWMUPQBELRFRZ-UHFFFAOYSA-N;
+MW          88.066;      // g/mol [origin=calculated method=formula-sum]
+Tc          947.70;      // K   [origin=predictive method=Tb/0.65]
+Pc          95.314;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5420;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          616.01;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72559.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8865281  2385.1071  -127.336);
+    Trange        (200.0  636.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.4766095  0.00210679  0);
+    Trange        (200.0  616.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (18.457586 0.21613833 -9.3317358e-05 -8.2740944e-10);
+    Trange        (298.15  1000);
+}

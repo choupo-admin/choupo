@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dioxacarb  (C11H13NO4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dioxacarb;
+formula     C11H13NO4;
+reviewStatus interim;
+InChIKey    SDKQRNRRDYRQKY-UHFFFAOYSA-N;
+MW          223.228;      // g/mol [origin=calculated method=formula-sum]
+Tc          939.83;      // K   [origin=predictive method=Tb/0.65]
+Pc          16.828;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.0394;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          610.89;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      42986.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.1885553  1683.7397  -81.8829);
+    Trange        (200.0  630.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1658.5475 -1.5435398 0.00054104106);
+    Trange        (200.0  610.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6260726  0.00121074  0);
+    Trange        (200.0  610.9);
+}
+surfaceTension   // network, screening only
+{
+    A     0.081681057;
+    B     0;
+    Tc    939.83;
+    n     1.5723;
+    Tmin  200.0;
+    Tmax  610.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-7.2565206 0.93918779 -0.00060670798 1.4703786e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-ethylimidazole  (C5H8N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Ethylimidazole;
+formula     C5H8N2;
+reviewStatus interim;
+InChIKey    PQAMFDRRWURCFQ-UHFFFAOYSA-N;
+MW          96.133;      // g/mol [origin=calculated method=formula-sum]
+Tc          788.59;      // K   [origin=predictive method=Tb/0.65]
+Pc          68.513;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4399;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          512.58;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54229.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          358.92;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7593563  2096.0159  -71.6528);
+    Trange        (358.9  532.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1403.965 -1.4769607 0.00056169166);
+    Trange        (358.9  512.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7536728  0.00172268  0);
+    Trange        (358.9  512.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.204668;
+        B     2321.4121;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  358.9;
+        Tmax  512.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.057600496;
+    B     0;
+    Tc    788.59;
+    n     0.936074;
+    Tmin  358.9;
+    Tmax  512.6;
+}

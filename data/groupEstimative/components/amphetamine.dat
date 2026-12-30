@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: amphetamine  (C9H13N, CAS 300-62-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: benzene, (2-amino)propyl-  (C9H13N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        amphetamine;
 formula     C9H13N;
+reviewStatus interim;
 CAS         300-62-9;
 InChIKey    KWTSXDURSIMDCE-UHFFFAOYSA-N;
-MW          135.21;      // g/mol [origin=calculated method=formula-sum]
-Tc          728.91;      // K   [origin=predictive method=joback]
-Pc          35.179;      // bar [origin=predictive method=joback]
-omega       0.4791;      // -   [origin=predictive method=lee-kesler]
-Tb          504.29;      // K   [origin=predictive method=joback]
-HvapTb      48157.0;      // J/mol [origin=predictive method=joback]
+MW          135.210;      // g/mol [origin=calculated method=formula-sum]
+Tc          723.47;      // K   [origin=predictive method=Tb/0.65]
+Pc          54.754;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3636;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          470.26;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47053.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5143482  1829.021  -64.5859);
+    Trange        (200.0  490.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1269.7767 -1.28258 0.00049969187);
+    Trange        (200.0  470.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.119613  0.00155784  0);
+    Trange        (200.0  470.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.403124;
+        B     1869.3425;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  470.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6751566;
+        D     -0.00090827;
+        E     0;
+        Tmin  200.0;
+        Tmax  470.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.05954709;
+    B     0;
+    Tc    723.47;
+    n     1.08412;
+    Tmin  200.0;
+    Tmax  470.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-34.389 0.84772 -0.0005436 1.319e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-44.999766 0.9155727 -0.00063861462 1.8191524e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   28175.5;      // J/mol ideal gas [network, indicative only]
+    s_298     438.609;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 58200.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-phenylpropan-2-amine" "amfetamine" "desoxynorephedrine" "mydrial" "1-phenyl-2-aminopropane" "adderall" "fenopromin" "beta-aminopropylbenzene" "1-methyl-2-phenylethylamine" "protioamphetamine" "alpha-methylphenethylamine" "alpha-methylbenzeneethaneamine" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   35950.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     442.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=201320.0
-}

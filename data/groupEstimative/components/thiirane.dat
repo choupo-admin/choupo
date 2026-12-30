@@ -1,31 +1,72 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: thiirane  (C2H4S, CAS 420-12-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: thiacyclopropane  (C2H4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        thiirane;
 formula     C2H4S;
+reviewStatus interim;
 CAS         420-12-2;
 InChIKey    VOVUARRWDCVURC-UHFFFAOYSA-N;
 MW          60.114;      // g/mol [origin=calculated method=formula-sum]
-Tc          503.76;      // K   [origin=predictive method=joback]
-Pc          63.694;      // bar [origin=predictive method=joback]
-omega       0.1649;      // -   [origin=predictive method=lee-kesler]
-Tb          304.60;      // K   [origin=predictive method=joback]
-HvapTb      26080.0;      // J/mol [origin=predictive method=joback]
+Tc          529.00;      // K   [origin=predictive method=Tb/0.65]
+Pc          37.526;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2369;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          343.85;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      30855.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1501384  1260.038  -39.8174);
+    Trange        (200.0  363.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1356.5267 -1.1899466 0.00042934975);
+    Trange        (200.0  343.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.1913969  0.00085333  0);
+    Trange        (200.0  343.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -9.861048;
+        B     651.6662;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  343.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.066344379;
+    B     0;
+    Tc    529.00;
+    n     0.838656;
+    Tmin  200.0;
+    Tmax  343.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-33.29 0.38561 -0.0003793 1.489e-07);
-    Trange        (200 1000);
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (-0.81064806 0.22547011 -0.00015671169 4.5177811e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    dHf_298   82220.0;      // J/mol ideal gas [measured]
+    s_298     255.270;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 30300.0; }
 }
 groups
 {
@@ -33,9 +74,3 @@ groups
     joback ( { group CH2_ring; count 2; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethylene sulfide" "thiacyclopropane" "dimethylene sulfide" "2,3-dihydrothiirene" "sulfurane" "ethylene sulphide" "ethylene episulfide" "aethylensulfid" "epithioethane" "thiiran" "ethylene episulphide" "aethylensulfid [german]" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   53790.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     236.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=74280.0
-}

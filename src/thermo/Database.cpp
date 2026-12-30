@@ -336,7 +336,10 @@ DictPtr Database::componentDict(const std::string& name) const
     if (!sealed && caseLocal.empty() && !fs::exists(standard))
         for (const auto& t : speciesTables())
         {
-            const fs::path cand = fs::path(root_) / "standards" / "thermoTables" / t / (name + ".dat");
+            //  The PREDICTED catalogue ranks below data/local/: whoever holds
+            //  measurements of their own keeps them.
+            if (t == predictedTable && fs::exists(proposed)) continue;
+            const fs::path cand = tableHome(root_, t) / (name + ".dat");
             if (fs::exists(cand)) { standard = cand; tableHit = t; break; }
         }
     //  C458 slice 2, point 4.  A case-local record with `overlayOf` patches a
@@ -347,7 +350,7 @@ DictPtr Database::componentDict(const std::string& name) const
     if (!sealed && !caseLocal.empty() && !fs::exists(standard))
         for (const auto& t : speciesTables())
         {
-            const fs::path cand = fs::path(root_) / "standards" / "thermoTables" / t / (name + ".dat");
+            const fs::path cand = tableHome(root_, t) / (name + ".dat");
             if (!fs::exists(cand)) continue;
             if (Dictionary::fromFile(caseLocal.string())->found("overlayOf"))
                 throw std::runtime_error(
@@ -361,7 +364,15 @@ DictPtr Database::componentDict(const std::string& name) const
     if (!tableHit.empty())
     {
         static std::set<std::string> said;
-        if (said.insert(name).second)
+        if (tableHit == predictedTable)
+        {
+            if (said.insert(name).second)
+                std::cerr << "[predicted] component '" << name << "' read from the PREDICTED catalogue"
+                          << " (data/groupEstimative/components/, declared by the case): each block of"
+                          << " the record says whether it is measured or predicted.  For screening, not"
+                          << " for a final design.\n";
+        }
+        else if (said.insert(name).second)
             std::cerr << "[thermoTable] component '" << name << "' read from the declared species table "
                       << tableHit << " (data/standards/thermoTables/" << tableHit
                       << "/, machine-transcribed, reviewStatus interim)\n";
@@ -389,6 +400,7 @@ DictPtr Database::componentDict(const std::string& name) const
         : hasCase ? "case copy " + rel(caseLocal)
                     + (hasBase ? " (on the catalogue record)" : std::string())
         : usingProposed ? "data/local (UNVERIFIED) " + proposed.string()
+        : tableHit == predictedTable ? "predicted catalogue data/groupEstimative/components/" + name + ".dat"
         : "catalogue data/standards/components/" + name + ".dat";
     if (!hasCase && !hasBase)
     {

@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: n-heptylcyclopentane  (C12H24, CAS 5617-42-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: heptylcyclopentane  (C12H24)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nHeptylcyclopentane;
 formula     C12H24;
+reviewStatus interim;
 CAS         5617-42-5;
 InChIKey    BOFNAOHMSHEKQL-UHFFFAOYSA-N;
 MW          168.324;      // g/mol [origin=calculated method=formula-sum]
-Tc          674.98;      // K   [origin=predictive method=joback]
-Pc          20.850;      // bar [origin=predictive method=joback]
-omega       0.4940;      // -   [origin=predictive method=lee-kesler]
-Tb          489.44;      // K   [origin=predictive method=joback]
-HvapTb      42563.0;      // J/mol [origin=predictive method=joback]
+Tc          770.42;      // K   [origin=predictive method=Tb/0.65]
+Pc          38.205;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2359;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          500.77;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      46401.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9953511  1646.8768  -87.9826);
+    Trange        (220.0  520.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1087.465 -1.062816 0.00039744455);
+    Trange        (220.0  500.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.312615  0.00162952  0);
+    Trange        (220.0  500.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.739845;
+        B     1632.9728;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  220.0;
+        Tmax  500.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5764454;
+        D     -0.00163503;
+        E     0;
+        Tmin  220.0;
+        Tmax  500.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.057114017;
+    B     0;
+    Tc    770.42;
+    n     1.49438;
+    Tmin  220.0;
+    Tmax  500.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-68.504 1.27552 -0.0007564 1.711e-07);
-    Trange        (200 1000);
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (-51.115289 1.208597 -0.00077009704 2.0105424e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    dHf_298   -230120.0;      // J/mol ideal gas [measured]
+    s_298     573.040;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 60800.0; }
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 6; } { group CH2_ring; count 4; } { group CH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "heptylcyclopentane" "cyclopentane, heptyl-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -230530.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     573.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=86710.0
-}

@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: difluorodithiophosphoric acid, methyl ester  (CH3F2PS2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        difluorodithiophosphoricAcidMethylEster;
+formula     CH3F2PS2;
+reviewStatus interim;
+InChIKey    IAFZHNQWYZJOGI-UHFFFAOYSA-N;
+MW          148.125;      // g/mol [origin=calculated method=formula-sum]
+Tc          605.67;      // K   [origin=predictive method=Tb/0.65]
+Pc          37.520;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2401;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          393.69;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      34892.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2361743  1521.9114  -33.9361);
+    Trange        (200.0  413.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.89359;
+        B     1117.4108;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  393.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6622364;
+        D     -0.00196828;
+        E     0;
+        Tmin  200.0;
+        Tmax  393.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.11607778;
+    B     0;
+    Tc    605.67;
+    n     2.01616;
+    Tmin  200.0;
+    Tmax  393.7;
+}

@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Furanmethanediol diacetate  (C9H10O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2FuranmethanediolDiacetate;
+formula     C9H10O5;
+reviewStatus interim;
+InChIKey    NHOCEIKFQXQFMX-UHFFFAOYSA-N;
+MW          198.174;      // g/mol [origin=calculated method=formula-sum]
+Tc          805.24;      // K   [origin=predictive method=Tb/0.65]
+Pc          80.373;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4922;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          523.41;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57865.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8865199  2159.1955  -81.0217);
+    Trange        (330.0  543.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1582.1337 -1.3568617 0.00044219374);
+    Trange        (330.0  523.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3788878  0.00140467  0);
+    Trange        (330.0  523.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.288837;
+        B     2563.5256;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  523.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.791904;
+        D     -0.00041555;
+        E     0;
+        Tmin  330.0;
+        Tmax  523.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.056126511;
+    B     0;
+    Tc    805.24;
+    n     0.898845;
+    Tmin  330.0;
+    Tmax  523.4;
+}

@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-[(2,3-dihydro-1H -inden-5-yl)carbonyl]-1,2,2-trimethylcyclopentanecarboxylic acid  (C19H24O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        323Dihydro1HInden5YlCarbonyl122Trimethylcyclopentanecarboxyl;
+formula     C19H24O3;
+reviewStatus interim;
+InChIKey    AIVDJTPPBQQCCV-UHFFFAOYSA-N;
+MW          300.398;      // g/mol [origin=calculated method=formula-sum]
+Tc          1130.04;      // K   [origin=predictive method=Tb/0.65]
+Pc          37.143;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2240;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          734.53;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68114.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          364.40;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9133545  2315.5519  -141.956);
+    Trange        (364.4  754.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.0883434  0.00055753  0);
+    Trange        (364.4  734.5);
+}
+surfaceTension   // network, screening only
+{
+    A     0.051259129;
+    B     0;
+    Tc    1130.04;
+    n     1.51651;
+    Tmin  364.4;
+    Tmax  734.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-69.143999 1.8846013 -0.0012923312 3.5741906e-07);
+    Trange        (298.15  1000);
+}

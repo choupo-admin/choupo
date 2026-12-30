@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: butanedioic acid, 2-acetyl-  (C6H8O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        butanedioicAcid2Acetyl;
+formula     C6H8O5;
+reviewStatus interim;
+InChIKey    YIXSKDRXJTZCHT-UHFFFAOYSA-N;
+MW          160.125;      // g/mol [origin=calculated method=formula-sum]
+Tc          946.59;      // K   [origin=predictive method=Tb/0.65]
+Pc          116.617;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.6056;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          615.28;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      76726.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.003835  2359.7234  -143.158);
+    Trange        (200.0  635.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1841.8318 -1.853667 0.00068966013);
+    Trange        (200.0  615.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1333507  0.00149424  0);
+    Trange        (200.0  615.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.509897;
+        B     3811.7969;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  615.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.066694377;
+    B     0;
+    Tc    946.59;
+    n     1.02331;
+    Tmin  200.0;
+    Tmax  615.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (31.58716 0.55789816 -0.00030510521 4.9893246e-08);
+    Trange        (298.15  1000);
+}

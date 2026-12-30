@@ -1,0 +1,49 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,4,4-tetrakis(difluoroamino)cyclohexane  (C6H8F8N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1144TetrakisDifluoroaminoCyclohexane;
+formula     C6H8F8N4;
+reviewStatus interim;
+InChIKey    TWGYTNIQXDMHMV-UHFFFAOYSA-N;
+MW          288.142;      // g/mol [origin=calculated method=formula-sum]
+Tc          714.59;      // K   [origin=predictive method=Tb/0.65]
+Pc          68.870;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4400;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          464.49;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49472.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          382.20;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7240069  1858.6777  -70.5558);
+    Trange        (382.2  484.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2030.2451 -1.8251143 0.00061861984);
+    Trange        (382.2  464.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4362595  0.00147523  0);
+    Trange        (382.2  464.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.854797;
+        B     2679.4199;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  382.2;
+        Tmax  464.5;
+    }
+}

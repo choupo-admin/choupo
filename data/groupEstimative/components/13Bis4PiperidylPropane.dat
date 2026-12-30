@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,3-bis(4-piperidyl)propane  (C13H26N2, CAS 16898-52-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,3-Di-4-piperidylpropane  (C13H26N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        13Bis4PiperidylPropane;
 formula     C13H26N2;
+reviewStatus interim;
 CAS         16898-52-5;
 InChIKey    OXEZLYIDQPBCBB-UHFFFAOYSA-N;
 MW          210.365;      // g/mol [origin=calculated method=formula-sum]
-Tc          867.99;      // K   [origin=predictive method=joback]
-Pc          24.851;      // bar [origin=predictive method=joback]
-omega       0.6205;      // -   [origin=predictive method=lee-kesler]
-Tb          633.24;      // K   [origin=predictive method=joback]
-HvapTb      58906.0;      // J/mol [origin=predictive method=joback]
+Tc          947.07;      // K   [origin=predictive method=Tb/0.65]
+Pc          30.499;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1580;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          615.60;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53743.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.7222267  1864.6302  -113.883);
+    Trange        (350.0  635.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1228.1248 -0.93054435 0.00026787443);
+    Trange        (350.0  615.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.623801  0.00126899  0);
+    Trange        (350.0  615.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.857074;
+        B     3757.2988;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  615.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.785028;
+        D     -0.00053175;
+        E     0;
+        Tmin  350.0;
+        Tmax  615.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.047748021;
+    B     0;
+    Tc    947.07;
+    n     1.00915;
+    Tmin  350.0;
+    Tmax  615.6;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -116734.5;      // J/mol ideal gas [network, indicative only]
+    s_298     604.047;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 89116.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH2; count 3; } { group CH2_ring; count 8; } { group CH_ring; count 2; } { group NH_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-(3-piperidin-4-ylpropyl)piperidine" "1,3-di-4-piperidylpropane" "4,4'-trimethylenedipiperidine" "piperidine, 4,4'-(1,3-propanediyl)bis-" "di-pip" "1,3-di(4-piperidyl)propane" "piperidine, 4,4'-trimethylenedi-" "4-[3-(piperidin-4-yl)propyl]piperidine" "4-(3-(4-piperidyl)propyl)piperidine" "4-[3-(4-piperidyl)propyl]piperidine" "4,4'-trimethylenedipiperidine dithiocyanate" "4,3-propanediyl)bispiperidine" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -127390.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     588.94;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=282900.0
-}

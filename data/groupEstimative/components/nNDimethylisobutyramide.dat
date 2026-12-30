@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: n,n-dimethylisobutyramide  (C6H13NO, CAS 21678-37-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: N,N,2-trimethylpropanamide  (C6H13NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nNDimethylisobutyramide;
 formula     C6H13NO;
+reviewStatus interim;
 CAS         21678-37-5;
 InChIKey    GXMIHVHJTLPVKL-UHFFFAOYSA-N;
 MW          115.176;      // g/mol [origin=calculated method=formula-sum]
-Tc          582.92;      // K   [origin=predictive method=joback]
-Pc          33.606;      // bar [origin=predictive method=joback]
-omega       0.4536;      // -   [origin=predictive method=lee-kesler]
-Tb          402.75;      // K   [origin=predictive method=joback]
-HvapTb      37351.0;      // J/mol [origin=predictive method=joback]
+Tc          697.49;      // K   [origin=predictive method=Tb/0.65]
+Pc          51.801;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3446;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          453.37;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44744.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4497851  1736.8809  -62.5369);
+    Trange        (200.0  473.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1158.6829 -0.93341301 0.00030410066);
+    Trange        (200.0  453.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0027799  0.00130751  0);
+    Trange        (200.0  453.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.250282;
+        B     1321.6704;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  453.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.426082;
+        D     -0.0017446;
+        E     0;
+        Tmin  200.0;
+        Tmax  453.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.058142752;
+    B     0;
+    Tc    697.49;
+    n     1.19065;
+    Tmin  200.0;
+    Tmax  453.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-7.58 0.67568 -0.0003997 8.806e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-13.734508 0.69024665 -0.00040845639 9.121628e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -217500.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     422.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-20940.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH3; count 4; } { group CH; count 1; } { group CdO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n,n,2-trimethylpropanamide" "n,n,2-trimethylpropionamide" "agn-pc-0d6bv3" "propanamide, n,n,2-trimethyl" "propanamide, n,n,2-trimethyl-" "(5,7-dimethyl-2,3-dihydro-1h-cyclopenta[b]quinolin-9-yl)(2-pyridinyl)methanone" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -217500.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     422.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-20940.0
-}

@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-benzoyl-1,2,2-trimethylcyclopentanecarboxylic acid  (C16H20O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Benzoyl122TrimethylcyclopentanecarboxylicAcid;
+formula     C16H20O3;
+reviewStatus interim;
+InChIKey    JHRFQPHRISNABN-UHFFFAOYSA-N;
+MW          260.333;      // g/mol [origin=calculated method=formula-sum]
+Tc          1026.73;      // K   [origin=predictive method=Tb/0.65]
+Pc          54.838;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3551;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          667.37;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68876.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          387.60;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3084018  2291.8827  -134.709);
+    Trange        (387.6  687.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1387.4216 -0.993672 0.00026855762);
+    Trange        (387.6  667.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8295263  0.0008935  0);
+    Trange        (387.6  667.4);
+}
+surfaceTension   // network, screening only
+{
+    A     0.047246361;
+    B     0;
+    Tc    1026.73;
+    n     1.07946;
+    Tmin  387.6;
+    Tmax  667.4;
+}

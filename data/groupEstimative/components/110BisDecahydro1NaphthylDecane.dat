@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,10-bis(decahydro-1-naphthyl)decane  (C30H54)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        110BisDecahydro1NaphthylDecane;
+formula     C30H54;
+reviewStatus interim;
+InChIKey    SHLQESUQERMUMR-UHFFFAOYSA-N;
+MW          414.762;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1152.8331 -0.84331621 0.00024756154);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.4945116  0.00065155  0);
+    Trange        (200.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.937246;
+        B     4389.4331;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.074696503;
+    B     0;
+    Tc    1153.85;
+    n     2.84338;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-129.29849 2.965996 -0.0019030053 4.9617565e-07);
+    Trange        (298.15  1000);
+}

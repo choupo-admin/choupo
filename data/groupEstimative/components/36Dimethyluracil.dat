@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,6-dimethyluracil  (C6H8N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        36Dimethyluracil;
+formula     C6H8N2O2;
+reviewStatus interim;
+InChIKey    CFADSIBRSRZBQO-UHFFFAOYSA-N;
+MW          140.142;      // g/mol [origin=calculated method=formula-sum]
+Tc          1121.19;      // K   [origin=predictive method=Tb/0.65]
+Pc          33.115;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1872;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          728.77;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64869.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8381604  2302.2139  -128.054);
+    Trange        (480.0  748.8);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-2.0256906 0.63462276 -0.00039400758 8.6199546e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -201695.5;      // J/mol ideal gas [network, indicative only]
+    s_298     406.164;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 82813.0; }
+}

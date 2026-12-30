@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,6-dimethyl-4-pyridinamine  (C7H10N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        26Dimethyl4Pyridinamine;
+formula     C7H10N2;
+reviewStatus interim;
+InChIKey    ZJXMKPARTVOUAM-UHFFFAOYSA-N;
+MW          122.171;      // g/mol [origin=calculated method=formula-sum]
+Tc          926.41;      // K   [origin=predictive method=Tb/0.65]
+Pc          75.717;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4664;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          602.16;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66802.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6945417  2284.6371  -114.913);
+    Trange        (200.0  622.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1517.0504 -1.6095188 0.00062605803);
+    Trange        (200.0  602.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0895486  0.00151479  0);
+    Trange        (200.0  602.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.395906;
+        B     4161.7544;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  602.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.064945955;
+    B     0;
+    Tc    926.41;
+    n     1.0555;
+    Tmin  200.0;
+    Tmax  602.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-28.75724 0.67394661 -0.00045942791 1.2353721e-07);
+    Trange        (298.15  1000);
+}

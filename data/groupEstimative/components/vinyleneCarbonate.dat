@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: vinylene carbonate  (C3H2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        vinyleneCarbonate;
+formula     C3H2O3;
+reviewStatus interim;
+InChIKey    VAYTZRYEBVHVLE-UHFFFAOYSA-N;
+MW          86.046;      // g/mol [origin=calculated method=formula-sum]
+Tc          546.07;      // K   [origin=predictive method=Tb/0.65]
+Pc          53.494;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3527;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          354.95;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35665.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4172074  1316.1318  -56.6069);
+    Trange        (300.0  374.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1928.4211 -2.4152529 0.0011221391);
+    Trange        (300.0  354.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.686536  0.00045719  0);
+    Trange        (300.0  354.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.422988;
+        B     993.2262;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  354.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.059591794;
+    B     0;
+    Tc    546.07;
+    n     0.849715;
+    Tmin  300.0;
+    Tmax  354.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (15.121605 0.20749906 -0.00014555252 3.7285956e-08);
+    Trange        (298.15  1000);
+}

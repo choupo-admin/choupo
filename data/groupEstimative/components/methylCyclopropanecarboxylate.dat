@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: methyl cyclopropanecarboxylate  (C5H8O2, CAS 2868-37-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: cyclopropanecarboxylic acid, methyl ester  (C5H8O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        methylCyclopropanecarboxylate;
 formula     C5H8O2;
+reviewStatus interim;
 CAS         2868-37-3;
 InChIKey    PKAHQJNJPDVTDP-UHFFFAOYSA-N;
 MW          100.117;      // g/mol [origin=calculated method=formula-sum]
-Tc          568.85;      // K   [origin=predictive method=joback]
-Pc          40.934;      // bar [origin=predictive method=joback]
-omega       0.3635;      // -   [origin=predictive method=lee-kesler]
-Tb          378.96;      // K   [origin=predictive method=joback]
-HvapTb      34044.0;      // J/mol [origin=predictive method=joback]
+Tc          602.53;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.880;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2717;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          391.65;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      36590.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2048252  1415.0811  -54.6518);
+    Trange        (210.0  411.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1378.4592 -1.4852988 0.00062308383);
+    Trange        (210.0  391.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7252248  0.00147487  0);
+    Trange        (210.0  391.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.220971;
+        B     1219.5039;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  391.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.3311308;
+        D     -0.00202051;
+        E     0;
+        Tmin  210.0;
+        Tmax  391.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.076939543;
+    B     0;
+    Tc    602.53;
+    n     1.34258;
+    Tmin  210.0;
+    Tmax  391.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-26.49 0.57492 -0.0003738 9.05e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-4.7300798 0.48777332 -0.00031424298 8.0238218e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -391010.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     311.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-258400.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2_ring; count 2; } { group CH_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl cyclopropane carboxylate" "cyclopropanecarboxylic acid methyl ester" "cyclopropanecarboxylic acid, methyl ester" "methylcyclopropanecarboxylate" "mcpc" "1-methylcyclopropanecarboxylate" "methyl cyclopropane-1-carboxylate" "pkahqjnjpdvtdp-uhfffaoysa-" "methyl cyclopropane carboxylic acid" "cyclopropanoicacid methyl ester;methylcyclopropylcarboxylate;" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -391010.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     311.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-258400.0
-}

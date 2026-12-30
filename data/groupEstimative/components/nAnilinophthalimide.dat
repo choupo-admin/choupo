@@ -1,0 +1,18 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -anilinophthalimide  (C14H10N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nAnilinophthalimide;
+formula     C14H10N2O2;
+reviewStatus interim;
+InChIKey    SRSOPFHQIAZPOL-UHFFFAOYSA-N;
+MW          238.246;      // g/mol [origin=calculated method=formula-sum]
+Tm          457.00;      // K   [origin=measured]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5043649  0.00140533  0);
+    Trange        (457.0  550.0);
+}

@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: hexadecyl methacrylate  (C20H38O2, CAS 2495-27-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Hexadecyl methacrylate  (C20H38O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        hexadecylMethacrylate;
 formula     C20H38O2;
+reviewStatus interim;
 CAS         2495-27-4;
 InChIKey    ZNAOFAIBVOMLPV-UHFFFAOYSA-N;
 MW          310.522;      // g/mol [origin=calculated method=formula-sum]
-Tc          882.40;      // K   [origin=predictive method=joback]
-Pc          10.500;      // bar [origin=predictive method=joback]
-omega       0.8758;      // -   [origin=predictive method=lee-kesler]
-Tb          711.98;      // K   [origin=predictive method=joback]
-HvapTb      66931.0;      // J/mol [origin=predictive method=joback]
+Tc          991.07;      // K   [origin=predictive method=Tb/0.65]
+Pc          49.451;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3208;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          644.20;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64597.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2128523  2176.931  -126.761);
+    Trange        (300.0  664.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1130.6312 -0.95756138 0.00030204335);
+    Trange        (300.0  644.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.0843535  0.0011761  0);
+    Trange        (300.0  644.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.395308;
+        B     2232.2136;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  644.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5661462;
+        D     -0.00112889;
+        E     0;
+        Tmin  300.0;
+        Tmax  644.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.051417102;
+    B     0;
+    Tc    991.07;
+    n     1.70903;
+    Tmin  300.0;
+    Tmax  644.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (7.435 1.82894 -0.0009948 1.889e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-68.77666 2.1617216 -0.001329648 3.2351536e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -653103.0;      // J/mol ideal gas [network, indicative only]
+    s_298     984.893;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 100449.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 15; } { group dCH2; count 1; } { group dC; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "hexadecyl 2-methylprop-2-enoate" "2-propenoic acid, 2-methyl-, hexadecyl ester" "cetyl methacrylate" "hexadecyl 2-methyl-2-propenoate" "methacrylic acid, hexadecyl ester" "poly(hexadecyl methacrylate) solution" "2-propenoic acid,2-methyl-, hexadecyl ester" "methacrylicacid, hexadecyl ester (6ci,7ci,8ci); 1-hexadecanol, methacrylate (8ci); blemmercma; cetyl methacrylate; hexadecyl 2-methyl-2-propenoate; hexadecylmethacrylate" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -657770.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     977.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-113560.0
-}

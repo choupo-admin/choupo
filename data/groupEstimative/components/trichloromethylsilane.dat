@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trichloromethylsilane  (CH3Cl3Si)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        trichloromethylsilane;
+formula     CH3Cl3Si;
+reviewStatus interim;
+InChIKey    JLUFWMXJHAVVNN-UHFFFAOYSA-N;
+MW          149.470;      // g/mol [origin=calculated method=formula-sum]
+Tc          521.77;      // K   [origin=predictive method=Tb/0.65]
+Pc          23.372;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0763;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          339.15;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      26270.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          197.40;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (3.6461826  1110.894  -33.9984);
+    Trange        (200.0  359.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1728.9576 -1.7020543 0.00067702421);
+    Trange        (200.0  339.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.8756438  0.00072608  0);
+    Trange        (200.0  339.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.848846;
+        B     1104.376;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  339.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5986886;
+        D     -0.00237592;
+        E     0;
+        Tmin  200.0;
+        Tmax  339.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.083220859;
+    B     0;
+    Tc    521.77;
+    n     1.62228;
+    Tmin  200.0;
+    Tmax  339.1;
+}

@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,4,5-tetroxane, 3,3,6,6-tetramethyl-  (C6H12O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1245Tetroxane3366Tetramethyl;
+formula     C6H12O4;
+reviewStatus interim;
+InChIKey    SJQITXILEOCXGI-UHFFFAOYSA-N;
+MW          148.158;      // g/mol [origin=calculated method=formula-sum]
+Tc          620.94;      // K   [origin=predictive method=Tb/0.65]
+Pc          46.242;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3055;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          403.61;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      38715.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          404.67;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.316048  1496.6096  -56.3938);
+    Trange        (253.6  423.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1471.9781 -1.7614934 0.00078877676);
+    Trange        (253.6  403.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1391528  0.00135776  0);
+    Trange        (253.6  403.6);
+}

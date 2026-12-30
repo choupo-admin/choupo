@@ -1,0 +1,49 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,5-dimethyluracil  (C6H8N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        15Dimethyluracil;
+formula     C6H8N2O2;
+reviewStatus interim;
+InChIKey    GKMIDMKPBOUSBQ-UHFFFAOYSA-N;
+MW          140.142;      // g/mol [origin=calculated method=formula-sum]
+Tc          1043.89;      // K   [origin=predictive method=Tb/0.65]
+Pc          52.134;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3393;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          678.53;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68835.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2820419  2341.6054  -130.951);
+    Trange        (570.0  698.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.50847;
+        B     3351.2322;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  570.0;
+        Tmax  678.5;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-2.0186343 0.63241212 -0.0003926351 8.5899279e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -209037.5;      // J/mol ideal gas [network, indicative only]
+    s_298     401.686;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 71406.0; }
+}

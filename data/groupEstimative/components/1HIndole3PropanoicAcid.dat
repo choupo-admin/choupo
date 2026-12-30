@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1H-Indole-3-propanoic acid  (C11H11NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1HIndole3PropanoicAcid;
+formula     C11H11NO2;
+reviewStatus interim;
+InChIKey    GOLXRNDWAUTYKT-UHFFFAOYSA-N;
+MW          189.214;      // g/mol [origin=calculated method=formula-sum]
+Tc          1045.31;      // K   [origin=predictive method=Tb/0.65]
+Pc          75.951;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4606;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          679.45;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      77071.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5523715  2370.5873  -158.061);
+    Trange        (410.0  699.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1649.9518 -1.6221449 0.00055472136);
+    Trange        (410.0  679.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4855274  0.0011342  0);
+    Trange        (410.0  679.5);
+}
+surfaceTension   // network, screening only
+{
+    A     0.063359355;
+    B     0;
+    Tc    1045.31;
+    n     1.37923;
+    Tmin  410.0;
+    Tmax  679.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-38.611193 1.06123 -0.00076428791 2.1893776e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -244565.0;      // J/mol ideal gas [network, indicative only]
+    s_298     507.321;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 117846.0; }
+}

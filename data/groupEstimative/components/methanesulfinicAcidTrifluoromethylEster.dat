@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methanesulfinic acid, trifluoromethyl ester  (C2H3F3O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methanesulfinicAcidTrifluoromethylEster;
+formula     C2H3F3O2S;
+reviewStatus interim;
+InChIKey    BREDTNSNSJIKFB-UHFFFAOYSA-N;
+MW          148.098;      // g/mol [origin=calculated method=formula-sum]
+Tc          554.19;      // K   [origin=predictive method=Tb/0.65]
+Pc          45.135;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2995;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          360.22;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      34062.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3441825  1372.7601  -43.8073);
+    Trange        (200.0  380.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7577413  0.00166333  0);
+    Trange        (200.0  360.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.761493;
+        B     1496.5803;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  360.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.11882159;
+    B     0;
+    Tc    554.19;
+    n     1.99102;
+    Tmin  200.0;
+    Tmax  360.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (40.703267 0.32619909 -0.0002389491 6.2764256e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -973205.5;      // J/mol ideal gas [network, indicative only]
+    s_298     363.320;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 37795.0; }
+}

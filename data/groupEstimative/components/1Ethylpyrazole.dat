@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-ethylpyrazole  (C5H8N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Ethylpyrazole;
+formula     C5H8N2;
+reviewStatus interim;
+InChIKey    FLNMQGISZVYIIK-UHFFFAOYSA-N;
+MW          96.133;      // g/mol [origin=calculated method=formula-sum]
+Tc          638.09;      // K   [origin=predictive method=Tb/0.65]
+Pc          42.451;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2789;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          414.76;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      38527.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.2847228  1565.1556  -48.9816);
+    Trange        (220.0  434.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1329.7236 -1.5015943 0.00064686836);
+    Trange        (220.0  414.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.2156168  0.00338998  0);
+    Trange        (220.0  414.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.709068;
+        B     1435.4519;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  220.0;
+        Tmax  414.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.072156543;
+    B     0;
+    Tc    638.09;
+    n     1.18756;
+    Tmin  220.0;
+    Tmax  414.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-21.651063 0.58168628 -0.00038554909 9.8970671e-08);
+    Trange        (298.15  1000);
+}

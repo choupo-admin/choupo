@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethane, 1,2-bisglycylamido-  (C6H14N4O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethane12Bisglycylamido;
+formula     C6H14N4O2;
+reviewStatus interim;
+InChIKey    KRAFFEQXOLVGMI-UHFFFAOYSA-N;
+MW          174.204;      // g/mol [origin=calculated method=formula-sum]
+Tc          638.09;      // K   [origin=predictive method=Tb/0.65]
+Pc          10.869;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.1000;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          414.76;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      24346.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (2.7475909  1016.9544  -43.8586);
+    Trange        (200.0  434.8);
+}

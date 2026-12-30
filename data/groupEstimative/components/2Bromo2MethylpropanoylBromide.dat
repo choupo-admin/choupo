@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Bromo-2-methylpropanoyl bromide  (C4H6Br2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Bromo2MethylpropanoylBromide;
+formula     C4H6Br2O;
+reviewStatus interim;
+InChIKey    YOCIJWAHRAJQFT-UHFFFAOYSA-N;
+MW          229.899;      // g/mol [origin=calculated method=formula-sum]
+Tc          693.32;      // K   [origin=predictive method=Tb/0.65]
+Pc          44.164;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2931;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          450.66;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      42204.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3469837  1736.2616  -50.7136);
+    Trange        (200.0  470.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2370.4472 -1.5933177 0.00044639638);
+    Trange        (200.0  450.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8249712  0.00126958  0);
+    Trange        (200.0  450.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.121311;
+        B     1540.8611;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  450.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.070417606;
+    B     0;
+    Tc    693.32;
+    n     1.22276;
+    Tmin  200.0;
+    Tmax  450.7;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -215405.5;      // J/mol ideal gas [network, indicative only]
+    s_298     400.713;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 47450.0; }
+}

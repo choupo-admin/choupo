@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-butenoic acid  (C4H6O2, CAS 625-38-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-Butenoic acid  (C4H6O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3ButenoicAcid;
 formula     C4H6O2;
+reviewStatus interim;
 CAS         625-38-7;
 InChIKey    PVEOYINWKBTPIZ-UHFFFAOYSA-N;
-MW          86.09;      // g/mol [origin=calculated method=formula-sum]
-Tc          630.74;      // K   [origin=predictive method=joback]
-Pc          46.214;      // bar [origin=predictive method=joback]
-omega       0.5544;      // -   [origin=predictive method=lee-kesler]
-Tb          433.31;      // K   [origin=predictive method=joback]
-HvapTb      40992.0;      // J/mol [origin=predictive method=joback]
+MW          86.090;      // g/mol [origin=calculated method=formula-sum]
+Tc          685.53;      // K   [origin=predictive method=Tb/0.65]
+Pc          83.244;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5060;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          445.59;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49380.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9694662  1896.6717  -63.4901);
+    Trange        (240.0  465.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1413.789 -1.4936407 0.00060069479);
+    Trange        (240.0  445.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.4308002  0.00238289  0);
+    Trange        (240.0  445.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.246924;
+        B     1408.3259;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  240.0;
+        Tmax  445.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4666554;
+        D     -0.00146033;
+        E     0;
+        Tmin  240.0;
+        Tmax  445.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.059393761;
+    B     0;
+    Tc    685.53;
+    n     1.22005;
+    Tmin  240.0;
+    Tmax  445.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (0.861 0.4146 -0.0002893 8.18e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-0.56458458 0.40692041 -0.00026661109 6.9207128e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -339311.5;      // J/mol ideal gas [network, indicative only]
+    s_298     364.048;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 58066.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH2; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "but-3-enoic acid" "vinylacetic acid" "vinyl acetic acid" ".beta.-butenoic acid" "beta-butenoic acid" "acetic acid, ethenyl-" "allylic acid" "vinylessigsaeure" "ethenylacetic acid" "3-buten-1-oic acid" "2-propenylcarboxylic acid" "c4:1n-1" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -350730.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     360.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-273270.0
-}

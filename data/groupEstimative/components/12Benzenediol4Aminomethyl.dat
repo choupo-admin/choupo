@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-Benzenediol, 4-aminomethyl-  (C7H9NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        12Benzenediol4Aminomethyl;
+formula     C7H9NO2;
+reviewStatus interim;
+InChIKey    YFMPSMITLLBENU-UHFFFAOYSA-N;
+MW          139.154;      // g/mol [origin=calculated method=formula-sum]
+Tc          916.80;      // K   [origin=predictive method=Tb/0.65]
+Pc          90.251;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5244;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          595.92;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69152.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8483293  2305.5598  -119.822);
+    Trange        (200.0  615.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2218236  0.00145602  0);
+    Trange        (200.0  595.9);
+}

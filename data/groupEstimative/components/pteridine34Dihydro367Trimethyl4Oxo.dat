@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 3,4-dihydro-3,6,7-trimethyl-4-oxo-  (C9H10N4O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine34Dihydro367Trimethyl4Oxo;
+formula     C9H10N4O;
+reviewStatus interim;
+InChIKey    HRLSMUFNLQGDHP-UHFFFAOYSA-N;
+MW          190.206;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5353118  0.00117228  0);
+    Trange        (200.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.982435;
+        B     4380.3174;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-23.728259 0.91814439 -0.00060543668 1.4461629e-07);
+    Trange        (298.15  1000);
+}

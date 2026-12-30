@@ -1,31 +1,66 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 5-acenaphthenamine  (C12H11N, CAS 4657-93-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: acenaphthene, 5-amino-  (C12H11N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        5Acenaphthenamine;
 formula     C12H11N;
+reviewStatus interim;
 CAS         4657-93-6;
 InChIKey    JEUAWMJVEYFVNJ-UHFFFAOYSA-N;
 MW          169.227;      // g/mol [origin=calculated method=formula-sum]
-Tc          864.51;      // K   [origin=predictive method=joback]
-Pc          37.000;      // bar [origin=predictive method=joback]
-omega       0.6510;      // -   [origin=predictive method=lee-kesler]
-Tb          614.43;      // K   [origin=predictive method=joback]
-HvapTb      58899.0;      // J/mol [origin=predictive method=joback]
+Tc          1004.43;      // K   [origin=predictive method=Tb/0.65]
+Pc          36.588;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2237;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          652.88;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59197.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0076464  2207.7561  -101.206);
+    Trange        (200.0  672.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2280645  0.00139271  0);
+    Trange        (200.0  652.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.626385;
+        B     2978.2432;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  652.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.066468617;
+    B     0;
+    Tc    1004.43;
+    n     1.13281;
+    Tmin  200.0;
+    Tmax  652.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-75.04 1.1316 -0.0009612 3.319e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-76.606512 1.2361414 -0.00095692523 3.016697e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   235270.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     373.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=387340.0
 }
 groups
 {
@@ -33,9 +68,3 @@ groups
     joback ( { group CH2_ring; count 2; } { group dCH_ring; count 5; } { group dC_ring; count 5; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2-dihydroacenaphthylen-5-amine" "5-aminoacenaphthene" "5-acenaphtheneamine" "1,2-dihydro-5-acenaphthylenamine" "5-acenaphthylenamine, 1,2-dihydro-" "acenaphthen-5-amine" "acenaphthen-5-ylamine" "acenaphthene-5-ylamine" "5-acenaphthylenamine,2-dihydro-" "5-acenaphthylenamine, 1,2-dihydro- (9ci)" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   235270.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     373.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=387340.0
-}

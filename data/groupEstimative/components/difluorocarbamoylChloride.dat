@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: difluorocarbamoyl chloride  (CClF2NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        difluorocarbamoylChloride;
+formula     CClF2NO;
+reviewStatus interim;
+InChIKey    KMKKRHMXCKOMPM-UHFFFAOYSA-N;
+MW          115.463;      // g/mol [origin=calculated method=formula-sum]
+Tc          423.32;      // K   [origin=predictive method=Tb/0.65]
+Pc          36.789;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2319;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          275.16;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      24391.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1733983  1032.1836  -27.4935);
+    Trange        (200.0  295.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (2276.4711 -3.3532214 0.0018949138);
+    Trange        (200.0  275.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7676999  0.0003441  0);
+    Trange        (200.0  275.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.43185;
+        B     784.46582;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  275.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.2803318;
+        D     -0.00271721;
+        E     0;
+        Tmin  200.0;
+        Tmax  275.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.11852976;
+    B     0;
+    Tc    423.32;
+    n     1.47277;
+    Tmin  200.0;
+    Tmax  275.2;
+}

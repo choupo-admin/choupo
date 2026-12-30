@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propanedinitrile  (C3H2N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        propanedinitrile;
+formula     C3H2N2;
+reviewStatus interim;
+InChIKey    CUONGYYJJVDODC-UHFFFAOYSA-N;
+MW          66.063;      // g/mol [origin=calculated method=formula-sum]
+Tc          761.52;      // K   [origin=predictive method=Tb/0.65]
+Pc          47.797;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3201;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          494.99;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47333.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          305.00;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4368627  1945.817  -55.8654);
+    Trange        (305.0  515.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1448.9853 -1.4174078 0.00051936122);
+    Trange        (305.0  495.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.5871992  0.00099632  0);
+    Trange        (305.0  495.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.519882;
+        B     1388.4182;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  305.0;
+        Tmax  495.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.061466597;
+    B     0;
+    Tc    761.52;
+    n     0.473539;
+    Tmin  305.0;
+    Tmax  495.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-19.634366 0.3995064 -0.00031773602 9.6182267e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   224663.0;      // J/mol ideal gas [network, indicative only]
+    s_298     294.569;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 58585.0; }
+}

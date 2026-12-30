@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,6-diisocyanatohexane  (C8H12N2O2, CAS 822-06-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,6-Diisocyanato-hexane  (C8H12N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        16Diisocyanatohexane;
 formula     C8H12N2O2;
+reviewStatus interim;
 CAS         822-06-0;
 InChIKey    RRAMGCGOFNQTLD-UHFFFAOYSA-N;
 MW          168.196;      // g/mol [origin=calculated method=formula-sum]
-Tc          701.08;      // K   [origin=predictive method=joback]
-Pc          29.601;      // bar [origin=predictive method=joback]
-omega       0.7726;      // -   [origin=predictive method=lee-kesler]
-Tb          515.98;      // K   [origin=predictive method=joback]
-HvapTb      52466.0;      // J/mol [origin=predictive method=joback]
+Tc          809.71;      // K   [origin=predictive method=Tb/0.65]
+Pc          80.992;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4934;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          526.31;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58552.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8607979  2134.9556  -86.5771);
+    Trange        (200.0  546.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1415.6022 -1.317539 0.00047294611);
+    Trange        (200.0  526.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3382127  0.0011644  0);
+    Trange        (200.0  526.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.593103;
+        B     1716.6796;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  526.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.551058;
+        D     -0.00126005;
+        E     0;
+        Tmin  200.0;
+        Tmax  526.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.065191583;
+    B     0;
+    Tc    809.71;
+    n     1.33577;
+    Tmin  200.0;
+    Tmax  526.3;
 }
 groups
 {
@@ -28,4 +76,3 @@ groups
     joback ( { group CH2; count 6; } { group dCd; count 2; } { group dO_oth; count 2; } { group Nd; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "hexamethylene diisocyanate" "1,6-hexamethylene diisocyanate" "hmdi" "hexane, 1,6-diisocyanato-" "hexane 1,6-diisocyanate" "1,6-hexylene diisocyanate" "hexamethylene-1,6-diisocyanate" "1,6-hexanediol diisocyanate" "isocyanic acid, hexamethylene ester" "tl 78" "hdi" "szesciometylenodwuizocyjanian" );
-// formation datum unavailable (element entropy missing): dHf_298=-219270.0 dGf_298=None

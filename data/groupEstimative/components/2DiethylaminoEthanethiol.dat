@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-(diethylamino)ethanethiol  (C6H15NS, CAS 100-38-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-(diethylamino)ethane-1-thiol  (C6H15NS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2DiethylaminoEthanethiol;
 formula     C6H15NS;
+reviewStatus interim;
 CAS         100-38-9;
 InChIKey    YBDSNEVSFQMCTL-UHFFFAOYSA-N;
 MW          133.253;      // g/mol [origin=calculated method=formula-sum]
-Tc          598.98;      // K   [origin=predictive method=joback]
-Pc          33.335;      // bar [origin=predictive method=joback]
-omega       0.4306;      // -   [origin=predictive method=lee-kesler]
-Tb          412.18;      // K   [origin=predictive method=joback]
-HvapTb      37730.0;      // J/mol [origin=predictive method=joback]
+Tc          629.58;      // K   [origin=predictive method=Tb/0.65]
+Pc          36.552;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2325;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          409.23;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35817.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.2437397  1607.7014  -29.8747);
+    Trange        (220.0  429.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1191.9999 -1.126851 0.00042162278);
+    Trange        (220.0  409.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2094531  0.00122661  0);
+    Trange        (220.0  409.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.558157;
+        B     1387.1614;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  220.0;
+        Tmax  409.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.518885;
+        D     -0.00154585;
+        E     0;
+        Tmin  220.0;
+        Tmax  409.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.061526352;
+    B     0;
+    Tc    629.58;
+    n     1.20536;
+    Tmin  220.0;
+    Tmax  409.2;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +75,15 @@ idealGasHeatCapacity
     coefficients  (1.634 0.72504 -0.0004376 1.032e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH2N; count 1; } { group CH2SH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 2; } { group CH2; count 4; } { group N; count 1; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "diethylcysteamine" "ethanethiol, 2-(diethylamino)-" "diethyl(2-mercaptoethyl)amine" "2-diethylaminoethanethiol" "diethylaminoethanethiol" "diethylcysteamin" "triethylamine, 2-mercapto-" "n-diaethyl cysteamin" "n-diethyl cysteamine" "2-(diethylamino)ethyl mercaptan" "n,n-diethyl-cysteamine" "2-(diethylamino)ethylmercaptan" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -61160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     468.33;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=139810.0
 }
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH2N; count 1; } { group CH2SH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 2; } { group CH2; count 4; } { group N; count 1; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "diethylcysteamine" "ethanethiol, 2-(diethylamino)-" "diethyl(2-mercaptoethyl)amine" "2-diethylaminoethanethiol" "diethylaminoethanethiol" "diethylcysteamin" "triethylamine, 2-mercapto-" "n-diaethyl cysteamin" "n-diethyl cysteamine" "2-(diethylamino)ethyl mercaptan" "n,n-diethyl-cysteamine" "2-(diethylamino)ethylmercaptan" );

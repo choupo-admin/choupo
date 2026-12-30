@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diclazuril  (C17H9Cl3N4O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diclazuril;
+formula     C17H9Cl3N4O2;
+reviewStatus interim;
+InChIKey    ZSZFUDFOPOMEET-UHFFFAOYSA-N;
+MW          407.635;      // g/mol [origin=calculated method=formula-sum]

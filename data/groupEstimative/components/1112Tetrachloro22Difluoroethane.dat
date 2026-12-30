@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,1,1,2-Tetrachloro-2,2-difluoroethane  (C2Cl4F2, CAS 76-11-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,1,1,2-tetrachloro-2,2-difluoroethane  (C2Cl4F2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1112Tetrachloro22Difluoroethane;
 formula     C2Cl4F2;
+reviewStatus interim;
 CAS         76-11-9;
 InChIKey    SLGOCMATMKJJCE-UHFFFAOYSA-N;
 MW          203.818;      // g/mol [origin=calculated method=formula-sum]
-Tc          593.02;      // K   [origin=predictive method=joback]
-Pc          38.579;      // bar [origin=predictive method=joback]
-omega       0.2638;      // -   [origin=predictive method=lee-kesler]
-Tb          387.16;      // K   [origin=predictive method=joback]
-HvapTb      33360.0;      // J/mol [origin=predictive method=joback]
+Tc          557.69;      // K   [origin=predictive method=Tb/0.65]
+Pc          36.084;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2213;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          362.50;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      32455.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0480002  1266.5745  -49.1684);
+    Trange        (320.0  382.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2353.3909 -2.594647 0.001081292);
+    Trange        (320.0  362.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.819862  0.00116121  0);
+    Trange        (320.0  362.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.669489;
+        B     1125.1327;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  362.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.8169154;
+        D     -0.00231038;
+        E     0;
+        Tmin  320.0;
+        Tmax  362.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.075470768;
+    B     0;
+    Tc    557.69;
+    n     1.5726;
+    Tmin  320.0;
+    Tmax  362.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (15.87 0.4962 -0.000543 2.036e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (76.356763 0.26836798 -0.00035592765 1.5559976e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -557290.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     353.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-465700.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group C; count 2; } { group F; count 2; } { group Cl; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1-difluoro-1,2,2,2-tetrachloroethane" "1,1-difluoroperchloroethane" "1,2,2,2-tetrachloro-1,1-difluoroethane" "2,2-difluoro-1,1,1,2-tetrachloroethane" "CFC 112a" "ethane, 1,1,1,2-tetrachloro-2,2-difluoro-" "f 112a" "R 112a" "1,1-difluorotetrachloroethane" "halocarbon 112a" "refrigerant 112a" "fluorocarbon 112a" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -557290.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     353.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-465700.0
-}

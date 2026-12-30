@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethyl 2,5-dihydro-5-oxo-3-phenylisoxazole-4-carboxylate  (C12H11NO4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethyl25Dihydro5Oxo3Phenylisoxazole4Carboxylate;
+formula     C12H11NO4;
+reviewStatus interim;
+InChIKey    ZVVXCXPTNAZIFJ-UHFFFAOYSA-N;
+MW          233.223;      // g/mol [origin=calculated method=formula-sum]
+Tc          1007.63;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.689;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2664;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          654.96;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61956.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1106966  2233.6295  -110.832);
+    Trange        (200.0  675.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1582.6392 -1.3548799 0.00043962061);
+    Trange        (200.0  655.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5017574  0.00143837  0);
+    Trange        (200.0  655.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.112307;
+        B     3220.2214;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  655.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.07387327;
+    B     0;
+    Tc    1007.63;
+    n     1.53513;
+    Tmin  200.0;
+    Tmax  655.0;
+}

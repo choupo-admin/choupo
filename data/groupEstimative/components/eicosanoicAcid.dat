@@ -1,31 +1,78 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: eicosanoic acid  (C20H40O2, CAS 506-30-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: eicosanoic acid  (C20H40O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        eicosanoicAcid;
 formula     C20H40O2;
+reviewStatus interim;
 CAS         506-30-9;
 InChIKey    VKOBVWXKNCXXDE-UHFFFAOYSA-N;
 MW          312.538;      // g/mol [origin=calculated method=formula-sum]
-Tc          985.65;      // K   [origin=predictive method=joback]
-Pc          10.757;      // bar [origin=predictive method=joback]
-omega       0.9998;      // -   [origin=predictive method=lee-kesler]
-Tb          802.71;      // K   [origin=predictive method=joback]
-HvapTb      77278.0;      // J/mol [origin=predictive method=joback]
+Tc          820.00;      // K   [origin=measured]
+Pc          9.886;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.9991;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          670.02;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      73366.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          348.20;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.3591543  2220.2198  -160.031);
+    Trange        (348.2  690.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1152.6367 -0.99910146 0.00031553101);
+    Trange        (348.2  670.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.0857108  0.00142635  0);
+    Trange        (348.2  670.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.121059;
+        B     2929.1243;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  348.2;
+        Tmax  670.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.3256134;
+        D     -0.00147798;
+        E     0;
+        Tmin  348.2;
+        Tmax  670.0;
+    }
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-10.692 1.95462 -0.0011368 2.548e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-65.68044 2.1729758 -0.0013127506 3.1115058e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -812400.0;      // J/mol ideal gas [measured]
+    s_298     1000.583;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 143450.0; }
 }
 groups
 {
@@ -33,9 +80,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 18; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "icosanoic acid" "arachic acid" "arachidic acid" "c 20" "c20 fatty acid" "peanut acid" "n-eicosanic acid" "n-eicosanoic acid" "arachidinic acid" "arachidate" "eicosanoate" "arachinsaeure" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -806400.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     988.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-226390.0
-}

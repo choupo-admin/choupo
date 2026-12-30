@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-Methyl-1-buten-3-yne  (C5H6, CAS 78-80-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-Methyl-1-buten-3-yne  (C5H6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Methyl1Buten3Yne;
 formula     C5H6;
+reviewStatus interim;
 CAS         78-80-8;
 InChIKey    BOFLDKIFLIFLJA-UHFFFAOYSA-N;
 MW          66.103;      // g/mol [origin=calculated method=formula-sum]
-Tc          482.95;      // K   [origin=predictive method=joback]
-Pc          44.267;      // bar [origin=predictive method=joback]
-omega       0.1506;      // -   [origin=predictive method=lee-kesler]
-Tb          300.68;      // K   [origin=predictive method=joback]
-HvapTb      25992.0;      // J/mol [origin=predictive method=joback]
+Tc          483.30;      // K   [origin=predictive method=Tb/0.65]
+Pc          42.338;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2738;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          314.15;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      29615.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1766547  1109.851  -48.0565);
+    Trange        (200.0  334.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1203.0016 -2.0719034 0.0013001415);
+    Trange        (200.0  314.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.3948181  0.00188019  0);
+    Trange        (200.0  314.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.071041;
+        B     814.44995;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  314.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.1863588;
+        D     -0.00309011;
+        E     0;
+        Tmin  200.0;
+        Tmax  314.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.12045058;
+    B     0;
+    Tc    483.30;
+    n     1.9903;
+    Tmin  200.0;
+    Tmax  314.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (9.44 0.36482 -0.00026933 8.589e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-37.542835 0.58294584 -0.00045817132 1.5122295e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   251545.5;      // J/mol ideal gas [network, indicative only]
+    s_298     311.976;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 27132.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group dCH2; count 1; } { group dC; count 1; } { group tCH; count 1; } { group tC; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-methylbut-1-en-3-yne" "1-buten-3-yne, 2-methyl-" "2-methyl-1-buten-1-yne" "2-methyl-1-butene-3-yne" "2-methyl-1-butenyne" "2-methylbutenyne" "3-methyl-3-buten-1-yne" "3-methyl-3-butene-1-yne" "isopropenylacetylene" "valylene" "BRN 0969175" "ai3-25132" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   261010.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     311.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=293580.0
-}

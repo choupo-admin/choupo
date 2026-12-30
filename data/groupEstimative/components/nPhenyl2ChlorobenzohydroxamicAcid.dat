@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-Phenyl-2-chlorobenzohydroxamic acid  (C13H10ClNO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nPhenyl2ChlorobenzohydroxamicAcid;
+formula     C13H10ClNO2;
+reviewStatus interim;
+InChIKey    OYXVLSWOQNTUDB-UHFFFAOYSA-N;
+MW          247.678;      // g/mol [origin=calculated method=formula-sum]
+Tc          1018.95;      // K   [origin=predictive method=Tb/0.65]
+Pc          53.538;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3499;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          662.32;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67281.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3459553  2351.3365  -120.565);
+    Trange        (410.0  682.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1610.4066 -1.264261 0.00036580395);
+    Trange        (410.0  662.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4571732  0.00135515  0);
+    Trange        (410.0  662.3);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.0083166;
+        D     1.068e-05;
+        E     0;
+        Tmin  410.0;
+        Tmax  662.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.061627783;
+    B     0;
+    Tc    1018.95;
+    n     1.35419;
+    Tmin  410.0;
+    Tmax  662.3;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   15455.0;      // J/mol ideal gas [network, indicative only]
+    s_298     512.269;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 113925.0; }
+}

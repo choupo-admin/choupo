@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-thiophenecarbonitrile  (C5H3NS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Thiophenecarbonitrile;
+formula     C5H3NS;
+reviewStatus interim;
+InChIKey    GSXCEVHRIVLFJV-UHFFFAOYSA-N;
+MW          109.146;      // g/mol [origin=calculated method=formula-sum]
+Tc          711.45;      // K   [origin=predictive method=Tb/0.65]
+Pc          43.589;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2898;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          462.44;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      42961.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3647151  1810.7414  -47.0389);
+    Trange        (350.0  482.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1615.9874 -1.6107365 0.00059717589);
+    Trange        (350.0  462.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7156582  0.00125755  0);
+    Trange        (350.0  462.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.714746;
+        B     1252.5771;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  462.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.065497767;
+    B     0;
+    Tc    711.45;
+    n     0.829745;
+    Tmin  350.0;
+    Tmax  462.4;
+}

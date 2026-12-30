@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hydrazine, (2,2,2-trifluoro)ethyl-  (C2H5F3N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        hydrazine222TrifluoroEthyl;
+formula     C2H5F3N2;
+reviewStatus interim;
+InChIKey    OPMFFAOEPFATTG-UHFFFAOYSA-N;
+MW          114.070;      // g/mol [origin=calculated method=formula-sum]
+Tc          581.41;      // K   [origin=predictive method=Tb/0.65]
+Pc          61.982;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4051;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          377.91;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      39100.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6332315  1497.4376  -54.3204);
+    Trange        (200.0  397.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1968.695 -3.1277633 0.0017939411);
+    Trange        (200.0  377.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7170282  0.00202124  0);
+    Trange        (200.0  377.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.199815;
+        B     1613.7386;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  377.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.11654256;
+    B     0;
+    Tc    581.41;
+    n     2.19378;
+    Tmin  200.0;
+    Tmax  377.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (0.72916099 0.50065955 -0.00035673859 9.5983608e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -584350.5;      // J/mol ideal gas [network, indicative only]
+    s_298     366.494;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 43633.0; }
+}

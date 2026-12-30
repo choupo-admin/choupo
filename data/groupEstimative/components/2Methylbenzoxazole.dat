@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-methylbenzoxazole  (C8H7NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Methylbenzoxazole;
+formula     C8H7NO;
+reviewStatus interim;
+InChIKey    DQSHFKPKFISSNM-UHFFFAOYSA-N;
+MW          133.150;      // g/mol [origin=calculated method=formula-sum]
+Tc          738.24;      // K   [origin=predictive method=Tb/0.65]
+Pc          46.526;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3098;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          479.86;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45737.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          281.38;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3788218  1843.2461  -58.3628);
+    Trange        (281.4  499.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1478.727 -1.3185872 0.00045369577);
+    Trange        (281.4  479.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.987353  0.00136235  0);
+    Trange        (281.4  479.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.131557;
+        B     1868.5625;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  281.4;
+        Tmax  479.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.061864916;
+    B     0;
+    Tc    738.24;
+    n     0.987228;
+    Tmin  281.4;
+    Tmax  479.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-35.891076 0.76461223 -0.00058288549 1.7807509e-07);
+    Trange        (298.15  1000);
+}

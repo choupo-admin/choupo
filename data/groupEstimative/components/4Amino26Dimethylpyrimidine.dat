@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-amino-2,6-dimethylpyrimidine  (C6H9N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Amino26Dimethylpyrimidine;
+formula     C6H9N3;
+reviewStatus interim;
+InChIKey    BJJDXAFKCKSLTE-UHFFFAOYSA-N;
+MW          123.159;      // g/mol [origin=calculated method=formula-sum]
+Tc          985.47;      // K   [origin=predictive method=Tb/0.65]
+Pc          73.072;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4527;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          640.56;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70835.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6207147  2361.9016  -128.77);
+    Trange        (460.0  660.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1242061  0.00149269  0);
+    Trange        (460.0  640.6);
+}
+surfaceTension   // network, screening only
+{
+    A     0.061292464;
+    B     0;
+    Tc    985.47;
+    n     1.21326;
+    Tmin  460.0;
+    Tmax  640.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-20.350591 0.62006234 -0.00040102945 9.624687e-08);
+    Trange        (298.15  1000);
+}

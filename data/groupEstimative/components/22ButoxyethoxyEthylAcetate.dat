@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-(2-butoxyethoxy)ethyl acetate  (C10H20O4, CAS 124-17-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-(2-butoxyethoxy)ethyl ethanoate  (C10H20O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        22ButoxyethoxyEthylAcetate;
 formula     C10H20O4;
+reviewStatus interim;
 CAS         124-17-4;
 InChIKey    VXQBJTKSVGFQOL-UHFFFAOYSA-N;
 MW          204.266;      // g/mol [origin=calculated method=formula-sum]
-Tc          700.15;      // K   [origin=predictive method=joback]
-Pc          20.530;      // bar [origin=predictive method=joback]
-omega       0.7985;      // -   [origin=predictive method=lee-kesler]
-Tb          531.46;      // K   [origin=predictive method=joback]
-HvapTb      50081.0;      // J/mol [origin=predictive method=joback]
+Tc          681.00;      // K   [origin=measured]
+Pc          18.968;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.7788;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          519.10;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55620.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6990206  2043.0557  -83.789);
+    Trange        (250.0  539.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1255.0511 -1.0327686 0.00033233271);
+    Trange        (250.0  519.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6419496  0.00116531  0);
+    Trange        (250.0  519.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.438686;
+        B     1984.4243;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  519.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5562958;
+        D     -0.00123236;
+        E     0;
+        Tmin  250.0;
+        Tmax  519.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.048811274;
+    B     0;
+    Tc    681.00;
+    n     0.898811;
+    Tmin  250.0;
+    Tmax  519.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (70.207 0.77264 -0.0002036 -5.89e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (1.3444119 1.0733796 -0.00059705792 1.1677634e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -806697.0;      // J/mol ideal gas [network, indicative only]
+    s_298     657.256;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 72016.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 7; } { group O; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(2-butoxyethoxy)ethyl ethanoate" "butoxyethoxyethyl acetate" "diethylene glycol monobutyl ether acetate" "butyl carbitol acetate" "ethanol, 2-(2-butoxyethoxy)-, acetate" "butyl diethylene glycol acetate" "ektasolve db acetate" "diglycol monobutyl ether acetate" "butyl diglycol acetate" "2-(2-butoxyethoxy)ethanol acetate" "glycol ether db aceatate" "diethylene glycol butyl ether acetate" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -831450.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     619.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-487050.0
-}

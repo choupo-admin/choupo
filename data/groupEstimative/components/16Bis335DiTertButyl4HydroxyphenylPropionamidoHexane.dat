@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,6-bis[3-(3,5-di-tert-butyl-4-hydroxyphenyl) propionamido]hexane  (C40H64N2O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        16Bis335DiTertButyl4HydroxyphenylPropionamidoHexane;
+formula     C40H64N2O4;
+reviewStatus interim;
+InChIKey    OKOBUGCCXMIKDM-UHFFFAOYSA-N;
+MW          636.962;      // g/mol [origin=calculated method=formula-sum]
+Tm          430.80;      // K   [origin=measured]

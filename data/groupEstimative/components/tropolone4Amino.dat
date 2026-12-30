@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tropolone, 4-amino-  (C7H7NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tropolone4Amino;
+formula     C7H7NO2;
+reviewStatus interim;
+InChIKey    JKYMBLYJMSXPCM-UHFFFAOYSA-N;
+MW          137.138;      // g/mol [origin=calculated method=formula-sum]
+Tc          932.42;      // K   [origin=predictive method=Tb/0.65]
+Pc          75.727;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4669;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          606.07;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67151.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7037271  2311.3674  -114.082);
+    Trange        (200.0  626.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0606914  0.00163765  0);
+    Trange        (200.0  606.1);
+}

@@ -1,0 +1,49 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Aminoxyacetic acid  (C2H5NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        aminoxyaceticAcid;
+formula     C2H5NO3;
+reviewStatus interim;
+InChIKey    NQRKYASMKDDGHT-UHFFFAOYSA-N;
+MW          91.066;      // g/mol [origin=calculated method=formula-sum]
+Tc          808.38;      // K   [origin=predictive method=Tb/0.65]
+Pc          106.627;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5862;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          525.45;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62303.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.1427297  2238.8165  -89.6255);
+    Trange        (200.0  545.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.6154282  0.0018681  0);
+    Trange        (200.0  525.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.37282;
+        B     2505.356;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  525.4;
+    }
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -453615.0;      // J/mol ideal gas [network, indicative only]
+    s_298     352.987;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 75377.0; }
+}

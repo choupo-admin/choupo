@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-iodophenol  (C6H5IO, CAS 533-58-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-iodophenol  (C6H5IO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Iodophenol;
 formula     C6H5IO;
+reviewStatus interim;
 CAS         533-58-4;
 InChIKey    KQDJTBPASNJQFQ-UHFFFAOYSA-N;
-MW          220.005;      // g/mol [origin=calculated method=formula-sum]
-Tc          808.64;      // K   [origin=predictive method=joback]
-Pc          56.026;      // bar [origin=predictive method=joback]
-omega       0.4644;      // -   [origin=predictive method=lee-kesler]
-Tb          537.32;      // K   [origin=predictive method=joback]
-HvapTb      53613.0;      // J/mol [origin=predictive method=joback]
+MW          220.009;      // g/mol [origin=calculated method=formula-sum]
+Tc          790.94;      // K   [origin=predictive method=Tb/0.65]
+Pc          55.399;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3669;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          514.11;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51717.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.510056  1985.103  -73.3998);
+    Trange        (320.0  534.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2291.7615 -1.5799674 0.00043393392);
+    Trange        (320.0  514.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7914824  0.00185174  0);
+    Trange        (320.0  514.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.250755;
+        B     2211.7971;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  514.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.1432086;
+        D     -0.00028047;
+        E     0;
+        Tmin  320.0;
+        Tmax  514.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.064033866;
+    B     0;
+    Tc    790.94;
+    n     0.760253;
+    Tmin  320.0;
+    Tmax  514.1;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -13660.0;      // J/mol ideal gas [network, indicative only]
+    s_298     367.656;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 60279.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group dCH_ring; count 4; } { group dC_ring; count 2; } { group I; count 1; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-iodanylphenol" "o-iodophenol" "phenol, 2-iodo-" "phenol, o-iodo-" "o-jodphenol" "o-jodfenol" "2-jodphenol" "2-iodo-phenol" "2-jodfenol" "phenol, iodo-" "1-hydroxy-2-iodobenzene" "533-58-4 2-iodophenol" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -31080.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     365.38;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=15550.0
-}

@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Propanesulfonic acid  (C3H8O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1PropanesulfonicAcid;
+formula     C3H8O3S;
+reviewStatus interim;
+InChIKey    KCXFHTAICRTXLI-UHFFFAOYSA-N;
+MW          124.154;      // g/mol [origin=calculated method=formula-sum]
+Tc          901.39;      // K   [origin=predictive method=Tb/0.65]
+Pc          77.967;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4777;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          585.91;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65172.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7555909  2275.1129  -106.922);
+    Trange        (290.0  605.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1697.0516 -1.5982772 0.00055687184);
+    Trange        (290.0  585.9);
+}

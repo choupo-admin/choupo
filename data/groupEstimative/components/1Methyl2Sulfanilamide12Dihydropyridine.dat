@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Methyl-2-sulfanilamide-1,2-dihydropyridine  (C12H15N3O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Methyl2Sulfanilamide12Dihydropyridine;
+formula     C12H15N3O2S;
+reviewStatus interim;
+InChIKey    YNLJFKGYLSPIRM-UHFFFAOYSA-N;
+MW          265.331;      // g/mol [origin=calculated method=formula-sum]

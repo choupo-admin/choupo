@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Carisoprodol  (C12H24N2O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        carisoprodol;
+formula     C12H24N2O4;
+reviewStatus interim;
+InChIKey    OFZCIYFFPZCNJE-UHFFFAOYSA-N;
+MW          260.334;      // g/mol [origin=calculated method=formula-sum]
+Tc          828.88;      // K   [origin=predictive method=Tb/0.65]
+Pc          23.456;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0659;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          538.77;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      43933.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          357.15;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.3746153  1435.6079  -112.633);
+    Trange        (357.1  558.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1422.1296 -1.2225045 0.00039508467);
+    Trange        (357.1  538.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8220925  0.00140028  0);
+    Trange        (357.1  538.8);
+}
+surfaceTension   // network, screening only
+{
+    A     0.053787052;
+    B     0;
+    Tc    828.88;
+    n     1.10248;
+    Tmin  357.1;
+    Tmax  538.8;
+}

@@ -1,0 +1,49 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(hydroxyimino)-N -(4-methoxyphenyl)acetamide  (C9H10N2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2HydroxyiminoN4MethoxyphenylAcetamide;
+formula     C9H10N2O3;
+reviewStatus interim;
+InChIKey    MDEHFNBKDPLEEJ-UHFFFAOYSA-N;
+MW          194.190;      // g/mol [origin=calculated method=formula-sum]
+Tc          1022.76;      // K   [origin=predictive method=Tb/0.65]
+Pc          82.739;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4895;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          664.79;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      76906.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          457.60;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.642307  2365.1334  -154.692);
+    Trange        (457.6  684.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1842.1612 -1.9616058 0.00070666883);
+    Trange        (457.6  664.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4878838  0.001372  0);
+    Trange        (457.6  664.8);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-6.2536722 0.83168049 -0.00053845198 1.2711389e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -191413.5;      // J/mol ideal gas [network, indicative only]
+    s_298     488.059;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 131574.0; }
+}

@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: chlorotrimethylsilane  (C3H9ClSi)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        chlorotrimethylsilane;
+formula     C3H9ClSi;
+reviewStatus interim;
+InChIKey    IJOOHPMOJXWVHK-UHFFFAOYSA-N;
+MW          108.640;      // g/mol [origin=calculated method=formula-sum]
+Tc          511.74;      // K   [origin=predictive method=Tb/0.65]
+Pc          23.130;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0718;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          332.63;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      25777.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          218.00;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: boiling point within 25 K for half of the compounds
+    coefficients  (3.6114478  1068.3644  -36.333);
+    Trange        (218.0  352.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1163.475 -1.1726397 0.00047389462);
+    Trange        (218.0  332.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.9505322  0.00093971  0);
+    Trange        (218.0  332.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.204685;
+        B     1126.9789;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  218.0;
+        Tmax  332.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.064202829;
+    B     0;
+    Tc    511.74;
+    n     1.54643;
+    Tmin  218.0;
+    Tmax  332.6;
+}

@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethyl 4-isothiocyanatobenzoate  (C10H9NO2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethyl4Isothiocyanatobenzoate;
+formula     C10H9NO2S;
+reviewStatus interim;
+InChIKey    MLOJHUCMCKBDLV-UHFFFAOYSA-N;
+MW          207.247;      // g/mol [origin=calculated method=formula-sum]
+Tc          911.52;      // K   [origin=predictive method=Tb/0.65]
+Pc          60.028;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3908;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          592.49;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61502.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5179789  2224.8506  -99.4197);
+    Trange        (200.0  612.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1599.1996 -1.4390171 0.00049370344);
+    Trange        (200.0  592.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3326072  0.00145729  0);
+    Trange        (200.0  592.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.736802;
+        B     2358.2781;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  592.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.7534032;
+        D     -0.00055284;
+        E     0;
+        Tmin  200.0;
+        Tmax  592.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.074569864;
+    B     0;
+    Tc    911.52;
+    n     1.41142;
+    Tmin  200.0;
+    Tmax  592.5;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -110426.5;      // J/mol ideal gas [network, indicative only]
+    s_298     494.380;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 76643.0; }
+}

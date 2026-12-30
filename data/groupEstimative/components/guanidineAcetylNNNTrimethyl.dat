@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: guanidine, acetyl-N,N',N"-trimethyl-  (C6H13N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        guanidineAcetylNNNTrimethyl;
+formula     C6H13N3O;
+reviewStatus interim;
+InChIKey    PNNPCOPWRAYSQX-UHFFFAOYSA-N;
+MW          143.190;      // g/mol [origin=calculated method=formula-sum]
+Tc          790.97;      // K   [origin=predictive method=Tb/0.65]
+Pc          68.941;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4404;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          514.13;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54753.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7278083  2060.8951  -77.6952);
+    Trange        (200.0  534.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1329.3579 -1.1160382 0.00036998604);
+    Trange        (200.0  514.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1817847  0.00144272  0);
+    Trange        (200.0  514.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.37522;
+        B     1984.3217;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  514.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.06592835;
+    B     0;
+    Tc    790.97;
+    n     1.15215;
+    Tmin  200.0;
+    Tmax  514.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-4.5739951 0.67452705 -0.00036767352 6.2463746e-08);
+    Trange        (298.15  1000);
+}

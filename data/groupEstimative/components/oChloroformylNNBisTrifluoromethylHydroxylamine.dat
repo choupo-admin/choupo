@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: O-(chloroformyl)-N ,N -bis(trifluoromethyl)hydroxylamine  (C3ClF6NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        oChloroformylNNBisTrifluoromethylHydroxylamine;
+formula     C3ClF6NO2;
+reviewStatus interim;
+InChIKey    ADPIJPFGLVDJEK-UHFFFAOYSA-N;
+MW          231.476;      // g/mol [origin=calculated method=formula-sum]
+Tc          513.40;      // K   [origin=predictive method=Tb/0.65]
+Pc          36.329;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2204;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          333.71;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      30295.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9797438  1111.4271  -54.0389);
+    Trange        (200.0  353.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (2805.0108 -5.092733 0.0032969179);
+    Trange        (200.0  333.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1541505  0.00123872  0);
+    Trange        (200.0  333.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.103532;
+        B     1138.2152;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  333.7;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (46.454709 0.52920916 -0.00053294661 1.8710791e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1454252.0;      // J/mol ideal gas [network, indicative only]
+    s_298     474.945;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 41717.0; }
+}

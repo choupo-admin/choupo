@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: butanoic acid, 4-methoxy-2-methyl-4-oxo-2-phenyl-  (C12H14O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        butanoicAcid4Methoxy2Methyl4Oxo2Phenyl;
+formula     C12H14O4;
+reviewStatus interim;
+InChIKey    ULVCOLRNACKPHU-UHFFFAOYSA-N;
+MW          222.240;      // g/mol [origin=calculated method=formula-sum]
+Tc          914.37;      // K   [origin=predictive method=Tb/0.65]
+Pc          107.662;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5826;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          594.34;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72031.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.0023076  2343.9204  -125.236);
+    Trange        (200.0  614.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1552.6483 -1.3695296 0.0004622765);
+    Trange        (200.0  594.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.53089  0.00143348  0);
+    Trange        (200.0  594.3);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7465918;
+        D     -0.00036806;
+        E     0;
+        Tmin  200.0;
+        Tmax  594.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.062043868;
+    B     0;
+    Tc    914.37;
+    n     1.12968;
+    Tmin  200.0;
+    Tmax  594.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-17.919331 1.071082 -0.00071884457 1.8917346e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -698071.5;      // J/mol ideal gas [network, indicative only]
+    s_298     632.452;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 99585.0; }
+}

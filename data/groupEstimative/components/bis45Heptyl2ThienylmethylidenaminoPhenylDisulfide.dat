@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bis[4-(5-heptyl-2-thienylmethylidenamino)phenyl]disulfide  (C36H44N2S4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        bis45Heptyl2ThienylmethylidenaminoPhenylDisulfide;
+formula     C36H44N2S4;
+reviewStatus interim;
+InChIKey    KEADXRACIPDMQG-UHFFFAOYSA-N;
+MW          633.002;      // g/mol [origin=calculated method=formula-sum]
+Tm          356.20;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1541.503 -1.6852034 0.00065357443);
+    Trange        (356.2  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.9477109  0.00062767  0);
+    Trange        (356.2  550.0);
+}

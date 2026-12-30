@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Bromo-1-(4-bromophenyl)-ethanone  (C8H6Br2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Bromo14BromophenylEthanone;
+formula     C8H6Br2O;
+reviewStatus interim;
+InChIKey    FKJSFKCZZIXQIP-UHFFFAOYSA-N;
+MW          277.943;      // g/mol [origin=calculated method=formula-sum]
+Tc          909.55;      // K   [origin=predictive method=Tb/0.65]
+Pc          60.463;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3955;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          591.20;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61028.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5781569  2292.4137  -89.8503);
+    Trange        (390.0  611.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2353.3876 -1.913158 0.00058025007);
+    Trange        (390.0  591.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0614434  0.00161227  0);
+    Trange        (390.0  591.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.357709;
+        B     2301.1956;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  390.0;
+        Tmax  591.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.069332692;
+    B     0;
+    Tc    909.55;
+    n     1.23979;
+    Tmin  390.0;
+    Tmax  591.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-17.029328 0.76936088 -0.00063848725 2.128279e-07);
+    Trange        (298.15  1000);
+}

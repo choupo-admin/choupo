@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyclopropanecarboxylic acid, 2-methoxycarbonyl-3,3-diphenyl-  (C18H16O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cyclopropanecarboxylicAcid2Methoxycarbonyl33Diphenyl;
+formula     C18H16O4;
+reviewStatus interim;
+InChIKey    FWSCSGADQYKAAR-CABCVRRESA-N;
+MW          296.322;      // g/mol [origin=calculated method=formula-sum]
+Tc          1083.93;      // K   [origin=predictive method=Tb/0.65]
+Pc          46.075;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2962;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          704.55;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69508.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1237081  2318.5396  -141.527);
+    Trange        (200.0  724.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.9260488  0.00092753  0);
+    Trange        (200.0  704.6);
+}
+surfaceTension   // network, screening only
+{
+    A     0.067425226;
+    B     0;
+    Tc    1083.93;
+    n     1.50696;
+    Tmin  200.0;
+    Tmax  704.6;
+}

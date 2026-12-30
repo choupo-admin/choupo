@@ -1,31 +1,87 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: o-phenylenediamine  (C6H8N2, CAS 95-54-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,2-benzenediamine  (C6H8N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        oPhenylenediamine;
 formula     C6H8N2;
+reviewStatus interim;
 CAS         95-54-5;
 InChIKey    GEYOCULIXLDCMW-UHFFFAOYSA-N;
 MW          108.144;      // g/mol [origin=calculated method=formula-sum]
-Tc          757.47;      // K   [origin=predictive method=joback]
-Pc          53.749;      // bar [origin=predictive method=joback]
-omega       0.5462;      // -   [origin=predictive method=lee-kesler]
-Tb          513.60;      // K   [origin=predictive method=joback]
-HvapTb      53170.0;      // J/mol [origin=predictive method=joback]
+Tc          814.14;      // K   [origin=predictive method=Tb/0.65]
+Pc          69.983;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4451;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          529.19;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56628.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          374.70;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7352859  2117.7989  -81.4137);
+    Trange        (374.7  549.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1631.3266 -1.8275053 0.00072262582);
+    Trange        (374.7  529.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9084102  0.00176351  0);
+    Trange        (374.7  529.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.321324;
+        B     3218.4829;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  374.7;
+        Tmax  529.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.483645;
+        D     -0.0002217;
+        E     0;
+        Tmin  374.7;
+        Tmax  529.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.069957363;
+    B     0;
+    Tc    814.14;
+    n     0.678674;
+    Tmin  374.7;
+    Tmax  529.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-9.19 0.5592 -0.00035356 8.28e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-27.463294 0.63236838 -0.00043950843 1.2017512e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   79184.5;      // J/mol ideal gas [network, indicative only]
+    s_298     319.724;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 70178.0; }
 }
 groups
 {
@@ -33,9 +89,3 @@ groups
     joback ( { group dCH_ring; count 4; } { group dC_ring; count 2; } { group NH2; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "benzene-1,2-diamine" "1,2-benzenediamine" "1,2-phenylenediamine" "1,2-diaminobenzene" "2-aminoaniline" "orthamine" "o-benzenediamine" "o-diaminobenzene" "opda" "o-phenylene diamine" "poda" "c.i. oxidation base 16" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   125470.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     380.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=235320.0
-}

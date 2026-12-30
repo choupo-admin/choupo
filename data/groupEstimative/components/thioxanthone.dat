@@ -1,0 +1,65 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: thioxanthone  (C13H8OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        thioxanthone;
+formula     C13H8OS;
+reviewStatus interim;
+InChIKey    YRHRIQCWCFGUEQ-UHFFFAOYSA-N;
+MW          212.266;      // g/mol [origin=calculated method=formula-sum]
+Tc          1041.26;      // K   [origin=predictive method=Tb/0.65]
+Pc          33.978;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1975;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          676.82;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60332.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          486.60;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9016711  2206.322  -110.506);
+    Trange        (486.6  696.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3416429  0.0013314  0);
+    Trange        (486.6  676.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.529795;
+        B     2657.6492;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  486.6;
+        Tmax  676.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.056009357;
+    B     0;
+    Tc    1041.26;
+    n     0.97938;
+    Tmin  486.6;
+    Tmax  676.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-55.686758 1.0465358 -0.00085609953 2.8066892e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   92634.0;      // J/mol ideal gas [network, indicative only]
+    s_298     415.707;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 90637.0; }
+}

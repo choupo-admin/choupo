@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 4-t-butyl-1,2-dihydro-2-imino-1-methyl-  (C9H15N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine4TButyl12Dihydro2Imino1Methyl;
+formula     C9H15N3;
+reviewStatus interim;
+InChIKey    PIVHTROGBTZWBU-UHFFFAOYSA-N;
+MW          165.240;      // g/mol [origin=calculated method=formula-sum]
+Tc          972.09;      // K   [origin=predictive method=Tb/0.65]
+Pc          57.868;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3769;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          631.86;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65319.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4439777  2304.9915  -112.513);
+    Trange        (200.0  651.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1370.4421 -1.2031224 0.00040058031);
+    Trange        (200.0  631.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3179985  0.00148456  0);
+    Trange        (200.0  631.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.962238;
+        B     3737.8574;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  631.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.062421737;
+    B     0;
+    Tc    972.09;
+    n     1.40386;
+    Tmin  200.0;
+    Tmax  631.9;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   101793.0;      // J/mol ideal gas [network, indicative only]
+    s_298     499.508;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 26858.0; }
+}

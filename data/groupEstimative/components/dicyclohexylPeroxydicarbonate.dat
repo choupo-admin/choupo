@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dicyclohexyl peroxydicarbonate  (C14H22O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dicyclohexylPeroxydicarbonate;
+formula     C14H22O6;
+reviewStatus interim;
+InChIKey    BLCKNMAZFRMCJJ-UHFFFAOYSA-N;
+MW          286.324;      // g/mol [origin=calculated method=formula-sum]
+Tc          925.60;      // K   [origin=predictive method=Tb/0.65]
+Pc          44.887;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2915;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          601.64;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58071.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1892927  2088.5989  -102.403);
+    Trange        (200.0  621.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1400.8079 -0.99891499 0.00028366719);
+    Trange        (200.0  601.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7406314  0.00145937  0);
+    Trange        (200.0  601.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8526598;
+        D     -0.00037681;
+        E     0;
+        Tmin  200.0;
+        Tmax  601.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.063212215;
+    B     0;
+    Tc    925.60;
+    n     1.35991;
+    Tmin  200.0;
+    Tmax  601.6;
+}

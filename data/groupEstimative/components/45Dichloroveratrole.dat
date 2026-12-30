@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4,5-dichloroveratrole  (C8H8Cl2O2, CAS 2772-46-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 4,5-Dichloroveratrole  (C8H8Cl2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        45Dichloroveratrole;
 formula     C8H8Cl2O2;
+reviewStatus interim;
 CAS         2772-46-5;
 InChIKey    RJYXLZQZBLGBOM-UHFFFAOYSA-N;
-MW          207.05;      // g/mol [origin=calculated method=formula-sum]
-Tc          765.64;      // K   [origin=predictive method=joback]
-Pc          30.592;      // bar [origin=predictive method=joback]
-omega       0.5610;      // -   [origin=predictive method=lee-kesler]
-Tb          543.96;      // K   [origin=predictive method=joback]
-HvapTb      51254.0;      // J/mol [origin=predictive method=joback]
+MW          207.050;      // g/mol [origin=calculated method=formula-sum]
+Tc          851.89;      // K   [origin=predictive method=Tb/0.65]
+Pc          51.118;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3406;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          553.73;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54346.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4503379  2133.7198  -73.6598);
+    Trange        (200.0  573.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1613.8196 -1.1069952 0.00030790567);
+    Trange        (200.0  553.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3408902  0.00103254  0);
+    Trange        (200.0  553.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.427568;
+        B     2195.2456;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  553.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.8340138;
+        D     -0.00064296;
+        E     0;
+        Tmin  200.0;
+        Tmax  553.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.062721176;
+    B     0;
+    Tc    851.89;
+    n     1.0823;
+    Tmin  200.0;
+    Tmax  553.7;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +75,15 @@ idealGasHeatCapacity
     coefficients  (81.39 0.39364 -6.028e-05 -5.68e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group ACH; count 2; } { group AC; count 2; } { group CH3O; count 2; } { group ACCl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 2; } { group dCH_ring; count 2; } { group dC_ring; count 4; } { group Cl; count 2; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "1,2-bis(chloranyl)-4,5-dimethoxy-benzene" "1,2-dichloro-4,5-dimethoxybenzene" "1,2-dimethoxy-4,5-dichloro-benzene" "benzene, 1,2-dichloro-4,5-dimethoxy-" "benzene, 1,2-dichloro-4,5-dimethoxy-," "benzene,1,2-dichloro-4,5-dimethoxy-" "4,5-dichloroveratrole;1,2-dichloro-4,5-dimethoxybenzene;" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -302250.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     432.08;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-133860.0
 }
+groups
+{
+    unifac ( { group ACH; count 2; } { group AC; count 2; } { group CH3O; count 2; } { group ACCl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 2; } { group dCH_ring; count 2; } { group dC_ring; count 4; } { group Cl; count 2; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2-bis(chloranyl)-4,5-dimethoxy-benzene" "1,2-dichloro-4,5-dimethoxybenzene" "1,2-dimethoxy-4,5-dichloro-benzene" "benzene, 1,2-dichloro-4,5-dimethoxy-" "benzene, 1,2-dichloro-4,5-dimethoxy-," "benzene,1,2-dichloro-4,5-dimethoxy-" "4,5-dichloroveratrole;1,2-dichloro-4,5-dimethoxybenzene;" );

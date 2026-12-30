@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Proline, 1-[N -(trifluoroacetyl)-(l)-leucyl]methyl ester  (C14H21F3N2O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        proline1NTrifluoroacetylLLeucylMethylEster;
+formula     C14H21F3N2O4;
+reviewStatus interim;
+InChIKey    NJKAGNAUZZQVKS-UWVGGRQHSA-N;
+MW          338.326;      // g/mol [origin=calculated method=formula-sum]
+Tc          1062.38;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.357;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2594;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          690.55;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66218.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0053116  2205.4095  -139.14);
+    Trange        (200.0  710.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1655.9868 -1.5242868 0.00051848844);
+    Trange        (200.0  690.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.1358844  0.00097536  0);
+    Trange        (200.0  690.5);
+}

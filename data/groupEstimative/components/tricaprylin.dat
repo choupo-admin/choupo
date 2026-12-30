@@ -1,25 +1,65 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: tricaprylin  (C27H50O6, CAS 538-23-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,2,3-propanetriol trioctanoate  (C27H50O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        tricaprylin;
 formula     C27H50O6;
+reviewStatus interim;
 CAS         538-23-8;
 InChIKey    VLPFTAMPNXLGLX-UHFFFAOYSA-N;
 MW          470.691;      // g/mol [origin=calculated method=formula-sum]
-Tc          1228.57;      // K   [origin=predictive method=joback]
-Pc          6.973;      // bar [origin=predictive method=joback]
-omega       0.5312;      // -   [origin=predictive method=lee-kesler]
-Tb          991.58;      // K   [origin=predictive method=joback]
-HvapTb      97529.0;      // J/mol [origin=predictive method=joback]
+Tc          842.37;      // K   [origin=measured]
+Pc          5.000;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       1.0724;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          732.50;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      74391.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          282.75;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1440296  2364.7371  -161.071);
+    Trange        (282.8  752.5);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1200.1138 -0.9218034 0.00026593655);
+    Trange        (282.8  716.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  6.1910423  0.002449478  -1.4532e-06);
+    Trange        (282.8  716.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.579768;
+        B     2935.2222;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  282.8;
+        Tmax  716.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // measured-fit
+    {
+        A     0;
+        B     0;
+        C     -2.023452;
+        D     0.001285054;
+        E     -2.6676e-06;
+        Tmin  282.8;
+        Tmax  716.0;
+    }
 }
 idealGasHeatCapacity
 {
@@ -27,15 +67,15 @@ idealGasHeatCapacity
     coefficients  (52.89 2.41036 -0.0011644 1.383e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 3; } { group CH2; count 17; } { group CH; count 1; } { group CH2COO; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 3; } { group CH2; count 20; } { group CH; count 1; } { group COO; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "2,3-di(octanoyloxy)propyl octanoate" "trioctanoin" "glycerol tricaprylate" "glycerol trioctanoate" "trioctanoylglycerol" "caprylin" "rato" "glyceryl trioctanoate" "octanoin, tri-" "maceight" "glyceryl tricaprylate" "tricaprylic glyceride" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -1557730.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1352.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-757090.0
 }
+groups
+{
+    unifac ( { group CH3; count 3; } { group CH2; count 17; } { group CH; count 1; } { group CH2COO; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2; count 20; } { group CH; count 1; } { group COO; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,3-di(octanoyloxy)propyl octanoate" "trioctanoin" "glycerol tricaprylate" "glycerol trioctanoate" "trioctanoylglycerol" "caprylin" "rato" "glyceryl trioctanoate" "octanoin, tri-" "maceight" "glyceryl tricaprylate" "tricaprylic glyceride" );

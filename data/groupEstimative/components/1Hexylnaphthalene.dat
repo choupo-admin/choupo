@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-hexylnaphthalene  (C16H20, CAS 2876-53-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-hexylnaphthalene  (C16H20)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Hexylnaphthalene;
 formula     C16H20;
+reviewStatus interim;
 CAS         2876-53-1;
 InChIKey    XRJWGFXUIIXRNM-UHFFFAOYSA-N;
 MW          212.336;      // g/mol [origin=calculated method=formula-sum]
-Tc          830.68;      // K   [origin=predictive method=joback]
-Pc          20.793;      // bar [origin=predictive method=joback]
-omega       0.6366;      // -   [origin=predictive method=lee-kesler]
-Tb          616.32;      // K   [origin=predictive method=joback]
-HvapTb      55788.0;      // J/mol [origin=predictive method=joback]
+Tc          919.85;      // K   [origin=predictive method=Tb/0.65]
+Pc          51.116;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3369;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          597.90;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59448.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3598801  2182.6235  -96.6285);
+    Trange        (260.0  617.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1236.9573 -1.002693 0.00031181396);
+    Trange        (260.0  597.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5388282  0.00129402  0);
+    Trange        (260.0  597.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.141001;
+        B     2464.6484;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  260.0;
+        Tmax  597.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8604266;
+        D     -0.00046772;
+        E     0;
+        Tmin  260.0;
+        Tmax  597.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.053441158;
+    B     0;
+    Tc    919.85;
+    n     1.24829;
+    Tmin  260.0;
+    Tmax  597.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-62.705 1.38172 -0.00094748 2.609e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-86.278022 1.5174888 -0.0011034838 3.3271653e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   11747.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     575.547;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 80692.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 5; } { group dCH_ring; count 7; } { group dC_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "naphthalene, 1-hexyl-" "hexylnaphthalene" "naphthalene, hexyl-" "naphthalene, hexyl" "naphthalene, ar-hexyl-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   42560.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     557.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=293270.0
-}

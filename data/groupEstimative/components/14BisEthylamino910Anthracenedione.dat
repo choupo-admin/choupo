@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-bis(ethylamino)-9,10-anthracenedione  (C18H18N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        14BisEthylamino910Anthracenedione;
+formula     C18H18N2O2;
+reviewStatus interim;
+InChIKey    JUUJTYPMICHIEM-UHFFFAOYSA-N;
+MW          294.354;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.0862032  0.00060918  0);
+    Trange        (430.0  550.0);
+}

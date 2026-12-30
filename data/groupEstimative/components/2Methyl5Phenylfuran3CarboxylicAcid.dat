@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-methyl-5-phenylfuran-3-carboxylic acid  (C12H10O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Methyl5Phenylfuran3CarboxylicAcid;
+formula     C12H10O3;
+reviewStatus interim;
+InChIKey    VLMNACSEESRUAK-UHFFFAOYSA-N;
+MW          202.209;      // g/mol [origin=calculated method=formula-sum]
+Tc          1033.01;      // K   [origin=predictive method=Tb/0.65]
+Pc          38.164;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2353;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          671.45;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62248.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          458.10;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9893461  2200.4522  -119.08);
+    Trange        (458.1  691.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3968555  0.00136775  0);
+    Trange        (458.1  671.5);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8395186;
+        D     -6.277e-05;
+        E     0;
+        Tmin  458.1;
+        Tmax  671.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.054236785;
+    B     0;
+    Tc    1033.01;
+    n     0.999016;
+    Tmin  458.1;
+    Tmax  671.5;
+}

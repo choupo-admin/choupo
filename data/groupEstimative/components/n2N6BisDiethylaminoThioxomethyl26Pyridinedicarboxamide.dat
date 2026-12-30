@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N2,N6-bis[(diethylamino)thioxomethyl]-2,6-pyridinedicarboxamide  (C17H25N5O2S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n2N6BisDiethylaminoThioxomethyl26Pyridinedicarboxamide;
+formula     C17H25N5O2S2;
+reviewStatus interim;
+InChIKey    WICNAZQAIGNDSX-UHFFFAOYSA-N;
+MW          395.540;      // g/mol [origin=calculated method=formula-sum]
+surfaceTension   // network, screening only
+{
+    A     0.1969199;
+    B     0;
+    Tc    1153.85;
+    n     4.91383;
+    Tmin  490.0;
+    Tmax  550.0;
+}

@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Benzoylecgonine  (C16H19NO4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzoylecgonine_GVGYEFKIHJTNQZRFQIPJPRSA;
+formula     C16H19NO4;
+reviewStatus interim;
+InChIKey    GVGYEFKIHJTNQZ-RFQIPJPRSA-N;
+MW          289.331;      // g/mol [origin=calculated method=formula-sum]
+Tc          1081.46;      // K   [origin=predictive method=Tb/0.65]
+Pc          33.897;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1943;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          702.95;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63202.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8439656  2205.0921  -128.441);
+    Trange        (470.0  722.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.9138763  0.00085589  0);
+    Trange        (470.0  702.9);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-32.410472 1.3995787 -0.00093328093 2.4187767e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propane, 1-butylcarbonyl-3-dimethylamino-3-methyl-1,1-diphenyl-  (C23H31NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        propane1Butylcarbonyl3Dimethylamino3Methyl11Diphenyl;
+formula     C23H31NO;
+reviewStatus interim;
+InChIKey    DUURDWSSXDZDJX-UHFFFAOYSA-N;
+MW          337.507;      // g/mol [origin=calculated method=formula-sum]
+Tc          1105.13;      // K   [origin=predictive method=Tb/0.65]
+Pc          29.648;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1494;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          718.33;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61935.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7145046  2193.9565  -126.777);
+    Trange        (200.0  738.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1279.2749 -0.99051501 0.00029236273);
+    Trange        (200.0  718.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.1073302  0.00089919  0);
+    Trange        (200.0  718.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.87656;
+        B     3834.7012;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  718.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.055787574;
+    B     0;
+    Tc    1105.13;
+    n     1.71091;
+    Tmin  200.0;
+    Tmax  718.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-102.37986 2.2145691 -0.0015224802 4.2464309e-07);
+    Trange        (298.15  1000);
+}

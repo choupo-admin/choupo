@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine-2,4,6(1H,3H,5H)-trione, 5-ethyl-5-pentyl-  (C11H18N2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine2461H3H5HTrione5Ethyl5Pentyl;
+formula     C11H18N2O3;
+reviewStatus interim;
+InChIKey    XYGXSCVUMIDZRR-UHFFFAOYSA-N;
+MW          226.276;      // g/mol [origin=calculated method=formula-sum]
+Tc          1019.49;      // K   [origin=predictive method=Tb/0.65]
+Pc          74.111;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4545;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          662.67;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      74218.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5723525  2362.2248  -145.387);
+    Trange        (200.0  682.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1477.9793 -1.3225943 0.00044339428);
+    Trange        (200.0  662.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5956142  0.0014569  0);
+    Trange        (200.0  662.7);
+}
+surfaceTension   // network, screening only
+{
+    A     0.072274883;
+    B     0;
+    Tc    1019.49;
+    n     1.65035;
+    Tmin  200.0;
+    Tmax  662.7;
+}

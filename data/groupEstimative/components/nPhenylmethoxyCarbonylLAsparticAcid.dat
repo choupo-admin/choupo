@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-[(Phenylmethoxy) carbonyl]-L-aspartic acid  (C12H13NO6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nPhenylmethoxyCarbonylLAsparticAcid;
+formula     C12H13NO6;
+reviewStatus interim;
+InChIKey    XYXYXSKSTZAEJW-VIFPVBQESA-N;
+MW          267.237;      // g/mol [origin=calculated method=formula-sum]
+Tc          750.26;      // K   [origin=predictive method=Tb/0.65]
+Pc          30.803;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1510;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          487.67;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44488.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.5191784  1263.3665  -128.091);
+    Trange        (400.0  507.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1909.9584 -2.0590601 0.00079463159);
+    Trange        (400.0  487.7);
+}
+surfaceTension   // network, screening only
+{
+    A     0.068501861;
+    B     0;
+    Tc    750.26;
+    n     0.96872;
+    Tmin  400.0;
+    Tmax  487.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (12.605633 1.02344 -0.00063562556 1.3936422e-07);
+    Trange        (298.15  1000);
+}

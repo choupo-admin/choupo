@@ -1,25 +1,27 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: pentabromophenol  (C6HBr5O, CAS 608-71-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: pentabromophenol  (C6HBr5O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        pentabromophenol;
 formula     C6HBr5O;
+reviewStatus interim;
 CAS         608-71-9;
 InChIKey    SVHOVVJFOWGYJO-UHFFFAOYSA-N;
 MW          488.593;      // g/mol [origin=calculated method=formula-sum]
-Tc          1099.37;      // K   [origin=predictive method=joback]
-Pc          94.443;      // bar [origin=predictive method=joback]
-omega       1.2279;      // -   [origin=predictive method=lee-kesler]
-Tb          794.90;      // K   [origin=predictive method=joback]
-HvapTb      79063.0;      // J/mol [origin=predictive method=joback]
+Tc          1061.02;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.877;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2691;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          689.66;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65043.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          496.30;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1425739  2395.83  -110.519);
+    Trange        (496.3  709.7);
 }
 idealGasHeatCapacity
 {
@@ -27,15 +29,15 @@ idealGasHeatCapacity
     coefficients  (52.76 0.6025 -0.000679 2.897e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group AC; count 5; } { group ACOH; count 1; } { group Br; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group dC_ring; count 6; } { group Br; count 5; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "2,3,4,5,6-pentakis(bromanyl)phenol" "flammex 5bp" "phenol, pentabromo-" "2,3,4,5,6-pentabromophenol" "phenol, 2,3,4,5,6-pentabromo-" "pbr" "pentabromfenol" "phenol,2,3,4,5,6-pentabromo-" "h194" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -22180.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     540.29;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-9490.0
 }
+groups
+{
+    unifac ( { group AC; count 5; } { group ACOH; count 1; } { group Br; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group dC_ring; count 6; } { group Br; count 5; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,3,4,5,6-pentakis(bromanyl)phenol" "flammex 5bp" "phenol, pentabromo-" "2,3,4,5,6-pentabromophenol" "phenol, 2,3,4,5,6-pentabromo-" "pbr" "pentabromfenol" "phenol,2,3,4,5,6-pentabromo-" "h194" );

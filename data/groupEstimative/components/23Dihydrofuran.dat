@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,3-dihydrofuran  (C4H6O, CAS 1191-99-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,3-dihydrofuran  (C4H6O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        23Dihydrofuran;
 formula     C4H6O;
+reviewStatus interim;
 CAS         1191-99-7;
 InChIKey    JKTCBAGSMQIFNL-UHFFFAOYSA-N;
 MW          70.091;      // g/mol [origin=calculated method=formula-sum]
-Tc          538.24;      // K   [origin=predictive method=joback]
-Pc          53.907;      // bar [origin=predictive method=joback]
-omega       0.2259;      // -   [origin=predictive method=lee-kesler]
-Tb          337.18;      // K   [origin=predictive method=joback]
-HvapTb      29866.0;      // J/mol [origin=predictive method=joback]
+Tc          501.77;      // K   [origin=predictive method=Tb/0.65]
+Pc          39.433;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2518;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          326.15;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      29897.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1547597  1172.566  -43.5374);
+    Trange        (200.0  346.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1343.4738 -1.7177269 0.00084906897);
+    Trange        (200.0  326.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.4209845  0.00119363  0);
+    Trange        (200.0  326.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.59669;
+        B     815.49451;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  326.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.2897962;
+        D     -0.00201054;
+        E     0;
+        Tmin  200.0;
+        Tmax  326.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.088729679;
+    B     0;
+    Tc    501.77;
+    n     1.29769;
+    Tmin  200.0;
+    Tmax  326.1;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +75,15 @@ idealGasHeatCapacity
     coefficients  (-42.07 0.483 -0.00034998 9.96e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2; count 1; } { group CH=CH; count 1; } { group FCH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH2_ring; count 2; } { group dCH_ring; count 2; } { group O_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "furan, 2,3-dihydro-" "4,5-dihydrofuran" "dihydrofuran" "furan, dihydro-" "dihydrofurane" "furan,3-dihydro-" "2,3-dhf" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -119290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     215.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-29100.0
 }
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH=CH; count 1; } { group FCH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2_ring; count 2; } { group dCH_ring; count 2; } { group O_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "furan, 2,3-dihydro-" "4,5-dihydrofuran" "dihydrofuran" "furan, dihydro-" "dihydrofurane" "furan,3-dihydro-" "2,3-dhf" );

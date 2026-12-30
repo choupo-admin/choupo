@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-(7-undecenyloxy)phenyl 5-methoxy-2-thiophenecarboxylate  (C23H30O4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        47UndecenyloxyPhenyl5Methoxy2Thiophenecarboxylate;
+formula     C23H30O4S;
+reviewStatus interim;
+InChIKey    HNFSJSJDJTWHDR-UHFFFAOYSA-N;
+MW          402.549;      // g/mol [origin=calculated method=formula-sum]
+Tm          334.10;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1395.9963 -1.1713803 0.00037240814);
+    Trange        (334.1  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.3272889  0.00095168  0);
+    Trange        (334.1  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.853776;
+        B     3969.5818;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  334.1;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.07436083;
+    B     0;
+    Tc    1153.85;
+    n     2.36171;
+    Tmin  334.1;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-62.105823 2.3214683 -0.0015376028 4.0220285e-07);
+    Trange        (298.15  1000);
+}

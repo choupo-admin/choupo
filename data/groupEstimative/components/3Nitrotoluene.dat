@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-nitrotoluene  (C7H7NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Nitrotoluene;
+formula     C7H7NO2;
+reviewStatus interim;
+InChIKey    QZYHIOPPLUPUJF-UHFFFAOYSA-N;
+MW          137.138;      // g/mol [origin=calculated method=formula-sum]
+Tc          817.25;      // K   [origin=predictive method=Tb/0.65]
+Pc          36.018;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2259;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          531.21;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      46585.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: boiling point within 25 K for half of the compounds
+    coefficients  (4.1828299  2023.4259  -46.8036);
+    Trange        (290.0  551.2);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1473.1566 -1.1862107 0.00037043101);
+    Trange        (290.0  531.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8427156  0.00155649  0);
+    Trange        (290.0  531.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -10.619279;
+        B     1299.0959;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  531.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5971494;
+        D     -0.00116008;
+        E     0;
+        Tmin  290.0;
+        Tmax  531.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.062863398;
+    B     0;
+    Tc    817.25;
+    n     0.989321;
+    Tmin  290.0;
+    Tmax  531.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-14.699089 0.64989212 -0.00045961993 1.2677313e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   31249.0;      // J/mol ideal gas [network, indicative only]
+    s_298     383.338;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 59200.0; }
+}

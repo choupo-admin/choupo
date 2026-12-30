@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-fluoro-2-methylaniline  (C7H8FN, CAS 452-71-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 4-fluoro-2-methylaniline  (C7H8FN)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4Fluoro2Methylaniline;
 formula     C7H8FN;
+reviewStatus interim;
 CAS         452-71-1;
 InChIKey    KMHLGVTVACLEJE-UHFFFAOYSA-N;
 MW          125.146;      // g/mol [origin=calculated method=formula-sum]
-Tc          685.29;      // K   [origin=predictive method=joback]
-Pc          40.210;      // bar [origin=predictive method=joback]
-omega       0.4710;      // -   [origin=predictive method=lee-kesler]
-Tb          468.20;      // K   [origin=predictive method=joback]
-HvapTb      44600.0;      // J/mol [origin=predictive method=joback]
+Tc          738.68;      // K   [origin=predictive method=Tb/0.65]
+Pc          54.496;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3628;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          480.14;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47849.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5295563  1887.6654  -62.8726);
+    Trange        (290.0  500.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1498.0764 -1.4265001 0.00051590139);
+    Trange        (290.0  480.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9239358  0.0016122  0);
+    Trange        (290.0  480.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.205042;
+        B     1911.1748;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  480.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6704812;
+        D     -0.00068909;
+        E     0;
+        Tmin  290.0;
+        Tmax  480.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.060939356;
+    B     0;
+    Tc    738.68;
+    n     0.883962;
+    Tmin  290.0;
+    Tmax  480.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (3.8 0.54462 -0.00031392 6.44e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-38.958069 0.76506025 -0.0005838766 1.8107538e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -135680.5;      // J/mol ideal gas [network, indicative only]
+    s_298     357.706;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 59800.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group F; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-fluoranyl-2-methyl-aniline" "2-amino-5-fluorotoluene" "benzenamine, 4-fluoro-2-methyl-" "4-fluoro-o-toluidine" "4-fluoro-2-methylbenzenamine" "6-amino-3-fluorotoluene" "o-toluidine, 4-fluoro-" "4-fluorotoluidine" "3-fluoro-6-aminotoluene" "2-methyl-4-fluoroaniline" "2-amino -5-fluorotoluene" "zr df b1" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -136540.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     393.2;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-27150.0
-}

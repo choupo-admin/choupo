@@ -1,31 +1,72 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-(4-(4-chlorophenyl)-3-phenylbut-2-enyl)pyrrolidine  (C20H22ClN, CAS 91-82-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: pyrrolidine, 1-(4-p-chlorophenyl)-3-phenyl)but-2-enyl-  (C20H22ClN)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        144Chlorophenyl3Phenylbut2EnylPyrrolidine;
 formula     C20H22ClN;
+reviewStatus interim;
 CAS         91-82-7;
 InChIKey    WDYYVNNRTDZKAZ-UHFFFAOYSA-N;
 MW          311.853;      // g/mol [origin=calculated method=formula-sum]
-Tc          1031.56;      // K   [origin=predictive method=joback]
-Pc          19.153;      // bar [origin=predictive method=joback]
-omega       0.7770;      // -   [origin=predictive method=lee-kesler]
-Tb          785.13;      // K   [origin=predictive method=joback]
-HvapTb      72188.0;      // J/mol [origin=predictive method=joback]
+Tc          1098.51;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.528;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2636;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          714.03;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67849.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0717413  2378.3467  -129.098);
+    Trange        (330.0  734.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1390.794 -1.0866546 0.00031480216);
+    Trange        (330.0  714.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8912718  0.00107489  0);
+    Trange        (330.0  714.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.845415;
+        B     3430.0991;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  714.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.05818542;
+    B     0;
+    Tc    1098.51;
+    n     1.66347;
+    Tmin  330.0;
+    Tmax  714.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-141.778 2.0049 -0.00150786 4.461e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-92.306622 1.8158242 -0.0013334526 4.0024029e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   251660.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     726.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=559590.0
 }
 groups
 {
@@ -33,9 +74,3 @@ groups
     joback ( { group CH2; count 2; } { group dCH; count 1; } { group dC; count 1; } { group CH2_ring; count 4; } { group dCH_ring; count 9; } { group dC_ring; count 3; } { group Cl; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-[4-(4-chlorophenyl)-3-phenyl-but-2-enyl]pyrrolidine" "1-[4-(4-chlorophenyl)-3-phenylbut-2-enyl]pyrrolidine" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   251660.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     726.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=559590.0
-}

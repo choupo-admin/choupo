@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,6-Naphthoquinone  (C10H6O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        26Naphthoquinone;
+formula     C10H6O2;
+reviewStatus interim;
+InChIKey    SLBHRPOLVUEFSG-UHFFFAOYSA-N;
+MW          158.156;      // g/mol [origin=calculated method=formula-sum]
+Tc          931.73;      // K   [origin=predictive method=Tb/0.65]
+Pc          51.276;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3358;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          605.63;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60726.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3123283  2144.631  -107.642);
+    Trange        (410.0  625.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0461438  0.00163519  0);
+    Trange        (410.0  605.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.751805;
+        B     1970.4225;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  410.0;
+        Tmax  605.6;
+    }
+}

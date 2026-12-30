@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 5-amino-2-methylthio-  (C6H8N2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine5Amino2Methylthio;
+formula     C6H8N2S;
+reviewStatus interim;
+InChIKey    BEMNZDZGBAGRAT-UHFFFAOYSA-N;
+MW          140.204;      // g/mol [origin=calculated method=formula-sum]
+Tc          836.13;      // K   [origin=predictive method=Tb/0.65]
+Pc          57.211;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3785;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          543.48;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54994.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5618061  2134.4643  -74.9989);
+    Trange        (200.0  563.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1619.8176 -1.6967196 0.00066513741);
+    Trange        (200.0  543.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.096211  0.00162771  0);
+    Trange        (200.0  543.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.059896;
+        B     2917.1277;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  543.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5488128;
+        D     -0.00042826;
+        E     0;
+        Tmin  200.0;
+        Tmax  543.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.080057104;
+    B     0;
+    Tc    836.13;
+    n     1.12343;
+    Tmin  200.0;
+    Tmax  543.5;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   130859.5;      // J/mol ideal gas [network, indicative only]
+    s_298     384.570;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 72002.0; }
+}

@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 2-hydrazinocarbonyl-  (C6H7N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine2Hydrazinocarbonyl;
+formula     C6H7N3O;
+reviewStatus interim;
+InChIKey    BAQLNPIEFOYKNB-UHFFFAOYSA-N;
+MW          137.142;      // g/mol [origin=calculated method=formula-sum]
+Tc          1094.23;      // K   [origin=predictive method=Tb/0.65]
+Pc          25.493;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0995;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          711.25;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58225.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.5821081  2127.5052  -116.376);
+    Trange        (200.0  731.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1810.1432 -2.1851489 0.0009063595);
+    Trange        (200.0  711.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2531764  0.00125656  0);
+    Trange        (200.0  711.3);
+}

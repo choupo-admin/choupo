@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3-dihydro-5-methoxy-2H-benzimidazole-2-thione  (C8H8N2OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        13Dihydro5Methoxy2HBenzimidazole2Thione;
+formula     C8H8N2OS;
+reviewStatus interim;
+InChIKey    KOFBRZWVWJCLGM-UHFFFAOYSA-N;
+MW          180.225;      // g/mol [origin=calculated method=formula-sum]
+Tc          1074.71;      // K   [origin=predictive method=Tb/0.65]
+Pc          39.245;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2443;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          698.56;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65385.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0082692  2289.0307  -126.669);
+    Trange        (520.0  718.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3192518  0.0014116  0);
+    Trange        (520.0  698.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.354795;
+        B     3774.3643;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  520.0;
+        Tmax  698.6;
+    }
+}

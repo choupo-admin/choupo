@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dibromochlorofluoromethane  (CBr2ClF)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dibromochlorofluoromethane;
+formula     CBr2ClF;
+reviewStatus interim;
+InChIKey    HEDKQVNHJZBFQR-UHFFFAOYSA-N;
+MW          226.267;      // g/mol [origin=calculated method=formula-sum]
+Tc          537.97;      // K   [origin=predictive method=Tb/0.65]
+Pc          35.175;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2143;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          349.68;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      30868.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0647266  1249.4686  -41.8575);
+    Trange        (200.0  369.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (3366.895 -3.7065093 0.0016100122);
+    Trange        (200.0  349.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.5468354  0.00098265  0);
+    Trange        (200.0  349.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.194839;
+        B     995.56873;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  349.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.14315516;
+    B     0;
+    Tc    537.97;
+    n     2.0075;
+    Tmin  200.0;
+    Tmax  349.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (55.601902 0.15618717 -0.00025923093 1.2280675e-07);
+    Trange        (298.15  1000);
+}

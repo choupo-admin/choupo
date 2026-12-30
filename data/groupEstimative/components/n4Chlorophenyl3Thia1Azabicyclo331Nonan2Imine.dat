@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(4-chlorophenyl)-3-thia-1-azabicyclo[3.3.1]nonan-2-imine  (C13H15ClN2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n4Chlorophenyl3Thia1Azabicyclo331Nonan2Imine;
+formula     C13H15ClN2S;
+reviewStatus interim;
+InChIKey    SQLMSKHIGSHVAM-UHFFFAOYSA-N;
+MW          266.787;      // g/mol [origin=calculated method=formula-sum]
+Tc          1092.13;      // K   [origin=predictive method=Tb/0.65]
+Pc          48.082;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3123;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          709.88;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70415.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          411.80;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2051553  2416.2334  -134.513);
+    Trange        (411.8  729.9);
+}

@@ -1,0 +1,46 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-methylphenyl acridine-9-carboxylate  (C21H15NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4MethylphenylAcridine9Carboxylate;
+formula     C21H15NO2;
+reviewStatus interim;
+InChIKey    HKIRIKCRHRCBLA-UHFFFAOYSA-N;
+MW          313.356;      // g/mol [origin=calculated method=formula-sum]
+Tm          446.00;      // K   [origin=measured]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.929945  0.00095248  0);
+    Trange        (446.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.886975;
+        B     3768.0657;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  446.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.069821717;
+    B     0;
+    Tc    1153.85;
+    n     2.01795;
+    Tmin  446.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-102.36722 1.8482555 -0.0014486664 4.5577776e-07);
+    Trange        (298.15  1000);
+}

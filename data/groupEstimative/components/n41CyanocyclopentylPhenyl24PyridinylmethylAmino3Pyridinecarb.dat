@@ -1,0 +1,21 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-[4-(1-cyanocyclopentyl)phenyl]-2-[(4-pyridinylmethyl)amino]-3-pyridinecarboxamide  (C24H23N5O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n41CyanocyclopentylPhenyl24PyridinylmethylAmino3Pyridinecarb;
+formula     C24H23N5O;
+reviewStatus interim;
+InChIKey    WPEWQEMJFLWMLV-UHFFFAOYSA-N;
+MW          397.482;      // g/mol [origin=calculated method=formula-sum]
+Tm          433.50;      // K   [origin=measured]
+surfaceTension   // network, screening only
+{
+    A     0.16949365;
+    B     0;
+    Tc    1153.85;
+    n     4.34128;
+    Tmin  433.5;
+    Tmax  550.0;
+}

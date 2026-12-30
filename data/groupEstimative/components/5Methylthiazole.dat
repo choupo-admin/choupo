@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-methylthiazole  (C4H5NS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        5Methylthiazole;
+formula     C4H5NS;
+reviewStatus interim;
+InChIKey    RLYUNPNLXMSXAX-UHFFFAOYSA-N;
+MW          99.151;      // g/mol [origin=calculated method=formula-sum]
+Tc          660.88;      // K   [origin=predictive method=Tb/0.65]
+Pc          46.567;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3126;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          429.57;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      40599.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          232.80;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4431156  1713.4162  -43.4413);
+    Trange        (232.8  449.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1560.9594 -1.6947144 0.00070146799);
+    Trange        (232.8  429.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.6987983  0.00131287  0);
+    Trange        (232.8  429.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.231128;
+        B     1364.3884;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  232.8;
+        Tmax  429.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.071195443;
+    B     0;
+    Tc    660.88;
+    n     1.00527;
+    Tmin  232.8;
+    Tmax  429.6;
+}

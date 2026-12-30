@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N'-Diphenylcarbodiimide  (C13H10N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nNDiphenylcarbodiimide;
+formula     C13H10N2;
+reviewStatus interim;
+InChIKey    CMESPBFFDMPSIY-UHFFFAOYSA-N;
+MW          194.237;      // g/mol [origin=calculated method=formula-sum]
+Tc          903.40;      // K   [origin=predictive method=Tb/0.65]
+Pc          49.643;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3260;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          587.21;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58135.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3060345  2099.8868  -98.8984);
+    Trange        (450.0  607.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3580524  0.00120217  0);
+    Trange        (450.0  587.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.03191;
+        B     1986.8156;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  450.0;
+        Tmax  587.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.052864683;
+    B     0;
+    Tc    903.40;
+    n     0.915961;
+    Tmin  450.0;
+    Tmax  587.2;
+}

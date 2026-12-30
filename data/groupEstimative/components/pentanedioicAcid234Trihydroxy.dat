@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pentanedioic acid, 2,3,4-trihydroxy-  (C5H8O7)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pentanedioicAcid234Trihydroxy;
+formula     C5H8O7;
+reviewStatus interim;
+InChIKey    NPTTZSYLTYJCPR-UHFFFAOYSA-N;
+MW          180.112;      // g/mol [origin=calculated method=formula-sum]
+Tc          1127.96;      // K   [origin=predictive method=Tb/0.65]
+Pc          53.618;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3426;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          733.17;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      76508.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.181696  2345.7017  -171.462);
+    Trange        (200.0  753.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2503.1959 -3.3443523 0.0014833543);
+    Trange        (200.0  733.2);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (75.122028 0.46204773 -0.00015288317 -2.7854813e-08);
+    Trange        (298.15  1000);
+}

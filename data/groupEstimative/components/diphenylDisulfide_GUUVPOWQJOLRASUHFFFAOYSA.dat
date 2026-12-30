@@ -1,0 +1,78 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diphenyl disulfide  (C12H10S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diphenylDisulfide_GUUVPOWQJOLRASUHFFFAOYSA;
+formula     C12H10S2;
+reviewStatus interim;
+InChIKey    GUUVPOWQJOLRAS-UHFFFAOYSA-N;
+MW          218.332;      // g/mol [origin=calculated method=formula-sum]
+Tc          996.22;      // K   [origin=predictive method=Tb/0.65]
+Pc          33.764;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1966;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          647.54;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57321.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          332.15;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9263265  2152.6739  -98.477);
+    Trange        (332.1  667.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1548.7394 -1.2760672 0.00039091791);
+    Trange        (332.1  647.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3785556  0.0013088  0);
+    Trange        (332.1  647.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.699693;
+        B     2370.5107;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  332.1;
+        Tmax  647.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.0896608;
+        D     0.00016114;
+        E     0;
+        Tmin  332.1;
+        Tmax  647.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.060521272;
+    B     0;
+    Tc    996.22;
+    n     1.15662;
+    Tmin  332.1;
+    Tmax  647.5;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   243500.0;      // J/mol ideal gas [measured]
+    s_298     454.284;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 93200.0; }
+}

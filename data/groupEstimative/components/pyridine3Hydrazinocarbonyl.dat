@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 3-hydrazinocarbonyl-  (C6H7N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine3Hydrazinocarbonyl;
+formula     C6H7N3O;
+reviewStatus interim;
+InChIKey    KFUSANSHCADHNJ-UHFFFAOYSA-N;
+MW          137.142;      // g/mol [origin=calculated method=formula-sum]
+Tc          1151.54;      // K   [origin=predictive method=Tb/0.65]
+Pc          22.308;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0544;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          748.50;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58629.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.4442292  2163.0359  -119.44);
+    Trange        (200.0  768.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1844.7382 -2.2414817 0.00092379595);
+    Trange        (200.0  748.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1908616  0.00137735  0);
+    Trange        (200.0  748.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.705746;
+        B     4759.3628;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  748.5;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-11.880185 0.6361268 -0.00041481974 9.66181e-08);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1-dimethylcyclooctadecane  (C20H40)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        11Dimethylcyclooctadecane;
+formula     C20H40;
+reviewStatus interim;
+InChIKey    WUDKLDBIKLCPOP-UHFFFAOYSA-N;
+MW          280.540;      // g/mol [origin=calculated method=formula-sum]
+Tc          974.12;      // K   [origin=predictive method=Tb/0.65]
+Pc          27.496;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1220;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          633.18;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53762.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          283.20;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.5921369  1836.3188  -121.159);
+    Trange        (283.2  653.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1029.1353 -0.62490494 0.00015196533);
+    Trange        (283.2  633.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.9064696  0.00148412  0);
+    Trange        (283.2  633.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.057329;
+        B     3242.8853;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  283.2;
+        Tmax  633.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.047799472;
+    B     0;
+    Tc    974.12;
+    n     1.17217;
+    Tmin  283.2;
+    Tmax  633.2;
+}

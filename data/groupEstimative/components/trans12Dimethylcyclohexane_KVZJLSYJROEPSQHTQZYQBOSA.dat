@@ -1,0 +1,82 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trans-1,2-dimethylcyclohexane  (C8H16)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        trans12Dimethylcyclohexane_KVZJLSYJROEPSQHTQZYQBOSA;
+formula     C8H16;
+reviewStatus interim;
+InChIKey    KVZJLSYJROEPSQ-HTQZYQBOSA-N;
+MW          112.216;      // g/mol [origin=calculated method=formula-sum]
+Tc          596.30;      // K   [origin=measured]
+Pc          28.730;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2163;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          395.85;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35041.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8324229  1253.6549  -68.2435);
+    Trange        (200.0  415.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1133.1878 -1.376544 0.00063650485);
+    Trange        (200.0  395.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.7140343  0.0021139  0);
+    Trange        (200.0  395.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.285075;
+        B     1227.9426;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  395.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5036838;
+        D     -0.00230641;
+        E     0;
+        Tmin  200.0;
+        Tmax  395.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.074012587;
+    B     0;
+    Tc    596.30;
+    n     1.57549;
+    Tmin  200.0;
+    Tmax  395.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (-34.985042 0.79213156 -0.00051638764 1.397729e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    dHf_298   -179870.0;      // J/mol ideal gas [measured]
+    s_298     370.910;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 38900.0; }
+}

@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,5-Tetramethyleneoxazole, 2-dimethylamino-  (C9H14N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        45Tetramethyleneoxazole2Dimethylamino;
+formula     C9H14N2O;
+reviewStatus interim;
+InChIKey    LITRNITWYASMHZ-UHFFFAOYSA-N;
+MW          166.224;      // g/mol [origin=calculated method=formula-sum]
+Tc          756.87;      // K   [origin=predictive method=Tb/0.65]
+Pc          50.263;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3368;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          491.97;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47752.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4803064  1942.8363  -57.7751);
+    Trange        (200.0  512.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1372.4462 -1.2038647 0.00041607354);
+    Trange        (200.0  492.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2135712  0.00139484  0);
+    Trange        (200.0  492.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.529711;
+        B     2030.1167;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  492.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.067682449;
+    B     0;
+    Tc    756.87;
+    n     1.31957;
+    Tmin  200.0;
+    Tmax  492.0;
+}

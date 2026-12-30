@@ -1,31 +1,72 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: dipiperidinomethane  (C11H22N2, CAS 880-09-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: bis(piperidino)methane  (C11H22N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        dipiperidinomethane;
 formula     C11H22N2;
+reviewStatus interim;
 CAS         880-09-1;
 InChIKey    LRKYLKBLUJXTFL-UHFFFAOYSA-N;
 MW          182.311;      // g/mol [origin=calculated method=formula-sum]
-Tc          728.86;      // K   [origin=predictive method=joback]
-Pc          29.155;      // bar [origin=predictive method=joback]
-omega       0.5197;      // -   [origin=predictive method=lee-kesler]
-Tb          516.06;      // K   [origin=predictive method=joback]
-HvapTb      45298.0;      // J/mol [origin=predictive method=joback]
+Tc          830.16;      // K   [origin=predictive method=Tb/0.65]
+Pc          31.113;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1666;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          539.60;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47059.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.7834775  1690.5341  -92.106);
+    Trange        (200.0  559.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1163.6361 -0.81044573 0.00022904037);
+    Trange        (200.0  539.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3670715  0.00159401  0);
+    Trange        (200.0  539.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.407743;
+        B     2638.2471;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  539.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.055678963;
+    B     0;
+    Tc    830.16;
+    n     1.06093;
+    Tmin  200.0;
+    Tmax  539.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-161.339 1.613 -0.0011654 3.299e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-37.442922 1.0735474 -0.00065775881 1.5591061e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   26330.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     600.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=351820.0
 }
 groups
 {
@@ -33,9 +74,3 @@ groups
     joback ( { group CH2; count 1; } { group CH2_ring; count 10; } { group N; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-(piperidin-1-ylmethyl)piperidine" "piperidine, 1,1'-methylenebis-" "bis(piperidino)methane" "1,1'-methylenedipiperidine" "methylenedipiperidine" "methylenebispiperidine" "piperidine, 1,1'-methylenedi-" "1,1'-methylenediperidine" "(piperidylmethyl)piperidine" "piperidine,1'-methylenedi-" "piperidine,1'-methylenebis-" "piperidine, 1,1'-methylenedi- (8ci)" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   26330.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     600.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=351820.0
-}

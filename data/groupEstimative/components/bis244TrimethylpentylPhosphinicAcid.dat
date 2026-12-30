@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bis-(2,4,4-trimethylpentyl) phosphinic acid  (C16H35O2P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        bis244TrimethylpentylPhosphinicAcid;
+formula     C16H35O2P;
+reviewStatus interim;
+InChIKey    QUXFOKCUIZCKGS-UHFFFAOYSA-N;
+MW          290.428;      // g/mol [origin=calculated method=formula-sum]
+Tc          987.71;      // K   [origin=predictive method=Tb/0.65]
+Pc          38.822;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2393;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          642.01;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60202.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9675875  2057.4082  -122.709);
+    Trange        (200.0  662.0);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1169.1223 -0.88499075 0.0002612513);
+    Trange        (200.0  642.0);
+}

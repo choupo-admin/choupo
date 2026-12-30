@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: imidazolidin-4-one, 3,5,5-trimethyl-2-thioxo-  (C6H10N2OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        imidazolidin4One355Trimethyl2Thioxo;
+formula     C6H10N2OS;
+reviewStatus interim;
+InChIKey    YMJPIIZFIQCDRB-UHFFFAOYSA-N;
+MW          158.219;      // g/mol [origin=calculated method=formula-sum]
+Tc          704.12;      // K   [origin=predictive method=Tb/0.65]
+Pc          47.726;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3186;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          457.68;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      43909.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4086626  1770.5293  -55.5564);
+    Trange        (200.0  477.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1371.2566 -0.92843209 0.00026128458);
+    Trange        (200.0  457.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1848967  0.00103496  0);
+    Trange        (200.0  457.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.602657;
+        B     1154.856;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  457.7;
+    }
+}

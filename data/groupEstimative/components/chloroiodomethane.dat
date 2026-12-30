@@ -1,31 +1,72 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: chloroiodomethane  (CH2ClI, CAS 593-71-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: chloroiodomethane  (CH2ClI)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        chloroiodomethane;
 formula     CH2ClI;
+reviewStatus interim;
 CAS         593-71-5;
 InChIKey    PJGJQVRXEUVAFT-UHFFFAOYSA-N;
-MW          176.377;      // g/mol [origin=calculated method=formula-sum]
-Tc          571.63;      // K   [origin=predictive method=joback]
-Pc          53.047;      // bar [origin=predictive method=joback]
-omega       0.1775;      // -   [origin=predictive method=lee-kesler]
-Tb          353.05;      // K   [origin=predictive method=joback]
-HvapTb      31578.0;      // J/mol [origin=predictive method=joback]
+MW          176.381;      // g/mol [origin=calculated method=formula-sum]
+Tc          572.42;      // K   [origin=predictive method=Tb/0.65]
+Pc          38.322;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2442;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          372.07;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      33573.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1760267  1372.9247  -42.8567);
+    Trange        (200.0  392.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (3120.1091 -2.6508691 0.00092347723);
+    Trange        (200.0  372.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.4410011  0.000603  0);
+    Trange        (200.0  372.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -9.958107;
+        B     917.37469;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  372.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.099386711;
+    B     0;
+    Tc    572.42;
+    n     1.26511;
+    Tmin  200.0;
+    Tmax  372.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (26.561 0.1446 -0.0001324 4.96e-08);
-    Trange        (200 1000);
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (19.898292 0.15675593 -0.00015544475 6.2744114e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -2840.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     283.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=3730.0
 }
 groups
 {
@@ -33,9 +74,3 @@ groups
     joback ( { group CH2; count 1; } { group Cl; count 1; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "chloranyl(iodanyl)methane" "chloro(iodo)methane" "methane, chloroiodo-" "chlor(iod)methan" "chloro-iodomethane" "chloromethyl iodide" "chloro-iodo-methane" "qmablxaih@" "chloro-iodo-methane;" "methylene chloroiodide" "pjgjqvrxeuvaft-uhfffaoysa-" "chloroiodomethane, stab. with copper" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -2840.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     283.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=3730.0
-}

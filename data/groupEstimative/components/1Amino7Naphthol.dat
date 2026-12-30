@@ -1,25 +1,48 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-amino-7-naphthol  (C10H9NO, CAS 118-46-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: naphthalene, 1-amino-7-hydroxy-  (C10H9NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Amino7Naphthol;
 formula     C10H9NO;
+reviewStatus interim;
 CAS         118-46-7;
 InChIKey    KVHHMYZBFBSVDI-UHFFFAOYSA-N;
 MW          159.188;      // g/mol [origin=calculated method=formula-sum]
-Tc          891.22;      // K   [origin=predictive method=joback]
-Pc          50.228;      // bar [origin=predictive method=joback]
-omega       0.7794;      // -   [origin=predictive method=lee-kesler]
-Tb          632.19;      // K   [origin=predictive method=joback]
-HvapTb      66087.0;      // J/mol [origin=predictive method=joback]
+Tc          1004.40;      // K   [origin=predictive method=Tb/0.65]
+Pc          51.744;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3367;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          652.86;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66106.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2737803  2248.5629  -126.024);
+    Trange        (480.0  672.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3324964  0.00125466  0);
+    Trange        (480.0  652.9);
+}
+surfaceTension   // network, screening only
+{
+    A     0.063859497;
+    B     0;
+    Tc    1004.40;
+    n     0.866136;
+    Tmin  480.0;
+    Tmax  652.9;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -29924.0;      // J/mol ideal gas [network, indicative only]
+    s_298     390.649;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 99072.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +56,3 @@ groups
     joback ( { group dCH_ring; count 6; } { group dC_ring; count 4; } { group OH_phenol; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "8-azanylnaphthalen-2-ol" "8-amino-2-naphthol" "8-aminonaphthalen-2-ol" "2-naphthalenol, 8-amino-" "2-naphthol, 8-amino-" "7-hydroxy-1-naphthylamine" "1-amino-7-hydroxynaphthalene" "amino-7-naphthol" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   22880.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     402.11;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=154580.0
-}

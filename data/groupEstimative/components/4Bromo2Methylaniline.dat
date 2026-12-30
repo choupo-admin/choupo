@@ -1,31 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-bromo-2-methylaniline  (C7H8BrN, CAS 583-75-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: aniline, 4-bromo-2-methyl-  (C7H8BrN)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4Bromo2Methylaniline;
 formula     C7H8BrN;
+reviewStatus interim;
 CAS         583-75-5;
 InChIKey    PCHYYOCUCGCSBU-UHFFFAOYSA-N;
 MW          186.052;      // g/mol [origin=calculated method=formula-sum]
-Tc          781.36;      // K   [origin=predictive method=joback]
-Pc          46.721;      // bar [origin=predictive method=joback]
-omega       0.5423;      // -   [origin=predictive method=lee-kesler]
-Tb          535.09;      // K   [origin=predictive method=joback]
-HvapTb      51852.0;      // J/mol [origin=predictive method=joback]
+Tc          828.87;      // K   [origin=predictive method=Tb/0.65]
+Pc          57.721;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3822;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          538.77;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54516.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5880618  2140.417  -71.6676);
+    Trange        (340.0  558.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1862.5013 -1.4862373 0.00045469381);
+    Trange        (340.0  538.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0181777  0.00150541  0);
+    Trange        (340.0  538.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.480671;
+        B     2263.1707;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  538.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.061199439;
+    B     0;
+    Tc    828.87;
+    n     0.770083;
+    Tmin  340.0;
+    Tmax  538.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (5.9 0.57102 -0.00036892 9.29e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-27.920764 0.71623278 -0.00053988328 1.651111e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   66239.0;      // J/mol ideal gas [network, indicative only]
+    s_298     358.489;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 66697.0; }
 }
 groups
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Br; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-bromanyl-2-methyl-aniline" "4-bromo-o-toluidine" "2-amino-5-bromotoluene" "2-methyl-4-bromoaniline" "benzenamine, 4-bromo-2-methyl-" "o-toluidine, 4-bromo-" "5-bromo-2-aminotoluene" "4-bromo-2-methylbenzenamine" "4-bromo-2-methyl-phenylamine" "1-amino-4-bromo-2-methylbenzene" "4-bromo-2-methylphenylamine" "4-bromo-2-methylbenenamine" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   85900.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     412.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=181980.0
-}

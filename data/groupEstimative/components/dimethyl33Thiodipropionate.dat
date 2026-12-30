@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: dimethyl 3,3'-thiodipropionate  (C8H14O4S, CAS 4131-74-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: dimethyl 3,3'-thiodipropanoate  (C8H14O4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        dimethyl33Thiodipropionate;
 formula     C8H14O4S;
+reviewStatus interim;
 CAS         4131-74-2;
 InChIKey    MYWWWNVEZBAKHR-UHFFFAOYSA-N;
 MW          206.256;      // g/mol [origin=calculated method=formula-sum]
-Tc          763.68;      // K   [origin=predictive method=joback]
-Pc          26.057;      // bar [origin=predictive method=joback]
-omega       0.7785;      // -   [origin=predictive method=lee-kesler]
-Tb          567.86;      // K   [origin=predictive method=joback]
-HvapTb      55033.0;      // J/mol [origin=predictive method=joback]
+Tc          849.44;      // K   [origin=predictive method=Tb/0.65]
+Pc          80.134;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4898;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          552.14;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61280.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8483997  2233.5367  -90.9194);
+    Trange        (200.0  572.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1530.2078 -1.3819309 0.00048078336);
+    Trange        (200.0  552.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4941952  0.00136053  0);
+    Trange        (200.0  552.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.341801;
+        B     2516.2324;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  552.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5680534;
+        D     -0.00096678;
+        E     0;
+        Tmin  200.0;
+        Tmax  552.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.068724752;
+    B     0;
+    Tc    849.44;
+    n     1.31544;
+    Tmin  200.0;
+    Tmax  552.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (66.034 0.64863 -0.000182 -5.78e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (24.908085 0.82215659 -0.00044243058 7.4597284e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -765824.0;      // J/mol ideal gas [network, indicative only]
+    s_298     641.164;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 79646.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 4; } { group COO; count 2; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl 3-(3-methoxy-3-oxidanylidene-propyl)sulfanylpropanoate" "dimethyl thiodipropionate" "propanoic acid, 3,3'-thiobis-, dimethyl ester" "dimethyl 3,3'-thiodipropanoate" "3,3'-thiodipropionic acid dimethyl ester" "bis(2-methoxycarbonylethyl)sulfide" "propanoic acid, 3,3'-thiobis-, 1,1'-dimethyl ester" "propionic acid,3'-thiodi-, dimethyl ester" "propanoic acid,3'-thiobis-, dimethyl ester" ".beta.,.beta.'-dicarbomethoxydiethyl sulfide" "dimethyl 3,3?-thiodipropionate" "dimethyl 3,3'-thiobispropionate" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -801140.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     631.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-571140.0
-}

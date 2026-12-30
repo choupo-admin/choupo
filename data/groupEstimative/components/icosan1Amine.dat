@@ -1,31 +1,77 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: icosan-1-amine  (C20H43N, CAS 10525-37-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: eicosylamine  (C20H43N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        icosan1Amine;
 formula     C20H43N;
+reviewStatus interim;
 CAS         10525-37-8;
 InChIKey    BUHXFUSLEBPCEB-UHFFFAOYSA-N;
 MW          297.571;      // g/mol [origin=calculated method=formula-sum]
-Tc          901.37;      // K   [origin=predictive method=joback]
-Pc          10.535;      // bar [origin=predictive method=joback]
-omega       0.9145;      // -   [origin=predictive method=lee-kesler]
-Tb          729.73;      // K   [origin=predictive method=joback]
-HvapTb      70755.0;      // J/mol [origin=predictive method=joback]
+Tc          1029.89;      // K   [origin=predictive method=Tb/0.65]
+Pc          34.055;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1914;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          669.43;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61317.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7518756  1963.598  -145.268);
+    Trange        (200.0  689.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1083.4757 -0.97562957 0.0003280825);
+    Trange        (200.0  669.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.101732  0.00135523  0);
+    Trange        (200.0  669.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.724205;
+        B     2461.4111;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  669.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4622162;
+        D     -0.00120564;
+        E     0;
+        Tmin  200.0;
+        Tmax  669.4;
+    }
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-8.801 1.96572 -0.0011076 2.378e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-82.473504 2.2831856 -0.0013742795 3.2516843e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -420967.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     982.674;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 116333.0; }
 }
 groups
 {
@@ -33,9 +79,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 19; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "eicosylamine" "1-eicosanamine" "icosylamine" "1-icosanamine" "1-aminoeicosane" "eicosylamine(6ci,7ci,8ci); 1-aminoeicosane; arachidylamine; eicosanylamine; n-eicosylamine" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -422340.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     986.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=183970.0
-}

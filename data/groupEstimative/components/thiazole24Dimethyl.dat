@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: thiazole, 2,4-dimethyl-  (C5H7NS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        thiazole24Dimethyl;
+formula     C5H7NS;
+reviewStatus interim;
+InChIKey    OBSLLHNATPQFMJ-UHFFFAOYSA-N;
+MW          113.178;      // g/mol [origin=calculated method=formula-sum]
+Tc          638.64;      // K   [origin=predictive method=Tb/0.65]
+Pc          43.798;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2916;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          415.11;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      38601.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          222.90;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3725054  1629.6742  -41.917);
+    Trange        (222.9  435.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1435.4003 -1.539665 0.00063606245);
+    Trange        (222.9  415.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8749097  0.00144819  0);
+    Trange        (222.9  415.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.574023;
+        B     1441.3462;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  222.9;
+        Tmax  415.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.070013859;
+    B     0;
+    Tc    638.64;
+    n     1.15445;
+    Tmin  222.9;
+    Tmax  415.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-13.436031 0.55820614 -0.00038199215 1.025696e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   40423.5;      // J/mol ideal gas [network, indicative only]
+    s_298     365.035;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 48616.0; }
+}

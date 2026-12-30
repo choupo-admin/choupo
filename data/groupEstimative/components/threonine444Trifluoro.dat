@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: threonine, 4,4,4-trifluoro-  (C4H6F3NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        threonine444Trifluoro;
+formula     C4H6F3NO3;
+reviewStatus interim;
+InChIKey    ITYVCUQVLKIGEY-LWMBPPNESA-N;
+MW          173.090;      // g/mol [origin=calculated method=formula-sum]
+Tc          799.45;      // K   [origin=predictive method=Tb/0.65]
+Pc          106.909;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5823;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          519.64;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62519.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.0377642  2093.7627  -103.554);
+    Trange        (200.0  539.6);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (30.20055 0.60109485 -0.00039504248 9.1674414e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1253999.5;      // J/mol ideal gas [network, indicative only]
+    s_298     501.288;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 90497.0; }
+}

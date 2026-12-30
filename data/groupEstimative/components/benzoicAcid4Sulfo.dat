@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzoic acid, 4-sulfo-  (C7H6O5S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzoicAcid4Sulfo;
+formula     C7H6O5S;
+reviewStatus interim;
+InChIKey    HWAQOZGATRIYQG-UHFFFAOYSA-N;
+MW          202.180;      // g/mol [origin=calculated method=formula-sum]
+Tc          1042.44;      // K   [origin=predictive method=Tb/0.65]
+Pc          80.350;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4794;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          677.59;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      77921.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.60672  2387.9744  -158.576);
+    Trange        (480.0  697.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2194.0291 -2.4646783 0.00091589468);
+    Trange        (480.0  677.6);
+}
+surfaceTension   // network, screening only
+{
+    A     0.077353784;
+    B     0;
+    Tc    1042.44;
+    n     1.46892;
+    Tmin  480.0;
+    Tmax  677.6;
+}

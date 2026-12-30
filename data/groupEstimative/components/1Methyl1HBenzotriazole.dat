@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-Methyl-1H-benzotriazole  (C7H7N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Methyl1HBenzotriazole;
+formula     C7H7N3;
+reviewStatus interim;
+InChIKey    HXQHRUJXQJEGER-UHFFFAOYSA-N;
+MW          133.154;      // g/mol [origin=calculated method=formula-sum]
+Tc          841.42;      // K   [origin=predictive method=Tb/0.65]
+Pc          55.016;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3651;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          546.92;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54802.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.518137  2127.7758  -75.386);
+    Trange        (340.0  566.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1458.0615 -1.2663515 0.00041340175);
+    Trange        (340.0  546.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9858969  0.00139546  0);
+    Trange        (340.0  546.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.521322;
+        B     2119.7659;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  546.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.062914672;
+    B     0;
+    Tc    841.42;
+    n     1.07473;
+    Tmin  340.0;
+    Tmax  546.9;
+}

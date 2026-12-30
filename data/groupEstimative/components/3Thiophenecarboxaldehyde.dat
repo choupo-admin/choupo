@@ -1,36 +1,72 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-thiophenecarboxaldehyde  (C5H4OS, CAS 498-62-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
-  WARNING: Joback fragmentation INCOMPLETE -- group atoms do not close the
-  formula C5H4OS (delta C+1H+1O+1; Joback lacks these groups).  The `joback`
-  block AND every property estimate below are therefore UNRELIABLE for this
-  compound.  Identity and UNIFAC groups are still valid.
+  Component: 3-formylthiophene  (C5H4OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3Thiophenecarboxaldehyde;
 formula     C5H4OS;
+reviewStatus interim;
 CAS         498-62-4;
 InChIKey    RBIGKSZIQCTIJF-UHFFFAOYSA-N;
-jobackIncomplete   true;   // group atoms do not close the formula
 MW          112.146;      // g/mol [origin=calculated method=formula-sum]
-Tc          581.46;      // K   [origin=predictive method=joback]
-Pc          51.757;      // bar [origin=predictive method=joback]
-omega       0.1905;      // -   [origin=predictive method=lee-kesler]
-Tb          361.50;      // K   [origin=predictive method=joback]
-HvapTb      31975.0;      // J/mol [origin=predictive method=joback]
+Tc          706.78;      // K   [origin=predictive method=Tb/0.65]
+Pc          48.356;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3237;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          459.41;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44125.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4400156  1800.5455  -53.357);
+    Trange        (320.0  479.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1635.3537 -1.4969821 0.00052360694);
+    Trange        (320.0  459.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7052325  0.00140539  0);
+    Trange        (320.0  459.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.717382;
+        B     1305.5731;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  459.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.065696217;
+    B     0;
+    Tc    706.78;
+    n     0.702421;
+    Tmin  320.0;
+    Tmax  459.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-35.9 0.48801 -0.00051022 2.05e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-8.3284138 0.47390399 -0.00036947324 1.1476485e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   160090.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     392.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=169590.0
 }
 groups
 {
@@ -38,9 +74,3 @@ groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 1; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "thiophene-3-carbaldehyde" "3-formylthiophene" "thiophene-3-carboxaldehyde" "3-thenaldehyde" "3-thiophenealdehyde" "3-thiophenaldehyde" "3-formyl-thiophene" "thiophene-3-aldehyde" "3-thiophenecarbaldehyde" "3-thiophene carboxaldehyde" "3-thienophenecarboxyaldehyde" "thiophene-3-carbaldehyde," );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   160090.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     392.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=169590.0
-}

@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: purine, 2,8-dimercapto-6,9-dimethyl-  (C7H8N4S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        purine28Dimercapto69Dimethyl;
+formula     C7H8N4S2;
+reviewStatus interim;
+InChIKey    LEOSHVSAYLOQEV-UHFFFAOYSA-N;
+MW          212.289;      // g/mol [origin=calculated method=formula-sum]

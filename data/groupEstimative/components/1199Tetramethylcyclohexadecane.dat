@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,9,9-tetramethylcyclohexadecane  (C20H40)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1199Tetramethylcyclohexadecane;
+formula     C20H40;
+reviewStatus interim;
+InChIKey    VNQYMNJLLUQHPM-UHFFFAOYSA-N;
+MW          280.540;      // g/mol [origin=calculated method=formula-sum]
+Tc          941.38;      // K   [origin=predictive method=Tb/0.65]
+Pc          32.826;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1832;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          611.90;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54538.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          364.20;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8061316  1898.2902  -112.402);
+    Trange        (364.2  631.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.9040346  0.00139462  0);
+    Trange        (364.2  611.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.061251;
+        B     3072.2549;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  364.2;
+        Tmax  611.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.042004077;
+    B     0;
+    Tc    941.38;
+    n     1.08322;
+    Tmin  364.2;
+    Tmax  611.9;
+}

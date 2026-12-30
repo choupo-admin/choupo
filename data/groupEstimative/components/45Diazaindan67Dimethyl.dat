@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,5-Diazaindan, 6,7-dimethyl-  (C9H12N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        45Diazaindan67Dimethyl;
+formula     C9H12N2;
+reviewStatus interim;
+InChIKey    YTEIFKJRGDTWPB-UHFFFAOYSA-N;
+MW          148.209;      // g/mol [origin=calculated method=formula-sum]
+Tc          844.10;      // K   [origin=predictive method=Tb/0.65]
+Pc          58.422;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3860;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          548.67;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55741.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5941971  2176.8557  -74.2495);
+    Trange        (200.0  568.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1337.8726 -1.150136 0.00038505109);
+    Trange        (200.0  548.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1418074  0.00151244  0);
+    Trange        (200.0  548.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.657444;
+        B     2630.7788;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  548.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.06401085;
+    B     0;
+    Tc    844.10;
+    n     1.27842;
+    Tmin  200.0;
+    Tmax  548.7;
+}

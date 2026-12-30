@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,4,8,8,14,14,18,18-octamethylcycloeicosane-1,11-dione  (C28H52O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        448814141818Octamethylcycloeicosane111Dione;
+formula     C28H52O2;
+reviewStatus interim;
+InChIKey    HJLDSOCEUVNCBO-UHFFFAOYSA-N;
+MW          420.722;      // g/mol [origin=calculated method=formula-sum]
+Tc          1124.17;      // K   [origin=predictive method=Tb/0.65]
+Pc          27.191;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1201;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          730.71;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61348.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          418.20;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.6230248  2180.2414  -127.983);
+    Trange        (418.2  750.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.6010916  0.00041872  0);
+    Trange        (418.2  730.7);
+}
+surfaceTension   // network, screening only
+{
+    A     0.043691762;
+    B     0;
+    Tc    1124.17;
+    n     1.66737;
+    Tmin  418.2;
+    Tmax  730.7;
+}

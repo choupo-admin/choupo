@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-Isopropylurea  (C4H10N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nIsopropylurea;
+formula     C4H10N2O;
+reviewStatus interim;
+InChIKey    LZMATGARSSLFMQ-UHFFFAOYSA-N;
+MW          102.137;      // g/mol [origin=calculated method=formula-sum]
+Tc          841.72;      // K   [origin=predictive method=Tb/0.65]
+Pc          112.117;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5994;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          547.12;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66308.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          427.40;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.1108529  2252.4781  -105.9);
+    Trange        (427.4  567.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1475.2333 -1.3742082 0.00046396088);
+    Trange        (427.4  547.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7387466  0.00198506  0);
+    Trange        (427.4  547.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.117432;
+        B     3222.2722;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  427.4;
+        Tmax  547.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.053921957;
+    B     0;
+    Tc    841.72;
+    n     0.777745;
+    Tmin  427.4;
+    Tmax  547.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-0.020348874 0.48718499 -0.00025858098 4.1929891e-08);
+    Trange        (298.15  1000);
+}

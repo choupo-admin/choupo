@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Quinazolinecarboxylic acid, 2-amino-5,6,7,8-tetrahydro-  (C9H11N3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4QuinazolinecarboxylicAcid2Amino5678Tetrahydro;
+formula     C9H11N3O2;
+reviewStatus interim;
+InChIKey    VRWCLZQPQNNJAU-UHFFFAOYSA-N;
+MW          193.206;      // g/mol [origin=calculated method=formula-sum]

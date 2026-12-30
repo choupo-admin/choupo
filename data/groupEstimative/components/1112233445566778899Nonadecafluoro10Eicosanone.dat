@@ -1,0 +1,59 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9-nonadecafluoro-10-eicosanone  (C20H21F19O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1112233445566778899Nonadecafluoro10Eicosanone;
+formula     C20H21F19O;
+reviewStatus interim;
+InChIKey    RGUWQGMQCKLIJF-UHFFFAOYSA-N;
+MW          638.349;      // g/mol [origin=calculated method=formula-sum]
+Tc          888.73;      // K   [origin=predictive method=Tb/0.65]
+Pc          47.470;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3021;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          577.67;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58283.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          317.90;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0682691  1809.1317  -132.354);
+    Trange        (317.9  597.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.302908;
+        B     2193.147;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  317.9;
+        Tmax  577.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.3168034;
+        D     -9.473e-05;
+        E     0;
+        Tmin  317.9;
+        Tmax  577.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.030911148;
+    B     0;
+    Tc    888.73;
+    n     0.794664;
+    Tmin  317.9;
+    Tmax  577.7;
+}

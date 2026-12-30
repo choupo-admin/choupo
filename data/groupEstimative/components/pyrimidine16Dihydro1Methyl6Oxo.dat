@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 1,6-dihydro-1-methyl-6-oxo-  (C5H6N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine16Dihydro1Methyl6Oxo;
+formula     C5H6N2O;
+reviewStatus interim;
+InChIKey    PSXLJUKMMIHADB-UHFFFAOYSA-N;
+MW          110.116;      // g/mol [origin=calculated method=formula-sum]
+Tc          863.48;      // K   [origin=predictive method=Tb/0.65]
+Pc          48.033;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3193;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          561.26;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54229.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3774542  2125.4516  -75.0796);
+    Trange        (200.0  581.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1578.0583 -1.5096188 0.0005482962);
+    Trange        (200.0  561.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7678943  0.00164409  0);
+    Trange        (200.0  561.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.191005;
+        B     2111.5779;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  561.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.080387136;
+    B     0;
+    Tc    863.48;
+    n     1.17497;
+    Tmin  200.0;
+    Tmax  561.3;
+}

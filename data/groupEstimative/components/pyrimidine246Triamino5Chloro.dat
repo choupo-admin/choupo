@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2,4,6-triamino-5-chloro-  (C4H6ClN5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine246Triamino5Chloro;
+formula     C4H6ClN5;
+reviewStatus interim;
+InChIKey    GKYJPCRDRLWZCA-UHFFFAOYSA-N;
+MW          159.577;      // g/mol [origin=calculated method=formula-sum]
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (9.4349144 0.41967276 -0.00023031611 2.9665412e-08);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Nitroso-N-phenylaniline  (C12H10N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4NitrosoNPhenylaniline;
+formula     C12H10N2O;
+reviewStatus interim;
+InChIKey    OIJHFHYPXWSVPF-UHFFFAOYSA-N;
+MW          198.225;      // g/mol [origin=calculated method=formula-sum]
+Tc          993.46;      // K   [origin=predictive method=Tb/0.65]
+Pc          53.551;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3495;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          645.75;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65703.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3361046  2278.4675  -119.59);
+    Trange        (420.0  665.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3346245  0.00150345  0);
+    Trange        (420.0  645.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.058316;
+        B     2853.625;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  420.0;
+        Tmax  645.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9336268;
+        D     0.00020509;
+        E     0;
+        Tmin  420.0;
+        Tmax  645.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.064702943;
+    B     0;
+    Tc    993.46;
+    n     1.03322;
+    Tmin  420.0;
+    Tmax  645.7;
+}

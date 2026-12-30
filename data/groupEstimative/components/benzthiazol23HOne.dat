@@ -1,0 +1,59 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Benzthiazol-2(3H)-one  (C7H5NOS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzthiazol23HOne;
+formula     C7H5NOS;
+reviewStatus interim;
+InChIKey    YEDUAINPPJYDJZ-UHFFFAOYSA-N;
+MW          151.183;      // g/mol [origin=calculated method=formula-sum]
+Tc          918.11;      // K   [origin=predictive method=Tb/0.65]
+Pc          54.588;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3583;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          596.77;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60537.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          411.48;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4094739  2184.2103  -100.787);
+    Trange        (411.5  616.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9690843  0.00160842  0);
+    Trange        (411.5  596.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.173945;
+        B     2646.1318;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  411.5;
+        Tmax  596.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.064533582;
+    B     0;
+    Tc    918.11;
+    n     1.05977;
+    Tmin  411.5;
+    Tmax  596.8;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -9960.0;      // J/mol ideal gas [network, indicative only]
+    s_298     370.655;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 81627.0; }
+}

@@ -1,31 +1,60 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-amino-4,6-dichlorophenol  (C6H5Cl2NO, CAS 527-62-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-Amino-4,6-dichlorophenol  (C6H5Cl2NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Amino46Dichlorophenol;
 formula     C6H5Cl2NO;
+reviewStatus interim;
 CAS         527-62-8;
 InChIKey    WASQBNCGNUTVNI-UHFFFAOYSA-N;
 MW          178.012;      // g/mol [origin=calculated method=formula-sum]
-Tc          857.52;      // K   [origin=predictive method=joback]
-Pc          53.986;      // bar [origin=predictive method=joback]
-omega       0.7398;      // -   [origin=predictive method=lee-kesler]
-Tb          601.53;      // K   [origin=predictive method=joback]
-HvapTb      64975.0;      // J/mol [origin=predictive method=joback]
+Tc          943.91;      // K   [origin=predictive method=Tb/0.65]
+Pc          57.275;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3751;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          613.54;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62896.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4726385  2286.2797  -101.718);
+    Trange        (370.0  633.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1870.6844 -1.7055253 0.00056478404);
+    Trange        (370.0  613.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1681439  0.00157839  0);
+    Trange        (370.0  613.5);
+}
+surfaceTension   // network, screening only
+{
+    A     0.06909856;
+    B     0;
+    Tc    943.91;
+    n     1.01666;
+    Tmin  370.0;
+    Tmax  613.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (15.48 0.606 -0.00054028 1.98e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (5.5305521 0.6494963 -0.00049162733 1.4656752e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -156325.0;      // J/mol ideal gas [network, indicative only]
+    s_298     389.380;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 76077.0; }
 }
 groups
 {
@@ -33,9 +62,3 @@ groups
     joback ( { group dCH_ring; count 2; } { group dC_ring; count 4; } { group Cl; count 2; } { group OH_phenol; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-azanyl-4,6-bis(chloranyl)phenol" "2,4-dichloro-6-aminophenol" "phenol, 2-amino-4,6-dichloro-" "6-amino-2,4-dichlorophenol" "3,5-dichloro-2-hydroxyaniline" "2-amino-4,6-dichloro-phenol" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -128580.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     415.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-19240.0
-}

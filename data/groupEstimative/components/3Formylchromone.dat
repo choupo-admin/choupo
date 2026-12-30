@@ -1,0 +1,49 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-formylchromone  (C10H6O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Formylchromone;
+formula     C10H6O3;
+reviewStatus interim;
+InChIKey    FSMYWBQIMDSGQP-UHFFFAOYSA-N;
+MW          174.155;      // g/mol [origin=calculated method=formula-sum]
+Tc          877.47;      // K   [origin=predictive method=Tb/0.65]
+Pc          47.749;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3135;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          570.35;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55752.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          424.89;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2807963  2041.5545  -92.8052);
+    Trange        (424.9  590.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1100292  0.00149036  0);
+    Trange        (424.9  570.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.407098;
+        B     2037.2712;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  424.9;
+        Tmax  570.4;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-27.344104 0.7949156 -0.00063046862 1.9855936e-07);
+    Trange        (298.15  1000);
+}

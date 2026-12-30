@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(2,4-dibromophenyl)benzenesulfonamide  (C12H9Br2NO2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n24DibromophenylBenzenesulfonamide;
+formula     C12H9Br2NO2S;
+reviewStatus interim;
+InChIKey    KVYZUAZCQPQRPI-UHFFFAOYSA-N;
+MW          391.077;      // g/mol [origin=calculated method=formula-sum]
+Tm          411.80;      // K   [origin=measured]

@@ -1,0 +1,46 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1H,1H-perfluoro-1-dodecanol  (C12H3F23O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1H1HPerfluoro1Dodecanol;
+formula     C12H3F23O;
+reviewStatus interim;
+InChIKey    SHTZQFTXUMCALC-UHFFFAOYSA-N;
+MW          600.109;      // g/mol [origin=calculated method=formula-sum]
+Tc          765.38;      // K   [origin=predictive method=Tb/0.65]
+Pc          54.599;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3443;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          497.49;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52928.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          387.40;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1149636  1511.6905  -129.619);
+    Trange        (387.4  517.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.009773;
+        B     2904.8306;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  387.4;
+        Tmax  497.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.028493968;
+    B     0;
+    Tc    765.38;
+    n     0.659057;
+    Tmin  387.4;
+    Tmax  497.5;
+}

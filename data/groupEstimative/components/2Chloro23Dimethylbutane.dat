@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-chloro-2,3-dimethylbutane  (C6H13Cl, CAS 594-57-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-chloro-2,3-dimethylbutane  (C6H13Cl)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Chloro23Dimethylbutane;
 formula     C6H13Cl;
+reviewStatus interim;
 CAS         594-57-0;
 InChIKey    HEMQRALQJLCVBR-UHFFFAOYSA-N;
-MW          120.62;      // g/mol [origin=calculated method=formula-sum]
-Tc          559.25;      // K   [origin=predictive method=joback]
-Pc          30.727;      // bar [origin=predictive method=joback]
-omega       0.2412;      // -   [origin=predictive method=lee-kesler]
-Tb          370.64;      // K   [origin=predictive method=joback]
-HvapTb      31651.0;      // J/mol [origin=predictive method=joback]
+MW          120.620;      // g/mol [origin=calculated method=formula-sum]
+Tc          587.41;      // K   [origin=predictive method=Tb/0.65]
+Pc          33.938;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1975;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          381.82;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      33963.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9112052  1253.4199  -60.8788);
+    Trange        (270.0  401.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1167.886 -1.1255182 0.00042512136);
+    Trange        (270.0  381.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9019938  0.00146685  0);
+    Trange        (270.0  381.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.728567;
+        B     1030.3147;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  381.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.7786132;
+        D     -0.00180979;
+        E     0;
+        Tmin  270.0;
+        Tmax  381.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.0528068;
+    B     0;
+    Tc    587.41;
+    n     1.20238;
+    Tmin  270.0;
+    Tmax  381.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-15.83 0.71238 -0.000498 1.406e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-18.225143 0.70057553 -0.00044831778 1.1915568e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -168912.5;      // J/mol ideal gas [network, indicative only]
+    s_298     398.225;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 38644.0; }
 }
 groups
 {
@@ -34,9 +89,3 @@ groups
     joback ( { group CH3; count 4; } { group CH; count 1; } { group C; count 1; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-chloranyl-2,3-dimethyl-butane" "butane, 2-chloro-2,3-dimethyl-" "2-chloro-2,3-dimethyl butane" "butane,2-chloro-2,3-dimethyl-" "hemqralqjlcvbr-uhfffaoysa-" "2,3-dimethyl-2-butylchloride; 2,3-dimethyl-2-chlorobutane; 2-chloro-2,3-dimethylbutane" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -196940.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     374.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-11890.0
-}

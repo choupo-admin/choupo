@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3-Triazolo(5',4'-4,5)pyrimidine, 2'-benzyl-1,6-dihydro-  (C11H11N5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        123Triazolo5445Pyrimidine2Benzyl16Dihydro;
+formula     C11H11N5;
+reviewStatus interim;
+InChIKey    UKTUSMPABPAKCL-UHFFFAOYSA-N;
+MW          213.244;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.651926  0.00115104  0);
+    Trange        (200.0  550.0);
+}

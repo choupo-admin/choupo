@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Pyridine-4-aldoxime  (C6H6N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine4Aldoxime;
+formula     C6H6N2O;
+reviewStatus interim;
+InChIKey    OFYLBLSSPQTTHT-UHFFFAOYSA-N;
+MW          122.127;      // g/mol [origin=calculated method=formula-sum]
+Tc          779.09;      // K   [origin=predictive method=Tb/0.65]
+Pc          66.485;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4270;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          506.41;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53639.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6636443  1985.8671  -80.0673);
+    Trange        (410.0  526.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1554.1205 -1.3942133 0.00046372312);
+    Trange        (410.0  506.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8457456  0.00180443  0);
+    Trange        (410.0  506.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.59453;
+        B     2396.8521;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  410.0;
+        Tmax  506.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.060471062;
+    B     0;
+    Tc    779.09;
+    n     0.61795;
+    Tmin  410.0;
+    Tmax  506.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-16.548562 0.55362918 -0.00039149273 1.0584044e-07);
+    Trange        (298.15  1000);
+}

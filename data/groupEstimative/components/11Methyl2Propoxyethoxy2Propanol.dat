@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-(1-Methyl-2-propoxyethoxy)-2-propanol  (C9H20O3, CAS 29911-27-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-(1-methyl-2-propoxyethoxy)-2-propanol  (C9H20O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        11Methyl2Propoxyethoxy2Propanol;
 formula     C9H20O3;
+reviewStatus interim;
 CAS         29911-27-1;
 InChIKey    WEZPLQKRXDBPEP-UHFFFAOYSA-N;
 MW          176.256;      // g/mol [origin=calculated method=formula-sum]
-Tc          706.59;      // K   [origin=predictive method=joback]
-Pc          24.801;      // bar [origin=predictive method=joback]
-omega       1.0040;      // -   [origin=predictive method=lee-kesler]
-Tb          541.66;      // K   [origin=predictive method=joback]
-HvapTb      56351.0;      // J/mol [origin=predictive method=joback]
+Tc          738.38;      // K   [origin=predictive method=Tb/0.65]
+Pc          64.862;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4183;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          479.94;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50597.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6274402  1861.7187  -77.1257);
+    Trange        (240.0  499.9);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1217.4568 -1.134158 0.00040850266);
+    Trange        (240.0  479.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  5.3601163  0.002515242  -1.6748e-06);
+    Trange        (240.0  479.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.564749;
+        B     2351.7041;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  240.0;
+        Tmax  479.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5639238;
+        D     -0.00122746;
+        E     0;
+        Tmin  240.0;
+        Tmax  479.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.051844831;
+    B     0;
+    Tc    738.38;
+    n     1.2725;
+    Tmin  240.0;
+    Tmax  479.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (47.634 0.77826 -0.0002806 -4.9e-09);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-5.3118195 1.0407161 -0.00057682912 1.1461257e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -656320.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     560.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-326800.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH3; count 3; } { group CH2; count 4; } { group CH; count 2; } { group OH; count 1; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-(1-propoxypropan-2-yloxy)propan-2-ol" "2-Propanol, 1-(1-methyl-2-propoxyethoxy)-" "arcosolv dpnp" "celtol dpnp" "dipropylene glycol mono-n-propyl ether" "dipropylene glycol, monopropyl ether" "dipropylene glycol, propyl ether" "dowanol dpnp" "butyl dipropasol solvent" "1-(1-Methyl-2-propoxyethoxy)2-propanol" "1-(1-Methyl-2-propoxyethoxy)propan-2-ol" "1-[(1-PROPOXYPROPAN-2-YL)OXY]PROPAN-2-OL" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -656320.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     560.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-326800.0
-}

@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-chlorobiphenyl  (C12H9Cl, CAS 2051-62-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 4-chlorobiphenyl  (C12H9Cl)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4Chlorobiphenyl;
 formula     C12H9Cl;
+reviewStatus interim;
 CAS         2051-62-9;
 InChIKey    FPWNLURCHDRMHC-UHFFFAOYSA-N;
 MW          188.654;      // g/mol [origin=calculated method=formula-sum]
-Tc          825.31;      // K   [origin=predictive method=joback]
-Pc          32.283;      // bar [origin=predictive method=joback]
-omega       0.4345;      // -   [origin=predictive method=lee-kesler]
-Tb          569.93;      // K   [origin=predictive method=joback]
-HvapTb      51905.0;      // J/mol [origin=predictive method=joback]
+Tc          870.09;      // K   [origin=predictive method=Tb/0.65]
+Pc          47.810;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3170;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          565.56;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54716.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          348.57;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3545552  2116.5581  -78.8622);
+    Trange        (348.6  585.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1510.798 -1.1564081 0.00033948985);
+    Trange        (348.6  565.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1517942  0.00132251  0);
+    Trange        (348.6  565.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.453216;
+        B     1797.1525;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  348.6;
+        Tmax  565.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -2.0751724;
+        D     -6.948e-05;
+        E     0;
+        Tmin  348.6;
+        Tmax  565.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.0559889;
+    B     0;
+    Tc    870.09;
+    n     0.87958;
+    Tmin  348.6;
+    Tmax  565.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-48.64 0.9333 -0.00064476 1.667e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-63.773596 1.0563263 -0.00086826734 2.9181549e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   154840.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     437.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=253420.0
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group dCH_ring; count 9; } { group dC_ring; count 3; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-chloranyl-4-phenyl-benzene" "4-chloro-1,1'-biphenyl" "p-chlorobiphenyl" "p-chlorodiphenyl" "1-chloro-4-phenylbenzene" "4-chlorodiphenyl" "biphenyl, 4-chloro-" "1,1'-biphenyl, 4-chloro-" "4-monochlorobiphenyl" "4-chloro-biphenyl" "4-(4'-chlorophenyl)benzene" "4-monochloro-biphenyl" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   154840.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     437.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=253420.0
-}

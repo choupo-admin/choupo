@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyclopentyl azide  (C5H9N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cyclopentylAzide;
+formula     C5H9N3;
+reviewStatus interim;
+InChIKey    SSJIACUDWJVGLB-UHFFFAOYSA-N;
+MW          111.148;      // g/mol [origin=calculated method=formula-sum]
+Tc          652.77;      // K   [origin=predictive method=Tb/0.65]
+Pc          29.019;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1539;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          424.30;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      34638.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (3.9922897  1581.3688  -27.6257);
+    Trange        (240.0  444.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1276.7039 -1.0909103 0.00037216423);
+    Trange        (240.0  424.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.868035  0.00112302  0);
+    Trange        (240.0  424.3);
+}
+surfaceTension   // network, screening only
+{
+    A     0.068898554;
+    B     0;
+    Tc    652.77;
+    n     1.22352;
+    Tmin  240.0;
+    Tmax  424.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-10.555646 0.40893134 -0.00024990828 5.4255646e-08);
+    Trange        (298.15  1000);
+}

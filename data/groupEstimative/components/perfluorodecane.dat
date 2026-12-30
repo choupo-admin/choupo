@@ -1,25 +1,67 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: perfluorodecane  (C10F22, CAS 307-45-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: docosafluorodecane  (C10F22)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        perfluorodecane;
 formula     C10F22;
+reviewStatus interim;
 CAS         307-45-9;
 InChIKey    BPHQIXJDBIHMLT-UHFFFAOYSA-N;
 MW          538.066;      // g/mol [origin=calculated method=formula-sum]
-Tc          482.61;      // K   [origin=predictive method=joback]
-Pc          11.276;      // bar [origin=predictive method=joback]
-omega       0.7001;      // -   [origin=predictive method=lee-kesler]
-Tb          380.04;      // K   [origin=predictive method=joback]
-HvapTb      6920.0;      // J/mol [origin=predictive method=joback]
+Tc          542.40;      // K   [origin=measured]
+Pc          12.513;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5584;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          414.66;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      39196.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8724023  1255.613  -89.9323);
+    Trange        (320.0  434.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.0034386  0.00110907  0);
+    Trange        (320.0  414.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.561133;
+        B     1563.8311;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  414.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.3661236;
+        D     -0.00125457;
+        E     0;
+        Tmin  320.0;
+        Tmax  414.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.033641561;
+    B     0;
+    Tc    542.40;
+    n     0.924434;
+    Tmin  320.0;
+    Tmax  414.7;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +69,15 @@ idealGasHeatCapacity
     coefficients  (-116.93 2.4714 -0.002599 9.5e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CF3; count 2; } { group CF2; count 8; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group C; count 10; } { group F; count 22; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,10-docosafluorodecane" "decane, 1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,10-docosafluoro-" "decane, docosafluoro-" "docosafluorodecane" "perfluoro-n-decane" "BRN 1810507" "n-perfluorodecane" "1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,10-docosakis(fluoranyl)decane" "perfluorooctylethane" "perfluorodecane 95%" "dsstox_cid_9059" "dsstox_rid_78664" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -4651650.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     854.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-4224100.0
 }
+groups
+{
+    unifac ( { group CF3; count 2; } { group CF2; count 8; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group C; count 10; } { group F; count 22; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,10-docosafluorodecane" "decane, 1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,10-docosafluoro-" "decane, docosafluoro-" "docosafluorodecane" "perfluoro-n-decane" "BRN 1810507" "n-perfluorodecane" "1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,10-docosakis(fluoranyl)decane" "perfluorooctylethane" "perfluorodecane 95%" "dsstox_cid_9059" "dsstox_rid_78664" );

@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-methyl-2-nitropropane  (C4H9NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Methyl2Nitropropane;
+formula     C4H9NO2;
+reviewStatus interim;
+InChIKey    AIMREYQYBFBEGQ-UHFFFAOYSA-N;
+MW          103.121;      // g/mol [origin=calculated method=formula-sum]
+Tc          634.57;      // K   [origin=predictive method=Tb/0.65]
+Pc          26.064;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1131;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          412.47;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      33132.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          299.20;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (3.759064  1384.9314  -43.4871);
+    Trange        (299.2  432.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1157.1588 -0.67493709 0.00016546774);
+    Trange        (299.2  412.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9527712  0.00093723  0);
+    Trange        (299.2  412.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.686048;
+        B     1164.8433;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  299.2;
+        Tmax  412.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.045900242;
+    B     0;
+    Tc    634.57;
+    n     0.865556;
+    Tmin  299.2;
+    Tmax  412.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (7.2819602 0.47618402 -0.00025368747 4.2330983e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -177100.0;      // J/mol ideal gas [measured]
+    s_298     363.993;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 41600.0; }
+}

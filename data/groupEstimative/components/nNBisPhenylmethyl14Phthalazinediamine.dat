@@ -1,0 +1,33 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N ,N -bis(phenylmethyl)-1,4-phthalazinediamine  (C22H20N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nNBisPhenylmethyl14Phthalazinediamine;
+formula     C22H20N4;
+reviewStatus interim;
+InChIKey    DAUQWCKESXJJDF-UHFFFAOYSA-N;
+MW          340.430;      // g/mol [origin=calculated method=formula-sum]
+Tm          427.30;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1606.8459 -1.6467008 0.00059740983);
+    Trange        (427.3  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.2451864  0.00061169  0);
+    Trange        (427.3  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.097061988;
+    B     0;
+    Tc    1153.85;
+    n     3.00446;
+    Tmin  427.3;
+    Tmax  550.0;
+}

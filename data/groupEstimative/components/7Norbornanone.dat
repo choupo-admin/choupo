@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 7-norbornanone  (C7H10O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        7Norbornanone;
+formula     C7H10O;
+reviewStatus interim;
+InChIKey    ZESXVLLAIXOYKB-UHFFFAOYSA-N;
+MW          110.156;      // g/mol [origin=calculated method=formula-sum]
+Tc          684.47;      // K   [origin=predictive method=Tb/0.65]
+Pc          36.519;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2275;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          444.91;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      39637.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1165253  1615.6337  -51.8869);
+    Trange        (200.0  464.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1281.7784 -1.0748044 0.00036278188);
+    Trange        (200.0  444.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7225017  0.00162368  0);
+    Trange        (200.0  444.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.227615;
+        B     1396.5406;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  444.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.067710866;
+    B     0;
+    Tc    684.47;
+    n     1.16966;
+    Tmin  200.0;
+    Tmax  444.9;
+}

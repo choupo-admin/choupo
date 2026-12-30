@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-methyl-2,5-piperazinedione  (C5H8N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Methyl25Piperazinedione;
+formula     C5H8N2O2;
+reviewStatus interim;
+InChIKey    ICCHEGCKVBMSTF-UHFFFAOYSA-N;
+MW          128.131;      // g/mol [origin=calculated method=formula-sum]
+Tc          1094.11;      // K   [origin=predictive method=Tb/0.65]
+Pc          33.063;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1858;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          711.17;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63483.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          543.90;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8172217  2215.8129  -129.823);
+    Trange        (543.9  731.2);
+}

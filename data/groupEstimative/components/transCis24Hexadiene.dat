@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trans,cis-2,4-Hexadiene  (C6H10)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        transCis24Hexadiene;
+formula     C6H10;
+reviewStatus interim;
+InChIKey    APPOKADJQUIAHP-CIIODKQPSA-N;
+MW          82.146;      // g/mol [origin=calculated method=formula-sum]
+Tc          532.43;      // K   [origin=predictive method=Tb/0.65]
+Pc          34.397;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2021;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          346.08;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      30905.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9256125  1140.0432  -55.2475);
+    Trange        (200.0  366.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1145.6548 -1.6873682 0.00092515281);
+    Trange        (200.0  346.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.6397821  0.00164024  0);
+    Trange        (200.0  346.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.053892;
+        B     843.18762;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  346.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.094396284;
+    B     0;
+    Tc    532.43;
+    n     1.79624;
+    Tmin  200.0;
+    Tmax  346.1;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   55933.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     361.412;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 33615.0; }
+}

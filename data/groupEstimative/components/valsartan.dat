@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: valsartan  (C24H29N5O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        valsartan;
+formula     C24H29N5O3;
+reviewStatus interim;
+InChIKey    ACWBQPMHZXGDFX-QFIPXVFZSA-N;
+MW          435.528;      // g/mol [origin=calculated method=formula-sum]
+Tm          399.20;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1768.2107 -2.1616181 0.00090115392);
+    Trange        (399.2  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.6840334  0.00019557  0);
+    Trange        (399.2  550.0);
+}

@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethyl 2-pyrrolecarboxylate  (C7H9NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethyl2Pyrrolecarboxylate;
+formula     C7H9NO2;
+reviewStatus interim;
+InChIKey    PAEYAKGINDQUCT-UHFFFAOYSA-N;
+MW          139.154;      // g/mol [origin=calculated method=formula-sum]
+Tc          816.26;      // K   [origin=predictive method=Tb/0.65]
+Pc          69.823;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4454;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          530.57;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56559.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7572834  2151.3163  -77.8103);
+    Trange        (200.0  550.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1513.957 -1.4522497 0.00053329975);
+    Trange        (200.0  530.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9931272  0.00165544  0);
+    Trange        (200.0  530.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.947085;
+        B     2365.6353;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  530.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.068902008;
+    B     0;
+    Tc    816.26;
+    n     1.15351;
+    Tmin  200.0;
+    Tmax  530.6;
+}

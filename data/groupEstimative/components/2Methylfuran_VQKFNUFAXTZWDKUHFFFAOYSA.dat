@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-methylfuran  (C5H6O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Methylfuran_VQKFNUFAXTZWDKUHFFFAOYSA;
+formula     C5H6O;
+reviewStatus interim;
+InChIKey    VQKFNUFAXTZWDK-UHFFFAOYSA-N;
+MW          82.102;      // g/mol [origin=calculated method=formula-sum]
+Tc          528.00;      // K   [origin=measured]
+Pc          44.760;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2257;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          337.08;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      31249.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          183.18;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.1170612  1176.6411  -50.8872);
+    Trange        (200.0  357.1);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1382.9558 -1.8688245 0.00096119441);
+    Trange        (200.0  337.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.5098789  0.00147536  0);
+    Trange        (200.0  337.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.907454;
+        B     944.75305;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  337.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4275194;
+        D     -0.00193563;
+        E     0;
+        Tmin  200.0;
+        Tmax  337.1;
+    }
+}
+surfaceTension   // measured-fit
+{
+    A     0.082656885;
+    B     0;
+    Tc    528.00;
+    n     1.45952;
+    Tmin  200.0;
+    Tmax  337.1;
+}

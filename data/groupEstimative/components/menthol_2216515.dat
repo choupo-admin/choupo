@@ -1,31 +1,87 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: (-)-menthol  (C10H20O, CAS 2216-51-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: L-menthol  (C10H20O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
-name        menthol;
+name        menthol_2216515;
 formula     C10H20O;
+reviewStatus interim;
 CAS         2216-51-5;
 InChIKey    NOOLISFMXDJSKH-KXUCPTDWSA-N;
 MW          156.269;      // g/mol [origin=calculated method=formula-sum]
-Tc          719.94;      // K   [origin=predictive method=joback]
-Pc          26.598;      // bar [origin=predictive method=joback]
-omega       0.7217;      // -   [origin=predictive method=lee-kesler]
-Tb          530.35;      // K   [origin=predictive method=joback]
-HvapTb      53956.0;      // J/mol [origin=predictive method=joback]
+Tc          757.28;      // K   [origin=predictive method=Tb/0.65]
+Pc          62.998;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4035;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          492.23;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52342.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          315.50;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.4864217  1779.1993  -95.1501);
+    Trange        (315.5  512.2);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1239.4722 -1.2800506 0.00048827963);
+    Trange        (315.5  492.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.9449678  0.00315899  0);
+    Trange        (315.5  492.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -21.944049;
+        B     5591.4629;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  315.5;
+        Tmax  492.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6617154;
+        D     -0.00117173;
+        E     0;
+        Tmin  315.5;
+        Tmax  492.2;
+    }
+}
+surfaceTension   // measured-fit
+{
+    A     0.064150315;
+    B     0;
+    Tc    757.28;
+    n     2.2166;
+    Tmin  315.5;
+    Tmax  492.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-56.32 1.06286 -0.000524 7.03e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-35.29672 1.077427 -0.00067117527 1.682012e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -395184.5;      // J/mol ideal gas [network, indicative only]
+    s_298     495.385;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 65800.0; }
 }
 groups
 {
@@ -33,9 +89,3 @@ groups
     joback ( { group CH3; count 3; } { group CH; count 1; } { group CH2_ring; count 3; } { group CH_ring; count 3; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(1r,2s,5r)-5-methyl-2-propan-2-yl-cyclohexan-1-ol" "l-menthol" "levomenthol" "l-(-)-menthol" "menthomenthol" "peppermint camphor" "levomentholum" "menthacamphor" "u.s.p. menthol" "(1r,2s,5r)-(-)-menthol" "p-menthan-3-ol" "(-)-menthyl alcohol" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -393600.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     471.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-96910.0
-}

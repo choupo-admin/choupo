@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: thiazolidin-4-one, 5-(4-methoxybenzylidene)-2-thioxo-  (C11H9NO2S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        thiazolidin4One54Methoxybenzylidene2Thioxo;
+formula     C11H9NO2S2;
+reviewStatus interim;
+InChIKey    ORGCJYCWFZQEFX-UHFFFAOYSA-N;
+MW          251.318;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5872488  0.00152035  0);
+    Trange        (200.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.270824;
+        B     3707.1118;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}

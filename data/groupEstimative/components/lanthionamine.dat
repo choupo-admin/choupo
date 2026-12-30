@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: lanthionamine  (C4H12N2S, CAS 871-76-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,2'-Diaminodiethyl sulphide  (C4H12N2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        lanthionamine;
 formula     C4H12N2S;
+reviewStatus interim;
 CAS         871-76-1;
 InChIKey    JONTXEXBTWSUKE-UHFFFAOYSA-N;
 MW          120.214;      // g/mol [origin=calculated method=formula-sum]
-Tc          724.67;      // K   [origin=predictive method=joback]
-Pc          46.214;      // bar [origin=predictive method=joback]
-omega       0.6325;      // -   [origin=predictive method=lee-kesler]
-Tb          504.96;      // K   [origin=predictive method=joback]
-HvapTb      52597.0;      // J/mol [origin=predictive method=joback]
+Tc          792.35;      // K   [origin=predictive method=Tb/0.65]
+Pc          66.803;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4315;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          515.03;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54113.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7374474  2101.0662  -70.9883);
+    Trange        (200.0  535.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1402.7373 -1.4428962 0.00056251259);
+    Trange        (200.0  515.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1603846  0.00155283  0);
+    Trange        (200.0  515.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.74328;
+        B     2620.3984;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  515.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4242996;
+        D     -0.00050307;
+        E     0;
+        Tmin  200.0;
+        Tmax  515.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.071711348;
+    B     0;
+    Tc    792.35;
+    n     1.00443;
+    Tmin  200.0;
+    Tmax  515.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (31.834 0.50199 -0.0002404 3.08e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (4.202161 0.6094607 -0.0003028026 4.0194266e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -16440.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     476.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=148820.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH2; count 4; } { group NH2; count 2; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(2-azanylethylsulfanyl)ethanamine" "2,2'-thiobis(ethylamine)" "3-thiacadaverine" "bis(2-aminoethyl) sulfide" "monoethanolamine sulfide" "2,2'-thiodiethylamine" "2,2'-thiobisethylamine" "1,7-diaza-4-thiaheptane" "1,5-diamino-3-thiapentane" "ethanamine, 2,2'-thiobis-" "2-(2-aminoethylsulfanyl)ethanamine" "2,2'-thiobis[ethylamine]" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -16440.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     476.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=148820.0
-}

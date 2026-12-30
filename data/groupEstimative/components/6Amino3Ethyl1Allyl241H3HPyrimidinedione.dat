@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-Amino-3-ethyl-1-allyl-2,4(1H,3H)-pyrimidinedione  (C9H13N3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        6Amino3Ethyl1Allyl241H3HPyrimidinedione;
+formula     C9H13N3O2;
+reviewStatus interim;
+InChIKey    NGXUUAFYUCOICP-UHFFFAOYSA-N;
+MW          195.222;      // g/mol [origin=calculated method=formula-sum]
+Tc          1133.14;      // K   [origin=predictive method=Tb/0.65]
+Pc          32.678;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1822;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          736.54;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65439.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8121205  2299.5127  -132.425);
+    Trange        (420.0  756.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4751147  0.00142062  0);
+    Trange        (420.0  736.5);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-11.311077 0.9162882 -0.00055882719 1.1986355e-07);
+    Trange        (298.15  1000);
+}

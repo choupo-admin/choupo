@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1H-Indole-2,3-dione,3-thiosemicarbazone  (C9H8N4OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1HIndole23Dione3Thiosemicarbazone;
+formula     C9H8N4OS;
+reviewStatus interim;
+InChIKey    SLEMRAMJSGBARH-UHFFFAOYSA-N;
+MW          220.250;      // g/mol [origin=calculated method=formula-sum]

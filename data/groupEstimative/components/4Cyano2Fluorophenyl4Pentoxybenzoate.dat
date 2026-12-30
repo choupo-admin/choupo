@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-cyano-2-fluorophenyl 4-pentoxybenzoate  (C19H18FNO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Cyano2Fluorophenyl4Pentoxybenzoate;
+formula     C19H18FNO3;
+reviewStatus interim;
+InChIKey    LIXIQVSNODERNL-UHFFFAOYSA-N;
+MW          327.355;      // g/mol [origin=calculated method=formula-sum]
+Tm          359.70;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1486.1651 -1.2021579 0.00036913495);
+    Trange        (359.7  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.9924251  0.00115304  0);
+    Trange        (359.7  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.198746;
+        B     3765.2158;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  359.7;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.073777513;
+    B     0;
+    Tc    1153.85;
+    n     2.09163;
+    Tmin  359.7;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-75.350164 1.9444419 -0.0014259372 4.1734968e-07);
+    Trange        (298.15  1000);
+}

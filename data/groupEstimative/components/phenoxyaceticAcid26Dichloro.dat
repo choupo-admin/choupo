@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenoxyacetic acid, 2,6-dichloro-  (C8H6Cl2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phenoxyaceticAcid26Dichloro;
+formula     C8H6Cl2O3;
+reviewStatus interim;
+InChIKey    KHZWIIFEFQBNKL-UHFFFAOYSA-N;
+MW          221.033;      // g/mol [origin=calculated method=formula-sum]
+Tc          896.91;      // K   [origin=predictive method=Tb/0.65]
+Pc          60.665;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3945;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          582.99;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60666.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5305074  2195.9464  -97.6749);
+    Trange        (200.0  603.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1815.4971 -1.5507426 0.00051179302);
+    Trange        (200.0  583.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3053223  0.00148052  0);
+    Trange        (200.0  583.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8103902;
+        D     -0.00047034;
+        E     0;
+        Tmin  200.0;
+        Tmax  583.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.072373475;
+    B     0;
+    Tc    896.91;
+    n     1.27151;
+    Tmin  200.0;
+    Tmax  583.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (17.523776 0.74189727 -0.00055106809 1.6069085e-07);
+    Trange        (298.15  1000);
+}

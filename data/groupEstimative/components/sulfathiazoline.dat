@@ -1,0 +1,18 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Sulfathiazoline  (C9H11N3O2S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        sulfathiazoline;
+formula     C9H11N3O2S2;
+reviewStatus interim;
+InChIKey    LWDXETNVADTEDC-UHFFFAOYSA-N;
+MW          257.326;      // g/mol [origin=calculated method=formula-sum]
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -4734.5;      // J/mol ideal gas [network, indicative only]
+    s_298     482.807;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 91409.0; }
+}

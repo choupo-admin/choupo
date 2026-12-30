@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: but-1-ene, 3-dimethylamino-1,1-diphenyl-  (C18H21N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        but1Ene3Dimethylamino11Diphenyl;
+formula     C18H21N;
+reviewStatus interim;
+InChIKey    QZWMYBWMOFESDA-UHFFFAOYSA-N;
+MW          251.373;      // g/mol [origin=calculated method=formula-sum]
+Tc          973.14;      // K   [origin=predictive method=Tb/0.65]
+Pc          40.451;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2569;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          632.54;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59188.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0947016  2163.8269  -103.358);
+    Trange        (200.0  652.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1282.8617 -0.93155246 0.00026653227);
+    Trange        (200.0  632.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7096762  0.00110017  0);
+    Trange        (200.0  632.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.120633;
+        B     3036.4844;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  632.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.054181062;
+    B     0;
+    Tc    973.14;
+    n     1.17798;
+    Tmin  200.0;
+    Tmax  632.5;
+}

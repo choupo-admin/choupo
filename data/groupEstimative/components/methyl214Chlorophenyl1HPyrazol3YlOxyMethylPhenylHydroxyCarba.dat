@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl (2-(((1-(4-chlorophenyl)-1H-pyrazol-3-yl)oxy)methyl)phenyl)(hydroxy)carbamate  (C18H16ClN3O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methyl214Chlorophenyl1HPyrazol3YlOxyMethylPhenylHydroxyCarba;
+formula     C18H16ClN3O4;
+reviewStatus interim;
+InChIKey    GYSCXYJNCCOQOU-UHFFFAOYSA-N;
+MW          373.793;      // g/mol [origin=calculated method=formula-sum]
+Tm          416.48;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1691.0622 -1.6184543 0.00055890194);
+    Trange        (416.5  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.1799847  0.00092866  0);
+    Trange        (416.5  550.0);
+}

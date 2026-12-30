@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-amino-2-phenylsulfonylimino-1,2-dihydropyridine  (C11H11N3O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        6Amino2Phenylsulfonylimino12Dihydropyridine;
+formula     C11H11N3O2S;
+reviewStatus interim;
+InChIKey    GQGPBLGFNJEGEU-UHFFFAOYSA-N;
+MW          249.288;      // g/mol [origin=calculated method=formula-sum]
+Tm          508.40;      // K   [origin=measured]

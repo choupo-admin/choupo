@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Butenoic acid, 2,3-dichloro-4-oxo-  (C4H2Cl2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2ButenoicAcid23Dichloro4Oxo;
+formula     C4H2Cl2O3;
+reviewStatus interim;
+InChIKey    LUMLZKVIXLWTCI-IHWYPQMZSA-N;
+MW          168.957;      // g/mol [origin=calculated method=formula-sum]
+Tc          818.86;      // K   [origin=predictive method=Tb/0.65]
+Pc          83.500;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5001;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          532.26;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60319.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8089258  2074.457  -100.371);
+    Trange        (200.0  552.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1980.9791 -1.567248 0.00049272496);
+    Trange        (200.0  532.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8693916  0.00174497  0);
+    Trange        (200.0  532.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.517776;
+        B     2265.3281;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  532.3;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (54.85135 0.34295279 -0.00025479329 6.9150027e-08);
+    Trange        (298.15  1000);
+}

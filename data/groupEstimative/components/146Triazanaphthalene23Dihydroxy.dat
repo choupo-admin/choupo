@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4,6-Triazanaphthalene, 2,3-dihydroxy-  (C7H5N3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        146Triazanaphthalene23Dihydroxy;
+formula     C7H5N3O2;
+reviewStatus interim;
+InChIKey    XJBUUVXPCSJTDR-UHFFFAOYSA-N;
+MW          163.136;      // g/mol [origin=calculated method=formula-sum]

@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Phenazopyridine  (C11H11N5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phenazopyridine;
+formula     C11H11N5;
+reviewStatus interim;
+InChIKey    QPFYXYFORQJZEC-UHFFFAOYSA-N;
+MW          213.244;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6101976  0.00125301  0);
+    Trange        (200.0  550.0);
+}

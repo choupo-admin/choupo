@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: n,n-dimethylethylenediamine  (C4H12N2, CAS 108-00-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-dimethylamino-1-ethylamine  (C4H12N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
-name        nNDimethylethylenediamine;
+name        nNDimethylethylenediamine_108009;
 formula     C4H12N2;
+reviewStatus interim;
 CAS         108-00-9;
 InChIKey    DILRJUIACXKSQE-UHFFFAOYSA-N;
 MW          88.154;      // g/mol [origin=calculated method=formula-sum]
-Tc          556.38;      // K   [origin=predictive method=joback]
-Pc          41.785;      // bar [origin=predictive method=joback]
-omega       0.4352;      // -   [origin=predictive method=lee-kesler]
-Tb          376.09;      // K   [origin=predictive method=joback]
-HvapTb      37182.0;      // J/mol [origin=predictive method=joback]
+Tc          589.67;      // K   [origin=predictive method=Tb/0.65]
+Pc          44.479;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2910;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          383.29;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      36560.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.2410866  1379.9872  -57.4638);
+    Trange        (240.0  403.3);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1141.48 -1.2553179 0.00053172216);
+    Trange        (240.0  383.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8673916  0.00170982  0);
+    Trange        (240.0  383.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -12.351831;
+        B     1590.8594;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  240.0;
+        Tmax  383.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.2930704;
+        D     -0.00159658;
+        E     0;
+        Tmin  240.0;
+        Tmax  383.3;
+    }
+}
+surfaceTension   // measured-fit
+{
+    A     0.042268766;
+    B     0;
+    Tc    589.67;
+    n     0.674527;
+    Tmin  240.0;
+    Tmax  383.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-4.948 0.56964 -0.0003498 8.48e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-10.881981 0.60368837 -0.00032596315 5.9134447e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -24570.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     379.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=160030.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group NH2; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n',n'-dimethylethane-1,2-diamine" "2-dimethylaminoethylamine" "2-(dimethylamino)ethylamine" "1,2-ethanediamine, n,n-dimethyl-" "n,n-dimethylethanediamine" "(2-aminoethyl)dimethylamine" "ethylenediamine, n,n-dimethyl-" "n,n-dimethyl-1,2-ethanediamine" "n,n-dimethyl-1,2-ethylenediamine" "2-aminoethyldimethylamine" "n-(2-aminoethyl)-n,n-dimethylamine" "beta-(dimethylamino)ethylamine" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -24570.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     379.49;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=160030.0
-}

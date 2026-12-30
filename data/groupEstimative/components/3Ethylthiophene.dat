@@ -1,25 +1,67 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-ethylthiophene  (C6H8S, CAS 1795-01-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-ethylthiophene  (C6H8S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3Ethylthiophene;
 formula     C6H8S;
+reviewStatus interim;
 CAS         1795-01-3;
 InChIKey    SLDBAXYJAIRQMX-UHFFFAOYSA-N;
-MW          112.19;      // g/mol [origin=calculated method=formula-sum]
-Tc          627.85;      // K   [origin=predictive method=joback]
-Pc          42.719;      // bar [origin=predictive method=joback]
-omega       0.2801;      // -   [origin=predictive method=lee-kesler]
-Tb          407.96;      // K   [origin=predictive method=joback]
-HvapTb      36574.0;      // J/mol [origin=predictive method=joback]
+MW          112.190;      // g/mol [origin=calculated method=formula-sum]
+Tc          637.30;      // K   [origin=predictive method=Tb/0.65]
+Pc          44.122;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2926;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          414.24;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      38801.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3428214  1592.6355  -47.0329);
+    Trange        (200.0  434.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1395.623 -1.5609921 0.00067170016);
+    Trange        (200.0  414.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7880176  0.0014152  0);
+    Trange        (200.0  414.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.902613;
+        B     1107.9242;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  414.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.077002687;
+    B     0;
+    Tc    637.30;
+    n     1.32446;
+    Tmin  200.0;
+    Tmax  414.2;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   26420.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     367.505;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 42849.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 1; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "thiophene, 3-ethyl-" "3-ethyl-thiophene" "sldbaxyjairqmx-uhfffaoysa-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   63000.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     350.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=134050.0
-}

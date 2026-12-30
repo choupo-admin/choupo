@@ -1,0 +1,65 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-benzodinitrile  (C8H4N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        12Benzodinitrile;
+formula     C8H4N2;
+reviewStatus interim;
+InChIKey    XQZYPMVTSDWCCE-UHFFFAOYSA-N;
+MW          128.134;      // g/mol [origin=calculated method=formula-sum]
+Tc          855.50;      // K   [origin=predictive method=Tb/0.65]
+Pc          51.090;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3364;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          556.07;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55355.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          413.75;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3503681  2018.6531  -91.4434);
+    Trange        (413.8  576.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9243879  0.00149182  0);
+    Trange        (413.8  556.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.346979;
+        B     1782.9878;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  413.8;
+        Tmax  556.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6787878;
+        D     -0.00054026;
+        E     0;
+        Tmin  413.8;
+        Tmax  556.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.059989929;
+    B     0;
+    Tc    855.50;
+    n     0.803373;
+    Tmin  413.8;
+    Tmax  556.1;
+}

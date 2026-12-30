@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-tert-butyl-n,n-dimethylaniline  (C12H19N, CAS 2909-79-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 4-tert-butyl-N,N-dimethylaniline  (C12H19N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4TertButylNNDimethylaniline;
 formula     C12H19N;
+reviewStatus interim;
 CAS         2909-79-7;
 InChIKey    SJDILFZCXQHCRB-UHFFFAOYSA-N;
 MW          177.291;      // g/mol [origin=calculated method=formula-sum]
-Tc          725.52;      // K   [origin=predictive method=joback]
-Pc          24.100;      // bar [origin=predictive method=joback]
-omega       0.4466;      // -   [origin=predictive method=lee-kesler]
-Tb          515.03;      // K   [origin=predictive method=joback]
-HvapTb      45991.0;      // J/mol [origin=predictive method=joback]
+Tc          805.54;      // K   [origin=predictive method=Tb/0.65]
+Pc          56.377;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3739;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          523.60;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52713.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5557942  2061.4288  -70.5483);
+    Trange        (200.0  543.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1150.7542 -0.85786534 0.00025744374);
+    Trange        (200.0  523.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.347957  0.00139721  0);
+    Trange        (200.0  523.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.104855;
+        B     1935.7124;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  523.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8265068;
+        D     -0.00079916;
+        E     0;
+        Tmin  200.0;
+        Tmax  523.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.049875558;
+    B     0;
+    Tc    805.54;
+    n     1.0018;
+    Tmin  200.0;
+    Tmax  523.6;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +75,15 @@ idealGasHeatCapacity
     coefficients  (-62.79 1.2552 -0.00087756 2.415e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 4; } { group C; count 1; } { group ACH; count 4; } { group AC; count 2; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 5; } { group C; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "4-tert-butyl-n,n-dimethyl-aniline" "n,n-dimethyl-4-t-butylaniline" "n,n-dimethyl-4-t-butylbenzeneamine" "[4-(tert-butyl)phenyl]dimethylamine" "benzeneamine, 4-(1,1-dimethylethyl)-n,n-dimethyl-" "aniline,p-tert-butyl-n,n-dimethyl- (6ci,7ci,8ci); 4-tert-butyl-n,n-dimethylaniline;n,n-dimethyl-p-tert-butylaniline; p-tert-butyl-n,n-dimethylaniline" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -7170.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     488.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=266560.0
 }
+groups
+{
+    unifac ( { group CH3; count 4; } { group C; count 1; } { group ACH; count 4; } { group AC; count 2; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 5; } { group C; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "4-tert-butyl-n,n-dimethyl-aniline" "n,n-dimethyl-4-t-butylaniline" "n,n-dimethyl-4-t-butylbenzeneamine" "[4-(tert-butyl)phenyl]dimethylamine" "benzeneamine, 4-(1,1-dimethylethyl)-n,n-dimethyl-" "aniline,p-tert-butyl-n,n-dimethyl- (6ci,7ci,8ci); 4-tert-butyl-n,n-dimethylaniline;n,n-dimethyl-p-tert-butylaniline; p-tert-butyl-n,n-dimethylaniline" );

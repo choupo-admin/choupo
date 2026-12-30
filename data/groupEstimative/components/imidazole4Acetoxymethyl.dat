@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: imidazole, 4-acetoxymethyl-  (C6H8N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        imidazole4Acetoxymethyl;
+formula     C6H8N2O2;
+reviewStatus interim;
+InChIKey    DWFVOYGDFIDRJK-UHFFFAOYSA-N;
+MW          140.142;      // g/mol [origin=calculated method=formula-sum]
+Tc          937.18;      // K   [origin=predictive method=Tb/0.65]
+Pc          57.194;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3744;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          609.17;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62487.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4643253  2260.1115  -102.256);
+    Trange        (200.0  629.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1675.9708 -1.8698988 0.00075426657);
+    Trange        (200.0  609.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0901985  0.00164587  0);
+    Trange        (200.0  609.2);
+}
+surfaceTension   // network, screening only
+{
+    A     0.082424372;
+    B     0;
+    Tc    937.18;
+    n     1.43232;
+    Tmin  200.0;
+    Tmax  609.2;
+}

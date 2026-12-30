@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: piperidinoacetonitrile  (C7H12N2, CAS 3010-03-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: piperidine, 1-cyanomethyl-  (C7H12N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        piperidinoacetonitrile;
 formula     C7H12N2;
+reviewStatus interim;
 CAS         3010-03-5;
 InChIKey    CLVBVRODHJFTGF-UHFFFAOYSA-N;
 MW          124.187;      // g/mol [origin=calculated method=formula-sum]
-Tc          709.77;      // K   [origin=predictive method=joback]
-Pc          34.440;      // bar [origin=predictive method=joback]
-omega       0.5034;      // -   [origin=predictive method=lee-kesler]
-Tb          494.23;      // K   [origin=predictive method=joback]
-HvapTb      44263.0;      // J/mol [origin=predictive method=joback]
+Tc          746.56;      // K   [origin=predictive method=Tb/0.65]
+Pc          47.654;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3182;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          485.26;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      46513.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4107138  1880.6949  -58.3155);
+    Trange        (200.0  505.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1212.8997 -0.93621342 0.00029195998);
+    Trange        (200.0  485.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9991018  0.00149647  0);
+    Trange        (200.0  485.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.706103;
+        B     1791.5837;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  485.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5419356;
+        D     -0.00123952;
+        E     0;
+        Tmin  200.0;
+        Tmax  485.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.061957607;
+    B     0;
+    Tc    746.56;
+    n     1.02792;
+    Tmin  200.0;
+    Tmax  485.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-63.589 0.8857 -0.0006214 1.709e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-28.286092 0.75331856 -0.00048730747 1.2287365e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   125420.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     442.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=296280.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH2; count 1; } { group CH2_ring; count 5; } { group N; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-piperidin-1-ylethanenitrile" "piperidin-1-ylacetonitrile" "1-piperidineacetonitrile" "piperidoacetonitrile" "1-cyanomethylpiperidine" "n-piperidinoacetonitrile" "n-cyanomethylpiperidine" "1-piperidinoacetonitrile" "piperidine-1-acetonitrile" "2-piperidin-1-ylacetonitrile" "2-piperidylethanenitrile" "piperidineacetonitrile" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   125420.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     442.79;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=296280.0
-}

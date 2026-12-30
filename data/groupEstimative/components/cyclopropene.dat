@@ -1,31 +1,64 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: cyclopropene  (C3H4, CAS 2781-85-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: cyclopropene  (C3H4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        cyclopropene;
 formula     C3H4;
+reviewStatus interim;
 CAS         2781-85-3;
 InChIKey    OOXWYYGXTJLWHA-UHFFFAOYSA-N;
 MW          40.065;      // g/mol [origin=calculated method=formula-sum]
-Tc          457.98;      // K   [origin=predictive method=joback]
-Pc          58.539;      // bar [origin=predictive method=joback]
-omega       0.1622;      // -   [origin=predictive method=lee-kesler]
-Tb          278.81;      // K   [origin=predictive method=joback]
-HvapTb      22786.0;      // J/mol [origin=predictive method=joback]
+Tc          398.71;      // K   [origin=predictive method=Tb/0.65]
+Pc          36.297;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2260;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          259.16;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      23000.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1239357  948.12996  -28.9323);
+    Trange        (200.0  279.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1161.3894 -1.8338834 0.0011029934);
+    Trange        (200.0  259.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  3.8802173  0.00144003  0);
+    Trange        (200.0  259.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.804291;
+        B     659.90234;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  259.2;
+    }
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-48.24 0.4102 -0.00040228 1.562e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-19.945935 0.29939629 -0.0002422629 8.3064611e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   276980.0;      // J/mol ideal gas [measured]
+    s_298     233.650;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 18636.0; }
 }
 groups
 {
@@ -33,9 +66,3 @@ groups
     joback ( { group CH2_ring; count 1; } { group dCH_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-cyclopropene" "cyclopropan-1,2-diyl" "cyclopropane-1,2-diyl" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   45670.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     187.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=72800.0
-}

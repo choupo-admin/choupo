@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Amino-6,7-diethylpteridine  (C10H13N5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Amino67Diethylpteridine;
+formula     C10H13N5;
+reviewStatus interim;
+InChIKey    HHDDWTCUQVPOBP-UHFFFAOYSA-N;
+MW          203.249;      // g/mol [origin=calculated method=formula-sum]
+Tc          1030.69;      // K   [origin=predictive method=Tb/0.65]
+Pc          33.181;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1897;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          669.95;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59231.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8840362  2182.0768  -107.314);
+    Trange        (200.0  689.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6167059  0.00125793  0);
+    Trange        (200.0  669.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.279064;
+        B     4357.5913;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  669.9;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-35.119267 1.0755171 -0.00069417313 1.6221438e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Azatricyclo[5.2.1.0(2,6)]dec-8-ene-3,5-dione, 4-hydroxy-  (C9H9NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Azatricyclo521026Dec8Ene35Dione4Hydroxy;
+formula     C9H9NO3;
+reviewStatus interim;
+InChIKey    ZUSSTQCWRDLYJA-UHFFFAOYSA-N;
+MW          179.175;      // g/mol [origin=calculated method=formula-sum]
+Tc          934.88;      // K   [origin=predictive method=Tb/0.65]
+Pc          32.749;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1854;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          607.67;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53495.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          442.90;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8726642  1976.1158  -96.6469);
+    Trange        (442.9  627.7);
+}

@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinoline, 6-mercapto-1-methyl-  (C10H11NS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinoline6Mercapto1Methyl;
+formula     C10H11NS;
+reviewStatus interim;
+InChIKey    XSOIBHSXTAUHCJ-UHFFFAOYSA-N;
+MW          177.265;      // g/mol [origin=calculated method=formula-sum]
+Tc          915.80;      // K   [origin=predictive method=Tb/0.65]
+Pc          46.020;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3028;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          595.27;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57254.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2837078  2168.4701  -88.3816);
+    Trange        (200.0  615.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1453.7067 -1.1140333 0.00033592824);
+    Trange        (200.0  595.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1959929  0.00139818  0);
+    Trange        (200.0  595.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.200601;
+        B     2175.011;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  595.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.823337;
+        D     -0.0003705;
+        E     0;
+        Tmin  200.0;
+        Tmax  595.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.067174735;
+    B     0;
+    Tc    915.80;
+    n     1.09585;
+    Tmin  200.0;
+    Tmax  595.3;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   211789.0;      // J/mol ideal gas [network, indicative only]
+    s_298     414.678;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 85137.0; }
+}

@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Diethyl oxobutanedioate  (C8H12O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diethylOxobutanedioate;
+formula     C8H12O5;
+reviewStatus interim;
+InChIKey    JDXYSCUOABNLIR-UHFFFAOYSA-N;
+MW          188.179;      // g/mol [origin=calculated method=formula-sum]
+Tc          799.67;      // K   [origin=predictive method=Tb/0.65]
+Pc          66.987;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4296;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          519.79;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55166.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6706482  2040.4033  -82.3932);
+    Trange        (200.0  539.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1514.4652 -1.4203285 0.00051391086);
+    Trange        (200.0  519.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3629524  0.00154425  0);
+    Trange        (200.0  519.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.131289;
+        B     2351.5835;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  519.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5092436;
+        D     -0.00117407;
+        E     0;
+        Tmin  200.0;
+        Tmax  519.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.064146811;
+    B     0;
+    Tc    799.67;
+    n     1.29845;
+    Tmin  200.0;
+    Tmax  519.8;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -932064.5;      // J/mol ideal gas [network, indicative only]
+    s_298     596.451;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 73473.0; }
+}

@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,5-Heptadiynoic acid  (C7H6O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        35HeptadiynoicAcid;
+formula     C7H6O2;
+reviewStatus interim;
+InChIKey    DAAYLBVKICYCTC-UHFFFAOYSA-N;
+MW          122.123;      // g/mol [origin=calculated method=formula-sum]
+Tc          848.01;      // K   [origin=predictive method=Tb/0.65]
+Pc          84.988;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5073;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          551.20;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62470.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8568801  2191.2351  -99.5114);
+    Trange        (200.0  571.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1435.1096 -1.3845997 0.00050773823);
+    Trange        (200.0  551.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8863325  0.0019619  0);
+    Trange        (200.0  551.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.597455;
+        B     2353.4893;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  551.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.064546992;
+    B     0;
+    Tc    848.01;
+    n     1.25338;
+    Tmin  200.0;
+    Tmax  551.2;
+}

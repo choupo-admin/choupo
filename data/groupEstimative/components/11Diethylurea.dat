@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1-diethylurea  (C5H12N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        11Diethylurea;
+formula     C5H12N2O;
+reviewStatus interim;
+InChIKey    TUMNHQRORINJKE-UHFFFAOYSA-N;
+MW          116.164;      // g/mol [origin=calculated method=formula-sum]
+Tc          829.96;      // K   [origin=predictive method=Tb/0.65]
+Pc          74.001;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4626;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          539.47;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58794.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          345.38;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7589541  2141.0943  -89.0247);
+    Trange        (345.4  559.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1375.4333 -1.2360814 0.00041468849);
+    Trange        (345.4  539.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  5.2596115  0.00091106  0);
+    Trange        (345.4  539.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.923092;
+        B     2399.9299;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  345.4;
+        Tmax  539.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.2664362;
+        D     -0.00132354;
+        E     0;
+        Tmin  345.4;
+        Tmax  539.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.059472173;
+    B     0;
+    Tc    829.96;
+    n     1.03792;
+    Tmin  345.4;
+    Tmax  539.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-4.2369924 0.62531822 -0.00034020859 6.031909e-08);
+    Trange        (298.15  1000);
+}

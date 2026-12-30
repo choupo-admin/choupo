@@ -1,30 +1,74 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: tetraethylsilane  (C8H20Si, CAS 631-36-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
-  WARNING: Joback fragmentation INCOMPLETE -- group atoms do not close the
-  formula C8H20Si (delta Si+1; Joback lacks these groups).  The `joback`
-  block AND every property estimate below are therefore UNRELIABLE for this
-  compound.  Identity and UNIFAC groups are still valid.
+  Component: tetraethylsilane  (C8H20Si)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        tetraethylsilane;
 formula     C8H20Si;
+reviewStatus interim;
 CAS         631-36-7;
 InChIKey    VCZQFJFZMMALHB-UHFFFAOYSA-N;
-jobackIncomplete   true;   // group atoms do not close the formula
 MW          144.333;      // g/mol [origin=calculated method=formula-sum]
-Tc          553.41;      // K   [origin=predictive method=joback]
-Pc          22.547;      // bar [origin=predictive method=joback]
-omega       0.3080;      // -   [origin=predictive method=lee-kesler]
-Tb          384.04;      // K   [origin=predictive method=joback]
-HvapTb      33696.0;      // J/mol [origin=predictive method=joback]
+Tc          605.50;      // K   [origin=measured]
+Pc          25.413;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3733;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          421.54;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      38680.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          190.27;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: boiling point within 25 K for half of the compounds
+    coefficients  (4.2337887  1572.2761  -49.6762);
+    Trange        (200.0  441.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1034.4608 -1.0226263 0.00039756075);
+    Trange        (200.0  421.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3441323  0.00134803  0);
+    Trange        (200.0  421.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.770785;
+        B     1494.7532;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  421.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5818172;
+        D     -0.00172554;
+        E     0;
+        Tmin  200.0;
+        Tmax  421.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.053242715;
+    B     0;
+    Tc    605.50;
+    n     1.28685;
+    Tmin  200.0;
+    Tmax  421.5;
 }
 idealGasHeatCapacity
 {
@@ -32,15 +76,15 @@ idealGasHeatCapacity
     coefficients  (36.434 0.55768 3.4e-06 -1.332e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 4; } { group CH2; count 4; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 4; } { group CH2; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "silane, tetraethyl-" "agn-pc-03d4eu" "tetraethylsilane;tetraethylsilicon;" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -320070.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     594.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-88280.0
 }
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 4; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 4; } { group CH2; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "silane, tetraethyl-" "agn-pc-03d4eu" "tetraethylsilane;tetraethylsilicon;" );

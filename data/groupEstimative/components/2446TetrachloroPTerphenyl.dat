@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4,4ʺ,6-Tetrachloro-p-terphenyl  (C18H10Cl4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2446TetrachloroPTerphenyl;
+formula     C18H10Cl4;
+reviewStatus interim;
+InChIKey    WDBLRJMGICHAKX-UHFFFAOYSA-N;
+MW          368.078;      // g/mol [origin=calculated method=formula-sum]
+Tc          1139.37;      // K   [origin=predictive method=Tb/0.65]
+Pc          25.179;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0962;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          740.59;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60166.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.589525  2241.5319  -115.133);
+    Trange        (200.0  760.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.708296;
+        B     2700.3218;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  740.6;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-74.588678 1.7307243 -0.0014731137 5.0462441e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: α,α-Diphenylbenzenemethane-thiol  (C19H16S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diphenylbenzenemethaneThiol;
+formula     C19H16S;
+reviewStatus interim;
+InChIKey    JQZIKLPHXXBMCA-UHFFFAOYSA-N;
+MW          276.397;      // g/mol [origin=calculated method=formula-sum]
+Tc          1117.42;      // K   [origin=predictive method=Tb/0.65]
+Pc          21.446;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0420;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          726.32;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55904.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.4253804  2112.6603  -108.525);
+    Trange        (380.0  746.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1421.3741 -1.0116373 0.00026919809);
+    Trange        (380.0  726.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6763326  0.00116457  0);
+    Trange        (380.0  726.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.141578;
+        B     2800.0486;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  380.0;
+        Tmax  726.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.052383906;
+    B     0;
+    Tc    1117.42;
+    n     1.12007;
+    Tmin  380.0;
+    Tmax  726.3;
+}

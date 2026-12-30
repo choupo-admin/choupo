@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: triacetylmethane  (C7H10O3, CAS 815-68-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-acetyl-2,4-pentanedione  (C7H10O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        triacetylmethane;
 formula     C7H10O3;
+reviewStatus interim;
 CAS         815-68-9;
 InChIKey    AUZFRUHVDNDVJI-UHFFFAOYSA-N;
 MW          142.154;      // g/mol [origin=calculated method=formula-sum]
-Tc          722.68;      // K   [origin=predictive method=joback]
-Pc          34.889;      // bar [origin=predictive method=joback]
-omega       0.7128;      // -   [origin=predictive method=lee-kesler]
-Tb          520.93;      // K   [origin=predictive method=joback]
-HvapTb      51026.0;      // J/mol [origin=predictive method=joback]
+Tc          739.12;      // K   [origin=predictive method=Tb/0.65]
+Pc          50.145;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3348;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          480.43;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      46798.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4473613  1862.7686  -61.039);
+    Trange        (330.0  500.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1374.7723 -1.0908607 0.00033769984);
+    Trange        (330.0  480.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1169121  0.00153018  0);
+    Trange        (330.0  480.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.529854;
+        B     1641.3262;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  480.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4439888;
+        D     -0.00125506;
+        E     0;
+        Tmin  330.0;
+        Tmax  480.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.050986547;
+    B     0;
+    Tc    739.12;
+    n     0.749894;
+    Tmin  330.0;
+    Tmax  480.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (16.92 0.59076 -0.0003041 4.448e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-2.9975343 0.73798836 -0.00046917429 1.15034e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -521055.0;      // J/mol ideal gas [network, indicative only]
+    s_298     499.609;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 52436.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 3; } { group CH; count 1; } { group CdO; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-ethanoylpentane-2,4-dione" "3-acetyl-2,4-pentanedione" "2,4-pentanedione, 3-acetyl-" "methine triacetate" "3-acetylpentane-2,4-dione" "2,4-pentanedione,3-acetyl-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -530830.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     499.23;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-381140.0
-}

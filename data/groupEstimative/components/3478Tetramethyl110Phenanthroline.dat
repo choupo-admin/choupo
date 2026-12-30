@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,4,7,8-Tetramethyl-1,10-phenanthroline  (C16H16N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3478Tetramethyl110Phenanthroline;
+formula     C16H16N2;
+reviewStatus interim;
+InChIKey    NPAXPTHCUCUHPT-UHFFFAOYSA-N;
+MW          236.318;      // g/mol [origin=calculated method=formula-sum]
+Tc          1145.82;      // K   [origin=predictive method=Tb/0.65]
+Pc          28.984;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1430;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          744.78;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63443.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7201182  2309.3961  -123.04);
+    Trange        (200.0  764.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7130903  0.00095579  0);
+    Trange        (200.0  744.8);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-89.030063 1.5801945 -0.0011739749 3.5186676e-07);
+    Trange        (298.15  1000);
+}

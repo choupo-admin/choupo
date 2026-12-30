@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: phthalide  (C8H6O2, CAS 87-41-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1(3H)-isobenzofuranone  (C8H6O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        phthalide;
 formula     C8H6O2;
+reviewStatus interim;
 CAS         87-41-2;
 InChIKey    WNZQDUSMALZDQF-UHFFFAOYSA-N;
 MW          134.134;      // g/mol [origin=calculated method=formula-sum]
-Tc          693.96;      // K   [origin=predictive method=joback]
-Pc          41.516;      // bar [origin=predictive method=joback]
-omega       0.4968;      // -   [origin=predictive method=lee-kesler]
-Tb          475.39;      // K   [origin=predictive method=joback]
-HvapTb      43625.0;      // J/mol [origin=predictive method=joback]
+Tc          856.77;      // K   [origin=predictive method=Tb/0.65]
+Pc          60.861;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3982;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          556.90;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57495.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5960351  2176.0151  -82.8578);
+    Trange        (350.0  576.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1533.5659 -1.1540892 0.00033481475);
+    Trange        (350.0  556.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8694182  0.00152829  0);
+    Trange        (350.0  556.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.512144;
+        B     1852.1067;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  556.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.769923;
+        D     -0.0003281;
+        E     0;
+        Tmin  350.0;
+        Tmax  556.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.063568683;
+    B     0;
+    Tc    856.77;
+    n     0.869711;
+    Tmin  350.0;
+    Tmax  556.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-44.52 0.7672 -0.00064936 2.148e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-23.836129 0.59421309 -0.00046646713 1.4761623e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -195210.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     318.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-98450.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH2_ring; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3h-2-benzofuran-1-one" "1-phthalanone" "1(3h)-isobenzofuranone" "phthalolactone" "2-benzofuran-1(3h)-one" "isobenzofuran-1(3h)-one" "isobenzofuranone" "phthalanone" "phthalid" "2-hydroxymethylbenzoic acid, gamma-lactone" "1-isobenzofuranone" "3-hydroisobenzofuran-1-one" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -195210.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     318.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-98450.0
-}

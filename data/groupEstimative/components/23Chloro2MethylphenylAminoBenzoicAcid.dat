@@ -1,0 +1,33 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-[(3-chloro-2-methylphenyl)amino]benzoic acid  (C14H12ClNO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        23Chloro2MethylphenylAminoBenzoicAcid;
+formula     C14H12ClNO2;
+reviewStatus interim;
+InChIKey    YEZNLOUZAIOMLT-UHFFFAOYSA-N;
+MW          261.705;      // g/mol [origin=calculated method=formula-sum]
+Tc          1078.15;      // K   [origin=predictive method=Tb/0.65]
+Pc          58.002;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3727;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          700.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      73698.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          487.15;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3379799  2394.4822  -148.09);
+    Trange        (487.1  720.8);
+}
+surfaceTension   // network, screening only
+{
+    A     0.05683814;
+    B     0;
+    Tc    1078.15;
+    n     1.38212;
+    Tmin  487.1;
+    Tmax  700.8;
+}

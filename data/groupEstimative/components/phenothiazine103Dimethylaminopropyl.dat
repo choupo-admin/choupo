@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenothiazine, 10-(3-dimethylaminopropyl)-  (C17H20N2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phenothiazine103Dimethylaminopropyl;
+formula     C17H20N2S;
+reviewStatus interim;
+InChIKey    ZGUGWUXLJSTTMA-UHFFFAOYSA-N;
+MW          284.421;      // g/mol [origin=calculated method=formula-sum]
+Tc          1116.50;      // K   [origin=predictive method=Tb/0.65]
+Pc          29.236;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1462;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          725.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61922.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7351175  2264.7709  -118.448);
+    Trange        (200.0  745.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1388.0345 -1.047931 0.00030268005);
+    Trange        (200.0  725.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7963835  0.00106209  0);
+    Trange        (200.0  725.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.683095;
+        B     3308.5156;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  725.7;
+    }
+}

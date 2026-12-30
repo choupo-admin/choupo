@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: penicillamine, S-methyl-  (C6H13NO2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        penicillamineSMethyl;
+formula     C6H13NO2S;
+reviewStatus interim;
+InChIKey    XSMLYGQTOGLZDA-SCSAIBSYSA-N;
+MW          163.235;      // g/mol [origin=calculated method=formula-sum]
+Tc          878.64;      // K   [origin=predictive method=Tb/0.65]
+Pc          94.705;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5438;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          571.12;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66383.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9670333  2315.4266  -104.419);
+    Trange        (200.0  591.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1504.3776 -1.2792569 0.00042201339);
+    Trange        (200.0  571.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2533054  0.00154826  0);
+    Trange        (200.0  571.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.063599;
+        B     4103.5146;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  571.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5486592;
+        D     -0.00092739;
+        E     0;
+        Tmin  200.0;
+        Tmax  571.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.056794113;
+    B     0;
+    Tc    878.64;
+    n     1.00864;
+    Tmin  200.0;
+    Tmax  571.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (14.866607 0.73583876 -0.00038287426 5.8900389e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -453456.0;      // J/mol ideal gas [network, indicative only]
+    s_298     520.713;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 85829.0; }
+}

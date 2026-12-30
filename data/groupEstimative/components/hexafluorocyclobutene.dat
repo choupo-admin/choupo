@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Hexafluorocyclobutene  (C4F6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        hexafluorocyclobutene;
+formula     C4F6;
+reviewStatus interim;
+InChIKey    QVHWOZCZUNPZPW-UHFFFAOYSA-N;
+MW          162.032;      // g/mol [origin=calculated method=formula-sum]
+Tc          414.73;      // K   [origin=predictive method=Tb/0.65]
+Pc          39.385;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2488;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          269.57;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      24945.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0895491  930.13239  -41.8151);
+    Trange        (220.0  289.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (3278.9754 -8.4187771 0.0072198457);
+    Trange        (220.0  269.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.6710202  0.00185907  0);
+    Trange        (220.0  269.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.970936;
+        B     915.13086;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  220.0;
+        Tmax  269.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.460652;
+        D     -0.0040326;
+        E     0;
+        Tmin  220.0;
+        Tmax  269.6;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-34.891838 0.79000332 -0.00086726759 3.4590553e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3-Triazolo(5',4'-4,5)pyrimidine, 6-amino-3'-methyl-  (C5H6N6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        123Triazolo5445Pyrimidine6Amino3Methyl;
+formula     C5H6N6;
+reviewStatus interim;
+InChIKey    BFFSYTDZBBOZFW-UHFFFAOYSA-N;
+MW          150.145;      // g/mol [origin=calculated method=formula-sum]
+Tc          1067.17;      // K   [origin=predictive method=Tb/0.65]
+Pc          27.941;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1332;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          693.66;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57814.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7425174  2224.8944  -98.2628);
+    Trange        (200.0  713.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.566989;
+        B     3667.6348;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  693.7;
+    }
+}

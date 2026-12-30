@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: perfluoro-1-octanesulfonylisocyanate  (C9F17NO3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        perfluoro1Octanesulfonylisocyanate;
+formula     C9F17NO3S;
+reviewStatus interim;
+InChIKey    TUJSQSAYCOEGEC-UHFFFAOYSA-N;
+MW          525.129;      // g/mol [origin=calculated method=formula-sum]
+Tc          730.01;      // K   [origin=predictive method=Tb/0.65]
+Pc          52.839;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3391;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          474.51;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49089.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1958444  1541.6873  -106.572);
+    Trange        (200.0  494.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2196.4626 -1.6018285 0.00047784108);
+    Trange        (200.0  474.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.0040411  0.00114833  0);
+    Trange        (200.0  474.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.268758;
+        B     2087.8667;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  474.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.2269008;
+        D     -0.00096236;
+        E     0;
+        Tmin  200.0;
+        Tmax  474.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.045352228;
+    B     0;
+    Tc    730.01;
+    n     1.2948;
+    Tmin  200.0;
+    Tmax  474.5;
+}

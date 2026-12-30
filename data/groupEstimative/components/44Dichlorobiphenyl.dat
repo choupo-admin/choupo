@@ -1,31 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4,4'-dichlorobiphenyl  (C12H8Cl2, CAS 2050-68-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 4,4'-Dichlorobiphenyl  (C12H8Cl2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        44Dichlorobiphenyl;
 formula     C12H8Cl2;
+reviewStatus interim;
 CAS         2050-68-2;
 InChIKey    YTBRNEUEFCNVHC-UHFFFAOYSA-N;
 MW          223.096;      // g/mol [origin=calculated method=formula-sum]
-Tc          872.17;      // K   [origin=predictive method=joback]
-Pc          30.457;      // bar [origin=predictive method=joback]
-omega       0.4936;      // -   [origin=predictive method=lee-kesler]
-Tb          612.34;      // K   [origin=predictive method=joback]
-HvapTb      56952.0;      // J/mol [origin=predictive method=joback]
+Tc          905.60;      // K   [origin=predictive method=Tb/0.65]
+Pc          50.736;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3373;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          588.64;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57811.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          398.05;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4236297  2239.632  -81.6996);
+    Trange        (398.1  608.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2160429  0.0012846  0);
+    Trange        (398.1  588.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.604653;
+        B     1936.4594;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  398.1;
+        Tmax  588.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.1002906;
+        D     -0.00016242;
+        E     0;
+        Tmin  398.1;
+        Tmax  588.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.056555063;
+    B     0;
+    Tc    905.60;
+    n     0.986368;
+    Tmin  398.1;
+    Tmax  588.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-21.45 0.8806 -0.00059812 1.508e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-56.448152 1.1157424 -0.0009352945 3.1863985e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   127630.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     465.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=231860.0
 }
 groups
 {
@@ -33,9 +82,3 @@ groups
     joback ( { group dCH_ring; count 8; } { group dC_ring; count 4; } { group Cl; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-chloranyl-4-(4-chlorophenyl)benzene" "p,p-dcbp" "p,p'-dichlorobiphenyl" "biphenyl, 4,4'-dichloro-" "1,1'-biphenyl, 4,4'-dichloro-" "4,4'-dichloro-1,1'-biphenyl" "4,4'-dichloro-biphenyl" "pcb 15" "pcb no 15" "4,4'-pcb" "1-chloro-4-(4-chlorophenyl)benzene" "biphenyl,4'-dichloro-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   127630.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     465.09;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=231860.0
-}

@@ -1,31 +1,74 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-tetracosanethiol  (C24H50S, CAS 16331-24-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-tetracosanethiol  (C24H50S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Tetracosanethiol;
 formula     C24H50S;
+reviewStatus interim;
 CAS         16331-24-1;
 InChIKey    BVPRDJDJPZQSIU-UHFFFAOYSA-N;
 MW          370.724;      // g/mol [origin=calculated method=formula-sum]
-Tc          994.74;      // K   [origin=predictive method=joback]
-Pc          8.363;      // bar [origin=predictive method=joback]
-omega       0.7934;      // -   [origin=predictive method=lee-kesler]
-Tb          811.58;      // K   [origin=predictive method=joback]
-HvapTb      75755.0;      // J/mol [origin=predictive method=joback]
-
-vaporPressure
+liquidDensity
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         polynomial;   // network, screening only
+    coefficients  (1104.658 -0.97938772 0.00033596048);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.3193742  0.00122187  0);
+    Trange        (200.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.468961;
+        B     2498.5854;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4954478;
+        D     -0.00114456;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.077063274;
+    B     0;
+    Tc    1153.85;
+    n     2.88456;
+    Tmin  200.0;
+    Tmax  550.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-4.037 2.31112 -0.0013042 2.8e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-91.636417 2.6908849 -0.0016283214 3.8938705e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -498992.0;      // J/mol ideal gas [network, indicative only]
+    s_298     1155.404;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 136385.0; }
 }
 groups
 {
@@ -33,9 +76,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 23; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tetracosane-1-thiol" "1-tetracosanthiol" "agn-pc-00mu48" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -500210.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1153.4;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=180590.0
-}

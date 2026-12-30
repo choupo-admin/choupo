@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: itaconic acid 1-n-hexadecyl ester  (C21H38O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        itaconicAcid1NHexadecylEster;
+formula     C21H38O4;
+reviewStatus interim;
+InChIKey    XNZZIHMSZUKZJE-UHFFFAOYSA-N;
+MW          354.531;      // g/mol [origin=calculated method=formula-sum]
+Tc          1114.14;      // K   [origin=predictive method=Tb/0.65]
+Pc          28.490;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1345;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          724.19;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62056.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.639108  2135.9534  -136.322);
+    Trange        (330.0  744.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1234.1852 -1.0352368 0.00031605374);
+    Trange        (330.0  724.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.1731449  0.00128898  0);
+    Trange        (330.0  724.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.557365;
+        B     3051.0942;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  724.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.499359;
+        D     -0.00109015;
+        E     0;
+        Tmin  330.0;
+        Tmax  724.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.053160088;
+    B     0;
+    Tc    1114.14;
+    n     1.86813;
+    Tmin  330.0;
+    Tmax  724.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-50.63934 2.2171875 -0.0013396571 3.1190474e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1014825.0;      // J/mol ideal gas [network, indicative only]
+    s_298     1084.994;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 136116.0; }
+}

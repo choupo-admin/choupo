@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Methyl benzoylsalicylate  (C15H12O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methylBenzoylsalicylate;
+formula     C15H12O4;
+reviewStatus interim;
+InChIKey    VFRPYBIGSSNAJS-UHFFFAOYSA-N;
+MW          256.257;      // g/mol [origin=calculated method=formula-sum]
+Tc          967.50;      // K   [origin=predictive method=Tb/0.65]
+Pc          63.043;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4053;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          628.87;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66563.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5197664  2317.7626  -115.417);
+    Trange        (360.0  648.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1546.3165 -1.2649012 0.00038467891);
+    Trange        (360.0  628.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6036582  0.00139202  0);
+    Trange        (360.0  628.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.064023;
+        B     3223.2683;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  628.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.9873474;
+        D     0.00018912;
+        E     0;
+        Tmin  360.0;
+        Tmax  628.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.060834006;
+    B     0;
+    Tc    967.50;
+    n     1.14285;
+    Tmin  360.0;
+    Tmax  628.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-43.131945 1.3303635 -0.00099039183 2.9374844e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -482743.0;      // J/mol ideal gas [network, indicative only]
+    s_298     579.763;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 97620.0; }
+}

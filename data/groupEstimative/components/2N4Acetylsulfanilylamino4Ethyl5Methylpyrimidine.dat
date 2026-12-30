@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(N4-Acetylsulfanilylamino)-4-ethyl-5-methylpyrimidine  (C15H18N4O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2N4Acetylsulfanilylamino4Ethyl5Methylpyrimidine;
+formula     C15H18N4O3S;
+reviewStatus interim;
+InChIKey    WKYJXOPLISGWCA-UHFFFAOYSA-N;
+MW          334.394;      // g/mol [origin=calculated method=formula-sum]

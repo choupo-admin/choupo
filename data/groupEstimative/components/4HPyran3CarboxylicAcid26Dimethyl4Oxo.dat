@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4H-Pyran-3-carboxylic acid, 2,6-dimethyl-4-oxo-  (C8H8O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4HPyran3CarboxylicAcid26Dimethyl4Oxo;
+formula     C8H8O4;
+reviewStatus interim;
+InChIKey    MZMRFDKQPOMOGX-UHFFFAOYSA-N;
+MW          168.148;      // g/mol [origin=calculated method=formula-sum]
+Tc          1022.69;      // K   [origin=predictive method=Tb/0.65]
+Pc          42.307;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2710;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          664.75;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63237.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1163151  2260.4712  -114.834);
+    Trange        (200.0  684.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1679.3225 -1.4866638 0.00049395851);
+    Trange        (200.0  664.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1500443  0.00164595  0);
+    Trange        (200.0  664.7);
+}
+surfaceTension   // network, screening only
+{
+    A     0.068623452;
+    B     0;
+    Tc    1022.69;
+    n     1.3268;
+    Tmin  200.0;
+    Tmax  664.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (2.1215067 0.72839448 -0.00049102 1.2678012e-07);
+    Trange        (298.15  1000);
+}

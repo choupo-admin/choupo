@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrido[1,2-a]pyrimidine-2,4-dione, 6,7,8,9-tetrahydro-  (C8H10N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrido12APyrimidine24Dione6789Tetrahydro;
+formula     C8H10N2O2;
+reviewStatus interim;
+InChIKey    YXBUKPIPZXYOGQ-UHFFFAOYSA-N;
+MW          166.180;      // g/mol [origin=calculated method=formula-sum]
+Tc          955.51;      // K   [origin=predictive method=Tb/0.65]
+Pc          58.544;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3805;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          621.08;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64456.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4497621  2262.7603  -111.915);
+    Trange        (200.0  641.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1351725  0.00164769  0);
+    Trange        (200.0  621.1);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-10.408303 0.63078527 -0.00040954499 9.891238e-08);
+    Trange        (298.15  1000);
+}

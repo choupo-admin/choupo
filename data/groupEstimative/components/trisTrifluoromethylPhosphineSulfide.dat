@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tris(trifluoromethyl)phosphine sulfide  (C3F9PS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        trisTrifluoromethylPhosphineSulfide;
+formula     C3F9PS;
+reviewStatus interim;
+InChIKey    CFCZALVZSKUXJG-UHFFFAOYSA-N;
+MW          270.049;      // g/mol [origin=calculated method=formula-sum]
+Tc          495.85;      // K   [origin=predictive method=Tb/0.65]
+Pc          33.431;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1955;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          322.30;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      28202.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9699826  1108.1863  -42.7603);
+    Trange        (200.0  342.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0095307  0.00196762  0);
+    Trange        (200.0  322.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.22547;
+        B     1185.994;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  322.3;
+    }
+}

@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 8,4-Dihydroxyphenanthrene  (C14H10O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        84Dihydroxyphenanthrene;
+formula     C14H10O2;
+reviewStatus interim;
+InChIKey    FXFHQGNGZDQPKG-UHFFFAOYSA-N;
+MW          210.232;      // g/mol [origin=calculated method=formula-sum]
+Tc          1113.05;      // K   [origin=predictive method=Tb/0.65]
+Pc          32.674;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1818;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          723.48;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64351.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8053429  2248.1903  -131.797);
+    Trange        (420.0  743.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.647405  0.00085232  0);
+    Trange        (420.0  723.5);
+}

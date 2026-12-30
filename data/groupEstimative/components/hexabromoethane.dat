@@ -1,31 +1,58 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: hexabromoethane  (C2Br6, CAS 594-73-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Hexabromoethane  (C2Br6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        hexabromoethane;
 formula     C2Br6;
+reviewStatus interim;
 CAS         594-73-0;
 InChIKey    POJPQMDDRCILHJ-UHFFFAOYSA-N;
 MW          503.446;      // g/mol [origin=calculated method=formula-sum]
-Tc          955.82;      // K   [origin=predictive method=joback]
-Pc          108.960;      // bar [origin=predictive method=joback]
-omega       0.7072;      // -   [origin=predictive method=lee-kesler]
-Tb          635.86;      // K   [origin=predictive method=joback]
-HvapTb      56064.0;      // J/mol [origin=predictive method=joback]
+Tc          881.41;      // K   [origin=predictive method=Tb/0.65]
+Pc          39.081;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2505;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          572.92;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52057.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1876102  2111.0217  -68.115);
+    Trange        (200.0  592.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (3971.4024 -2.0583049 0.00045032529);
+    Trange        (200.0  572.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.973606;
+        B     2326.4041;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  572.9;
+    }
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (1.27 0.6746 -0.000857 3.61e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (122.66146 0.14581782 -0.0003159591 1.5321116e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   175719.0;      // J/mol ideal gas [network, indicative only]
+    s_298     478.085;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 79937.0; }
 }
 groups
 {
@@ -33,9 +60,3 @@ groups
     joback ( { group C; count 2; } { group Br; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,1,2,2,2-hexakis(bromanyl)ethane" "ethane, hexabromo-" "1,1,1,2,2,2-hexabromoethane" "1,1,1,2,2,2-hexabromo-ethane" "ethane,1,1,1,2,2,2-hexabromo-" "ethane,hexabromo- (6ci,7ci,8ci,9ci); hexabromoethane" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   55870.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     462.41;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=57560.0
-}

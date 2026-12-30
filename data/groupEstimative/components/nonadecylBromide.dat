@@ -1,31 +1,77 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: nonadecyl bromide  (C19H39Br, CAS 4434-66-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-bromononadecane  (C19H39Br)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nonadecylBromide;
 formula     C19H39Br;
+reviewStatus interim;
 CAS         4434-66-6;
 InChIKey    GWESGLGUMMNXDU-UHFFFAOYSA-N;
 MW          347.425;      // g/mol [origin=calculated method=formula-sum]
-Tc          871.67;      // K   [origin=predictive method=joback]
-Pc          11.314;      // bar [origin=predictive method=joback]
-omega       0.8958;      // -   [origin=predictive method=lee-kesler]
-Tb          700.48;      // K   [origin=predictive method=joback]
-HvapTb      64323.0;      // J/mol [origin=predictive method=joback]
+Tc          1010.43;      // K   [origin=predictive method=Tb/0.65]
+Pc          48.887;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3142;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          656.78;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66276.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1435271  2133.3851  -141.193);
+    Trange        (200.0  676.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1207.5334 -1.012023 0.00032277769);
+    Trange        (200.0  656.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.1148799  0.00120353  0);
+    Trange        (200.0  656.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.338167;
+        B     2297.3618;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  656.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.702183;
+        D     -0.00086835;
+        E     0;
+        Tmin  200.0;
+        Tmax  656.8;
+    }
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-6.192 1.84702 -0.0010812 2.49e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-73.979888 2.1352719 -0.0013265068 3.3196682e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -413621.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     954.553;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 110421.0; }
 }
 groups
 {
@@ -33,9 +79,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 18; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-bromanylnonadecane" "1-bromononadecane" "nonadecane, 1-bromo-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -409160.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     947.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=123420.0
-}

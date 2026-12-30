@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: glycyl-l-glutamine  (C7H13N3O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        glycylLGlutamine;
+formula     C7H13N3O4;
+reviewStatus interim;
+InChIKey    PNMUAGGSDZXTHX-BYPYZUCNSA-N;
+MW          203.198;      // g/mol [origin=calculated method=formula-sum]
+Tc          869.09;      // K   [origin=predictive method=Tb/0.65]
+Pc          19.189;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0044;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          564.91;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      41834.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.3086108  1593.186  -82.5499);
+    Trange        (470.0  584.9);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (27.730668 0.73260792 -0.00034973639 2.967695e-08);
+    Trange        (298.15  1000);
+}

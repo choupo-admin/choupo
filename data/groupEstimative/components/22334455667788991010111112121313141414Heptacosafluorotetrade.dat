@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,14-heptacosafluorotetradecan-1-ol  (C14H3F27O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        22334455667788991010111112121313141414Heptacosafluorotetrade;
+formula     C14H3F27O;
+reviewStatus interim;
+InChIKey    WYCXYEWKMLSDBQ-UHFFFAOYSA-N;
+MW          700.123;      // g/mol [origin=calculated method=formula-sum]
+Tc          801.60;      // K   [origin=predictive method=Tb/0.65]
+Pc          52.208;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3267;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          521.04;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55269.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          412.30;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0230656  1517.7071  -143.252);
+    Trange        (412.3  541.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.134036;
+        B     3024.031;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  412.3;
+        Tmax  521.0;
+    }
+}

@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acridine, 4-methoxy-  (C14H11NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        acridine4Methoxy;
+formula     C14H11NO;
+reviewStatus interim;
+InChIKey    BPVTYXRNFNUPSR-UHFFFAOYSA-N;
+MW          209.248;      // g/mol [origin=calculated method=formula-sum]
+Tc          996.68;      // K   [origin=predictive method=Tb/0.65]
+Pc          48.303;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3169;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          647.84;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63643.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2803803  2306.9464  -108.162);
+    Trange        (200.0  667.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1483.0577 -1.1427849 0.00034171809);
+    Trange        (200.0  647.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3873235  0.00125572  0);
+    Trange        (200.0  647.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.883783;
+        B     2576.7495;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  647.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.067940861;
+    B     0;
+    Tc    996.68;
+    n     1.3594;
+    Tmin  200.0;
+    Tmax  647.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-71.790141 1.2705987 -0.00099127273 3.1164667e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   114118.0;      // J/mol ideal gas [network, indicative only]
+    s_298     512.511;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 91951.0; }
+}

@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinazoline, 8-trifluoromethyl-  (C9H5F3N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinazoline8Trifluoromethyl;
+formula     C9H5F3N2;
+reviewStatus interim;
+InChIKey    QZMGIRFTPNSHNZ-UHFFFAOYSA-N;
+MW          198.147;      // g/mol [origin=calculated method=formula-sum]
+Tc          781.72;      // K   [origin=predictive method=Tb/0.65]
+Pc          55.471;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3666;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          508.12;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51256.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4941109  1942.7481  -75.2823);
+    Trange        (200.0  528.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1779.6735 -1.6942636 0.00062250619);
+    Trange        (200.0  508.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1570577  0.00141696  0);
+    Trange        (200.0  508.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.607683;
+        B     2161.7412;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  508.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.071853527;
+    B     0;
+    Tc    781.72;
+    n     1.36711;
+    Tmin  200.0;
+    Tmax  508.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-50.251264 0.96509359 -0.00082627969 2.7537566e-07);
+    Trange        (298.15  1000);
+}

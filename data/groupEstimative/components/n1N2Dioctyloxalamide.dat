@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N1,N2-dioctyloxalamide  (C18H36N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n1N2Dioctyloxalamide;
+formula     C18H36N2O2;
+reviewStatus interim;
+InChIKey    SIDCXXDUSLLCNK-UHFFFAOYSA-N;
+MW          312.498;      // g/mol [origin=calculated method=formula-sum]
+Tc          1047.89;      // K   [origin=predictive method=Tb/0.65]
+Pc          15.240;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.0754;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          681.13;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      46750.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.0231989  1729.8752  -107.846);
+    Trange        (380.0  701.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1299.1237 -1.1995644 0.00039375636);
+    Trange        (380.0  681.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.2224328  0.00092685  0);
+    Trange        (380.0  681.1);
+}
+surfaceTension   // network, screening only
+{
+    A     0.058812918;
+    B     0;
+    Tc    1047.89;
+    n     1.95538;
+    Tmin  380.0;
+    Tmax  681.1;
+}

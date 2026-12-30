@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-iodobenzonitrile  (C7H4IN)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Iodobenzonitrile;
+formula     C7H4IN;
+reviewStatus interim;
+InChIKey    XOKDXPVXJWTSRM-UHFFFAOYSA-N;
+MW          229.020;      // g/mol [origin=calculated method=formula-sum]
+Tc          843.11;      // K   [origin=predictive method=Tb/0.65]
+Pc          40.494;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2623;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          548.02;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50344.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          399.63;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2193715  2027.7065  -66.7962);
+    Trange        (399.6  568.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2316.1011 -1.8795166 0.0005737061);
+    Trange        (399.6  548.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.983724;
+        B     1590.7029;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  399.6;
+        Tmax  548.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.067784547;
+    B     0;
+    Tc    843.11;
+    n     0.973007;
+    Tmin  399.6;
+    Tmax  548.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-40.341962 0.77252924 -0.00067311423 2.319987e-07);
+    Trange        (298.15  1000);
+}

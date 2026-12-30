@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-methoxy-4-oxobutanoic acid  (C5H8O4, CAS 3878-55-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Methyl hydrogen succinate  (C5H8O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4Methoxy4OxobutanoicAcid;
 formula     C5H8O4;
+reviewStatus interim;
 CAS         3878-55-5;
 InChIKey    JDRMYOQETPMYQX-UHFFFAOYSA-N;
 MW          132.115;      // g/mol [origin=calculated method=formula-sum]
-Tc          714.35;      // K   [origin=predictive method=joback]
-Pc          38.868;      // bar [origin=predictive method=joback]
-omega       0.8035;      // -   [origin=predictive method=lee-kesler]
-Tb          517.73;      // K   [origin=predictive method=joback]
-HvapTb      51295.0;      // J/mol [origin=predictive method=joback]
+Tc          816.15;      // K   [origin=predictive method=Tb/0.65]
+Pc          109.208;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5930;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          530.50;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63459.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.1399463  2238.0651  -94.5867);
+    Trange        (340.0  550.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1604.6452 -1.5280533 0.00053822289);
+    Trange        (340.0  530.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8982699  0.00200368  0);
+    Trange        (340.0  530.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.364375;
+        B     2384.104;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  530.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4075762;
+        D     -0.00113944;
+        E     0;
+        Tmin  340.0;
+        Tmax  530.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.057918391;
+    B     0;
+    Tc    816.15;
+    n     0.899352;
+    Tmin  340.0;
+    Tmax  530.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (28.352 0.47482 -0.0002262 1.92e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (22.390796 0.4790135 -0.00025942488 4.3522226e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -795105.0;      // J/mol ideal gas [network, indicative only]
+    s_298     471.053;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 80339.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group COOH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-methoxy-4-oxidanylidene-butanoic acid" "monomethyl succinate" "succinic acid monomethyl ester" "methyl hydrogen succinate" "mono-methyl succinate" "butanedioic acid, monomethyl ester" "mono-methyl hydrogen succinate" "succinic acid, monomethyl ester" "3-carbomethoxypropanoic acid" "butanedioic acid, 1-methyl ester" "butanedioic acid monomethyl ester" "3-(methoxycarbonyl)propanoic acid" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -814080.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     455.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-663060.0
-}

@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 2-butylamino-  (C10H13N5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine2Butylamino;
+formula     C10H13N5;
+reviewStatus interim;
+InChIKey    SXTIMYMGXUAKJN-UHFFFAOYSA-N;
+MW          203.249;      // g/mol [origin=calculated method=formula-sum]
+Tc          1090.75;      // K   [origin=predictive method=Tb/0.65]
+Pc          19.951;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0182;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          708.99;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53066.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.3656302  2047.1972  -99.6848);
+    Trange        (200.0  729.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1566.7377 -1.7177879 0.00066390623);
+    Trange        (200.0  709.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6111537  0.00123064  0);
+    Trange        (200.0  709.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.962175;
+        B     4297.2905;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  709.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-31.890557 0.97663883 -0.00063035392 1.473011e-07);
+    Trange        (298.15  1000);
+}

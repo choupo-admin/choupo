@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,6-Diazaoctane-1,8-disulfonic acid, 4-oxo-5-thioxo-  (C6H12N2O7S3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        36Diazaoctane18DisulfonicAcid4Oxo5Thioxo;
+formula     C6H12N2O7S3;
+reviewStatus interim;
+InChIKey    GXKMCQACSYERPK-UHFFFAOYSA-N;
+MW          320.349;      // g/mol [origin=calculated method=formula-sum]

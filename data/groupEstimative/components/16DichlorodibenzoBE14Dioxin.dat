@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,6-dichlorodibenzo [b,e][1,4]dioxin  (C12H6Cl2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        16DichlorodibenzoBE14Dioxin;
+formula     C12H6Cl2O2;
+reviewStatus interim;
+InChIKey    MAWMBEVNJGEDAD-UHFFFAOYSA-N;
+MW          253.078;      // g/mol [origin=calculated method=formula-sum]
+Tc          954.32;      // K   [origin=predictive method=Tb/0.65]
+Pc          34.436;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2036;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          620.31;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55175.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9533379  2080.6171  -93.2513);
+    Trange        (200.0  640.3);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.150908;
+        D     4.165e-05;
+        E     0;
+        Tmin  200.0;
+        Tmax  620.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.068085338;
+    B     0;
+    Tc    954.32;
+    n     1.29341;
+    Tmin  200.0;
+    Tmax  620.3;
+}

@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridazine, 3-hydroxy-  (C4H4N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridazine3Hydroxy;
+formula     C4H4N2O;
+reviewStatus interim;
+InChIKey    AAILEWXSEQLMNI-UHFFFAOYSA-N;
+MW          96.089;      // g/mol [origin=calculated method=formula-sum]
+Tc          856.49;      // K   [origin=predictive method=Tb/0.65]
+Pc          72.560;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4561;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          556.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60355.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7420939  2205.4729  -91.0761);
+    Trange        (200.0  576.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.6534566  0.00175115  0);
+    Trange        (200.0  556.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.259425;
+        B     2585.2451;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  556.7;
+    }
+}

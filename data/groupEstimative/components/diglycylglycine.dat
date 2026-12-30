@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diglycylglycine  (C6H11N3O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diglycylglycine;
+formula     C6H11N3O4;
+reviewStatus interim;
+InChIKey    YFHKHPMHPWKZNM-UHFFFAOYSA-N;
+MW          189.171;      // g/mol [origin=calculated method=formula-sum]
+Tc          834.57;      // K   [origin=predictive method=Tb/0.65]
+Pc          16.029;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.0548;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          542.47;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      37286.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.1640511  1507.1813  -65.2628);
+    Trange        (200.0  562.5);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (34.080143 0.65596994 -0.00029749089 1.3862418e-08);
+    Trange        (298.15  1000);
+}

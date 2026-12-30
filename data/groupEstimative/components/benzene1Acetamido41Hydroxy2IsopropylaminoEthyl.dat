@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzene, 1-acetamido-4-(1-hydroxy-2-isopropylamino)ethyl-  (C13H20N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzene1Acetamido41Hydroxy2IsopropylaminoEthyl;
+formula     C13H20N2O2;
+reviewStatus interim;
+InChIKey    SZBKGDCCMAQYCS-UHFFFAOYSA-N;
+MW          236.315;      // g/mol [origin=calculated method=formula-sum]
+Tc          1088.41;      // K   [origin=predictive method=Tb/0.65]
+Pc          60.599;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3845;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          707.46;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      75975.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3206385  2348.1603  -163.268);
+    Trange        (200.0  727.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1664.4305 -1.8485132 0.00072163666);
+    Trange        (200.0  707.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.109822  0.00038457  0);
+    Trange        (200.0  707.5);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -380305.5;      // J/mol ideal gas [network, indicative only]
+    s_298     628.304;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 130608.0; }
+}

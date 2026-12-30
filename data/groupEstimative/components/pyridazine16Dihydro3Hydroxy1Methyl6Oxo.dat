@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridazine, 1,6-dihydro-3-hydroxy-1-methyl-6-oxo-  (C5H6N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridazine16Dihydro3Hydroxy1Methyl6Oxo;
+formula     C5H6N2O2;
+reviewStatus interim;
+InChIKey    UAECOHJYXUJDOF-UHFFFAOYSA-N;
+MW          126.115;      // g/mol [origin=calculated method=formula-sum]
+Tc          854.30;      // K   [origin=predictive method=Tb/0.65]
+Pc          67.336;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4312;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          555.29;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59036.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6728605  2178.0962  -88.6061);
+    Trange        (200.0  575.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8819853  0.00173038  0);
+    Trange        (200.0  555.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.661139;
+        B     2456.7661;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  555.3;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (2.6713177 0.5092172 -0.00031790961 6.801529e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -145764.5;      // J/mol ideal gas [network, indicative only]
+    s_298     375.133;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 77171.0; }
+}

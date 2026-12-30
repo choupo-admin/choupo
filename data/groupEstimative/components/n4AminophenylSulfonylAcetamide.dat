@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-[(4-Aminophenyl) sulfonyl]-acetamide  (C8H10N2O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n4AminophenylSulfonylAcetamide;
+formula     C8H10N2O3S;
+reviewStatus interim;
+InChIKey    SKIVFJLNDNKQPD-UHFFFAOYSA-N;
+MW          214.239;      // g/mol [origin=calculated method=formula-sum]

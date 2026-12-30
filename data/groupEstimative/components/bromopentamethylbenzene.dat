@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bromopentamethylbenzene  (C11H15Br)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        bromopentamethylbenzene;
+formula     C11H15Br;
+reviewStatus interim;
+InChIKey    XPDQRULPGCFCLX-UHFFFAOYSA-N;
+MW          227.145;      // g/mol [origin=calculated method=formula-sum]
+Tc          852.75;      // K   [origin=predictive method=Tb/0.65]
+Pc          46.103;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3051;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          554.29;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53015.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          436.10;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3271655  2071.9392  -74.8346);
+    Trange        (436.1  574.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.060072;
+        B     2544.1548;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  436.1;
+        Tmax  554.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.042482696;
+    B     0;
+    Tc    852.75;
+    n     0.569371;
+    Tmin  436.1;
+    Tmax  554.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-54.419886 1.2068795 -0.0008741641 2.6295291e-07);
+    Trange        (298.15  1000);
+}

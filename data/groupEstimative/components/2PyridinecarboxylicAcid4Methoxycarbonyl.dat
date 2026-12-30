@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Pyridinecarboxylic acid, 4-methoxycarbonyl-  (C8H7NO4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2PyridinecarboxylicAcid4Methoxycarbonyl;
+formula     C8H7NO4;
+reviewStatus interim;
+InChIKey    AWYZUHWYUSSDAI-UHFFFAOYSA-N;
+MW          181.147;      // g/mol [origin=calculated method=formula-sum]
+Tc          977.52;      // K   [origin=predictive method=Tb/0.65]
+Pc          75.022;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4611;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          635.39;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70833.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6357708  2339.1678  -130.173);
+    Trange        (200.0  655.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1829.9443 -1.8766483 0.00070429795);
+    Trange        (200.0  635.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1565892  0.00174187  0);
+    Trange        (200.0  635.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.923469;
+        B     3430.1316;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  635.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.084391612;
+    B     0;
+    Tc    977.52;
+    n     1.5495;
+    Tmin  200.0;
+    Tmax  635.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (6.629503 0.74924634 -0.0005000325 1.2188169e-07);
+    Trange        (298.15  1000);
+}

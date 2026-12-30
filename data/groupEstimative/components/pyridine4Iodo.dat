@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 4-iodo-  (C5H4IN)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine4Iodo;
+formula     C5H4IN;
+reviewStatus interim;
+InChIKey    RTLUPHDWSUGAOS-UHFFFAOYSA-N;
+MW          204.998;      // g/mol [origin=calculated method=formula-sum]
+Tc          749.62;      // K   [origin=predictive method=Tb/0.65]
+Pc          42.251;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2778;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          487.26;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45111.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2936823  1852.5726  -55.2153);
+    Trange        (200.0  507.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (2561.3678 -2.3025381 0.0008128235);
+    Trange        (200.0  487.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.6957497  0.00131896  0);
+    Trange        (200.0  487.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.971805;
+        B     1478.5909;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  487.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.084875512;
+    B     0;
+    Tc    749.62;
+    n     1.1769;
+    Tmin  200.0;
+    Tmax  487.3;
+}

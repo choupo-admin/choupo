@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-vinylpyrrolidone  (C6H9NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nVinylpyrrolidone;
+formula     C6H9NO;
+reviewStatus interim;
+InChIKey    WHNWPMSKXPGLAX-UHFFFAOYSA-N;
+MW          111.144;      // g/mol [origin=calculated method=formula-sum]
+Tc          731.45;      // K   [origin=predictive method=Tb/0.65]
+Pc          56.555;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3762;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          475.44;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47697.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          286.42;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5910537  1907.6341  -59.4137);
+    Trange        (286.4  495.4);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1326.1544 -1.0583621 0.00033301026);
+    Trange        (286.4  475.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.9238988  0.00117393  0);
+    Trange        (286.4  475.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -12.230106;
+        B     2002.204;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  286.4;
+        Tmax  475.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.059820599;
+    B     0;
+    Tc    731.45;
+    n     0.84387;
+    Tmin  286.4;
+    Tmax  475.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-14.805009 0.50275689 -0.00033517638 8.8366133e-08);
+    Trange        (298.15  1000);
+}

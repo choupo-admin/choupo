@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: bis(3,5,5-trimethylhexyl)phthalate  (C26H42O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        bis355TrimethylhexylPhthalate;
+formula     C26H42O4;
+reviewStatus interim;
+InChIKey    GDJOUZYAIHWDCA-UHFFFAOYSA-N;
+MW          418.618;      // g/mol [origin=calculated method=formula-sum]
+Tc          1090.72;      // K   [origin=predictive method=Tb/0.65]
+Pc          36.806;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2199;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          708.97;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65831.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8810956  2195.3406  -142.485);
+    Trange        (200.0  729.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1236.8841 -0.91415182 0.00026062357);
+    Trange        (200.0  709.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.4400277  0.00066254  0);
+    Trange        (200.0  709.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -18.129049;
+        B     4797.5532;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  709.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-80.430566 2.7026151 -0.0017085839 4.2631073e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -989038.0;      // J/mol ideal gas [network, indicative only]
+    s_298     1011.761;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 120514.0; }
+}

@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,5-Dimethyl-2,5-hexanedi-amine  (C8H20N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        25Dimethyl25HexanediAmine;
+formula     C8H20N2;
+reviewStatus interim;
+InChIKey    JWTVQZQPKHXGFM-UHFFFAOYSA-N;
+MW          144.262;      // g/mol [origin=calculated method=formula-sum]
+Tc          718.95;      // K   [origin=predictive method=Tb/0.65]
+Pc          49.345;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3259;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          467.32;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45879.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3453664  1716.1828  -71.852);
+    Trange        (200.0  487.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1128.9493 -1.10323 0.00041897511);
+    Trange        (200.0  467.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3596288  0.00178915  0);
+    Trange        (200.0  467.3);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7747354;
+        D     -0.00071163;
+        E     0;
+        Tmin  200.0;
+        Tmax  467.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.043547745;
+    B     0;
+    Tc    718.95;
+    n     0.805043;
+    Tmin  200.0;
+    Tmax  467.3;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -193224.5;      // J/mol ideal gas [network, indicative only]
+    s_298     519.288;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 58428.0; }
+}

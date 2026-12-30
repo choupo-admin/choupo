@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: piperidine, 2-(3-pyridyl)-  (C10H14N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        piperidine23Pyridyl;
+formula     C10H14N2;
+reviewStatus interim;
+InChIKey    MTXSIJUGVMTTMU-JTQLQIEISA-N;
+MW          162.236;      // g/mol [origin=calculated method=formula-sum]
+Tc          853.88;      // K   [origin=predictive method=Tb/0.65]
+Pc          56.464;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3703;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          555.02;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56695.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.4569327  2061.0024  -92.0021);
+    Trange        (290.0  575.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1385.8463 -1.2140097 0.00040294331);
+    Trange        (290.0  555.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2276956  0.00149116  0);
+    Trange        (290.0  555.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.88286;
+        B     2849.1582;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  555.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7836278;
+        D     -0.00043931;
+        E     0;
+        Tmin  290.0;
+        Tmax  555.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.056969952;
+    B     0;
+    Tc    853.88;
+    n     0.89655;
+    Tmin  290.0;
+    Tmax  555.0;
+}

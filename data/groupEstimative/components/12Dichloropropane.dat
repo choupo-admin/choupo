@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,2-dichloropropane  (C3H6Cl2, CAS 78-87-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,2-dichloropropane  (C3H6Cl2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        12Dichloropropane;
 formula     C3H6Cl2;
+reviewStatus interim;
 CAS         78-87-5;
 InChIKey    KNKRKFALVUDBJE-UHFFFAOYSA-N;
 MW          112.981;      // g/mol [origin=calculated method=formula-sum]
-Tc          529.63;      // K   [origin=predictive method=joback]
-Pc          40.466;      // bar [origin=predictive method=joback]
-omega       0.2470;      // -   [origin=predictive method=lee-kesler]
-Tb          342.66;      // K   [origin=predictive method=joback]
-HvapTb      30654.0;      // J/mol [origin=predictive method=joback]
+Tc          578.25;      // K   [origin=measured]
+Pc          44.826;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2296;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          369.22;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      33932.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          172.70;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.1782069  1339.0047  -48.3037);
+    Trange        (200.0  389.2);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1450.5963 -1.1186578 0.00035947779);
+    Trange        (200.0  369.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  5.0982237  -0.001127182  3.2683e-06);
+    Trange        (200.0  369.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.819302;
+        B     1082.2061;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  369.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5995378;
+        D     -0.00180401;
+        E     0;
+        Tmin  200.0;
+        Tmax  369.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.065307514;
+    B     0;
+    Tc    578.25;
+    n     1.10159;
+    Tmin  200.0;
+    Tmax  369.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (24.261 0.30832 -0.0001834 4.2e-08);
-    Trange        (200 1000);
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (7.4778289 0.37511409 -0.00026073348 7.7702569e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    dHf_298   -162800.0;      // J/mol ideal gas [measured]
+    s_298     351.460;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 36250.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group Cl; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2-bis(chloranyl)propane" "propylene dichloride" "propylene chloride" "propane, 1,2-dichloro-" "1,2-dichlorpropan" "dwuchloropropan" "bichlorure de propylene" "dwuchloropropan [polish]" "alpha,beta-dichloropropane" "ent 15,406" "alpha,beta-propylene dichloride" "bichlorure de propylene [french]" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -142010.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     330.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-51920.0
-}

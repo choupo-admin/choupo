@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 11.beta.,17.alpha.,21-trihydroxypregn-4-ene-3,20-dione  (C21H30O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        11Beta17Alpha21Trihydroxypregn4Ene320Dione;
+formula     C21H30O5;
+reviewStatus interim;
+InChIKey    JYGXADMDTFJGBT-VWUMJDOOSA-N;
+MW          362.466;      // g/mol [origin=calculated method=formula-sum]
+Tc          905.52;      // K   [origin=predictive method=Tb/0.65]
+Pc          5.000;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.1000;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          588.58;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      17282.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          494.30;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (1.5146076  873.74759  -9.51883);
+    Trange        (494.3  608.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  7.13571  -0.00118843  0);
+    Trange        (494.3  588.6);
+}

@@ -1,31 +1,64 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: l-glutamine  (C5H10N2O3, CAS 56-85-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: L-glutamine  (C5H10N2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        lGlutamine;
 formula     C5H10N2O3;
+reviewStatus interim;
 CAS         56-85-9;
 InChIKey    ZDXPYRJPNDTMRX-VKHMYHEASA-N;
 MW          146.146;      // g/mol [origin=calculated method=formula-sum]
-Tc          879.86;      // K   [origin=predictive method=joback]
-Pc          49.315;      // bar [origin=predictive method=joback]
-omega       1.1901;      // -   [origin=predictive method=lee-kesler]
-Tb          658.00;      // K   [origin=predictive method=joback]
-HvapTb      71528.0;      // J/mol [origin=predictive method=joback]
+Tc          1007.22;      // K   [origin=predictive method=Tb/0.65]
+Pc          109.457;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5822;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          654.69;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      81017.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          455.38;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.8969542  2423.138  -159.287);
+    Trange        (455.4  674.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2015.7535 -2.4591301 0.00098137609);
+    Trange        (455.4  654.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3124074  0.00116607  0);
+    Trange        (455.4  654.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.659775;
+        B     5056.4805;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  455.4;
+        Tmax  654.7;
+    }
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (21.602 0.6313 -0.0003921 8.876e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (20.561077 0.57119991 -0.00027874706 2.891867e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -547080.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     524.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-351150.0
 }
 groups
 {
@@ -33,9 +66,3 @@ groups
     joback ( { group CH2; count 2; } { group CH; count 1; } { group CdO; count 1; } { group COOH; count 1; } { group NH2; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2s)-2,5-bis(azanyl)-5-oxidanylidene-pentanoic acid" "glutamine" "levoglutamide" "cebrogen" "glavamin" "stimulina" "glutamic acid amide" "l-(+)-glutamine" "glumin" "glutamic acid 5-amide" "levoglutamid" "l-glutamide" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -547080.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     524.26;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-351150.0
-}

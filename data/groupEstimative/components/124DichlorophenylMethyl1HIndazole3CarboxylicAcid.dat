@@ -1,0 +1,18 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-[(2,4-dichlorophenyl)methyl]-1H -indazole-3-carboxylic acid  (C15H10Cl2N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        124DichlorophenylMethyl1HIndazole3CarboxylicAcid;
+formula     C15H10Cl2N2O2;
+reviewStatus interim;
+InChIKey    WDRYRZXSPDWGEB-UHFFFAOYSA-N;
+MW          321.157;      // g/mol [origin=calculated method=formula-sum]
+Tm          480.20;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1771.8461 -1.6920024 0.00057461305);
+    Trange        (480.2  550.0);
+}

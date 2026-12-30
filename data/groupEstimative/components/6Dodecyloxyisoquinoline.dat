@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-dodecyloxyisoquinoline  (C21H31NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        6Dodecyloxyisoquinoline;
+formula     C21H31NO;
+reviewStatus interim;
+InChIKey    WAWHXVYRKNNDEE-UHFFFAOYSA-N;
+MW          313.485;      // g/mol [origin=calculated method=formula-sum]
+Tc          1112.99;      // K   [origin=predictive method=Tb/0.65]
+Pc          47.146;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3044;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          723.45;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71694.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          321.30;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1576903  2409.258  -143.177);
+    Trange        (321.3  743.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1264.7107 -1.0380135 0.00031226593);
+    Trange        (321.3  723.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.069254  0.00105986  0);
+    Trange        (321.3  723.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.648947;
+        B     3345.8374;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  321.3;
+        Tmax  723.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.057599219;
+    B     0;
+    Tc    1112.99;
+    n     1.85059;
+    Tmin  321.3;
+    Tmax  723.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-91.273968 2.1199837 -0.0014196813 3.8399239e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -174928.5;      // J/mol ideal gas [network, indicative only]
+    s_298     861.363;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 119993.0; }
+}

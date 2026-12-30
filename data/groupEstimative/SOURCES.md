@@ -51,3 +51,30 @@ per value; do not treat this tier as reference data.
   molecules); those arrive from other sources with their own (eNRTL/Pitzer)
   models.
 - Reproduce: the venv + `gen_*.py` scripts (chemicals/thermo/rdkit).
+
+## Network-predicted records (2026-12-30)
+
+20361 records headed `PREDICTED TIER` carry property laws from networks
+trained by this project and from GRAPPA (vapour pressure), as coefficients of
+laws the engine already reads. The training and the fits use measurements
+published in the scientific literature, from the NIST archive and from
+articles. Each block says which it is: `measured-fit`, `network, expected
+within the project tolerance` or `network, screening only`. A property the
+prediction is not trusted for has no block. Tc without a measurement is
+Tb/0.65; Pc and omega follow from the vapour-pressure law; the shape of the
+ideal-gas heat capacity follows from the composition (median 3.7 % against
+Joback on 5571 records held out). Formation data carry `origin predictive;`
+unless both the enthalpy and the entropy are measured.
+
+Expected error where a compound has no measurement in its record, against
+measurements kept out of it (median; 95 % within). Compounds never used in
+training: density 1.2 %, 5.3 % (283); viscosity 8.5 %, 59 % (93); surface
+tension 2.0 %, 13 % (33); thermal conductivity 2.1 %, 5.6 % (14). Boiling
+point 4.1 K, 22 K (3815 compounds; training set of that network not known).
+
+Limits of the vapour pressure. The network runs high for heavy compounds: by
+24 K (median) where it predicts a boiling point of 650-700 K, by 34 K at
+700-750 K, by 80 K and more above that. A record predicted above 750 K, with
+no measurement, has no vapour pressure, Tb, Pc or omega (3227 compounds). A
+molecule the network does not accept (nitro compounds, silanes, charged
+atoms) has another network's estimate, marked indicative.

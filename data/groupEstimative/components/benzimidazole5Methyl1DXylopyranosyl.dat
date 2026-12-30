@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzimidazole, 5-methyl-1-β-D-xylopyranosyl-  (C13H16N2O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzimidazole5Methyl1DXylopyranosyl;
+formula     C13H16N2O4;
+reviewStatus interim;
+InChIKey    MTEIIMUEMOUYFA-YVECIDJPSA-N;
+MW          264.281;      // g/mol [origin=calculated method=formula-sum]
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-13.846003 1.3066534 -0.0008289692 1.9349116e-07);
+    Trange        (298.15  1000);
+}

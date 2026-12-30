@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: octachlorocyclopentene  (C5Cl8, CAS 706-78-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Octachlorocyclopentene  (C5Cl8)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        octachlorocyclopentene;
 formula     C5Cl8;
+reviewStatus interim;
 CAS         706-78-5;
 InChIKey    DMZRCHJVWAKCAX-UHFFFAOYSA-N;
 MW          343.655;      // g/mol [origin=calculated method=formula-sum]
-Tc          913.05;      // K   [origin=predictive method=joback]
-Pc          33.067;      // bar [origin=predictive method=joback]
-omega       0.4343;      // -   [origin=predictive method=lee-kesler]
-Tb          629.22;      // K   [origin=predictive method=joback]
-HvapTb      59606.0;      // J/mol [origin=predictive method=joback]
+Tc          876.31;      // K   [origin=predictive method=Tb/0.65]
+Pc          39.910;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2562;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          569.60;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52343.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1739595  2061.763  -74.9671);
+    Trange        (320.0  589.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2066.6782 -0.99462481 0.00020023109);
+    Trange        (320.0  569.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3636502  0.00099129  0);
+    Trange        (320.0  569.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.600347;
+        B     2013.6306;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  569.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.0033882;
+        D     -0.00113049;
+        E     0;
+        Tmin  320.0;
+        Tmax  569.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.059675313;
+    B     0;
+    Tc    876.31;
+    n     1.20989;
+    Tmin  320.0;
+    Tmax  569.6;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +75,15 @@ idealGasHeatCapacity
     coefficients  (-60.73 1.3126 -0.001879 9.518e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CCl2; count 3; } { group Cl_C=C_; count 2; } { group C=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group C_ring; count 3; } { group dC_ring; count 2; } { group Cl; count 8; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "1,2,3,3,4,4,5,5-octakis(chloranyl)cyclopentene" "perchlorocyclopentene" "cyclopentene, octachloro-" "octachlorocyclopent-1-ene" "s719" "1,2,3,3,4,4,5,5-octachlorocyclopentene" "cyclopentene,1,2,3,3,4,4,5,5-octachloro-" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -172090.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     641.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-88860.0
 }
+groups
+{
+    unifac ( { group CCl2; count 3; } { group Cl_C=C_; count 2; } { group C=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group C_ring; count 3; } { group dC_ring; count 2; } { group Cl; count 8; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,2,3,3,4,4,5,5-octakis(chloranyl)cyclopentene" "perchlorocyclopentene" "cyclopentene, octachloro-" "octachlorocyclopent-1-ene" "s719" "1,2,3,3,4,4,5,5-octachlorocyclopentene" "cyclopentene,1,2,3,3,4,4,5,5-octachloro-" );

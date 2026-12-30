@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Imidazoline, 2-(3-dimethylamino-1-phenyl)propyl-  (C14H21N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Imidazoline23Dimethylamino1PhenylPropyl;
+formula     C14H21N3;
+reviewStatus interim;
+InChIKey    VYUZSRHSWYCKHR-UHFFFAOYSA-N;
+MW          231.343;      // g/mol [origin=calculated method=formula-sum]
+Tc          1022.04;      // K   [origin=predictive method=Tb/0.65]
+Pc          38.756;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2410;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          664.33;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61744.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.016572  2201.3316  -115.483);
+    Trange        (200.0  684.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1365.2004 -1.1884735 0.00038978259);
+    Trange        (200.0  664.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6900158  0.00120942  0);
+    Trange        (200.0  664.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.32481;
+        B     3945.1426;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  664.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.065809929;
+    B     0;
+    Tc    1022.04;
+    n     1.64607;
+    Tmin  200.0;
+    Tmax  664.3;
+}

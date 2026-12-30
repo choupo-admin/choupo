@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,3’-Diamino-2,2’-azotoluene  (C14H16N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        33Diamino22Azotoluene;
+formula     C14H16N4;
+reviewStatus interim;
+InChIKey    PDYHCTPLKMQSNQ-UHFFFAOYSA-N;
+MW          240.310;      // g/mol [origin=calculated method=formula-sum]
+Tc          1015.14;      // K   [origin=predictive method=Tb/0.65]
+Pc          19.890;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0196;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          659.84;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48786.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.4237787  1996.1328  -75.8442);
+    Trange        (420.0  679.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6920431  0.00121527  0);
+    Trange        (420.0  659.8);
+}

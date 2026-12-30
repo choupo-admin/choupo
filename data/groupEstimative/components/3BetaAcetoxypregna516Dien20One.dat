@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3.beta.-acetoxypregna-5,16-dien-20-one  (C23H32O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3BetaAcetoxypregna516Dien20One;
+formula     C23H32O3;
+reviewStatus interim;
+InChIKey    MZWRIOUCMXPLKV-RFOVXIPZSA-N;
+MW          356.506;      // g/mol [origin=calculated method=formula-sum]
+Tc          1095.32;      // K   [origin=predictive method=Tb/0.65]
+Pc          43.801;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2779;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          711.96;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69578.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0457088  2276.3812  -148.498);
+    Trange        (430.0  732.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.2189128  0.0006116  0);
+    Trange        (430.0  712.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.04727557;
+    B     0;
+    Tc    1095.32;
+    n     1.41171;
+    Tmin  430.0;
+    Tmax  712.0;
+}

@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hexafluoroazomethane  (C2F6N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        hexafluoroazomethane;
+formula     C2F6N2;
+reviewStatus interim;
+InChIKey    YDBRUXDOAMOVPN-UHFFFAOYSA-N;
+MW          166.024;      // g/mol [origin=calculated method=formula-sum]
+Tc          344.57;      // K   [origin=predictive method=Tb/0.65]
+Pc          25.521;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1085;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          223.97;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      17678.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8046276  783.99522  -17.5997);
+    Trange        (200.0  244.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.097166;
+        B     723.25018;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  230.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (1.9116788 0.50370797 -0.00051379807 1.8514705e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,53 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(4-chlorophenyl)-1-thia-3-azaspiro[5.5]undec-2-en-2-amine  (C15H19ClN2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n4Chlorophenyl1Thia3Azaspiro55Undec2En2Amine;
+formula     C15H19ClN2S;
+reviewStatus interim;
+InChIKey    DLEJAHXLMNCPMF-UHFFFAOYSA-N;
+MW          294.841;      // g/mol [origin=calculated method=formula-sum]
+Tm          435.70;      // K   [origin=measured]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8614563  0.00122253  0);
+    Trange        (435.7  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.822117;
+        B     4144.7197;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  435.7;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.075249311;
+    B     0;
+    Tc    1153.85;
+    n     2.16708;
+    Tmin  435.7;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-45.145284 1.4111011 -0.00096656072 2.618276e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   182348.0;      // J/mol ideal gas [network, indicative only]
+    s_298     577.657;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 113000.0; }
+}

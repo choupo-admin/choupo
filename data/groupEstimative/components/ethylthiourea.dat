@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethylthiourea  (C3H8N2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethylthiourea;
+formula     C3H8N2S;
+reviewStatus interim;
+InChIKey    GMEHFXXZSWDEDB-UHFFFAOYSA-N;
+MW          104.171;      // g/mol [origin=calculated method=formula-sum]
+Tc          808.60;      // K   [origin=predictive method=Tb/0.65]
+Pc          83.299;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5036;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          525.59;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58726.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          380.80;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9075063  2163.8248  -84.1563);
+    Trange        (380.8  545.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1523.9782 -1.3291159 0.00043341472);
+    Trange        (380.8  525.6);
+}

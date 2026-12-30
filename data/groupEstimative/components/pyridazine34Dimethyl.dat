@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridazine, 3,4-dimethyl-  (C6H8N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridazine34Dimethyl;
+formula     C6H8N2;
+reviewStatus interim;
+InChIKey    PCFHSNOQBDATHE-UHFFFAOYSA-N;
+MW          108.144;      // g/mol [origin=calculated method=formula-sum]
+Tc          738.35;      // K   [origin=predictive method=Tb/0.65]
+Pc          62.198;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4098;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          479.93;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49123.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7248068  1999.0613  -56.3163);
+    Trange        (200.0  499.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1364.9029 -1.3618814 0.00052387186);
+    Trange        (200.0  479.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8759744  0.0014619  0);
+    Trange        (200.0  479.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.232753;
+        B     1826.7467;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  479.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.068085776;
+    B     0;
+    Tc    738.35;
+    n     1.1859;
+    Tmin  200.0;
+    Tmax  479.9;
+}

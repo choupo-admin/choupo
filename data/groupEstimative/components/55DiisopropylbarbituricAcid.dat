@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5,5-Diisopropylbarbituric acid  (C10H16N2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        55DiisopropylbarbituricAcid;
+formula     C10H16N2O3;
+reviewStatus interim;
+InChIKey    NSQYIEOSFPLTJA-UHFFFAOYSA-N;
+MW          212.249;      // g/mol [origin=calculated method=formula-sum]
+Tc          1029.91;      // K   [origin=predictive method=Tb/0.65]
+Pc          63.554;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4038;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          669.44;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71973.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.4373065  2341.0975  -141.167);
+    Trange        (200.0  689.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1523.0268 -1.3332819 0.00043860438);
+    Trange        (200.0  669.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5191152  0.00137538  0);
+    Trange        (200.0  669.4);
+}

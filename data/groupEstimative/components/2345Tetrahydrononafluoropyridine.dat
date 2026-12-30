@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3,4,5-tetrahydrononafluoropyridine  (C5F9N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2345Tetrahydrononafluoropyridine;
+formula     C5F9N;
+reviewStatus interim;
+InChIKey    KKDUBJRAIPBPLA-UHFFFAOYSA-N;
+MW          245.044;      // g/mol [origin=calculated method=formula-sum]
+Tc          491.37;      // K   [origin=predictive method=Tb/0.65]
+Pc          37.004;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2241;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          319.39;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      29437.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9392632  1026.5258  -58.4267);
+    Trange        (200.0  339.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (3207.8994 -6.7185057 0.004875952);
+    Trange        (200.0  319.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0193583  0.00175706  0);
+    Trange        (200.0  319.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.171525;
+        B     1173.4136;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  319.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6950784;
+        D     -0.00335708;
+        E     0;
+        Tmin  200.0;
+        Tmax  319.4;
+    }
+}

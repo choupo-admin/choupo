@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: perfluoro-1-nitrosopropane  (C3F7NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        perfluoro1Nitrosopropane;
+formula     C3F7NO;
+reviewStatus interim;
+InChIKey    GZFDAWWYGPIJCP-UHFFFAOYSA-N;
+MW          199.025;      // g/mol [origin=calculated method=formula-sum]
+Tc          404.26;      // K   [origin=predictive method=Tb/0.65]
+Pc          33.022;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1923;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          262.77;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      22816.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.98277  916.34991  -32.3583);
+    Trange        (200.0  282.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (3095.8602 -7.2484618 0.0058911479);
+    Trange        (200.0  262.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9127672  0.0018172  0);
+    Trange        (200.0  262.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.073658;
+        B     972.97644;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  262.8;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (8.3162137 0.66652346 -0.00069406967 2.5724999e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1462809.5;      // J/mol ideal gas [network, indicative only]
+    s_298     433.437;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 29124.0; }
+}

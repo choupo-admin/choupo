@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(Diphenylmethyl)-4-ethylpiperazine  (C19H24N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Diphenylmethyl4Ethylpiperazine;
+formula     C19H24N2;
+reviewStatus interim;
+InChIKey    CYNGTSJHMUHWKA-UHFFFAOYSA-N;
+MW          280.415;      // g/mol [origin=calculated method=formula-sum]
+Tc          1042.54;      // K   [origin=predictive method=Tb/0.65]
+Pc          35.894;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2155;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          677.65;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61515.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9460912  2218.9816  -114.514);
+    Trange        (200.0  697.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8359522  0.00106011  0);
+    Trange        (200.0  677.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.431232;
+        B     3615.709;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  677.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.061006687;
+    B     0;
+    Tc    1042.54;
+    n     1.56705;
+    Tmin  200.0;
+    Tmax  677.7;
+}

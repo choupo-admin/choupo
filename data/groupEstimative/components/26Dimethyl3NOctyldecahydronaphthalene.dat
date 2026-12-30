@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,6-dimethyl-3-n-octyldecahydronaphthalene  (C20H38, CAS 54964-85-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,6-dimethyl-3-octyldecahydronaphthalene  (C20H38)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        26Dimethyl3NOctyldecahydronaphthalene;
 formula     C20H38;
+reviewStatus interim;
 CAS         54964-85-1;
 InChIKey    WYHUFBHZXGAZJH-UHFFFAOYSA-N;
 MW          278.524;      // g/mol [origin=calculated method=formula-sum]
-Tc          865.96;      // K   [origin=predictive method=joback]
-Pc          12.081;      // bar [origin=predictive method=joback]
-omega       0.6495;      // -   [origin=predictive method=lee-kesler]
-Tb          673.75;      // K   [origin=predictive method=joback]
-HvapTb      59701.0;      // J/mol [origin=predictive method=joback]
+Tc          958.56;      // K   [origin=predictive method=Tb/0.65]
+Pc          45.351;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2913;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          623.06;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61095.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1184345  2057.6219  -122.757);
+    Trange        (200.0  643.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1116.1669 -0.86900761 0.00026359835);
+    Trange        (200.0  623.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.9004046  0.00125902  0);
+    Trange        (200.0  623.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.416453;
+        B     3462.9126;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  623.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7833844;
+        D     -0.00073598;
+        E     0;
+        Tmin  200.0;
+        Tmax  623.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.049842875;
+    B     0;
+    Tc    958.56;
+    n     1.56842;
+    Tmin  200.0;
+    Tmax  623.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-118.443 2.08776 -0.0011528 2.212e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-88.335 2.076867 -0.0013214045 3.4204001e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -383862.5;      // J/mol ideal gas [network, indicative only]
+    s_298     773.118;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 92399.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 3; } { group CH2; count 7; } { group CH2_ring; count 5; } { group CH_ring; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,6-dimethyl-3-octyl-1,2,3,4,4a,5,6,7,8,8a-decahydronaphthalene" "2,6-dimethyl-3-octyldecahydronaphthalene" "naphthalene, decahydro-2,6-dimethyl-3-octyl-" "decahydro-2,6-dimethyl-3-octylnaphthalene" "2, 6-dimethyl-3-n-octyldecahydronaphthalene" "3,8-dimethyl-4-n-octylbicyclo[4.4.0]decane" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -396190.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     707.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=167490.0
-}

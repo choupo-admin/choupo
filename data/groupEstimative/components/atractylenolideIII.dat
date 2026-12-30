@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: atractylenolide III  (C15H20O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        atractylenolideIII;
+formula     C15H20O3;
+reviewStatus interim;
+InChIKey    FBMORZZOJSDNRQ-UHFFFAOYSA-N;
+MW          248.322;      // g/mol [origin=calculated method=formula-sum]
+Tc          1033.31;      // K   [origin=predictive method=Tb/0.65]
+Pc          32.520;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1837;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          671.65;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58841.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8820506  2205.4615  -102.696);
+    Trange        (400.0  691.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6656126  0.00118512  0);
+    Trange        (400.0  671.7);
+}

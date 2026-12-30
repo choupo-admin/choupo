@@ -1,25 +1,74 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: tetramethylene diisocyanate  (C6H8N2O2, CAS 4538-37-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,4-diisocyanatobutane  (C6H8N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        tetramethyleneDiisocyanate;
 formula     C6H8N2O2;
+reviewStatus interim;
 CAS         4538-37-8;
 InChIKey    OVBFMUAFNIIQAL-UHFFFAOYSA-N;
 MW          140.142;      // g/mol [origin=calculated method=formula-sum]
-Tc          659.44;      // K   [origin=predictive method=joback]
-Pc          36.910;      // bar [origin=predictive method=joback]
-omega       0.6701;      // -   [origin=predictive method=lee-kesler]
-Tb          470.22;      // K   [origin=predictive method=joback]
-HvapTb      48014.0;      // J/mol [origin=predictive method=joback]
+Tc          751.10;      // K   [origin=predictive method=Tb/0.65]
+Pc          77.176;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4795;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          488.21;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53291.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          231.21;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8672724  2023.7669  -71.9336);
+    Trange        (231.2  508.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1516.4739 -1.5298771 0.00058702978);
+    Trange        (231.2  488.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  5.3306796  -0.000343588  2.1127e-06);
+    Trange        (231.2  488.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.426279;
+        B     1577.342;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  231.2;
+        Tmax  488.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5099422;
+        D     -0.00130859;
+        E     0;
+        Tmin  231.2;
+        Tmax  488.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.065623957;
+    B     0;
+    Tc    751.10;
+    n     1.18445;
+    Tmin  231.2;
+    Tmax  488.2;
 }
 groups
 {
@@ -28,4 +77,3 @@ groups
     joback ( { group CH2; count 4; } { group dCd; count 2; } { group dO_oth; count 2; } { group Nd; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,4-diisocyanatobutane" "1,4-butanediol diisocyanate" "1,4-butylene diisocyanate" "1,4-tetramethylenediisocyanate" "butane 1,4-diisocyanate" "butane, 1,4-diisocyanato-" "butylenediisocyanate" "isocyanic acid, tetramethylene ester" "tetramethylene isocyanate" "1,4-butanediisocyanate" "NSC510650" "1,4-diisocyanato-butane" );
-// formation datum unavailable (element entropy missing): dHf_298=-177990.0 dGf_298=None

@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(3,5-dimethyladamantan-1-yl)-4-bromobenzenesulfonamide  (C18H24BrNO2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n35Dimethyladamantan1Yl4Bromobenzenesulfonamide;
+formula     C18H24BrNO2S;
+reviewStatus interim;
+InChIKey    IGXRSMAUOKZUKQ-UHFFFAOYSA-N;
+MW          398.359;      // g/mol [origin=calculated method=formula-sum]
+Tm          443.80;      // K   [origin=measured]

@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinazoline, 2-chloro-4-methyl-  (C9H7ClN2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinazoline2Chloro4Methyl;
+formula     C9H7ClN2;
+reviewStatus interim;
+InChIKey    IBWHRWJEIRPDJQ-UHFFFAOYSA-N;
+MW          178.619;      // g/mol [origin=calculated method=formula-sum]
+Tc          917.13;      // K   [origin=predictive method=Tb/0.65]
+Pc          44.673;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2931;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          596.14;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56794.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2618615  2170.0569  -86.2732);
+    Trange        (200.0  616.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1598.3878 -1.3294024 0.00042803806);
+    Trange        (200.0  596.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.181376  0.00129289  0);
+    Trange        (200.0  596.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.492192;
+        B     2696.4167;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  596.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.072439141;
+    B     0;
+    Tc    917.13;
+    n     1.43501;
+    Tmin  200.0;
+    Tmax  596.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-37.805583 0.85887074 -0.00066813578 2.0601556e-07);
+    Trange        (298.15  1000);
+}

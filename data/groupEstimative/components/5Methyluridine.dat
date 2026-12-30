@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-Methyluridine  (C10H14N2O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        5Methyluridine;
+formula     C10H14N2O6;
+reviewStatus interim;
+InChIKey    DWRXFEITVBNRMK-JXOAFFINSA-N;
+MW          258.230;      // g/mol [origin=calculated method=formula-sum]

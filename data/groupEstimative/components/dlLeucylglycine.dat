@@ -1,31 +1,39 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: dl-leucylglycine  (C8H16N2O3, CAS 615-82-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: DL-Leucylglycine  (C8H16N2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        dlLeucylglycine;
 formula     C8H16N2O3;
+reviewStatus interim;
 CAS         615-82-7;
 InChIKey    LESXFEZIFXFIQR-UHFFFAOYSA-N;
 MW          188.227;      // g/mol [origin=calculated method=formula-sum]
-Tc          912.27;      // K   [origin=predictive method=joback]
-Pc          32.728;      // bar [origin=predictive method=joback]
-omega       1.2511;      // -   [origin=predictive method=lee-kesler]
-Tb          703.84;      // K   [origin=predictive method=joback]
-HvapTb      73613.0;      // J/mol [origin=predictive method=joback]
+Tc          959.26;      // K   [origin=predictive method=Tb/0.65]
+Pc          32.595;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1814;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          623.52;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55331.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8120276  1948.8774  -111.509);
+    Trange        (510.0  643.5);
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (9.492 0.93654 -0.0005637 1.2346e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (6.3878232 0.87036555 -0.00046445732 7.579685e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -659310.5;      // J/mol ideal gas [network, indicative only]
+    s_298     593.227;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 112261.0; }
 }
 groups
 {
@@ -33,9 +41,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 2; } { group CdO; count 1; } { group COOH; count 1; } { group NH2; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-[(2-azanyl-4-methyl-pentanoyl)amino]ethanoic acid" "d-leucylglycine" "leu-gly" "n-dl-leucylglycine" "leucylglycine" "d-leu-gly" "2-[(2-amino-4-methylpentanoyl)amino]acetic acid" "l-leucyglycine" "h-dl-leu-gly-oh" "dl-leu-gly" "glycine, n-dl-leucyl-" "(2-amino-4-methylpentanamido)acetic acid" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -594600.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     620.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-305390.0
-}

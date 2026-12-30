@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,10-Anthraquinone, 1,5-dihydroxy-  (C14H8O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        110Anthraquinone15Dihydroxy;
+formula     C14H8O4;
+reviewStatus interim;
+InChIKey    JPICKYUTICNNNJ-UHFFFAOYSA-N;
+MW          240.214;      // g/mol [origin=calculated method=formula-sum]

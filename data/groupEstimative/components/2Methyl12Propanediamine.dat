@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-methyl-1,2-propanediamine  (C4H12N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Methyl12Propanediamine;
+formula     C4H12N2;
+reviewStatus interim;
+InChIKey    OPCJOXGBLDJWRM-UHFFFAOYSA-N;
+MW          88.154;      // g/mol [origin=calculated method=formula-sum]
+Tc          609.71;      // K   [origin=predictive method=Tb/0.65]
+Pc          56.704;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3729;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          396.31;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      40360.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          256.10;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.4900811  1498.1846  -62.22);
+    Trange        (256.1  416.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1231.8678 -1.5017342 0.00068341435);
+    Trange        (256.1  396.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8850102  0.00202549  0);
+    Trange        (256.1  396.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.034465;
+        B     2049.9592;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  256.1;
+        Tmax  396.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.050888272;
+    B     0;
+    Tc    609.71;
+    n     0.790141;
+    Tmin  256.1;
+    Tmax  396.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-11.314345 0.62767418 -0.00033891435 6.1483983e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -90200.0;      // J/mol ideal gas [measured]
+    s_298     382.256;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 44700.0; }
+}

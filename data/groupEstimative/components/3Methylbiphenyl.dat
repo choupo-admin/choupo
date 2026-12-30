@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-methylbiphenyl  (C13H12, CAS 643-93-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-methylbiphenyl  (C13H12)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3Methylbiphenyl;
 formula     C13H12;
+reviewStatus interim;
 CAS         643-93-6;
 InChIKey    NPDIDUXTRAITDE-UHFFFAOYSA-N;
 MW          168.239;      // g/mol [origin=calculated method=formula-sum]
-Tc          801.28;      // K   [origin=predictive method=joback]
-Pc          30.223;      // bar [origin=predictive method=joback]
-omega       0.4250;      // -   [origin=predictive method=lee-kesler]
-Tb          555.38;      // K   [origin=predictive method=joback]
-HvapTb      49746.0;      // J/mol [origin=predictive method=joback]
+Tc          844.37;      // K   [origin=predictive method=Tb/0.65]
+Pc          46.762;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3077;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          548.84;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53116.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2878966  1990.833  -83.9268);
+    Trange        (280.0  568.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1326.5977 -1.0623355 0.00032962146);
+    Trange        (280.0  548.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1835259  0.00138887  0);
+    Trange        (280.0  548.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.705351;
+        B     1841.0645;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  548.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.9756058;
+        D     -0.00018996;
+        E     0;
+        Tmin  280.0;
+        Tmax  548.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.054264964;
+    B     0;
+    Tc    844.37;
+    n     0.870247;
+    Tmin  280.0;
+    Tmax  548.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-62.44 1.02152 -0.00067876 1.696e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-74.855246 1.1292695 -0.00088961533 2.8903582e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   149940.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     443.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=273770.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 9; } { group dC_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-methyl-3-phenyl-benzene" "3-phenyltoluene" "1,1'-biphenyl, 3-methyl-" "1-methyl-3-phenylbenzene" "3-methyl-biphenyl" "biphenyl, 3-methyl-" "3-methyl-1,1'biphenyl" "3-methyl-1-phenylbenzene" "agn-pc-0cuj80" "643-93-6 3-phenyltoluene" "3-methyl-1,1'-biphenyl" "h221" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   149940.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     443.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=273770.0
-}

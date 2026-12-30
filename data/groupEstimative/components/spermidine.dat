@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: spermidine  (C7H19N3, CAS 124-20-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: propane, 1-amino-3-(3-aminopropylmethyl)amino-  (C7H19N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        spermidine;
 formula     C7H19N3;
+reviewStatus interim;
 CAS         124-20-9;
 InChIKey    ATHGHQPFGPMSJY-UHFFFAOYSA-N;
-MW          145.25;      // g/mol [origin=calculated method=formula-sum]
-Tc          747.19;      // K   [origin=predictive method=joback]
-Pc          32.173;      // bar [origin=predictive method=joback]
-omega       0.8881;      // -   [origin=predictive method=lee-kesler]
-Tb          554.99;      // K   [origin=predictive method=joback]
-HvapTb      58894.0;      // J/mol [origin=predictive method=joback]
+MW          145.250;      // g/mol [origin=calculated method=formula-sum]
+Tc          810.83;      // K   [origin=predictive method=Tb/0.65]
+Pc          60.307;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3910;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          527.04;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55028.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4906344  1943.7918  -93.6299);
+    Trange        (200.0  547.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1296.8379 -1.4041163 0.00056768698);
+    Trange        (200.0  527.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4061823  0.00159629  0);
+    Trange        (200.0  527.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.284869;
+        B     2881.2842;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  527.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4232876;
+        D     -0.00068127;
+        E     0;
+        Tmin  200.0;
+        Tmax  527.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.061025416;
+    B     0;
+    Tc    810.83;
+    n     0.984608;
+    Tmin  200.0;
+    Tmax  527.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -66385.0;      // J/mol ideal gas [network, indicative only]
+    s_298     556.922;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 75420.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH2; count 7; } { group NH2; count 2; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n'-(3-azanylpropyl)butane-1,4-diamine" "1,5,10-triazadecane" "4-azaoctamethylenediamine" "spermidin" "n-(3-aminopropyl)butane-1,4-diamine" "4-azaoctane-1,8-diamine" "1,4-butanediamine, n-(3-aminopropyl)-" "1,8-diamino-4-azaoctane" "n-(3-aminopropyl)-1,4-butane-diamine" "n-(3-aminopropyl)-1,4-butanediamine" "n-(3-aminopropyl)-1,4-diaminobutane" "1,4-diaminobutane, n-(3-aminopropyl)-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -66760.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     572.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=230350.0
-}

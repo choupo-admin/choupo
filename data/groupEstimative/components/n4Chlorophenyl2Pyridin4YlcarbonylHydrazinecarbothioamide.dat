@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(4-chlorophenyl)-2-(pyridin-4-ylcarbonyl)hydrazinecarbothioamide  (C13H11ClN4OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n4Chlorophenyl2Pyridin4YlcarbonylHydrazinecarbothioamide;
+formula     C13H11ClN4OS;
+reviewStatus interim;
+InChIKey    QVPPQDAPAFWTCK-UHFFFAOYSA-N;
+MW          306.768;      // g/mol [origin=calculated method=formula-sum]

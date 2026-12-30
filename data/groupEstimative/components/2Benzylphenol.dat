@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-benzylphenol  (C13H12O, CAS 28994-41-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-Benzylphenol  (C13H12O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Benzylphenol;
 formula     C13H12O;
+reviewStatus interim;
 CAS         28994-41-4;
 InChIKey    CDMGNVWZXRKJNS-UHFFFAOYSA-N;
 MW          184.238;      // g/mol [origin=calculated method=formula-sum]
-Tc          885.59;      // K   [origin=predictive method=joback]
-Pc          36.509;      // bar [origin=predictive method=joback]
-omega       0.6605;      // -   [origin=predictive method=lee-kesler]
-Tb          631.02;      // K   [origin=predictive method=joback]
-HvapTb      62098.0;      // J/mol [origin=predictive method=joback]
+Tc          881.08;      // K   [origin=predictive method=Tb/0.65]
+Pc          62.045;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4008;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          572.70;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60185.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5249089  2130.7552  -101.211);
+    Trange        (300.0  592.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1402.0113 -1.1403294 0.00035452626);
+    Trange        (300.0  572.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3680417  0.00138817  0);
+    Trange        (300.0  572.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.90402;
+        B     2921.4194;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  572.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.950206;
+        D     5.715e-05;
+        E     0;
+        Tmin  300.0;
+        Tmax  572.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.053368812;
+    B     0;
+    Tc    881.08;
+    n     0.76384;
+    Tmin  300.0;
+    Tmax  572.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-85.659 1.2356 -0.00100216 3.276e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-65.811821 1.163707 -0.00089726236 2.8355753e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -15900.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     476.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=128780.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH2; count 1; } { group dCH_ring; count 9; } { group dC_ring; count 3; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(phenylmethyl)phenol" "2-hydroxydiphenylmethane" "o-benzylphenol" "phenol, 2-(phenylmethyl)-" "2-benzyl-phenol" "alpha-phenyl-o-cresol" "benzylphenol" "2-hydyoxydiphenylmethane" "o-cresol, .alpha.-phenyl-" "a-phenyl-o-cresol" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -15900.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     476.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=128780.0
-}

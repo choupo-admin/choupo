@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-(4-chlorophenyl)-4-(4-hydroxy-3-methoxyphenyl)-2-oxo-1,2-dihydropyridine-3-carbonitrile  (C19H13ClN2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        64Chlorophenyl44Hydroxy3Methoxyphenyl2Oxo12Dihydropyridine3C;
+formula     C19H13ClN2O3;
+reviewStatus interim;
+InChIKey    IBKMRGAZRIFOIV-UHFFFAOYSA-N;
+MW          352.774;      // g/mol [origin=calculated method=formula-sum]
+Tm          601.49;      // K   [origin=measured]

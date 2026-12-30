@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-isopropylnaphthalene  (C13H14, CAS 2027-17-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-isopropylnaphthalene  (C13H14)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Isopropylnaphthalene;
 formula     C13H14;
+reviewStatus interim;
 CAS         2027-17-0;
 InChIKey    TVYVQNHYIHAJTD-UHFFFAOYSA-N;
 MW          170.255;      // g/mol [origin=calculated method=formula-sum]
-Tc          778.62;      // K   [origin=predictive method=joback]
-Pc          27.789;      // bar [origin=predictive method=joback]
-omega       0.4588;      // -   [origin=predictive method=lee-kesler]
-Tb          547.24;      // K   [origin=predictive method=joback]
-HvapTb      48722.0;      // J/mol [origin=predictive method=joback]
+Tc          828.98;      // K   [origin=predictive method=Tb/0.65]
+Pc          50.051;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3319;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          538.84;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52882.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3888974  2019.4481  -78.1086);
+    Trange        (290.0  558.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1270.226 -0.9916176 0.00030149995);
+    Trange        (290.0  538.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2190302  0.00139494  0);
+    Trange        (290.0  538.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.845862;
+        B     1870.0713;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  538.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.9325796;
+        D     -0.00041637;
+        E     0;
+        Tmin  290.0;
+        Tmax  538.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.050730519;
+    B     0;
+    Tc    828.98;
+    n     0.88292;
+    Tmin  290.0;
+    Tmax  538.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-61.66 1.10264 -0.00078748 2.247e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-73.716162 1.1891278 -0.00090461924 2.8518427e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   71498.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     445.173;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 67222.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group CH; count 1; } { group dCH_ring; count 7; } { group dC_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-propan-2-ylnaphthalene" "naphthalene, 2-isopropyl-" "naphthalene, 2-(1-methylethyl)-" "2-(1-methylethyl)naphthalene" "beta-isopropylnaphthalene" "2-(methylethyl)naphthalene" "naphthalene, isopropylated" "2-iso-propylnaphthalene" ".beta.-isopropylnaphthalene" "tvyvqnhyihajtd-uhfffaoysa-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   99200.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     431.37;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=265570.0
-}

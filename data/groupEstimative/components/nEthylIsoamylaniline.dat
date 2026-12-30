@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-Ethyl-isoamylaniline  (C13H21N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nEthylIsoamylaniline;
+formula     C13H21N;
+reviewStatus interim;
+InChIKey    YBFRYJZDBUZDEJ-UHFFFAOYSA-N;
+MW          191.318;      // g/mol [origin=calculated method=formula-sum]
+Tc          820.57;      // K   [origin=predictive method=Tb/0.65]
+Pc          56.928;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3746;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          533.37;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54313.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5020464  2027.2816  -82.4961);
+    Trange        (200.0  553.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1167.5746 -0.95313995 0.00030730468);
+    Trange        (200.0  533.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4893619  0.00130299  0);
+    Trange        (200.0  533.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.543386;
+        B     2081.002;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  533.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7192828;
+        D     -0.00092016;
+        E     0;
+        Tmin  200.0;
+        Tmax  533.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.053383648;
+    B     0;
+    Tc    820.57;
+    n     1.20572;
+    Tmin  200.0;
+    Tmax  533.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-60.223547 1.3188191 -0.00088102016 2.3923304e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: isoxazole  (C3H3NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        isoxazole;
+formula     C3H3NO;
+reviewStatus interim;
+InChIKey    CTAPFRYPJLPFDF-UHFFFAOYSA-N;
+MW          69.063;      // g/mol [origin=calculated method=formula-sum]
+Tc          561.23;      // K   [origin=predictive method=Tb/0.65]
+Pc          42.746;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2804;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          364.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      34059.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2699872  1360.2156  -45.8212);
+    Trange        (200.0  384.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1611.192 -2.0939081 0.0010330552);
+    Trange        (200.0  364.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  3.9540477  0.002845076  -1.4584e-06);
+    Trange        (200.0  364.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.952317;
+        B     1092.8607;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  364.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.086155103;
+    B     0;
+    Tc    561.23;
+    n     1.2016;
+    Tmin  200.0;
+    Tmax  364.8;
+}

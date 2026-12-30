@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: fluorene, 2-amino-6-hydroxy-  (C13H11NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        fluorene2Amino6Hydroxy;
+formula     C13H11NO;
+reviewStatus interim;
+InChIKey    GFRGKMRVVJZULC-UHFFFAOYSA-N;
+MW          197.237;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6424224  0.00084832  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.095852748;
+    B     0;
+    Tc    1153.85;
+    n     2.08881;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-73.311904 1.3552913 -0.0010417621 3.2299761e-07);
+    Trange        (298.15  1000);
+}

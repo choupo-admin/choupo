@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: spiro[4.4]nonane  (C9H16)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        spiro44Nonane;
+formula     C9H16;
+reviewStatus interim;
+InChIKey    PHICBFWUYUCFKS-UHFFFAOYSA-N;
+MW          124.227;      // g/mol [origin=calculated method=formula-sum]
+Tc          660.13;      // K   [origin=predictive method=Tb/0.65]
+Pc          30.502;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1581;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          429.08;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      37456.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.7230245  1300.3718  -79.2691);
+    Trange        (200.0  449.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1177.7282 -1.1865964 0.00046733246);
+    Trange        (200.0  429.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8141821  0.00181361  0);
+    Trange        (200.0  429.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.951077;
+        B     1300.9479;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  429.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6492148;
+        D     -0.00175431;
+        E     0;
+        Tmin  200.0;
+        Tmax  429.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.067969365;
+    B     0;
+    Tc    660.13;
+    n     1.32737;
+    Tmin  200.0;
+    Tmax  429.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-33.757373 0.70847637 -0.00047678271 1.3364193e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -98653.5;      // J/mol ideal gas [network, indicative only]
+    s_298     388.719;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 44500.0; }
+}

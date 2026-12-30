@@ -1,31 +1,74 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: tridecanedioic acid  (C13H24O4, CAS 505-52-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: tridecanedioic acid  (C13H24O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        tridecanedioicAcid;
 formula     C13H24O4;
+reviewStatus interim;
 CAS         505-52-2;
 InChIKey    DXNCZXXFRKPEPY-UHFFFAOYSA-N;
 MW          244.331;      // g/mol [origin=calculated method=formula-sum]
-Tc          981.08;      // K   [origin=predictive method=joback]
-Pc          19.102;      // bar [origin=predictive method=joback]
-omega       1.3244;      // -   [origin=predictive method=lee-kesler]
-Tb          788.06;      // K   [origin=predictive method=joback]
-HvapTb      78860.0;      // J/mol [origin=predictive method=joback]
+Tc          989.44;      // K   [origin=predictive method=Tb/0.65]
+Pc          145.277;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.6724;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          643.13;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      85642.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          386.73;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.0890839  2389.2811  -173.114);
+    Trange        (386.7  663.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1426.2097 -1.3415221 0.00044997765);
+    Trange        (386.7  643.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7805942  0.00136927  0);
+    Trange        (386.7  643.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.033112;
+        B     3940.8926;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  386.7;
+        Tmax  643.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.057531466;
+    B     0;
+    Tc    989.44;
+    n     1.45439;
+    Tmin  386.7;
+    Tmax  643.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (0.271 1.3404 -0.0008286 1.995e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-13.722457 1.3537764 -0.00079184755 1.7220576e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -993421.0;      // J/mol ideal gas [network, indicative only]
+    s_298     786.371;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 138268.0; }
 }
 groups
 {
@@ -33,9 +76,3 @@ groups
     joback ( { group CH2; count 11; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "brassylic acid" "brassilic acid" "1,11-undecanedicarboxylic acid" "1,13-tridecanedioic acid" "brassylate" "1,11-undecanedicarboxylicacid" "undecane-1,11-dicarboxylic acid" "tridecanedioate" "brassilate" "1,13-tridecanedioate" "1,11-undecanedicarboxylate" "undecane-1,11-dicarboxylate" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -1012190.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     768.64;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-629240.0
-}

@@ -1,31 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: lactic acid  (C3H6O3, CAS 50-21-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-hydroxypropanoic acid  (C3H6O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        lacticAcid;
 formula     C3H6O3;
+reviewStatus interim;
 CAS         50-21-5;
 InChIKey    JVTAAEKCZFNVCJ-UHFFFAOYSA-N;
 MW          90.078;      // g/mol [origin=calculated method=formula-sum]
-Tc          694.81;      // K   [origin=predictive method=joback]
-Pc          57.654;      // bar [origin=predictive method=joback]
-omega       1.0321;      // -   [origin=predictive method=lee-kesler]
-Tb          505.49;      // K   [origin=predictive method=joback]
-HvapTb      55727.0;      // J/mol [origin=predictive method=joback]
+Tc          743.00;      // K   [origin=predictive method=Tb/0.65]
+Pc          109.643;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5932;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          482.95;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58015.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          290.05;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.1181626  2011.7538  -89.4512);
+    Trange        (290.0  503.0);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1516.4058 -1.1583618 0.00035077539);
+    Trange        (290.0  483.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.5000159  0.00214459  0);
+    Trange        (290.0  483.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.560411;
+        D     -0.0007251;
+        E     0;
+        Tmin  290.0;
+        Tmax  483.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.049453173;
+    B     0;
+    Tc    743.00;
+    n     0.522158;
+    Tmin  290.0;
+    Tmax  483.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (8.37 0.37952 -0.0002456 6.18e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (20.666667 0.32863431 -0.00016706704 2.385244e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -613030.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     367.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-508790.0
 }
 groups
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group CH3; count 1; } { group CH; count 1; } { group OH; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-oxidanylpropanoic acid" "dl-lactic acid" "2-hydroxypropanoic acid" "2-hydroxypropionic acid" "milk acid" "lactate" "propanoic acid, 2-hydroxy-" "lactovagan" "milchsaeure" "ethylidenelactic acid" "acidum lacticum" "racemic lactic acid" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -613030.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     367.35;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-508790.0
-}

@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-hydroxy-2,5,7,8-tetramethylchroman-2-carboxylic acid  (C14H18O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        6Hydroxy2578Tetramethylchroman2CarboxylicAcid;
+formula     C14H18O4;
+reviewStatus interim;
+InChIKey    GLEVLJDDWXEYCO-UHFFFAOYSA-N;
+MW          250.294;      // g/mol [origin=calculated method=formula-sum]
+Tc          1107.95;      // K   [origin=predictive method=Tb/0.65]
+Pc          44.797;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2864;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          720.17;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70570.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          464.25;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.08951  2346.5319  -145.575);
+    Trange        (464.2  740.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1622.394 -1.4701094 0.0004632544);
+    Trange        (464.2  720.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.1813191  8.084e-05  0);
+    Trange        (464.2  720.2);
+}
+surfaceTension   // network, screening only
+{
+    A     0.054684509;
+    B     0;
+    Tc    1107.95;
+    n     1.48087;
+    Tmin  464.2;
+    Tmax  720.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-29.360859 1.4270063 -0.00094132095 2.4408672e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetradecanediamide  (C14H28N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tetradecanediamide;
+formula     C14H28N2O2;
+reviewStatus interim;
+InChIKey    MJUDKYVSUQWNTB-UHFFFAOYSA-N;
+MW          256.390;      // g/mol [origin=calculated method=formula-sum]
+Tc          1028.79;      // K   [origin=predictive method=Tb/0.65]
+Pc          65.779;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4113;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          668.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      73475.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          469.28;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3883016  2237.9479  -158.07);
+    Trange        (469.3  688.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.9951928  0.00114678  0);
+    Trange        (469.3  668.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.398854;
+        B     4548.249;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  469.3;
+        Tmax  668.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.067411412;
+    B     0;
+    Tc    1028.79;
+    n     1.78267;
+    Tmin  469.3;
+    Tmax  668.7;
+}

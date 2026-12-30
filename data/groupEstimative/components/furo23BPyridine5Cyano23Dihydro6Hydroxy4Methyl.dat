@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: furo[2,3-b]pyridine, 5-cyano-2,3-dihydro-6-hydroxy-4-methyl-  (C9H8N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        furo23BPyridine5Cyano23Dihydro6Hydroxy4Methyl;
+formula     C9H8N2O2;
+reviewStatus interim;
+InChIKey    LSIWYOSKRGNPKE-UHFFFAOYSA-N;
+MW          176.175;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3040501  0.00145432  0);
+    Trange        (200.0  550.0);
+}

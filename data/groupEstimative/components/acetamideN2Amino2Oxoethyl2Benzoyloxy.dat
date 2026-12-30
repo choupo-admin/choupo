@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Acetamide, N-(2-amino-2-oxoethyl)-2-(benzoyloxy)-  (C11H12N2O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        acetamideN2Amino2Oxoethyl2Benzoyloxy;
+formula     C11H12N2O4;
+reviewStatus interim;
+InChIKey    XYGUXAGVJDBSBP-UHFFFAOYSA-N;
+MW          236.227;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2148.0703 -2.977761 0.0014421602);
+    Trange        (200.0  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-3.8011103 0.95327828 -0.00061112664 1.4180462e-07);
+    Trange        (298.15  1000);
+}

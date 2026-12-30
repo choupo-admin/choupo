@@ -1,31 +1,72 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: ethyl picolinate  (C8H9NO2, CAS 2524-52-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Ethyll 2-pyridine-carboxylate  (C8H9NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        ethylPicolinate;
 formula     C8H9NO2;
+reviewStatus interim;
 CAS         2524-52-9;
 InChIKey    FQYYIPZPELSLDK-UHFFFAOYSA-N;
 MW          151.165;      // g/mol [origin=calculated method=formula-sum]
-Tc          747.59;      // K   [origin=predictive method=joback]
-Pc          36.776;      // bar [origin=predictive method=joback]
-omega       0.5382;      // -   [origin=predictive method=lee-kesler]
-Tb          521.24;      // K   [origin=predictive method=joback]
-HvapTb      49295.0;      // J/mol [origin=predictive method=joback]
+Tc          812.62;      // K   [origin=predictive method=Tb/0.65]
+Pc          65.386;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4234;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          528.21;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55353.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6943467  2121.2955  -75.7719);
+    Trange        (280.0  548.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1472.6438 -1.2930198 0.00043400135);
+    Trange        (280.0  528.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1021005  0.00144766  0);
+    Trange        (280.0  528.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.807719;
+        B     2227.7378;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  528.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.06333766;
+    B     0;
+    Tc    812.62;
+    n     1.14994;
+    Tmin  280.0;
+    Tmax  528.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-2.819 0.66388 -0.00035726 5.42e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-19.011635 0.7586611 -0.0005246989 1.4213581e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -256410.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     425.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-104430.0
 }
 groups
 {
@@ -33,9 +74,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 1; } { group COO; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl pyridine-2-carboxylate" "ethyl 2-picolinate" "2-pyridinecarboxylic acid, ethyl ester" "ethyl 2-pyridinecarboxylate" "picolinic acid, ethyl ester" "picolinic acid ethyl ester" "2-picolinic acid ethyl ester" "2-(ethoxycarbonyl)pyridine" "2-pyridinecarboxylic acid ethyl ester" "pyridine-2-carboxylic acid ethyl ester" "ethylpyridine-2-carboxylate" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -256410.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     425.18;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-104430.0
-}

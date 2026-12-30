@@ -1,0 +1,27 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-fluorenyl-2-methyl-1,3-cyclopentandione  (C19H16O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Fluorenyl2Methyl13Cyclopentandione;
+formula     C19H16O2;
+reviewStatus interim;
+InChIKey    LWNOCXVIYGGRGO-UHFFFAOYSA-N;
+MW          276.335;      // g/mol [origin=calculated method=formula-sum]
+Tm          395.20;      // K   [origin=measured]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7928982  0.00097562  0);
+    Trange        (395.2  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.06823848;
+    B     0;
+    Tc    1153.85;
+    n     1.69841;
+    Tmin  395.2;
+    Tmax  550.0;
+}

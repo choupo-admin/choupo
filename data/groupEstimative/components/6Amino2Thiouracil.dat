@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-Amino-2-thiouracil  (C4H5N3OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        6Amino2Thiouracil;
+formula     C4H5N3OS;
+reviewStatus interim;
+InChIKey    YFYYRKDBDBILSD-UHFFFAOYSA-N;
+MW          143.164;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1342969  0.00156783  0);
+    Trange        (200.0  550.0);
+}

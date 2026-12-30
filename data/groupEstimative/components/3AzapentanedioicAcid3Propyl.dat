@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Azapentanedioic acid, 3-propyl-  (C7H13NO4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3AzapentanedioicAcid3Propyl;
+formula     C7H13NO4;
+reviewStatus interim;
+InChIKey    AQFJPHAVWFBQQY-UHFFFAOYSA-N;
+MW          175.184;      // g/mol [origin=calculated method=formula-sum]
+Tc          930.78;      // K   [origin=predictive method=Tb/0.65]
+Pc          129.712;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.6413;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          605.01;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      77205.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.1095692  2364.3988  -141.749);
+    Trange        (200.0  625.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1639.9033 -1.6496364 0.00061533772);
+    Trange        (200.0  605.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.067502236;
+    B     0;
+    Tc    930.78;
+    n     1.39512;
+    Tmin  200.0;
+    Tmax  605.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (18.96443 0.74454052 -0.00038981698 5.9387446e-08);
+    Trange        (298.15  1000);
+}

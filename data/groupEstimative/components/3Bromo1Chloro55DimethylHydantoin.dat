@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Bromo-1-chloro-5,5-dimethyl-hydantoin  (C5H6BrClN2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Bromo1Chloro55DimethylHydantoin;
+formula     C5H6BrClN2O2;
+reviewStatus interim;
+InChIKey    PQRDTUFVDILINV-UHFFFAOYSA-N;
+MW          241.469;      // g/mol [origin=calculated method=formula-sum]
+Tc          848.85;      // K   [origin=predictive method=Tb/0.65]
+Pc          15.680;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.0692;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          551.75;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      38941.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (2.9744442  1319.0499  -107.437);
+    Trange        (440.0  571.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1848.1861 -1.3853739 0.00039349362);
+    Trange        (440.0  551.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2668248  0.00151555  0);
+    Trange        (440.0  551.8);
+}

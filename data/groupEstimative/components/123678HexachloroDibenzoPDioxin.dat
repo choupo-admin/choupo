@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3,6,7,8-Hexachloro-dibenzo-p-dioxin  (C12H2Cl6O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        123678HexachloroDibenzoPDioxin;
+formula     C12H2Cl6O2;
+reviewStatus interim;
+InChIKey    YCLUIPQDHHPDJJ-UHFFFAOYSA-N;
+MW          390.846;      // g/mol [origin=calculated method=formula-sum]
+Tc          1143.81;      // K   [origin=predictive method=Tb/0.65]
+Pc          24.254;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0831;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          743.47;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59775.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.5404489  2211.943  -117.7);
+    Trange        (560.0  763.5);
+}

@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: perfluorodecylethyl acrylate  (C15H7F21O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        perfluorodecylethylAcrylate;
+formula     C15H7F21O2;
+reviewStatus interim;
+InChIKey    XODCWGUQLGDNAZ-UHFFFAOYSA-N;
+MW          618.177;      // g/mol [origin=calculated method=formula-sum]
+Tc          788.27;      // K   [origin=predictive method=Tb/0.65]
+Pc          49.597;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3155;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          512.37;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52533.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0867509  1593.4056  -121.931);
+    Trange        (370.0  532.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.3419497  0.00090954  0);
+    Trange        (370.0  512.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.701353;
+        B     2300.5042;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  370.0;
+        Tmax  512.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.029514806;
+    B     0;
+    Tc    788.27;
+    n     0.815198;
+    Tmin  370.0;
+    Tmax  512.4;
+}

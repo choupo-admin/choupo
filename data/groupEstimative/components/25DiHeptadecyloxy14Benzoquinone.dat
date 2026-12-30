@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,5-di-heptadecyloxy-1,4-benzoquinone  (C40H72O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        25DiHeptadecyloxy14Benzoquinone;
+formula     C40H72O4;
+reviewStatus interim;
+InChIKey    KNGPYPAAKHEHHF-UHFFFAOYSA-N;
+MW          617.012;      // g/mol [origin=calculated method=formula-sum]
+Tm          395.30;      // K   [origin=measured]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.957433  0.00071766  0);
+    Trange        (395.3  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.656789;
+        B     3597.3813;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  395.3;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5705206;
+        D     -0.00065872;
+        E     0;
+        Tmin  395.3;
+        Tmax  550.0;
+    }
+}

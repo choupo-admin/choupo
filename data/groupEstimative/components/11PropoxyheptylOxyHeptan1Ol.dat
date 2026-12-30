@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-((1-propoxyheptyl)oxy)heptan-1-ol  (C17H36O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        11PropoxyheptylOxyHeptan1Ol;
+formula     C17H36O3;
+reviewStatus interim;
+InChIKey    AKGAHAQVZFUTMV-UHFFFAOYSA-N;
+MW          288.472;      // g/mol [origin=calculated method=formula-sum]
+Tc          904.53;      // K   [origin=predictive method=Tb/0.65]
+Pc          66.562;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4198;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          587.94;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63855.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4932393  2087.0494  -122.863);
+    Trange        (270.0  607.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1162.6422 -1.0436852 0.00035181392);
+    Trange        (270.0  587.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.0200693  0.00142992  0);
+    Trange        (270.0  587.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -14.250174;
+        B     2927.3096;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  587.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5345762;
+        D     -0.00108809;
+        E     0;
+        Tmin  270.0;
+        Tmax  587.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.051315698;
+    B     0;
+    Tc    904.53;
+    n     1.56686;
+    Tmin  270.0;
+    Tmax  587.9;
+}

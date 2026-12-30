@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: dibromomethane  (CH2Br2, CAS 74-95-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: dibromomethane  (CH2Br2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        dibromomethane;
 formula     CH2Br2;
+reviewStatus interim;
 CAS         74-95-3;
 InChIKey    FJBFPHVGVWTDIP-UHFFFAOYSA-N;
 MW          173.835;      // g/mol [origin=calculated method=formula-sum]
-Tc          566.92;      // K   [origin=predictive method=joback]
-Pc          72.308;      // bar [origin=predictive method=joback]
-omega       0.3073;      // -   [origin=predictive method=lee-kesler]
-Tb          354.80;      // K   [origin=predictive method=joback]
-HvapTb      30690.0;      // J/mol [origin=predictive method=joback]
+Tc          571.01;      // K   [origin=predictive method=Tb/0.65]
+Pc          38.934;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2490;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          371.15;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      33711.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.1789009  1362.4308  -44.6821);
+    Trange        (230.0  391.2);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (3359.3687 -3.349145 0.0013200505);
+    Trange        (230.0  371.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.6540563  -1.735e-05  0);
+    Trange        (230.0  371.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.054317;
+        B     955.51093;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  371.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.660736;
+        D     -0.00195675;
+        E     0;
+        Tmin  230.0;
+        Tmax  371.2;
+    }
+}
+surfaceTension   // measured-fit
+{
+    A     0.083161895;
+    B     0;
+    Tc    571.01;
+    n     1.05119;
+    Tmin  230.0;
+    Tmax  371.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (18.361 0.1752 -0.0001734 6.89e-08);
-    Trange        (200 1000);
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (18.566524 0.16410115 -0.00016349838 6.492142e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -11310.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     297.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-13820.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH2; count 1; } { group Br; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "bis(bromanyl)methane" "methane, dibromo-" "methylene bromide" "methylene dibromide" "dibromomethylene" "2bm" "dibrommethan" "methylenbromid" "dibromo-methane" "methyl dibromide" "refrigerant-30b2" "dibromomethane solution" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -11310.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     297.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-13820.0
-}

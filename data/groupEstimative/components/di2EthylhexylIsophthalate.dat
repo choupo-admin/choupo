@@ -1,0 +1,74 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Di-2-ethylhexyl isophthalate  (C24H38O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        di2EthylhexylIsophthalate;
+formula     C24H38O4;
+reviewStatus interim;
+InChIKey    LERGDXJITDVDBZ-UHFFFAOYSA-N;
+MW          390.564;      // g/mol [origin=calculated method=formula-sum]
+Tc          1133.15;      // K   [origin=predictive method=Tb/0.65]
+Pc          42.153;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2660;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          736.55;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70957.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0288365  2369.0758  -147.681);
+    Trange        (200.0  756.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1258.8515 -1.0332649 0.00031786781);
+    Trange        (200.0  736.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.272465  0.00107848  0);
+    Trange        (200.0  736.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.725484;
+        B     3397.1521;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  736.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.7384584;
+        D     -0.00055343;
+        E     0;
+        Tmin  200.0;
+        Tmax  736.5;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-71.106613 2.4562343 -0.001558775 3.9033216e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -928047.5;      // J/mol ideal gas [network, indicative only]
+    s_298     1018.036;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 124089.0; }
+}

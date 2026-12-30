@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: n,n-dimethylpropionamide  (C5H11NO, CAS 758-96-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: N,N-dimethylpropionamide  (C5H11NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nNDimethylpropionamide;
 formula     C5H11NO;
+reviewStatus interim;
 CAS         758-96-3;
 InChIKey    MBHINSULENHCMF-UHFFFAOYSA-N;
 MW          101.149;      // g/mol [origin=calculated method=formula-sum]
-Tc          557.18;      // K   [origin=predictive method=joback]
-Pc          37.317;      // bar [origin=predictive method=joback]
-omega       0.4369;      // -   [origin=predictive method=lee-kesler]
-Tb          380.31;      // K   [origin=predictive method=joback]
-HvapTb      35513.0;      // J/mol [origin=predictive method=joback]
+Tc          696.51;      // K   [origin=predictive method=Tb/0.65]
+Pc          51.154;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3399;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          452.73;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44599.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4261482  1719.2457  -63.8016);
+    Trange        (230.0  472.7);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1145.2327 -0.62867247 -0.00041766974);
+    Trange        (230.0  452.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.9374344  0.00136125  0);
+    Trange        (230.0  452.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -11.148365;
+        B     1253.4498;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  230.0;
+        Tmax  452.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.278124;
+        D     -0.00183135;
+        E     0;
+        Tmin  230.0;
+        Tmax  452.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.062604327;
+    B     0;
+    Tc    696.51;
+    n     1.17926;
+    Tmin  230.0;
+    Tmax  452.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-4.989 0.57476 -0.0003421 7.666e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-9.3031385 0.56453506 -0.00033253292 7.3235383e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -191580.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     393.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-26920.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH3; count 3; } { group CH2; count 1; } { group CdO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n,n-dimethylpropanamide" "propanamide, n,n-dimethyl-" "propionamide, n,n-dimethyl-" "dimethylamide of propionic acid" "propionamide, n,n-dimethyl" "mbhinsulenhcmf-uhfffaoysa-" "propionamide,n,n-dimethyl- (6ci,7ci,8ci);dmp;" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -191580.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     393.54;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-26920.0
-}

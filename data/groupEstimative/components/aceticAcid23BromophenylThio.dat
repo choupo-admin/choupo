@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetic acid, 2-(3-bromophenyl)thio-  (C8H7BrO2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        aceticAcid23BromophenylThio;
+formula     C8H7BrO2S;
+reviewStatus interim;
+InChIKey    UNNRBTRSXFWJTG-UHFFFAOYSA-N;
+MW          247.106;      // g/mol [origin=calculated method=formula-sum]
+Tc          1006.15;      // K   [origin=predictive method=Tb/0.65]
+Pc          70.270;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4385;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          654.00;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71878.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5580651  2360.9011  -135.388);
+    Trange        (200.0  674.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2826175  0.00178858  0);
+    Trange        (200.0  654.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.381395;
+        B     3525.9724;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  654.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.084836021;
+    B     0;
+    Tc    1006.15;
+    n     1.6763;
+    Tmin  200.0;
+    Tmax  654.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (2.5834953 0.7165105 -0.00053029247 1.5391929e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -230941.0;      // J/mol ideal gas [network, indicative only]
+    s_298     482.986;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 103513.0; }
+}

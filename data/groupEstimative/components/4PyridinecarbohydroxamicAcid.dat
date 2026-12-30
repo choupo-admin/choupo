@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Pyridinecarbohydroxamic acid  (C6H6N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4PyridinecarbohydroxamicAcid;
+formula     C6H6N2O2;
+reviewStatus interim;
+InChIKey    HZNTVAYNXKPCFK-UHFFFAOYSA-N;
+MW          138.126;      // g/mol [origin=calculated method=formula-sum]
+Tc          1078.12;      // K   [origin=predictive method=Tb/0.65]
+Pc          37.696;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2304;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          700.78;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64915.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9599982  2264.6358  -128.076);
+    Trange        (200.0  720.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1840.0811 -2.1046083 0.00084145268);
+    Trange        (200.0  700.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1417772  0.00145104  0);
+    Trange        (200.0  700.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.944737;
+        B     4467.3086;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  700.8;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-3.7761349 0.51916328 -0.0003464496 8.3939437e-08);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethane, 1-amino-2-(N-hydroxyamidino)-  (C3H9N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethane1Amino2NHydroxyamidino;
+formula     C3H9N3O;
+reviewStatus interim;
+InChIKey    NEIKBNYERRGVTR-UHFFFAOYSA-N;
+MW          103.125;      // g/mol [origin=calculated method=formula-sum]
+Tc          945.58;      // K   [origin=predictive method=Tb/0.65]
+Pc          101.003;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5606;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          614.63;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      73551.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.926118  2380.6003  -130.807);
+    Trange        (200.0  634.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9909428  0.00162074  0);
+    Trange        (200.0  614.6);
+}
+surfaceTension   // network, screening only
+{
+    A     0.10636374;
+    B     0;
+    Tc    945.58;
+    n     1.61575;
+    Tmin  200.0;
+    Tmax  614.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (9.5406583 0.42813903 -0.00019335521 1.1458722e-08);
+    Trange        (298.15  1000);
+}

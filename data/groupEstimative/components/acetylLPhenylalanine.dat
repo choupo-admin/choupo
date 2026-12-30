@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acetyl-L-phenylalanine  (C11H13NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        acetylLPhenylalanine;
+formula     C11H13NO3;
+reviewStatus interim;
+InChIKey    CBQJSKKFNMDLON-JTQLQIEISA-N;
+MW          207.229;      // g/mol [origin=calculated method=formula-sum]
+Tc          1019.44;      // K   [origin=predictive method=Tb/0.65]
+Pc          58.693;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3757;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          662.64;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70135.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3284332  2239.6488  -144.526);
+    Trange        (450.0  682.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1673.1702 -1.6522319 0.00056413491);
+    Trange        (450.0  662.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.614135  0.00104126  0);
+    Trange        (450.0  662.6);
+}
+surfaceTension   // network, screening only
+{
+    A     0.058140184;
+    B     0;
+    Tc    1019.44;
+    n     1.25351;
+    Tmin  450.0;
+    Tmax  662.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-19.803798 0.96432386 -0.00064527387 1.6723192e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2-Dithiane  (C4H8S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        12Dithiane;
+formula     C4H8S2;
+reviewStatus interim;
+InChIKey    CXWGKAYMVASWDQ-UHFFFAOYSA-N;
+MW          120.228;      // g/mol [origin=calculated method=formula-sum]
+Tc          712.70;      // K   [origin=predictive method=Tb/0.65]
+Pc          48.242;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3245;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          463.25;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44208.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4804189  1860.8522  -47.3926);
+    Trange        (310.0  483.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1449.1269 -0.93839059 0.00024801263);
+    Trange        (310.0  463.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.6596521  0.00157708  0);
+    Trange        (310.0  463.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.797958;
+        B     1546.4366;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  463.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8031226;
+        D     -0.00084942;
+        E     0;
+        Tmin  310.0;
+        Tmax  463.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.055721216;
+    B     0;
+    Tc    712.70;
+    n     0.598615;
+    Tmin  310.0;
+    Tmax  463.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (5.3360436 0.42280887 -0.00025463066 5.7557621e-08);
+    Trange        (298.15  1000);
+}

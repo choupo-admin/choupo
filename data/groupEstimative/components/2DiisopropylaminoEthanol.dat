@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-(diisopropylamino)ethanol  (C8H19NO, CAS 96-80-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: propane, 2-N-(2-hydroxyethyl)-N-isopropylamino-  (C8H19NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2DiisopropylaminoEthanol;
 formula     C8H19NO;
+reviewStatus interim;
 CAS         96-80-0;
 InChIKey    ZYWUVGFIXPNBDL-UHFFFAOYSA-N;
 MW          145.246;      // g/mol [origin=calculated method=formula-sum]
-Tc          651.25;      // K   [origin=predictive method=joback]
-Pc          28.293;      // bar [origin=predictive method=joback]
-omega       0.8591;      // -   [origin=predictive method=lee-kesler]
-Tb          486.38;      // K   [origin=predictive method=joback]
-HvapTb      51348.0;      // J/mol [origin=predictive method=joback]
+Tc          715.07;      // K   [origin=predictive method=Tb/0.65]
+Pc          54.719;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3613;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          464.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      46831.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4629633  1754.5669  -71.1545);
+    Trange        (200.0  484.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1169.2367 -1.099423 0.00040509711);
+    Trange        (200.0  464.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  5.4596088  0.00125034  0);
+    Trange        (200.0  464.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.353185;
+        B     3079.2874;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  464.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5791942;
+        D     -0.00122049;
+        E     0;
+        Tmin  200.0;
+        Tmax  464.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.054076255;
+    B     0;
+    Tc    715.07;
+    n     1.28123;
+    Tmin  200.0;
+    Tmax  464.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-13.148 0.93358 -0.0005608 1.302e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-19.922859 0.94501199 -0.00054011246 1.1473849e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -303710.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     515.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-14440.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 2; } { group OH; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-[di(propan-2-yl)amino]ethanol" "(diisopropylamino)ethanol" "2-diisopropylaminoethanol" "n,n-diisopropylethanolamine" "n,n-diisopropyl ethanolamine" "diisopropylethanolamine" "ethanol, 2-[bis(1-methylethyl)amino]-" "ethanol, 2-(diisopropylamino)-" "diisopropyl ethanolamine" "n,n-diisopropylaminoethanol" "(n,n-diisopropylamino)ethanol" "2-(diisopropylamino)ethyl alcohol" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -303710.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     515.53;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-14440.0
-}

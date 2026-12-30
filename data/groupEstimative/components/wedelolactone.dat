@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: wedelolactone  (C16H10O7)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        wedelolactone;
+formula     C16H10O7;
+reviewStatus interim;
+InChIKey    XQDCKJKKMFWXGB-UHFFFAOYSA-N;
+MW          314.249;      // g/mol [origin=calculated method=formula-sum]
+Tm          589.52;      // K   [origin=measured]

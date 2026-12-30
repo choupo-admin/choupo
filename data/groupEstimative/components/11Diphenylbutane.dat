@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,1-diphenylbutane  (C16H18, CAS 719-79-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,1-diphenylbutane  (C16H18)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        11Diphenylbutane;
 formula     C16H18;
+reviewStatus interim;
 CAS         719-79-9;
 InChIKey    SZFDQMKAGLCYPA-UHFFFAOYSA-N;
-MW          210.32;      // g/mol [origin=calculated method=formula-sum]
-Tc          853.67;      // K   [origin=predictive method=joback]
-Pc          23.025;      // bar [origin=predictive method=joback]
-omega       0.5399;      // -   [origin=predictive method=lee-kesler]
-Tb          618.60;      // K   [origin=predictive method=joback]
-HvapTb      55374.0;      // J/mol [origin=predictive method=joback]
+MW          210.320;      // g/mol [origin=calculated method=formula-sum]
+Tc          878.72;      // K   [origin=predictive method=Tb/0.65]
+Pc          53.507;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3523;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          571.17;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57488.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4064451  2104.0317  -93.0612);
+    Trange        (310.0  591.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1250.9892 -0.99119433 0.00030125019);
+    Trange        (310.0  571.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5047209  0.00129025  0);
+    Trange        (310.0  571.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.912783;
+        B     2356.0349;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  310.0;
+        Tmax  571.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.968504;
+        D     -0.00023855;
+        E     0;
+        Tmin  310.0;
+        Tmax  571.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.049126765;
+    B     0;
+    Tc    878.72;
+    n     0.980286;
+    Tmin  310.0;
+    Tmax  571.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-81.148 1.37192 -0.0009122 2.297e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-85.486514 1.424254 -0.0010640193 3.2914485e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   94210.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     556.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=306220.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group dCH_ring; count 10; } { group dC_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-phenylbutylbenzene" "benzene, 1,1'-butylidenebis-" "(phenylbutyl)benzene" "(1-phenylbutyl)benzene" "benzene,1,1'-butylidenebis-" "butane,1,1-diphenyl- (6ci,7ci,8ci); 1,1-diphenylbutane" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   94210.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     556.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=306220.0
-}

@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,5-Diacetoxymethyl allopurinol  (C11H12N4O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        25DiacetoxymethylAllopurinol;
+formula     C11H12N4O5;
+reviewStatus interim;
+InChIKey    DHIFEVBBJSAIAC-UHFFFAOYSA-N;
+MW          280.240;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1897.2537 -2.3181778 0.001021003);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8898745  0.00119338  0);
+    Trange        (200.0  550.0);
+}

@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenol, 4-dimethylphosphino-  (C8H11OP)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phenol4Dimethylphosphino;
+formula     C8H11OP;
+reviewStatus interim;
+InChIKey    WLNGZNYEMXBJRJ-UHFFFAOYSA-N;
+MW          154.149;      // g/mol [origin=calculated method=formula-sum]
+Tc          811.71;      // K   [origin=predictive method=Tb/0.65]
+Pc          74.002;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4646;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          527.61;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57137.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8064638  2149.7132  -79.826);
+    Trange        (200.0  547.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1395.3633 -1.1504612 0.00037449217);
+    Trange        (200.0  527.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1181358  0.00182533  0);
+    Trange        (200.0  527.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.575792;
+        B     3106.6543;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  527.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.723431;
+        D     -0.0005635;
+        E     0;
+        Tmin  200.0;
+        Tmax  527.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.056378428;
+    B     0;
+    Tc    811.71;
+    n     0.89528;
+    Tmin  200.0;
+    Tmax  527.6;
+}

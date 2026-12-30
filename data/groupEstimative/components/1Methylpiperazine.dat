@@ -1,25 +1,60 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-methylpiperazine  (C5H12N2, CAS 109-01-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: N-methylpiperazine  (C5H12N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Methylpiperazine;
 formula     C5H12N2;
+reviewStatus interim;
 CAS         109-01-3;
 InChIKey    PVOAHINGSUIXLS-UHFFFAOYSA-N;
 MW          100.165;      // g/mol [origin=calculated method=formula-sum]
-Tc          600.21;      // K   [origin=predictive method=joback]
-Pc          46.785;      // bar [origin=predictive method=joback]
-omega       0.3593;      // -   [origin=predictive method=lee-kesler]
-Tb          394.94;      // K   [origin=predictive method=joback]
-HvapTb      36091.0;      // J/mol [origin=predictive method=joback]
+Tc          634.29;      // K   [origin=predictive method=Tb/0.65]
+Pc          40.021;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2521;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          412.29;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      38628.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.0564845  1382.3366  -71.0346);
+    Trange        (380.0  432.3);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1199.6606 -1.1275285 0.00040146508);
+    Trange        (380.0  412.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  5.2873741  0.00027237  0);
+    Trange        (380.0  412.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -13.887332;
+        B     2260.3851;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  380.0;
+        Tmax  412.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.049521466;
+    B     0;
+    Tc    634.29;
+    n     0.78575;
+    Tmin  380.0;
+    Tmax  412.3;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +62,15 @@ idealGasHeatCapacity
     coefficients  (-61.85 0.74752 -0.000483 1.205e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2; count 3; } { group CH2NH; count 1; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 1; } { group CH2_ring; count 4; } { group NH_ring; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "n-methylpiperazine" "piperazine, 1-methyl-" "4-methylpiperazine" "1-methyl-piperazine" "n-methyl piperazine" "1-methyl piperazine" "methylpiperazine" "n-methyl-piperazine" "n-methylpiperazin" "n'-methylpiperazine" "methylpiperazine-n" "piperazine, methyl-" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   39630.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     352.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=233970.0
 }
+groups
+{
+    unifac ( { group CH2; count 3; } { group CH2NH; count 1; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 1; } { group CH2_ring; count 4; } { group NH_ring; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n-methylpiperazine" "piperazine, 1-methyl-" "4-methylpiperazine" "1-methyl-piperazine" "n-methyl piperazine" "1-methyl piperazine" "methylpiperazine" "n-methyl-piperazine" "n-methylpiperazin" "n'-methylpiperazine" "methylpiperazine-n" "piperazine, methyl-" );

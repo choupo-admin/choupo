@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: imidazolidine-2-thione  (C3H6N2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        imidazolidine2Thione;
+formula     C3H6N2S;
+reviewStatus interim;
+InChIKey    PDQAZBWRQCGBEV-UHFFFAOYSA-N;
+MW          102.155;      // g/mol [origin=calculated method=formula-sum]
+Tc          793.73;      // K   [origin=predictive method=Tb/0.65]
+Pc          62.223;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4082;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          515.92;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53122.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          472.32;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.680643  2096.4845  -67.4719);
+    Trange        (472.3  535.9);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (3.3837574 0.29070357 -0.00016486674 2.8808996e-08);
+    Trange        (298.15  1000);
+}

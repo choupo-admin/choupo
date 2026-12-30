@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acridine, 3-chloro-9-(4-diethylamino-1-methyl)butylamino-7-methoxy-  (C23H30ClN3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        acridine3Chloro94Diethylamino1MethylButylamino7Methoxy;
+formula     C23H30ClN3O;
+reviewStatus interim;
+InChIKey    GPKJTRJOBQGKQK-UHFFFAOYSA-N;
+MW          399.963;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.4106124  0.00058237  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.085252622;
+    B     0;
+    Tc    1153.85;
+    n     2.88653;
+    Tmin  200.0;
+    Tmax  550.0;
+}

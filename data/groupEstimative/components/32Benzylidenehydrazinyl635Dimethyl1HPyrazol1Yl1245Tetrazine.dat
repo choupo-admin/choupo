@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-(2-benzylidenehydrazinyl)-6-(3,5-dimethyl-1H-pyrazol-1-yl)-1,2,4,5-tetrazine  (C14H14N8)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        32Benzylidenehydrazinyl635Dimethyl1HPyrazol1Yl1245Tetrazine;
+formula     C14H14N8;
+reviewStatus interim;
+InChIKey    GJMDSVLGZGRCDC-OQLLNIDSSA-N;
+MW          294.322;      // g/mol [origin=calculated method=formula-sum]

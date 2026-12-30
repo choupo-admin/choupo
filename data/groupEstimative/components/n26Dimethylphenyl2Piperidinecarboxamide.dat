@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -(2,6-dimethylphenyl)-2-piperidinecarboxamide  (C14H20N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n26Dimethylphenyl2Piperidinecarboxamide;
+formula     C14H20N2O;
+reviewStatus interim;
+InChIKey    SILRCGDPZGQJOQ-UHFFFAOYSA-N;
+MW          232.327;      // g/mol [origin=calculated method=formula-sum]
+Tc          952.38;      // K   [origin=predictive method=Tb/0.65]
+Pc          56.452;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3671;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          619.05;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63906.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          403.20;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3850691  2201.7526  -116.288);
+    Trange        (403.2  639.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1421.6432 -1.1621987 0.00035080335);
+    Trange        (403.2  619.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7263162  0.00108227  0);
+    Trange        (403.2  619.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.517822;
+        B     4734.8242;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  403.2;
+        Tmax  619.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.050846762;
+    B     0;
+    Tc    952.38;
+    n     1.02856;
+    Tmin  403.2;
+    Tmax  619.0;
+}

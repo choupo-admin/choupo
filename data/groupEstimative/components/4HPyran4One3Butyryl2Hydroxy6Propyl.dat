@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4H-Pyran-4-one, 3-butyryl-2-hydroxy-6-propyl-  (C12H16O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4HPyran4One3Butyryl2Hydroxy6Propyl;
+formula     C12H16O4;
+reviewStatus interim;
+InChIKey    VNHAPTVUMIISPK-UHFFFAOYSA-N;
+MW          224.256;      // g/mol [origin=calculated method=formula-sum]
+Tc          987.38;      // K   [origin=predictive method=Tb/0.65]
+Pc          70.232;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4398;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          641.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70192.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.589809  2360.8257  -126.793);
+    Trange        (200.0  661.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1431.9983 -1.2344421 0.00040410146);
+    Trange        (200.0  641.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.59952  0.00144285  0);
+    Trange        (200.0  641.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.572933;
+        B     3738.2651;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  641.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6049992;
+        D     -0.00068949;
+        E     0;
+        Tmin  200.0;
+        Tmax  641.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.065377899;
+    B     0;
+    Tc    987.38;
+    n     1.62294;
+    Tmin  200.0;
+    Tmax  641.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-16.596737 1.1741921 -0.00075873128 1.9041083e-07);
+    Trange        (298.15  1000);
+}

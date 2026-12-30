@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1H-1,2,3-Triazolo[4,5-b]pyridine-6-carboxamide, 5-amino-  (C6H6N6O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1H123Triazolo45BPyridine6Carboxamide5Amino;
+formula     C6H6N6O;
+reviewStatus interim;
+InChIKey    GCOBYBAPHFAMNP-UHFFFAOYSA-N;
+MW          178.155;      // g/mol [origin=calculated method=formula-sum]

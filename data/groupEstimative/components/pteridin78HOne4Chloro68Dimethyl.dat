@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridin-7(8H)-one, 4-chloro-6,8-dimethyl-  (C8H7ClN4O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridin78HOne4Chloro68Dimethyl;
+formula     C8H7ClN4O;
+reviewStatus interim;
+InChIKey    ZTOXQJFOTJTFMP-UHFFFAOYSA-N;
+MW          210.621;      // g/mol [origin=calculated method=formula-sum]
+Tc          1051.25;      // K   [origin=predictive method=Tb/0.65]
+Pc          18.911;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0012;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          683.31;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49916.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.3382431  1988.7986  -86.5257);
+    Trange        (200.0  703.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1736.575 -1.7825006 0.00066035502);
+    Trange        (200.0  683.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4709942  0.00129699  0);
+    Trange        (200.0  683.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.628403;
+        B     3797.1567;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  683.3;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-6.6343506 0.80509335 -0.00054663782 1.3210575e-07);
+    Trange        (298.15  1000);
+}

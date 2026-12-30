@@ -1,0 +1,49 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trifluoronitrosomethane  (CF3NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        trifluoronitrosomethane;
+formula     CF3NO;
+reviewStatus interim;
+InChIKey    PGOMVYSURVZIIW-UHFFFAOYSA-N;
+MW          99.011;      // g/mol [origin=calculated method=formula-sum]
+Tc          297.57;      // K   [origin=predictive method=Tb/0.65]
+Pc          36.767;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2376;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          193.42;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      16754.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3406964  803.33977  -8.10736);
+    Trange        (200.0  230.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.784475;
+        B     663.87927;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  230.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (15.370003 0.26163327 -0.00026721317 9.4950654e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -598241.5;      // J/mol ideal gas [network, indicative only]
+    s_298     290.093;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 20164.0; }
+}

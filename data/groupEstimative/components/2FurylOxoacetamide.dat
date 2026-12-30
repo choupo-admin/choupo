@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (2-furyl)oxoacetamide  (C6H5NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2FurylOxoacetamide;
+formula     C6H5NO3;
+reviewStatus interim;
+InChIKey    NXZIOYYELLCYTE-UHFFFAOYSA-N;
+MW          139.110;      // g/mol [origin=calculated method=formula-sum]
+Tc          923.85;      // K   [origin=predictive method=Tb/0.65]
+Pc          72.748;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4541;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          600.50;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65728.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          370.30;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6800841  2294.9376  -109.54);
+    Trange        (370.3  620.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1823.5161 -1.8179848 0.00064652579);
+    Trange        (370.3  600.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8537979  0.00194244  0);
+    Trange        (370.3  600.5);
+}
+surfaceTension   // network, screening only
+{
+    A     0.074342609;
+    B     0;
+    Tc    923.85;
+    n     1.0487;
+    Tmin  370.3;
+    Tmax  600.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (3.7621646 0.53913936 -0.00037003679 9.3771174e-08);
+    Trange        (298.15  1000);
+}

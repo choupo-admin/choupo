@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 5-acetyl-2,4-diamino-5,6,7,8-tetrahydro-  (C8H12N6O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine5Acetyl24Diamino5678Tetrahydro;
+formula     C8H12N6O;
+reviewStatus interim;
+InChIKey    UJOCHXSZBWVPEH-UHFFFAOYSA-N;
+MW          208.225;      // g/mol [origin=calculated method=formula-sum]

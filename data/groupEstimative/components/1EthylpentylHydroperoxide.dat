@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-ethylpentyl hydroperoxide  (C7H16O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1EthylpentylHydroperoxide;
+formula     C7H16O2;
+reviewStatus interim;
+InChIKey    RCPMMXGHMBPBLI-UHFFFAOYSA-N;
+MW          132.203;      // g/mol [origin=calculated method=formula-sum]
+Tc          672.02;      // K   [origin=predictive method=Tb/0.65]
+Pc          77.745;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4665;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          436.81;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50117.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5381501  1497.3036  -106.457);
+    Trange        (230.0  456.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1206.8963 -1.2373423 0.00048865235);
+    Trange        (230.0  436.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0314629  0.00230887  0);
+    Trange        (230.0  436.8);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-8.9975396 0.78319945 -0.00044707851 9.5796938e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -294600.0;      // J/mol ideal gas [measured]
+    s_298     468.736;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 52210.0; }
+}

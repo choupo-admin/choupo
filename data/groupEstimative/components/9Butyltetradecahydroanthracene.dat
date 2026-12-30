@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 9-butyltetradecahydroanthracene  (C18H32)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        9Butyltetradecahydroanthracene;
+formula     C18H32;
+reviewStatus interim;
+InChIKey    PJCBPPKQWYVHKO-UHFFFAOYSA-N;
+MW          248.454;      // g/mol [origin=calculated method=formula-sum]
+Tc          939.69;      // K   [origin=predictive method=Tb/0.65]
+Pc          40.142;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2520;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          610.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57514.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0340037  2015.151  -110.549);
+    Trange        (200.0  630.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1148.2391 -0.84466109 0.00024547552);
+    Trange        (200.0  610.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7015056  0.00136234  0);
+    Trange        (200.0  610.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.157051;
+        B     3373.6597;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  610.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.05251918;
+    B     0;
+    Tc    939.69;
+    n     1.4622;
+    Tmin  200.0;
+    Tmax  610.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-78.728097 1.7466118 -0.0011398786 3.0499705e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -308218.0;      // J/mol ideal gas [network, indicative only]
+    s_298     627.750;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 84475.0; }
+}

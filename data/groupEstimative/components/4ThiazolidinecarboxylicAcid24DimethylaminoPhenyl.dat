@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Thiazolidinecarboxylic acid, 2-[4-(dimethylamino)phenyl]-  (C12H16N2O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4ThiazolidinecarboxylicAcid24DimethylaminoPhenyl;
+formula     C12H16N2O2S;
+reviewStatus interim;
+InChIKey    UVBBPRJLXWJSHK-UHFFFAOYSA-N;
+MW          252.332;      // g/mol [origin=calculated method=formula-sum]

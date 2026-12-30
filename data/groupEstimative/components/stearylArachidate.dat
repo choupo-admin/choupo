@@ -1,31 +1,75 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: stearyl arachidate  (C38H76O2, CAS 22432-79-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Octadecyl eicosanoate  (C38H76O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        stearylArachidate;
 formula     C38H76O2;
+reviewStatus interim;
 CAS         22432-79-7;
 InChIKey    XPRSWAIUFMEQLF-UHFFFAOYSA-N;
 MW          565.024;      // g/mol [origin=calculated method=formula-sum]
-Tc          1499.76;      // K   [origin=predictive method=joback]
-Pc          4.232;      // bar [origin=predictive method=joback]
-omega       -0.2100;      // -   [origin=predictive method=lee-kesler]
-Tb          1127.26;      // K   [origin=predictive method=joback]
-HvapTb      107589.0;      // J/mol [origin=predictive method=joback]
-
-vaporPressure
+Tm          338.10;      // K   [origin=measured]
+liquidDensity
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         polynomial;   // network, screening only
+    coefficients  (1097.5334 -0.93112343 0.00029832294);
+    Trange        (338.1  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.7875809  0.00108645  0);
+    Trange        (338.1  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.932234;
+        B     2482.8982;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  338.1;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.481555;
+        D     -0.0010568;
+        E     0;
+        Tmin  338.1;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.087109025;
+    B     0;
+    Tc    1153.85;
+    n     3.40363;
+    Tmin  338.1;
+    Tmax  550.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-6.245 3.55904 -0.0019488 3.839e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-140.86103 4.1307386 -0.0025000199 5.9552893e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1135702.5;      // J/mol ideal gas [network, indicative only]
+    s_298     1688.143;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 191975.0; }
 }
 groups
 {
@@ -33,9 +77,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 35; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "octadecyl icosanoate" "octadecyl eicosanoate" "eicosanoic acid, octadecyl ester" "arachidic acid stearyl ester" "heptadecyl arachidate" "octadecanyl eicosanoate" "eicosanoic acid,octadecyl ester" "we(18:0/20:0)" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -1144930.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1687.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-41290.0
-}

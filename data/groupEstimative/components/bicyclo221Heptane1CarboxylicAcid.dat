@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: bicyclo[2.2.1]heptane-1-carboxylic acid  (C8H12O2, CAS 18720-30-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Bicyclo[2.2.1]heptane-1-carboxylic acid  (C8H12O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        bicyclo221Heptane1CarboxylicAcid;
 formula     C8H12O2;
+reviewStatus interim;
 CAS         18720-30-4;
 InChIKey    LKXGYGYFPTZHLC-UHFFFAOYSA-N;
 MW          140.182;      // g/mol [origin=calculated method=formula-sum]
-Tc          776.61;      // K   [origin=predictive method=joback]
-Pc          40.725;      // bar [origin=predictive method=joback]
-omega       0.6309;      // -   [origin=predictive method=lee-kesler]
-Tb          546.14;      // K   [origin=predictive method=joback]
-HvapTb      49413.0;      // J/mol [origin=predictive method=joback]
+Tc          813.14;      // K   [origin=predictive method=Tb/0.65]
+Pc          66.302;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4257;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          528.54;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56029.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6498211  2058.6737  -85.251);
+    Trange        (200.0  548.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1368.9227 -0.95656457 0.00027178441);
+    Trange        (200.0  528.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8604191  0.00190411  0);
+    Trange        (200.0  528.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.878756;
+        B     2578.3066;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  528.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7412232;
+        D     -0.00093999;
+        E     0;
+        Tmin  200.0;
+        Tmax  528.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.054874253;
+    B     0;
+    Tc    813.14;
+    n     0.936393;
+    Tmin  200.0;
+    Tmax  528.5;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +75,15 @@ idealGasHeatCapacity
     coefficients  (-155.38 1.3987 -0.0014106 5.787e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2; count 5; } { group CH; count 1; } { group C; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH2_ring; count 5; } { group CH_ring; count 1; } { group C_ring; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "bicyclo[2.2.1]heptane-4-carboxylic acid" "1-norbornanecarboxylic acid" "bicyclo(2.2.1)heptane-1-carboxylic acid" "1-norbornane carboxylic acid" "bicyclo[2.2.1]heptane-1-carboxylicacid" "bicyclo[2.2.1]heptane-1-carboxylic acid (221)" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -404040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     429.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-223520.0
 }
+groups
+{
+    unifac ( { group CH2; count 5; } { group CH; count 1; } { group C; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2_ring; count 5; } { group CH_ring; count 1; } { group C_ring; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "bicyclo[2.2.1]heptane-4-carboxylic acid" "1-norbornanecarboxylic acid" "bicyclo(2.2.1)heptane-1-carboxylic acid" "1-norbornane carboxylic acid" "bicyclo[2.2.1]heptane-1-carboxylicacid" "bicyclo[2.2.1]heptane-1-carboxylic acid (221)" );

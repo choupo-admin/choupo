@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: daidzin  (C21H20O9)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        daidzin;
+formula     C21H20O9;
+reviewStatus interim;
+InChIKey    KYQZWONCHDNPDP-QNDFHXLGSA-N;
+MW          416.382;      // g/mol [origin=calculated method=formula-sum]

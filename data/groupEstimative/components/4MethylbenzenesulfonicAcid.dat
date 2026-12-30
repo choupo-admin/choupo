@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-methylbenzenesulfonic acid  (C7H8O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4MethylbenzenesulfonicAcid;
+formula     C7H8O3S;
+reviewStatus interim;
+InChIKey    JOXIMZWYDAKGHI-UHFFFAOYSA-N;
+MW          172.198;      // g/mol [origin=calculated method=formula-sum]
+Tc          893.60;      // K   [origin=predictive method=Tb/0.65]
+Pc          73.839;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4600;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          580.84;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63636.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7144454  2250.4001  -102.917);
+    Trange        (380.0  600.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1800.736 -1.6962223 0.00057924086);
+    Trange        (380.0  580.8);
+}

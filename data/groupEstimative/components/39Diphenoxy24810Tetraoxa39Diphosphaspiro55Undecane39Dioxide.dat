@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,9-diphenoxy-2,4,8,10-tetraoxa-3,9-diphosphaspiro[5.5]undecane 3,9-dioxide  (C17H18O8P2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        39Diphenoxy24810Tetraoxa39Diphosphaspiro55Undecane39Dioxide;
+formula     C17H18O8P2;
+reviewStatus interim;
+InChIKey    HNOHROKNIOHGFR-UHFFFAOYSA-N;
+MW          412.271;      // g/mol [origin=calculated method=formula-sum]
+Tm          469.58;      // K   [origin=measured]

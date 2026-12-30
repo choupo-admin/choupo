@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2-bis(4-cyanato-3-methylphenyl)propane  (C19H18N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        22Bis4Cyanato3MethylphenylPropane;
+formula     C19H18N2O2;
+reviewStatus interim;
+InChIKey    HMIPTJCEKMBTKV-UHFFFAOYSA-N;
+MW          306.365;      // g/mol [origin=calculated method=formula-sum]
+Tc          1110.78;      // K   [origin=predictive method=Tb/0.65]
+Pc          26.055;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1062;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          722.01;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59673.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          353.50;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.590649  2149.3961  -122.445);
+    Trange        (353.5  742.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1436.6299 -1.0731342 0.00029830473);
+    Trange        (353.5  722.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8987191  0.00120684  0);
+    Trange        (353.5  722.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.058505189;
+    B     0;
+    Tc    1110.78;
+    n     1.38698;
+    Tmin  353.5;
+    Tmax  722.0;
+}

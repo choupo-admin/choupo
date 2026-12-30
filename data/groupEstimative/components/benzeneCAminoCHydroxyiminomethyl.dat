@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzene, C-amino-C-hydroxyiminomethyl-  (C7H8N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzeneCAminoCHydroxyiminomethyl;
+formula     C7H8N2O;
+reviewStatus interim;
+InChIKey    MXOQNVMDKHLYCZ-UHFFFAOYSA-N;
+MW          136.154;      // g/mol [origin=calculated method=formula-sum]
+Tc          953.27;      // K   [origin=predictive method=Tb/0.65]
+Pc          64.278;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4100;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          619.62;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66291.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5000425  2239.6558  -121.295);
+    Trange        (200.0  639.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1663.9891 -1.6123418 0.00058179238);
+    Trange        (200.0  619.6);
+}

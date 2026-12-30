@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzenesulfinic acid, 4-methoxy-  (C7H8O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzenesulfinicAcid4Methoxy;
+formula     C7H8O3S;
+reviewStatus interim;
+InChIKey    YVZWQPOTHRMEQW-UHFFFAOYSA-N;
+MW          172.198;      // g/mol [origin=calculated method=formula-sum]
+Tc          880.09;      // K   [origin=predictive method=Tb/0.65]
+Pc          83.224;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5003;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          572.06;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64517.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.835023  2264.7507  -103.096);
+    Trange        (200.0  592.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1826.4041 -1.7454719 0.00063151737);
+    Trange        (200.0  572.1);
+}

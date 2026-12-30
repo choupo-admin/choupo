@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4,6-trimethoxybenzonitrile  (C10H11NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        246Trimethoxybenzonitrile;
+formula     C10H11NO3;
+reviewStatus interim;
+InChIKey    GBRHJUMDNWLSCT-UHFFFAOYSA-N;
+MW          193.202;      // g/mol [origin=calculated method=formula-sum]
+Tc          950.71;      // K   [origin=predictive method=Tb/0.65]
+Pc          63.765;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4104;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          617.96;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65311.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5616137  2323.4307  -107.976);
+    Trange        (200.0  638.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1508.8543 -1.2093228 0.00037592797);
+    Trange        (200.0  618.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4086816  0.00144252  0);
+    Trange        (200.0  618.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.073265662;
+    B     0;
+    Tc    950.71;
+    n     1.2952;
+    Tmin  200.0;
+    Tmax  618.0;
+}

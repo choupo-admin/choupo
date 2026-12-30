@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propanoic acid, 3-difluoroamino-  (C3H5F2NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        propanoicAcid3Difluoroamino;
+formula     C3H5F2NO2;
+reviewStatus interim;
+InChIKey    CJKDNDUTSGQMIK-UHFFFAOYSA-N;
+MW          125.074;      // g/mol [origin=calculated method=formula-sum]
+Tc          716.82;      // K   [origin=predictive method=Tb/0.65]
+Pc          78.815;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4882;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          465.94;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50862.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9282156  1980.0355  -63.6939);
+    Trange        (200.0  485.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1900.3913 -2.0664339 0.00085475052);
+    Trange        (200.0  465.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7044793  0.0019326  0);
+    Trange        (200.0  465.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.113298;
+        B     1967.8696;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  465.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.078367753;
+    B     0;
+    Tc    716.82;
+    n     1.4974;
+    Tmin  200.0;
+    Tmax  465.9;
+}

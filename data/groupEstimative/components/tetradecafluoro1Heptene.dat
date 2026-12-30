@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetradecafluoro-1-heptene  (C7F14)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tetradecafluoro1Heptene;
+formula     C7F14;
+reviewStatus interim;
+InChIKey    CDAVUOSPHHTNBU-UHFFFAOYSA-N;
+MW          350.049;      // g/mol [origin=calculated method=formula-sum]
+Tc          478.20;      // K   [origin=measured]
+Pc          17.674;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4942;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          351.42;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      33656.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9850214  1112.3624  -71.8842);
+    Trange        (240.0  371.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2778.223 -4.3565335 0.0024627641);
+    Trange        (240.0  351.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4351875  0.00161837  0);
+    Trange        (240.0  351.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.428223;
+        B     1293.1478;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  240.0;
+        Tmax  351.4;
+    }
+}

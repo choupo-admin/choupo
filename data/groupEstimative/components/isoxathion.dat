@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Isoxathion  (C13H16NO4PS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        isoxathion;
+formula     C13H16NO4PS;
+reviewStatus interim;
+InChIKey    SDMSCIWHRZJSRN-UHFFFAOYSA-N;
+MW          313.308;      // g/mol [origin=calculated method=formula-sum]
+Tc          850.42;      // K   [origin=predictive method=Tb/0.65]
+Pc          21.586;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0462;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          552.77;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      42262.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.4813523  1672.0789  -71.6884);
+    Trange        (200.0  572.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1631.7887 -1.5899386 0.00058730907);
+    Trange        (200.0  552.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8584555  0.00113185  0);
+    Trange        (200.0  552.8);
+}
+surfaceTension   // network, screening only
+{
+    A     0.075961649;
+    B     0;
+    Tc    850.42;
+    n     1.56372;
+    Tmin  200.0;
+    Tmax  552.8;
+}

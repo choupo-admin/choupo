@@ -1,0 +1,18 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Cyanic acid, ethylidynetri-4,1-phenylene ester  (C23H15N3O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cyanicAcidEthylidynetri41PhenyleneEster;
+formula     C23H15N3O3;
+reviewStatus interim;
+InChIKey    AWWJTNMLTCVUBS-UHFFFAOYSA-N;
+MW          381.391;      // g/mol [origin=calculated method=formula-sum]
+Tm          389.10;      // K   [origin=measured]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.114454  0.00127009  0);
+    Trange        (389.1  550.0);
+}

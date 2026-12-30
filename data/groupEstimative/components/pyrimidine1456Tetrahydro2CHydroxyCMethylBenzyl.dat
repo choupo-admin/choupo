@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 1,4,5,6-tetrahydro-2-(C-hydroxy-C-methyl)benzyl-  (C12H16N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine1456Tetrahydro2CHydroxyCMethylBenzyl;
+formula     C12H16N2O;
+reviewStatus interim;
+InChIKey    KGTCHJMKEJRFJR-UHFFFAOYSA-N;
+MW          204.273;      // g/mol [origin=calculated method=formula-sum]
+Tc          950.00;      // K   [origin=predictive method=Tb/0.65]
+Pc          61.366;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3939;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          617.50;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65399.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4423691  2197.1484  -122.272);
+    Trange        (200.0  637.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1466.5324 -1.2925731 0.00043334558);
+    Trange        (200.0  617.5);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-40.129949 1.0663487 -0.00071900514 1.9080055e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   67770.0;      // J/mol ideal gas [network, indicative only]
+    s_298     510.946;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 111536.0; }
+}

@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: n-isopropylethylenediamine  (C5H14N2, CAS 19522-67-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: ethane, 1-amino-2-isopropylamino-  (C5H14N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        nIsopropylethylenediamine;
 formula     C5H14N2;
+reviewStatus interim;
 CAS         19522-67-9;
 InChIKey    KDRUIMNNZBMLJR-UHFFFAOYSA-N;
 MW          102.181;      // g/mol [origin=calculated method=formula-sum]
-Tc          626.02;      // K   [origin=predictive method=joback]
-Pc          38.104;      // bar [origin=predictive method=joback]
-omega       0.5507;      // -   [origin=predictive method=lee-kesler]
-Tb          436.26;      // K   [origin=predictive method=joback]
-HvapTb      43413.0;      // J/mol [origin=predictive method=joback]
+Tc          634.26;      // K   [origin=predictive method=Tb/0.65]
+Pc          55.881;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3667;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          412.27;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      42011.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4442947  1525.9045  -68.4857);
+    Trange        (200.0  432.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1209.227 -1.4629187 0.00067031674);
+    Trange        (200.0  412.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0591209  0.00174818  0);
+    Trange        (200.0  412.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.316083;
+        B     1663.1141;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  412.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4897748;
+        D     -0.00104256;
+        E     0;
+        Tmin  200.0;
+        Tmax  412.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.057400634;
+    B     0;
+    Tc    634.26;
+    n     1.08407;
+    Tmin  200.0;
+    Tmax  412.3;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -76028.5;      // J/mol ideal gas [network, indicative only]
+    s_298     431.472;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 47606.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group NH2; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n'-propan-2-ylethane-1,2-diamine" "2-isopropylaminoethylamine" "isopropylaminoethylamine" "ethylenediamine, n-isopropyl-" "n-(2-aminoethyl)-n-isopropylamine" "1,2-ethanediamine, n-(1-methylethyl)-" "1,2-ethanediamine, n1-(1-methylethyl)-" "n-(propan-2-yl)ethane-1,2-diamine" "n-isopropylethyl enediamine" "2-(isopropylamino)ethylamine" "n-isopropylethane-1,2-diamine" "(2-aminoethyl)(isopropyl)amine" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -64550.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     433.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=144620.0
-}

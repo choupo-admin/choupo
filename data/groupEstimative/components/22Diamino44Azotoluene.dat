@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2'-Diamino-4,4’-azotoluene  (C14H16N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        22Diamino44Azotoluene;
+formula     C14H16N4;
+reviewStatus interim;
+InChIKey    MOANQCLTXTXKAF-UHFFFAOYSA-N;
+MW          240.310;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7354367  0.00114279  0);
+    Trange        (480.0  550.0);
+}

@@ -1,25 +1,67 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,6-dimethylmorpholine  (C6H13NO, CAS 141-91-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,6-Dimethylmorpholine  (C6H13NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        26Dimethylmorpholine;
 formula     C6H13NO;
+reviewStatus interim;
 CAS         141-91-3;
 InChIKey    HNVIQLPOGUDBSU-UHFFFAOYSA-N;
 MW          115.176;      // g/mol [origin=calculated method=formula-sum]
-Tc          640.61;      // K   [origin=predictive method=joback]
-Pc          38.771;      // bar [origin=predictive method=joback]
-omega       0.3489;      // -   [origin=predictive method=lee-kesler]
-Tb          427.26;      // K   [origin=predictive method=joback]
-HvapTb      40338.0;      // J/mol [origin=predictive method=joback]
+Tc          651.40;      // K   [origin=predictive method=Tb/0.65]
+Pc          50.947;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3359;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          423.41;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      42040.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3598049  1547.706  -67.9464);
+    Trange        (200.0  443.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1277.0316 -1.3134628 0.00052690928);
+    Trange        (200.0  423.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9206913  0.00177704  0);
+    Trange        (200.0  423.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.803429;
+        B     1981.0718;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  423.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.066723356;
+    B     0;
+    Tc    651.40;
+    n     1.30264;
+    Tmin  200.0;
+    Tmax  423.4;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -220476.0;      // J/mol ideal gas [network, indicative only]
+    s_298     382.167;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 49131.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2_ring; count 2; } { group CH_ring; count 2; } { group O_ring; count 1; } { group NH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "morpholine, 2,6-dimethyl-" "dimethylmorpholine" "2,6-dimethyl morpholine" "2,6-dimethyl-2,3,5,6-tetrahydro-4h-1,4-oxazine" "2,6-dimethylmorfolin" "morpholine, 2,6-dimethyl-, cis-" "2,3,5,6-tetrahydro-4h-1,4-oxazine" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -227380.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     259.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=17970.0
-}

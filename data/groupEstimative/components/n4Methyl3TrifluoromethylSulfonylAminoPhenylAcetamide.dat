@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -[4-methyl-3-[[(trifluoromethyl)sulfonyl]amino]phenyl]acetamide  (C10H11F3N2O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        n4Methyl3TrifluoromethylSulfonylAminoPhenylAcetamide;
+formula     C10H11F3N2O3S;
+reviewStatus interim;
+InChIKey    CUYDUAXYJJPSRK-UHFFFAOYSA-N;
+MW          296.263;      // g/mol [origin=calculated method=formula-sum]
+Tc          1006.04;      // K   [origin=predictive method=Tb/0.65]
+Pc          72.477;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4470;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          653.92;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72861.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          455.70;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.548333  2318.5456  -143.525);
+    Trange        (455.7  673.9);
+}

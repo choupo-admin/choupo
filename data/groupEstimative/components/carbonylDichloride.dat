@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: carbonyl dichloride  (CCl2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        carbonylDichloride;
+formula     CCl2O;
+reviewStatus interim;
+InChIKey    YGYAWVDWMABLBF-UHFFFAOYSA-N;
+MW          98.910;      // g/mol [origin=calculated method=formula-sum]
+Tc          430.12;      // K   [origin=predictive method=Tb/0.65]
+Pc          36.500;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2286;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          279.58;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      24783.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          145.30;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1491638  1036.6238  -29.394);
+    Trange        (200.0  299.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1912.1618 -1.8624987 0.00074888677);
+    Trange        (200.0  279.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7573753  -0.00041821  0);
+    Trange        (200.0  279.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -9.850714;
+        B     592.07776;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  279.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.3829836;
+        D     -0.00217287;
+        E     0;
+        Tmin  200.0;
+        Tmax  279.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.070200164;
+    B     0;
+    Tc    430.12;
+    n     0.995732;
+    Tmin  200.0;
+    Tmax  279.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (47.78929 0.055646155 -8.7695368e-05 4.0573774e-08);
+    Trange        (298.15  1000);
+}

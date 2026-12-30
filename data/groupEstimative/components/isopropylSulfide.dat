@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: isopropyl sulfide  (C6H14S, CAS 625-80-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: diisopropyl sulfide  (C6H14S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        isopropylSulfide;
 formula     C6H14S;
+reviewStatus interim;
 CAS         625-80-9;
 InChIKey    XYWDPYKBIRQXQS-UHFFFAOYSA-N;
 MW          118.238;      // g/mol [origin=calculated method=formula-sum]
-Tc          602.94;      // K   [origin=predictive method=joback]
-Pc          32.246;      // bar [origin=predictive method=joback]
-omega       0.3085;      // -   [origin=predictive method=lee-kesler]
-Tb          404.78;      // K   [origin=predictive method=joback]
-HvapTb      34991.0;      // J/mol [origin=predictive method=joback]
+Tc          605.87;      // K   [origin=predictive method=Tb/0.65]
+Pc          35.807;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2176;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          393.82;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35324.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          195.10;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0136718  1350.2435  -56.9262);
+    Trange        (200.0  413.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1133.7461 -1.2109796 0.00050566521);
+    Trange        (200.0  393.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  5.0502605  0.00132959  0);
+    Trange        (200.0  393.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.824281;
+        B     990.04626;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  393.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6016072;
+        D     -0.00193794;
+        E     0;
+        Tmin  200.0;
+        Tmax  393.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.063263907;
+    B     0;
+    Tc    605.87;
+    n     1.45677;
+    Tmin  200.0;
+    Tmax  393.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (13.67 0.58007 -0.0002688 3.16e-08);
-    Trange        (200 1000);
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (-16.476694 0.74742002 -0.00044956204 1.0702422e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    dHf_298   -141250.0;      // J/mol ideal gas [measured]
+    s_298     415.470;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 39600.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 4; } { group CH; count 2; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-propan-2-ylsulfanylpropane" "diisopropyl sulfide" "propane, 2,2'-thiobis-" "2,4-dimethyl-3-thiapentane" "isopropyl sulphide" "diisopropyl sulphide" "2,2'-thiodipropane" "propane,2'-thiobis-" "isopropyl sulfide (8ci)" "2-(isopropylsulfanyl)propane" "2-(propan-2-ylthio)propane" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -135860.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     432.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=27880.0
-}

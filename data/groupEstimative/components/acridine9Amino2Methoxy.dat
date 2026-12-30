@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acridine, 9-amino-2-methoxy-  (C14H12N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        acridine9Amino2Methoxy;
+formula     C14H12N2O;
+reviewStatus interim;
+InChIKey    MPQHRPVQJUEINF-UHFFFAOYSA-N;
+MW          224.263;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6798864  0.00098649  0);
+    Trange        (200.0  550.0);
+}

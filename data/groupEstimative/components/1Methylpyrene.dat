@@ -1,31 +1,67 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-methylpyrene  (C17H12, CAS 2381-21-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-methylpyrene  (C17H12)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Methylpyrene;
 formula     C17H12;
+reviewStatus interim;
 CAS         2381-21-7;
 InChIKey    KBSPJIWZDWBDGM-UHFFFAOYSA-N;
 MW          216.283;      // g/mol [origin=calculated method=formula-sum]
-Tc          930.62;      // K   [origin=predictive method=joback]
-Pc          27.269;      // bar [origin=predictive method=joback]
-omega       0.6733;      // -   [origin=predictive method=lee-kesler]
-Tb          679.42;      // K   [origin=predictive method=joback]
-HvapTb      61982.0;      // J/mol [origin=predictive method=joback]
+Tc          1144.53;      // K   [origin=predictive method=Tb/0.65]
+Pc          21.635;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0445;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          743.95;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57551.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.423473  2150.6046  -114.701);
+    Trange        (350.0  763.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4209641  0.00116887  0);
+    Trange        (350.0  743.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.51694;
+        B     2650.5562;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  743.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.055624413;
+    B     0;
+    Tc    1144.53;
+    n     1.14117;
+    Tmin  350.0;
+    Tmax  743.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-95.44 1.42552 -0.00124676 4.408e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-107.4765 1.4903234 -0.0012260812 4.1127045e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   196136.5;      // J/mol ideal gas [network, indicative only]
+    s_298     446.676;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 92300.0; }
 }
 groups
 {
@@ -33,9 +69,3 @@ groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 9; } { group dC_ring; count 7; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "pyrene, 1-methyl-" "1-methyl pyrene" "3-methylpyrene" "methylpyrene" "pyrene, methyl-" "kbspjiwzdwbdgm-uhfffaoysa-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   335660.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     364.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=489970.0
-}

@@ -1,0 +1,78 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-chlorobenzylidene-4 -ethylaniline  (C15H14ClN)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Chlorobenzylidene4Ethylaniline;
+formula     C15H14ClN;
+reviewStatus interim;
+InChIKey    LHRNPAGCGAKBQK-UHFFFAOYSA-N;
+MW          243.734;      // g/mol [origin=calculated method=formula-sum]
+Tc          1025.29;      // K   [origin=predictive method=Tb/0.65]
+Pc          48.807;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3198;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          666.44;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65800.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          358.40;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2762884  2356.7253  -114.585);
+    Trange        (358.4  686.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1476.5717 -1.181242 0.0003501947);
+    Trange        (358.4  666.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5218494  0.00126014  0);
+    Trange        (358.4  666.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.907444;
+        B     2545.7397;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  358.4;
+        Tmax  666.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.9771092;
+        D     -0.00014114;
+        E     0;
+        Tmin  358.4;
+        Tmax  666.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.058735148;
+    B     0;
+    Tc    1025.29;
+    n     1.30747;
+    Tmin  358.4;
+    Tmax  666.4;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   196078.0;      // J/mol ideal gas [network, indicative only]
+    s_298     553.222;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 92568.0; }
+}

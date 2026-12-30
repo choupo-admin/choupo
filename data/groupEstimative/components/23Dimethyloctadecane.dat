@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3-dimethyloctadecane  (C20H42)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        23Dimethyloctadecane;
+formula     C20H42;
+reviewStatus interim;
+InChIKey    CWZBEKUUNFYGQO-UHFFFAOYSA-N;
+MW          282.556;      // g/mol [origin=calculated method=formula-sum]
+Tc          936.68;      // K   [origin=predictive method=Tb/0.65]
+Pc          48.515;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3110;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          608.84;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61447.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1227405  1957.6008  -133.354);
+    Trange        (200.0  628.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1048.5771 -0.95963001 0.0003321608);
+    Trange        (200.0  608.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.0256963  0.00128346  0);
+    Trange        (200.0  608.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.665781;
+        B     2241.1499;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  608.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.543002;
+        D     -0.00132325;
+        E     0;
+        Tmin  200.0;
+        Tmax  608.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.052441298;
+    B     0;
+    Tc    936.68;
+    n     1.72486;
+    Tmin  200.0;
+    Tmax  608.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-87.16032 2.2319541 -0.0013713374 3.3859894e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -464117.0;      // J/mol ideal gas [network, indicative only]
+    s_298     915.947;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 95633.0; }
+}

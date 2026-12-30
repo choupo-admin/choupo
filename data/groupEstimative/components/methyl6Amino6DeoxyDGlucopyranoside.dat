@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Methyl 6-amino-6-deoxy-α-D-glucopyranoside  (C7H15NO5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methyl6Amino6DeoxyDGlucopyranoside;
+formula     C7H15NO5;
+reviewStatus interim;
+InChIKey    BJYPUAVFYCRNFH-ZFYZTMLRSA-N;
+MW          193.199;      // g/mol [origin=calculated method=formula-sum]
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (37.19024 0.82160383 -0.00037771818 3.1740592e-08);
+    Trange        (298.15  1000);
+}

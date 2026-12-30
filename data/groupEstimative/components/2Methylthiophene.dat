@@ -1,31 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-methylthiophene  (C5H6S, CAS 554-14-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-methylthiophene  (C5H6S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Methylthiophene;
 formula     C5H6S;
+reviewStatus interim;
 CAS         554-14-3;
 InChIKey    XQQBUAPQHNYYRS-UHFFFAOYSA-N;
 MW          98.163;      // g/mol [origin=calculated method=formula-sum]
-Tc          607.42;      // K   [origin=predictive method=joback]
-Pc          48.630;      // bar [origin=predictive method=joback]
-omega       0.2346;      // -   [origin=predictive method=lee-kesler]
-Tb          385.08;      // K   [origin=predictive method=joback]
-HvapTb      34348.0;      // J/mol [origin=predictive method=joback]
+Tc          610.00;      // K   [origin=measured]
+Pc          47.974;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2182;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          385.64;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35293.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          209.85;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.2189554  1432.025  -45.7549);
+    Trange        (209.8  405.6);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1398.7947 -1.4685723 0.00060453794);
+    Trange        (209.8  385.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.6385329  0.00136631  0);
+    Trange        (209.8  385.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.846602;
+        B     1046.7935;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  209.8;
+        Tmax  385.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.079747772;
+    B     0;
+    Tc    610.00;
+    n     1.3345;
+    Tmin  209.8;
+    Tmax  385.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-16.4 0.47993 -0.00035722 1.083e-07);
-    Trange        (200 1000);
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (-18.027104 0.47762429 -0.00035908398 1.1106525e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    dHf_298   83680.0;      // J/mol ideal gas [measured]
+    s_298     320.580;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 38785.0; }
 }
 groups
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 1; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "thiophene, 2-methyl-" "alpha-methylthiophene" "2-methyl-thiophene" "thiophene, methyl-" "rzeuutkpfgvrez-uhfffaoysa-" "s816" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   83640.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     311.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=125630.0
-}

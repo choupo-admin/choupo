@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(4-Morpholinothio)-benzothiazole  (C11H12N2OS2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        24MorpholinothioBenzothiazole;
+formula     C11H12N2OS2;
+reviewStatus interim;
+InChIKey    MHKLKWCYGIBEQF-UHFFFAOYSA-N;
+MW          252.350;      // g/mol [origin=calculated method=formula-sum]
+Tc          1062.92;      // K   [origin=predictive method=Tb/0.65]
+Pc          32.678;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1851;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          690.90;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60691.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8794704  2259.5012  -107.614);
+    Trange        (360.0  710.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1602.0343 -1.3121927 0.00039387531);
+    Trange        (360.0  690.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5858529  0.00129424  0);
+    Trange        (360.0  690.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.893156;
+        B     3429.8325;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  690.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.066424816;
+    B     0;
+    Tc    1062.92;
+    n     1.67962;
+    Tmin  360.0;
+    Tmax  690.9;
+}

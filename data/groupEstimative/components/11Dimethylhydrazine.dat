@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1-dimethylhydrazine  (C2H8N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        11Dimethylhydrazine;
+formula     C2H8N2;
+reviewStatus interim;
+InChIKey    RHUYHJGZWVXEHW-UHFFFAOYSA-N;
+MW          60.100;      // g/mol [origin=calculated method=formula-sum]
+Tc          518.68;      // K   [origin=predictive method=Tb/0.65]
+Pc          47.407;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3136;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          337.14;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      32597.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          216.00;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3341841  1250.7202  -48.1887);
+    Trange        (216.0  357.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1191.7201 -1.6030914 0.00081664237);
+    Trange        (216.0  337.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.5856482  0.00172572  0);
+    Trange        (216.0  337.1);
+}
+standardThermochemistry
+{
+    dHf_298   84160.0;      // J/mol ideal gas [measured]
+    s_298     302.530;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 35000.0; }
+}

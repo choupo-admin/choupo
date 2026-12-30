@@ -1,25 +1,60 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: (+)-delta-cadinene  (C15H24, CAS 483-76-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: cis-1,2,3,5,6,8a-Hexahydro-4,7-dimethyl-1-isopropyl-naphthalene, (1S)-  (C15H24)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        deltaCadinene;
 formula     C15H24;
+reviewStatus interim;
 CAS         483-76-1;
 InChIKey    FUCYIEXQVQJBKY-ZFWWWQNUSA-N;
 MW          204.357;      // g/mol [origin=calculated method=formula-sum]
-Tc          802.71;      // K   [origin=predictive method=joback]
-Pc          19.527;      // bar [origin=predictive method=joback]
-omega       0.5018;      // -   [origin=predictive method=lee-kesler]
-Tb          586.18;      // K   [origin=predictive method=joback]
-HvapTb      51680.0;      // J/mol [origin=predictive method=joback]
+Tc          846.07;      // K   [origin=predictive method=Tb/0.65]
+Pc          51.212;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3391;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          549.95;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54418.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.398098  2052.7747  -82.5975);
+    Trange        (200.0  569.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1151.1135 -0.88500764 0.00027059972);
+    Trange        (200.0  549.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.481125  0.00147841  0);
+    Trange        (200.0  549.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.486582;
+        B     2575.4543;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  549.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.050851244;
+    B     0;
+    Tc    846.07;
+    n     1.23213;
+    Tmin  200.0;
+    Tmax  549.9;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +62,15 @@ idealGasHeatCapacity
     coefficients  (-74.94 1.40768 -0.00082364 1.795e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 4; } { group CH2; count 4; } { group CH; count 3; } { group CH=C; count 1; } { group C=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 4; } { group CH; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 2; } { group dCH_ring; count 1; } { group dC_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "(1s,8ar)-4,7-dimethyl-1-propan-2-yl-1,2,3,5,6,8a-hexahydronaphthalene" "delta-cadinene" "cadina-1(10),4-diene" "delta-amorphene" "(1s,8ar)-delta-cadinene" "(1s,8ar)-1-isopropyl-4,7-dimethyl-1,2,3,5,6,8a-hexahydronaphthalene" "(1s,8ar)-4,7-dimethyl-1-(propan-2-yl)-1,2,3,5,6,8a-hexahydronaphthalene" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -156100.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     536.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=177110.0
 }
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2; count 4; } { group CH; count 3; } { group CH=C; count 1; } { group C=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 4; } { group CH; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 2; } { group dCH_ring; count 1; } { group dC_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "(1s,8ar)-4,7-dimethyl-1-propan-2-yl-1,2,3,5,6,8a-hexahydronaphthalene" "delta-cadinene" "cadina-1(10),4-diene" "delta-amorphene" "(1s,8ar)-delta-cadinene" "(1s,8ar)-1-isopropyl-4,7-dimethyl-1,2,3,5,6,8a-hexahydronaphthalene" "(1s,8ar)-4,7-dimethyl-1-(propan-2-yl)-1,2,3,5,6,8a-hexahydronaphthalene" );

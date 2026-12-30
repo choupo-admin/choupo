@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 8-propyl-9-methyladenine  (C9H13N5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        8Propyl9Methyladenine;
+formula     C9H13N5;
+reviewStatus interim;
+InChIKey    GUSINBDMEQJYEW-UHFFFAOYSA-N;
+MW          191.238;      // g/mol [origin=calculated method=formula-sum]
+Tc          1064.64;      // K   [origin=predictive method=Tb/0.65]
+Pc          31.286;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1697;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          692.02;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60148.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8189415  2216.3763  -110.782);
+    Trange        (200.0  712.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5391426  0.00131194  0);
+    Trange        (200.0  692.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.08993;
+        B     4282.9346;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  692.0;
+    }
+}

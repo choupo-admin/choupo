@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-methylamino-9,10-anthraquinone  (C15H11NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Methylamino910Anthraquinone;
+formula     C15H11NO2;
+reviewStatus interim;
+InChIKey    SVTDYSXXLJYUTM-UHFFFAOYSA-N;
+MW          237.258;      // g/mol [origin=calculated method=formula-sum]
+Tc          1036.47;      // K   [origin=predictive method=Tb/0.65]
+Pc          13.049;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.1000;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          673.71;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      42678.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          444.15;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (2.9490353  1763.8382  -74.4381);
+    Trange        (444.1  693.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6838433  0.00098318  0);
+    Trange        (444.1  673.7);
+}

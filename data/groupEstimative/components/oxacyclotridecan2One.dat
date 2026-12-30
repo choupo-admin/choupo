@@ -1,25 +1,60 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: oxacyclotridecan-2-one  (C12H22O2, CAS 947-05-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Dodecanolactone  (C12H22O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        oxacyclotridecan2One;
 formula     C12H22O2;
+reviewStatus interim;
 CAS         947-05-7;
 InChIKey    DQGSJTVMODPFBK-UHFFFAOYSA-N;
 MW          198.306;      // g/mol [origin=calculated method=formula-sum]
-Tc          812.22;      // K   [origin=predictive method=joback]
-Pc          24.950;      // bar [origin=predictive method=joback]
-omega       0.4753;      // -   [origin=predictive method=lee-kesler]
-Tb          577.95;      // K   [origin=predictive method=joback]
-HvapTb      51311.0;      // J/mol [origin=predictive method=joback]
+Tc          864.30;      // K   [origin=predictive method=Tb/0.65]
+Pc          45.951;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3007;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          561.79;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54324.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2436047  1997.6005  -90.4252);
+    Trange        (200.0  581.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1174.7074 -0.68132897 0.00016439512);
+    Trange        (200.0  561.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.393889  0.0017109  0);
+    Trange        (200.0  561.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.49465;
+        B     2573.8779;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  561.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.056481473;
+    B     0;
+    Tc    864.30;
+    n     0.955712;
+    Tmin  200.0;
+    Tmax  561.8;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +62,15 @@ idealGasHeatCapacity
     coefficients  (-79.76 1.1896 -0.0004388 -3.72e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2; count 10; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH2_ring; count 11; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "1-oxacyclotridecan-2-one" "dodecanolactone" "2-oxacyclotridecan-1-one" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -564430.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     786.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-288550.0
 }
+groups
+{
+    unifac ( { group CH2; count 10; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH2_ring; count 11; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-oxacyclotridecan-2-one" "dodecanolactone" "2-oxacyclotridecan-1-one" );

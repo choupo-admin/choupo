@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-nitroso-N-phenylbenzenamine  (C12H10N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nNitrosoNPhenylbenzenamine;
+formula     C12H10N2O;
+reviewStatus interim;
+InChIKey    UBUCNCOMADRQHX-UHFFFAOYSA-N;
+MW          198.225;      // g/mol [origin=calculated method=formula-sum]
+Tc          935.49;      // K   [origin=predictive method=Tb/0.65]
+Pc          50.067;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3297;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          608.07;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60164.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          339.92;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3341477  2204.3554  -98.7976);
+    Trange        (339.9  628.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1476.1497 -1.088266 0.00030771372);
+    Trange        (339.9  608.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2359849  0.00137798  0);
+    Trange        (339.9  608.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.666617;
+        B     1956.094;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  339.9;
+        Tmax  608.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.0192626;
+        D     -2.27e-06;
+        E     0;
+        Tmin  339.9;
+        Tmax  608.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.061668291;
+    B     0;
+    Tc    935.49;
+    n     1.05355;
+    Tmin  339.9;
+    Tmax  608.1;
+}

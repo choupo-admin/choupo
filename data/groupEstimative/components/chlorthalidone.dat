@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Chlorthalidone  (C14H11ClN2O4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        chlorthalidone;
+formula     C14H11ClN2O4S;
+reviewStatus interim;
+InChIKey    JIVPVXMEBJLZRO-UHFFFAOYSA-N;
+MW          338.762;      // g/mol [origin=calculated method=formula-sum]

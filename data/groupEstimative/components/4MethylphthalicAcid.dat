@@ -1,31 +1,74 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-methylphthalic acid  (C9H8O4, CAS 4316-23-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,2-Benzenedicarboxylic acid, 4-methyl-  (C9H8O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4MethylphthalicAcid;
 formula     C9H8O4;
+reviewStatus interim;
 CAS         4316-23-8;
 InChIKey    CWJJAFQCTXFSTA-UHFFFAOYSA-N;
 MW          180.159;      // g/mol [origin=calculated method=formula-sum]
-Tc          967.38;      // K   [origin=predictive method=joback]
-Pc          38.916;      // bar [origin=predictive method=joback]
-omega       1.1786;      // -   [origin=predictive method=lee-kesler]
-Tb          733.18;      // K   [origin=predictive method=joback]
-HvapTb      73556.0;      // J/mol [origin=predictive method=joback]
+Tc          966.30;      // K   [origin=predictive method=Tb/0.65]
+Pc          109.545;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5842;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          628.09;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      77356.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          425.90;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9321395  2369.5518  -147.104);
+    Trange        (425.9  648.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1722.6065 -1.5851883 0.00052025564);
+    Trange        (425.9  628.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2137845  0.00149685  0);
+    Trange        (425.9  628.1);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4634242;
+        D     -0.00096264;
+        E     0;
+        Tmin  425.9;
+        Tmax  628.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.05647295;
+    B     0;
+    Tc    966.30;
+    n     0.977114;
+    Tmin  425.9;
+    Tmax  628.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-1.4 0.76252 -0.00050812 1.276e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-5.360982 0.8433448 -0.00059214652 1.6162581e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -685265.0;      // J/mol ideal gas [network, indicative only]
+    s_298     450.068;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 111980.0; }
 }
 groups
 {
@@ -33,9 +76,3 @@ groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "phthalic acid, 4-methyl-" "4-methyl phthalic acid" "1,2-benzenedicarboxylic acid, 4-methyl-" "4-methylbenzene-1,2-dicarboxylic acid" "4-methyl-o-phthalate" "4-methyl-phthalic acid" "phthalic acid, 4-methyl- (8ci)" "4-methyl-1,2-benzenedicarboxylic acid" "1,2-benzenedicarboxylicacid, 4-methyl-" "s715" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -716040.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     494.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-569770.0
-}

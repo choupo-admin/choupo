@@ -1,36 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,2,2-trifluoroethyl formate  (C3H3F3O2, CAS 32042-38-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
-  WARNING: Joback fragmentation INCOMPLETE -- group atoms do not close the
-  formula C3H3F3O2 (delta C+1H+1O+2; Joback lacks these groups).  The `joback`
-  block AND every property estimate below are therefore UNRELIABLE for this
-  compound.  Identity and UNIFAC groups are still valid.
+  Component: 2,2,2-trifluoroethyl methanoate  (C3H3F3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        222TrifluoroethylFormate;
 formula     C3H3F3O2;
+reviewStatus interim;
 CAS         32042-38-9;
 InChIKey    CAFROQYMUICGNO-UHFFFAOYSA-N;
-jobackIncomplete   true;   // group atoms do not close the formula
 MW          128.049;      // g/mol [origin=calculated method=formula-sum]
-Tc          375.36;      // K   [origin=predictive method=joback]
-Pc          38.579;      // bar [origin=predictive method=joback]
-omega       0.1818;      // -   [origin=predictive method=lee-kesler]
-Tb          239.24;      // K   [origin=predictive method=joback]
-HvapTb      16152.0;      // J/mol [origin=predictive method=joback]
+Tc          510.99;      // K   [origin=predictive method=Tb/0.65]
+Pc          44.020;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2888;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          332.14;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      31433.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2639218  1218.3067  -46.0349);
+    Trange        (200.0  352.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (2283.3741 -4.1799862 0.0027249779);
+    Trange        (200.0  332.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7849129  0.00140969  0);
+    Trange        (200.0  332.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.147056;
+        B     1081.3674;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  332.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.15615484;
+    B     0;
+    Tc    510.99;
+    n     2.44019;
+    Tmin  200.0;
+    Tmax  332.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-25.539 0.4581 -0.0005134 2.099e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (11.314372 0.44279297 -0.00036896698 1.1963075e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1032756.5;      // J/mol ideal gas [network, indicative only]
+    s_298     384.032;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 39615.0; }
 }
 groups
 {
@@ -38,9 +75,3 @@ groups
     joback ( { group CH2; count 1; } { group C; count 1; } { group F; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2,2-tris(fluoranyl)ethyl methanoate" "tfef" "formic acid 2,2,2-trifluoroethyl ester" "ethanol,2,2,2-trifluoro-, formate (8ci,9ci);2,2,2-trifluoroethyl formate;" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -625880.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     512.52;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-563250.0
-}

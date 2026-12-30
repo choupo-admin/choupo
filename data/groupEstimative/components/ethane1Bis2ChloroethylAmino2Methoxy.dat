@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: ethane, 1-bis(2-chloroethyl)amino-2-methoxy-  (C7H15Cl2NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethane1Bis2ChloroethylAmino2Methoxy;
+formula     C7H15Cl2NO;
+reviewStatus interim;
+InChIKey    ILEQWUZHPNITDE-UHFFFAOYSA-N;
+MW          200.103;      // g/mol [origin=calculated method=formula-sum]
+Tc          800.29;      // K   [origin=predictive method=Tb/0.65]
+Pc          64.820;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4216;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          520.19;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54187.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.713916  2119.2621  -70.0683);
+    Trange        (200.0  540.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1421.0617 -1.0498387 0.00031297996);
+    Trange        (200.0  520.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.488109  0.00102445  0);
+    Trange        (200.0  520.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.823744;
+        B     2160.8877;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  520.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.675203;
+        D     -0.0010436;
+        E     0;
+        Tmin  200.0;
+        Tmax  520.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.059829537;
+    B     0;
+    Tc    800.29;
+    n     1.21435;
+    Tmin  200.0;
+    Tmax  520.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (8.6465457 0.86308841 -0.00049700401 1.0523229e-07);
+    Trange        (298.15  1000);
+}

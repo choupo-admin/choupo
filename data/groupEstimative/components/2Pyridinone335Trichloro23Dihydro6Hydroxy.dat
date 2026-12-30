@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Pyridinone, 3,3,5-trichloro-2,3-dihydro-6-hydroxy-  (C5H2Cl3NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Pyridinone335Trichloro23Dihydro6Hydroxy;
+formula     C5H2Cl3NO2;
+reviewStatus interim;
+InChIKey    OVORRFHMMPKUCD-UHFFFAOYSA-N;
+MW          214.426;      // g/mol [origin=calculated method=formula-sum]
+Tc          843.83;      // K   [origin=predictive method=Tb/0.65]
+Pc          59.804;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3918;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          548.49;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56467.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5658255  2120.9916  -83.3703);
+    Trange        (200.0  568.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1961.105 -1.2258745 0.00031593281);
+    Trange        (200.0  548.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1297842  0.00125606  0);
+    Trange        (200.0  548.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.075482;
+        B     1940.9851;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  548.5;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (43.480505 0.38057457 -0.00030044026 8.6869429e-08);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,4-dihydroxy-5,6-dimethylpyrimidine  (C6H8N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        24Dihydroxy56Dimethylpyrimidine;
+formula     C6H8N2O2;
+reviewStatus interim;
+InChIKey    PZVLJGKJIMBYNP-UHFFFAOYSA-N;
+MW          140.142;      // g/mol [origin=calculated method=formula-sum]

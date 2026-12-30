@@ -1,0 +1,65 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diphenyl sulfone  (C12H10O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diphenylSulfone;
+formula     C12H10O2S;
+reviewStatus interim;
+InChIKey    KZTYYGOKRVBIMI-UHFFFAOYSA-N;
+MW          218.270;      // g/mol [origin=calculated method=formula-sum]
+Tc          980.05;      // K   [origin=predictive method=Tb/0.65]
+Pc          40.605;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2581;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          637.03;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59699.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          400.52;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0957682  2176.9974  -104.766);
+    Trange        (400.5  657.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1655.357 -1.4747358 0.00047387863);
+    Trange        (400.5  637.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2933419  0.00156718  0);
+    Trange        (400.5  637.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.003796;
+        B     2675.3335;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  400.5;
+        Tmax  637.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.063457434;
+    B     0;
+    Tc    980.05;
+    n     1.19804;
+    Tmin  400.5;
+    Tmax  637.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -118700.0;      // J/mol ideal gas [measured]
+    s_298     462.020;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 107584.0; }
+}

@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Thiahexanedioic acid  (C5H8O4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3ThiahexanedioicAcid;
+formula     C5H8O4S;
+reviewStatus interim;
+InChIKey    MLLYDWHLZFTQBY-UHFFFAOYSA-N;
+MW          164.175;      // g/mol [origin=calculated method=formula-sum]
+Tc          977.40;      // K   [origin=predictive method=Tb/0.65]
+Pc          116.493;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.6033;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          635.31;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      79649.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9634317  2384.5066  -154.339);
+    Trange        (200.0  655.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1897.5501 -2.0919533 0.00082962643);
+    Trange        (200.0  635.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1491203  0.00168197  0);
+    Trange        (200.0  635.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.331279;
+        B     3695.5029;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  635.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.079191981;
+    B     0;
+    Tc    977.40;
+    n     1.39416;
+    Tmin  200.0;
+    Tmax  635.3;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (41.002003 0.47428224 -0.00022873954 2.1890916e-08);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: azodicarbonamide  (C2H4N4O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        azodicarbonamide;
+formula     C2H4N4O2;
+reviewStatus interim;
+InChIKey    XOZUGNYVDXMRKW-AATRIKPKSA-N;
+MW          116.080;      // g/mol [origin=calculated method=formula-sum]
+Tc          856.94;      // K   [origin=predictive method=Tb/0.65]
+Pc          104.295;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5755;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          557.01;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66342.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          497.65;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.0469061  2275.3829  -105.655);
+    Trange        (497.6  577.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7597479  0.00206252  0);
+    Trange        (497.6  557.0);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -275151.0;      // J/mol ideal gas [network, indicative only]
+    s_298     328.372;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 88331.0; }
+}

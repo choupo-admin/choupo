@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2,2-trifluoro-N -[1,2,2,2-tetrafluoro-1-(trifluoromethyl)ethyl]acetamide  (C5HF10NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        222TrifluoroN1222Tetrafluoro1TrifluoromethylEthylAcetamide;
+formula     C5HF10NO;
+reviewStatus interim;
+InChIKey    VDGGVCNEVGABHA-UHFFFAOYSA-N;
+MW          281.049;      // g/mol [origin=calculated method=formula-sum]
+Tc          528.79;      // K   [origin=predictive method=Tb/0.65]
+Pc          35.459;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2092;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          343.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      31340.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8856157  1086.3743  -63.7154);
+    Trange        (200.0  363.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2927.6506 -5.0007472 0.0030765637);
+    Trange        (200.0  343.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.126153  0.00204194  0);
+    Trange        (200.0  343.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.569162;
+        B     1386.1663;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  343.7;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-0.99002903 0.958434 -0.00096582429 3.5434308e-07);
+    Trange        (298.15  1000);
+}

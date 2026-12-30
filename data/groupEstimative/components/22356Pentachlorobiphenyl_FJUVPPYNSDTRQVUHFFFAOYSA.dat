@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2’,3,5,6’-pentachlorobiphenyl  (C12H5Cl5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        22356Pentachlorobiphenyl_FJUVPPYNSDTRQVUHFFFAOYSA;
+formula     C12H5Cl5;
+reviewStatus interim;
+InChIKey    FJUVPPYNSDTRQV-UHFFFAOYSA-N;
+MW          326.422;      // g/mol [origin=calculated method=formula-sum]
+Tc          1046.01;      // K   [origin=predictive method=Tb/0.65]
+Pc          30.292;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1590;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          679.91;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58469.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7901752  2167.8619  -107.077);
+    Trange        (200.0  699.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.565293;
+        B     2513.2224;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  679.9;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-17.263794 1.2015024 -0.001079729 3.8465196e-07);
+    Trange        (298.15  1000);
+}

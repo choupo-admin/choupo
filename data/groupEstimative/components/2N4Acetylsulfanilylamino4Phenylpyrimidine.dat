@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-(N4-Acetylsulfanilylamino)-4-phenylpyrimidine  (C18H16N4O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2N4Acetylsulfanilylamino4Phenylpyrimidine;
+formula     C18H16N4O3S;
+reviewStatus interim;
+InChIKey    ZMEUOJNGKPBGLR-UHFFFAOYSA-N;
+MW          368.411;      // g/mol [origin=calculated method=formula-sum]

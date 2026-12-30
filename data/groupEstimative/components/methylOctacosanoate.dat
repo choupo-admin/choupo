@@ -1,31 +1,75 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: methyl octacosanoate  (C29H58O2, CAS 55682-92-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: methyl octacosanoate  (C29H58O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        methylOctacosanoate;
 formula     C29H58O2;
+reviewStatus interim;
 CAS         55682-92-3;
 InChIKey    ZKHOYAKAFALNQD-UHFFFAOYSA-N;
 MW          438.781;      // g/mol [origin=calculated method=formula-sum]
-Tc          1138.09;      // K   [origin=predictive method=joback]
-Pc          6.259;      // bar [origin=predictive method=joback]
-omega       0.4642;      // -   [origin=predictive method=lee-kesler]
-Tb          921.34;      // K   [origin=predictive method=joback]
-HvapTb      87555.0;      // J/mol [origin=predictive method=joback]
-
-vaporPressure
+Tm          340.20;      // K   [origin=measured]
+liquidDensity
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         polynomial;   // network, screening only
+    coefficients  (1112.1535 -0.92125493 0.00028951731);
+    Trange        (340.2  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.4839261  0.0011659  0);
+    Trange        (340.2  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.024445;
+        B     2383.3767;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.2;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.5459374;
+        D     -0.00098843;
+        E     0;
+        Tmin  340.2;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.070501083;
+    B     0;
+    Tc    1153.85;
+    n     2.70549;
+    Tmin  340.2;
+    Tmax  550.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (1.936 2.70404 -0.0014592 2.768e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-103.54665 3.1600787 -0.0019113599 4.5452393e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -944201.5;      // J/mol ideal gas [network, indicative only]
+    s_298     1344.477;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 157500.0; }
 }
 groups
 {
@@ -33,9 +77,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 26; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "octacosanoic acid methyl ester" "octacosanoic acid, methyl ester" "octacosanoic acid,methyl ester" "octacosanoic acid methyl ester (fame mix)" "29684d9a-0749-4587-9b65-aa00ae9c4fc6" "methylmontanate; methyl octacosanoate; montanic acid methyl ester" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -959170.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1336.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-117070.0
-}

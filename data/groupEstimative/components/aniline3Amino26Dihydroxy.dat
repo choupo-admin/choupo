@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aniline, 3-amino-2,6-dihydroxy-  (C6H8N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        aniline3Amino26Dihydroxy;
+formula     C6H8N2O2;
+reviewStatus interim;
+InChIKey    RWAOPZVGICHCOI-UHFFFAOYSA-N;
+MW          140.142;      // g/mol [origin=calculated method=formula-sum]
+Tc          1001.09;      // K   [origin=predictive method=Tb/0.65]
+Pc          63.853;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4068;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          650.71;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69728.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.4715385  2318.5697  -131.53);
+    Trange        (200.0  670.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2148.5884 -2.9041798 0.0013339339);
+    Trange        (200.0  650.7);
+}

@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-hydroxy-4-(2-ethylhexyloxy)benzophenone  (C21H26O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Hydroxy42EthylhexyloxyBenzophenone;
+formula     C21H26O3;
+reviewStatus interim;
+InChIKey    SLXIKWJMGICOAO-UHFFFAOYSA-N;
+MW          326.436;      // g/mol [origin=calculated method=formula-sum]
+Tc          1093.87;      // K   [origin=predictive method=Tb/0.65]
+Pc          45.554;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2936;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          711.01;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69617.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1395308  2375.6701  -136.321);
+    Trange        (200.0  731.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1348.9264 -1.061126 0.00031769246);
+    Trange        (200.0  711.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.1221688  0.00083509  0);
+    Trange        (200.0  711.0);
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.060145259;
+    B     0;
+    Tc    1093.87;
+    n     1.70716;
+    Tmin  200.0;
+    Tmax  711.0;
+}

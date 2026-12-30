@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-methylcyclohexanol  (C7H14O, CAS 583-59-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-methylcyclohexanol  (C7H14O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Methylcyclohexanol;
 formula     C7H14O;
+reviewStatus interim;
 CAS         583-59-5;
 InChIKey    NDVWOBYBJYUSMF-UHFFFAOYSA-N;
 MW          114.188;      // g/mol [origin=calculated method=formula-sum]
-Tc          659.38;      // K   [origin=predictive method=joback]
-Pc          37.823;      // bar [origin=predictive method=joback]
-omega       0.6376;      // -   [origin=predictive method=lee-kesler]
-Tb          466.82;      // K   [origin=predictive method=joback]
-HvapTb      47975.0;      // J/mol [origin=predictive method=joback]
+Tc          675.88;      // K   [origin=predictive method=Tb/0.65]
+Pc          67.505;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4298;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          439.32;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47077.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.623135  1673.3834  -76.9129);
+    Trange        (270.0  459.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1196.9451 -1.0825046 0.00038205439);
+    Trange        (270.0  439.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7473971  0.00264334  0);
+    Trange        (270.0  439.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.229176;
+        B     3887.2417;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  439.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5891066;
+        D     -0.00135887;
+        E     0;
+        Tmin  270.0;
+        Tmax  439.3;
+    }
+}
+surfaceTension   // measured-fit
+{
+    A     0.05010119;
+    B     0;
+    Tc    675.88;
+    n     0.8546;
+    Tmin  270.0;
+    Tmax  439.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-57.85 0.79842 -0.000413 6.33e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-21.709702 0.71432209 -0.00044995059 1.1478528e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -306060.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     406.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-112020.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 2; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-methylcyclohexan-1-ol" "cyclohexanol, 2-methyl-" "1-methyl-2-cyclohexanol" "2-methyl-1-cyclohexanol" "cis-2-methylcyclohexanol" "o-methylcyclohexanol" "cyclohexanol, o-methyl-" "2-methylcyclohexyl alcohol" "'methylhexaline'" "cyclohexanol, 2-methyl-, cis-" "2-methylcyclohexanol, mixed isomers" "cis-2-methylcyclohexan-1-ol" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -306060.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     406.7;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-112020.0
-}

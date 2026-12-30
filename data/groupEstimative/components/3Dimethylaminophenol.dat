@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-dimethylaminophenol  (C8H11NO, CAS 99-07-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: phenol, 3-dimethylamino-  (C8H11NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3Dimethylaminophenol;
 formula     C8H11NO;
+reviewStatus interim;
 CAS         99-07-0;
 InChIKey    MESJRHHDBDCQTH-UHFFFAOYSA-N;
 MW          137.182;      // g/mol [origin=calculated method=formula-sum]
-Tc          725.04;      // K   [origin=predictive method=joback]
-Pc          43.974;      // bar [origin=predictive method=joback]
-omega       0.5800;      // -   [origin=predictive method=lee-kesler]
-Tb          502.38;      // K   [origin=predictive method=joback]
-HvapTb      50735.0;      // J/mol [origin=predictive method=joback]
+Tc          829.79;      // K   [origin=predictive method=Tb/0.65]
+Pc          83.382;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5017;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          539.36;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60708.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.855083  2157.4113  -94.4788);
+    Trange        (360.0  559.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1367.3413 -1.0518044 0.00031108674);
+    Trange        (360.0  539.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0758042  0.0016997  0);
+    Trange        (360.0  539.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.871957;
+        B     3365.6396;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  539.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6499168;
+        D     -0.00054441;
+        E     0;
+        Tmin  360.0;
+        Tmax  539.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.050913338;
+    B     0;
+    Tc    829.79;
+    n     0.646456;
+    Tmin  360.0;
+    Tmax  539.4;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -112693.5;      // J/mol ideal gas [network, indicative only]
+    s_298     431.927;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 81104.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group OH_phenol; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-(dimethylamino)phenol" "phenol, 3-(dimethylamino)-" "phenol, m-(dimethylamino)-" "m-(dimethylamino)phenol" "m-dimethylaminophenol" "n,n-dimethyl-3-aminophenol" "n,n-dimethyl-m-aminophenol" "(3-hydroxyphenyl)dimethylamine" "3-hydroxy-n,n-dimethylaniline" "3-n,n-dimethylaminophenol" "n,n-dimethyl-3-hydroxyaniline" "n,n-dimethyl-3-aminophenol; 3-dmap" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -81700.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     403.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=85050.0
-}

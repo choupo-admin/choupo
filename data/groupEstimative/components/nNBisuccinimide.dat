@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N-bisuccinimide  (C8H8N2O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nNBisuccinimide;
+formula     C8H8N2O4;
+reviewStatus interim;
+InChIKey    VEUBNMYWDIAMNQ-UHFFFAOYSA-N;
+MW          196.162;      // g/mol [origin=calculated method=formula-sum]
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (7.4981008 0.43927099 -0.00027218994 5.6488611e-08);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: diphenylantipyrylcarbinol, 4-chloro-4'-dimethylamino-  (C26H26ClN3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diphenylantipyrylcarbinol4Chloro4Dimethylamino;
+formula     C26H26ClN3O2;
+reviewStatus interim;
+InChIKey    YZWGNXPIIZMEKX-UHFFFAOYSA-N;
+MW          447.963;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.7002532  0.00010586  0);
+    Trange        (200.0  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.15516072;
+    B     0;
+    Tc    1153.85;
+    n     4.28266;
+    Tmin  200.0;
+    Tmax  550.0;
+}

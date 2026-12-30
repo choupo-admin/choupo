@@ -1,31 +1,77 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: (4-octyldodecyl)cyclopentane  (C25H50, CAS 5638-09-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 9-(3-cyclopentylpropyl)heptadecane  (C25H50)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4OctyldodecylCyclopentane;
 formula     C25H50;
+reviewStatus interim;
 CAS         5638-09-5;
 InChIKey    LEMCTUNZNGDMNT-UHFFFAOYSA-N;
 MW          350.675;      // g/mol [origin=calculated method=formula-sum]
-Tc          967.74;      // K   [origin=predictive method=joback]
-Pc          8.500;      // bar [origin=predictive method=joback]
-omega       0.7671;      // -   [origin=predictive method=lee-kesler]
-Tb          786.44;      // K   [origin=predictive method=joback]
-HvapTb      71113.0;      // J/mol [origin=predictive method=joback]
+Tc          1065.72;      // K   [origin=predictive method=Tb/0.65]
+Pc          39.156;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2365;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          692.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66488.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8569666  2049.3737  -160.587);
+    Trange        (200.0  712.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1080.5263 -0.92678427 0.00029827663);
+    Trange        (200.0  692.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.2407232  0.00119067  0);
+    Trange        (200.0  692.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -13.640774;
+        B     2838.7168;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  692.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5924588;
+        D     -0.00102826;
+        E     0;
+        Tmin  200.0;
+        Tmax  692.7;
+    }
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-82.003 2.51644 -0.0014668 3.253e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-105.97366 2.6304669 -0.001634626 4.0913123e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -503544.5;      // J/mol ideal gas [network, indicative only]
+    s_298     1069.789;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 115875.0; }
 }
 groups
 {
@@ -33,9 +79,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 17; } { group CH; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-octyldodecylcyclopentane" "cyclopentane, (4-octyldodecyl)-" "heptadecane, 9-(3-cyclopentylpropyl)-" "1-cyclopentyl-4-n-octyldodecane" "heptadecane, 9- (3-cyclopentylpropyl)-;9-(3-cyclopentylpropyl)heptadecane;cyclopentane, (4-octyldodecyl)-;" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -504130.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1069.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=193730.0
-}

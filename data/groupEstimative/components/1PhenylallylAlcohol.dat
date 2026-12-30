@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-phenylallyl alcohol  (C9H10O, CAS 4393-06-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: α-Vinylbenzenemethanol  (C9H10O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1PhenylallylAlcohol;
 formula     C9H10O;
+reviewStatus interim;
 CAS         4393-06-0;
 InChIKey    MHHJQVRGRPHIMR-UHFFFAOYSA-N;
 MW          134.178;      // g/mol [origin=calculated method=formula-sum]
-Tc          723.94;      // K   [origin=predictive method=joback]
-Pc          38.627;      // bar [origin=predictive method=joback]
-omega       0.7469;      // -   [origin=predictive method=lee-kesler]
-Tb          520.62;      // K   [origin=predictive method=joback]
-HvapTb      53525.0;      // J/mol [origin=predictive method=joback]
+Tc          766.75;      // K   [origin=predictive method=Tb/0.65]
+Pc          65.089;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4173;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          498.39;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52964.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.580387  1878.9848  -87.6513);
+    Trange        (200.0  518.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1352.0207 -1.2314186 0.0004379242);
+    Trange        (200.0  498.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.019616  0.0018376  0);
+    Trange        (200.0  498.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.33265;
+        B     2744.5278;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  498.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.7543004;
+        D     -0.00053713;
+        E     0;
+        Tmin  200.0;
+        Tmax  498.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.057661689;
+    B     0;
+    Tc    766.75;
+    n     0.950486;
+    Tmin  200.0;
+    Tmax  498.4;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -52772.5;      // J/mol ideal gas [network, indicative only]
+    s_298     414.714;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 65593.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-phenylprop-2-en-1-ol" "phenylvinylcarbinol" "1'-hydroxyallylbenzene" "alpha-vinylbenzyl alcohol" "2-propen-1-ol, 1-phenyl-" "benzyl alcohol, .alpha.-vinyl-" "benzenemethanol, .alpha.-ethenyl-" "(r)-1-phenyl-2-propen-1-ol" "vinylphenylcarbinol" "a-vinylbenzyl alcohol" "alpha-phenylallyl alcohol" ".alpha.-phenylallyl alcohol" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -24640.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     436.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=85890.0
-}

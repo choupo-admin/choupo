@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tris(perfluoropentyl)amine  (C15F33N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        trisPerfluoropentylAmine;
+formula     C15F33N;
+reviewStatus interim;
+InChIKey    AQZYBQIAUSKCCS-UHFFFAOYSA-N;
+MW          821.106;      // g/mol [origin=calculated method=formula-sum]
+Tc          751.57;      // K   [origin=predictive method=Tb/0.65]
+Pc          37.871;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2256;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          488.52;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      46399.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8290006  1439.3715  -112.044);
+    Trange        (200.0  508.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.887796;
+        B     1950.5708;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  488.5;
+    }
+}

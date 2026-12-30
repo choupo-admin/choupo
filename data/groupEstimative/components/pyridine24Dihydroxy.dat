@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 2,4-dihydroxy-  (C5H5NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine24Dihydroxy;
+formula     C5H5NO2;
+reviewStatus interim;
+InChIKey    ZEZJPIDPVXJEME-UHFFFAOYSA-N;
+MW          111.100;      // g/mol [origin=calculated method=formula-sum]
+Tc          891.60;      // K   [origin=predictive method=Tb/0.65]
+Pc          97.292;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5484;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          579.54;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68678.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8975067  2240.4247  -121.543);
+    Trange        (540.0  599.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1754.306 -1.6519455 0.0005439037);
+    Trange        (540.0  579.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8148358  0.00182393  0);
+    Trange        (540.0  579.5);
+}

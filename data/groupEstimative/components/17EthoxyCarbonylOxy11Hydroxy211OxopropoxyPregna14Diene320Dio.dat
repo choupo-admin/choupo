@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 17-[(ethoxy carbonyl)oxy]-11-hydroxy-21-(1-oxopropoxy)pregna-1,4-diene-3,20-dione  (C27H36O8)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        17EthoxyCarbonylOxy11Hydroxy211OxopropoxyPregna14Diene320Dio;
+formula     C27H36O8;
+reviewStatus interim;
+InChIKey    FNPXMHRZILFCKX-HYRDMNRZSA-N;
+MW          488.577;      // g/mol [origin=calculated method=formula-sum]
+Tc          627.69;      // K   [origin=predictive method=Tb/0.65]
+Pc          5.000;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.1000;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          408.00;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      13386.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          408.20;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (1.6937184  678.3208  -6.15067);
+    Trange        (258.0  428.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  7.044341  -0.00046231  0);
+    Trange        (258.0  408.0);
+}

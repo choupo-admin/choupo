@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzohydrazide, 4-chloro-  (C7H7ClN2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzohydrazide4Chloro;
+formula     C7H7ClN2O;
+reviewStatus interim;
+InChIKey    PKBGHORNUFQAAW-UHFFFAOYSA-N;
+MW          170.596;      // g/mol [origin=calculated method=formula-sum]
+Tc          950.79;      // K   [origin=predictive method=Tb/0.65]
+Pc          14.689;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.0847;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          618.01;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      41135.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          437.20;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.0642749  1662.8923  -74.3284);
+    Trange        (437.2  638.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1845.649 -2.0892848 0.00080035076);
+    Trange        (437.2  618.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4200595  0.00117072  0);
+    Trange        (437.2  618.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.076710612;
+    B     0;
+    Tc    950.79;
+    n     1.57267;
+    Tmin  437.2;
+    Tmax  618.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-10.167534 0.72088934 -0.00050838752 1.3747901e-07);
+    Trange        (298.15  1000);
+}

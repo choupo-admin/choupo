@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-methylmorpholine  (C5H11NO, CAS 109-02-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: N-methylmorpholine  (C5H11NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4Methylmorpholine;
 formula     C5H11NO;
+reviewStatus interim;
 CAS         109-02-4;
 InChIKey    SJRJJKPEHAURKC-UHFFFAOYSA-N;
 MW          101.149;      // g/mol [origin=calculated method=formula-sum]
-Tc          569.60;      // K   [origin=predictive method=joback]
-Pc          44.682;      // bar [origin=predictive method=joback]
-omega       0.3281;      // -   [origin=predictive method=lee-kesler]
-Tb          373.34;      // K   [origin=predictive method=joback]
-HvapTb      33843.0;      // J/mol [origin=predictive method=joback]
+Tc          597.86;      // K   [origin=predictive method=Tb/0.65]
+Pc          36.769;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2255;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          388.61;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35269.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.0157629  1318.1784  -59.8898);
+    Trange        (210.0  408.6);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1211.037 -1.1200552 0.0004154098);
+    Trange        (210.0  388.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.759692  0.00152722  0);
+    Trange        (210.0  388.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -10.807523;
+        B     1153.0411;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  388.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.357979;
+        D     -0.00201415;
+        E     0;
+        Tmin  210.0;
+        Tmax  388.6;
+    }
+}
+surfaceTension   // measured-fit
+{
+    A     0.062148455;
+    B     0;
+    Tc    597.86;
+    n     1.11542;
+    Tmin  210.0;
+    Tmax  388.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-61.45 0.75792 -0.0005297 1.447e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-8.9673889 0.54416103 -0.00032053183 7.0592323e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -130180.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     307.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=60140.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2_ring; count 4; } { group O_ring; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-methylmorpholine" "morpholine, 4-methyl-" "methylmorpholine" "1-methylmorpholine" "morpholine, n-methyl-" "4-methylmorpholin" "4-methylmorfolin" "n-methylmorpholin" "n-methyl morpholine" "n-methyl-morpholine" "4-methyl-morpholine" "morpholine, 4-methyl" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -130180.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     307.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=60140.0
-}

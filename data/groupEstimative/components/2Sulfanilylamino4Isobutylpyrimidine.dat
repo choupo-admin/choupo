@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Sulfanilylamino-4-isobutylpyrimidine  (C14H18N4O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Sulfanilylamino4Isobutylpyrimidine;
+formula     C14H18N4O2S;
+reviewStatus interim;
+InChIKey    POAYIOTTXXKDFO-UHFFFAOYSA-N;
+MW          306.384;      // g/mol [origin=calculated method=formula-sum]

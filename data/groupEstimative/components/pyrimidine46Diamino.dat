@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 4,6-diamino-  (C4H6N4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine46Diamino;
+formula     C4H6N4;
+reviewStatus interim;
+InChIKey    MISVBCMQSJUHMH-UHFFFAOYSA-N;
+MW          110.120;      // g/mol [origin=calculated method=formula-sum]
+Tc          1087.42;      // K   [origin=predictive method=Tb/0.65]
+Pc          67.636;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4226;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          706.82;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      77722.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.4547261  2435.8445  -159.321);
+    Trange        (200.0  726.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.095838  0.00138927  0);
+    Trange        (200.0  706.8);
+}

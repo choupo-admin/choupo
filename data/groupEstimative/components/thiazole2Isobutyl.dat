@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: thiazole, 2-isobutyl-  (C7H11NS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        thiazole2Isobutyl;
+formula     C7H11NS;
+reviewStatus interim;
+InChIKey    CMPVUVUNJQERIT-UHFFFAOYSA-N;
+MW          141.232;      // g/mol [origin=calculated method=formula-sum]
+Tc          727.19;      // K   [origin=predictive method=Tb/0.65]
+Pc          51.641;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3472;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          472.68;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      46006.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.542107  1913.2646  -50.9163);
+    Trange        (200.0  492.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1391.4852 -1.4042963 0.00054632543);
+    Trange        (200.0  472.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0598074  0.00138456  0);
+    Trange        (200.0  472.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.941011;
+        B     1669.8469;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  472.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.06722453;
+    B     0;
+    Tc    727.19;
+    n     1.34773;
+    Tmin  200.0;
+    Tmax  472.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-21.886046 0.7684163 -0.00050739107 1.3207479e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   5928.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     434.392;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 53697.0; }
+}

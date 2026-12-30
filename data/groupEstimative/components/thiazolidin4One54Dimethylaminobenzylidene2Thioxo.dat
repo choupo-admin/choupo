@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: thiazolidin-4-one, 5-(4-dimethylaminobenzylidene)-2-thioxo-  (C12H12N2OS2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        thiazolidin4One54Dimethylaminobenzylidene2Thioxo;
+formula     C12H12N2OS2;
+reviewStatus interim;
+InChIKey    JJRVRELEASDUMY-UHFFFAOYSA-N;
+MW          264.361;      // g/mol [origin=calculated method=formula-sum]

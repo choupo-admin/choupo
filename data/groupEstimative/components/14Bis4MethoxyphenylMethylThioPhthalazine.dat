@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-bis[[(4-methoxyphenyl)methyl]thio]phthalazine  (C24H22N2O2S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        14Bis4MethoxyphenylMethylThioPhthalazine;
+formula     C24H22N2O2S2;
+reviewStatus interim;
+InChIKey    ZYOWYKSXYNCUAZ-UHFFFAOYSA-N;
+MW          434.572;      // g/mol [origin=calculated method=formula-sum]
+Tm          403.40;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1643.1135 -1.6435916 0.00058887852);
+    Trange        (403.4  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.470562  0.00073442  0);
+    Trange        (403.4  550.0);
+}

@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 4-dimethylamino-1,2-dihydro-1-methyl-2-thio-  (C7H11N3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine4Dimethylamino12Dihydro1Methyl2Thio;
+formula     C7H11N3S;
+reviewStatus interim;
+InChIKey    SLSDGGYJWSXAQN-UHFFFAOYSA-N;
+MW          169.246;      // g/mol [origin=calculated method=formula-sum]
+Tc          926.76;      // K   [origin=predictive method=Tb/0.65]
+Pc          59.707;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3896;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          602.39;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62331.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5251942  2276.5399  -98.6743);
+    Trange        (200.0  622.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1512.7083 -1.3804453 0.00047758941);
+    Trange        (200.0  602.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1976124  0.00151108  0);
+    Trange        (200.0  602.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.602184;
+        B     2672.2773;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  602.4;
+    }
+}

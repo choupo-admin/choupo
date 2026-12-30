@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 7-Methyl-1H-indole  (C9H9N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        7Methyl1HIndole;
+formula     C9H9N;
+reviewStatus interim;
+InChIKey    KGWPHCDTOLQQEP-UHFFFAOYSA-N;
+MW          131.178;      // g/mol [origin=calculated method=formula-sum]
+Tc          813.23;      // K   [origin=predictive method=Tb/0.65]
+Pc          64.381;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4159;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          528.60;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55591.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.623664  2052.0452  -84.2336);
+    Trange        (360.0  548.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1419.719 -1.2727475 0.00042584215);
+    Trange        (360.0  528.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.9430677  0.00152581  0);
+    Trange        (360.0  528.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.351484;
+        B     2101.5576;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  360.0;
+        Tmax  528.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.055512378;
+    B     0;
+    Tc    813.23;
+    n     0.77883;
+    Tmin  360.0;
+    Tmax  528.6;
+}

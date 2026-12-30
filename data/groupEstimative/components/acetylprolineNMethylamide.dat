@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: α-acetylproline N -methylamide  (C8H14N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        acetylprolineNMethylamide;
+formula     C8H14N2O2;
+reviewStatus interim;
+InChIKey    SKDHYSDTUAUSPV-MRVPVSSYSA-N;
+MW          170.212;      // g/mol [origin=calculated method=formula-sum]
+Tc          949.85;      // K   [origin=predictive method=Tb/0.65]
+Pc          34.663;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2040;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          617.40;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55406.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          377.00;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9175172  2015.4865  -102.169);
+    Trange        (377.0  637.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1526.9234 -1.3582713 0.00044027062);
+    Trange        (377.0  617.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3405514  0.00144425  0);
+    Trange        (377.0  617.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.194185;
+        B     4400.2148;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  377.0;
+        Tmax  617.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.058006689;
+    B     0;
+    Tc    949.85;
+    n     1.10258;
+    Tmin  377.0;
+    Tmax  617.4;
+}

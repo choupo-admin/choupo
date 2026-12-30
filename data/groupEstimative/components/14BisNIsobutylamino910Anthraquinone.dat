@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-bis(N -isobutylamino)-9,10-anthraquinone  (C22H26N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        14BisNIsobutylamino910Anthraquinone;
+formula     C22H26N2O2;
+reviewStatus interim;
+InChIKey    AWGCJODNVVGFRV-UHFFFAOYSA-N;
+MW          350.462;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.4275954  0.00017043  0);
+    Trange        (200.0  550.0);
+}

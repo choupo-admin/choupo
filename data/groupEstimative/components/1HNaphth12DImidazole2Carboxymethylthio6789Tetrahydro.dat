@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1H-Naphth[1,2-d]imidazole, 2-carboxymethylthio-6,7,8,9-tetrahydro-  (C13H14N2O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1HNaphth12DImidazole2Carboxymethylthio6789Tetrahydro;
+formula     C13H14N2O2S;
+reviewStatus interim;
+InChIKey    SKYNMICIVNEGCX-UHFFFAOYSA-N;
+MW          262.327;      // g/mol [origin=calculated method=formula-sum]

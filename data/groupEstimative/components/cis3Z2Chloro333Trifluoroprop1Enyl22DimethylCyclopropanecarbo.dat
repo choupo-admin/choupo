@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (±)-cis-3-((Z)-2-chloro-3,3,3-trifluoroprop-1-enyl)-2,2-dimethyl cyclopropanecarboxylic acid  (C9H10ClF3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cis3Z2Chloro333Trifluoroprop1Enyl22DimethylCyclopropanecarbo;
+formula     C9H10ClF3O2;
+reviewStatus interim;
+InChIKey    SPVZAYWHHVLPBN-AVCLAYCWSA-N;
+MW          242.621;      // g/mol [origin=calculated method=formula-sum]
+Tc          824.72;      // K   [origin=predictive method=Tb/0.65]
+Pc          85.647;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5084;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          536.07;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61152.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          383.30;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8303348  2094.0955  -102.022);
+    Trange        (383.3  556.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1653.9795 -1.230506 0.00035284284);
+    Trange        (383.3  536.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4033039  0.00156477  0);
+    Trange        (383.3  536.1);
+}
+surfaceTension   // network, screening only
+{
+    A     0.046034929;
+    B     0;
+    Tc    824.72;
+    n     1.03726;
+    Tmin  383.3;
+    Tmax  536.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-11.538061 1.1011616 -0.00083264826 2.5289707e-07);
+    Trange        (298.15  1000);
+}

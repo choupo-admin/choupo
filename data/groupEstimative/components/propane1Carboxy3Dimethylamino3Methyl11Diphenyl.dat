@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propane, 1-carboxy-3-dimethylamino-3-methyl-1,1-diphenyl-  (C19H23NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        propane1Carboxy3Dimethylamino3Methyl11Diphenyl;
+formula     C19H23NO2;
+reviewStatus interim;
+InChIKey    YGJYNWQCJYLWLV-UHFFFAOYSA-N;
+MW          297.398;      // g/mol [origin=calculated method=formula-sum]
+Tc          1010.62;      // K   [origin=predictive method=Tb/0.65]
+Pc          36.448;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2192;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          656.90;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60219.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9296679  2112.325  -118.586);
+    Trange        (200.0  676.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1414.2202 -1.1790021 0.00037445994);
+    Trange        (200.0  656.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.9958366  0.00080657  0);
+    Trange        (200.0  656.9);
+}
+surfaceTension   // network, screening only
+{
+    A     0.058749845;
+    B     0;
+    Tc    1010.62;
+    n     1.44062;
+    Tmin  200.0;
+    Tmax  656.9;
+}

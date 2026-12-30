@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propenoic acid, 3-(3-carbamoyl-6-hydroxyphenyl)-  (C10H9NO4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        propenoicAcid33Carbamoyl6Hydroxyphenyl;
+formula     C10H9NO4;
+reviewStatus interim;
+InChIKey    HGWBSTLVTFLVCM-RQOWECAXSA-N;
+MW          207.185;      // g/mol [origin=calculated method=formula-sum]
+Tc          1145.12;      // K   [origin=predictive method=Tb/0.65]
+Pc          66.191;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4112;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          744.33;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      82474.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3523294  2429.719  -185.335);
+    Trange        (200.0  764.3);
+}

@@ -1,0 +1,46 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-mercapto-2-thiazoline  (C3H5NS2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Mercapto2Thiazoline;
+formula     C3H5NS2;
+reviewStatus interim;
+InChIKey    WGJCBBASTRWVJL-UHFFFAOYSA-N;
+MW          119.200;      // g/mol [origin=calculated method=formula-sum]
+Tc          761.88;      // K   [origin=predictive method=Tb/0.65]
+Pc          50.300;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3384;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          495.22;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47851.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          379.15;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5160354  1996.042  -52.6732);
+    Trange        (379.1  515.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.076087;
+        B     1564.7137;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  379.1;
+        Tmax  495.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.061953324;
+    B     0;
+    Tc    761.88;
+    n     0.591353;
+    Tmin  379.1;
+    Tmax  495.2;
+}

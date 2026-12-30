@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetracyclo[7.5.1(1,12).O(1,9).O(3,8)]pentadeca-3,5,7-triene-2-carboxylic acid, 12-methyl-13-oxo-  (C18H20O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tetracyclo751112O19O38Pentadeca357Triene2CarboxylicAcid12Met;
+formula     C18H20O3;
+reviewStatus interim;
+InChIKey    ASZCVNVMQXNJGH-ZYRRHWMLSA-N;
+MW          284.355;      // g/mol [origin=calculated method=formula-sum]
+Tc          1087.50;      // K   [origin=predictive method=Tb/0.65]
+Pc          10.547;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.1000;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          706.87;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      40917.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (2.7181983  1720.1199  -72.7219);
+    Trange        (200.0  726.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.9382422  0.00067935  0);
+    Trange        (200.0  706.9);
+}

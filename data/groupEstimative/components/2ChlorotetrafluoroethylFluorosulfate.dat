@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-chlorotetrafluoroethyl fluorosulfate  (C2ClF5O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2ChlorotetrafluoroethylFluorosulfate;
+formula     C2ClF5O3S;
+reviewStatus interim;
+InChIKey    CZMGUKUKXOQOQK-UHFFFAOYSA-N;
+MW          234.519;      // g/mol [origin=calculated method=formula-sum]
+Tc          517.73;      // K   [origin=predictive method=Tb/0.65]
+Pc          38.269;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2409;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          336.52;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      30678.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1032207  1186.5402  -46.9455);
+    Trange        (200.0  356.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (2832.8957 -4.1843018 0.0023084417);
+    Trange        (200.0  336.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0179605  0.00143819  0);
+    Trange        (200.0  336.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.267513;
+        B     1371.2004;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  336.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.1328535;
+    B     0;
+    Tc    517.73;
+    n     2.1475;
+    Tmin  200.0;
+    Tmax  336.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (95.802998 0.29085939 -0.0002874994 8.9651364e-08);
+    Trange        (298.15  1000);
+}

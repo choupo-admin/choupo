@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 1,4-dihydro-6-hydroxy-1-methyl-4-thio-  (C5H6N2OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine14Dihydro6Hydroxy1Methyl4Thio;
+formula     C5H6N2OS;
+reviewStatus interim;
+InChIKey    GQYZWTLFEQXJSD-UHFFFAOYSA-N;
+MW          142.176;      // g/mol [origin=calculated method=formula-sum]
+Tc          1146.25;      // K   [origin=predictive method=Tb/0.65]
+Pc          32.965;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1845;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          745.06;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66528.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8073571  2308.7141  -137.767);
+    Trange        (200.0  765.1);
+}

@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3,6-tricarbomethoxy naphthalene  (C16H14O6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        136TricarbomethoxyNaphthalene;
+formula     C16H14O6;
+reviewStatus interim;
+InChIKey    AKWLIZLUDRYABC-UHFFFAOYSA-N;
+MW          302.282;      // g/mol [origin=calculated method=formula-sum]
+Tc          1055.25;      // K   [origin=predictive method=Tb/0.65]
+Pc          59.184;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3809;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          685.91;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72167.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          469.70;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3884705  2397.4063  -138.902);
+    Trange        (469.7  705.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8563453  0.00122264  0);
+    Trange        (469.7  685.9);
+}

@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aniline, N-morpholino-  (C10H14N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        anilineNMorpholino;
+formula     C10H14N2O;
+reviewStatus interim;
+InChIKey    CSFAYIHXWKUTHH-UHFFFAOYSA-N;
+MW          178.235;      // g/mol [origin=calculated method=formula-sum]
+Tc          873.33;      // K   [origin=predictive method=Tb/0.65]
+Pc          52.463;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3454;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          567.67;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56887.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3802906  2075.3423  -93.2551);
+    Trange        (200.0  587.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1408.8187 -1.0823826 0.00032929915);
+    Trange        (200.0  567.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.312004  0.00149078  0);
+    Trange        (200.0  567.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.419942;
+        B     3177.0596;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  567.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.06460614;
+    B     0;
+    Tc    873.33;
+    n     1.00913;
+    Tmin  200.0;
+    Tmax  567.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-30.523485 0.90651055 -0.00060037531 1.5476327e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -5026.5;      // J/mol ideal gas [network, indicative only]
+    s_298     458.540;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 75573.0; }
+}

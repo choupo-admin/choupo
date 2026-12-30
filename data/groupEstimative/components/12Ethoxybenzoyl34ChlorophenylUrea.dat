@@ -1,0 +1,33 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(2-ethoxybenzoyl)-3-(4-chlorophenyl)urea  (C16H15ClN2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        12Ethoxybenzoyl34ChlorophenylUrea;
+formula     C16H15ClN2O3;
+reviewStatus interim;
+InChIKey    KJTFFYJXIMLHSW-UHFFFAOYSA-N;
+MW          318.757;      // g/mol [origin=calculated method=formula-sum]
+Tm          420.00;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1793.2367 -1.8664572 0.0006863467);
+    Trange        (420.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.1283498  0.00075875  0);
+    Trange        (420.0  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.096254665;
+    B     0;
+    Tc    1153.85;
+    n     2.63246;
+    Tmin  420.0;
+    Tmax  550.0;
+}

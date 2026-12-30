@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-chlorosyringaldehyde  (C9H9ClO4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Chlorosyringaldehyde;
+formula     C9H9ClO4;
+reviewStatus interim;
+InChIKey    GRIHRCLOUQZXPD-UHFFFAOYSA-N;
+MW          216.617;      // g/mol [origin=calculated method=formula-sum]
+Tc          952.45;      // K   [origin=predictive method=Tb/0.65]
+Pc          60.067;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3898;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          619.09;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64549.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4892173  2285.0665  -109.428);
+    Trange        (200.0  639.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4446121  0.00137957  0);
+    Trange        (200.0  619.1);
+}
+surfaceTension   // network, screening only
+{
+    A     0.076950493;
+    B     0;
+    Tc    952.45;
+    n     1.27031;
+    Tmin  200.0;
+    Tmax  619.1;
+}

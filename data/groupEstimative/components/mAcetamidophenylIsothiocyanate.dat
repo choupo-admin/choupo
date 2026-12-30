@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: m-Acetamidophenyl isothiocyanate  (C9H8N2OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        mAcetamidophenylIsothiocyanate;
+formula     C9H8N2OS;
+reviewStatus interim;
+InChIKey    HLWVGQKSSIHUAX-UHFFFAOYSA-N;
+MW          192.236;      // g/mol [origin=calculated method=formula-sum]
+Tc          1061.39;      // K   [origin=predictive method=Tb/0.65]
+Pc          50.916;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3297;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          689.90;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69928.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2239459  2318.6359  -140.231);
+    Trange        (200.0  709.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1719.0709 -1.7544681 0.00064595792);
+    Trange        (200.0  689.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3413603  0.00158416  0);
+    Trange        (200.0  689.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.027409;
+        B     3438.6689;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  689.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.086222591;
+    B     0;
+    Tc    1061.39;
+    n     1.69447;
+    Tmin  200.0;
+    Tmax  689.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-21.188631 0.85778096 -0.00061224722 1.6665636e-07);
+    Trange        (298.15  1000);
+}

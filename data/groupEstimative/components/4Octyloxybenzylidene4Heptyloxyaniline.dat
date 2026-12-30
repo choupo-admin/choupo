@@ -1,0 +1,65 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-octyloxybenzylidene-4'-heptyloxyaniline  (C28H41NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Octyloxybenzylidene4Heptyloxyaniline;
+formula     C28H41NO2;
+reviewStatus interim;
+InChIKey    UWGNJFRQXZVVER-UHFFFAOYSA-N;
+MW          423.641;      // g/mol [origin=calculated method=formula-sum]
+Tm          388.55;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1265.4916 -1.0158174 0.00030804164);
+    Trange        (388.6  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.4459549  0.00082701  0);
+    Trange        (388.6  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.574336;
+        B     3822.5552;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  388.6;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7980528;
+        D     -0.00027001;
+        E     0;
+        Tmin  388.6;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.070690923;
+    B     0;
+    Tc    1153.85;
+    n     2.52111;
+    Tmin  388.6;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-115.36102 2.8507247 -0.0018908434 5.0374249e-07);
+    Trange        (298.15  1000);
+}

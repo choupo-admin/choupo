@@ -1,25 +1,64 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: pyrilamine  (C17H23N3O, CAS 91-84-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: pyridine, 2-((2-dimethylaminoethyl)(p-methoxybenzyl)amino)-  (C17H23N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        pyrilamine;
 formula     C17H23N3O;
+reviewStatus interim;
 CAS         91-84-9;
 InChIKey    YECBIJXISLIIDS-UHFFFAOYSA-N;
 MW          285.391;      // g/mol [origin=calculated method=formula-sum]
-Tc          971.05;      // K   [origin=predictive method=joback]
-Pc          20.236;      // bar [origin=predictive method=joback]
-omega       0.9138;      // -   [origin=predictive method=lee-kesler]
-Tb          747.90;      // K   [origin=predictive method=joback]
-HvapTb      71356.0;      // J/mol [origin=predictive method=joback]
+Tc          1116.16;      // K   [origin=predictive method=Tb/0.65]
+Pc          42.472;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2694;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          725.50;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69832.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0544976  2365.5087  -141.253);
+    Trange        (200.0  745.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1411.3447 -1.2459432 0.00040666955);
+    Trange        (200.0  725.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8772353  0.00113003  0);
+    Trange        (200.0  725.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.681813;
+        B     3713.2837;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  725.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8288344;
+        D     -0.00028663;
+        E     0;
+        Tmin  200.0;
+        Tmax  725.5;
+    }
 }
 idealGasHeatCapacity
 {
@@ -27,15 +66,15 @@ idealGasHeatCapacity
     coefficients  (-51.897 1.61992 -0.00101982 2.39e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group ACH; count 4; } { group AC; count 1; } { group ACCH2; count 1; } { group CH3O; count 1; } { group CH3N; count 1; } { group CH2N; count 1; } { group C5H4N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 3; } { group CH2; count 3; } { group dCH_ring; count 8; } { group dC_ring; count 3; } { group O; count 1; } { group N; count 2; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "n'-[(4-methoxyphenyl)methyl]-n,n-dimethyl-n'-pyridin-2-yl-ethane-1,2-diamine" "mepyramine" "pyranisamine" "antalergan" "antallergan" "dorantamin" "histapyran" "mepiramine" "neoantergan" "anhistabs" "anthisan" "kriptin" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   103010.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     655.3;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=501060.0
 }
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group ACH; count 4; } { group AC; count 1; } { group ACCH2; count 1; } { group CH3O; count 1; } { group CH3N; count 1; } { group CH2N; count 1; } { group C5H4N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 3; } { group CH2; count 3; } { group dCH_ring; count 8; } { group dC_ring; count 3; } { group O; count 1; } { group N; count 2; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "n'-[(4-methoxyphenyl)methyl]-n,n-dimethyl-n'-pyridin-2-yl-ethane-1,2-diamine" "mepyramine" "pyranisamine" "antalergan" "antallergan" "dorantamin" "histapyran" "mepiramine" "neoantergan" "anhistabs" "anthisan" "kriptin" );

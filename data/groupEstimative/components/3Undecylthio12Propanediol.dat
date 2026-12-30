@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-(undecylthio)-1,2-propanediol  (C14H30O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Undecylthio12Propanediol;
+formula     C14H30O2S;
+reviewStatus interim;
+InChIKey    GTHZTPLALWYVCC-UHFFFAOYSA-N;
+MW          262.452;      // g/mol [origin=calculated method=formula-sum]
+Tc          998.03;      // K   [origin=predictive method=Tb/0.65]
+Pc          54.149;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3502;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          648.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66886.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          317.40;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2809105  2201.6103  -133.748);
+    Trange        (317.4  668.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1250.7533 -1.096348 0.00035340023);
+    Trange        (317.4  648.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.9607769  0.0014817  0);
+    Trange        (317.4  648.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.642282;
+        B     4635.8784;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  317.4;
+        Tmax  648.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.058856032;
+    B     0;
+    Tc    998.03;
+    n     1.6496;
+    Tmin  317.4;
+    Tmax  648.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-25.296096 1.6021329 -0.0009191912 1.9666151e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -611445.5;      // J/mol ideal gas [network, indicative only]
+    s_298     843.992;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 136481.0; }
+}

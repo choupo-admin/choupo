@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecafluoro-N-hexyl-N-(pyridin-4-yl)octanamide  (C19H17F15N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        223344556677888PentadecafluoroNHexylNPyridin4YlOctanamide;
+formula     C19H17F15N2O;
+reviewStatus interim;
+InChIKey    QPLOCFDMHFYHMD-UHFFFAOYSA-N;
+MW          574.328;      // g/mol [origin=calculated method=formula-sum]
+Tc          946.32;      // K   [origin=predictive method=Tb/0.65]
+Pc          56.132;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3625;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          615.11;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63978.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3211214  2108.4535  -126.522);
+    Trange        (350.0  635.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.3431432  0.00108126  0);
+    Trange        (350.0  615.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -14.156045;
+        B     3040.5256;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  615.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.035942359;
+    B     0;
+    Tc    946.32;
+    n     0.939107;
+    Tmin  350.0;
+    Tmax  615.1;
+}

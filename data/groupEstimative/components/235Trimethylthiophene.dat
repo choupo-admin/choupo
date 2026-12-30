@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3,5-trimethylthiophene  (C7H10S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        235Trimethylthiophene;
+formula     C7H10S;
+reviewStatus interim;
+InChIKey    QKZJQIHBRCFDGQ-UHFFFAOYSA-N;
+MW          126.217;      // g/mol [origin=calculated method=formula-sum]
+Tc          677.59;      // K   [origin=predictive method=Tb/0.65]
+Pc          47.620;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3191;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          440.44;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      42037.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.439346  1736.5869  -48.7504);
+    Trange        (200.0  460.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1295.9115 -1.2005057 0.00044020843);
+    Trange        (200.0  440.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.971545  0.00138422  0);
+    Trange        (200.0  440.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.088387;
+        B     1281.6031;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  440.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.06170877;
+    B     0;
+    Tc    677.59;
+    n     1.12655;
+    Tmin  200.0;
+    Tmax  440.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-27.23623 0.71771279 -0.00050592635 1.4668542e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -19405.5;      // J/mol ideal gas [network, indicative only]
+    s_298     394.737;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 47741.0; }
+}

@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 3,4,7,8-tetrahydro-2-hydroxy-8-(2-hydroxyethyl)-3-methyl-4-oxo-  (C9H12N4O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine3478Tetrahydro2Hydroxy82Hydroxyethyl3Methyl4Oxo;
+formula     C9H12N4O3;
+reviewStatus interim;
+InChIKey    GRQBLWFNGUSENX-UHFFFAOYSA-N;
+MW          224.220;      // g/mol [origin=calculated method=formula-sum]

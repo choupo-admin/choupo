@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pteridine, 4-acetamido-  (C8H7N5O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pteridine4Acetamido;
+formula     C8H7N5O;
+reviewStatus interim;
+InChIKey    JQIAQQPCXOVULG-UHFFFAOYSA-N;
+MW          189.178;      // g/mol [origin=calculated method=formula-sum]
+Tc          1140.20;      // K   [origin=predictive method=Tb/0.65]
+Pc          19.710;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0134;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          741.13;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55410.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.3361581  2104.9762  -109.087);
+    Trange        (200.0  761.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.33593;
+        B     4724.4248;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  741.1;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-14.222169 0.72824955 -0.00048172258 1.0879794e-07);
+    Trange        (298.15  1000);
+}

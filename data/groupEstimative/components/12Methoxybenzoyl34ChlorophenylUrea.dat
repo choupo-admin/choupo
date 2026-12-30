@@ -1,0 +1,18 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(2-methoxybenzoyl)-3-(4-chlorophenyl)urea  (C15H13ClN2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        12Methoxybenzoyl34ChlorophenylUrea;
+formula     C15H13ClN2O3;
+reviewStatus interim;
+InChIKey    NLIJIGUOAIPLPP-UHFFFAOYSA-N;
+MW          304.730;      // g/mol [origin=calculated method=formula-sum]
+Tm          438.00;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1906.872 -2.1050689 0.00080542204);
+    Trange        (438.0  550.0);
+}

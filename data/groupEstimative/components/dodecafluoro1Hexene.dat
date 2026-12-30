@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dodecafluoro-1-hexene  (C6F12)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dodecafluoro1Hexene;
+formula     C6F12;
+reviewStatus interim;
+InChIKey    RMHCWMIZBMGHKV-UHFFFAOYSA-N;
+MW          300.042;      // g/mol [origin=calculated method=formula-sum]
+Tc          454.30;      // K   [origin=measured]
+Pc          19.084;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4599;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          329.74;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      31352.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9849541  1051.3148  -65.5423);
+    Trange        (220.0  349.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2980.4756 -5.5995513 0.0036943815);
+    Trange        (220.0  329.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2329812  0.0018274  0);
+    Trange        (220.0  329.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.350601;
+        B     1185.6382;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  220.0;
+        Tmax  329.7;
+    }
+}

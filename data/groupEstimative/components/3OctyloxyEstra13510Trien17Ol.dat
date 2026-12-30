@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-(octyloxy)-estra-1,3,5(10)-trien-17-ol  (C26H40O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3OctyloxyEstra13510Trien17Ol;
+formula     C26H40O2;
+reviewStatus interim;
+InChIKey    WSQSEDJYFHIVMO-GPNZQGTJSA-N;
+MW          384.604;      // g/mol [origin=calculated method=formula-sum]
+Tm          338.00;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1321.7208 -1.0471228 0.00031781919);
+    Trange        (338.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.6582254  -1.132e-05  0);
+    Trange        (338.0  550.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.069854025;
+    B     0;
+    Tc    1153.85;
+    n     2.55625;
+    Tmin  338.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-101.55022 2.5209293 -0.0016627998 4.4390691e-07);
+    Trange        (298.15  1000);
+}

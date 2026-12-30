@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: α-Dihydrolysergol  (C16H20N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dihydrolysergol;
+formula     C16H20N2O;
+reviewStatus interim;
+InChIKey    UFKTZIXVYHGAES-WDBKCZKBSA-N;
+MW          256.349;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.2161075  5.1e-05  0);
+    Trange        (200.0  550.0);
+}

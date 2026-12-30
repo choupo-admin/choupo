@@ -1,25 +1,81 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-isopropylphenol  (C9H12O, CAS 88-69-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-(1-methylethyl)phenol  (C9H12O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Isopropylphenol;
 formula     C9H12O;
+reviewStatus interim;
 CAS         88-69-7;
 InChIKey    CRBJBYGJVIBWIY-UHFFFAOYSA-N;
 MW          136.194;      // g/mol [origin=calculated method=formula-sum]
-Tc          739.85;      // K   [origin=predictive method=joback]
-Pc          39.357;      // bar [origin=predictive method=joback]
-omega       0.5310;      // -   [origin=predictive method=lee-kesler]
-Tb          512.38;      // K   [origin=predictive method=joback]
-HvapTb      50530.0;      // J/mol [origin=predictive method=joback]
+Tc          750.32;      // K   [origin=predictive method=Tb/0.65]
+Pc          67.887;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4351;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          487.71;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51752.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          286.82;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7102649  1947.5033  -73.7472);
+    Trange        (286.8  507.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1272.4963 -1.0919769 0.00036311002);
+    Trange        (286.8  487.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  5.3551555  0.00110418  0);
+    Trange        (286.8  487.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.772198;
+        B     2520.4783;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  286.8;
+        Tmax  487.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7921574;
+        D     -0.00065793;
+        E     0;
+        Tmin  286.8;
+        Tmax  487.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.047679181;
+    B     0;
+    Tc    750.32;
+    n     0.801975;
+    Tmin  286.8;
+    Tmax  487.7;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -177255.0;      // J/mol ideal gas [network, indicative only]
+    s_298     424.757;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 59239.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +89,3 @@ groups
     joback ( { group CH3; count 2; } { group CH; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-propan-2-ylphenol" "o-isopropylphenol" "phenol, o-isopropyl-" "phenol, 2-(1-methylethyl)-" "o-hydroxycumene" "o-cumenol" "1-hydroxy-2-isopropylbenzene" "2-(1-methylethyl)phenol" "cumenol, o-" "1-hydroxy-3-isopropylbenzene" "isopropylphenol, ortho" "isopropylphenol, o-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -175150.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     417.1;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-19750.0
-}

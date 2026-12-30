@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trifluoromethanesulfinic acid, 2-chloroethyl ester  (C3H4ClF3O2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        trifluoromethanesulfinicAcid2ChloroethylEster;
+formula     C3H4ClF3O2S;
+reviewStatus interim;
+InChIKey    MGYPJFUEIXRVBA-UHFFFAOYSA-N;
+MW          196.567;      // g/mol [origin=calculated method=formula-sum]
+Tc          612.67;      // K   [origin=predictive method=Tb/0.65]
+Pc          48.372;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3220;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          398.23;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      38500.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3942123  1518.7887  -52.1505);
+    Trange        (200.0  418.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1084235  0.00117743  0);
+    Trange        (200.0  398.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.624312;
+        B     1526.1008;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  398.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7411016;
+        D     -0.00168142;
+        E     0;
+        Tmin  200.0;
+        Tmax  398.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.088496564;
+    B     0;
+    Tc    612.67;
+    n     1.67983;
+    Tmin  200.0;
+    Tmax  398.2;
+}

@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-(2-cyclohexylethyl)-1,7-dicyclopentylheptane  (C25H46)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        42Cyclohexylethyl17Dicyclopentylheptane;
+formula     C25H46;
+reviewStatus interim;
+InChIKey    NSXDZWDBOGDTOY-UHFFFAOYSA-N;
+MW          346.643;      // g/mol [origin=calculated method=formula-sum]
+Tc          1110.35;      // K   [origin=predictive method=Tb/0.65]
+Pc          33.838;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1892;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          721.73;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65988.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7449395  2112.9625  -156.646);
+    Trange        (200.0  741.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1118.8865 -0.8097951 0.00022639279);
+    Trange        (200.0  721.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.1975878  0.00101592  0);
+    Trange        (200.0  721.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -15.418278;
+        B     3674.2439;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  721.7;
+    }
+}

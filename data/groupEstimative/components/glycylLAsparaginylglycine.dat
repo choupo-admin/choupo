@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: glycyl-L-asparaginylglycine  (C8H14N4O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        glycylLAsparaginylglycine;
+formula     C8H14N4O5;
+reviewStatus interim;
+InChIKey    GGEJHJIXRBTJPD-BYPYZUCNSA-N;
+MW          246.223;      // g/mol [origin=calculated method=formula-sum]
+Tc          738.03;      // K   [origin=predictive method=Tb/0.65]
+Pc          8.627;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.1000;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          479.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      25289.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (2.5016634  1085.3074  -44.8902);
+    Trange        (420.0  499.7);
+}

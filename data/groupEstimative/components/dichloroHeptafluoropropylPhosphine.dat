@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: dichloro(heptafluoropropyl)phosphine  (C3Cl2F7P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dichloroHeptafluoropropylPhosphine;
+formula     C3Cl2F7P;
+reviewStatus interim;
+InChIKey    FENANVFAEPAYHS-UHFFFAOYSA-N;
+MW          270.893;      // g/mol [origin=calculated method=formula-sum]
+Tc          551.99;      // K   [origin=predictive method=Tb/0.65]
+Pc          39.752;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2524;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          358.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      33241.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1087032  1248.1602  -54.5883);
+    Trange        (200.0  378.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (2695.9857 -4.0358365 0.0022290962);
+    Trange        (200.0  358.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1098862  0.00152507  0);
+    Trange        (200.0  358.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.296572;
+        B     1279.676;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  358.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.878796;
+        D     -0.00254995;
+        E     0;
+        Tmin  200.0;
+        Tmax  358.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.14047649;
+    B     0;
+    Tc    551.99;
+    n     2.56479;
+    Tmin  200.0;
+    Tmax  358.8;
+}

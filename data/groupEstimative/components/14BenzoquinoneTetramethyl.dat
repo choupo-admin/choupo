@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4-benzoquinone, tetramethyl-  (C10H12O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        14BenzoquinoneTetramethyl;
+formula     C10H12O2;
+reviewStatus interim;
+InChIKey    WAMKWBHYPYBEJY-UHFFFAOYSA-N;
+MW          164.204;      // g/mol [origin=calculated method=formula-sum]
+Tc          771.04;      // K   [origin=predictive method=Tb/0.65]
+Pc          52.792;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3529;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          501.18;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49384.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          384.80;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5176623  1982.3206  -61.8286);
+    Trange        (384.8  521.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2383511  0.00132286  0);
+    Trange        (384.8  501.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.473451;
+        B     1286.1772;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  384.8;
+        Tmax  501.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.049309527;
+    B     0;
+    Tc    771.04;
+    n     0.559797;
+    Tmin  384.8;
+    Tmax  501.2;
+}

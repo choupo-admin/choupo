@@ -1,31 +1,38 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: pyridine-3,4-dicarboxylic acid  (C7H5NO4, CAS 490-11-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3,4-Pyridinedicarboxylic acid  (C7H5NO4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        pyridine34DicarboxylicAcid;
 formula     C7H5NO4;
+reviewStatus interim;
 CAS         490-11-9;
 InChIKey    MUYSADWCWFFZKR-UHFFFAOYSA-N;
-MW          167.12;      // g/mol [origin=calculated method=formula-sum]
-Tc          984.35;      // K   [origin=predictive method=joback]
-Pc          51.387;      // bar [origin=predictive method=joback]
-omega       1.2139;      // -   [origin=predictive method=lee-kesler]
-Tb          736.14;      // K   [origin=predictive method=joback]
-HvapTb      74652.0;      // J/mol [origin=predictive method=joback]
+MW          167.120;      // g/mol [origin=calculated method=formula-sum]
+Tc          991.86;      // K   [origin=predictive method=Tb/0.65]
+Pc          91.542;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5239;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          644.71;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      76258.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7521596  2350.874  -149.419);
+    Trange        (540.0  664.7);
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-3.82 0.66576 -0.00047562 1.305e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (12.272835 0.63814788 -0.00043443842 1.062533e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -630500.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     435.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-499930.0
 }
 groups
 {
@@ -33,9 +40,3 @@ groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 2; } { group COOH; count 2; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3,4-pyridinedicarboxylic acid" "cinchomeronic acid" "chinchomeronic acid" "3,4-pyridindicarbons" "3,4-dicarboxypyridine" "pyridine carboxylate, 6e" "tpc-py060" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -630500.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     435.03;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-499930.0
-}

@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: sulfonyldiacetic acid, diethyl ester  (C8H14O6S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        sulfonyldiaceticAcidDiethylEster;
+formula     C8H14O6S;
+reviewStatus interim;
+InChIKey    ULJOCFYBBDRWIL-UHFFFAOYSA-N;
+MW          238.254;      // g/mol [origin=calculated method=formula-sum]
+Tc          931.96;      // K   [origin=predictive method=Tb/0.65]
+Pc          66.572;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4243;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          605.77;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64860.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5904109  2276.7263  -109.182);
+    Trange        (200.0  625.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1749.6989 -1.7966695 0.00068077081);
+    Trange        (200.0  605.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5360947  0.00170372  0);
+    Trange        (200.0  605.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.949071;
+        B     3470.4448;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  605.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.079240614;
+    B     0;
+    Tc    931.96;
+    n     1.50225;
+    Tmin  200.0;
+    Tmax  605.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (53.999111 0.77568042 -0.0003599426 2.9290376e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1136707.0;      // J/mol ideal gas [network, indicative only]
+    s_298     643.461;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 102749.0; }
+}

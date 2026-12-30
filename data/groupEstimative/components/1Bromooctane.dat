@@ -1,31 +1,87 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-bromooctane  (C8H17Br, CAS 111-83-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-bromooctane  (C8H17Br)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Bromooctane;
 formula     C8H17Br;
+reviewStatus interim;
 CAS         111-83-1;
 InChIKey    VMKOFRJSULQZRM-UHFFFAOYSA-N;
 MW          193.128;      // g/mol [origin=calculated method=formula-sum]
-Tc          629.80;      // K   [origin=predictive method=joback]
-Pc          27.212;      // bar [origin=predictive method=joback]
-omega       0.5238;      // -   [origin=predictive method=lee-kesler]
-Tb          448.80;      // K   [origin=predictive method=joback]
-HvapTb      39837.0;      // J/mol [origin=predictive method=joback]
+Tc          730.71;      // K   [origin=predictive method=Tb/0.65]
+Pc          44.998;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2943;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          474.96;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45549.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          218.15;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2385942  1698.8476  -73.6141);
+    Trange        (218.1  495.0);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1392.1204 -0.91219941 -0.00016122951);
+    Trange        (218.1  475.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.9262063  0.002703366  -1.4144e-06);
+    Trange        (218.1  475.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.282722;
+        B     1434.6652;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  218.1;
+        Tmax  475.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.7926024;
+        D     -0.00137378;
+        E     0;
+        Tmin  218.1;
+        Tmax  475.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.060542344;
+    B     0;
+    Tc    730.71;
+    n     1.38887;
+    Tmin  218.1;
+    Tmax  475.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (3.807 0.80202 -0.0004828 1.181e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-27.746931 0.93210538 -0.00059708373 1.5735719e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -189300.0;      // J/mol ideal gas [measured]
+    s_298     526.656;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 55770.0; }
 }
 groups
 {
@@ -33,9 +89,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 7; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-bromanyloctane" "n-octyl bromide" "octyl bromide" "octane, 1-bromo-" "1-octylbromide" "bromooctane" "1-bromo octane" "1-bromo-octane" "1-bromo-n-octane" "capryl bromide" "i860" "1-bromo octane;1-octylbromide;octyl bromide;octane, 1-bromo-;n-bromooctane;" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -182120.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     518.66;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=30800.0
-}

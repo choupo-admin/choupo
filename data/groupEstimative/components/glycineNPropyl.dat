@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: glycine, n-propyl-  (C5H11NO2, CAS 25303-14-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: glycine, N-n-propyl-  (C5H11NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        glycineNPropyl;
 formula     C5H11NO2;
+reviewStatus interim;
 CAS         25303-14-4;
 InChIKey    BHUGZIJOVAVBOQ-UHFFFAOYSA-N;
 MW          117.148;      // g/mol [origin=calculated method=formula-sum]
-Tc          703.07;      // K   [origin=predictive method=joback]
-Pc          39.259;      // bar [origin=predictive method=joback]
-omega       0.8104;      // -   [origin=predictive method=lee-kesler]
-Tb          509.68;      // K   [origin=predictive method=joback]
-HvapTb      50324.0;      // J/mol [origin=predictive method=joback]
+Tc          788.23;      // K   [origin=predictive method=Tb/0.65]
+Pc          112.211;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.6020;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          512.35;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61685.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.1643077  2167.9998  -92.0786);
+    Trange        (200.0  532.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1398.26 -1.3129435 0.00047654121);
+    Trange        (200.0  512.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.871089  0.00197319  0);
+    Trange        (200.0  512.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.32092;
+        B     2706.4751;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  512.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.442933;
+        D     -0.00121865;
+        E     0;
+        Tmin  200.0;
+        Tmax  512.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.057024984;
+    B     0;
+    Tc    788.23;
+    n     1.05108;
+    Tmin  200.0;
+    Tmax  512.3;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -432753.5;      // J/mol ideal gas [network, indicative only]
+    s_298     456.181;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 78288.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 3; } { group COOH; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(propylamino)ethanoic acid" "(propylamino)acetic acid" "2-(propylamino)acetic acid" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -443330.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     444.56;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-263300.0
-}

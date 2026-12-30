@@ -1,25 +1,74 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-phenylphenol  (C12H10O, CAS 90-43-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Biphenyl-2-ol  (C12H10O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Phenylphenol;
 formula     C12H10O;
+reviewStatus interim;
 CAS         90-43-7;
 InChIKey    LLEMOWNGBBNAJR-UHFFFAOYSA-N;
 MW          170.211;      // g/mol [origin=calculated method=formula-sum]
-Tc          868.80;      // K   [origin=predictive method=joback]
-Pc          41.144;      // bar [origin=predictive method=joback]
-omega       0.6085;      // -   [origin=predictive method=lee-kesler]
-Tb          608.14;      // K   [origin=predictive method=joback]
-HvapTb      59872.0;      // J/mol [origin=predictive method=joback]
+Tc          865.47;      // K   [origin=predictive method=Tb/0.65]
+Pc          50.666;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3322;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          562.56;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56138.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          330.75;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3106271  2000.1093  -97.9475);
+    Trange        (330.8  582.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1416.9188 -1.0657457 0.00030994829);
+    Trange        (330.8  562.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2501866  0.00141325  0);
+    Trange        (330.8  562.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.228857;
+        B     2688.0952;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.8;
+        Tmax  562.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.0395138;
+        D     0.00031239;
+        E     0;
+        Tmin  330.8;
+        Tmax  562.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.051392725;
+    B     0;
+    Tc    865.47;
+    n     0.564307;
+    Tmin  330.8;
+    Tmax  562.6;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +76,15 @@ idealGasHeatCapacity
     coefficients  (-84.75 1.1406 -0.00094776 3.157e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group ACH; count 9; } { group AC; count 2; } { group ACOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group dCH_ring; count 9; } { group dC_ring; count 3; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "2-hydroxybiphenyl" "o-hydroxybiphenyl" "o-phenylphenol" "biphenyl-2-ol" "2-biphenylol" "2-hydroxydiphenyl" "biphenylol" "o-hydroxydiphenyl" "[1,1'-biphenyl]-2-ol" "orthoxenol" "phenylphenol" "torsite" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   4740.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     437.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=120360.0
 }
+groups
+{
+    unifac ( { group ACH; count 9; } { group AC; count 2; } { group ACOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group dCH_ring; count 9; } { group dC_ring; count 3; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-hydroxybiphenyl" "o-hydroxybiphenyl" "o-phenylphenol" "biphenyl-2-ol" "2-biphenylol" "2-hydroxydiphenyl" "biphenylol" "o-hydroxydiphenyl" "[1,1'-biphenyl]-2-ol" "orthoxenol" "phenylphenol" "torsite" );

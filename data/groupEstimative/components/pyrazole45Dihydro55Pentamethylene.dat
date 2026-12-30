@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrazole, 4,5-dihydro-5,5-pentamethylene-  (C7H12N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrazole45Dihydro55Pentamethylene;
+formula     C7H12N2;
+reviewStatus interim;
+InChIKey    UXLWKZBDYWASHX-UHFFFAOYSA-N;
+MW          124.187;      // g/mol [origin=calculated method=formula-sum]
+Tc          764.91;      // K   [origin=predictive method=Tb/0.65]
+Pc          57.176;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3785;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          497.19;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50267.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5662481  1958.1261  -67.8286);
+    Trange        (200.0  517.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1296.4792 -1.0216354 0.00032307001);
+    Trange        (200.0  497.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.928225  0.00167351  0);
+    Trange        (200.0  497.2);
+}
+surfaceTension   // network, screening only
+{
+    A     0.059431753;
+    B     0;
+    Tc    764.91;
+    n     0.815437;
+    Tmin  200.0;
+    Tmax  497.2;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   122933.0;      // J/mol ideal gas [network, indicative only]
+    s_298     374.244;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 55868.0; }
+}

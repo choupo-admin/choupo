@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-Amino-n-butyric acid methyl ester  (C5H11NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2AminoNButyricAcidMethylEster;
+formula     C5H11NO2;
+reviewStatus interim;
+InChIKey    ZZWPOYPWQTUZDY-UHFFFAOYSA-N;
+MW          117.148;      // g/mol [origin=calculated method=formula-sum]
+Tc          660.90;      // K   [origin=predictive method=Tb/0.65]
+Pc          58.515;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3844;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          429.58;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      43982.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5425795  1653.3927  -65.149);
+    Trange        (200.0  449.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1360.6688 -1.3516182 0.00052619211);
+    Trange        (200.0  429.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.017418  0.00153854  0);
+    Trange        (200.0  429.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.402849;
+        B     1806.676;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  429.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4138842;
+        D     -0.00147124;
+        E     0;
+        Tmin  200.0;
+        Tmax  429.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.066252295;
+    B     0;
+    Tc    660.90;
+    n     1.20545;
+    Tmin  200.0;
+    Tmax  429.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (2.9283131 0.59714517 -0.00032664611 5.9597491e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -439806.5;      // J/mol ideal gas [network, indicative only]
+    s_298     448.555;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 53342.0; }
+}

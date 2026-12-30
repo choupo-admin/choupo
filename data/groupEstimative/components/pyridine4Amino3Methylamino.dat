@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 4-amino-3-methylamino-  (C6H9N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine4Amino3Methylamino;
+formula     C6H9N3;
+reviewStatus interim;
+InChIKey    QLIOXRPNGUADBG-UHFFFAOYSA-N;
+MW          123.159;      // g/mol [origin=calculated method=formula-sum]
+Tc          1006.45;      // K   [origin=predictive method=Tb/0.65]
+Pc          77.259;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4689;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          654.19;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      73920.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.6218912  2361.8719  -142.539);
+    Trange        (200.0  674.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1668505  0.00125652  0);
+    Trange        (200.0  654.2);
+}
+surfaceTension   // network, screening only
+{
+    A     0.089259042;
+    B     0;
+    Tc    1006.45;
+    n     1.54972;
+    Tmin  200.0;
+    Tmax  654.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-19.331226 0.58900331 -0.00038094182 9.1425848e-08);
+    Trange        (298.15  1000);
+}

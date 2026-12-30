@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methylhydrazine  (CH6N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methylhydrazine;
+formula     CH6N2;
+reviewStatus interim;
+InChIKey    HDZGCSFEDULWCS-UHFFFAOYSA-N;
+MW          46.073;      // g/mol [origin=calculated method=formula-sum]
+Tc          548.04;      // K   [origin=predictive method=Tb/0.65]
+Pc          65.118;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4209;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          356.23;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      37423.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          220.80;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6640829  1408.7099  -53.8209);
+    Trange        (220.8  376.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1306.2636 -1.8361962 0.00095925954);
+    Trange        (220.8  356.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.3460024  0.00187407  0);
+    Trange        (220.8  356.2);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (2.0917529 0.2667858 -0.00012151146 1.0097927e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    dHf_298   94475.0;      // J/mol ideal gas [measured]
+    s_298     278.810;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 40370.0; }
+}

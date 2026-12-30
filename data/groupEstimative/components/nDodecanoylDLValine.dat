@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -dodecanoyl-(DL)-valine  (C17H33NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nDodecanoylDLValine;
+formula     C17H33NO3;
+reviewStatus interim;
+InChIKey    WQHXCNGQDLRDMP-UHFFFAOYSA-N;
+MW          299.455;      // g/mol [origin=calculated method=formula-sum]
+Tc          1045.68;      // K   [origin=predictive method=Tb/0.65]
+Pc          38.893;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2376;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          679.69;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64326.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          380.10;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.918428  2104.9134  -141.721);
+    Trange        (380.1  699.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1332.4408 -1.2079493 0.00039116196);
+    Trange        (380.1  679.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.1348489  0.00090145  0);
+    Trange        (380.1  679.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.347466;
+        B     4862.9854;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  380.1;
+        Tmax  679.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.050528119;
+    B     0;
+    Tc    1045.68;
+    n     1.62961;
+    Tmin  380.1;
+    Tmax  679.7;
+}

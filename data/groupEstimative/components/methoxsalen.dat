@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Methoxsalen  (C12H8O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methoxsalen;
+formula     C12H8O4;
+reviewStatus interim;
+InChIKey    QXKHYNVANLEOEG-UHFFFAOYSA-N;
+MW          216.192;      // g/mol [origin=calculated method=formula-sum]
+Tc          1007.63;      // K   [origin=predictive method=Tb/0.65]
+Pc          56.009;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3644;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          654.96;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67483.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3763898  2324.7724  -123.056);
+    Trange        (430.0  675.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.451448  0.00134453  0);
+    Trange        (430.0  655.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-27.678313 1.0569561 -0.00080550648 2.4234751e-07);
+    Trange        (298.15  1000);
+}

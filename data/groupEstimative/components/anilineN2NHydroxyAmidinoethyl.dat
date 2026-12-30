@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aniline, N-[2-(N-hydroxy)amidinoethyl]-  (C9H13N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        anilineN2NHydroxyAmidinoethyl;
+formula     C9H13N3O;
+reviewStatus interim;
+InChIKey    HHLIUUYYYZDKEU-UHFFFAOYSA-N;
+MW          179.223;      // g/mol [origin=calculated method=formula-sum]
+Tc          1026.79;      // K   [origin=predictive method=Tb/0.65]
+Pc          75.753;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4595;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          667.41;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      75712.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5451683  2321.0224  -156.114);
+    Trange        (200.0  687.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1750.9358 -2.0612728 0.00085048845);
+    Trange        (200.0  667.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6123638  0.00106304  0);
+    Trange        (200.0  667.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -18.97331;
+        B     5744.4102;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  667.4;
+    }
+}

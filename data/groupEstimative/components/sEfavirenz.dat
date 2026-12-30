@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (S)-Efavirenz  (C14H9ClF3NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        sEfavirenz;
+formula     C14H9ClF3NO2;
+reviewStatus interim;
+InChIKey    XPOQHMRABVBWPR-ZDUSSCGKSA-N;
+MW          315.675;      // g/mol [origin=calculated method=formula-sum]
+Tc          982.71;      // K   [origin=predictive method=Tb/0.65]
+Pc          70.520;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4395;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          638.76;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70318.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          410.50;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5565251  2300.562  -133.231);
+    Trange        (410.5  658.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1672.7174 -1.3340437 0.0003927016);
+    Trange        (410.5  638.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7816605  0.00130902  0);
+    Trange        (410.5  638.8);
+}

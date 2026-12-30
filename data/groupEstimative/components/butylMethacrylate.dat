@@ -1,31 +1,87 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: butyl methacrylate  (C8H14O2, CAS 97-88-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: butyl 2-methyl-2-propenoate  (C8H14O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        butylMethacrylate;
 formula     C8H14O2;
+reviewStatus interim;
 CAS         97-88-1;
 InChIKey    SOGAXMICEFXMKE-UHFFFAOYSA-N;
 MW          142.198;      // g/mol [origin=calculated method=formula-sum]
-Tc          615.91;      // K   [origin=predictive method=joback]
-Pc          26.735;      // bar [origin=predictive method=joback]
-omega       0.4968;      // -   [origin=predictive method=lee-kesler]
-Tb          437.42;      // K   [origin=predictive method=joback]
-HvapTb      40219.0;      // J/mol [origin=predictive method=joback]
+Tc          615.80;      // K   [origin=measured]
+Pc          25.353;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4586;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          436.21;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      42108.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          197.95;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2891878  1587.2745  -65.6486);
+    Trange        (200.0  456.2);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1219.9874 -1.2544857 0.0005010987);
+    Trange        (200.0  436.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  5.5467152  -0.000537564  3.3906e-06);
+    Trange        (200.0  436.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.303548;
+        B     1287.0917;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  436.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.439086;
+        D     -0.0019139;
+        E     0;
+        Tmin  200.0;
+        Tmax  436.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.064498173;
+    B     0;
+    Tc    615.80;
+    n     1.30037;
+    Tmin  200.0;
+    Tmax  436.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (18.343 0.68894 -0.000342 4.61e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-18.185613 0.85600364 -0.00053844347 1.3417857e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -402385.5;      // J/mol ideal gas [network, indicative only]
+    s_298     519.747;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 49188.0; }
 }
 groups
 {
@@ -33,9 +89,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 3; } { group dCH2; count 1; } { group dC; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "butyl 2-methylprop-2-enoate" "butylmethacrylate" "methacrylic acid, butyl ester" "n-butyl methacrylate" "butyl 2-methacrylate" "2-propenoic acid, 2-methyl-, butyl ester" "2-methyl-butylacrylate" "poly(butyl methacrylate)" "butylmethacrylaat" "butil metacrilato" "butyl 2-methyl-2-propenoate" "butyl methacrylate homopolymer" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -410090.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     510.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-214600.0
-}

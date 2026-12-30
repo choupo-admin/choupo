@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,6-Piperidinedicarboxylic acid, 1-carboxymethyl-  (C9H13NO6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        26PiperidinedicarboxylicAcid1Carboxymethyl;
+formula     C9H13NO6;
+reviewStatus interim;
+InChIKey    CEGYEDWIMPVPSA-UHFFFAOYSA-N;
+MW          231.204;      // g/mol [origin=calculated method=formula-sum]
+Tc          1088.83;      // K   [origin=predictive method=Tb/0.65]
+Pc          103.443;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5583;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          707.74;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      87721.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.747054  2457.471  -189.43);
+    Trange        (200.0  727.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2207.4404 -2.780929 0.0011913984);
+    Trange        (200.0  707.7);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (32.853516 0.8256222 -0.00043913989 6.5269446e-08);
+    Trange        (298.15  1000);
+}

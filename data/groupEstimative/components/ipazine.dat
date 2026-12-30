@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ipazine  (C10H18ClN5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ipazine;
+formula     C10H18ClN5;
+reviewStatus interim;
+InChIKey    OWYWGLHRNBIFJP-UHFFFAOYSA-N;
+MW          243.739;      // g/mol [origin=calculated method=formula-sum]
+Tc          1027.51;      // K   [origin=predictive method=Tb/0.65]
+Pc          27.257;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1227;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          667.88;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55723.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.6650875  2052.2204  -107.069);
+    Trange        (200.0  687.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1510.4354 -1.5147658 0.00055371525);
+    Trange        (200.0  667.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7124085  0.00127081  0);
+    Trange        (200.0  667.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.093239;
+        B     4188.0869;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  667.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.645961;
+        D     -0.00070615;
+        E     0;
+        Tmin  200.0;
+        Tmax  667.9;
+    }
+}

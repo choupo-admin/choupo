@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: oxazole, 5-ethoxycarbonyl-4-methyl-  (C7H9NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        oxazole5Ethoxycarbonyl4Methyl;
+formula     C7H9NO3;
+reviewStatus interim;
+InChIKey    XNMORZSEENWFLI-UHFFFAOYSA-N;
+MW          155.153;      // g/mol [origin=calculated method=formula-sum]
+Tc          793.15;      // K   [origin=predictive method=Tb/0.65]
+Pc          50.766;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3386;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          515.55;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50455.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4502611  1992.1864  -67.3148);
+    Trange        (200.0  535.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1524.9328 -1.3689488 0.00047886541);
+    Trange        (200.0  515.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.145775  0.00142457  0);
+    Trange        (200.0  515.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.982171;
+        B     2277.199;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  515.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.068325721;
+    B     0;
+    Tc    793.15;
+    n     1.3045;
+    Tmin  200.0;
+    Tmax  515.5;
+}

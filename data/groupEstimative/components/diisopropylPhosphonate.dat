@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Diisopropyl phosphonate  (C6H15O3P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        diisopropylPhosphonate;
+formula     C6H15O3P;
+reviewStatus interim;
+InChIKey    BLKXLEPPVDUHBY-UHFFFAOYSA-N;
+MW          166.157;      // g/mol [origin=calculated method=formula-sum]
+Tc          727.49;      // K   [origin=predictive method=Tb/0.65]
+Pc          69.953;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4490;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          472.87;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49950.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8328424  1996.9518  -59.1766);
+    Trange        (200.0  492.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1347.8893 -1.3054168 0.00049138035);
+    Trange        (200.0  472.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3625616  0.00121046  0);
+    Trange        (200.0  472.9);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5925686;
+        D     -0.00151577;
+        E     0;
+        Tmin  200.0;
+        Tmax  472.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.058826604;
+    B     0;
+    Tc    727.49;
+    n     1.45986;
+    Tmin  200.0;
+    Tmax  472.9;
+}

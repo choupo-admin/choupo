@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4,8,11-tetrathiacyclohexadecane  (C12H24S4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        14811Tetrathiacyclohexadecane;
+formula     C12H24S4;
+reviewStatus interim;
+InChIKey    VFUZMIIWDVOMHI-UHFFFAOYSA-N;
+MW          296.564;      // g/mol [origin=calculated method=formula-sum]
+Tc          1082.84;      // K   [origin=predictive method=Tb/0.65]
+Pc          45.136;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2912;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          703.84;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68567.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          333.20;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1459058  2370.9514  -131.176);
+    Trange        (333.2  723.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1431.8707 -1.0258587 0.00027816277);
+    Trange        (333.2  703.8);
+}
+surfaceTension   // network, screening only
+{
+    A     0.067144818;
+    B     0;
+    Tc    1082.84;
+    n     1.51581;
+    Tmin  333.2;
+    Tmax  703.8;
+}

@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-(Hydroxymethyl)phthalimide  (C9H7NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nHydroxymethylPhthalimide;
+formula     C9H7NO3;
+reviewStatus interim;
+InChIKey    MNSGOOCAMMSKGI-UHFFFAOYSA-N;
+MW          177.159;      // g/mol [origin=calculated method=formula-sum]
+Tc          1037.12;      // K   [origin=predictive method=Tb/0.65]
+Pc          43.449;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2792;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          674.13;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64782.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1265905  2280.623  -120.694);
+    Trange        (420.0  694.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2007566  0.00153879  0);
+    Trange        (420.0  674.1);
+}

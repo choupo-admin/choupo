@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1H-Naphth[2,3-d]imidazole, 5,6,7,8-tetrahydro-2-methylthio-  (C12H14N2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1HNaphth23DImidazole5678Tetrahydro2Methylthio;
+formula     C12H14N2S;
+reviewStatus interim;
+InChIKey    XCYSMGNFMKMIDE-UHFFFAOYSA-N;
+MW          218.318;      // g/mol [origin=calculated method=formula-sum]
+Tc          1055.67;      // K   [origin=predictive method=Tb/0.65]
+Pc          40.337;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2548;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          686.19;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64431.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.0649611  2305.3091  -118.272);
+    Trange        (200.0  706.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.547882  0.00127002  0);
+    Trange        (200.0  686.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.783826;
+        B     3874.655;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  686.2;
+    }
+}

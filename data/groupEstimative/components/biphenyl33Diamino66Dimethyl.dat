@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: biphenyl, 3,3'-diamino-6,6'-dimethyl-  (C14H16N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        biphenyl33Diamino66Dimethyl;
+formula     C14H16N2;
+reviewStatus interim;
+InChIKey    FENHXLUKSWNISV-UHFFFAOYSA-N;
+MW          212.296;      // g/mol [origin=calculated method=formula-sum]
+Tc          1073.71;      // K   [origin=predictive method=Tb/0.65]
+Pc          26.952;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1202;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          697.91;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57696.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.6856318  2188.6334  -103.159);
+    Trange        (200.0  717.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1568.7773 -1.5259455 0.00054044415);
+    Trange        (200.0  697.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.7112158  0.00094482  0);
+    Trange        (200.0  697.9);
+}
+surfaceTension   // network, screening only
+{
+    A     0.072513823;
+    B     0;
+    Tc    1073.71;
+    n     1.4337;
+    Tmin  200.0;
+    Tmax  697.9;
+}

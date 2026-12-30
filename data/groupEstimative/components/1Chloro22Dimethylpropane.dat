@@ -1,31 +1,87 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-chloro-2,2-dimethylpropane  (C5H11Cl, CAS 753-89-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-chloro-2,2-dimethylpropane  (C5H11Cl)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Chloro22Dimethylpropane;
 formula     C5H11Cl;
+reviewStatus interim;
 CAS         753-89-9;
 InChIKey    JEKYMVBQWWZVHO-UHFFFAOYSA-N;
 MW          106.593;      // g/mol [origin=calculated method=formula-sum]
-Tc          532.82;      // K   [origin=predictive method=joback]
-Pc          33.960;      // bar [origin=predictive method=joback]
-omega       0.2248;      // -   [origin=predictive method=lee-kesler]
-Tb          348.20;      // K   [origin=predictive method=joback]
-HvapTb      29813.0;      // J/mol [origin=predictive method=joback]
+Tc          547.70;      // K   [origin=predictive method=Tb/0.65]
+Pc          34.756;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2065;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          356.00;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      31778.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          251.82;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9579045  1192.6333  -54.2392);
+    Trange        (251.8  376.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1218.569 -1.3262299 0.00056003855);
+    Trange        (251.8  356.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.759975  0.00148718  0);
+    Trange        (251.8  356.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.797806;
+        B     988.74426;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  251.8;
+        Tmax  356.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6106826;
+        D     -0.00218332;
+        E     0;
+        Tmin  251.8;
+        Tmax  356.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.064330642;
+    B     0;
+    Tc    547.70;
+    n     1.36054;
+    Tmin  251.8;
+    Tmax  356.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-13.239 0.61146 -0.0004404 1.292e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-14.123088 0.59570044 -0.00038492622 1.0407697e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -186941.0;      // J/mol ideal gas [network, indicative only]
+    s_298     357.766;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 34900.0; }
 }
 groups
 {
@@ -33,9 +89,3 @@ groups
     joback ( { group CH3; count 3; } { group CH2; count 1; } { group C; count 1; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-chloranyl-2,2-dimethyl-propane" "neopentyl chloride" "propane, 1-chloro-2,2-dimethyl-" "2,2-dimethylpropyl chloride" "propane,1-chloro-2,2-dimethyl-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -171020.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     345.31;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-17870.0
-}

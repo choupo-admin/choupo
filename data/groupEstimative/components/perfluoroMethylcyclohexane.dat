@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: perfluoro(methylcyclohexane)  (C7F14, CAS 355-02-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: perfluoro(methylcyclohexane)  (C7F14)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        perfluoroMethylcyclohexane;
 formula     C7F14;
+reviewStatus interim;
 CAS         355-02-2;
 InChIKey    QIROQPWSJUXOJC-UHFFFAOYSA-N;
 MW          350.049;      // g/mol [origin=calculated method=formula-sum]
-Tc          471.38;      // K   [origin=predictive method=joback]
-Pc          20.831;      // bar [origin=predictive method=joback]
-omega       0.5304;      // -   [origin=predictive method=lee-kesler]
-Tb          343.95;      // K   [origin=predictive method=joback]
-HvapTb      10420.0;      // J/mol [origin=predictive method=joback]
+Tc          486.55;      // K   [origin=measured]
+Pc          19.544;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3963;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          348.37;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      32217.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9102142  1099.4359  -66.789);
+    Trange        (240.0  368.4);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (2327.5967 -0.87142061 -0.0031611088);
+    Trange        (240.0  348.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3208643  0.00174243  0);
+    Trange        (240.0  348.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -11.525968;
+        B     1478.6963;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  240.0;
+        Tmax  348.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.979244;
+        D     -0.0026387;
+        E     0;
+        Tmin  240.0;
+        Tmax  348.4;
+    }
+}
+surfaceTension   // measured-fit
+{
+    A     0.057814186;
+    B     0;
+    Tc    486.55;
+    n     1.39518;
+    Tmin  240.0;
+    Tmax  348.4;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +75,15 @@ idealGasHeatCapacity
     coefficients  (-278.53 2.7008 -0.003758 1.879e-06);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CF3; count 1; } { group CF2; count 5; } { group CF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group C; count 1; } { group C_ring; count 6; } { group F; count 14; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "1,1,2,2,3,3,4,4,5,5,6-undecakis(fluoranyl)-6-(trifluoromethyl)cyclohexane" "perfluoromethylcyclohexane" "flutec pp2" "undecafluoro(trifluoromethyl)cyclohexane" "tetradecafluoromethylcyclohexane" "cyclohexane, undecafluoro(trifluoromethyl)-" "(trifluoromethyl)undecafluorocyclohexane" "1,1,2,2,3,3,4,4,5,5,6-undecafluoro-6-(trifluoromethyl)cyclohexane" "cyclohexane, 1,1,2,2,3,3,4,4,5,5,6-undecafluoro-6-(trifluoromethyl)-" "cyclohexane, 1-trifluoromethyl-1,2,2,3,3,4,4,5,5,6,6-undecafluoro-" "perfluoro(methylcyclohexane), (pmch)" "s061" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -2898040.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     1008.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-2763480.0
 }
+groups
+{
+    unifac ( { group CF3; count 1; } { group CF2; count 5; } { group CF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group C; count 1; } { group C_ring; count 6; } { group F; count 14; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1,1,2,2,3,3,4,4,5,5,6-undecakis(fluoranyl)-6-(trifluoromethyl)cyclohexane" "perfluoromethylcyclohexane" "flutec pp2" "undecafluoro(trifluoromethyl)cyclohexane" "tetradecafluoromethylcyclohexane" "cyclohexane, undecafluoro(trifluoromethyl)-" "(trifluoromethyl)undecafluorocyclohexane" "1,1,2,2,3,3,4,4,5,5,6-undecafluoro-6-(trifluoromethyl)cyclohexane" "cyclohexane, 1,1,2,2,3,3,4,4,5,5,6-undecafluoro-6-(trifluoromethyl)-" "cyclohexane, 1-trifluoromethyl-1,2,2,3,3,4,4,5,5,6,6-undecafluoro-" "perfluoro(methylcyclohexane), (pmch)" "s061" );

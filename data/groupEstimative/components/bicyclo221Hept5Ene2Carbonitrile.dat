@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Bicyclo[2.2.1]hept-5-ene-2-carbonitrile  (C8H9N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        bicyclo221Hept5Ene2Carbonitrile;
+formula     C8H9N;
+reviewStatus interim;
+InChIKey    BMAXQTDMWYDIJX-UHFFFAOYSA-N;
+MW          119.167;      // g/mol [origin=calculated method=formula-sum]
+Tc          739.61;      // K   [origin=predictive method=Tb/0.65]
+Pc          43.161;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2835;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          480.74;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45035.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2756408  1791.2667  -61.2364);
+    Trange        (290.0  500.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1319.1218 -1.0396038 0.00032308407);
+    Trange        (290.0  480.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8235348  0.00157829  0);
+    Trange        (290.0  480.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.7465;
+        B     1722.355;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  480.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.06127727;
+    B     0;
+    Tc    739.61;
+    n     0.979292;
+    Tmin  290.0;
+    Tmax  480.7;
+}

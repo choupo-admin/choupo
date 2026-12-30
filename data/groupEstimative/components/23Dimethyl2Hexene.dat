@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,3-dimethyl-2-hexene  (C8H16, CAS 7145-20-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,3-dimethyl-2-hexene  (C8H16)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        23Dimethyl2Hexene;
 formula     C8H16;
+reviewStatus interim;
 CAS         7145-20-2;
 InChIKey    RGYAVZGBAJFMIZ-UHFFFAOYSA-N;
 MW          112.216;      // g/mol [origin=calculated method=formula-sum]
-Tc          565.43;      // K   [origin=predictive method=joback]
-Pc          27.014;      // bar [origin=predictive method=joback]
-omega       0.3167;      // -   [origin=predictive method=lee-kesler]
-Tb          386.56;      // K   [origin=predictive method=joback]
-HvapTb      33520.0;      // J/mol [origin=predictive method=joback]
+Tc          604.41;      // K   [origin=predictive method=Tb/0.65]
+Pc          37.583;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2309;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          392.86;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      36161.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.9903784  1297.4052  -67.2637);
+    Trange        (200.0  412.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1078.1349 -1.2923113 0.00059191332);
+    Trange        (200.0  392.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0290593  0.00144905  0);
+    Trange        (200.0  392.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.647491;
+        B     869.34656;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  392.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4231426;
+        D     -0.00226392;
+        E     0;
+        Tmin  200.0;
+        Tmax  392.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.069673771;
+    B     0;
+    Tc    604.41;
+    n     1.61941;
+    Tmin  200.0;
+    Tmax  392.9;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -112336.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     452.305;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 39700.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 4; } { group CH2; count 2; } { group dC; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3-dimethylhex-2-ene" "2-hexene, 2,3-dimethyl-" "trimethylpentene" "2-hexene,3-dimethyl-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -110810.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     452.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=79600.0
-}

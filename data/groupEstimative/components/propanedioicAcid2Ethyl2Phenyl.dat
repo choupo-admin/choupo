@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propanedioic acid, 2-ethyl-2-phenyl-  (C11H12O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        propanedioicAcid2Ethyl2Phenyl;
+formula     C11H12O4;
+reviewStatus interim;
+InChIKey    KDEAZJJSARLKAO-UHFFFAOYSA-N;
+MW          208.213;      // g/mol [origin=calculated method=formula-sum]
+Tc          951.28;      // K   [origin=predictive method=Tb/0.65]
+Pc          102.739;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5638;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          618.33;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      74834.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8903008  2333.7071  -140.563);
+    Trange        (200.0  638.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1631.1525 -1.4948377 0.00051663473);
+    Trange        (200.0  618.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4926535  0.00126144  0);
+    Trange        (200.0  618.3);
+}
+surfaceTension   // network, screening only
+{
+    A     0.062113934;
+    B     0;
+    Tc    951.28;
+    n     1.14464;
+    Tmin  200.0;
+    Tmax  618.3;
+}

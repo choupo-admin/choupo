@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: trans-2,2-Dimethyl-3-(2-methyl-1-propenyl) cyclopropanecarboxylic acid  (C10H16O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        trans22Dimethyl32Methyl1PropenylCyclopropanecarboxylicAcid;
+formula     C10H16O2;
+reviewStatus interim;
+InChIKey    XLOPRKKSAJMMEW-JGVFFNPUSA-N;
+MW          168.236;      // g/mol [origin=calculated method=formula-sum]
+Tc          821.70;      // K   [origin=predictive method=Tb/0.65]
+Pc          76.728;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4745;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          534.10;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58773.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7897226  2126.6801  -89.5639);
+    Trange        (300.0  554.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1268.3232 -0.99795808 0.00030500357);
+    Trange        (300.0  534.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2428177  0.00172004  0);
+    Trange        (300.0  534.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.229114;
+        B     2952.7603;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  534.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6575024;
+        D     -0.00108058;
+        E     0;
+        Tmin  300.0;
+        Tmax  534.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.046195155;
+    B     0;
+    Tc    821.70;
+    n     1.01899;
+    Tmin  300.0;
+    Tmax  534.1;
+}

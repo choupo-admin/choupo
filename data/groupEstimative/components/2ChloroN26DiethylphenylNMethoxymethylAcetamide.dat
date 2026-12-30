@@ -1,0 +1,84 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-chloro-N -(2,6-diethylphenyl)-N -(methoxymethyl)acetamide  (C14H20ClNO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2ChloroN26DiethylphenylNMethoxymethylAcetamide;
+formula     C14H20ClNO2;
+reviewStatus interim;
+InChIKey    XCSGPAVHZFQHGE-UHFFFAOYSA-N;
+MW          269.769;      // g/mol [origin=calculated method=formula-sum]
+Tc          896.84;      // K   [origin=predictive method=Tb/0.65]
+Pc          71.918;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4526;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          582.95;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63149.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          315.90;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7226875  2292.2663  -96.984);
+    Trange        (315.9  602.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1403.8082 -1.1504563 0.00035764103);
+    Trange        (315.9  582.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.702747  0.00131319  0);
+    Trange        (315.9  582.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.721632;
+        B     2715.3545;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  315.9;
+        Tmax  582.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7420842;
+        D     -0.00072154;
+        E     0;
+        Tmin  315.9;
+        Tmax  582.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.057064474;
+    B     0;
+    Tc    896.84;
+    n     1.37619;
+    Tmin  315.9;
+    Tmax  582.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-32.942605 1.3997905 -0.00091836038 2.3771369e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -380835.5;      // J/mol ideal gas [network, indicative only]
+    s_298     676.205;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 99076.0; }
+}

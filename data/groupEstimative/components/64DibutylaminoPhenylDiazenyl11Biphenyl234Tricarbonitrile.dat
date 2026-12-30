@@ -1,0 +1,21 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-((4-(dibutylamino)phenyl)diazenyl)-[1,1'-biphenyl]-2,3',4'-tricarbonitrile  (C29H28N6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        64DibutylaminoPhenylDiazenyl11Biphenyl234Tricarbonitrile;
+formula     C29H28N6;
+reviewStatus interim;
+InChIKey    HAMSLYWLCPCWNZ-UHFFFAOYSA-N;
+MW          460.585;      // g/mol [origin=calculated method=formula-sum]
+Tm          469.05;      // K   [origin=measured]
+surfaceTension   // network, screening only
+{
+    A     0.092774009;
+    B     0;
+    Tc    1153.85;
+    n     3.12782;
+    Tmin  469.1;
+    Tmax  550.0;
+}

@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: ethyl perfluorooctanoate  (C10H5F15O2, CAS 3108-24-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: ethyl perfluorooctanoate  (C10H5F15O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        ethylPerfluorooctanoate;
 formula     C10H5F15O2;
+reviewStatus interim;
 CAS         3108-24-5;
 InChIKey    JTOFFHFAQBLPTM-UHFFFAOYSA-N;
 MW          442.118;      // g/mol [origin=calculated method=formula-sum]
-Tc          579.76;      // K   [origin=predictive method=joback]
-Pc          13.566;      // bar [origin=predictive method=joback]
-omega       0.7682;      // -   [origin=predictive method=lee-kesler]
-Tb          453.06;      // K   [origin=predictive method=joback]
-HvapTb      23934.0;      // J/mol [origin=predictive method=joback]
+Tc          677.80;      // K   [origin=predictive method=Tb/0.65]
+Pc          46.966;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3032;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          440.57;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      43597.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1563961  1468.423  -86.789);
+    Trange        (290.0  460.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2094.5632 -1.7829006 0.00059588035);
+    Trange        (290.0  440.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.8964005  0.0011285  0);
+    Trange        (290.0  440.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.8852;
+        B     1727.1088;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  440.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.2423134;
+        D     -0.00113253;
+        E     0;
+        Tmin  290.0;
+        Tmax  440.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.044456927;
+    B     0;
+    Tc    677.80;
+    n     1.42576;
+    Tmin  290.0;
+    Tmax  440.6;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +75,15 @@ idealGasHeatCapacity
     coefficients  (-60.739 1.95662 -0.0018742 6.38e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CF3; count 1; } { group CF2; count 6; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 1; } { group CH2; count 1; } { group C; count 7; } { group F; count 15; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "ethyl 2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecakis(fluoranyl)octanoate" "ethyl perfluorocaprylate" "ethyl 2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecafluorooctanoate" "octanoic acid, 2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecafluoro-, ethyl ester" "ethyl perfluorooctanonate" "octanoic acid, pentadecafluoro-, ethyl ester" "2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecafluoro-octanoic acid ethyl ester" "octanoic acid,2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecafluoro-, ethyl ester" "octanoicacid, pentadecafluoro-, ethyl ester (6ci,7ci,8ci,9ci);ethyl pentadecafluorooctanoate;ethyl perfluorooctanoate;" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -3569910.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     800.19;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-3179320.0
 }
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CF3; count 1; } { group CF2; count 6; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group C; count 7; } { group F; count 15; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "ethyl 2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecakis(fluoranyl)octanoate" "ethyl perfluorocaprylate" "ethyl 2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecafluorooctanoate" "octanoic acid, 2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecafluoro-, ethyl ester" "ethyl perfluorooctanonate" "octanoic acid, pentadecafluoro-, ethyl ester" "2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecafluoro-octanoic acid ethyl ester" "octanoic acid,2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecafluoro-, ethyl ester" "octanoicacid, pentadecafluoro-, ethyl ester (6ci,7ci,8ci,9ci);ethyl pentadecafluorooctanoate;ethyl perfluorooctanoate;" );

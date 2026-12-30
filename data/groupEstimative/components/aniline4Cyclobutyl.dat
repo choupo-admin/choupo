@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: aniline, 4-cyclobutyl-  (C10H13N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        aniline4Cyclobutyl;
+formula     C10H13N;
+reviewStatus interim;
+InChIKey    STQVTMCLQCBATO-UHFFFAOYSA-N;
+MW          147.221;      // g/mol [origin=calculated method=formula-sum]
+Tc          838.26;      // K   [origin=predictive method=Tb/0.65]
+Pc          62.837;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4099;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          544.87;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56532.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6525741  2170.9809  -77.6758);
+    Trange        (200.0  564.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1365.4412 -1.1849357 0.00040011966);
+    Trange        (200.0  544.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.093581  0.00159463  0);
+    Trange        (200.0  544.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.132833;
+        B     2508.5398;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  544.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7808384;
+        D     -0.00043708;
+        E     0;
+        Tmin  200.0;
+        Tmax  544.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.061225815;
+    B     0;
+    Tc    838.26;
+    n     0.919802;
+    Tmin  200.0;
+    Tmax  544.9;
+}

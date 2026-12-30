@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinoline, 4-(4-diethylamino-1-methylbutylamino)-6-methoxy-  (C19H29N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinoline44Diethylamino1Methylbutylamino6Methoxy;
+formula     C19H29N3O;
+reviewStatus interim;
+InChIKey    FUPRESGGKITVQE-UHFFFAOYSA-N;
+MW          315.461;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1360.6362 -1.1885488 0.00040289521);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.123047  0.00085514  0);
+    Trange        (200.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.871704;
+        B     4636.2744;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.814695;
+        D     -0.00023585;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.075131718;
+    B     0;
+    Tc    1153.85;
+    n     2.50827;
+    Tmin  200.0;
+    Tmax  550.0;
+}

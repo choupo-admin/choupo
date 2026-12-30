@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Bismark Brown Y  (C21H24N8)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        bismarkBrownY;
+formula     C21H24N8;
+reviewStatus interim;
+InChIKey    SOJKLCSQJMPLCK-UHFFFAOYSA-N;
+MW          388.479;      // g/mol [origin=calculated method=formula-sum]
+Tc          623.51;      // K   [origin=predictive method=Tb/0.65]
+Pc          5.837;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.1000;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          405.28;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      16877.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (2.1742375  876.18795  -1.23373);
+    Trange        (200.0  425.3);
+}

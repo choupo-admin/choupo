@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: methyl 3-bromopropionate  (C4H7BrO2, CAS 3395-91-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Methyl 3-bromopropanoate  (C4H7BrO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        methyl3Bromopropionate;
 formula     C4H7BrO2;
+reviewStatus interim;
 CAS         3395-91-3;
 InChIKey    KQEVIFKPZOGBMZ-UHFFFAOYSA-N;
 MW          167.002;      // g/mol [origin=calculated method=formula-sum]
-Tc          610.58;      // K   [origin=predictive method=joback]
-Pc          42.831;      // bar [origin=predictive method=joback]
-omega       0.4764;      // -   [origin=predictive method=lee-kesler]
-Tb          415.50;      // K   [origin=predictive method=joback]
-HvapTb      38340.0;      // J/mol [origin=predictive method=joback]
+Tc          680.97;      // K   [origin=predictive method=Tb/0.65]
+Pc          54.784;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3661;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          442.63;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      43947.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5728016  1780.2193  -52.8367);
+    Trange        (200.0  462.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1923.9304 -1.7268489 0.00061671638);
+    Trange        (200.0  442.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0400445  0.00103275  0);
+    Trange        (200.0  442.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.607822;
+        B     1591.7419;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  442.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6526366;
+        D     -0.00132187;
+        E     0;
+        Tmin  200.0;
+        Tmax  442.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.06937907;
+    B     0;
+    Tc    680.97;
+    n     1.08408;
+    Tmin  200.0;
+    Tmax  442.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (32.852 0.36722 -0.0001706 1.34e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (14.234295 0.43911605 -0.00027576128 6.6693608e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -412045.5;      // J/mol ideal gas [network, indicative only]
+    s_298     425.377;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 52803.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group Br; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl 3-bromanylpropanoate" "methyl 3-bromopropanoate" "propanoic acid, 3-bromo-, methyl ester" "methyl beta-bromopropionate" "propionic acid, 3-bromo-, methyl ester" "beta-bromopropionic acid, methyl ester" "3-bromopropanoic acid methyl ester" "methyl .beta.-bromopropionate" "3-bromopropionic acid methyl ester" "3-bromo-propionic acid methyl ester" ".beta.-bromopropionic acid, methyl ester" "propionic acid, 3-bromo-, methyl ester (8ci)" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -416840.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     414.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-313250.0
-}

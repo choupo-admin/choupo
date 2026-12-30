@@ -1,31 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,5-dibromotoluene  (C7H6Br2, CAS 615-59-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,4-Dibromo-2-methylben-zene  (C7H6Br2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        25Dibromotoluene;
 formula     C7H6Br2;
+reviewStatus interim;
 CAS         615-59-8;
 InChIKey    QKEZTJYRBHOKHH-UHFFFAOYSA-N;
 MW          249.933;      // g/mol [origin=calculated method=formula-sum]
-Tc          781.31;      // K   [origin=predictive method=joback]
-Pc          47.497;      // bar [origin=predictive method=joback]
-omega       0.4891;      // -   [origin=predictive method=lee-kesler]
-Tb          528.72;      // K   [origin=predictive method=joback]
-HvapTb      47646.0;      // J/mol [origin=predictive method=joback]
+Tc          788.72;      // K   [origin=predictive method=Tb/0.65]
+Pc          46.291;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3088;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          512.66;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48672.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3917416  1988.7218  -59.2425);
+    Trange        (280.0  532.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2432.4043 -1.8470133 0.00055389487);
+    Trange        (280.0  512.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8714666  0.00127115  0);
+    Trange        (280.0  512.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.096004;
+        B     1562.6609;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  280.0;
+        Tmax  512.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.071295009;
+    B     0;
+    Tc    788.72;
+    n     1.188;
+    Tmin  280.0;
+    Tmax  512.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (7.6 0.54732 -0.00039692 1.16e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-23.087931 0.6713633 -0.00056634878 1.9426228e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   87154.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     355.806;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 57624.0; }
 }
 groups
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Br; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,4-bis(bromanyl)-2-methyl-benzene" "benzene, 1,4-dibromo-2-methyl-" "1,4-dibromo-2-methylbenzene" "2,5-dibromo toluene" "1,4-dibromo-2-methyl-benzene" "toluene, 2,5-dibromo-" "benzene,4-dibromo-2-methyl-" "p312" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   78440.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     411.99;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=129850.0
-}

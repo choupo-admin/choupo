@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,3-oxazole  (C3H3NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        13Oxazole;
+formula     C3H3NO;
+reviewStatus interim;
+InChIKey    ZCQWOFVYLHDMMC-UHFFFAOYSA-N;
+MW          69.063;      // g/mol [origin=calculated method=formula-sum]
+Tc          531.90;      // K   [origin=measured]
+Pc          68.184;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1128;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          315.42;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      28988.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1121137  1107.9915  -45.6041);
+    Trange        (200.0  335.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1643.3727 -2.2855598 0.0012131737);
+    Trange        (200.0  315.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.4665317  0.00075821  0);
+    Trange        (200.0  315.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.606504;
+        B     889.86475;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  315.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.089188863;
+    B     0;
+    Tc    531.90;
+    n     1.31497;
+    Tmin  200.0;
+    Tmax  315.4;
+}

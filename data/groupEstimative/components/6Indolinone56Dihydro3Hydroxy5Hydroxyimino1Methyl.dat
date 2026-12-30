@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 6-Indolinone, 5,6-dihydro-3-hydroxy-5-hydroxyimino-1-methyl-  (C9H10N2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        6Indolinone56Dihydro3Hydroxy5Hydroxyimino1Methyl;
+formula     C9H10N2O3;
+reviewStatus interim;
+InChIKey    BTEOLOXYMGOWDZ-UHFFFAOYSA-N;
+MW          194.190;      // g/mol [origin=calculated method=formula-sum]

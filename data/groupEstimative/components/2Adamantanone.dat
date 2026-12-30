@@ -1,0 +1,43 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-adamantanone  (C10H14O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Adamantanone;
+formula     C10H14O;
+reviewStatus interim;
+InChIKey    IYKFYARMMIESOX-UHFFFAOYSA-N;
+MW          150.221;      // g/mol [origin=calculated method=formula-sum]
+Tc          789.75;      // K   [origin=predictive method=Tb/0.65]
+Pc          30.939;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1692;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          513.34;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      43891.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          557.50;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8867992  1731.3561  -67.2391);
+    Trange        (363.3  533.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.8898305  0.00178239  0);
+    Trange        (363.3  513.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.875773;
+        B     2368.658;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  363.3;
+        Tmax  513.3;
+    }
+}

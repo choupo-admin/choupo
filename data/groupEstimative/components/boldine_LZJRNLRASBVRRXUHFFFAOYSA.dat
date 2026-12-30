@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: boldine  (C19H21NO4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        boldine_LZJRNLRASBVRRXUHFFFAOYSA;
+formula     C19H21NO4;
+reviewStatus interim;
+InChIKey    LZJRNLRASBVRRX-UHFFFAOYSA-N;
+MW          327.380;      // g/mol [origin=calculated method=formula-sum]

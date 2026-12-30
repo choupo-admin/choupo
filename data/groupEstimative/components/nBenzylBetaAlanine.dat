@@ -1,0 +1,78 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-benzyl-.beta.-alanine  (C10H13NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nBenzylBetaAlanine;
+formula     C10H13NO2;
+reviewStatus interim;
+InChIKey    QRDUQWYMGXZIKM-UHFFFAOYSA-N;
+MW          179.219;      // g/mol [origin=calculated method=formula-sum]
+Tc          900.77;      // K   [origin=predictive method=Tb/0.65]
+Pc          104.029;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5696;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          585.50;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70726.4;      // J/mol [origin=derived method=Clapeyron]
+Tm          457.00;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9361228  2255.7272  -127.986);
+    Trange        (457.0  605.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1479.6152 -1.3525577 0.00044300417);
+    Trange        (457.0  585.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3280766  0.00156123  0);
+    Trange        (457.0  585.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.539757;
+        B     3434.3198;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  457.0;
+        Tmax  585.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.613738;
+        D     -0.00065395;
+        E     0;
+        Tmin  457.0;
+        Tmax  585.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.051424609;
+    B     0;
+    Tc    900.77;
+    n     0.88298;
+    Tmin  457.0;
+    Tmax  585.5;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -288949.5;      // J/mol ideal gas [network, indicative only]
+    s_298     533.795;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 103612.0; }
+}

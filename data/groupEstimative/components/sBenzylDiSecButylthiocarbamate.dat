@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: S-Benzyl di-sec-butylthiocarbamate  (C16H25NOS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        sBenzylDiSecButylthiocarbamate;
+formula     C16H25NOS;
+reviewStatus interim;
+InChIKey    PHSUVQBHRAWOQD-UHFFFAOYSA-N;
+MW          279.442;      // g/mol [origin=calculated method=formula-sum]
+Tc          1023.67;      // K   [origin=predictive method=Tb/0.65]
+Pc          49.262;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3208;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          665.38;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66338.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2390532  2289.8013  -124.487);
+    Trange        (200.0  685.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1305.3338 -1.0544707 0.00032598109);
+    Trange        (200.0  665.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8375547  0.00113529  0);
+    Trange        (200.0  665.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.800592;
+        B     3236.0535;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  665.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.056845699;
+    B     0;
+    Tc    1023.67;
+    n     1.6585;
+    Tmin  200.0;
+    Tmax  665.4;
+}

@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 10H-Pyrimido[5,4-b][1,4]benzothiazine, 2-amino-  (C10H8N4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        10HPyrimido54B14Benzothiazine2Amino;
+formula     C10H8N4S;
+reviewStatus interim;
+InChIKey    FSHNMTIIBBCEFK-UHFFFAOYSA-N;
+MW          216.262;      // g/mol [origin=calculated method=formula-sum]

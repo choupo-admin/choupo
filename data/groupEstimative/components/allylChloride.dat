@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: allyl chloride  (C3H5Cl, CAS 107-05-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-chloro-1-propene  (C3H5Cl)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        allylChloride;
 formula     C3H5Cl;
+reviewStatus interim;
 CAS         107-05-1;
 InChIKey    OSDWBNJEKMUWAV-UHFFFAOYSA-N;
 MW          76.523;      // g/mol [origin=calculated method=formula-sum]
-Tc          477.76;      // K   [origin=predictive method=joback]
-Pc          44.385;      // bar [origin=predictive method=joback]
-omega       0.2015;      // -   [origin=predictive method=lee-kesler]
-Tb          302.35;      // K   [origin=predictive method=joback]
-HvapTb      25987.0;      // J/mol [origin=predictive method=joback]
+Tc          513.80;      // K   [origin=measured]
+Pc          52.857;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1639;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          316.82;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      28667.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.1381962  1144.7229  -39.8123);
+    Trange        (200.0  336.8);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1387.5868 -1.8011884 0.00090445774);
+    Trange        (200.0  316.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.5213501  0.00098775  0);
+    Trange        (200.0  316.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.749379;
+        B     789.18158;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  316.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.3160812;
+        D     -0.00254009;
+        E     0;
+        Tmin  200.0;
+        Tmax  316.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.10246168;
+    B     0;
+    Tc    513.80;
+    n     1.75321;
+    Tmin  200.0;
+    Tmax  316.8;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (10.061 0.2756 -0.0001827 5.09e-08);
-    Trange        (200 1000);
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (-8.1864851 0.35141126 -0.00026428335 8.5130803e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -1922.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     306.640;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 29900.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH2; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-chloranylprop-1-ene" "3-chloro-1-propene" "1-propene, 3-chloro-" "3-chloroprop-1-ene" "chlorallylene" "3-chloropropene" "3-chloropropylene" "3-chloropropene-1" "2-propenyl chloride" "1-chloro-2-propene" "propene, 3-chloro-" "allylchlorid" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   4440.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     301.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=50290.0
-}

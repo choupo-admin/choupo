@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinazoline, 5-chloro-3,4-dihydro-4-hydroxy-  (C8H7ClN2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinazoline5Chloro34Dihydro4Hydroxy;
+formula     C8H7ClN2O;
+reviewStatus interim;
+InChIKey    MQUDTNRJGJCGHO-UHFFFAOYSA-N;
+MW          182.607;      // g/mol [origin=calculated method=formula-sum]
+Tc          915.41;      // K   [origin=predictive method=Tb/0.65]
+Pc          36.425;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2247;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          595.02;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53371.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0637607  2091.3807  -79.6518);
+    Trange        (200.0  615.0);
+}

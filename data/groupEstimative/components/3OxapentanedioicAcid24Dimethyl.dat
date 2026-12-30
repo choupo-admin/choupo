@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Oxapentanedioic acid, 2,4-dimethyl-  (C6H10O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3OxapentanedioicAcid24Dimethyl;
+formula     C6H10O5;
+reviewStatus interim;
+InChIKey    FBYFHODQAUBIOO-UHFFFAOYSA-N;
+MW          162.141;      // g/mol [origin=calculated method=formula-sum]
+Tc          896.82;      // K   [origin=predictive method=Tb/0.65]
+Pc          150.000;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.6880;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          582.93;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      77083.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.2437983  2315.606  -140.859);
+    Trange        (390.0  602.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1669.2484 -1.4899193 0.00048678863);
+    Trange        (390.0  582.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2222048  0.00142351  0);
+    Trange        (390.0  582.9);
+}
+surfaceTension   // network, screening only
+{
+    A     0.051386751;
+    B     0;
+    Tc    896.82;
+    n     0.812562;
+    Tmin  390.0;
+    Tmax  582.9;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (33.213489 0.60058563 -0.00030449944 4.0670056e-08);
+    Trange        (298.15  1000);
+}

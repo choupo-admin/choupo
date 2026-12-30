@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethyl N -benzoyl-N -(3,4-dichlorophenyl)-(dl)-alaninate  (C18H17Cl2NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethylNBenzoylN34DichlorophenylDlAlaninate;
+formula     C18H17Cl2NO3;
+reviewStatus interim;
+InChIKey    SLCGUGMPSUYJAY-UHFFFAOYSA-N;
+MW          366.238;      // g/mol [origin=calculated method=formula-sum]
+Tc          1066.17;      // K   [origin=predictive method=Tb/0.65]
+Pc          57.207;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3708;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          693.01;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71971.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          341.70;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3819444  2446.6573  -133.934);
+    Trange        (341.7  713.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1593.5212 -1.3040771 0.00039247724);
+    Trange        (341.7  693.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.9507347  0.00111917  0);
+    Trange        (341.7  693.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.272901;
+        B     3798.7109;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  341.7;
+        Tmax  693.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.063080217;
+    B     0;
+    Tc    1066.17;
+    n     1.78713;
+    Tmin  341.7;
+    Tmax  693.0;
+}

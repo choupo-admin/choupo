@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methyl(trifluoromethyl)phosphinous acid, methyl ester  (C3H6F3OP)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methylTrifluoromethylPhosphinousAcidMethylEster;
+formula     C3H6F3OP;
+reviewStatus interim;
+InChIKey    AWWOAHHRMGWTOT-UHFFFAOYSA-N;
+MW          146.048;      // g/mol [origin=calculated method=formula-sum]
+Tc          514.60;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.078;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2671;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          334.49;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      30856.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2337071  1240.8772  -40.9969);
+    Trange        (200.0  354.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (2169.8139 -4.2340293 0.002892982);
+    Trange        (200.0  334.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8163953  0.00165464  0);
+    Trange        (200.0  334.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.191543;
+        B     982.62036;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  334.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.498532;
+        D     -0.00312475;
+        E     0;
+        Tmin  200.0;
+        Tmax  334.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.19977176;
+    B     0;
+    Tc    514.60;
+    n     2.89269;
+    Tmin  200.0;
+    Tmax  334.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (13.891385 0.40253663 -0.00026379187 6.6706586e-08);
+    Trange        (298.15  1000);
+}

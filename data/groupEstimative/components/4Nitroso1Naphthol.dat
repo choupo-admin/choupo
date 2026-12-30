@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Nitroso-1-naphthol  (C10H7NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Nitroso1Naphthol;
+formula     C10H7NO2;
+reviewStatus interim;
+InChIKey    ZVNOVIBCAIDQOE-UHFFFAOYSA-N;
+MW          173.171;      // g/mol [origin=calculated method=formula-sum]
+Tc          972.93;      // K   [origin=predictive method=Tb/0.65]
+Pc          53.815;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3512;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          632.41;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64426.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3413309  2233.9642  -117.147);
+    Trange        (450.0  652.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1860195  0.00149694  0);
+    Trange        (450.0  632.4);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -20500.0;      // J/mol ideal gas [measured]
+    s_298     412.261;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 85175.0; }
+}

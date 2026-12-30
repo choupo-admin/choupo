@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,5-Dimethyl-4-acetaminophenol  (C10H13NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        25Dimethyl4Acetaminophenol;
+formula     C10H13NO2;
+reviewStatus interim;
+InChIKey    ZZGMQEZPGPGACB-UHFFFAOYSA-N;
+MW          179.219;      // g/mol [origin=calculated method=formula-sum]
+Tc          967.27;      // K   [origin=predictive method=Tb/0.65]
+Pc          73.694;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4551;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          628.73;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69767.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.619695  2309.2402  -128.238);
+    Trange        (200.0  648.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1590.2778 -1.5158388 0.0005386763);
+    Trange        (200.0  628.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.560474  0.00103976  0);
+    Trange        (200.0  628.7);
+}
+surfaceTension   // network, screening only
+{
+    A     0.066660349;
+    B     0;
+    Tc    967.27;
+    n     1.15489;
+    Tmin  200.0;
+    Tmax  628.7;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-28.693774 1.0171408 -0.00068297395 1.8043347e-07);
+    Trange        (298.15  1000);
+}

@@ -1,31 +1,67 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1,1'-biphenyl, 2,3',4,4'-tetrachloro-  (C12H6Cl4, CAS 32598-10-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,3′,4,4′-tetrachlorobiphenyl  (C12H6Cl4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        11Biphenyl2344Tetrachloro;
 formula     C12H6Cl4;
+reviewStatus interim;
 CAS         32598-10-0;
 InChIKey    RKLLTEAEZIJBAU-UHFFFAOYSA-N;
-MW          291.98;      // g/mol [origin=calculated method=formula-sum]
-Tc          963.63;      // K   [origin=predictive method=joback]
-Pc          27.240;      // bar [origin=predictive method=joback]
-omega       0.6141;      // -   [origin=predictive method=lee-kesler]
-Tb          697.16;      // K   [origin=predictive method=joback]
-HvapTb      67046.0;      // J/mol [origin=predictive method=joback]
+MW          291.980;      // g/mol [origin=calculated method=formula-sum]
+Tc          986.81;      // K   [origin=predictive method=Tb/0.65]
+Pc          42.320;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2747;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          641.43;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60233.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          398.40;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2012466  2301.8543  -92.7833);
+    Trange        (398.4  661.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3952168  0.00115316  0);
+    Trange        (398.4  641.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.173501;
+        B     2332.8105;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  398.4;
+        Tmax  641.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.059493861;
+    B     0;
+    Tc    986.81;
+    n     1.30693;
+    Tmin  398.4;
+    Tmax  641.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (32.93 0.7752 -0.00050484 1.19e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-32.991777 1.1875738 -0.0010406631 3.6499771e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   73210.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     519.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=188740.0
 }
 groups
 {
@@ -33,9 +69,3 @@ groups
     joback ( { group dCH_ring; count 6; } { group dC_ring; count 6; } { group Cl; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2-bis(chloranyl)-4-(2,4-dichlorophenyl)benzene" "2,3',4,4'-tetrachlorobiphenyl" "biphenyl, 2,3',4,4'-tetrachloro-" "pcb 66" "2,4,3',4'-tetrachlorobiphenyl" "3,4,2',4'-tetrachlorobiphenyl" "2,3',4,4'-tetrachloro-1,1'-biphenyl" "2,4,3',4'-tcb" "1,1'-biphenyl,2,3',4,4'-tetrachloro-" "1,2-dichloro-4-(2,4-dichlorophenyl)benzene" "1,1'-biphenyl, 2,3',4,4'-tetrachloro- (9ci)" "biphenyl,2,3',4,4'-tetrachloro- (8ci); 2,3',4,4'-tetrachloro-1,1'-biphenyl;2,3',4,4'-tetrachlorobiphenyl; 2,4,3',4'-tetrachlorobiphenyl;3,4,2',4'-tetrachlorobiphenyl; pcb 66" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   73210.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     519.59;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=188740.0
-}

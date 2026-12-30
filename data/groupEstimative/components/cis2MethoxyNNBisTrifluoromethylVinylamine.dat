@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cis-2-methoxy-N, N -bis(trifluoromethyl)vinylamine  (C5H5F6NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cis2MethoxyNNBisTrifluoromethylVinylamine;
+formula     C5H5F6NO;
+reviewStatus interim;
+InChIKey    JEPGLCIHEUJEQO-IHWYPQMZSA-N;
+MW          209.089;      // g/mol [origin=calculated method=formula-sum]
+Tc          597.01;      // K   [origin=predictive method=Tb/0.65]
+Pc          44.617;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2908;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          388.05;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      37208.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2153269  1373.0097  -61.8941);
+    Trange        (200.0  408.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (2212.2431 -3.5869242 0.0020804251);
+    Trange        (200.0  388.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1664795  0.00146681  0);
+    Trange        (200.0  388.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.356108;
+        B     1201.1724;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  388.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.13609816;
+    B     0;
+    Tc    597.01;
+    n     2.80305;
+    Tmin  200.0;
+    Tmax  388.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-5.7724069 0.82944433 -0.00070260228 2.3028218e-07);
+    Trange        (298.15  1000);
+}

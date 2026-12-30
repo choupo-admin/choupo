@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyridine, 3-mercapto-1-methyl-  (C6H9NS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyridine3Mercapto1Methyl;
+formula     C6H9NS;
+reviewStatus interim;
+InChIKey    JNFIGILOMLKHPP-UHFFFAOYSA-N;
+MW          127.205;      // g/mol [origin=calculated method=formula-sum]
+Tc          695.11;      // K   [origin=predictive method=Tb/0.65]
+Pc          52.532;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3521;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          451.82;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44317.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5366835  1810.488  -52.2416);
+    Trange        (200.0  471.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1351.5319 -1.1588642 0.00039762384);
+    Trange        (200.0  451.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9730077  0.0012796  0);
+    Trange        (200.0  451.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.898066;
+        B     1213.8771;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  451.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4200718;
+        D     -0.00136416;
+        E     0;
+        Tmin  200.0;
+        Tmax  451.8;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.070983685;
+    B     0;
+    Tc    695.11;
+    n     1.00646;
+    Tmin  200.0;
+    Tmax  451.8;
+}

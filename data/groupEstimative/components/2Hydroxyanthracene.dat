@@ -1,31 +1,67 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-hydroxyanthracene  (C14H10O, CAS 613-14-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-Anthranol  (C14H10O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Hydroxyanthracene;
 formula     C14H10O;
+reviewStatus interim;
 CAS         613-14-9;
 InChIKey    BQBWUVWMUXGILF-UHFFFAOYSA-N;
 MW          194.233;      // g/mol [origin=calculated method=formula-sum]
-Tc          932.45;      // K   [origin=predictive method=joback]
-Pc          38.723;      // bar [origin=predictive method=joback]
-omega       0.7440;      // -   [origin=predictive method=lee-kesler]
-Tb          670.16;      // K   [origin=predictive method=joback]
-HvapTb      65990.0;      // J/mol [origin=predictive method=joback]
+Tc          1039.27;      // K   [origin=predictive method=Tb/0.65]
+Pc          38.047;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2342;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          675.53;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      62595.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9838609  2208.8043  -120.293);
+    Trange        (480.0  695.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.41112  0.00117796  0);
+    Trange        (480.0  675.5);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.0205406;
+        D     0.00040123;
+        E     0;
+        Tmin  480.0;
+        Tmax  675.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.054116371;
+    B     0;
+    Tc    1039.27;
+    n     0.752169;
+    Tmin  480.0;
+    Tmax  675.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-101.25 1.3426 -0.00123176 4.513e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-79.151637 1.2563819 -0.0010182265 3.3538932e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   43187.0;      // J/mol ideal gas [network, indicative only]
+    s_298     430.060;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 106563.0; }
 }
 groups
 {
@@ -33,9 +69,3 @@ groups
     joback ( { group dCH_ring; count 9; } { group dC_ring; count 5; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "anthracen-2-ol" "2-anthracenol" "2-anthranol" "2-anthrol" "beta-hydroxyanthracene" "2-anthrol (8ci)" ".beta.-hydroxyanthracene" "2-anthracenol (9ci)" "2-anthrol;anthracen-2-ol;" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   97600.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     397.42;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=228460.0
-}

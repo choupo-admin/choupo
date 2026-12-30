@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-tert-butyl-2,2,4,4-tetramethylpentan-3-ol  (C13H28O, CAS 41902-42-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Tri-tert-butylmethanol  (C13H28O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3TertButyl2244Tetramethylpentan3Ol;
 formula     C13H28O;
+reviewStatus interim;
 CAS         41902-42-5;
 InChIKey    LIUBOLYWYDGCSJ-UHFFFAOYSA-N;
 MW          200.366;      // g/mol [origin=calculated method=formula-sum]
-Tc          766.42;      // K   [origin=predictive method=joback]
-Pc          18.937;      // bar [origin=predictive method=joback]
-omega       0.6772;      // -   [origin=predictive method=lee-kesler]
-Tb          576.30;      // K   [origin=predictive method=joback]
-HvapTb      56027.0;      // J/mol [origin=predictive method=joback]
+Tc          766.68;      // K   [origin=predictive method=Tb/0.65]
+Pc          40.667;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2583;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          498.34;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      46762.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          390.00;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0919403  1697.6612  -82.8805);
+    Trange        (390.0  518.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1023.0537 -0.71231166 0.00019497915);
+    Trange        (390.0  498.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6502316  0.00178194  0);
+    Trange        (390.0  498.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.185307;
+        B     3997.0564;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  390.0;
+        Tmax  498.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.0222086;
+        D     -0.00062432;
+        E     0;
+        Tmin  390.0;
+        Tmax  498.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.031239618;
+    B     0;
+    Tc    766.68;
+    n     0.697657;
+    Tmin  390.0;
+    Tmax  498.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-101.53 1.77618 -0.001401 4.409e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-47.299323 1.4948212 -0.00090130726 2.1527928e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -498880.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     557.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-66880.0
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 9; } { group C; count 4; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-tert-butyl-2,2,4,4-tetramethyl-pentan-3-ol" "3-pentanol, 3-(1,1-dimethylethyl)-2,2,4,4-tetramethyl-" "3-tert-butyl-2,2,4,4-tetramethyl-3-pentanol" "2,2,4,4-tetramethyl-3-t-butyl-pentane-3-ol" "2,2,4,4-tetramethyl-3-tert-butyl-pentan-3-ol" "3-(tert-butyl)-2,2,4,4-tetramethylpentan-3-ol" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -498880.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     557.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-66880.0
-}

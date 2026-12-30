@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: cyclohexanemethanol  (C7H14O, CAS 100-49-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: cyclohexylmethanol  (C7H14O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        cyclohexanemethanol;
 formula     C7H14O;
+reviewStatus interim;
 CAS         100-49-2;
 InChIKey    VSSAZBXXNIABDN-UHFFFAOYSA-N;
 MW          114.188;      // g/mol [origin=calculated method=formula-sum]
-Tc          664.37;      // K   [origin=predictive method=joback]
-Pc          39.407;      // bar [origin=predictive method=joback]
-omega       0.6710;      // -   [origin=predictive method=lee-kesler]
-Tb          471.49;      // K   [origin=predictive method=joback]
-HvapTb      48284.0;      // J/mol [origin=predictive method=joback]
+Tc          703.16;      // K   [origin=predictive method=Tb/0.65]
+Pc          67.165;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4266;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          457.05;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49144.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5853983  1706.7816  -84.3656);
+    Trange        (240.0  477.1);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1171.1255 -0.90469235 0.00028161876);
+    Trange        (240.0  457.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  3.8836329  0.006270918  -3.2557e-06);
+    Trange        (240.0  457.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -18.019773;
+        B     4310.812;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  240.0;
+        Tmax  457.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5885784;
+        D     -0.00120843;
+        E     0;
+        Tmin  240.0;
+        Tmax  457.1;
+    }
+}
+surfaceTension   // measured-fit
+{
+    A     0.052623693;
+    B     0;
+    Tc    703.16;
+    n     0.870877;
+    Tmin  240.0;
+    Tmax  457.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-63.789 0.8249 -0.0004684 9.15e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-21.331671 0.7018836 -0.0004421156 1.1278653e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -297656.5;      // J/mol ideal gas [network, indicative only]
+    s_298     404.131;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 62750.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH2; count 1; } { group CH2_ring; count 5; } { group CH_ring; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "cyclohexylmethanol" "cyclohexylcarbinol" "hexahydrobenzyl alcohol" "cyclohexanecarbinol" "(hydroxymethyl)cyclohexane" "methanol, cyclohexyl-" "cyclohexylmethyl alcohol" "benzyl alcohol, hexahydro-" "usaf do-49" "cyclohexyl-methanol" "hydroxymethylcyclohexane" "cyclohexyl methanol" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -285720.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     449.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-104310.0
-}

@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Phenyl-4H-1-benzopyran-4-one  (C15H10O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Phenyl4H1Benzopyran4One;
+formula     C15H10O2;
+reviewStatus interim;
+InChIKey    GOMNOOKGLZYEJT-UHFFFAOYSA-N;
+MW          222.243;      // g/mol [origin=calculated method=formula-sum]
+Tc          1012.33;      // K   [origin=predictive method=Tb/0.65]
+Pc          37.091;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2270;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          658.01;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60192.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9914394  2187.711  -109.125);
+    Trange        (430.0  678.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4582081  0.00123835  0);
+    Trange        (430.0  658.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.461479;
+        B     2664.0122;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  430.0;
+        Tmax  658.0;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-66.720579 1.2011485 -0.00096591829 3.1331367e-07);
+    Trange        (298.15  1000);
+}

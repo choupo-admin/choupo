@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N-diphenylurea  (C13H12N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nNDiphenylurea_XKAFKUGMXFMRCCUHFFFAOYSA;
+formula     C13H12N2O;
+reviewStatus interim;
+InChIKey    XKAFKUGMXFMRCC-UHFFFAOYSA-N;
+MW          212.252;      // g/mol [origin=calculated method=formula-sum]
+Tc          974.10;      // K   [origin=predictive method=Tb/0.65]
+Pc          39.750;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2509;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          633.17;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58979.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0737955  2153.5662  -103.783);
+    Trange        (470.0  653.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3408548  0.00148251  0);
+    Trange        (470.0  633.2);
+}

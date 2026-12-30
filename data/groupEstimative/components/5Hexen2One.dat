@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 5-hexen-2-one  (C6H10O, CAS 109-49-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 5-hexene-2-one  (C6H10O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        5Hexen2One;
 formula     C6H10O;
+reviewStatus interim;
 CAS         109-49-9;
 InChIKey    RNDVGJZUHCKENF-UHFFFAOYSA-N;
 MW          98.145;      // g/mol [origin=calculated method=formula-sum]
-Tc          568.84;      // K   [origin=predictive method=joback]
-Pc          35.054;      // bar [origin=predictive method=joback]
-omega       0.4024;      // -   [origin=predictive method=lee-kesler]
-Tb          387.43;      // K   [origin=predictive method=joback]
-HvapTb      35026.0;      // J/mol [origin=predictive method=joback]
+Tc          593.47;      // K   [origin=measured]
+Pc          34.107;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3556;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          400.98;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      38062.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2665506  1468.1958  -56.3988);
+    Trange        (210.0  421.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1204.5083 -1.4018142 0.00062337908);
+    Trange        (210.0  401.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8451037  0.00154705  0);
+    Trange        (210.0  401.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.985336;
+        B     1037.9705;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  210.0;
+        Tmax  401.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.3262414;
+        D     -0.00209023;
+        E     0;
+        Tmin  210.0;
+        Tmax  401.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.070710914;
+    B     0;
+    Tc    593.47;
+    n     1.37027;
+    Tmin  210.0;
+    Tmax  401.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (1.802 0.52582 -0.0003068 6.856e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-22.498788 0.65338697 -0.00044000623 1.2206361e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -158753.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     407.424;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 41774.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group dCH2; count 1; } { group dCH; count 1; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "hex-5-en-2-one" "allylacetone" "5-hexene-2-one" "1-hexen-5-one" "3-buten-1-yl methyl ketone" "allyl acetone" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -154320.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     411.81;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-41440.0
-}

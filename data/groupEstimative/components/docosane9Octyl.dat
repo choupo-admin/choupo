@@ -1,31 +1,74 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: docosane, 9-octyl-  (C30H62, CAS 55319-83-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 9-octyldocosane  (C30H62)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        docosane9Octyl;
 formula     C30H62;
+reviewStatus interim;
 CAS         55319-83-0;
 InChIKey    RZCWYGUJADCQPF-UHFFFAOYSA-N;
 MW          422.826;      // g/mol [origin=calculated method=formula-sum]
-Tc          1090.27;      // K   [origin=predictive method=joback]
-Pc          5.978;      // bar [origin=predictive method=joback]
-omega       0.4517;      // -   [origin=predictive method=lee-kesler]
-Tb          885.56;      // K   [origin=predictive method=joback]
-HvapTb      81986.0;      // J/mol [origin=predictive method=joback]
-
-vaporPressure
+liquidDensity
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1076.5054 -0.99330424 0.00035174029);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.4722741  0.00119617  0);
+    Trange        (200.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.993993;
+        B     2673.2009;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4795874;
+        D     -0.00123193;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.076683267;
+    B     0;
+    Tc    1153.85;
+    n     3.12057;
+    Tmin  200.0;
+    Tmax  550.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-26.064 2.85976 -0.0016114 3.453e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-128.66319 3.3132349 -0.0020271054 4.956893e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -665776.5;      // J/mol ideal gas [network, indicative only]
+    s_298     1315.809;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 143893.0; }
 }
 groups
 {
@@ -33,9 +76,3 @@ groups
     joback ( { group CH3; count 3; } { group CH2; count 26; } { group CH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "9-octyldocosane" "9-n-octyldocosane" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -667810.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1315.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=199280.0
-}

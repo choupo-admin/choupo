@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acridine, 4-carboxy-  (C14H9NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        acridine4Carboxy;
+formula     C14H9NO2;
+reviewStatus interim;
+InChIKey    NBIUCDPMOWCGIG-UHFFFAOYSA-N;
+MW          223.231;      // g/mol [origin=calculated method=formula-sum]
+Tc          1100.38;      // K   [origin=predictive method=Tb/0.65]
+Pc          45.562;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2928;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          715.25;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70233.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1222849  2363.146  -141.193);
+    Trange        (200.0  735.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4309596  0.00136636  0);
+    Trange        (200.0  715.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.726212;
+        B     3337.4722;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  715.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.9035084;
+        D     -5.063e-05;
+        E     0;
+        Tmin  200.0;
+        Tmax  715.3;
+    }
+}

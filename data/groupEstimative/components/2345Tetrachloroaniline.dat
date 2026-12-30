@@ -1,31 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,3,4,5-tetrachloroaniline  (C6H3Cl4N, CAS 634-83-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,3,4,5-Tetrachloroaniline  (C6H3Cl4N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2345Tetrachloroaniline;
 formula     C6H3Cl4N;
+reviewStatus interim;
 CAS         634-83-3;
 InChIKey    GBKZRUCVLTWAML-UHFFFAOYSA-N;
 MW          230.897;      // g/mol [origin=calculated method=formula-sum]
-Tc          860.93;      // K   [origin=predictive method=joback]
-Pc          38.388;      // bar [origin=predictive method=joback]
-omega       0.6075;      // -   [origin=predictive method=lee-kesler]
-Tb          605.73;      // K   [origin=predictive method=joback]
-HvapTb      62055.0;      // J/mol [origin=predictive method=joback]
+Tc          927.85;      // K   [origin=predictive method=Tb/0.65]
+Pc          39.125;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2491;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          603.10;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55177.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1446832  2161.9684  -80.7564);
+    Trange        (400.0  623.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1913.3432 -1.2838501 0.00033306036);
+    Trange        (400.0  603.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.2399486  0.00124419  0);
+    Trange        (400.0  603.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.258907;
+        B     2846.689;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  400.0;
+        Tmax  603.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.063255321;
+    B     0;
+    Tc    927.85;
+    n     1.08454;
+    Tmin  400.0;
+    Tmax  603.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (78.78 0.346 -0.00019064 3.31e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (25.011918 0.65554367 -0.00056764386 1.9222099e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -20492.5;      // J/mol ideal gas [network, indicative only]
+    s_298     402.580;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 78345.0; }
 }
 groups
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group dCH_ring; count 1; } { group dC_ring; count 5; } { group Cl; count 4; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3,4,5-tetrakis(chloranyl)aniline" "benzenamine, 2,3,4,5-tetrachloro-" "aniline, 2,3,4,5-tetrachloro-" "2,3,4,5-tetrachlorophenylamine" "2,3,4,5-tetrachloroaniline solution" "2,3,4,5-tetrachlorobenzenamine" "gbkzrucvltwaml-uhfffaoysa-" "benzenamine,2,3,5,6-tetrachloro-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -5690.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     443.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=92260.0
-}

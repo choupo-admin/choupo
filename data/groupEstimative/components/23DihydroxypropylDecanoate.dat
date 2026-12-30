@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,3-dihydroxypropyl decanoate  (C13H26O4, CAS 26402-22-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,3-dihydroxypropyl decanoate  (C13H26O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        23DihydroxypropylDecanoate;
 formula     C13H26O4;
+reviewStatus interim;
 CAS         26402-22-2;
 InChIKey    LKUNXBRZDFMZOK-UHFFFAOYSA-N;
 MW          246.347;      // g/mol [origin=calculated method=formula-sum]
-Tc          909.92;      // K   [origin=predictive method=joback]
-Pc          19.424;      // bar [origin=predictive method=joback]
-omega       1.4918;      // -   [origin=predictive method=lee-kesler]
-Tb          739.18;      // K   [origin=predictive method=joback]
-HvapTb      84909.0;      // J/mol [origin=predictive method=joback]
+Tc          948.24;      // K   [origin=predictive method=Tb/0.65]
+Pc          71.337;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4443;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          616.35;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67842.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.5880601  2251.0276  -125.114);
+    Trange        (330.0  636.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1298.975 -1.0901398 0.00034143539);
+    Trange        (330.0  616.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.82728  0.00156854  0);
+    Trange        (330.0  616.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.381937;
+        B     4148.6851;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  616.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.3968262;
+        D     -0.00103359;
+        E     0;
+        Tmin  330.0;
+        Tmax  616.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.057825231;
+    B     0;
+    Tc    948.24;
+    n     1.4192;
+    Tmin  330.0;
+    Tmax  616.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (25.38 1.25792 -0.0006528 1.055e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-11.83411 1.4196617 -0.00080691427 1.669715e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -942528.0;      // J/mol ideal gas [network, indicative only]
+    s_298     800.590;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 123005.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 10; } { group CH; count 1; } { group OH; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3-bis(oxidanyl)propyl decanoate" "monocaprin" "decanoic acid, 2,3-dihydroxypropyl ester" "decanoin, 1-mono-" "1-monodecanoyl glycerol" "decanoic acid, monoester with 1,2,3-propanetriol" "glyceryl caprate" "triglycerol trioctanoate decanoate" "glyceryl monocaprate" "1-decanoyl-rac-glycerol" "decanoic acid, ester with triglycerol trioctanoate" "glycerol 1-monocaprinate" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -938670.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     805.91;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-527870.0
-}

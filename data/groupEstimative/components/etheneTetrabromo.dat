@@ -1,31 +1,72 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: ethene, tetrabromo-  (C2Br4, CAS 79-28-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: tetrabromoethylene  (C2Br4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        etheneTetrabromo;
 formula     C2Br4;
+reviewStatus interim;
 CAS         79-28-7;
 InChIKey    OVRRJBSHBOXFQE-UHFFFAOYSA-N;
 MW          343.638;      // g/mol [origin=calculated method=formula-sum]
-Tc          788.16;      // K   [origin=predictive method=joback]
-Pc          87.018;      // bar [origin=predictive method=joback]
-omega       0.5293;      // -   [origin=predictive method=lee-kesler]
-Tb          513.92;      // K   [origin=predictive method=joback]
-HvapTb      45904.0;      // J/mol [origin=predictive method=joback]
+Tc          747.17;      // K   [origin=predictive method=Tb/0.65]
+Pc          42.057;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2771;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          485.66;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44769.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3104291  1869.0334  -51.4744);
+    Trange        (330.0  505.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (3596.1837 -2.4251889 0.00065684666);
+    Trange        (330.0  485.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.6797821  0.00136607  0);
+    Trange        (330.0  485.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.690351;
+        B     1473.851;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  485.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.092369392;
+    B     0;
+    Tc    747.17;
+    n     1.43701;
+    Tmin  330.0;
+    Tmax  485.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (20.27 0.3664 -0.000459 2e-07);
-    Trange        (200 1000);
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (64.509373 0.21631452 -0.00034328267 1.5816819e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   118350.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     423.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=86360.0
 }
 groups
 {
@@ -33,9 +74,3 @@ groups
     joback ( { group dC; count 2; } { group Br; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,2,2-tetrakis(bromanyl)ethene" "tetrabromoethylene" "ethylene, tetrabromo-" "tetrabromoethene" "ethene, 1,1,2,2-tetrabromo-" "1,1,2,2-tetrabromoethene" "ethylene, tetrabromo- (8ci)" "ethene,1,1,2,2-tetrabromo-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   118350.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     423.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=86360.0
-}

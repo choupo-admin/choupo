@@ -1,25 +1,71 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 8-quinolinecarboxylic acid  (C10H7NO2, CAS 86-59-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 8-Quinolinecarboxylic acid  (C10H7NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        8QuinolinecarboxylicAcid;
 formula     C10H7NO2;
+reviewStatus interim;
 CAS         86-59-9;
 InChIKey    QRDZFPUVLYEQTA-UHFFFAOYSA-N;
 MW          173.171;      // g/mol [origin=calculated method=formula-sum]
-Tc          935.36;      // K   [origin=predictive method=joback]
-Pc          42.887;      // bar [origin=predictive method=joback]
-omega       0.8566;      // -   [origin=predictive method=lee-kesler]
-Tb          678.25;      // K   [origin=predictive method=joback]
-HvapTb      65806.0;      // J/mol [origin=predictive method=joback]
+Tc          992.94;      // K   [origin=predictive method=Tb/0.65]
+Pc          65.696;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4161;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          645.41;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      69702.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.495826  2306.6972  -131.685);
+    Trange        (470.0  665.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1654.7598 -1.4696846 0.0004632517);
+    Trange        (470.0  645.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1101331  0.00163956  0);
+    Trange        (470.0  645.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.288815;
+        B     3036.0574;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  470.0;
+        Tmax  645.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7868168;
+        D     -0.00029041;
+        E     0;
+        Tmin  470.0;
+        Tmax  645.4;
+    }
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -165984.5;      // J/mol ideal gas [network, indicative only]
+    s_298     427.082;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 98177.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +79,3 @@ groups
     joback ( { group dCH_ring; count 6; } { group dC_ring; count 3; } { group COOH; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "quinoline-8-carboxylic acid" "8-carboxyquinoline" "8-quinolinecarboxylicacid" "8-quinoline-carboxylic acid methyl ester" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -151080.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     389.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-24110.0
-}

@@ -1,36 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-chlorobenzaldehyde  (C7H5ClO, CAS 587-04-2)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
-  WARNING: Joback fragmentation INCOMPLETE -- group atoms do not close the
-  formula C7H5ClO (delta C+1H+1O+1; Joback lacks these groups).  The `joback`
-  block AND every property estimate below are therefore UNRELIABLE for this
-  compound.  Identity and UNIFAC groups are still valid.
+  Component: 3-Chlorobenzaldehyde  (C7H5ClO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3Chlorobenzaldehyde;
 formula     C7H5ClO;
+reviewStatus interim;
 CAS         587-04-2;
 InChIKey    SRWILAKSARHZPR-UHFFFAOYSA-N;
-jobackIncomplete   true;   // group atoms do not close the formula
 MW          140.566;      // g/mol [origin=calculated method=formula-sum]
-Tc          625.21;      // K   [origin=predictive method=joback]
-Pc          40.725;      // bar [origin=predictive method=joback]
-omega       0.2558;      // -   [origin=predictive method=lee-kesler]
-Tb          405.27;      // K   [origin=predictive method=joback]
-HvapTb      36126.0;      // J/mol [origin=predictive method=joback]
+Tc          758.23;      // K   [origin=predictive method=Tb/0.65]
+Pc          49.914;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3332;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          492.85;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47962.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4405759  1906.9705  -62.8567);
+    Trange        (300.0  512.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1579.9953 -1.2448889 0.00038473713);
+    Trange        (300.0  492.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8678327  0.00132836  0);
+    Trange        (300.0  492.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.0193;
+        B     1461.7435;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  300.0;
+        Tmax  492.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.733039;
+        D     -0.00081665;
+        E     0;
+        Tmin  300.0;
+        Tmax  492.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.063068389;
+    B     0;
+    Tc    758.23;
+    n     0.863416;
+    Tmin  300.0;
+    Tmax  492.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-29.69 0.5453 -0.00049456 1.784e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-23.429381 0.65077241 -0.00053453753 1.7814423e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -67000.0;      // J/mol ideal gas [measured]
+    s_298     368.791;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 58900.0; }
 }
 groups
 {
@@ -38,9 +88,3 @@ groups
     joback ( { group dCH_ring; count 4; } { group dC_ring; count 2; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-chloranylbenzaldehyde" "m-chlorobenzaldehyde" "benzaldehyde, 3-chloro-" "mcad" "benzaldehyde, m-chloro-" "3-chloro benzaldehyde" "3-chloro-benzaldehyde" "meta-chlorobenzaldehyde" "benzaldehyde, m-chloro- (8ci)" "benzaldehyde, 3-chloro- (9ci)" "benzaldehyde, m-chloro-;meta-chlorobenzaldehyde" "benzaldehyde, m-chloro- (8ci);m-chlorobenzaldehyde;benzaldehyde, 3-chloro- (9ci);benzaldehyde, m-chloro-;3-chloro benzaldehyde;" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   97960.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     430.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=142870.0
-}

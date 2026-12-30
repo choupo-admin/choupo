@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-acetylpyrrole  (C6H7NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Acetylpyrrole;
+formula     C6H7NO;
+reviewStatus interim;
+InChIKey    IGJQUJNPMOYEJY-UHFFFAOYSA-N;
+MW          109.128;      // g/mol [origin=calculated method=formula-sum]
+Tc          788.46;      // K   [origin=predictive method=Tb/0.65]
+Pc          69.304;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4442;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          512.50;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54291.9;      // J/mol [origin=derived method=Clapeyron]
+Tm          362.99;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7830067  2113.7918  -70.0313);
+    Trange        (363.0  532.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1486.3778 -1.3999262 0.00048839562);
+    Trange        (363.0  512.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7718744  0.00167834  0);
+    Trange        (363.0  512.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.89353;
+        B     1944.9907;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  363.0;
+        Tmax  512.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.059105874;
+    B     0;
+    Tc    788.46;
+    n     0.736464;
+    Tmin  363.0;
+    Tmax  512.5;
+}

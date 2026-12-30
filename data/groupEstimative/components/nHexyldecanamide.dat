@@ -1,0 +1,78 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -hexyldecanamide  (C16H33NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nHexyldecanamide;
+formula     C16H33NO;
+reviewStatus interim;
+InChIKey    BYPAIMSZICTNHF-UHFFFAOYSA-N;
+MW          255.446;      // g/mol [origin=calculated method=formula-sum]
+Tc          972.73;      // K   [origin=predictive method=Tb/0.65]
+Pc          61.582;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3895;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          632.28;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68264.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          311.00;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3289583  2095.5103  -147.569);
+    Trange        (311.0  652.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1156.6344 -1.0354953 0.00034113739);
+    Trange        (311.0  632.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.8685344  0.00149722  0);
+    Trange        (311.0  632.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -14.063162;
+        B     3102.1431;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  311.0;
+        Tmax  632.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.373677;
+        D     -0.0013804;
+        E     0;
+        Tmin  311.0;
+        Tmax  632.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.052427059;
+    B     0;
+    Tc    972.73;
+    n     1.62179;
+    Tmin  311.0;
+    Tmax  632.3;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -512586.0;      // J/mol ideal gas [network, indicative only]
+    s_298     814.119;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 110582.0; }
+}

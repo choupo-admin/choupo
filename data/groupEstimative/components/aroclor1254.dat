@@ -1,31 +1,60 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: aroclor 1254  (C12H5Cl5, CAS 52663-62-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,2ʹ,3,3ʹ,4-Pentachlorobiphenyl  (C12H5Cl5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        aroclor1254;
 formula     C12H5Cl5;
+reviewStatus interim;
 CAS         52663-62-4;
 InChIKey    AUGNBQPSMWGAJE-UHFFFAOYSA-N;
 MW          326.422;      // g/mol [origin=calculated method=formula-sum]
-Tc          1008.49;      // K   [origin=predictive method=joback]
-Pc          25.820;      // bar [origin=predictive method=joback]
-omega       0.6747;      // -   [origin=predictive method=lee-kesler]
-Tb          739.57;      // K   [origin=predictive method=joback]
-HvapTb      72093.0;      // J/mol [origin=predictive method=joback]
+Tc          1026.38;      // K   [origin=predictive method=Tb/0.65]
+Pc          43.228;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2808;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          667.15;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63262.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1980997  2367.4198  -102.455);
+    Trange        (200.0  687.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.043913;
+        B     2823.0537;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  667.2;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.075394204;
+    B     0;
+    Tc    1026.38;
+    n     1.75878;
+    Tmin  200.0;
+    Tmax  667.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (60.12 0.7225 -0.0004582 1.031e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-17.383609 1.2098411 -0.0010872225 3.8732154e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   46000.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     546.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=167180.0
 }
 groups
 {
@@ -33,9 +62,3 @@ groups
     joback ( { group dCH_ring; count 5; } { group dC_ring; count 7; } { group Cl; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-[2,3-bis(chloranyl)phenyl]-2,3,4-tris(chloranyl)benzene" "1,1'-biphenyl, 2,2',3,3',4-pentachloro-" "2,2',3,3',4-pentachloro-1,1'-biphenyl" "chlorodiphenyl (54% cl)" "chlorodiphenyl, 54% chlorine" "polychlorobiphenyls (54% chlorine)" "diphenyle chlore, 54% de chlore [french]" "chlorierte biphenyle, chlorgehalt 54% [german]" "pcbs (54%cl)" "pcb's (54% cl)" "pcb 82" "2,3,4,2',3'-pentachlorobiphenyl" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   46000.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     546.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=167180.0
-}

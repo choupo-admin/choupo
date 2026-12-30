@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4,6-Dibromoresorcinol  (C6H4Br2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        46Dibromoresorcinol;
+formula     C6H4Br2O2;
+reviewStatus interim;
+InChIKey    GYBSXVSGJLAHDV-UHFFFAOYSA-N;
+MW          267.904;      // g/mol [origin=calculated method=formula-sum]
+Tc          906.10;      // K   [origin=predictive method=Tb/0.65]
+Pc          57.951;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3803;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          588.96;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60319.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5125584  2236.206  -92.7826);
+    Trange        (390.0  609.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.068305523;
+    B     0;
+    Tc    906.10;
+    n     0.804037;
+    Tmin  390.0;
+    Tmax  589.0;
+}

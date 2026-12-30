@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: thiazolo[5,4-d]pyrimidine, 7-amino-5-n-butyl-  (C9H12N4S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        thiazolo54DPyrimidine7Amino5NButyl;
+formula     C9H12N4S;
+reviewStatus interim;
+InChIKey    JFRKXOHXINEMCO-UHFFFAOYSA-N;
+MW          208.283;      // g/mol [origin=calculated method=formula-sum]
+Tc          1005.11;      // K   [origin=predictive method=Tb/0.65]
+Pc          26.465;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1161;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          653.32;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      53241.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7169227  2113.8868  -83.7239);
+    Trange        (200.0  673.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1577.9013 -1.6016494 0.00059333688);
+    Trange        (200.0  653.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4907227  0.00141534  0);
+    Trange        (200.0  653.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.241795;
+        B     3422.5974;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  653.3;
+    }
+}

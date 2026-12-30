@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinazoline, 3,4-dihydro-4-hydroxy-2,6-dimethyl-  (C10H12N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinazoline34Dihydro4Hydroxy26Dimethyl;
+formula     C10H12N2O;
+reviewStatus interim;
+InChIKey    QRVKJRSCJZTUEU-UHFFFAOYSA-N;
+MW          176.219;      // g/mol [origin=calculated method=formula-sum]
+Tc          960.13;      // K   [origin=predictive method=Tb/0.65]
+Pc          53.506;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3512;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          624.08;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63061.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.379653  2262.1  -106.904);
+    Trange        (200.0  644.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1473.6565 -1.2830216 0.00042526393);
+    Trange        (200.0  624.1);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-34.606944 0.9238761 -0.00063759236 1.7258251e-07);
+    Trange        (298.15  1000);
+}

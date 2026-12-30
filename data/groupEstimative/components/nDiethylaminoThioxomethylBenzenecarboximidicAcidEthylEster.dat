@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N-[(diethylamino)thioxomethyl]-benzenecarboximidic acid, ethyl ester  (C14H20N2OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nDiethylaminoThioxomethylBenzenecarboximidicAcidEthylEster;
+formula     C14H20N2OS;
+reviewStatus interim;
+InChIKey    BTQZEVDLCPIOER-UHFFFAOYSA-N;
+MW          264.387;      // g/mol [origin=calculated method=formula-sum]
+Tc          1029.75;      // K   [origin=predictive method=Tb/0.65]
+Pc          66.525;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4217;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          669.34;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      72199.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.5375491  2439.8136  -130.968);
+    Trange        (330.0  689.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1414.8374 -1.1796043 0.00036301787);
+    Trange        (330.0  669.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6882257  0.00124655  0);
+    Trange        (330.0  669.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.077222;
+        B     2955.1577;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  330.0;
+        Tmax  669.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8007806;
+        D     -0.00055207;
+        E     0;
+        Tmin  330.0;
+        Tmax  669.3;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.058247232;
+    B     0;
+    Tc    1029.75;
+    n     1.63888;
+    Tmin  330.0;
+    Tmax  669.3;
+}

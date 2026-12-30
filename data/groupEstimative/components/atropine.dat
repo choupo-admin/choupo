@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Atropine  (C17H23NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        atropine;
+formula     C17H23NO3;
+reviewStatus interim;
+InChIKey    RKUNBYITZUJHSG-PJPHBNEVSA-N;
+MW          289.375;      // g/mol [origin=calculated method=formula-sum]
+Tc          1097.01;      // K   [origin=predictive method=Tb/0.65]
+Pc          32.818;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1837;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          713.06;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63408.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.818826  2232.0586  -127.692);
+    Trange        (200.0  733.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1444.9638 -1.0797793 0.00031026166);
+    Trange        (200.0  713.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.0884487  0.00059252  0);
+    Trange        (200.0  713.1);
+}
+surfaceTension   // network, screening only
+{
+    A     0.063859114;
+    B     0;
+    Tc    1097.01;
+    n     1.66328;
+    Tmin  200.0;
+    Tmax  713.1;
+}

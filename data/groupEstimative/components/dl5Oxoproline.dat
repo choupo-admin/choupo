@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: (dl)-5-oxoproline  (C5H7NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dl5Oxoproline;
+formula     C5H7NO3;
+reviewStatus interim;
+InChIKey    ODHCTXKNWHHXJC-UHFFFAOYSA-N;
+MW          129.115;      // g/mol [origin=calculated method=formula-sum]
+Tc          997.34;      // K   [origin=predictive method=Tb/0.65]
+Pc          47.816;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3114;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          648.27;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63972.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.222904  2236.7455  -117.882);
+    Trange        (200.0  668.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1809.8764 -1.7501057 0.00062548654);
+    Trange        (200.0  648.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8656426  0.00176283  0);
+    Trange        (200.0  648.3);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -569619.5;      // J/mol ideal gas [network, indicative only]
+    s_298     393.804;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 96222.0; }
+}

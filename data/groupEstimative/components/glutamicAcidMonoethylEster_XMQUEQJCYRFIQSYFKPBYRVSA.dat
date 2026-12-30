@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Glutamic acid γ-monoethyl ester  (C7H13NO4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        glutamicAcidMonoethylEster_XMQUEQJCYRFIQSYFKPBYRVSA;
+formula     C7H13NO4;
+reviewStatus interim;
+InChIKey    XMQUEQJCYRFIQS-YFKPBYRVSA-N;
+MW          175.184;      // g/mol [origin=calculated method=formula-sum]
+Tc          890.90;      // K   [origin=predictive method=Tb/0.65]
+Pc          113.650;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.6013;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          579.09;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70935.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.0668211  2318.2958  -121.026);
+    Trange        (200.0  599.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1619.549 -1.6033754 0.00059515689);
+    Trange        (200.0  579.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.291599  0.00170338  0);
+    Trange        (200.0  579.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.833113;
+        B     3702.4243;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  579.1;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (19.089782 0.74946184 -0.00039239362 5.9779989e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -816256.0;      // J/mol ideal gas [network, indicative only]
+    s_298     582.793;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 92372.0; }
+}

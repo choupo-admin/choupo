@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Pentaerythritol tetrakis(2-mercaptoacetate)  (C13H20O8S4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pentaerythritolTetrakis2Mercaptoacetate;
+formula     C13H20O8S4;
+reviewStatus interim;
+InChIKey    RUDUCNPHDIMQCY-UHFFFAOYSA-N;
+MW          432.535;      // g/mol [origin=calculated method=formula-sum]
+Tc          1151.40;      // K   [origin=predictive method=Tb/0.65]
+Pc          22.594;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0576;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          748.41;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59162.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.4313441  2126.9731  -127.508);
+    Trange        (200.0  768.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1964.1824 -2.293089 0.00091786345);
+    Trange        (200.0  748.4);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (113.72913 1.2309998 -0.00054386414 1.9665603e-08);
+    Trange        (298.15  1000);
+}

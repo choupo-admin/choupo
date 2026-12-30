@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,9-dimethyl-1,10-phenanthroline  (C14H12N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        29Dimethyl110Phenanthroline;
+formula     C14H12N2;
+reviewStatus interim;
+InChIKey    IYRGXJIJGHOCFS-UHFFFAOYSA-N;
+MW          208.264;      // g/mol [origin=calculated method=formula-sum]
+Tc          997.35;      // K   [origin=predictive method=Tb/0.65]
+Pc          42.937;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2774;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          648.28;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61596.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          435.90;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1657396  2260.5346  -104.883);
+    Trange        (435.9  668.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1442.9485 -1.1509926 0.00033639463);
+    Trange        (435.9  648.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4233876  0.00124163  0);
+    Trange        (435.9  648.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.41756;
+        B     2737.7803;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  435.9;
+        Tmax  648.3;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-78.026535 1.3095544 -0.001005165 3.0989899e-07);
+    Trange        (298.15  1000);
+}

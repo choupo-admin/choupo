@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: durenol  (C10H14O, CAS 527-35-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,3,5,6-tetramethylphenol  (C10H14O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        durenol;
 formula     C10H14O;
+reviewStatus interim;
 CAS         527-35-5;
 InChIKey    KLAQSPUVCDBEGF-UHFFFAOYSA-N;
 MW          150.221;      // g/mol [origin=calculated method=formula-sum]
-Tc          772.43;      // K   [origin=predictive method=joback]
-Pc          32.916;      // bar [origin=predictive method=joback]
-omega       0.6148;      // -   [origin=predictive method=lee-kesler]
-Tb          550.64;      // K   [origin=predictive method=joback]
-HvapTb      55130.0;      // J/mol [origin=predictive method=joback]
+Tc          806.82;      // K   [origin=predictive method=Tb/0.65]
+Pc          61.842;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4030;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          524.43;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54466.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5990686  2039.6844  -80.3824);
+    Trange        (400.0  544.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1256.364 -0.94123421 0.0002711254);
+    Trange        (400.0  524.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2713069  0.00153147  0);
+    Trange        (400.0  524.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.39211;
+        B     3367.0522;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  400.0;
+        Tmax  524.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7421752;
+        D     -0.00055864;
+        E     0;
+        Tmin  400.0;
+        Tmax  524.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.04121466;
+    B     0;
+    Tc    806.82;
+    n     0.584258;
+    Tmin  400.0;
+    Tmax  524.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-6.13 0.85108 -0.00060664 1.917e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-46.662181 1.0695698 -0.0007466369 2.1465278e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -216156.5;      // J/mol ideal gas [network, indicative only]
+    s_298     449.262;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 71371.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 4; } { group dCH_ring; count 1; } { group dC_ring; count 5; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3,5,6-tetramethylphenol" "phenol, 2,3,5,6-tetramethyl-" "phenol, tetramethyl-" "2,5,6-tetramethylphenol" "phenol,3,5,6-tetramethyl-" "phenol,2,3,5,6-tetramethyl-" "klaqspuvcdbegf-uhfffaoysa-" "2,3,5,6-tetramethyl phenol" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -224920.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     447.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-37780.0
-}

@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1-dimethylcyclohexadecane  (C18H36)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        11Dimethylcyclohexadecane;
+formula     C18H36;
+reviewStatus interim;
+InChIKey    JMIWRRGLBWGDHA-UHFFFAOYSA-N;
+MW          252.486;      // g/mol [origin=calculated method=formula-sum]
+Tc          929.38;      // K   [origin=predictive method=Tb/0.65]
+Pc          29.423;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1460;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          604.10;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      52151.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          290.20;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.686295  1814.7915  -111.025);
+    Trange        (290.2  624.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1025.4768 -0.62695566 0.00015401578);
+    Trange        (290.2  604.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7605303  0.00156866  0);
+    Trange        (290.2  604.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.524634;
+        B     2915.9595;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.2;
+        Tmax  604.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.045848983;
+    B     0;
+    Tc    929.38;
+    n     1.04185;
+    Tmin  290.2;
+    Tmax  604.1;
+}

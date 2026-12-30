@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3-bromobiphenyl  (C12H9Br, CAS 2113-57-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-Bromobiphenyl  (C12H9Br)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        3Bromobiphenyl;
 formula     C12H9Br;
+reviewStatus interim;
 CAS         2113-57-7;
 InChIKey    USYQKCQEVBFJRP-UHFFFAOYSA-N;
 MW          233.108;      // g/mol [origin=calculated method=formula-sum]
-Tc          864.43;      // K   [origin=predictive method=joback]
-Pc          36.553;      // bar [origin=predictive method=joback]
-omega       0.5002;      // -   [origin=predictive method=lee-kesler]
-Tb          598.66;      // K   [origin=predictive method=joback]
-HvapTb      53955.0;      // J/mol [origin=predictive method=joback]
+Tc          910.34;      // K   [origin=predictive method=Tb/0.65]
+Pc          44.171;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2887;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          591.72;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56310.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2365882  2130.836  -88.078);
+    Trange        (200.0  611.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1780.4003 -1.3347414 0.00039572322);
+    Trange        (200.0  591.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1678094  0.00138701  0);
+    Trange        (200.0  591.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.595427;
+        B     1939.5244;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  591.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -2.223203;
+        D     9.95e-05;
+        E     0;
+        Tmin  200.0;
+        Tmax  591.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.06529654;
+    B     0;
+    Tc    910.34;
+    n     1.04932;
+    Tmin  200.0;
+    Tmax  591.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-53.34 0.9647 -0.00069576 1.918e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-63.571915 1.043481 -0.00086493233 2.9210642e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   196910.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     455.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=279670.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group dCH_ring; count 9; } { group dC_ring; count 3; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-bromanyl-3-phenyl-benzene" "1,1'-biphenyl, 3-bromo-" "biphenyl, 3-bromo-" "m-bromobiphenyl" "3-bromo-biphenyl" "1-bromo-3-phenylbenzene" "3-bromodiphenyl" "3-bromo-1-phenylbenzene" "3-bromo-1,1'-biphenyl" "2113-57-7 3-bromobiphenyl" "l494" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   196910.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     455.46;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=279670.0
-}

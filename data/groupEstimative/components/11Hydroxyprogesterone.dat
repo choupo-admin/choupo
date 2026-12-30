@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 11β-Hydroxyprogesterone  (C21H30O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        11Hydroxyprogesterone;
+formula     C21H30O3;
+reviewStatus interim;
+InChIKey    BFZHCUBIASXHPK-ATWVFEABSA-N;
+MW          330.468;      // g/mol [origin=calculated method=formula-sum]
+Tc          789.15;      // K   [origin=predictive method=Tb/0.65]
+Pc          5.558;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.1000;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          512.95;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      21156.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (2.0436156  988.83807  -27.7261);
+    Trange        (200.0  533.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.5316632  -0.00022738  0);
+    Trange        (200.0  513.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.071428148;
+    B     0;
+    Tc    789.15;
+    n     1.29018;
+    Tmin  200.0;
+    Tmax  513.0;
+}

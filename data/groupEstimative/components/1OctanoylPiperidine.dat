@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-octanoyl piperidine  (C13H25NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1OctanoylPiperidine;
+formula     C13H25NO;
+reviewStatus interim;
+InChIKey    TVGAYIIEYDXHNK-UHFFFAOYSA-N;
+MW          211.349;      // g/mol [origin=calculated method=formula-sum]
+Tc          906.86;      // K   [origin=predictive method=Tb/0.65]
+Pc          48.946;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3187;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          589.46;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58666.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2325327  2025.795  -110.189);
+    Trange        (200.0  609.5);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1164.1065 -0.94865383 0.00030101559);
+    Trange        (200.0  589.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5706291  0.00159107  0);
+    Trange        (200.0  589.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.408592;
+        B     2725.8728;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  589.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5044088;
+        D     -0.00123666;
+        E     0;
+        Tmin  200.0;
+        Tmax  589.5;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.058313511;
+    B     0;
+    Tc    906.86;
+    n     1.46554;
+    Tmin  200.0;
+    Tmax  589.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-42.28455 1.3251827 -0.00081590746 1.9684614e-07);
+    Trange        (298.15  1000);
+}

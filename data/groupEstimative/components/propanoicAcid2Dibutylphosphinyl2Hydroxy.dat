@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propanoic acid, 2-(dibutylphosphinyl)-2-hydroxy-  (C11H23O4P)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        propanoicAcid2Dibutylphosphinyl2Hydroxy;
+formula     C11H23O4P;
+reviewStatus interim;
+InChIKey    PQQMSHACNMELTN-UHFFFAOYSA-N;
+MW          250.275;      // g/mol [origin=calculated method=formula-sum]
+Tc          1008.79;      // K   [origin=predictive method=Tb/0.65]
+Pc          92.604;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5268;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          655.71;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      77999.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.7434702  2368.8247  -155.724);
+    Trange        (200.0  675.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1487.7139 -1.4541799 0.00052298041);
+    Trange        (200.0  655.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.0511844  0.00080568  0);
+    Trange        (200.0  655.7);
+}
+surfaceTension   // network, screening only
+{
+    A     0.066623565;
+    B     0;
+    Tc    1008.79;
+    n     1.78477;
+    Tmin  200.0;
+    Tmax  655.7;
+}

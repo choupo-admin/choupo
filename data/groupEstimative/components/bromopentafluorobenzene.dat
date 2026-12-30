@@ -1,25 +1,67 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: bromopentafluorobenzene  (C6BrF5, CAS 344-04-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: bromopentafluorobenzene  (C6BrF5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        bromopentafluorobenzene;
 formula     C6BrF5;
+reviewStatus interim;
 CAS         344-04-7;
 InChIKey    XEKTVXADUPBFOA-UHFFFAOYSA-N;
-MW          246.96;      // g/mol [origin=calculated method=formula-sum]
-Tc          635.81;      // K   [origin=predictive method=joback]
-Pc          34.848;      // bar [origin=predictive method=joback]
-omega       0.6112;      // -   [origin=predictive method=lee-kesler]
-Tb          450.97;      // K   [origin=predictive method=joback]
-HvapTb      36886.0;      // J/mol [origin=predictive method=joback]
+MW          246.960;      // g/mol [origin=calculated method=formula-sum]
+Tc          627.71;      // K   [origin=predictive method=Tb/0.65]
+Pc          40.918;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2607;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          408.01;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      38320.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.103711  1396.7316  -67.1806);
+    Trange        (250.0  428.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2614.0258 -2.4942027 0.00093260508);
+    Trange        (250.0  408.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0530913  0.00122289  0);
+    Trange        (250.0  408.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.992378;
+        D     -0.00151005;
+        E     0;
+        Tmin  250.0;
+        Tmax  408.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.087954515;
+    B     0;
+    Tc    627.71;
+    n     1.63605;
+    Tmin  250.0;
+    Tmax  408.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -711600.0;      // J/mol ideal gas [measured]
+    s_298     383.503;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 43100.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group dC_ring; count 6; } { group F; count 5; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-bromanyl-2,3,4,5,6-pentakis(fluoranyl)benzene" "pentafluorobromobenzene" "bromoperfluorobenzene" "benzene, bromopentafluoro-" "1-bromo-2,3,4,5,6-pentafluorobenzene" "pentafluorophenyl bromide" "2,3,4,5,6-pentafluorobromobenzene" "benzene, 1-bromo-2,3,4,5,6-pentafluoro-" "2,3,4,5,6-bromopentafluorobenzene" "1-bromo-pentafluorobenzene" "b118" "i141" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -942210.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     461.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-895830.0
-}

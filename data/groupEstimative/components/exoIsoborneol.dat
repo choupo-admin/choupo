@@ -1,0 +1,56 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: exo-isoborneol  (C10H18O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        exoIsoborneol;
+formula     C10H18O;
+reviewStatus interim;
+InChIKey    DTGKSKDOIYIVQL-MRTMQBJTSA-N;
+MW          154.253;      // g/mol [origin=calculated method=formula-sum]
+Tc          769.82;      // K   [origin=predictive method=Tb/0.65]
+Pc          44.100;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2859;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          500.38;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47998.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          482.70;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1797946  1740.0074  -83.5231);
+    Trange        (350.4  520.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1194.0516 -0.84686061 0.00023720084);
+    Trange        (350.4  500.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2250456  0.00175671  0);
+    Trange        (350.4  500.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.783865;
+        B     4323.4453;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.4;
+        Tmax  500.4;
+    }
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -318181.5;      // J/mol ideal gas [network, indicative only]
+    s_298     445.143;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 71957.0; }
+}

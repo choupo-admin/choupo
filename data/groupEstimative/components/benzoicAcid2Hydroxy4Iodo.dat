@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzoic acid, 2-hydroxy-4-iodo-  (C7H5IO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzoicAcid2Hydroxy4Iodo;
+formula     C7H5IO3;
+reviewStatus interim;
+InChIKey    UQOZVZTUJNRMBV-UHFFFAOYSA-N;
+MW          264.018;      // g/mol [origin=calculated method=formula-sum]
+Tc          972.33;      // K   [origin=predictive method=Tb/0.65]
+Pc          66.171;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4206;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          632.02;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67925.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5478835  2322.7337  -120.644);
+    Trange        (200.0  652.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2421.9909 -1.9555714 0.00060934931);
+    Trange        (200.0  632.0);
+}
+surfaceTension   // network, screening only
+{
+    A     0.079365972;
+    B     0;
+    Tc    972.33;
+    n     1.1927;
+    Tmin  200.0;
+    Tmax  632.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -375985.5;      // J/mol ideal gas [network, indicative only]
+    s_298     431.586;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 97520.0; }
+}

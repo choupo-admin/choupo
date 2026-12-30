@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N,N,Nʹ,Nʹ-Tetramethylterephthalamide  (C12H16N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nNNNTetramethylterephthalamide;
+formula     C12H16N2O2;
+reviewStatus interim;
+InChIKey    MKIKJJUYURBXJT-UHFFFAOYSA-N;
+MW          220.272;      // g/mol [origin=calculated method=formula-sum]
+Tc          1025.91;      // K   [origin=predictive method=Tb/0.65]
+Pc          55.345;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3596;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          666.84;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68672.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3472082  2336.6173  -128.634);
+    Trange        (200.0  686.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1522.5874 -1.3517075 0.00044985866);
+    Trange        (200.0  666.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4596609  0.0014299  0);
+    Trange        (200.0  666.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.643186;
+        B     3402.8047;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  666.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6767312;
+        D     -0.00061254;
+        E     0;
+        Tmin  200.0;
+        Tmax  666.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.076139706;
+    B     0;
+    Tc    1025.91;
+    n     1.79702;
+    Tmin  200.0;
+    Tmax  666.8;
+}

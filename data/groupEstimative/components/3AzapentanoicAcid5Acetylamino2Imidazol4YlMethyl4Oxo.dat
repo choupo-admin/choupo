@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-Azapentanoic acid 5-acetylamino-2-(imidazol-4-yl)methyl-4-oxo-  (C10H14N4O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3AzapentanoicAcid5Acetylamino2Imidazol4YlMethyl4Oxo;
+formula     C10H14N4O4;
+reviewStatus interim;
+InChIKey    MYWCHZBNVHKHCK-QMMMGPOBSA-N;
+MW          254.246;      // g/mol [origin=calculated method=formula-sum]
+Tc          657.82;      // K   [origin=predictive method=Tb/0.65]
+Pc          8.873;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       -0.1000;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          427.58;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      22782.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (2.5446624  990.35439  -37.516);
+    Trange        (200.0  447.6);
+}

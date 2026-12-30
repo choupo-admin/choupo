@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,2-diethylbutanoic acid  (C8H16O2, CAS 813-58-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Triethylacetic acid  (C8H16O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        22DiethylbutanoicAcid;
 formula     C8H16O2;
+reviewStatus interim;
 CAS         813-58-1;
 InChIKey    GHXNRYVDXNZXID-UHFFFAOYSA-N;
 MW          144.214;      // g/mol [origin=calculated method=formula-sum]
-Tc          720.86;      // K   [origin=predictive method=joback]
-Pc          28.354;      // bar [origin=predictive method=joback]
-omega       0.6761;      // -   [origin=predictive method=lee-kesler]
-Tb          524.92;      // K   [origin=predictive method=joback]
-HvapTb      49270.0;      // J/mol [origin=predictive method=joback]
+Tc          762.19;      // K   [origin=predictive method=Tb/0.65]
+Pc          96.128;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5514;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          495.42;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57333.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.042085  2078.8532  -82.6528);
+    Trange        (320.0  515.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1231.4974 -1.0240871 0.0003287454);
+    Trange        (320.0  495.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1058524  0.00196558  0);
+    Trange        (320.0  495.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.331051;
+        B     2896.1606;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  320.0;
+        Tmax  495.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6059264;
+        D     -0.00123528;
+        E     0;
+        Tmin  320.0;
+        Tmax  495.4;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.044568682;
+    B     0;
+    Tc    762.19;
+    n     0.996332;
+    Tmin  320.0;
+    Tmax  495.4;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -554364.0;      // J/mol ideal gas [network, indicative only]
+    s_298     494.437;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 71626.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 3; } { group CH2; count 3; } { group C; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "butanoic acid, 2,2-diethyl-" "triethylacetic acid" "butanoic acid,2,2-diethyl-" "2,2-diethylbutyric acid" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -567470.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     481.88;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-324590.0
-}

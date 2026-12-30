@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Thiabendazole  (C10H7N3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        thiabendazole;
+formula     C10H7N3S;
+reviewStatus interim;
+InChIKey    WJCNZQLZVWNLKY-UHFFFAOYSA-N;
+MW          201.247;      // g/mol [origin=calculated method=formula-sum]
+Tc          1117.03;      // K   [origin=predictive method=Tb/0.65]
+Pc          32.676;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1825;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          726.07;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64423.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8196829  2278.8473  -128.568);
+    Trange        (200.0  746.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.505003;
+        B     3872.1157;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  726.1;
+    }
+}

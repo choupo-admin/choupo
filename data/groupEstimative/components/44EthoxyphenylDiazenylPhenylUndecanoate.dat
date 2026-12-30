@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-[(4-ethoxyphenyl)diazenyl]phenyl undecanoate  (C25H34N2O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        44EthoxyphenylDiazenylPhenylUndecanoate;
+formula     C25H34N2O3;
+reviewStatus interim;
+InChIKey    MOTCUUOSPOUYOY-UHFFFAOYSA-N;
+MW          410.558;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1329.4078 -1.1075438 0.00036141932);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  6.3194445  0.00100652  0);
+    Trange        (200.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.143492;
+        B     3609.8848;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.8498382;
+        D     -0.00021399;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.080594458;
+    B     0;
+    Tc    1153.85;
+    n     2.67956;
+    Tmin  200.0;
+    Tmax  550.0;
+}

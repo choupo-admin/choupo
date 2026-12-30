@@ -1,25 +1,49 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: sarcosine  (C3H7NO2, CAS 107-97-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: sarcosine  (C3H7NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        sarcosine;
 formula     C3H7NO2;
+reviewStatus interim;
 CAS         107-97-1;
 InChIKey    FSYKKLYZXJSNPZ-UHFFFAOYSA-N;
 MW          89.094;      // g/mol [origin=calculated method=formula-sum]
-Tc          662.18;      // K   [origin=predictive method=joback]
-Pc          50.730;      // bar [origin=predictive method=joback]
-omega       0.7048;      // -   [origin=predictive method=lee-kesler]
-Tb          463.92;      // K   [origin=predictive method=joback]
-HvapTb      45872.0;      // J/mol [origin=predictive method=joback]
+Tc          763.25;      // K   [origin=predictive method=Tb/0.65]
+Pc          105.332;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5839;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          496.11;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58349.7;      // J/mol [origin=derived method=Clapeyron]
+Tm          482.38;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.1729432  2156.1631  -78.8329);
+    Trange        (346.1  516.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.240396;
+        B     2248.7209;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  346.1;
+        Tmax  496.1;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.050883864;
+    B     0;
+    Tc    763.25;
+    n     0.741707;
+    Tmin  346.1;
+    Tmax  496.1;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +51,15 @@ idealGasHeatCapacity
     coefficients  (3.551 0.41582 -0.0002606 6.3e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH2; count 1; } { group CH3NH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 1; } { group CH2; count 1; } { group COOH; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "2-(methylamino)ethanoic acid" "n-methylglycine" "sarcosinic acid" "methylglycine" "n-methylaminoacetic acid" "sarcosin" "glycine, n-methyl-" "(methylamino)acetic acid" "(methylamino)ethanoic acid" "methylaminoacetic acid" "sargosine hydrochloride" "n-methyl glycine" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -402050.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     366.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-280140.0
 }
+groups
+{
+    unifac ( { group CH2; count 1; } { group CH3NH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group COOH; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2-(methylamino)ethanoic acid" "n-methylglycine" "sarcosinic acid" "methylglycine" "n-methylaminoacetic acid" "sarcosin" "glycine, n-methyl-" "(methylamino)acetic acid" "(methylamino)ethanoic acid" "methylaminoacetic acid" "sargosine hydrochloride" "n-methyl glycine" );

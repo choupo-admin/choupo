@@ -1,25 +1,67 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: aziridine, 2-ethyl-  (C4H9N, CAS 2549-67-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: aziridine, 2-ethyl-  (C4H9N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        aziridine2Ethyl;
 formula     C4H9N;
+reviewStatus interim;
 CAS         2549-67-9;
 InChIKey    CSWPOLMVXVBCSV-UHFFFAOYSA-N;
 MW          71.123;      // g/mol [origin=calculated method=formula-sum]
-Tc          536.94;      // K   [origin=predictive method=joback]
-Pc          47.760;      // bar [origin=predictive method=joback]
-omega       0.2901;      // -   [origin=predictive method=lee-kesler]
-Tb          346.41;      // K   [origin=predictive method=joback]
-HvapTb      31169.0;      // J/mol [origin=predictive method=joback]
+Tc          531.63;      // K   [origin=predictive method=Tb/0.65]
+Pc          48.111;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3113;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          345.56;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      34419.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1807379  1157.7172  -68.2628);
+    Trange        (200.0  365.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1243.3298 -1.7004597 0.00087996367);
+    Trange        (200.0  345.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.5647027  0.00189934  0);
+    Trange        (200.0  345.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.608764;
+        B     1224.0518;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  345.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.072501602;
+    B     0;
+    Tc    531.63;
+    n     1.33568;
+    Tmin  200.0;
+    Tmax  345.6;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   73033.0;      // J/mol ideal gas [network, indicative only]
+    s_298     324.483;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 33179.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH2_ring; count 1; } { group CH_ring; count 1; } { group NH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-ethylaziridine" "butyleneimine" "ethylethylenimine" "1,2-butylenimine" "2-ethylethylenimine" "2-ethylethyleneimine" "agn-pc-00pzf6" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -15280.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     215.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=131260.0
-}

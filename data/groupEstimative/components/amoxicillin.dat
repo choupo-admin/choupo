@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: amoxicillin  (C16H19N3O5S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        amoxicillin;
+formula     C16H19N3O5S;
+reviewStatus interim;
+InChIKey    LSQZJLSUYDQPKJ-NJBDSQKTSA-N;
+MW          365.404;      // g/mol [origin=calculated method=formula-sum]

@@ -1,31 +1,87 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: triethylcarbinol  (C7H16O, CAS 597-49-9)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 3-ethyl-3-pentanol  (C7H16O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        triethylcarbinol;
 formula     C7H16O;
+reviewStatus interim;
 CAS         597-49-9;
 InChIKey    XKIRHOWVQWCYBT-UHFFFAOYSA-N;
 MW          116.204;      // g/mol [origin=calculated method=formula-sum]
-Tc          618.76;      // K   [origin=predictive method=joback]
-Pc          31.597;      // bar [origin=predictive method=joback]
-omega       0.7036;      // -   [origin=predictive method=lee-kesler]
-Tb          448.71;      // K   [origin=predictive method=joback]
-HvapTb      46559.0;      // J/mol [origin=predictive method=joback]
+Tc          635.17;      // K   [origin=predictive method=Tb/0.65]
+Pc          58.053;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3706;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          412.86;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      43786.3;      // J/mol [origin=derived method=Clapeyron]
+Tm          259.40;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.2874927  1366.3778  -93.7482);
+    Trange        (259.4  432.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1113.0983 -1.1416547 0.00045046907);
+    Trange        (259.4  412.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  -0.52985973  0.039464482  -6.02673e-05);
+    Trange        (259.4  412.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.368237;
+        B     2946.5105;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  259.4;
+        Tmax  412.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.6280798;
+        D     -0.00134916;
+        E     0;
+        Tmin  259.4;
+        Tmax  412.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.047862513;
+    B     0;
+    Tc    635.17;
+    n     1.06556;
+    Tmin  259.4;
+    Tmax  412.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-22.657 0.82866 -0.0005592 1.538e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-20.626818 0.78472586 -0.00047098027 1.1224339e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -371297.0;      // J/mol ideal gas [network, indicative only]
+    s_298     433.790;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 57320.0; }
 }
 groups
 {
@@ -33,9 +89,3 @@ groups
     joback ( { group CH3; count 3; } { group CH2; count 3; } { group C; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-ethylpentan-3-ol" "3-ethyl-3-pentanol" "3-pentanol, 3-ethyl-" "triethylmethanol" "3-aethyl-pentanol-(3) [german]" "triethylmethyl alcohol" "3-ethyl-pentan-3-ol" "3-aethyl-pentanol-(3)" "3-ethyl-3-hydroxypentane" "1,1-diethyl-1-propanol" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -348790.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     440.68;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-125920.0
-}

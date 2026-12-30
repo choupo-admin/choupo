@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2-methylpentapentacontane  (C56H114)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2Methylpentapentacontane;
+formula     C56H114;
+reviewStatus interim;
+InChIKey    HNZHGJUPDMVUBZ-UHFFFAOYSA-N;
+MW          787.528;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  7.2456546  0.000955  0);
+    Trange        (200.0  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-237.99183 6.1615044 -0.0037545444 9.095229e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quizalofop-p-ethyl  (C19H17ClN2O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quizalofopPEthyl;
+formula     C19H17ClN2O4;
+reviewStatus interim;
+InChIKey    OSUHJPCHFDQAIT-GFCCVEGCSA-N;
+MW          372.805;      // g/mol [origin=calculated method=formula-sum]
+Tc          1095.22;      // K   [origin=predictive method=Tb/0.65]
+Pc          54.817;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3560;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          711.89;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      73229.0;      // J/mol [origin=derived method=Clapeyron]
+Tm          348.76;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.3286287  2475.9868  -139.133);
+    Trange        (348.8  731.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1585.8849 -1.3706291 0.00042765691);
+    Trange        (348.8  711.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.149092  0.00098526  0);
+    Trange        (348.8  711.9);
+}
+surfaceTension   // network, screening only
+{
+    A     0.06600408;
+    B     0;
+    Tc    1095.22;
+    n     1.9036;
+    Tmin  348.8;
+    Tmax  711.9;
+}

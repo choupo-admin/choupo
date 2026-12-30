@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3-dithiabutane  (C2H6S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        23Dithiabutane;
+formula     C2H6S2;
+reviewStatus interim;
+InChIKey    WQOXQRCZOLPYPM-UHFFFAOYSA-N;
+MW          94.190;      // g/mol [origin=calculated method=formula-sum]
+Tc          607.90;      // K   [origin=measured]
+Pc          52.144;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2289;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          382.54;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35446.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          188.45;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.2872699  1448.9167  -44.1339);
+    Trange        (200.0  402.5);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1382.2208 -1.2259403 0.0004412886);
+    Trange        (200.0  382.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.6880051  0.00099348  0);
+    Trange        (200.0  382.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -10.823166;
+        B     1039.0375;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  382.5;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.071151244;
+    B     0;
+    Tc    607.90;
+    n     1.10158;
+    Tmin  200.0;
+    Tmax  382.5;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
+    coefficients  (19.171427 0.29406782 -0.00014730707 2.1011575e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    dHf_298   -24005.0;      // J/mol ideal gas [measured]
+    s_298     336.695;      // J/(mol K) absolute [measured-fit]
+    vaporisation { dH_298 38030.0; }
+}

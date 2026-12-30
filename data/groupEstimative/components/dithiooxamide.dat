@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dithiooxamide  (C2H4N2S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        dithiooxamide;
+formula     C2H4N2S2;
+reviewStatus interim;
+InChIKey    OAEGRYMCJYIXQT-UHFFFAOYSA-N;
+MW          120.188;      // g/mol [origin=calculated method=formula-sum]
+Tc          881.01;      // K   [origin=predictive method=Tb/0.65]
+Pc          69.992;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4449;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          572.66;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61336.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7288197  2283.3766  -89.2089);
+    Trange        (520.0  592.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.6157425  0.00221557  0);
+    Trange        (520.0  572.7);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (30.061309 0.27547606 -0.00012008021 -2.8356672e-09);
+    Trange        (298.15  1000);
+}

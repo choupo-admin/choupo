@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -octanoyl-(L)-leucine  (C14H27NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nOctanoylLLeucine;
+formula     C14H27NO3;
+reviewStatus interim;
+InChIKey    NJIYXAMLJYXSKJ-LBPRGKRZSA-N;
+MW          257.374;      // g/mol [origin=calculated method=formula-sum]
+Tc          982.89;      // K   [origin=predictive method=Tb/0.65]
+Pc          45.753;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2923;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          638.88;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63250.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          382.60;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0839128  2054.7583  -135.038);
+    Trange        (382.6  658.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1368.5705 -1.233793 0.00040147266);
+    Trange        (382.6  638.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.9549824  0.00095148  0);
+    Trange        (382.6  638.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -17.850857;
+        B     5050.1577;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  382.6;
+        Tmax  638.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.049070617;
+    B     0;
+    Tc    982.89;
+    n     1.39837;
+    Tmin  382.6;
+    Tmax  638.9;
+}

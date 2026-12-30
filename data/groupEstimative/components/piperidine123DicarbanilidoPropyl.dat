@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: piperidine, 1-(2,3-(dicarbanilido)propyl)-  (C34H37N5O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        piperidine123DicarbanilidoPropyl;
+formula     C34H37N5O2;
+reviewStatus interim;
+InChIKey    OVZKQZBFKPAHPI-UHFFFAOYSA-N;
+MW          547.703;      // g/mol [origin=calculated method=formula-sum]

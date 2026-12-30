@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3-dihydroxy-2-hydroxymethyl- Propanoic acid  (C4H8O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        23Dihydroxy2HydroxymethylPropanoicAcid;
+formula     C4H8O5;
+reviewStatus interim;
+InChIKey    OJSKBWPAXWEHAA-UHFFFAOYSA-N;
+MW          136.103;      // g/mol [origin=calculated method=formula-sum]
+Tc          999.42;      // K   [origin=predictive method=Tb/0.65]
+Pc          69.291;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4310;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          649.62;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71779.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.486119  2259.4556  -145.323);
+    Trange        (200.0  669.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2062.6734 -2.37187 0.00096682561);
+    Trange        (200.0  649.6);
+}
+surfaceTension   // network, screening only
+{
+    A     0.12123416;
+    B     0;
+    Tc    999.42;
+    n     1.75029;
+    Tmin  200.0;
+    Tmax  649.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (46.169887 0.40933798 -0.00015954503 -4.4711183e-09);
+    Trange        (298.15  1000);
+}

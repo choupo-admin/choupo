@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: icariin  (C33H40O15)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        icariin;
+formula     C33H40O15;
+reviewStatus interim;
+InChIKey    TZJALUIVHRYQQB-XLRXWWTNSA-N;
+MW          676.668;      // g/mol [origin=calculated method=formula-sum]

@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: methoxyflurane  (C3H4Cl2F2O, CAS 76-38-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,2-dichloro-1,1-difluoro-1-methoxyethane  (C3H4Cl2F2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        methoxyflurane;
 formula     C3H4Cl2F2O;
+reviewStatus interim;
 CAS         76-38-0;
 InChIKey    RFKMCNOHBTXSMU-UHFFFAOYSA-N;
-MW          164.96;      // g/mol [origin=calculated method=formula-sum]
-Tc          539.22;      // K   [origin=predictive method=joback]
-Pc          36.290;      // bar [origin=predictive method=joback]
-omega       0.3335;      // -   [origin=predictive method=lee-kesler]
-Tb          360.39;      // K   [origin=predictive method=joback]
-HvapTb      30134.0;      // J/mol [origin=predictive method=joback]
+MW          164.960;      // g/mol [origin=calculated method=formula-sum]
+Tc          577.34;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.189;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2680;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          375.27;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      34643.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2368483  1393.2396  -45.9879);
+    Trange        (240.0  395.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2017.0567 -2.4160278 0.0010981307);
+    Trange        (240.0  375.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9415829  0.00111054  0);
+    Trange        (240.0  375.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.270093;
+        B     1266.3286;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  240.0;
+        Tmax  375.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.682222;
+        D     -0.002159;
+        E     0;
+        Tmin  240.0;
+        Tmax  375.3;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.090153542;
+    B     0;
+    Tc    577.34;
+    n     1.75614;
+    Tmin  240.0;
+    Tmax  375.3;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (37.47 0.39452 -0.000277 7.03e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (29.073131 0.42540635 -0.00033938195 1.0895842e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -681309.0;      // J/mol ideal gas [network, indicative only]
+    s_298     395.619;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 40300.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH; count 1; } { group C; count 1; } { group F; count 2; } { group Cl; count 2; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2-bis(chloranyl)-1,1-bis(fluoranyl)-1-methoxy-ethane" "penthrane" "anecotan" "pentrane" "methoflurane" "methoxyfluran" "metoxfluran" "metoxifluran" "analgizer" "inhalan" "methofane" "methoxane" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -675200.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     365.98;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-543700.0
-}

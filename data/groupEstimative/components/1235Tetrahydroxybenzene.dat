@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3,5-Tetrahydroxybenzene  (C6H6O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1235Tetrahydroxybenzene;
+formula     C6H6O4;
+reviewStatus interim;
+InChIKey    RDJUHLUBPADHNP-UHFFFAOYSA-N;
+MW          142.110;      // g/mol [origin=calculated method=formula-sum]
+Tc          1004.12;      // K   [origin=predictive method=Tb/0.65]
+Pc          99.798;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5504;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          652.68;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      79302.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.7896848  2353.6343  -160.695);
+    Trange        (440.0  672.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (2076.7057 -2.3279405 0.00087704476);
+    Trange        (440.0  652.7);
+}

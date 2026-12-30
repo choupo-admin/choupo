@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,2’,3,4,5,6,6’-heptachlorobiphenyl  (C12H3Cl7)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        2234566Heptachlorobiphenyl;
+formula     C12H3Cl7;
+reviewStatus interim;
+InChIKey    FGDPOTMRBQHPJK-UHFFFAOYSA-N;
+MW          395.306;      // g/mol [origin=calculated method=formula-sum]
+Tc          1130.53;      // K   [origin=predictive method=Tb/0.65]
+Pc          24.667;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0877;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          734.85;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      59690.4;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.5320635  2153.7227  -124.096);
+    Trange        (200.0  754.8);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (21.671682 1.2173703 -0.0011592662 4.2709316e-07);
+    Trange        (298.15  1000);
+}

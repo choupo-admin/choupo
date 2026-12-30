@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzene, 1-[(2-diethylamino)ethyl]carbamoyl-2,3,6-trimethyl-  (C16H26N2O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzene12DiethylaminoEthylCarbamoyl236Trimethyl;
+formula     C16H26N2O;
+reviewStatus interim;
+InChIKey    HDNCPLLFXRNNEP-UHFFFAOYSA-N;
+MW          262.397;      // g/mol [origin=calculated method=formula-sum]
+Tc          1071.18;      // K   [origin=predictive method=Tb/0.65]
+Pc          35.126;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2066;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          696.27;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      63183.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.8878853  2213.8348  -126.009);
+    Trange        (200.0  716.3);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1335.3897 -1.1457177 0.00036849107);
+    Trange        (200.0  696.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.9663303  0.00089785  0);
+    Trange        (200.0  696.3);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -18.918325;
+        B     5062.0342;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  696.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.652162;
+        D     -0.0006094;
+        E     0;
+        Tmin  200.0;
+        Tmax  696.3;
+    }
+}

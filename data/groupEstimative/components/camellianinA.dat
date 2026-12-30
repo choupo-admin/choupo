@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: camellianin A  (C29H32O15)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        camellianinA;
+formula     C29H32O15;
+reviewStatus interim;
+InChIKey    RHJULGLSOARXMO-YXRGHUGASA-N;
+MW          620.560;      // g/mol [origin=calculated method=formula-sum]

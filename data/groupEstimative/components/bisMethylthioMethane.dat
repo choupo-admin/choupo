@@ -1,31 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: bis(methylthio)methane  (C3H8S2, CAS 1618-26-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Bis(methylthio)methane  (C3H8S2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        bisMethylthioMethane;
 formula     C3H8S2;
+reviewStatus interim;
 CAS         1618-26-4;
 InChIKey    LOCDPORVFVOGCR-UHFFFAOYSA-N;
 MW          108.217;      // g/mol [origin=calculated method=formula-sum]
-Tc          626.82;      // K   [origin=predictive method=joback]
-Pc          46.151;      // bar [origin=predictive method=joback]
-omega       0.2918;      // -   [origin=predictive method=lee-kesler]
-Tb          405.80;      // K   [origin=predictive method=joback]
-HvapTb      35906.0;      // J/mol [origin=predictive method=joback]
+Tc          661.13;      // K   [origin=predictive method=Tb/0.65]
+Pc          46.896;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3152;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          429.73;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      40660.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.4564233  1722.3765  -42.7437);
+    Trange        (200.0  449.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1456.0714 -1.2835633 0.0004533818);
+    Trange        (200.0  429.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8170648  0.00107702  0);
+    Trange        (200.0  429.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.249424;
+        B     1298.6051;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  429.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.069767465;
+    B     0;
+    Tc    661.13;
+    n     1.07705;
+    Tmin  200.0;
+    Tmax  429.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (39.361 0.27762 -5.9e-05 -3.07e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (12.658167 0.38804745 -0.00020726026 3.673311e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -15941.0;      // J/mol ideal gas [network, indicative only]
+    s_298     365.147;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 44780.0; }
 }
 groups
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group S; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "bis(methylsulfanyl)methane" "2,4-dithiapentane" "formaldehyde dimethyl mercaptal" "bis(methylmercapto)methane" "methane, bis(methylthio)-" "dimethylthiomethane" "methylenebis(methyl sulfide)" "thioformaldehyde dimethylacetal" "bis[methylmercapto]methane" "methylenebis[methyl sulfide]" "bis-(methylthio)methane" "locdporvfvogcr-uhfffaoysa-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -21510.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     395.65;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=40620.0
-}

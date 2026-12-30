@@ -1,25 +1,80 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: acetoin  (C4H8O2, CAS 513-86-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,3-butanolone  (C4H8O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        acetoin;
 formula     C4H8O2;
+reviewStatus interim;
 CAS         513-86-0;
 InChIKey    ROWKJAVDOGWPAT-UHFFFAOYSA-N;
 MW          88.106;      // g/mol [origin=calculated method=formula-sum]
-Tc          614.54;      // K   [origin=predictive method=joback]
-Pc          48.292;      // bar [origin=predictive method=joback]
-omega       0.7735;      // -   [origin=predictive method=lee-kesler]
-Tb          436.73;      // K   [origin=predictive method=joback]
-HvapTb      47535.0;      // J/mol [origin=predictive method=joback]
+Tc          647.92;      // K   [origin=predictive method=Tb/0.65]
+Pc          63.837;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4130;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          421.15;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44205.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.6135093  1630.9137  -67.2031);
+    Trange        (290.0  441.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1315.7066 -1.1399794 0.00038853014);
+    Trange        (290.0  421.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.6337292  0.00218106  0);
+    Trange        (290.0  421.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.60991;
+        B     2338.781;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  290.0;
+        Tmax  421.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4820654;
+        D     -0.00103668;
+        E     0;
+        Tmin  290.0;
+        Tmax  421.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.052573675;
+    B     0;
+    Tc    647.92;
+    n     0.805231;
+    Tmin  290.0;
+    Tmax  421.1;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -407878.0;      // J/mol ideal gas [network, indicative only]
+    s_298     378.596;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 48700.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 2; } { group CH; count 1; } { group OH; count 1; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-oxidanylbutan-2-one" "3-hydroxy-2-butanone" "dimethylketol" "acetylmethylcarbinol" "2-butanone, 3-hydroxy-" "acetyl methyl carbinol" "3-hydroxybutan-2-one" "2,3-butanolone" "2-hydroxy-3-butanone" "1-hydroxyethyl methyl ketone" "acetoin (natural)" "gamma-hydroxy-beta-oxobutane" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -395980.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     379.87;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-285380.0
-}

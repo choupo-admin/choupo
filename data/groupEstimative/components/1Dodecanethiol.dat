@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-dodecanethiol  (C12H26S, CAS 112-55-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-dodecanethiol  (C12H26S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Dodecanethiol;
 formula     C12H26S;
+reviewStatus interim;
 CAS         112-55-0;
 InChIKey    WNAHIZMDSQCWRP-UHFFFAOYSA-N;
-MW          202.4;      // g/mol [origin=calculated method=formula-sum]
-Tc          715.50;      // K   [origin=predictive method=joback]
-Pc          18.805;      // bar [origin=predictive method=joback]
-omega       0.6598;      // -   [origin=predictive method=lee-kesler]
-Tb          537.02;      // K   [origin=predictive method=joback]
-HvapTb      49043.0;      // J/mol [origin=predictive method=joback]
+MW          202.400;      // g/mol [origin=calculated method=formula-sum]
+Tc          734.00;      // K   [origin=measured]
+Pc          17.735;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.6189;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          550.11;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      55139.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.2965577  1934.4954  -99.2647);
+    Trange        (270.0  570.1);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1104.4055 -0.98647402 0.00033452614);
+    Trange        (270.0  550.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6032971  0.00141418  0);
+    Trange        (270.0  550.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.10651;
+        B     1900.5461;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  550.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5509698;
+        D     -0.00135666;
+        E     0;
+        Tmin  270.0;
+        Tmax  550.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.046466611;
+    B     0;
+    Tc    734.00;
+    n     0.985779;
+    Tmin  270.0;
+    Tmax  550.1;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (6.871 1.17112 -0.0006514 1.372e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-41.268904 1.380404 -0.00083357724 1.9902888e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -252357.0;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     688.149;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 75541.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 11; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dodecane-1-thiol" "n-dodecanethiol" "dodecyl mercaptan" "lauryl mercaptan" "n-dodecyl mercaptan" "n-dodecylmercaptan" "1-mercaptododecane" "n-lauryl mercaptan" "1-dodecyl mercaptan" "dodecanethiol" "dodecylmercaptan" "pennfloat m" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -252530.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     685.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=79550.0
-}

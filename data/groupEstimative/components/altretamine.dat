@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Altretamine  (C9H18N6)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        altretamine;
+formula     C9H18N6;
+reviewStatus interim;
+InChIKey    UUVWYPNAQBNQJQ-UHFFFAOYSA-N;
+MW          210.285;      // g/mol [origin=calculated method=formula-sum]
+Tc          801.14;      // K   [origin=predictive method=Tb/0.65]
+Pc          53.567;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3574;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          520.74;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      51581.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5228226  2053.638  -66.1084);
+    Trange        (200.0  540.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1435.1179 -1.4057577 0.00052637822);
+    Trange        (200.0  520.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4744699  0.00132808  0);
+    Trange        (200.0  520.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.036942;
+        B     2216.5991;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  520.7;
+    }
+}

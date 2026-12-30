@@ -1,31 +1,85 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 4-vinylphenol  (C8H8O, CAS 2628-17-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 4-Hydroxystyrene  (C8H8O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        4Vinylphenol;
 formula     C8H8O;
+reviewStatus interim;
 CAS         2628-17-3;
 InChIKey    FUGYGGDSWSUORM-UHFFFAOYSA-N;
 MW          120.151;      // g/mol [origin=calculated method=formula-sum]
-Tc          717.99;      // K   [origin=predictive method=joback]
-Pc          46.657;      // bar [origin=predictive method=joback]
-omega       0.4898;      // -   [origin=predictive method=lee-kesler]
-Tb          486.62;      // K   [origin=predictive method=joback]
-HvapTb      48022.0;      // J/mol [origin=predictive method=joback]
+Tc          775.65;      // K   [origin=predictive method=Tb/0.65]
+Pc          79.869;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4862;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          504.17;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56339.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7888049  1976.1184  -91.0261);
+    Trange        (350.0  524.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1407.2828 -1.1366547 0.00035321538);
+    Trange        (350.0  504.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8352124  0.00195983  0);
+    Trange        (350.0  504.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.511751;
+        B     2782.123;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  350.0;
+        Tmax  504.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.7136096;
+        D     -0.00043687;
+        E     0;
+        Tmin  350.0;
+        Tmax  504.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.051013388;
+    B     0;
+    Tc    775.65;
+    n     0.538144;
+    Tmin  350.0;
+    Tmax  504.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-50.2 0.8195 -0.00072186 2.6e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-39.641188 0.77750829 -0.00059574251 1.8773621e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -23800.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     383.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=62110.0
 }
 groups
 {
@@ -33,9 +87,3 @@ groups
     joback ( { group dCH2; count 1; } { group dCH; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-ethenylphenol" "4-hydroxystyrene" "p-vinylphenol" "p-hydroxystyrene" "phenol, 4-ethenyl-" "phenol, p-vinyl-" "poly(4-vinylphenol)" "poly(4-hydroxystyrene)" "phenol, polymers" "4-vinyl-phenol" "phenol, homopolymer" "4-vinylphenol solution" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -23800.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     383.07;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=62110.0
-}

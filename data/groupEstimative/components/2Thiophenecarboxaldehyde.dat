@@ -1,36 +1,72 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2-thiophenecarboxaldehyde  (C5H4OS, CAS 98-03-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
-  WARNING: Joback fragmentation INCOMPLETE -- group atoms do not close the
-  formula C5H4OS (delta C+1H+1O+1; Joback lacks these groups).  The `joback`
-  block AND every property estimate below are therefore UNRELIABLE for this
-  compound.  Identity and UNIFAC groups are still valid.
+  Component: 2-thiophenealdehyde  (C5H4OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2Thiophenecarboxaldehyde;
 formula     C5H4OS;
+reviewStatus interim;
 CAS         98-03-3;
 InChIKey    CNUDBTRUORMMPA-UHFFFAOYSA-N;
-jobackIncomplete   true;   // group atoms do not close the formula
 MW          112.146;      // g/mol [origin=calculated method=formula-sum]
-Tc          581.46;      // K   [origin=predictive method=joback]
-Pc          51.757;      // bar [origin=predictive method=joback]
-omega       0.1905;      // -   [origin=predictive method=lee-kesler]
-Tb          361.50;      // K   [origin=predictive method=joback]
-HvapTb      31975.0;      // J/mol [origin=predictive method=joback]
+Tc          722.68;      // K   [origin=predictive method=Tb/0.65]
+Pc          50.332;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3367;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          469.74;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      45702.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network anchored to measurements
+    coefficients  (4.4672785  1839.9327  -57.3427);
+    Trange        (250.0  489.7);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1556.7932 -1.2593897 0.00040482615);
+    Trange        (250.0  469.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7164635  0.00146144  0);
+    Trange        (250.0  469.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -11.506658;
+        B     1588.2838;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  469.7;
+    }
+}
+surfaceTension   // measured-fit
+{
+    A     0.076461743;
+    B     0;
+    Tc    722.68;
+    n     0.957319;
+    Tmin  250.0;
+    Tmax  469.7;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-35.9 0.48801 -0.00051022 2.05e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-8.2287124 0.46823078 -0.00036505019 1.1339098e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   160090.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     392.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=169590.0
 }
 groups
 {
@@ -38,9 +74,3 @@ groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 1; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "thiophene-2-carbaldehyde" "2-thenaldehyde" "2-formylthiophene" "2-thienylaldehyde" "2-thiophenealdehyde" "thiophene-2-aldehyde" "2-thienylcarboxaldehyde" ".alpha.-formylthiophene" "2-thienaldehyde" "alpha-formylthiophene" "2-thiophenecarbaldehyde" "alpha-thiophenecarboxaldehyde" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   160090.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     392.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=169590.0
-}

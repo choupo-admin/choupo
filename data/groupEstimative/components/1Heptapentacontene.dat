@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-heptapentacontene  (C57H114)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        1Heptapentacontene;
+formula     C57H114;
+reviewStatus interim;
+InChIKey    SIOAJOBLPJRGDD-UHFFFAOYSA-N;
+MW          799.539;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  7.2567382  0.00098529  0);
+    Trange        (200.0  550.0);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-244.93678 6.2447147 -0.0038283888 9.354465e-07);
+    Trange        (298.15  1000);
+}

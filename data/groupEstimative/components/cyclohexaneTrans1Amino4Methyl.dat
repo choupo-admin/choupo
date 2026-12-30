@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyclohexane, trans-1-amino-4-methyl-  (C7H15N)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cyclohexaneTrans1Amino4Methyl;
+formula     C7H15N;
+reviewStatus interim;
+InChIKey    KSMVBYPXNKCPAJ-LJGSYFOKSA-N;
+MW          113.204;      // g/mol [origin=calculated method=formula-sum]
+Tc          648.06;      // K   [origin=predictive method=Tb/0.65]
+Pc          41.618;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2674;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          421.24;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      39603.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1452374  1469.8533  -66.1611);
+    Trange        (200.0  441.2);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1186.2215 -1.254728 0.00051515925);
+    Trange        (200.0  421.2);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8697168  0.00197287  0);
+    Trange        (200.0  421.2);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.505186;
+        B     1821.7227;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  421.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.550493;
+        D     -0.00156595;
+        E     0;
+        Tmin  200.0;
+        Tmax  421.2;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.063035368;
+    B     0;
+    Tc    648.06;
+    n     1.26363;
+    Tmin  200.0;
+    Tmax  421.2;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-27.511012 0.75049057 -0.00046679571 1.1558131e-07);
+    Trange        (298.15  1000);
+}

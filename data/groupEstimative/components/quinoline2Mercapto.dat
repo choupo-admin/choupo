@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinoline, 2-mercapto-  (C9H7NS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinoline2Mercapto;
+formula     C9H7NS;
+reviewStatus interim;
+InChIKey    KXZSVYHFYHTNBI-UHFFFAOYSA-N;
+MW          161.222;      // g/mol [origin=calculated method=formula-sum]
+Tc          890.64;      // K   [origin=predictive method=Tb/0.65]
+Pc          43.363;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2830;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          578.91;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      54701.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.2306266  2093.687  -83.3557);
+    Trange        (470.0  598.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0498864  0.00137253  0);
+    Trange        (470.0  578.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.267881;
+        B     2147.5935;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  470.0;
+        Tmax  578.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.055271232;
+    B     0;
+    Tc    890.64;
+    n     0.830273;
+    Tmin  470.0;
+    Tmax  578.9;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   181268.0;      // J/mol ideal gas [network, indicative only]
+    s_298     380.217;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 70287.0; }
+}

@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Methyl phosphorodichloridite  (CH3Cl2OP)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methylPhosphorodichloridite;
+formula     CH3Cl2OP;
+reviewStatus interim;
+InChIKey    HCSDJECSMANTCX-UHFFFAOYSA-N;
+MW          132.908;      // g/mol [origin=calculated method=formula-sum]
+Tc          587.87;      // K   [origin=predictive method=Tb/0.65]
+Pc          42.358;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2797;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          382.11;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35265.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3239947  1478.1088  -39.8235);
+    Trange        (200.0  402.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1824.7819 -1.67422 0.00061986233);
+    Trange        (200.0  382.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.791838;
+        B     1057.8634;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  382.1;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.078260536;
+    B     0;
+    Tc    587.87;
+    n     1.27079;
+    Tmin  200.0;
+    Tmax  382.1;
+}

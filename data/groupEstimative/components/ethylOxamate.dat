@@ -1,25 +1,67 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: ethyl oxamate  (C4H7NO3, CAS 617-36-7)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: Ethyl oxamate  (C4H7NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        ethylOxamate;
 formula     C4H7NO3;
+reviewStatus interim;
 CAS         617-36-7;
 InChIKey    RZMZBHSKPLVQCP-UHFFFAOYSA-N;
 MW          117.104;      // g/mol [origin=calculated method=formula-sum]
-Tc          677.87;      // K   [origin=predictive method=joback]
-Pc          45.839;      // bar [origin=predictive method=joback]
-omega       0.6710;      // -   [origin=predictive method=lee-kesler]
-Tb          475.74;      // K   [origin=predictive method=joback]
-HvapTb      49292.0;      // J/mol [origin=predictive method=joback]
+Tc          751.45;      // K   [origin=predictive method=Tb/0.65]
+Pc          55.386;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3592;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          488.44;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      50420.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3337816  1696.894  -96.3735);
+    Trange        (390.0  508.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1598.4061 -1.4245241 0.00047576791);
+    Trange        (390.0  488.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7425855  0.00200278  0);
+    Trange        (390.0  488.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.146442;
+        B     2201.4312;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  390.0;
+        Tmax  488.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.055335181;
+    B     0;
+    Tc    751.45;
+    n     0.728554;
+    Tmin  390.0;
+    Tmax  488.4;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -594614.5;      // J/mol ideal gas [network, indicative only]
+    s_298     402.974;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 70958.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +75,3 @@ groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group CdO; count 1; } { group COO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl 2-azanyl-2-oxidanylidene-ethanoate" "oxamic acid ethyl ester" "ethyl 2-amino-2-oxoacetate" "ethyl carbamoylformate" "oxamethane" "ethylamino(oxo)acetat" "ethyl amino(oxo)acetate" "oxamidic acid ethyl ester" "ethoxalamide" "ethyl-oxamate" "ethoxy carbonyl formamide" "oxalic acid, monoethyl ester amide" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -521960.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     441.39;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-390040.0
-}

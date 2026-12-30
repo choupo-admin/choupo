@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Bendiocarb  (C11H13NO4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        bendiocarb;
+formula     C11H13NO4;
+reviewStatus interim;
+InChIKey    XEGGRYVFLWGFHI-UHFFFAOYSA-N;
+MW          223.228;      // g/mol [origin=calculated method=formula-sum]
+Tc          862.96;      // K   [origin=predictive method=Tb/0.65]
+Pc          19.655;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0127;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          560.92;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      41857.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.3381128  1598.0581  -81.3696);
+    Trange        (200.0  580.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1574.3845 -1.426721 0.00049651292);
+    Trange        (200.0  560.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7450424  0.0009701  0);
+    Trange        (200.0  560.9);
+}
+surfaceTension   // network, screening only
+{
+    A     0.075031248;
+    B     0;
+    Tc    862.96;
+    n     1.41202;
+    Tmin  200.0;
+    Tmax  560.9;
+}

@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: hydrazine, (2-cyano)ethyl-  (C3H7N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        hydrazine2CyanoEthyl;
+formula     C3H7N3;
+reviewStatus interim;
+InChIKey    VIHRIIARIFUQLC-UHFFFAOYSA-N;
+MW          85.110;      // g/mol [origin=calculated method=formula-sum]
+Tc          805.67;      // K   [origin=predictive method=Tb/0.65]
+Pc          77.908;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4832;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          523.69;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57205.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8891365  2188.795  -75.4764);
+    Trange        (200.0  543.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1426.2129 -1.4963663 0.00059091826);
+    Trange        (200.0  523.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7905423  0.00157135  0);
+    Trange        (200.0  523.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.790195;
+        B     2400.9719;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  523.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.339182;
+        D     -0.0007066;
+        E     0;
+        Tmin  200.0;
+        Tmax  523.7;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.070415499;
+    B     0;
+    Tc    805.67;
+    n     0.869635;
+    Tmin  200.0;
+    Tmax  523.7;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   212061.5;      // J/mol ideal gas [network, indicative only]
+    s_298     367.097;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 64767.0; }
+}

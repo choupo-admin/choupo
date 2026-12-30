@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,4,5-Triazanaphthalene, 2-hydroxy-  (C7H5N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        145Triazanaphthalene2Hydroxy;
+formula     C7H5N3O;
+reviewStatus interim;
+InChIKey    DCBOUXKSNFDXER-UHFFFAOYSA-N;
+MW          147.137;      // g/mol [origin=calculated method=formula-sum]
+Tc          1036.78;      // K   [origin=predictive method=Tb/0.65]
+Pc          49.711;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3232;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          673.91;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67523.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2320893  2300.0397  -129.697);
+    Trange        (200.0  693.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.10275;
+        B     3829.3713;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  673.9;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-19.981658 0.62611434 -0.00045707784 1.2428063e-07);
+    Trange        (298.15  1000);
+}

@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: propenoic acid, 3-(2-hydroxy-4,6-dimethylphenyl)-  (C11H12O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        propenoicAcid32Hydroxy46Dimethylphenyl;
+formula     C11H12O3;
+reviewStatus interim;
+InChIKey    VKRAKKNTXHLKJN-UHFFFAOYSA-N;
+MW          192.214;      // g/mol [origin=calculated method=formula-sum]
+Tc          924.65;      // K   [origin=predictive method=Tb/0.65]
+Pc          69.915;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4374;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          601.02;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65839.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5665799  2184.9097  -121.964);
+    Trange        (200.0  621.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1552.2596 -1.3622652 0.00045716498);
+    Trange        (200.0  601.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4583845  0.00125433  0);
+    Trange        (200.0  601.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5584726;
+        D     -0.00068827;
+        E     0;
+        Tmin  200.0;
+        Tmax  601.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.058758391;
+    B     0;
+    Tc    924.65;
+    n     0.976298;
+    Tmin  200.0;
+    Tmax  601.0;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -441347.0;      // J/mol ideal gas [network, indicative only]
+    s_298     547.808;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 106844.0; }
+}

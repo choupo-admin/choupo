@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3,9-(bis-2,2'-carboxyetheyl)-3,9-dioxo-2,4,8,-10-tetraoxa-3,9-diphosphaspiro*5.5]undecane  (C11H18O10P2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        39Bis22Carboxyetheyl39Dioxo24810Tetraoxa39Diphosphaspiro55Un;
+formula     C11H18O10P2;
+reviewStatus interim;
+InChIKey    XMCUOXVGDXMMHS-UHFFFAOYSA-N;
+MW          372.203;      // g/mol [origin=calculated method=formula-sum]
+Tm          558.15;      // K   [origin=measured]

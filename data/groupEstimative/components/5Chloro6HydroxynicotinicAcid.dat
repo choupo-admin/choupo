@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 5-chloro-6-hydroxynicotinic acid  (C6H4ClNO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        5Chloro6HydroxynicotinicAcid;
+formula     C6H4ClNO3;
+reviewStatus interim;
+InChIKey    OLTRUTPHSBQWAZ-UHFFFAOYSA-N;
+MW          173.552;      // g/mol [origin=calculated method=formula-sum]
+Tc          996.90;      // K   [origin=predictive method=Tb/0.65]
+Pc          88.230;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5132;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          647.99;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      75608.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.750015  2393.0623  -143.579);
+    Trange        (200.0  668.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (2014.2646 -2.1467816 0.00082668999);
+    Trange        (200.0  648.0);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -462023.5;      // J/mol ideal gas [network, indicative only]
+    s_298     403.213;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 99483.0; }
+}

@@ -1,0 +1,18 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ciclesonide  (C32H44O7)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ciclesonide;
+formula     C32H44O7;
+reviewStatus interim;
+InChIKey    LUKZNWIVRBCLON-GXOBDPJESA-N;
+MW          540.697;      // g/mol [origin=calculated method=formula-sum]
+Tm          478.80;      // K   [origin=measured]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // measured-fit
+    coefficients  (0  0  4.9279898  0.0035782  0);
+    Trange        (478.8  550.0);
+}

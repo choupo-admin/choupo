@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: acridine, 3-chloro-9-(4-diethylaminobutylamino)-7-methoxy-  (C22H28ClN3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        acridine3Chloro94Diethylaminobutylamino7Methoxy;
+formula     C22H28ClN3O;
+reviewStatus interim;
+InChIKey    TXCSDESMIIXNRY-UHFFFAOYSA-N;
+MW          385.936;      // g/mol [origin=calculated method=formula-sum]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.3569159  0.00066507  0);
+    Trange        (200.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -18.603098;
+        B     5082.2729;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.091572165;
+    B     0;
+    Tc    1153.85;
+    n     3.01282;
+    Tmin  200.0;
+    Tmax  550.0;
+}

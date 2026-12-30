@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Tert-butylpyrazine  (C8H12N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tertButylpyrazine;
+formula     C8H12N2;
+reviewStatus interim;
+InChIKey    YNQZVOWNJKASKQ-UHFFFAOYSA-N;
+MW          136.198;      // g/mol [origin=calculated method=formula-sum]
+Tc          693.29;      // K   [origin=predictive method=Tb/0.65]
+Pc          45.564;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3024;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          450.64;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      42756.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3486327  1715.0105  -55.7377);
+    Trange        (200.0  470.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1318.0483 -1.3813908 0.00055768532);
+    Trange        (200.0  450.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0799606  0.00159469  0);
+    Trange        (200.0  450.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.362642;
+        B     1845.9393;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  450.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.063083402;
+    B     0;
+    Tc    693.29;
+    n     1.20143;
+    Tmin  200.0;
+    Tmax  450.6;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-34.717621 0.82446859 -0.00055392663 1.4702717e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   95417.0;      // J/mol ideal gas [network, indicative only]
+    s_298     447.467;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 50500.0; }
+}

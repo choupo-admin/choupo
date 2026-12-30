@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: cyclopropylmethanol  (C4H8O, CAS 2516-33-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: cyclopropylmethanol  (C4H8O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        cyclopropylmethanol;
 formula     C4H8O;
+reviewStatus interim;
 CAS         2516-33-8;
 InChIKey    GUDMZGLFZNLYEY-UHFFFAOYSA-N;
 MW          72.107;      // g/mol [origin=calculated method=formula-sum]
-Tc          565.98;      // K   [origin=predictive method=joback]
-Pc          52.510;      // bar [origin=predictive method=joback]
-omega       0.6231;      // -   [origin=predictive method=lee-kesler]
-Tb          390.04;      // K   [origin=predictive method=joback]
-HvapTb      41090.0;      // J/mol [origin=predictive method=joback]
+Tc          615.18;      // K   [origin=predictive method=Tb/0.65]
+Pc          68.919;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4347;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          399.87;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      43357.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5979837  1488.949  -75.6391);
+    Trange        (250.0  419.9);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1202.0676 -1.1015199 0.00039953978);
+    Trange        (250.0  399.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.239295  0.00270364  0);
+    Trange        (250.0  399.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -13.829573;
+        B     2434.0379;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  250.0;
+        Tmax  399.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5212472;
+        D     -0.00112449;
+        E     0;
+        Tmin  250.0;
+        Tmax  399.9;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.055052083;
+    B     0;
+    Tc    615.18;
+    n     0.87532;
+    Tmin  250.0;
+    Tmax  399.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-45.699 0.5687 -0.0004444 1.455e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, expected within the project tolerance at 298.15 K; group-contribution shape
+    coefficients  (-10.587961 0.43085456 -0.0002787574 7.4079542e-08);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -114709.5;      // J/mol ideal gas [network, indicative only]
+    s_298     330.886;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 50129.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH2; count 1; } { group CH2_ring; count 2; } { group CH_ring; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "cyclopropanemethanol" "cyclopropyl carbinol" "cyclopropylcarbinol" "cyclopropylmethyl alcohol" "cyclopropanemethyl alcohol" "cyclopropylcarbinyl alcohol" "(hydroxymethyl)cyclopropane" "1-cyclopropylmethanol" "hydroxymethylcyclopropane" "cyclopropylmethan-1-ol" "cp-carbinol" "cyclpopropanemethanol" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -205320.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     272.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-93270.0
-}

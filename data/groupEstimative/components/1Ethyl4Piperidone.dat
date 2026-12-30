@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 1-ethyl-4-piperidone  (C7H13NO, CAS 3612-18-8)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1-ethyl-4-piperidone  (C7H13NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        1Ethyl4Piperidone;
 formula     C7H13NO;
+reviewStatus interim;
 CAS         3612-18-8;
 InChIKey    BDVKAMAALQXGLM-UHFFFAOYSA-N;
 MW          127.187;      // g/mol [origin=calculated method=formula-sum]
-Tc          672.31;      // K   [origin=predictive method=joback]
-Pc          37.000;      // bar [origin=predictive method=joback]
-omega       0.4447;      // -   [origin=predictive method=lee-kesler]
-Tb          459.97;      // K   [origin=predictive method=joback]
-HvapTb      38032.0;      // J/mol [origin=predictive method=joback]
+Tc          720.88;      // K   [origin=predictive method=Tb/0.65]
+Pc          45.933;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3067;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          468.57;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      44316.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3957441  1827.9616  -52.1795);
+    Trange        (270.0  488.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1221.5332 -0.92856275 0.00028238253);
+    Trange        (270.0  468.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.015313  0.00156141  0);
+    Trange        (270.0  468.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.890519;
+        B     1765.1433;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  270.0;
+        Tmax  468.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4803342;
+        D     -0.00137299;
+        E     0;
+        Tmin  270.0;
+        Tmax  468.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.05624141;
+    B     0;
+    Tc    720.88;
+    n     0.956079;
+    Tmin  270.0;
+    Tmax  468.6;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +75,15 @@ idealGasHeatCapacity
     coefficients  (-44.159 0.78262 -0.0004084 6.42e-08);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH2CO; count 1; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH2_ring; count 4; } { group CdO_ring; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "1-ethylpiperidin-4-one" "4-piperidinone, 1-ethyl-" "n-ethyl-4-piperidone" "1-ethyl-piperidin-4-one" "s973" "4-piperidone,1-ethyl- (6ci,7ci,8ci);1-ethyl-4-oxopiperidine;1-ethyl-4-piperidinone;" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -177160.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     357.9;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=40510.0
 }
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH2CO; count 1; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH2_ring; count 4; } { group CdO_ring; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "1-ethylpiperidin-4-one" "4-piperidinone, 1-ethyl-" "n-ethyl-4-piperidone" "1-ethyl-piperidin-4-one" "s973" "4-piperidone,1-ethyl- (6ci,7ci,8ci);1-ethyl-4-oxopiperidine;1-ethyl-4-piperidinone;" );

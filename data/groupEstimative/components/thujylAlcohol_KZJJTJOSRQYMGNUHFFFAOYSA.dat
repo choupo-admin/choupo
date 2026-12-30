@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Thujyl alcohol  (C10H18O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        thujylAlcohol_KZJJTJOSRQYMGNUHFFFAOYSA;
+formula     C10H18O;
+reviewStatus interim;
+InChIKey    KZJJTJOSRQYMGN-UHFFFAOYSA-N;
+MW          154.253;      // g/mol [origin=calculated method=formula-sum]
+Tc          767.90;      // K   [origin=predictive method=Tb/0.65]
+Pc          43.727;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2808;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          499.13;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      48150.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1201716  1676.8972  -91.5714);
+    Trange        (200.0  519.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1211.1282 -0.98199699 0.00031772062);
+    Trange        (200.0  499.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2353884  0.00181337  0);
+    Trange        (200.0  499.1);
+}
+surfaceTension   // network, screening only
+{
+    A     0.048519298;
+    B     0;
+    Tc    767.90;
+    n     1.09165;
+    Tmin  200.0;
+    Tmax  499.1;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-36.881123 1.0226946 -0.00066043054 1.7351135e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -214923.0;      // J/mol ideal gas [network, indicative only]
+    s_298     475.734;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 72349.0; }
+}

@@ -1,25 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: hexane, 2,2,3,3,4,4,5,5-octamethyl-  (C14H30, CAS 65149-84-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,2,3,3,4,4,5,5-octamethylhexane  (C14H30)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        hexane22334455Octamethyl;
 formula     C14H30;
+reviewStatus interim;
 CAS         65149-84-0;
 InChIKey    MSNGVRWOQUIZAH-UHFFFAOYSA-N;
 MW          198.394;      // g/mol [origin=calculated method=formula-sum]
-Tc          706.35;      // K   [origin=predictive method=joback]
-Pc          16.181;      // bar [origin=predictive method=joback]
-omega       0.3152;      // -   [origin=predictive method=lee-kesler]
-Tb          507.00;      // K   [origin=predictive method=joback]
-HvapTb      41574.0;      // J/mol [origin=predictive method=joback]
+Tc          782.62;      // K   [origin=predictive method=Tb/0.65]
+Pc          39.659;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2492;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          508.71;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      47513.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0505251  1705.9213  -86.95);
+    Trange        (200.0  528.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (962.17005 -0.61611331 0.00016347086);
+    Trange        (200.0  508.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5751957  0.0014859  0);
+    Trange        (200.0  508.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.923076;
+        B     1929.7101;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  508.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.1505604;
+        D     -0.00054933;
+        E     0;
+        Tmin  200.0;
+        Tmax  508.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.036264116;
+    B     0;
+    Tc    782.62;
+    n     0.871472;
+    Tmin  200.0;
+    Tmax  508.7;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +75,15 @@ idealGasHeatCapacity
     coefficients  (-107.73 1.8372 -0.001425 4.43e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 10; } { group C; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 10; } { group C; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "2,2,3,3,4,4,5,5-octamethylhexane" "agn-pc-02kvxm" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -367290.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     545.84;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=78360.0
 }
+groups
+{
+    unifac ( { group CH3; count 10; } { group C; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 10; } { group C; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,2,3,3,4,4,5,5-octamethylhexane" "agn-pc-02kvxm" );

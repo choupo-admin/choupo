@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tropone, 4-amino-  (C7H7NO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        tropone4Amino;
+formula     C7H7NO;
+reviewStatus interim;
+InChIKey    FZSXGPCCNLUZBC-UHFFFAOYSA-N;
+MW          121.139;      // g/mol [origin=calculated method=formula-sum]
+Tc          861.31;      // K   [origin=predictive method=Tb/0.65]
+Pc          72.320;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4558;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          559.85;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60475.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7594831  2242.2942  -88.1619);
+    Trange        (200.0  579.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1622.4714 -1.6051976 0.00059886563);
+    Trange        (200.0  559.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8808474  0.00175825  0);
+    Trange        (200.0  559.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.520258;
+        B     2536.3459;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  559.8;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6555708;
+        D     -0.00011776;
+        E     0;
+        Tmin  200.0;
+        Tmax  559.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.07636875;
+    B     0;
+    Tc    861.31;
+    n     0.848688;
+    Tmin  200.0;
+    Tmax  559.8;
+}

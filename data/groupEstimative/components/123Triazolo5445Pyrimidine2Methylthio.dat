@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,2,3-Triazolo(5',4'-4,5)pyrimidine, 2-methylthio-  (C5H5N5S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        123Triazolo5445Pyrimidine2Methylthio;
+formula     C5H5N5S;
+reviewStatus interim;
+InChIKey    OJJDYABZCMWMJY-UHFFFAOYSA-N;
+MW          167.190;      // g/mol [origin=calculated method=formula-sum]
+Tc          1071.81;      // K   [origin=predictive method=Tb/0.65]
+Pc          26.238;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1118;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          696.68;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56939.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.6743175  2196.3572  -97.9864);
+    Trange        (200.0  716.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3122718  0.00140779  0);
+    Trange        (200.0  696.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.917287;
+        B     3825.5295;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  696.7;
+    }
+}

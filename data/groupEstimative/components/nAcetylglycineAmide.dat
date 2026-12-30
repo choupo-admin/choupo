@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: N -acetylglycine amide  (C4H8N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nAcetylglycineAmide;
+formula     C4H8N2O2;
+reviewStatus interim;
+InChIKey    UUBCNZXOFCAIOX-UHFFFAOYSA-N;
+MW          116.120;      // g/mol [origin=calculated method=formula-sum]
+Tc          894.47;      // K   [origin=predictive method=Tb/0.65]
+Pc          98.039;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5530;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          581.41;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      68609.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          410.20;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.9486123  2304.5665  -115.169);
+    Trange        (410.2  601.4);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1696.6454 -1.7978353 0.00066627213);
+    Trange        (410.2  581.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.8994479  0.00184185  0);
+    Trange        (410.2  581.4);
+}
+surfaceTension   // network, screening only
+{
+    A     0.068208347;
+    B     0;
+    Tc    894.47;
+    n     1.00256;
+    Tmin  410.2;
+    Tmax  581.4;
+}

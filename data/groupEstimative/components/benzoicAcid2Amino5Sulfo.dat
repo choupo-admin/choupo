@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: benzoic acid, 2-amino-5-sulfo-  (C7H7NO5S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        benzoicAcid2Amino5Sulfo;
+formula     C7H7NO5S;
+reviewStatus interim;
+InChIKey    MJNYPLCGWXFYPD-UHFFFAOYSA-N;
+MW          217.195;      // g/mol [origin=calculated method=formula-sum]

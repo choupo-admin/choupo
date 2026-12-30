@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: cumene, 2,4,5-trimethyl-  (C12H18, CAS 10222-95-4)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 1,2,4-trimethyl-5-isopropylbenzene  (C12H18)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        cumene245Trimethyl;
 formula     C12H18;
+reviewStatus interim;
 CAS         10222-95-4;
 InChIKey    POOXAYBPGIHSME-UHFFFAOYSA-N;
 MW          162.276;      // g/mol [origin=calculated method=formula-sum]
-Tc          722.65;      // K   [origin=predictive method=joback]
-Pc          23.203;      // bar [origin=predictive method=joback]
-omega       0.4532;      // -   [origin=predictive method=lee-kesler]
-Tb          515.34;      // K   [origin=predictive method=joback]
-HvapTb      46180.0;      // J/mol [origin=predictive method=joback]
+Tc          762.41;      // K   [origin=predictive method=Tb/0.65]
+Pc          53.827;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3589;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          495.57;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      49170.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5249532  1952.9027  -63.4367);
+    Trange        (200.0  515.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1137.3167 -0.90680878 0.0002896621);
+    Trange        (200.0  495.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2834743  0.0014419  0);
+    Trange        (200.0  495.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.61217;
+        B     1644.2302;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  495.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.798889;
+        D     -0.0009461;
+        E     0;
+        Tmin  200.0;
+        Tmax  495.6;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.048249216;
+    B     0;
+    Tc    762.41;
+    n     1.00536;
+    Tmin  200.0;
+    Tmax  495.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-0.71 0.8924 -0.00046228 8.19e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-64.144736 1.2319631 -0.00086085839 2.5021496e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -83070.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     486.869;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 64900.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 5; } { group CH; count 1; } { group dCH_ring; count 2; } { group dC_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2,4-trimethyl-5-propan-2-yl-benzene" "benzene, 1,2,4-trimethyl-5-(1-methylethyl)-" "5-isopropyl-1,2,4-trimethylbenzene" "1,2,4-trimethyl-5-propan-2-ylbenzene" "1,2,4-trimethyl-5-(propan-2-yl)benzene" "benzene,1,2,4-trimethyl-5-(1-methylethyl)-" "cumene,2,4,5-trimethyl- (6ci,7ci,8ci); 1,2,4-trimethyl-5-(1-methylethyl)benzene;1,2,4-trimethyl-5-isopropylbenzene; 1-isopropyl-2,4,5-trimethylbenzene;2,4,5-trimethylcumene; 5-isopropyl-1,2,4-trimethylbenzene;5-isopropylpseudocumene" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -94170.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     488.97;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=131240.0
-}

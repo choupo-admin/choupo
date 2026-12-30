@@ -1,0 +1,78 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1,1-diacetoxy-1-phenylethane  (C12H14O4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        11Diacetoxy1Phenylethane;
+formula     C12H14O4;
+reviewStatus interim;
+InChIKey    BZQMPCZGMPQRLK-UHFFFAOYSA-N;
+MW          222.240;      // g/mol [origin=calculated method=formula-sum]
+Tc          823.64;      // K   [origin=predictive method=Tb/0.65]
+Pc          79.629;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4899;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          535.36;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58901.1;      // J/mol [origin=derived method=Clapeyron]
+Tm          355.40;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.8970585  2228.857  -79.6908);
+    Trange        (355.4  555.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4669084  0.00149466  0);
+    Trange        (355.4  535.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.6249;
+        B     2740.782;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  355.4;
+        Tmax  535.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.8818748;
+        D     -0.00033366;
+        E     0;
+        Tmin  355.4;
+        Tmax  535.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.049780234;
+    B     0;
+    Tc    823.64;
+    n     0.883752;
+    Tmin  355.4;
+    Tmax  535.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-17.65749 1.0554312 -0.00070834066 1.8640922e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -717390.0;      // J/mol ideal gas [network, indicative only]
+    s_298     568.493;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 72455.0; }
+}

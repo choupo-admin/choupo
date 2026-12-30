@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: n-methyl-p-toluenesulfonanilide  (C14H15NO2S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        nMethylPToluenesulfonanilide;
+formula     C14H15NO2S;
+reviewStatus interim;
+InChIKey    HEFFCQILGLLHQC-UHFFFAOYSA-N;
+MW          261.339;      // g/mol [origin=calculated method=formula-sum]
+Tc          1078.54;      // K   [origin=predictive method=Tb/0.65]
+Pc          36.351;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2183;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          701.05;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64215.2;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9271464  2253.2224  -126.462);
+    Trange        (200.0  721.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1593.132 -1.4348647 0.00047862204);
+    Trange        (200.0  701.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.5747333  0.00138059  0);
+    Trange        (200.0  701.1);
+}

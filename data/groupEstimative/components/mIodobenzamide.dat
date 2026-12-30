@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: m-Iodobenzamide  (C7H6INO)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        mIodobenzamide;
+formula     C7H6INO;
+reviewStatus interim;
+InChIKey    HEMYUAPEXJWFCP-UHFFFAOYSA-N;
+MW          247.035;      // g/mol [origin=calculated method=formula-sum]
+Tc          1055.95;      // K   [origin=predictive method=Tb/0.65]
+Pc          42.648;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2731;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          686.37;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      65575.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1117029  2318.7839  -121.635);
+    Trange        (460.0  706.4);
+}
+surfaceTension   // network, screening only
+{
+    A     0.075363672;
+    B     0;
+    Tc    1055.95;
+    n     1.30133;
+    Tmin  460.0;
+    Tmax  686.4;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-18.48132 0.72256155 -0.00056501782 1.7548431e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   73567.0;      // J/mol ideal gas [network, indicative only]
+    s_298     409.070;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 96601.0; }
+}

@@ -1,25 +1,54 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 5-hydroxyanthranilic acid  (C7H7NO3, CAS 394-31-0)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2-Aminobenzoic acid, 5-hydroxy-  (C7H7NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        5HydroxyanthranilicAcid;
 formula     C7H7NO3;
+reviewStatus interim;
 CAS         394-31-0;
 InChIKey    HYNQTSZBTIOFKH-UHFFFAOYSA-N;
 MW          153.137;      // g/mol [origin=calculated method=formula-sum]
-Tc          940.05;      // K   [origin=predictive method=joback]
-Pc          61.131;      // bar [origin=predictive method=joback]
-omega       1.1388;      // -   [origin=predictive method=lee-kesler]
-Tb          690.08;      // K   [origin=predictive method=joback]
-HvapTb      74933.0;      // J/mol [origin=predictive method=joback]
+Tc          1030.88;      // K   [origin=predictive method=Tb/0.65]
+Pc          97.323;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5414;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          670.07;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      81102.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.7526925  2388.3181  -166.947);
+    Trange        (200.0  690.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (2145.6413 -2.6657458 0.0011437741);
+    Trange        (200.0  670.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3577235  0.00105721  0);
+    Trange        (200.0  670.1);
+}
+surfaceTension   // network, screening only
+{
+    A     0.11000335;
+    B     0;
+    Tc    1030.88;
+    n     1.7376;
+    Tmin  200.0;
+    Tmax  670.1;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -466476.0;      // J/mol ideal gas [network, indicative only]
+    s_298     396.395;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 108860.0; }
 }
 idealGasHeatCapacity
 {
@@ -33,9 +62,3 @@ groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-azanyl-5-oxidanyl-benzoic acid" "2-amino-5-hydroxybenzoic acid" "5-hydroxyanthranillicacid" "2-amino-5-hydroxy benzoic acid" "benzoic acid, 2-amino-5-hydroxy-" "diabeton" "4-amino-3-carboxyphenol" "2-carboxy-4-hydroxyaniline" "anthranilicacid, 5-hydroxy- (8ci);2-amino-5-hydroxybenzoic acid;benzoic acid, 2-amino-5-hydroxy-;diabeton;glyklaside;" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -456540.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     447.27;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-321240.0
-}

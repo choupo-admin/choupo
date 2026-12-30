@@ -1,0 +1,35 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: phenol, 2-(2-pyridylazo)-  (C11H9N3O)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        phenol22Pyridylazo;
+formula     C11H9N3O;
+reviewStatus interim;
+InChIKey    GZEVLRUEAKHEHV-UHFFFAOYSA-N;
+MW          199.213;      // g/mol [origin=calculated method=formula-sum]
+Tc          1026.05;      // K   [origin=predictive method=Tb/0.65]
+Pc          45.263;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2937;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          666.93;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      64664.7;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.183652  2298.6236  -116.749);
+    Trange        (200.0  686.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1560.4512 -1.364778 0.00044893213);
+    Trange        (200.0  666.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.4049575  0.00134869  0);
+    Trange        (200.0  666.9);
+}

@@ -1,0 +1,52 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cis-perfluorobicyclo[4.3.0]nonane  (C9F16)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cisPerfluorobicyclo430Nonane_NLQOEOVORMKOIYXIXRPRMCSA;
+formula     C9F16;
+reviewStatus interim;
+InChIKey    NLQOEOVORMKOIY-XIXRPRMCSA-N;
+MW          412.067;      // g/mol [origin=calculated method=formula-sum]
+Tc          599.00;      // K   [origin=predictive method=Tb/0.65]
+Pc          35.455;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2070;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          389.35;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35804.8;      // J/mol [origin=derived method=Clapeyron]
+Tm          269.70;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.8363172  1189.3894  -78.8536);
+    Trange        (269.7  409.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.5460991  0.00149433  0);
+    Trange        (269.7  389.4);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.1204056;
+        D     -0.00192842;
+        E     0;
+        Tmin  269.7;
+        Tmax  389.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.076177237;
+    B     0;
+    Tc    599.00;
+    n     2.02263;
+    Tmin  269.7;
+    Tmax  389.4;
+}

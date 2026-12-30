@@ -1,0 +1,18 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Gibberellin A  (C19H24O5)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        gibberellinA;
+formula     C19H24O5;
+reviewStatus interim;
+InChIKey    RSQSQJNRHICNNH-NFMPGMCNSA-N;
+MW          332.396;      // g/mol [origin=calculated method=formula-sum]
+Tm          476.15;      // K   [origin=measured]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.5678788  -0.00037565  0);
+    Trange        (476.1  550.0);
+}

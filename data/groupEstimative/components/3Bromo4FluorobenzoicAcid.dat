@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-bromo-4-fluorobenzoic acid  (C7H4BrFO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Bromo4FluorobenzoicAcid;
+formula     C7H4BrFO2;
+reviewStatus interim;
+InChIKey    ONELILMJNOWXSA-UHFFFAOYSA-N;
+MW          219.009;      // g/mol [origin=calculated method=formula-sum]
+Tc          918.64;      // K   [origin=predictive method=Tb/0.65]
+Pc          78.810;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4792;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          597.11;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      67036.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.7190425  2262.0686  -117.183);
+    Trange        (470.0  617.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (2180.479 -1.6974554 0.00048876726);
+    Trange        (470.0  597.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9319059  0.00187423  0);
+    Trange        (470.0  597.1);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.531063;
+        B     2671.2654;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  470.0;
+        Tmax  597.1;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-9.4740543 0.70522233 -0.00059884539 1.9983846e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -452692.5;      // J/mol ideal gas [network, indicative only]
+    s_298     389.316;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 85866.0; }
+}

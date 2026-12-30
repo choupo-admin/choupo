@@ -1,0 +1,58 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 3-diphenylmethyl-3-ethyl-2,4-pentandione  (C20H22O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        3Diphenylmethyl3Ethyl24Pentandione;
+formula     C20H22O2;
+reviewStatus interim;
+InChIKey    WFVAOKTWBXBYRR-UHFFFAOYSA-N;
+MW          294.394;      // g/mol [origin=calculated method=formula-sum]
+Tc          1042.55;      // K   [origin=predictive method=Tb/0.65]
+Pc          34.872;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2052;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          677.66;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      61126.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          388.20;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9034504  2185.056  -117.059);
+    Trange        (388.2  697.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1340.1899 -0.96288443 0.00026029866);
+    Trange        (388.2  677.7);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.9064263  0.00101242  0);
+    Trange        (388.2  677.7);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.345976;
+        B     3747.7192;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  388.2;
+        Tmax  677.7;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.048001493;
+    B     0;
+    Tc    1042.55;
+    n     1.06234;
+    Tmin  388.2;
+    Tmax  677.7;
+}

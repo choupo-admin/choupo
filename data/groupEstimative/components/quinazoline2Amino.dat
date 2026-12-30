@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: quinazoline, 2-amino-  (C8H7N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        quinazoline2Amino;
+formula     C8H7N3;
+reviewStatus interim;
+InChIKey    CZAAKPFIWJXPQT-UHFFFAOYSA-N;
+MW          145.165;      // g/mol [origin=calculated method=formula-sum]
+Tc          1057.67;      // K   [origin=predictive method=Tb/0.65]
+Pc          53.818;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3487;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          687.49;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      70641.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.2862107  2346.9933  -139.189);
+    Trange        (200.0  707.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1152089  0.00149544  0);
+    Trange        (200.0  687.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.19945;
+        B     3844.9214;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  687.5;
+    }
+}

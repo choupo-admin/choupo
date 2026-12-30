@@ -1,0 +1,77 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Ethyl hippurate  (C11H13NO3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        ethylHippurate;
+formula     C11H13NO3;
+reviewStatus interim;
+InChIKey    PTXRQIPIELXJFH-UHFFFAOYSA-N;
+MW          207.229;      // g/mol [origin=calculated method=formula-sum]
+Tc          982.48;      // K   [origin=predictive method=Tb/0.65]
+Pc          40.792;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2553;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          638.61;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60883.1;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.0029686  2049.0506  -125.999);
+    Trange        (340.0  658.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1529.4635 -1.3587897 0.00044140797);
+    Trange        (340.0  638.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.424832  0.00157541  0);
+    Trange        (340.0  638.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -15.088017;
+        B     3615.8989;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  340.0;
+        Tmax  638.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6742856;
+        D     -0.00051177;
+        E     0;
+        Tmin  340.0;
+        Tmax  638.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.0626736;
+    B     0;
+    Tc    982.48;
+    n     1.35712;
+    Tmin  340.0;
+    Tmax  638.6;
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -399752.0;      // J/mol ideal gas [network, indicative only]
+    s_298     569.072;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 101953.0; }
+}

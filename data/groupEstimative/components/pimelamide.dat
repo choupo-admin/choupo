@@ -1,0 +1,49 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pimelamide  (C7H14N2O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pimelamide;
+formula     C7H14N2O2;
+reviewStatus interim;
+InChIKey    QMYWABFEOZMOIL-UHFFFAOYSA-N;
+MW          158.201;      // g/mol [origin=calculated method=formula-sum]
+Tc          1013.29;      // K   [origin=predictive method=Tb/0.65]
+Pc          97.121;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5432;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          658.64;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      79092.6;      // J/mol [origin=derived method=Clapeyron]
+Tm          446.81;      // K   [origin=measured]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.8004023  2413.9733  -155.173);
+    Trange        (446.8  678.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1749.641 -2.0465305 0.00079292202);
+    Trange        (446.8  658.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3808137  0.00143002  0);
+    Trange        (446.8  658.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -14.719521;
+        B     4412.5332;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  446.8;
+        Tmax  658.6;
+    }
+}

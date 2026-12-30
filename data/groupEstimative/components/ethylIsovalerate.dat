@@ -1,31 +1,86 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: ethyl isovalerate  (C7H14O2, CAS 108-64-5)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: ethyl 3-methylbutanoate  (C7H14O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        ethylIsovalerate;
 formula     C7H14O2;
+reviewStatus interim;
 CAS         108-64-5;
 InChIKey    PPXUHEORWJQRHJ-UHFFFAOYSA-N;
 MW          130.187;      // g/mol [origin=calculated method=formula-sum]
-Tc          594.25;      // K   [origin=predictive method=joback]
-Pc          28.384;      // bar [origin=predictive method=joback]
-omega       0.4666;      // -   [origin=predictive method=lee-kesler]
-Tb          417.54;      // K   [origin=predictive method=joback]
-HvapTb      38195.0;      // J/mol [origin=predictive method=joback]
+Tc          588.00;      // K   [origin=measured]
+Pc          27.985;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4030;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          408.46;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      39182.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1753075  1417.2221  -68.5633);
+    Trange        (200.0  428.5);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (401.37808 3.6156732 -0.0069657452);
+    Trange        (200.0  408.5);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.0894722  0.00149192  0);
+    Trange        (200.0  408.5);
+}
+liquidViscosity
+{
+    chemsepEq101   // measured-fit
+    {
+        A     -11.38709;
+        B     1248.1306;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  408.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, expected within the project tolerance
+    {
+        A     0;
+        B     0;
+        C     -1.4403462;
+        D     -0.00206559;
+        E     0;
+        Tmin  200.0;
+        Tmax  408.5;
+    }
+}
+surfaceTension   // measured-fit
+{
+    A     0.051184257;
+    B     0;
+    Tc    588.00;
+    n     1.13741;
+    Tmin  200.0;
+    Tmax  408.5;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (20.252 0.61996 -0.0002656 1.45e-08);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-11.216653 0.75697434 -0.00045400327 1.0544463e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -519786.5;      // J/mol ideal gas [network, indicative only]
+    s_298     472.643;      // J/(mol K) absolute [network, expected within the project tolerance]
+    vaporisation { dH_298 47279.0; }
 }
 groups
 {
@@ -33,9 +88,3 @@ groups
     joback ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl 3-methylbutanoate" "isovaleric acid, ethyl ester" "ethyl 3-methylbutyrate" "butanoic acid, 3-methyl-, ethyl ester" "ethyl isopentanoate" "ethyl isovalerianate" "ethyl beta-methylbutyrate" "ethyl isovalerate (natural)" "3-methylbutyric acid ethyl ester" "butyric acid, 3-methyl-, ethyl ester" "butyric acid, 3-methyl-, ethyl ester (6ci,7ci,8ci)" "ethyl 3-methyl-butanoate" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -510370.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     470.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-304750.0
-}

@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2-amino-5-(4-bromophenyl)-  (C10H8BrN3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine2Amino54Bromophenyl;
+formula     C10H8BrN3;
+reviewStatus interim;
+InChIKey    WJPSIGJRAGKCKI-UHFFFAOYSA-N;
+MW          250.099;      // g/mol [origin=calculated method=formula-sum]
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-36.991956 0.90900822 -0.00069215559 2.0492455e-07);
+    Trange        (298.15  1000);
+}

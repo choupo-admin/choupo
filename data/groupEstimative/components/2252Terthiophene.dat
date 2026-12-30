@@ -1,25 +1,74 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 2,2':5',2''-terthiophene  (C12H8S3, CAS 1081-34-1)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
+  Component: 2,2':5',2''-terthiophene  (C12H8S3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        2252Terthiophene;
 formula     C12H8S3;
+reviewStatus interim;
 CAS         1081-34-1;
 InChIKey    KXSFECAJUBPPFE-UHFFFAOYSA-N;
 MW          248.376;      // g/mol [origin=calculated method=formula-sum]
-Tc          1001.29;      // K   [origin=predictive method=joback]
-Pc          39.407;      // bar [origin=predictive method=joback]
-omega       0.5235;      // -   [origin=predictive method=lee-kesler]
-Tb          692.38;      // K   [origin=predictive method=joback]
-HvapTb      65840.0;      // J/mol [origin=predictive method=joback]
+Tc          1102.46;      // K   [origin=predictive method=Tb/0.65]
+Pc          23.785;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0778;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          716.60;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56926.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          365.30;      // K   [origin=measured]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.5512472  2170.9499  -104.293);
+    Trange        (365.3  736.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1721.3447 -1.4157357 0.00042339882);
+    Trange        (365.3  716.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.4682414  0.0013636  0);
+    Trange        (365.3  716.6);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -12.929458;
+        B     2779.9199;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  365.3;
+        Tmax  716.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -2.1414456;
+        D     0.00047558;
+        E     0;
+        Tmin  365.3;
+        Tmax  716.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.069251309;
+    B     0;
+    Tc    1102.46;
+    n     1.40766;
+    Tmin  365.3;
+    Tmax  716.6;
 }
 idealGasHeatCapacity
 {
@@ -27,15 +76,15 @@ idealGasHeatCapacity
     coefficients  (-37.95 1.08763 -0.00088902 2.867e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group C4H3S; count 2; } { group C4H2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group dCH_ring; count 8; } { group dC_ring; count 4; } { group S_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "2,5-dithiophen-2-ylthiophene" "alpha-terthienyl" "alpha-terthiophene" "2,5-di(2-thienyl)thiophene" "2,2',5',2''-terthienyl" "terthienyl" "a-terthienyl" "a-terthienyl" ".a.-terthienyl" ".alpha.-terthienyl" ".alpha.-terthiophene" "2,2':5',2-terthienyl" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   388030.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     500.83;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=443760.0
 }
+groups
+{
+    unifac ( { group C4H3S; count 2; } { group C4H2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group dCH_ring; count 8; } { group dC_ring; count 4; } { group S_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "2,5-dithiophen-2-ylthiophene" "alpha-terthienyl" "alpha-terthiophene" "2,5-di(2-thienyl)thiophene" "2,2',5',2''-terthienyl" "terthienyl" "a-terthienyl" "a-terthienyl" ".a.-terthienyl" ".alpha.-terthienyl" ".alpha.-terthiophene" "2,2':5',2-terthienyl" );

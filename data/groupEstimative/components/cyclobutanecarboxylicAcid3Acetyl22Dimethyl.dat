@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: cyclobutanecarboxylic acid, 3-acetyl-2,2-dimethyl-  (C9H14O3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        cyclobutanecarboxylicAcid3Acetyl22Dimethyl;
+formula     C9H14O3;
+reviewStatus interim;
+InChIKey    VZUKBNZKASVATD-UHFFFAOYSA-N;
+MW          170.208;      // g/mol [origin=calculated method=formula-sum]
+Tc          857.10;      // K   [origin=predictive method=Tb/0.65]
+Pc          64.794;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.4175;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          557.11;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58791.0;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.6173094  2149.4633  -91.0148);
+    Trange        (200.0  577.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1369.9333 -0.96329652 0.00027326728);
+    Trange        (200.0  557.1);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1981771  0.00166874  0);
+    Trange        (200.0  557.1);
+}
+surfaceTension   // network, screening only
+{
+    A     0.05125695;
+    B     0;
+    Tc    857.10;
+    n     0.922738;
+    Tmin  200.0;
+    Tmax  557.1;
+}

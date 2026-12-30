@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 2,3-Butanedione dioxime, 1-dimethylamino-  (C6H13N3O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        23ButanedioneDioxime1Dimethylamino;
+formula     C6H13N3O2;
+reviewStatus interim;
+InChIKey    DOEFUIMTXWAGKN-UHFFFAOYSA-N;
+MW          159.189;      // g/mol [origin=calculated method=formula-sum]
+Tc          850.47;      // K   [origin=predictive method=Tb/0.65]
+Pc          107.231;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.5843;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          552.80;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      66362.8;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (5.0625038  2254.323  -107.002);
+    Trange        (200.0  572.8);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1453.6236 -1.406036 0.00051639513);
+    Trange        (200.0  552.8);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2573793  0.00182648  0);
+    Trange        (200.0  552.8);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.190737;
+        B     3897.8208;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  552.8;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.070060962;
+    B     0;
+    Tc    850.47;
+    n     1.38869;
+    Tmin  200.0;
+    Tmax  552.8;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (7.7457759 0.69862052 -0.00035561234 4.6601783e-08);
+    Trange        (298.15  1000);
+}

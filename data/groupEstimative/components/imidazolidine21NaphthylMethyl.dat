@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: imidazolidine, 2-(1-naphthyl)methyl-  (C14H16N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        imidazolidine21NaphthylMethyl;
+formula     C14H16N2;
+reviewStatus interim;
+InChIKey    MUYXXSFTSDPSQP-UHFFFAOYSA-N;
+MW          212.296;      // g/mol [origin=calculated method=formula-sum]
+Tc          1080.02;      // K   [origin=predictive method=Tb/0.65]
+Pc          29.634;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1505;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          702.01;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      60226.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.7417196  2186.5535  -116.744);
+    Trange        (200.0  722.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1479.2708 -1.2748834 0.00041087517);
+    Trange        (200.0  702.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.6220058  0.00103417  0);
+    Trange        (200.0  702.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.882061;
+        B     4394.2544;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  702.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.064287171;
+    B     0;
+    Tc    1080.02;
+    n     1.37958;
+    Tmin  200.0;
+    Tmax  702.0;
+}

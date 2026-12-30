@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Docosylcyclohexane  (C28H56)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        docosylcyclohexane;
+formula     C28H56;
+reviewStatus interim;
+InChIKey    UCGNTQHMZUJDJR-UHFFFAOYSA-N;
+MW          392.756;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1078.0736 -0.92418542 0.00030859592);
+    Trange        (200.0  550.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.3853515  0.00117254  0);
+    Trange        (200.0  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -12.843081;
+        B     2675.8491;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.5417156;
+        D     -0.00106452;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.077590488;
+    B     0;
+    Tc    1153.85;
+    n     2.96216;
+    Tmin  200.0;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-120.34803 3.0023008 -0.0018609319 4.636983e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -575166.5;      // J/mol ideal gas [network, expected within the project tolerance]
+    s_298     1178.499;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 139899.0; }
+}

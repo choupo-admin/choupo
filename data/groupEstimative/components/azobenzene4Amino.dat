@@ -1,0 +1,57 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: azobenzene, 4-amino-  (C12H11N3)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        azobenzene4Amino;
+formula     C12H11N3;
+reviewStatus interim;
+InChIKey    QPQKUYVSJWQSDY-CCEZHUSRSA-N;
+MW          197.241;      // g/mol [origin=calculated method=formula-sum]
+Tc          1016.78;      // K   [origin=predictive method=Tb/0.65]
+Pc          33.359;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.1929;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          660.91;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      58226.9;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (3.9208874  2201.4642  -98.6187);
+    Trange        (200.0  680.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1481.1848 -1.1696078 0.00035549821);
+    Trange        (200.0  660.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3237701  0.00127975  0);
+    Trange        (200.0  660.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.911501;
+        B     2068.9504;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  660.9;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.070134319;
+    B     0;
+    Tc    1016.78;
+    n     1.24363;
+    Tmin  200.0;
+    Tmax  660.9;
+}

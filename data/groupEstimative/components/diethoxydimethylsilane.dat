@@ -1,30 +1,73 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: diethoxydimethylsilane  (C6H16O2Si, CAS 78-62-6)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
-  WARNING: Joback fragmentation INCOMPLETE -- group atoms do not close the
-  formula C6H16O2Si (delta Si+1; Joback lacks these groups).  The `joback`
-  block AND every property estimate below are therefore UNRELIABLE for this
-  compound.  Identity and UNIFAC groups are still valid.
+  Component: dimethyldiethoxysilane  (C6H16O2Si)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        diethoxydimethylsilane;
 formula     C6H16O2Si;
+reviewStatus interim;
 CAS         78-62-6;
 InChIKey    YYLGKUPAFFKGRQ-UHFFFAOYSA-N;
-jobackIncomplete   true;   // group atoms do not close the formula
 MW          148.277;      // g/mol [origin=calculated method=formula-sum]
-Tc          554.45;      // K   [origin=predictive method=joback]
-Pc          26.353;      // bar [origin=predictive method=joback]
-omega       0.3538;      // -   [origin=predictive method=lee-kesler]
-Tb          383.12;      // K   [origin=predictive method=joback]
-HvapTb      34064.0;      // J/mol [origin=predictive method=joback]
+Tc          617.52;      // K   [origin=predictive method=Tb/0.65]
+Pc          35.501;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2180;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          401.39;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      35453.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, indicative only: boiling point within 25 K for half of the compounds
+    coefficients  (4.0888442  1450.4821  -46.1513);
+    Trange        (200.0  421.4);
+}
+liquidDensity
+{
+    model         polynomial;   // measured-fit
+    coefficients  (1215.9609 -1.48154 0.00068531584);
+    Trange        (200.0  401.4);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.3718203  0.00106133  0);
+    Trange        (200.0  401.4);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -11.390523;
+        B     1242.6174;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  401.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.4457352;
+        D     -0.00222104;
+        E     0;
+        Tmin  200.0;
+        Tmax  401.4;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.076151168;
+    B     0;
+    Tc    617.52;
+    n     1.95999;
+    Tmin  200.0;
+    Tmax  401.4;
 }
 idealGasHeatCapacity
 {
@@ -32,15 +75,15 @@ idealGasHeatCapacity
     coefficients  (89.252 0.24128 0.0003342 -2.666e-07);
     Trange        (200 1000);
 }
-groups
-{
-    unifac ( { group CH3; count 4; } { group CH2O; count 2; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    joback ( { group CH3; count 4; } { group CH2; count 2; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
-}
-aliases     ( "diethoxy(dimethyl)silane" "dimethyldiethoxysilane" "silane, diethoxydimethyl-" "dimethyl-diethoxysilan" "dimethylsilicondiethoxide" "kbe 22" "diethoxy-dimethylsilane" "silane,diethoxy,dimethyl" "dimethyldiethoxysilane;dimethyl diethoxy silicane;" );
 standardThermochemistry
 {
     origin    predictive;
     dHf_298   -543230.0;      // J/mol ideal-gas [origin=predictive method=joback]
     s_298     538.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-315120.0
 }
+groups
+{
+    unifac ( { group CH3; count 4; } { group CH2O; count 2; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    joback ( { group CH3; count 4; } { group CH2; count 2; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
+}
+aliases     ( "diethoxy(dimethyl)silane" "dimethyldiethoxysilane" "silane, diethoxydimethyl-" "dimethyl-diethoxysilan" "dimethylsilicondiethoxide" "kbe 22" "diethoxy-dimethylsilane" "silane,diethoxy,dimethyl" "dimethyldiethoxysilane;dimethyl diethoxy silicane;" );

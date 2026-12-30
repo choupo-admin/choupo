@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: [2,2,2-trifluoro-1,1-bis(trifluoromethyl)ethyl](trifluoromethyl)diazene  (C5F12N2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        222Trifluoro11BisTrifluoromethylEthylTrifluoromethylDiazene;
+formula     C5F12N2;
+reviewStatus interim;
+InChIKey    YTKARCYTTOVCRC-UHFFFAOYSA-N;
+MW          316.045;      // g/mol [origin=calculated method=formula-sum]
+Tc          487.55;      // K   [origin=predictive method=Tb/0.65]
+Pc          20.355;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.0235;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          316.91;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      24050.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (3.350313  894.28317  -49.5256);
+    Trange        (200.0  336.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (3353.0403 -8.3303139 0.0068652915);
+    Trange        (200.0  316.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.2877413  0.0017534  0);
+    Trange        (200.0  316.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -11.117075;
+        B     918.85168;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  316.9;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-9.703025 1.1644452 -0.0012086131 4.4840923e-07);
+    Trange        (298.15  1000);
+}

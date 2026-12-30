@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 4-mercapto-6-methoxy-5-methyl-  (C6H8N2OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine4Mercapto6Methoxy5Methyl;
+formula     C6H8N2OS;
+reviewStatus interim;
+InChIKey    CPRHYZORJGFXAM-UHFFFAOYSA-N;
+MW          156.203;      // g/mol [origin=calculated method=formula-sum]
+Tc          896.72;      // K   [origin=predictive method=Tb/0.65]
+Pc          49.648;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3286;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          582.87;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      57193.6;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.3666776  2162.7749  -86.9307);
+    Trange        (200.0  602.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1632.1689 -1.5367777 0.00054786201);
+    Trange        (200.0  582.9);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.131306  0.00142331  0);
+    Trange        (200.0  582.9);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -13.928794;
+        B     2800.3506;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  582.9;
+    }
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (0.068644785 0.61379953 -0.00038300286 8.3704174e-08);
+    Trange        (298.15  1000);
+}

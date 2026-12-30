@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: methane, N-chloro-N-methylamino-  (C2H6ClN)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        methaneNChloroNMethylamino;
+formula     C2H6ClN;
+reviewStatus interim;
+InChIKey    MAGVJLLHDZWQFM-UHFFFAOYSA-N;
+MW          79.527;      // g/mol [origin=calculated method=formula-sum]
+Tc          493.88;      // K   [origin=predictive method=Tb/0.65]
+Pc          38.183;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.2412;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          321.02;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      29123.5;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.1286473  1151.561  -41.7152);
+    Trange        (200.0  341.0);
+}
+liquidDensity
+{
+    model         polynomial;   // network, expected within the project tolerance
+    coefficients  (1361.4902 -1.6046742 0.00074431234);
+    Trange        (200.0  321.0);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.5852849  0.00096927  0);
+    Trange        (200.0  321.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, expected within the project tolerance
+    {
+        A     -10.788664;
+        B     854.74695;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  200.0;
+        Tmax  321.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.2958884;
+        D     -0.00243428;
+        E     0;
+        Tmin  200.0;
+        Tmax  321.0;
+    }
+}
+surfaceTension   // network, expected within the project tolerance
+{
+    A     0.091161806;
+    B     0;
+    Tc    493.88;
+    n     1.42157;
+    Tmin  200.0;
+    Tmax  321.0;
+}

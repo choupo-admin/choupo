@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2-amino-4-chloro-1,6-dihydro-6-imino-1-methyl-  (C5H7ClN4)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine2Amino4Chloro16Dihydro6Imino1Methyl;
+formula     C5H7ClN4;
+reviewStatus interim;
+InChIKey    GNHBAXWLHXEOAX-UHFFFAOYSA-N;
+MW          158.589;      // g/mol [origin=calculated method=formula-sum]

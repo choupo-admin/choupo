@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 4-Amino-2-naphthoic acid  (C11H9NO2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        4Amino2NaphthoicAcid;
+formula     C11H9NO2;
+reviewStatus interim;
+InChIKey    HLYLEARJBJRRTJ-UHFFFAOYSA-N;
+MW          187.198;      // g/mol [origin=calculated method=formula-sum]
+Tc          1086.62;      // K   [origin=predictive method=Tb/0.65]
+Pc          50.691;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3269;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          706.30;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      71832.3;      // J/mol [origin=derived method=Clapeyron]
+
+vaporPressure
+{
+    model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
+    coefficients  (4.1913868  2329.3896  -149.787);
+    Trange        (200.0  726.3);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.3663526  0.0013125  0);
+    Trange        (200.0  706.3);
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-41.967232 1.0364943 -0.00077981538 2.3321015e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -230621.5;      // J/mol ideal gas [network, indicative only]
+    s_298     430.389;      // J/(mol K) absolute [network, screening only]
+    vaporisation { dH_298 118161.0; }
+}

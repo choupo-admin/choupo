@@ -1,36 +1,72 @@
 /*--------------------------------*- Choupo -*-----------------------*\
-  Component: 3,5-dimethyl-4-hydroxybenzaldehyde  (C9H10O2, CAS 2233-18-3)
-  GROUP-ESTIMATE TIER -- UNVERIFIED.  Identity + UNIFAC groups are FACTS.
-  Every NUMBER is an ESTIMATE computed from the `joback` groups below
-  (Joback & Reid 1987) + Lee-Kesler omega; AAD Tb~10% Tc~11% Pc~11%.
-  thermo_class=molecular. Tool: chemicals/thermo/rdkit (MIT/BSD).
-  WARNING: Joback fragmentation INCOMPLETE -- group atoms do not close the
-  formula C9H10O2 (delta C+1H+1O+1; Joback lacks these groups).  The `joback`
-  block AND every property estimate below are therefore UNRELIABLE for this
-  compound.  Identity and UNIFAC groups are still valid.
+  Component: benzaldehyde, 4-hydroxy-3,5-dimethyl-  (C9H10O2)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
 \*---------------------------------------------------------------------------*/
 
 name        35Dimethyl4Hydroxybenzaldehyde;
 formula     C9H10O2;
+reviewStatus interim;
 CAS         2233-18-3;
 InChIKey    UYGBSRJODQHNLQ-UHFFFAOYSA-N;
-jobackIncomplete   true;   // group atoms do not close the formula
 MW          150.177;      // g/mol [origin=calculated method=formula-sum]
-Tc          723.93;      // K   [origin=predictive method=joback]
-Pc          39.655;      // bar [origin=predictive method=joback]
-omega       0.5117;      // -   [origin=predictive method=lee-kesler]
-Tb          499.20;      // K   [origin=predictive method=joback]
-HvapTb      49869.0;      // J/mol [origin=predictive method=joback]
+Tc          842.53;      // K   [origin=predictive method=Tb/0.65]
+Pc          60.772;      // bar [origin=derived method=vapour-pressure law at Tc]
+omega       0.3959;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tb          547.64;      // K   [origin=derived method=vapour-pressure law]
+HvapTb      56857.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
+    model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
+    coefficients  (4.5516267  2086.8842  -88.5734);
+    Trange        (200.0  567.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only
+    coefficients  (1438.5244 -1.1339478 0.00035404541);
+    Trange        (200.0  547.6);
+}
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  5.1380605  0.00164369  0);
+    Trange        (200.0  547.6);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only
+    {
+        A     0;
+        B     0;
+        C     -1.6516198;
+        D     -0.00048196;
+        E     0;
+        Tmin  200.0;
+        Tmax  547.6;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.057349988;
+    B     0;
+    Tc    842.53;
+    n     0.711128;
+    Tmin  200.0;
+    Tmax  547.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-39.02 0.82364 -0.00077228 3.014e-07);
-    Trange        (200 1000);
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-31.981943 0.91460163 -0.0006581136 1.9225474e-07);
+    Trange        (298.15  1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -116360.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     495.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=7390.0
 }
 groups
 {
@@ -38,9 +74,3 @@ groups
     joback ( { group CH3; count 2; } { group dCH_ring; count 2; } { group dC_ring; count 4; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3,5-dimethyl-4-oxidanyl-benzaldehyde" "4-hydroxy-3,5-dimethylbenzaldehyde" "4-formyl-2,6-xylenol" "4-hydroxy-3,5-dimethyl-benzaldehyde" "benzaldehyde, 4-hydroxy-3,5-dimethyl-" "benzaldehyde,5-dimethyl-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -116360.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     495.14;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=7390.0
-}

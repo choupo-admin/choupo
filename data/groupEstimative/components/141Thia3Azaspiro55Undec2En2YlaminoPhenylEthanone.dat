@@ -1,0 +1,46 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1-(4-(1-thia-3-azaspiro[5.5]undec-2-en-2-ylamino)phenyl)ethanone  (C17H22N2OS)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        141Thia3Azaspiro55Undec2En2YlaminoPhenylEthanone;
+formula     C17H22N2OS;
+reviewStatus interim;
+InChIKey    FWRNNBKICMVCJP-UHFFFAOYSA-N;
+MW          302.436;      // g/mol [origin=calculated method=formula-sum]
+Tm          436.60;      // K   [origin=measured]
+liquidHeatCapacity
+{
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  6.0098246  0.00101039  0);
+    Trange        (436.6  550.0);
+}
+liquidViscosity
+{
+    chemsepEq101   // network, screening only
+    {
+        A     -16.723331;
+        B     4684.8071;
+        C     0;
+        D     0;
+        E     1;
+        Tmin  436.6;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only
+{
+    A     0.07969721;
+    B     0;
+    Tc    1153.85;
+    n     2.28756;
+    Tmin  436.6;
+    Tmax  550.0;
+}
+idealGasHeatCapacity
+{
+    model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
+    coefficients  (-54.770183 1.5974023 -0.0010737493 2.8320536e-07);
+    Trange        (298.15  1000);
+}

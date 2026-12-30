@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: pyrimidine, 2,4-diamino-6-sulpho-  (C4H6N4O3S)
+  PREDICTED TIER.  Measurements outrank predictions, value by value; a
+  property with no line here is one the prediction is not trusted for.
+\*---------------------------------------------------------------------------*/
+
+name        pyrimidine24Diamino6Sulpho;
+formula     C4H6N4O3S;
+reviewStatus interim;
+InChIKey    OVCWDURVDZJNJU-UHFFFAOYSA-N;
+MW          190.177;      // g/mol [origin=calculated method=formula-sum]
