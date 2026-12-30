@@ -879,6 +879,15 @@ void Component::readFromDict(const DictPtr& d)
                 "': standardThermochemistry.referenceState must be idealGas / "
                 "pureLiquid / pureSolid, got '" + ref + "'");
         hasGibbsData_  = true;
+        if (g->found("origin"))
+        {
+            const std::string o = g->lookupWord("origin");
+            if (o != "predictive")
+                throw std::runtime_error("Component '" + name_ +
+                    "': standardThermochemistry.origin '" + o + "' is not accepted."
+                    "  Accepted: predictive.  A measured datum carries no `origin`.");
+            predictedFormation_ = true;
+        }
         rungs_[ref] = { Hf298_, S298_ };
 
         //  ---- ADDITIONAL RUNGS (2026-08-07) ---------------------------------
@@ -1548,6 +1557,7 @@ scalar Component::s_formation(scalar T_K, const std::string& targetPhase) const
 
 scalar Component::g_formation(scalar T_K, const std::string& targetPhase) const
 {
+    if (predictedFormation_) throw std::runtime_error(predictedFormationRefusal("its Gibbs energy of formation"));
     return h_formation(T_K, targetPhase) - T_K * s_formation(T_K, targetPhase);
 }
 
@@ -1899,11 +1909,13 @@ scalar Component::s_pure_ig(scalar T) const
 
 scalar Component::g_pure_ig(scalar T) const
 {
+    if (predictedFormation_) throw std::runtime_error(predictedFormationRefusal("its ideal-gas Gibbs energy"));
     return gibbsFromH_ig(T, h_pure_ig(T));
 }
 
 scalar Component::gibbsFromH_ig(scalar T, scalar h) const
 {
+    if (predictedFormation_) throw std::runtime_error(predictedFormationRefusal("its ideal-gas Gibbs energy"));
     return h - T * s_pure_ig(T);
 }
 
@@ -2612,6 +2624,15 @@ void Component::readAssumedEnthalpyDatum(const DictPtr& d)
         std::cerr << "[sabotage] CHOUPO_ASSUMED_DATUM_SABOTAGE: '" << name_
                   << "' assumed datum set to " << Hf298_ << " J/mol\n";
     }
+}
+
+std::string Component::predictedFormationRefusal(const std::string& what) const
+{
+    return "component '" + name_ + "': " + what + " is REFUSED: its formation datum"
+        " is a PREDICTION (standardThermochemistry.origin predictive), and an"
+        " equilibrium constant is exponential in its error.  Declare the"
+        " equilibrium constant of the reaction, or give the record a measured"
+        " formation datum with its citation.";
 }
 
 std::string Component::assumedDatumRefusal(const std::string& what) const

@@ -134,6 +134,15 @@ public:
     //  ever priced from it.
     bool   hasAssumedEnthalpyDatum() const { return assumedEnthalpyDatum_; }
     std::string assumedDatumRefusal(const std::string& what) const;
+
+    //  A PREDICTED FORMATION DATUM (`standardThermochemistry { origin
+    //  predictive; ... }`): a number estimated from the structure, not
+    //  measured.  It may price a heat, announced as predicted; it never
+    //  replaces a heat the case declares, and it is refused where the Gibbs
+    //  energy is read, because K is exponential in it: 14 kJ/mol is a factor
+    //  of nearly 300 at 298 K.
+    bool   hasPredictedFormation() const { return predictedFormation_; }
+    std::string predictedFormationRefusal(const std::string& what) const;
     bool   hasLiquidDensityLaw() const { return !rhoLawCoeffs_.empty(); }
     scalar liquidDensityLaw(scalar T_K) const;
     scalar liquidDensityLawTlo() const { return rhoLawTlo_; }
@@ -996,6 +1005,7 @@ private:
     scalar hansenR0_ = 0;             // Pa^0.5, a solute's radius; 0 = none
     std::string reviewReason_;
     scalar      Vliq_    = 0.0;
+    bool        predictedFormation_ = false;     // `standardThermochemistry { origin predictive; }`
     bool        assumedEnthalpyDatum_ = false;   // `assumedEnthalpyDatum pureLiquid;`
     std::vector<scalar> rhoLawCoeffs_;   // liquidDensity law, kg/m3 = sum c_i T^i
     scalar      rhoLawTlo_ = 0.0, rhoLawThi_ = 0.0;

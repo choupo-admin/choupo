@@ -81,6 +81,9 @@ Potential price(const Component& c, scalar T, const PhaseWord& ph)
         throw std::runtime_error("reactionGibbs: component '" + c.name()
             + "' carries no standardThermochemistry block; nothing here can"
               " price it and nothing here invents a datum.");
+    if (c.hasPredictedFormation())
+        throw std::runtime_error("reactionGibbs: "
+            + c.predictedFormationRefusal("its Gibbs energy of formation"));
     const bool atDatum = std::abs(T - 298.15) < 1.0e-6;
     if (atDatum && c.hasRung(ph.rung))
     {
