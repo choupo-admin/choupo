@@ -11,16 +11,8 @@ formula     C28H46O;
 CAS         474-67-9;
 InChIKey    OILXMJHPFNGGTO-ZAUYPBDWSA-N;
 MW          398.675;      // g/mol [origin=calculated method=formula-sum]
-Tc          1201.37;      // K   [origin=predictive method=joback]
-Pc          10.535;      // bar [origin=predictive method=joback]
-omega       0.9323;      // -   [origin=predictive method=lee-kesler]
-Tb          974.18;      // K   [origin=predictive method=joback]
-HvapTb      91632.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]

@@ -12,11 +12,7 @@ formula     C22H26N2O6;
 CAS         72928-58-6;
 InChIKey    VHVHVKYQOWSJOL-UHFFFAOYSA-N;
 MW          414.458;      // g/mol [origin=calculated method=formula-sum]
-Tc          1282.25;      // K   [origin=predictive method=joback]
-Pc          17.390;      // bar [origin=predictive method=joback]
-omega       1.4699;      // -   [origin=predictive method=lee-kesler]
-Tb          1047.20;      // K   [origin=predictive method=joback]
-HvapTb      113939.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
 idealGasHeatCapacity
 {

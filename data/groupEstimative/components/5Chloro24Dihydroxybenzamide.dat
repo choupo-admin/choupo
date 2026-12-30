@@ -11,16 +11,8 @@ formula     C7H6ClNO3;
 CAS         67828-45-9;
 InChIKey    IKAFYOYUWZAUCI-UHFFFAOYSA-N;
 MW          187.579;      // g/mol [origin=calculated method=formula-sum]
-Tc          976.40;      // K   [origin=predictive method=joback]
-Pc          70.262;      // bar [origin=predictive method=joback]
-omega       1.2090;      // -   [origin=predictive method=lee-kesler]
-Tb          716.49;      // K   [origin=predictive method=joback]
-HvapTb      81914.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]

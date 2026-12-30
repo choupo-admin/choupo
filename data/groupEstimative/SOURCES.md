@@ -78,3 +78,7 @@ Limits of the vapour pressure. The network runs high for heavy compounds: by
 no measurement, has no vapour pressure, Tb, Pc or omega (3227 compounds). A
 molecule the network does not accept (nitro compounds, silanes, charged
 atoms) has another network's estimate, marked indicative.
+
+The records with Joback values only run higher still: 43 K (median) at
+600-650 K, 87 K at 700-750 K, 218 K above 850 K. From 600 K they are marked
+indicative; from 700 K they have no vapour pressure, Tb, Tc, Pc or omega.

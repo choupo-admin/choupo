@@ -14,7 +14,7 @@ MW          237.343;      // g/mol [origin=calculated method=formula-sum]
 Tc          877.33;      // K   [origin=predictive method=joback]
 Pc          22.187;      // bar [origin=predictive method=joback]
 omega       0.9191;      // -   [origin=predictive method=lee-kesler]
-Tb          671.60;      // K   [origin=predictive method=joback]
+Tb          671.60;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      67437.0;      // J/mol [origin=predictive method=joback]
 
 vaporPressure

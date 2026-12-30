@@ -11,16 +11,8 @@ formula     C20H34N2O8;
 CAS         71002-13-6;
 InChIKey    KKHBDDCNPKSNDD-UHFFFAOYSA-N;
 MW          430.498;      // g/mol [origin=calculated method=formula-sum]
-Tc          1623.72;      // K   [origin=predictive method=joback]
-Pc          14.435;      // bar [origin=predictive method=joback]
-omega       0.9216;      // -   [origin=predictive method=lee-kesler]
-Tb          1283.60;      // K   [origin=predictive method=joback]
-HvapTb      147572.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 groups
 {
     unifac ( { group CH2; count 14; } { group CH; count 2; } { group OH; count 2; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)

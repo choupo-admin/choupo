@@ -4589,6 +4589,50 @@ there the two together are refused.  A steady isothermal reactor takes its duty
 from the enthalpies of its streams: it warns that a declared heat is not used.
 Gate \code{check\_predicted\_formation}.
 
+\subsubsection{The predicted catalogue}\label{sec:predicted-catalogue}
+A compound absent from \code{data/standards/components/} may have a record in
+\code{data/groupEstimative/components/}, whose constants are estimated from the
+structure of the molecule.  A case reads that catalogue only after declaring it:
+\begin{verbatim}
+speciesTables ( predicted );
+\end{verbatim}
+A name is looked for in this order, and the first record found is the one used:
+the case, \code{data/standards/}, \code{data/local/}, the predicted catalogue.
+A prediction therefore never replaces a curated record or the user's own
+measurements.  The run prints \code{[predicted]} and the name of each component
+read from there; without the declaration the name is refused.
+
+A property the prediction is not trusted for is absent from the record, and a
+calculation that needs it is refused by name.  This is the case of the vapour
+pressure of heavy compounds.  The network is compared below with measured
+boiling points, by the boiling point it predicts:
+\begin{center}
+\begin{tabular}{lrr}
+\hline
+predicted $T_b$ (K) & compounds & median error (K) \\
+\hline
+below 400  & 1124 & 2.2 \\
+400--500   & 1981 & 3.3 \\
+500--600   & 1269 & 6.4 \\
+600--650   & 176  & 11 \\
+650--700   & 66   & 24 \\
+700--750   & 20   & 34 \\
+750--850   & 19   & 79 \\
+above 850  & 10   & 137 \\
+\hline
+\end{tabular}
+\end{center}
+Above 650\,K the error is systematic, towards high values.  A record between
+650 and 750\,K is marked indicative; above 750\,K, with no measurement, it has
+no vapour pressure, $T_b$, $P_c$ or $\omega$.
+
+The records that rest on the Joback groups alone are worse for heavy compounds:
+median error 11 to 19\,K up to 600\,K, 43\,K at 600--650\,K, 60\,K at
+650--700\,K, 87\,K at 700--750\,K and 218\,K above 850\,K, again towards high
+values (3548 compounds).  They are marked indicative from 600\,K and have no
+value from 700\,K.
+Gate \code{check\_predicted\_catalogue}.
+
 \subsection{The reference leaf and the liquid branch}\label{sec:liquid-density-reference-leaf}
 
 \paragraph{\code{referenceEquation}, by the fact.}  A Helmholtz record in

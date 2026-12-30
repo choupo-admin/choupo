@@ -17,11 +17,7 @@ CAS         72318-77-5;
 InChIKey    RHHYKTPRRBYICA-UHFFFAOYSA-N;
 jobackIncomplete   true;   // group atoms do not close the formula
 MW          381.722;      // g/mol [origin=calculated method=formula-sum]
-Tc          895.24;      // K   [origin=predictive method=joback]
-Pc          15.188;      // bar [origin=predictive method=joback]
-omega       0.9153;      // -   [origin=predictive method=lee-kesler]
-Tb          704.54;      // K   [origin=predictive method=joback]
-HvapTb      79968.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
 idealGasHeatCapacity
 {

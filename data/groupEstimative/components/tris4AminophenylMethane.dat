@@ -11,16 +11,8 @@ formula     C19H19N3;
 CAS         548-61-8;
 InChIKey    ADUMIBSPEHFSLA-UHFFFAOYSA-N;
 MW          289.382;      // g/mol [origin=calculated method=formula-sum]
-Tc          1224.19;      // K   [origin=predictive method=joback]
-Pc          27.269;      // bar [origin=predictive method=joback]
-omega       1.1503;      // -   [origin=predictive method=lee-kesler]
-Tb          946.45;      // K   [origin=predictive method=joback]
-HvapTb      98237.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]

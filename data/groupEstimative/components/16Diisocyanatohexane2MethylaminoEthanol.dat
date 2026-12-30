@@ -11,16 +11,8 @@ formula     C11H21N3O3;
 CAS         68083-76-1;
 InChIKey    PUIVZNHPERVEIL-UHFFFAOYSA-N;
 MW          243.307;      // g/mol [origin=calculated method=formula-sum]
-Tc          910.22;      // K   [origin=predictive method=joback]
-Pc          22.483;      // bar [origin=predictive method=joback]
-omega       1.4085;      // -   [origin=predictive method=lee-kesler]
-Tb          728.37;      // K   [origin=predictive method=joback]
-HvapTb      82553.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 groups
 {
     unifac ( { group CH2; count 8; } { group OH; count 1; } { group CH3NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)

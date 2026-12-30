@@ -11,16 +11,8 @@ formula     C20H14BrCl;
 CAS         796-13-4;
 InChIKey    LUFBUHNWDHJVBG-UHFFFAOYSA-N;
 MW          369.686;      // g/mol [origin=calculated method=formula-sum]
-Tc          1136.79;      // K   [origin=predictive method=joback]
-Pc          23.428;      // bar [origin=predictive method=joback]
-omega       0.7573;      // -   [origin=predictive method=lee-kesler]
-Tb          849.73;      // K   [origin=predictive method=joback]
-HvapTb      78542.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]

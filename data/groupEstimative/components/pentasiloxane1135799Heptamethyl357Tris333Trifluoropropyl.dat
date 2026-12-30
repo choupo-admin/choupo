@@ -20,7 +20,7 @@ MW          600.843;      // g/mol [origin=calculated method=formula-sum]
 Tc          796.04;      // K   [origin=predictive method=joback]
 Pc          7.376;      // bar [origin=predictive method=joback]
 omega       0.6099;      // -   [origin=predictive method=lee-kesler]
-Tb          644.70;      // K   [origin=predictive method=joback]
+Tb          644.70;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
 HvapTb      50785.0;      // J/mol [origin=predictive method=joback]
 
 idealGasHeatCapacity

@@ -16,16 +16,8 @@ CAS         68198-79-8;
 InChIKey    ZQQNGJKFNRYDGP-UHFFFAOYSA-N;
 jobackIncomplete   true;   // group atoms do not close the formula
 MW          406.613;      // g/mol [origin=calculated method=formula-sum]
-Tc          1056.08;      // K   [origin=predictive method=joback]
-Pc          12.140;      // bar [origin=predictive method=joback]
-omega       0.9862;      // -   [origin=predictive method=lee-kesler]
-Tb          851.15;      // K   [origin=predictive method=joback]
-HvapTb      85371.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 6; } { group CH; count 1; } { group C; count 1; } { group CH3O; count 3; } { group CH2SH; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)

@@ -11,16 +11,8 @@ formula     C12H3Cl7;
 CAS         39635-31-9;
 InChIKey    XUAWBXBYHDRROL-UHFFFAOYSA-N;
 MW          395.306;      // g/mol [origin=calculated method=formula-sum]
-Tc          1097.10;      // K   [origin=predictive method=joback]
-Pc          23.293;      // bar [origin=predictive method=joback]
-omega       0.7943;      // -   [origin=predictive method=lee-kesler]
-Tb          824.39;      // K   [origin=predictive method=joback]
-HvapTb      82187.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]

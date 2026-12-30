@@ -11,16 +11,8 @@ formula     C26H29NO2;
 CAS         62500-94-1;
 InChIKey    FRUWFHYOCOUIPE-UHFFFAOYSA-N;
 MW          387.523;      // g/mol [origin=calculated method=formula-sum]
-Tc          1247.04;      // K   [origin=predictive method=joback]
-Pc          10.168;      // bar [origin=predictive method=joback]
-omega       0.7923;      // -   [origin=predictive method=lee-kesler]
-Tb          1000.60;      // K   [origin=predictive method=joback]
-HvapTb      94181.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]

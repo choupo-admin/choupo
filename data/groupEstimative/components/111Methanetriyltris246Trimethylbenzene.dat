@@ -11,16 +11,8 @@ formula     C28H34;
 CAS         52719-55-8;
 InChIKey    UJPLHIHIHRNYPT-UHFFFAOYSA-N;
 MW          370.58;      // g/mol [origin=calculated method=formula-sum]
-Tc          1201.64;      // K   [origin=predictive method=joback]
-Pc          10.821;      // bar [origin=predictive method=joback]
-omega       0.8485;      // -   [origin=predictive method=lee-kesler]
-Tb          964.66;      // K   [origin=predictive method=joback]
-HvapTb      90320.0;      // J/mol [origin=predictive method=joback]
+// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
