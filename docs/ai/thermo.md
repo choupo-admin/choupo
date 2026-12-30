@@ -197,6 +197,7 @@ Liquid `activityModel` choices:
 | `Wilson` | Cheaper than NRTL but **cannot represent LLE** (structural).  Supplies ANALYTIC `d ln gamma/dn` and `d ln gamma/dT` (C545; `sec:wilsonDerivatives`; gate `check_activity_model_derivatives`). | Mild non-ideality, no expected liquid split. |
 | `UNIFAC` | **Predictive** — γ from molecular GROUPS, NO fitted binary parameters (original UNIFAC; Fredenslund 1975 / Hansen 1991).  Supplies ANALYTIC `d ln gamma/dn` and `d ln gamma/dT` (C545; Theory Guide `sec:unifacDerivatives`; gate `check_activity_model_derivatives`). | A binary with no regressed data: get a first VLE from structure alone, then SEE the error vs data.  Weak for alcohol-water (predicts the azeotrope but misplaces it — original-UNIFAC's known limit). |
 | `UNIFACDortmund` | **Predictive** — modified UNIFAC (Dortmund; Weidlich & Gmehling 1987, Gmehling, Li & Schiller 1993; ANALYTIC `d ln gamma/dn`, `d ln gamma/dT`, `sec:unifacDortmundDerivatives`): the r^(3/4) combinatorial part, temperature-dependent group interactions Psi = exp(−(a + bT + cT²)/T), refitted R_k/Q_k, OH split into `OH_p`/`OH_s`/`OH_t`, ring `c-CH2`/`c-CH`/`c-C`, 45 main groups.  Parameters ONLY as printed in that paper (Tables III–IV); later licensed revisions are not entered. | The same use as `UNIFAC`, where the Dortmund model is the better predictor: alcohol/alkane and alcohol/water mixtures, γ∞, excess enthalpy.  A main-group pair the paper does not print is REFUSED by name. |
+| `COGNAC` | **Predicted parameters** — COGNAC (Hoffmann, Schmitt, Hasse & Jirasek 2026, arXiv:2610.36440, MIT): a graph neural network gives every ATOM its own R, Q and every pair of atoms its own a, b, c of modified UNIFAC (Dortmund); with each atom a group that occurs once, the equations are the Dortmund ones unchanged.  The network runs ONCE, at curation (`bin/curate/cognac_table.py`), and writes the case's table `constant/parameters/COGNAC/table.dat`; the engine evaluates the table with the `UNIFACDortmund` code (analytic derivatives included) and never runs the network. | A mixture whose groups the printed Dortmund tables do not connect, or a first prediction from structure alone.  Every run announces the parameters as PREDICTED, the weights (file, sha-256) and the components with their structures. |
 | `cosmoSAC` | **Predictive** — γ from each component's COSMO σ-profile (Lin & Sandler 2002, NIST constants).  Multi-set: `source <setName>;` picks a named profile set. | A binary with no pairs where the components carry `cosmo {}` data. |
 
 `UNIFAC` takes no pairs.  The group decomposition is COMPONENT data, resolved
@@ -243,6 +244,44 @@ the paper's own warning that the temperature dependence was fitted mostly to
 (measured VLE, original against modified) and
 `tutorials/props/compare/unifacDortmund02_butanol_water_gamma_infinity` (the 32
 predicted values of the paper's Table XI reproduced to the printed digit).
+
+`COGNAC` reads neither decomposition key.  Its parameters belong to the
+MIXTURE (one atom group per atom of each structure), so they live in the
+case, written by the curation tool from the components' structures:
+
+```
+python bin/curate/cognac_table.py --case <case> \
+    --structure ethylAcetate='CCOC(C)=O' --structure water=O
+#   the COGNAC package by --cognac <dir> or CHOUPO_COGNAC; a Python with torch
+```
+
+A component without `--structure` takes a standard InChI (turned into SMILES
+with RDKit): the key `InChI` of the case's own `constant/components/<name>.dat`
+(a user's compound), else its line in `data/standards/components/STRUCTURES`,
+the catalogue's one, PROVISIONAL home of structures (molecular components only;
+the checks in `docs/audits/2026-12-28-component-inchi.tsv`), which moves into
+the records as `InChI` at the standards-form migration, with one re-pin.  The
+tool refuses by name a component with none (salts, minerals, polymers and
+mixtures have none), and a package whose weights do not match its own
+sha-256 list; it writes the model `COGNAC` (explicit residual term), never
+`COGNAC-IMP` (a self-consistent residual the Dortmund equations do not have).
+The record holds `components` (name, structure, atom-group ids), `groups`
+(per atom: R, Q and its row of a [K], b [-], c [1/K]), `provenance` (`origin
+predicted`, method, package version, weights file and sha-256, MIT, citation)
+and `checks`: ln γ and hᴱ of the package's own evaluator at 5 compositions × 3
+temperatures.  The case selects it with `activityModel { model COGNAC; }` and
+nothing else.  At load the engine (`CognacTable`, a thin reader over
+`UNIFACDortmund`) refuses by name a component the table does not hold, with
+the command that writes it, re-evaluates the checks (refused above 1e-8 in
+ln γ or 1e-8 relative in hᴱ) and prints one `[predicted]` line naming the
+weights and the components.  The table is mixture-specific: the network's
+float32 arithmetic makes the same pair differ by ~1e-4 K in a between two
+mixtures, far inside its error, so a table is rewritten, never extended by
+hand.  Proof of equality: `test/cognac_table_check.cpp` on
+`test/fixtures/cognac/*` (ethanol + water, ethyl acetate + water, acetone +
+chloroform + methanol).  Worked case:
+`tutorials/props/compare/cognac01_ethylAcetate_water` (COGNAC beside the
+original UNIFAC, against the measured heteroazeotrope).
 
 **Pair coverage (no silent crutch — REVISED 2026-08-11 by the
 problem-divergence contract; this paragraph said "defaults to ideal" until

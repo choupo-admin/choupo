@@ -9781,6 +9781,36 @@ should be avoided.  Alcohol/alcohol and alkane/alkane pairs inherit the
 limitations Weidlich and Gmehling list (zero residual part for a single main
 group).  A main-group pair absent from Table~IV makes the whole mixture refuse.
 
+\subsection{COGNAC: one group per atom, parameters predicted by a network}%
+\label{sec:cognac-table}
+
+COGNAC (Hoffmann, Schmitt, Hasse \& Jirasek 2026, arXiv:2610.36440, MIT
+licence) is a graph neural network that gives every \emph{atom} $k$ of a
+molecule its own $R_k$, $Q_k$ and every directed pair of atoms its own
+$a_{mk}$, $b_{mk}$, $c_{mk}$.  With each atom a group that occurs once
+($\nu_k^{(i)} = 1$), the activity coefficients are those of
+Sec.~\ref{sec:unifac-dortmund} \emph{without change}: the $r^{3/4}$
+combinatorial part and
+\begin{equation}
+  \Psi_{mk} = \exp\!\left(-\frac{a_{mk} + b_{mk}T + c_{mk}T^2}{T}\right),
+  \qquad
+  h^E = -RT^2 \sum_i x_i \frac{\partial \ln\gamma_i^R}{\partial T}.
+\end{equation}
+\textbf{As implemented.}  The network runs once, at curation
+(\texttt{bin/curate/cognac\_table.py}), and writes the case's table
+\texttt{constant/parameters/COGNAC/table.dat}; \texttt{model COGNAC;} reads it
+and evaluates it with the same code as the Dortmund model (each atom its own
+main group, so $\Psi_{kk} = 1$ only), with the analytic temperature slope.  At
+load the engine re-evaluates the $\ln\gamma$ and $h^E$ the package stored for
+15 points (5 compositions $\times$ 3 temperatures) and refuses a table it does
+not reproduce to $10^{-8}$; it agrees to $\sim 10^{-15}$ on ethanol + water,
+ethyl acetate + water and acetone + chloroform + methanol
+(\texttt{test/cognac\_table\_check.cpp}).  \textbf{Validity.}  The parameters
+are a PREDICTION, announced on every run with the weights' sha-256; the
+network computes in single precision, so the same pair's $a$ moves by
+$\sim 10^{-4}$\,K between two mixtures and a table belongs to its mixture.
+Worked case: \texttt{tutorials/props/compare/cognac01\_ethylAcetate\_water}.
+
 \section{What a fitted model knows, and where it stops}\label{ch:fitted-model-limits}
 
 (The Gibbs--Duhem appraisal of measured vapour--liquid data is that of

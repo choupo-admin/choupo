@@ -180,27 +180,16 @@ UNIFACDortmund::UNIFACDortmund(const DictPtr& dict,
                 cSub_[m * G + k] = t[2];
             }
 
-    // ---- nu, r_i, q_i, r_i^(3/4), pure group composition
+    // ---- nu, then r_i, q_i, r_i^(3/4), pure group composition
     nu_.assign(N, std::vector<int>(G, 0));
-    r_.assign(N, 0.0); q_.assign(N, 0.0); r34_.assign(N, 0.0);
-    Xpure_.assign(N, std::vector<double>(G, 0.0));
     for (std::size_t i = 0; i < N; ++i)
-    {
-        double tot = 0.0;
         for (const auto& kv : compGroups[i])
         {
             const std::size_t k = std::lower_bound(subgroupList_.begin(),
                 subgroupList_.end(), kv.first) - subgroupList_.begin();
-            nu_[i][k] = kv.second; tot += kv.second;
+            nu_[i][k] = kv.second;
         }
-        for (std::size_t k = 0; k < G; ++k)
-        {
-            r_[i] += nu_[i][k] * Rk_[k];
-            q_[i] += nu_[i][k] * Qk_[k];
-            if (tot > 0.0) Xpure_[i][k] = nu_[i][k] / tot;
-        }
-        r34_[i] = std::pow(r_[i], 0.75);
-    }
+    componentSums();
 
     const std::string msg =
         "UNIFACDortmund: modified UNIFAC (Dortmund), parameters ONLY as printed"
@@ -211,6 +200,49 @@ UNIFACDortmund::UNIFACDortmund(const DictPtr& dict,
         " (p. 181); the later licensed Dortmund revisions are not entered.";
     if (AdvisoryLog::instance().add("thermo", "info", "UNIFACDortmund", msg))
         std::cerr << "[unifacDortmund] " << msg << "\n";
+}
+
+UNIFACDortmund::UNIFACDortmund(std::string modelName,
+                               const std::vector<std::string>& names,
+                               GroupTable t)
+:   name_(std::move(modelName)), names_(names)
+{
+    const std::size_t G = t.groups.size();
+    if (t.R.size() != G || t.Q.size() != G || t.mainGroup.size() != G
+        || t.a.size() != G * G || t.b.size() != G * G || t.c.size() != G * G
+        || t.nu.size() != names.size())
+        throw std::runtime_error(name_ + ": inconsistent group table (sizes)");
+    for (const auto& row : t.nu)
+        if (row.size() != G)
+            throw std::runtime_error(name_ + ": inconsistent group table (nu)");
+    subgroupList_ = std::move(t.groups);
+    Rk_ = std::move(t.R);
+    Qk_ = std::move(t.Q);
+    mainOf_ = std::move(t.mainGroup);
+    aSub_ = std::move(t.a);
+    bSub_ = std::move(t.b);
+    cSub_ = std::move(t.c);
+    nu_ = std::move(t.nu);
+    componentSums();
+}
+
+void UNIFACDortmund::componentSums()
+{
+    const std::size_t N = names_.size(), G = subgroupList_.size();
+    r_.assign(N, 0.0); q_.assign(N, 0.0); r34_.assign(N, 0.0);
+    Xpure_.assign(N, std::vector<double>(G, 0.0));
+    for (std::size_t i = 0; i < N; ++i)
+    {
+        double tot = 0.0;
+        for (std::size_t k = 0; k < G; ++k) tot += nu_[i][k];
+        for (std::size_t k = 0; k < G; ++k)
+        {
+            r_[i] += nu_[i][k] * Rk_[k];
+            q_[i] += nu_[i][k] * Qk_[k];
+            if (tot > 0.0) Xpure_[i][k] = nu_[i][k] / tot;
+        }
+        r34_[i] = std::pow(r_[i], 0.75);
+    }
 }
 
 std::vector<double> UNIFACDortmund::psiMatrix(scalar T) const
