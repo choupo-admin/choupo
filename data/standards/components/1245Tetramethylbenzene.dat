@@ -91,6 +91,7 @@ uniquac
 groups
 {
     unifac ( { group ACH; count 2; } { group ACCH3; count 4; } );
+    unifacDortmund ( { group ACH; count 2; } { group ACCH3; count 4; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
 }
 solubilityParameter 17140;   // Pa^0.5  [ANCHOR, ChemSep v8.3 -- checked against, never used]
 

@@ -99,6 +99,7 @@ groups
 {
     unifac ( { group ACF; count 6; } );
     joback ( { group arC; count 6; } { group F; count 6; } );
+    unifacDortmund ( { group ACF; count 6; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
 }
 
 surfaceTension

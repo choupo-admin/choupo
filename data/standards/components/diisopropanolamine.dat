@@ -97,6 +97,7 @@ uniquac
 groups
 {
     unifac ( { group CH; count 2; } { group CH2; count 1; } { group CH2NH; count 1; } { group CH3; count 2; } { group OH; count 2; } );   // derived from structure CC(O)CNCC(O)C by bin/curate/unifac_groups.py
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 2; } { group CH2NH; count 1; } { group OH_s; count 2; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
 }
 
 provenance

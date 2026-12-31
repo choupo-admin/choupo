@@ -102,7 +102,9 @@ uniquac
     q   1.9360;
 }
 
-groups { unifac ( { group CH3; count 1; } { group CH3O; count 1; } ); joback ( { group CH3; count 2; } { group ether; count 1; } ); }
+groups { unifac ( { group CH3; count 1; } { group CH3O; count 1; } ); joback ( { group CH3; count 2; } { group ether; count 1; } );
+    unifacDortmund ( { group CH3; count 1; } { group CH3O; count 1; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
+}
 
 liquidViscosity
 {

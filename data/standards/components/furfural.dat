@@ -127,6 +127,12 @@ uniquac
 
 provenance
 {
+    groups
+    {
+        origin       definition;
+        method       "unifac: the original UNIFAC subgroups cut from the structure O=Cc1ccco1; the molecule is the group Furfural, whose atom count equals the formula C5H4O2";
+        citation     "subgroup definitions of Hansen, Rasmussen, Fredenslund, Schiller & Gmehling, Ind. Eng. Chem. Res. 30 (1991) 2352, as tabulated in data/standards/parameters/UNIFAC/groups.dat";
+    }
     uniquac
     {
         origin        predicted;
@@ -281,4 +287,10 @@ cosmo
                0.000000     0.000000     0.000000
         );
     }
+}
+
+groups
+{
+    unifac ( { group Furfural; count 1; } );   // derived from structure O=Cc1ccco1 by bin/curate/unifac_groups.py
+    unifacDortmund ( { group furfural; count 1; } );   // the molecule is one group of the table
 }

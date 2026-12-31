@@ -133,6 +133,7 @@ uniquac
 groups
 {
     unifac ( { group DMF-1; count 1; } );   // derived from structure CN(C)C=O by bin/curate/unifac_groups.py
+    unifacDortmund ( { group DMF; count 1; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
 }
 
 //  HANSEN solubility-parameter triple (DEV.md 4c C428; read by `hansenMixture`

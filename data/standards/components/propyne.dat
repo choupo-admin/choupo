@@ -90,6 +90,7 @@ groups
 {
     unifac ( { group CH3; count 1; } { group CH_C; count 1; } );   // derived from structure CC#C by bin/curate/unifac_groups.py
     joback ( { group CH3; count 1; } { group yneCH; count 1; } { group yneC; count 1; } );
+    unifacDortmund ( { group CH3; count 1; } { group CHtripleC; count 1; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
 }
 
 provenance

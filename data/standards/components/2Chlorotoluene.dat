@@ -74,6 +74,7 @@ groups
 {
     unifac ( { group ACCH3; count 1; } { group ACCl; count 1; } { group ACH; count 4; } );   // derived from structure c1(C)ccccc1([Cl]) by bin/curate/unifac_groups.py
     joback ( { group CH3; count 1; } { group arC; count 2; } { group arCH; count 4; } { group Cl; count 1; } );
+    unifacDortmund ( { group ACH; count 4; } { group ACCH3; count 1; } { group ACCl; count 1; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
 }
 
 provenance

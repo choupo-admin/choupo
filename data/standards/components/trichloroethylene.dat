@@ -234,3 +234,8 @@ cosmo
         );
     }
 }
+
+groups
+{
+    unifacDortmund ( { group CH=C; count 1; } { group Cl_C=C_; count 3; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
+}

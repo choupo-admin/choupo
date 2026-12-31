@@ -73,6 +73,7 @@ groups
 {
     unifac ( { group CH3; count 1; } { group C4H3S; count 1; } );
     joback ( { group CH3; count 1; } { group arCH; count 3; } { group arC; count 1; } { group rS; count 1; } );
+    unifacDortmund ( { group ACH; count 1; } { group ACCH3; count 1; } { group AC2H2S; count 1; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
 }
 
 provenance

@@ -93,7 +93,9 @@ uniquac
     q   6.5560;
 }
 
-groups { unifac ( { group CH3; count 2; } { group CH2; count 9; } ); joback ( { group CH3; count 2; } { group CH2; count 9; } ); }
+groups { unifac ( { group CH3; count 2; } { group CH2; count 9; } ); joback ( { group CH3; count 2; } { group CH2; count 9; } );
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 9; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
+}
 
 liquidViscosity
 {

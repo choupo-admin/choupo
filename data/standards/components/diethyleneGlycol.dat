@@ -210,3 +210,8 @@ cosmo
         );
     }
 }
+
+groups
+{
+    unifacDortmund ( { group CH2; count 3; } { group OH_p; count 2; } { group CH2O; count 1; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
+}

@@ -58,6 +58,7 @@ uniquac
 groups
 {
     unifac ( { group CS2; count 1; } );   // added from data/groupEstimative (UNIFAC decomposition; vocab-checked vs groups.dat)
+    unifacDortmund ( { group CS2; count 1; } );   // the molecule is one group of the table
 }
 
 cosmo

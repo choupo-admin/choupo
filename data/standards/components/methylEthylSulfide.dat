@@ -126,6 +126,7 @@ uniquac
 groups
 {
     unifac ( { group CH2; count 1; } { group CH3; count 1; } { group CH3S; count 1; } );   // derived from structure CSCC by bin/curate/unifac_groups.py
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH3S; count 1; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
 }
 
 provenance

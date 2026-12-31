@@ -78,6 +78,7 @@ groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 12; } { group COOH; count 1; } );
     joback ( { group CH3; count 1; } { group CH2; count 12; } { group acid; count 1; } );
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 12; } { group COOH; count 1; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
 }
 
 liquidViscosity

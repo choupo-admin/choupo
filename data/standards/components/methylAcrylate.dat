@@ -67,6 +67,7 @@ groups
 {
     unifac ( { group CH3; count 1; } { group CH2=CH; count 1; } { group COO; count 1; } );
     joback ( { group eCH2; count 1; } { group eCH; count 1; } { group CH3; count 1; } { group ester; count 1; } );
+    unifacDortmund ( { group CH3; count 1; } { group CH2=CH; count 1; } { group COO; count 1; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
 }
 
 provenance
