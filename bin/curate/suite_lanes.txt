@@ -139,6 +139,7 @@ PRE  | ISO    | bin/curate/check_thermal_bed.py                    | ISO (privat
 PRE  | PAR    | bin/curate/check_volatility_declaration.py         | traced: writes only unique /tmp names; no make, no node, no nested walk, no pool
 PRE  | PAR    | bin/curate/check_assumed_enthalpy_datum.py         | gatekit.probe_copy: every run is in a private copy under /tmp; writes nothing in the tree
 PRE  | PAR    | bin/curate/check_predicted_catalogue.py            | gatekit.probe_copy: every run is in a private copy under /tmp; reads the predicted records; writes nothing in the tree
+PRE  | PAR    | bin/curate/check_unifac_completed.py               | builds test/excess_enthalpy_check.cpp against libchoupo in a mkdtemp and runs it from the repository root; the choupoProps runs are private copies (gatekit); writes nothing in the tree
 PRE  | PAR    | bin/curate/check_predicted_formation.py            | gatekit.probe_copy: every run is in a private copy under /tmp; writes nothing in the tree
 PRE  | PAR    | bin/curate/check_seal_verdict.py                   | traced: writes only unique /tmp names; no make, no node, no nested walk, no pool
 PRE  | ISO*2  | bin/curate/check_cycle_css.py                      | ISO (private slot tree; measured: writes 0 (+392 more))

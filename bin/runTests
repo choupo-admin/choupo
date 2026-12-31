@@ -7275,6 +7275,21 @@ PYEOF
     fi
     rm -f /tmp/unifacdort.$$
 
+    # unifac-completed gate (2026-12-31).  UNIFAC2 and UNIFACDortmund2 read their
+    # own complete tables, as the authors published them; from the component
+    # record to the gammas and H^E, ten mixtures (pyridines, amides and
+    # isocyanates among them) equal an independent implementation; H^E is the
+    # temperature derivative of the gammas, taken outside the engine.
+    if gate_exec "$ROOT/bin/curate/check_unifac_completed.py" > /tmp/unifaccompl.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "unifac-completed-gate" "$(head -1 /tmp/unifaccompl.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_unifac_completed.py)\n" "unifac-completed-gate"
+        cat /tmp/unifaccompl.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/unifaccompl.$$
+
     # lee-kesler-ploecker gate (2026-11-16, DEV.md 4c C408 (d)).  The Lee-Kesler
     # equation of state with the Ploecker mixing rules is the two papers: the 24
     # constants of Lee & Kesler Table 1 are read out of the source and held to the

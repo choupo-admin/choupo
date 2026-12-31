@@ -2345,6 +2345,11 @@
       "exit": 0,
       "claim": "check_predicted_formation: OK -- declared heat kept (-49.8761 kJ), predicted heat warned (-29.2528 kJ), K from a prediction refused",
       "seconds": 0.5
+    },
+    "check_unifac_completed": {
+      "exit": 0,
+      "claim": "check_unifac_completed: OK -- both tables as published and complete (54 and 63 main groups); 10 mixtures, record to result, equal to an independent implementation; NCO refused by UNIFAC; H^E = -RT^2 d(sum x ln gamma)/dT at 192 states, largest relative difference 1e-06",
+      "seconds": 1.1
     }
   }
 }
