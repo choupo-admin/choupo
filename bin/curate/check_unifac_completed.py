@@ -44,6 +44,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gatekit  # noqa: E402
 
+#  Read by name, and through the engine; the one walk is of gatekit's private copy (its g.csv).
+SCAN_ROOTS = ("src", "data/standards/parameters/UNIFAC2", "data/standards/parameters/UNIFACDortmund2",
+              "data/standards/components", "data/groupEstimative/components", "test/excess_enthalpy_check.cpp",
+              "tutorials/props/compare/unifacDortmund01_ethanol_water_reduced_pressure")
+
 NAME = "check_unifac_completed"
 CASE = "tutorials/props/compare/unifacDortmund01_ethanol_water_reduced_pressure"
 PAR = "data/standards/parameters"
