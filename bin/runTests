@@ -4054,6 +4054,30 @@ PYEOF
     fi
     rm -f /tmp/predformation.$$
 
+    # Predicted-catalogue gate (2026-12-31): the catalogue is read only when the
+    # case declares it, never above another record, and no record of it holds
+    # a value that is not a number or a boiling point out of range.
+    if gate_exec "$ROOT/bin/curate/check_predicted_catalogue.py" > /tmp/predcatalogue.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "predicted-catalogue-gate" "$(tail -1 /tmp/predcatalogue.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_predicted_catalogue.py)\n" "predicted-catalogue-gate"
+        cat /tmp/predcatalogue.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/predcatalogue.$$
+
+    # cognac_table.py finds each component's structure, or refuses by name.
+    if gate_exec "$ROOT/bin/curate/test_cognac_table.py" > /tmp/cognactable.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "cognac-table-test" "$(tail -1 /tmp/cognactable.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/test_cognac_table.py)\n" "cognac-table-test"
+        cat /tmp/cognactable.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/cognactable.$$
+
     # Seal-verdict gate: the manifest's claim and its RETRACTION travel
     # together -- the tri-state verdict reaches the RESULT (it used to die
     # on stderr while every artefact inherited the release name), and the

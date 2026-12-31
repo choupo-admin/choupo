@@ -138,6 +138,7 @@ PRE  | ISO    | bin/curate/check_feed_switch.py                    | ISO (privat
 PRE  | ISO    | bin/curate/check_thermal_bed.py                    | ISO (private slot tree; measured: writes 0 (+8 more))
 PRE  | PAR    | bin/curate/check_volatility_declaration.py         | traced: writes only unique /tmp names; no make, no node, no nested walk, no pool
 PRE  | PAR    | bin/curate/check_assumed_enthalpy_datum.py         | gatekit.probe_copy: every run is in a private copy under /tmp; writes nothing in the tree
+PRE  | PAR    | bin/curate/check_predicted_catalogue.py            | gatekit.probe_copy: every run is in a private copy under /tmp; reads the predicted records; writes nothing in the tree
 PRE  | PAR    | bin/curate/check_predicted_formation.py            | gatekit.probe_copy: every run is in a private copy under /tmp; writes nothing in the tree
 PRE  | PAR    | bin/curate/check_seal_verdict.py                   | traced: writes only unique /tmp names; no make, no node, no nested walk, no pool
 PRE  | ISO*2  | bin/curate/check_cycle_css.py                      | ISO (private slot tree; measured: writes 0 (+392 more))
@@ -491,6 +492,7 @@ PRE  | ISO*2  | bin/curate/check_view_matches_calls.py               | C470 (202
 PRE  | ISO    | bin/curate/check_vliq_datum.py                       | C470 (2026-11-22: run alone and pooled at -j 3, identical output and exit code, no gate-isolation-leak); was unlisted, so SERIAL and a barrier
 PRE  | ISO    | bin/curate/check_volume_translation.py               | C470 (2026-11-22: run alone and pooled at -j 3, identical output and exit code, no gate-isolation-leak); was unlisted, so SERIAL and a barrier
 PRE  | ISO    | bin/curate/check_water_one_home.py                   | C470 (2026-11-22: run alone and pooled at -j 3, identical output and exit code, no gate-isolation-leak); was unlisted, so SERIAL and a barrier
+PRE  | PAR    | bin/curate/test_cognac_table.py                      | scratch records under /tmp only; writes nothing in the tree
 PRE  | PAR    | bin/curate/test_source_headers_tool.py               | C470 (2026-11-22: run alone and pooled at -j 3, identical output and exit code, no gate-isolation-leak); was unlisted, so SERIAL and a barrier
 PRE  | PAR    | bin/curate/test_source_headers_vendored.py           | C470 (2026-11-22: run alone and pooled at -j 3, identical output and exit code, no gate-isolation-leak); was unlisted, so SERIAL and a barrier
 PRE  | SERIAL | bin/curate/check_stagek_continuity.py                | C470: stays SERIAL -- writes build/linux64Gcc/stageKRequests.txt, which exists in the real tree, so the slot shadow's symlink writes through to it (gate-isolation-leak measured 2026-11-22)
