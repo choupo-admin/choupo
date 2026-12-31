@@ -22,14 +22,14 @@ propertyManifest
     {
         "chemistry/aceticAcid-dissolution.dat"  "d4ba48829ce261df83d2cfc7f7661e1cd42d3020e0c1b87a1de5a611c4e29f72";
         "components/1Butene.dat"  "19afd7c3b9577e167e7c9b8ff6c5fb4a18bc218ca47e6f4216cc43e3bd54b680";
-        "components/isoButane.dat"  "8759b9cd02071fdcce8238edc7726bceda4d0bec14be048063e401029977e214";
-        "components/isoButene.dat"  "af216f63ff5084608c404295771c15837bf6cd066938fec1768e592a1e46d804";
-        "components/isopentane.dat"  "36377e4287254682d082d4cca4918bbc36d575e4bc7de33ca0ff59683b629706";
-        "components/nButane.dat"  "0d9e8835b7ae54290092ef37a26169e8f7186155072230cb1ee8b297e6df2231";
+        "components/isoButane.dat"  "24b9d3ebea3a2c50e1026327f73b94d0b064e7d19a12b9ded16857f1cb88136d";
+        "components/isoButene.dat"  "c9c858107a5d22441a051bbcf95939c5676abba64586335e09bcedc98b50a0ef";
+        "components/isopentane.dat"  "1df443c92de4ea62ddcad6928fc351ce0d1b3a0fb7ec2815c003bc45b222c101";
+        "components/nButane.dat"  "b58c166d6392698591a8cba8b3f13483d1b11a4b8fa2d7f349ff6569ed192b45";
         "components/nPentane.dat"  "e4416f8465ee439e271ee80740cfa1f5411b17220dcd64920882851e63eb345b";
-        "components/neopentane.dat"  "358b749dd064452ed2be88d3ae5a0fb7ceb44abe859041b52887086c7e90c83e";
-        "components/propane.dat"  "26ffaecf82749edb18ccb34a3f18acb0ca45e55e1b461bf94d871ef0ab81358e";
-        "components/trans2Butene.dat"  "05630fe2eae25243cab56ec4cc38813451397cbe8c2028f0188648bf9a11b854";
+        "components/neopentane.dat"  "e269f6ab8c40ffa935664038e063b109dc99e07a26510cec9f5a309b2f98265c";
+        "components/propane.dat"  "9ed023ca8a2a1c545552d8aca879cdcab4c0b79860dbbc3fb8e138f2452c6918";
+        "components/trans2Butene.dat"  "98a92876fcefbb27d774a2b04183eb932cf6011cf55b96da0302ec0ecfcbf89b";
         "parameters/Helmholtz/Gao2023.dat"  "0ef9005febcea3878c5c02c2381f5e0f8bd617ebea564fb9849bf31f79cf1e91";
         "parameters/Helmholtz/IAPWS95.dat"  "90905732d2876811da5bbd679749aca5880bd07fc05af9d08178149330efdfe1";
         "parameters/Helmholtz/SetzmannWagner1991.dat"  "2d75e1bff7b606847ff65b4854ca906f0f653cabb28036d87d7330109cf49b10";
