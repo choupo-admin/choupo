@@ -57,6 +57,7 @@ Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilit
 - Why utilities far from ambient cost more, why hot heat ...
 - Which working fluid a heat pump should use: coefficient of ...
 - A pressure-relief valve and the causes of overpressure (PSV, safety ...)
+- A packed-bed correlation at a list of points, held against ...
 
 ## Solvers, optimisation, dynamics, control and diagnosis
 
@@ -137,7 +138,6 @@ Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilit
 - Property bench (phase diagrams, steam tables, psychrometry, parameter fitting)
 - Lithium bromide-water properties (LiBr solution, absorption chiller, absorption refrigeration working ...)
 - Dose to a target pH on the bench (titration, how ...)
-- Dose a stream to a target pH in a flowsheet ...
 - Pitzer mixing terms from measured solubilities (fit theta and psi ...)
 - Which ion pairs a Pitzer set activates, and which solubility ...
 - Pitzer parameter set (a family of Pitzer records with its ...)
@@ -156,7 +156,6 @@ Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilit
 
 Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilities/properties.md
 
-- A packed-bed correlation at a list of points, held against ...
 - Dimensionless groups of a fluid, and its molar mass (Prandtl ...)
 - Where a pure phase's enthalpy, entropy, Gibbs energy, heat capacity ...
 - Where a unit's liquid properties come from (liquid density source ...)
@@ -201,6 +200,7 @@ Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilit
 - Library of elementary gas-phase reactions (reaction library, kinetics database, a ...)
 - Steam cracking of ethane, molecular reaction scheme (ethylene yield, cracking ...)
 - Reactors (CSTR, PFR, conversion, equilibrium, Gibbs)
+- Dose a stream to a target pH in a flowsheet ...
 
 ## Flash, distillation, absorption, membranes, adsorption and solids
 
