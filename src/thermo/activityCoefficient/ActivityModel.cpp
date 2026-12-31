@@ -185,6 +185,16 @@ void ActivityModel::registerBuiltins()
             -> std::unique_ptr<ActivityModel>
         { return std::make_unique<UNIFAC>(d, namesOf(comps)); });
 
+    // The same equations with the completed tables of Hayer et al. (2025).
+    registerModel("UNIFAC2",
+        [](const DictPtr& d, const std::vector<Component>& comps)
+            -> std::unique_ptr<ActivityModel>
+        { return std::make_unique<UNIFAC>(d, namesOf(comps), "UNIFAC2"); });
+    registerModel("UNIFACDortmund2",
+        [](const DictPtr& d, const std::vector<Component>& comps)
+            -> std::unique_ptr<ActivityModel>
+        { return std::make_unique<UNIFACDortmund>(d, namesOf(comps), "UNIFACDortmund2"); });
+
     // Modified UNIFAC (Dortmund): Gmehling, Li & Schiller 1993 Tables III-IV.
     registerModel("UNIFACDortmund",
         [](const DictPtr& d, const std::vector<Component>& comps)

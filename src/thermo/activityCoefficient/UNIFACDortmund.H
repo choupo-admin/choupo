@@ -65,7 +65,10 @@ namespace Choupo {
 class UNIFACDortmund : public ActivityModel
 {
 public:
-    UNIFACDortmund(const DictPtr& dict, const std::vector<std::string>& componentNames);
+    //  `table`: "UNIFACDortmund" (Gmehling 1993) or "UNIFACDortmund2" (the
+    //  completed matrix of Hayer, Hasse & Jirasek 2025); see UNIFAC.H.
+    UNIFACDortmund(const DictPtr& dict, const std::vector<std::string>& componentNames,
+                   const std::string& table = "UNIFACDortmund");
 
     std::size_t n() const override { return names_.size(); }
     sVector gamma(scalar T_K, const sVector& x) const override;

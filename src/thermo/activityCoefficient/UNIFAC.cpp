@@ -47,8 +47,9 @@ namespace Choupo {
 
 namespace { const double Z = 10.0; }   // UNIFAC lattice coordination number
 
-UNIFAC::UNIFAC(const DictPtr& dict, const std::vector<std::string>& names)
-:   name_("UNIFAC"), names_(names)
+UNIFAC::UNIFAC(const DictPtr& dict, const std::vector<std::string>& names,
+               const std::string& table)
+:   name_(table), names_(names)
 {
     namespace fs = std::filesystem;
     const std::size_t N = names.size();
@@ -58,11 +59,11 @@ UNIFAC::UNIFAC(const DictPtr& dict, const std::vector<std::string>& names)
     //      (the sealed snapshot), else the standards catalogue.  Unsealed, this
     //      returns the standards path unchanged; sealed, the case reads only its
     //      own tier (an absent table is refused loudly, never a catalogue read).
-    const fs::path groupsFile = records::resolveRecord("parameters/UNIFAC/groups.dat");
-    const fs::path interFile  = records::resolveRecord("parameters/UNIFAC/interactions.dat");
+    const fs::path groupsFile = records::resolveRecord("parameters/" + table + "/groups.dat");
+    const fs::path interFile  = records::resolveRecord("parameters/" + table + "/interactions.dat");
     if (groupsFile.empty() || interFile.empty())
         throw std::runtime_error(
-            "UNIFAC: the group tables (parameters/UNIFAC/groups.dat +"
+            table + ": the group tables (parameters/" + table + "/groups.dat +"
             " interactions.dat) are NOT in this SEALED case's constant/ tree"
             " -- re-run `bin/choupo-import`.");
     auto gdict = Dictionary::fromFile(groupsFile.string());
@@ -121,14 +122,14 @@ UNIFAC::UNIFAC(const DictPtr& dict, const std::vector<std::string>& names)
     //  result as a recorded divergence.  Same contract as an ideal binary
     //  pair; see src/thermo/ApproximationAuthorisation.H.
     if (!groupless.empty())
-        resolveGrouplessComponents("UNIFAC", groupless);
+        resolveGrouplessComponents(table, groupless);
 
     // ---- active subgroup list (sorted -> deterministic) + parameters --------
     for (const auto& s : used)
     {
         if (!Rmap.count(s))
-            throw std::runtime_error("UNIFAC: subgroup '" + s +
-                "' is not in data/standards/parameters/UNIFAC/groups.dat -- add"
+            throw std::runtime_error(table + ": subgroup '" + s +
+                "' is not in data/standards/parameters/" + table + "/groups.dat -- add"
                 " it (with a cited R_k/Q_k) or fix the group name in the"
                 " component's `groups { unifac (...) }` block.");
         sgIndex_[s] = subgroupList_.size();
@@ -206,6 +207,10 @@ UNIFAC::UNIFAC(const DictPtr& dict, const std::vector<std::string>& names)
                 if (a_.find({ m, k }) == a_.end())
                     gaps.push_back(m + "/" + k);
             }
+        if (!gaps.empty() && table != "UNIFAC")
+            throw std::runtime_error(table + ": the table is published complete"
+                " and has no a_mn for " + gaps.front() + " -- the record is"
+                " damaged; restore it from the source it names.");
         if (!gaps.empty())
         {
             //  Name the COMPONENTS too: a reader who is told "CF2/CCOO is
@@ -250,6 +255,18 @@ UNIFAC::UNIFAC(const DictPtr& dict, const std::vector<std::string>& names)
                                             "UNIFAC group interactions", msg))
                 std::cerr << "[unifac] " << msg << "\n";
         }
+    }
+
+    if (table == "UNIFAC2")
+    {
+        const std::string msg =
+            "UNIFAC2: the original UNIFAC equations with the complete interaction"
+            " table of Hayer, Wendel, Mandt, Hasse & Jirasek, Chem. Eng. J. 504"
+            " (2025) 158667.  Every a_mn is a PREDICTION of a matrix-completion"
+            " model trained on measured activity coefficients; no pair is"
+            " missing, and none is a value of Hansen (1991).";
+        if (AdvisoryLog::instance().add("thermo", "info", "UNIFAC2", msg))
+            std::cerr << "[unifac2] " << msg << "\n";
     }
 }
 
@@ -491,12 +508,14 @@ DictPtr injectUnifacGroups(const DictPtr& activityDict,
     //  subgroups are NOT the original's (OH split p/s/t, ring c-CH2, ...), so
     //  `unifacDortmund` is its own key and the original `unifac` is never
     //  reused for it (DEV.md 4c C408 (c)).
-    const bool dortmund = (modelWord == "UNIFACDortmund");
-    if (modelWord != "UNIFAC" && modelWord != "unifac" && !dortmund)
+    //  The completed tables (UNIFAC2, UNIFACDortmund2) keep the subgroups of
+    //  the model they complete, hence its key.
+    const bool dortmund = (modelWord == "UNIFACDortmund" || modelWord == "UNIFACDortmund2");
+    if (modelWord != "UNIFAC" && modelWord != "unifac" && modelWord != "UNIFAC2" && !dortmund)
         return activityDict;
     const std::string key = dortmund ? "unifacDortmund" : "unifac";
     if (activityDict->found("groups"))
-        throw std::runtime_error(std::string(dortmund ? "UNIFACDortmund" : "UNIFAC")
+        throw std::runtime_error(modelWord
             + ": an inline `groups {}` block in the "
             "activity model is RETIRED -- the decomposition lives in each "
             "component's .dat (`groups { " + key + " (...) }`); use a case-local "

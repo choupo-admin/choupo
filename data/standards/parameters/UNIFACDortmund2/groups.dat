@@ -1,0 +1,210 @@
+/*---------------------------------------------------------------------------*\
+  Modified UNIFAC 2.0: subgroups (R_k, Q_k) and their main group.
+
+  SOURCE: Hayer, N.; Hasse, H.; Jirasek, F., Ind. Eng. Chem. Res. (2025),
+  doi:10.1021/acs.iecr.5c00077.
+  Read from the authors' own files, the ancillary data of arXiv:2412.12962v1.
+  LICENCE of those files: Creative Commons Attribution 4.0 (CC BY 4.0).
+  CHANGES: group names only (tokenizer-safe, those of the component records);
+  every number is copied as published.  Written by bin/curate/unifac2_tables.py.
+
+  EVERY interaction value here is a PREDICTION of a matrix-completion model
+  trained on measurements, also where the older table holds a fitted value.  Do
+  not mix rows of the two tables: each set was obtained as a whole.
+\*---------------------------------------------------------------------------*/
+
+mainGroups
+(
+    { number 1; name "CH2"; }
+    { number 2; name "C=C"; }
+    { number 3; name "ACH"; }
+    { number 4; name "ACCH2"; }
+    { number 5; name "OH"; }
+    { number 6; name "CH3OH"; }
+    { number 7; name "H2O"; }
+    { number 8; name "ACOH"; }
+    { number 9; name "CH2CO"; }
+    { number 10; name "CHO"; }
+    { number 11; name "CCOO"; }
+    { number 12; name "HCOO"; }
+    { number 13; name "CH2O"; }
+    { number 14; name "CH2NH2"; }
+    { number 15; name "CH2NH"; }
+    { number 16; name "_C_3N"; }
+    { number 17; name "ACNH2"; }
+    { number 18; name "PYRIDINE"; }
+    { number 19; name "CH2CN"; }
+    { number 20; name "COOH"; }
+    { number 21; name "CCL"; }
+    { number 22; name "CCL2"; }
+    { number 23; name "CCL3"; }
+    { number 24; name "CCL4"; }
+    { number 25; name "ACCL"; }
+    { number 26; name "CNO2"; }
+    { number 27; name "ACNO2"; }
+    { number 28; name "CS2"; }
+    { number 29; name "CH3SH"; }
+    { number 30; name "FURFURAL"; }
+    { number 31; name "DOH"; }
+    { number 32; name "I"; }
+    { number 33; name "BR"; }
+    { number 34; name "C=-C"; }
+    { number 35; name "DMSO"; }
+    { number 36; name "ACRY"; }
+    { number 37; name "CLCC"; }
+    { number 38; name "ACF"; }
+    { number 39; name "DMF"; }
+    { number 40; name "CF2"; }
+    { number 41; name "COO"; }
+    { number 42; name "CY-CH2"; }
+    { number 43; name "CY-CH2O"; }
+    { number 44; name "HCOOH"; }
+    { number 45; name "CHCL3"; }
+    { number 46; name "CY-CONC"; }
+    { number 47; name "CONR"; }
+    { number 48; name "CONR2"; }
+    { number 49; name "HCONR"; }
+    { number 52; name "ACS"; }
+    { number 53; name "EPOXIDES"; }
+    { number 55; name "CARBONAT"; }
+    { number 56; name "SULFONE"; }
+    { number 61; name "CH2S"; }
+    { number 84; name "IMIDAZOL"; }
+    { number 85; name "BTI"; }
+    { number 87; name "PYRROL"; }
+    { number 89; name "BF4"; }
+    { number 90; name "PYRIDIN"; }
+    { number 91; name "OTF"; }
+    { number 93; name "-S-S_minus"; }
+    { number 98; name "SO4"; }
+    { number 99; name "PF6"; }
+);
+
+subgroups
+(
+    { name CH3; number 1; mainGroup 1; R 0.6325; Q 1.0608; }
+    { name CH2; number 2; mainGroup 1; R 0.6325; Q 0.7081; }
+    { name CH; number 3; mainGroup 1; R 0.6325; Q 0.3554; }
+    { name C; number 4; mainGroup 1; R 0.6325; Q 0; }
+    { name CH2=CH; number 5; mainGroup 2; R 1.2832; Q 1.6016; }
+    { name CH=CH; number 6; mainGroup 2; R 1.2832; Q 1.2489; }
+    { name CH2=C; number 7; mainGroup 2; R 1.2832; Q 1.2489; }
+    { name CH=C; number 8; mainGroup 2; R 1.2832; Q 0.8962; }
+    { name ACH; number 9; mainGroup 3; R 0.3763; Q 0.4321; }
+    { name AC; number 10; mainGroup 3; R 0.3763; Q 0.2113; }
+    { name ACCH3; number 11; mainGroup 4; R 0.91; Q 0.949; }
+    { name ACCH2; number 12; mainGroup 4; R 0.91; Q 0.7962; }
+    { name ACCH; number 13; mainGroup 4; R 0.91; Q 0.3769; }
+    { name OH_p; number 14; mainGroup 5; R 1.2302; Q 0.8927; }
+    { name CH3OH; number 15; mainGroup 6; R 0.8585; Q 0.9938; }
+    { name H2O; number 16; mainGroup 7; R 1.7334; Q 2.4561; }
+    { name ACOH; number 17; mainGroup 8; R 1.08; Q 0.975; }
+    { name CH3CO; number 18; mainGroup 9; R 1.7048; Q 1.67; }
+    { name CH2CO; number 19; mainGroup 9; R 1.7048; Q 1.5542; }
+    { name CHO; number 20; mainGroup 10; R 0.7173; Q 0.771; }
+    { name CH3COO; number 21; mainGroup 11; R 1.27; Q 1.6286; }
+    { name CH2COO; number 22; mainGroup 11; R 1.27; Q 1.4228; }
+    { name HCOO; number 23; mainGroup 12; R 1.9; Q 1.8; }
+    { name CH3O; number 24; mainGroup 13; R 1.1434; Q 1.6022; }
+    { name CH2O; number 25; mainGroup 13; R 1.1434; Q 1.2495; }
+    { name CH-O; number 26; mainGroup 13; R 1.1434; Q 0.8968; }
+    { name c-CH2OCH2; number 27; mainGroup 43; R 1.7023; Q 1.8784; }
+    { name CH3NH2; number 28; mainGroup 14; R 1.6607; Q 1.6904; }
+    { name CH2NH2; number 29; mainGroup 14; R 1.6607; Q 1.3377; }
+    { name CHNH2; number 30; mainGroup 14; R 1.6607; Q 0.985; }
+    { name CH3NH; number 31; mainGroup 15; R 1.368; Q 1.4332; }
+    { name CH2NH; number 32; mainGroup 15; R 1.368; Q 1.0805; }
+    { name CHNH; number 33; mainGroup 15; R 1.368; Q 0.7278; }
+    { name CH3N; number 34; mainGroup 16; R 1.0746; Q 1.176; }
+    { name CH2N; number 35; mainGroup 16; R 1.0746; Q 0.824; }
+    { name ACNH2; number 36; mainGroup 17; R 1.1849; Q 0.8067; }
+    { name AC2H2N; number 37; mainGroup 18; R 1.4578; Q 0.9022; }
+    { name AC2HN; number 38; mainGroup 18; R 1.2393; Q 0.633; }
+    { name AC2N; number 39; mainGroup 18; R 1.0731; Q 0.353; }
+    { name CH3CN; number 40; mainGroup 19; R 1.5575; Q 1.5193; }
+    { name CH2CN; number 41; mainGroup 19; R 1.5575; Q 1.1666; }
+    { name COOH; number 42; mainGroup 20; R 0.8; Q 0.9215; }
+    { name HCOOH; number 43; mainGroup 44; R 0.8; Q 1.2742; }
+    { name CH2Cl; number 44; mainGroup 21; R 0.9919; Q 1.3654; }
+    { name CHCl; number 45; mainGroup 21; R 0.9919; Q 1.0127; }
+    { name CCl; number 46; mainGroup 21; R 0.9919; Q 0.66; }
+    { name CH2Cl2; number 47; mainGroup 22; R 1.8; Q 2.5; }
+    { name CHCl2; number 48; mainGroup 22; R 1.8; Q 2.1473; }
+    { name CCl2; number 49; mainGroup 22; R 1.8; Q 1.7946; }
+    { name CHCl3; number 50; mainGroup 45; R 2.45; Q 2.8912; }
+    { name CCl3; number 51; mainGroup 23; R 2.65; Q 2.3778; }
+    { name CCl4; number 52; mainGroup 24; R 2.618; Q 3.1836; }
+    { name ACCl; number 53; mainGroup 25; R 0.5365; Q 0.3177; }
+    { name CH3NO2; number 54; mainGroup 26; R 2.644; Q 2.5; }
+    { name CH2NO2; number 55; mainGroup 26; R 2.5; Q 2.304; }
+    { name CHNO2; number 56; mainGroup 26; R 2.887; Q 2.241; }
+    { name ACNO2; number 57; mainGroup 27; R 0.4656; Q 0.3589; }
+    { name CS2; number 58; mainGroup 28; R 1.24; Q 1.068; }
+    { name CH3SH; number 59; mainGroup 29; R 1.289; Q 1.762; }
+    { name CH2SH; number 60; mainGroup 29; R 1.535; Q 1.316; }
+    { name furfural; number 61; mainGroup 30; R 1.299; Q 1.289; }
+    { name DOH; number 62; mainGroup 31; R 2.088; Q 2.4; }
+    { name I; number 63; mainGroup 32; R 1.076; Q 0.9169; }
+    { name Br; number 64; mainGroup 33; R 1.209; Q 1.4; }
+    { name CHtripleC; number 65; mainGroup 34; R 0.9214; Q 1.3; }
+    { name CtripleC; number 66; mainGroup 34; R 1.303; Q 1.132; }
+    { name DMSO; number 67; mainGroup 35; R 3.6; Q 2.692; }
+    { name acrylonitrile; number 68; mainGroup 36; R 1; Q 0.92; }
+    { name Cl_C=C_; number 69; mainGroup 37; R 0.5229; Q 0.7391; }
+    { name C=C; number 70; mainGroup 2; R 1.2832; Q 0.4582; }
+    { name ACF; number 71; mainGroup 38; R 0.8814; Q 0.7269; }
+    { name DMF; number 72; mainGroup 39; R 2; Q 2.093; }
+    { name HCON_CH2_2; number 73; mainGroup 39; R 2.381; Q 1.522; }
+    { name CF3; number 74; mainGroup 40; R 1.284; Q 1.266; }
+    { name CF2; number 75; mainGroup 40; R 1.284; Q 1.098; }
+    { name CF; number 76; mainGroup 40; R 0.8215; Q 0.5135; }
+    { name COO; number 77; mainGroup 41; R 1.6; Q 0.9; }
+    { name c-CH2; number 78; mainGroup 42; R 0.7136; Q 0.8635; }
+    { name c-CH; number 79; mainGroup 42; R 0.3479; Q 0.1071; }
+    { name c-C; number 80; mainGroup 42; R 0.347; Q 0; }
+    { name OH_s; number 81; mainGroup 5; R 1.063; Q 0.8663; }
+    { name OH_t; number 82; mainGroup 5; R 0.6895; Q 0.8345; }
+    { name c-CH2O[CH2]h; number 83; mainGroup 43; R 1.4046; Q 1.4; }
+    { name c-[CH2]hO[CH2]h; number 84; mainGroup 43; R 1.0413; Q 1.0116; }
+    { name CNH2; number 85; mainGroup 14; R 1.6607; Q 0.985; }
+    { name NMP; number 86; mainGroup 46; R 3.981; Q 3.2; }
+    { name NEP; number 87; mainGroup 46; R 3.7543; Q 2.892; }
+    { name NIPP; number 88; mainGroup 46; R 3.5268; Q 2.58; }
+    { name NTBP; number 89; mainGroup 46; R 3.2994; Q 2.352; }
+    { name CONH2; number 91; mainGroup 47; R 1.4515; Q 1.248; }
+    { name CONHCH3; number 92; mainGroup 47; R 1.5; Q 1.08; }
+    { name HCONHCH3; number 93; mainGroup 49; R 2.4617; Q 2.192; }
+    { name HCONHCH2; number 94; mainGroup 49; R 2.4617; Q 1.842; }
+    { name CONHCH2; number 100; mainGroup 47; R 1.5; Q 1.08; }
+    { name AM_CH3_2; number 101; mainGroup 48; R 2.4748; Q 1.9643; }
+    { name AMCH3CH2; number 102; mainGroup 48; R 2.2739; Q 1.5754; }
+    { name AM_CH2_2; number 103; mainGroup 48; R 2.0767; Q 1.1866; }
+    { name AC2H2S; number 104; mainGroup 52; R 1.7943; Q 1.34; }
+    { name AC2HS; number 105; mainGroup 52; R 1.6282; Q 1.06; }
+    { name AC2S; number 106; mainGroup 52; R 1.4621; Q 0.78; }
+    { name H2COCH; number 107; mainGroup 53; R 1.3601; Q 1.8031; }
+    { name COCH; number 108; mainGroup 53; R 0.683; Q 0.3418; }
+    { name HCOCH; number 109; mainGroup 53; R 0.9104; Q 0.6538; }
+    { name _CH2_2SU; number 110; mainGroup 56; R 2.687; Q 2.12; }
+    { name CH2SUCH; number 111; mainGroup 56; R 2.46; Q 1.808; }
+    { name _CH3_2CB; number 112; mainGroup 55; R 2.42; Q 2.4976; }
+    { name _CH2_2CB; number 113; mainGroup 55; R 2.42; Q 2.0018; }
+    { name CH2CH3CB; number 114; mainGroup 55; R 2.42; Q 2.2497; }
+    { name H2COCH2; number 119; mainGroup 53; R 1.063; Q 1.123; }
+    { name CH3S; number 122; mainGroup 61; R 1.613; Q 1.368; }
+    { name CH2S; number 123; mainGroup 61; R 1.3863; Q 1.06; }
+    { name CHS; number 124; mainGroup 61; R 1.1589; Q 0.748; }
+    { name H2COC; number 153; mainGroup 53; R 0.9104; Q 0.6538; }
+    { name C3H2N2_plus; number 178; mainGroup 84; R 1.3662; Q 0.6797; }
+    { name BTI_minus; number 179; mainGroup 85; R 5.621; Q 5.9463; }
+    { name C3H3N2_plus; number 184; mainGroup 84; R 1.843; Q 1.6997; }
+    { name C4H8N_plus; number 189; mainGroup 87; R 2.7867; Q 2.7723; }
+    { name BF4_minus; number 195; mainGroup 89; R 3.9628; Q 0.6214; }
+    { name C5H5N_plus; number 196; mainGroup 90; R 2.1094; Q 2.5106; }
+    { name OTF_minus; number 197; mainGroup 91; R 3.371; Q 2.0001; }
+    { name SS; number 201; mainGroup 93; R 1.0678; Q 2.244; }
+    { name SO4; number 209; mainGroup 98; R 0.9903; Q 3.5249; }
+    { name HSO4; number 210; mainGroup 98; R 1.5654; Q 3.8076; }
+    { name PF6; number 211; mainGroup 99; R 3.8183; Q 3.6018; }
+    { name C5H4N_plus; number 220; mainGroup 90; R 2.4873; Q 2.4457; }
+);

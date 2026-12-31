@@ -45,19 +45,20 @@ License
 namespace Choupo {
 
 UNIFACDortmund::UNIFACDortmund(const DictPtr& dict,
-                               const std::vector<std::string>& names)
-:   name_("UNIFACDortmund"), names_(names)
+                               const std::vector<std::string>& names,
+                               const std::string& table)
+:   name_(table), names_(names)
 {
     namespace fs = std::filesystem;
     const std::size_t N = names.size();
 
     // ---- the two printed tables, through the same case-local resolver
     //      ladder as the original UNIFAC (sealed snapshot first).
-    const fs::path groupsFile = records::resolveRecord("parameters/UNIFACDortmund/groups.dat");
-    const fs::path interFile  = records::resolveRecord("parameters/UNIFACDortmund/interactions.dat");
+    const fs::path groupsFile = records::resolveRecord("parameters/" + table + "/groups.dat");
+    const fs::path interFile  = records::resolveRecord("parameters/" + table + "/interactions.dat");
     if (groupsFile.empty() || interFile.empty())
         throw std::runtime_error(
-            "UNIFACDortmund: the group tables (parameters/UNIFACDortmund/"
+            table + ": the group tables (parameters/" + table + "/"
             "groups.dat + interactions.dat) are NOT in this SEALED case's"
             " constant/ tree -- re-run `bin/choupo-import`.");
     auto gdict = Dictionary::fromFile(groupsFile.string());
@@ -114,7 +115,7 @@ UNIFACDortmund::UNIFACDortmund(const DictPtr& dict,
         std::string list;
         for (const auto& c : groupless) list += (list.empty() ? "" : ", ") + c;
         throw std::runtime_error(
-            "UNIFACDortmund: component(s) " + list + " carry no `groups {"
+            table + ": component(s) " + list + " carry no `groups {"
             " unifacDortmund ( ... ); }` block, so the Dortmund model cannot"
             " price them.  The Dortmund subgroups are NOT the original"
             " UNIFAC's (OH is split into OH_p/OH_s/OH_t, ring CH2/CH/C are"
@@ -129,9 +130,9 @@ UNIFACDortmund::UNIFACDortmund(const DictPtr& dict,
     for (const auto& s : used)
     {
         if (!Rmap.count(s))
-            throw std::runtime_error("UNIFACDortmund: subgroup '" + s +
-                "' is not in data/standards/parameters/UNIFACDortmund/groups.dat"
-                " (Gmehling, Li & Schiller 1993, Table III) -- fix the group"
+            throw std::runtime_error(table + ": subgroup '" + s +
+                "' is not in data/standards/parameters/" + table + "/groups.dat"
+                " (the source is named there) -- fix the group"
                 " name in the component's `groups { unifacDortmund (...) }`"
                 " block.");
         subgroupList_.push_back(s);
@@ -156,6 +157,10 @@ UNIFACDortmund::UNIFACDortmund(const DictPtr& dict,
             std::string gl;
             for (std::size_t g = 0; g < gaps.size(); ++g)
                 gl += (g ? ", " : "") + gaps[g];
+            if (table != "UNIFACDortmund")
+                throw std::runtime_error(table + ": the table is published"
+                    " complete and has no parameters for " + gl + " -- the record"
+                    " is damaged; restore it from the source it names.");
             throw std::runtime_error(
                 "UNIFACDortmund: Gmehling, Li & Schiller (1993) Table IV prints"
                 " no interaction parameters for the main-group pair(s) " + gl
@@ -191,15 +196,21 @@ UNIFACDortmund::UNIFACDortmund(const DictPtr& dict,
         }
     componentSums();
 
-    const std::string msg =
-        "UNIFACDortmund: modified UNIFAC (Dortmund), parameters ONLY as printed"
+    const std::string msg = table == "UNIFACDortmund2"
+      ? "UNIFACDortmund2: the modified UNIFAC (Dortmund) equations with the"
+        " complete interaction table of Hayer, Hasse & Jirasek, Ind. Eng. Chem."
+        " Res. (2025), doi:10.1021/acs.iecr.5c00077.  Every a_nm and b_nm is a"
+        " PREDICTION of a matrix-completion model trained on measured activity"
+        " coefficients and excess enthalpies; no pair is missing, and none is a"
+        " value of Gmehling, Li & Schiller (1993)."
+      : "UNIFACDortmund: modified UNIFAC (Dortmund), parameters ONLY as printed"
         " in Gmehling, Li & Schiller, Ind. Eng. Chem. Res. 32 (1993) 178,"
         " Tables III-IV (R_k/Q_k; Psi = exp(-(a+bT+cT^2)/T); combinatorial"
         " with r^(3/4), Weidlich & Gmehling 1987 eq 5).  The paper fitted"
         " mostly 20-125 C data and warns against extrapolating outside it"
         " (p. 181); the later licensed Dortmund revisions are not entered.";
-    if (AdvisoryLog::instance().add("thermo", "info", "UNIFACDortmund", msg))
-        std::cerr << "[unifacDortmund] " << msg << "\n";
+    if (AdvisoryLog::instance().add("thermo", "info", table, msg))
+        std::cerr << (table == "UNIFACDortmund2" ? "[unifacDortmund2] " : "[unifacDortmund] ") << msg << "\n";
 }
 
 UNIFACDortmund::UNIFACDortmund(std::string modelName,
