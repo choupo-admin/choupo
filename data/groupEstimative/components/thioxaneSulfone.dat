@@ -58,6 +58,7 @@ surfaceTension   // network, screening only
 groups
 {
     unifac ( { group CH2; count 1; } { group FCH2O; count 1; } { group CH2SuCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2OCH2; count 1; } { group _CH2_2SU; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 4; } { group O_ring; count 1; } { group dO_oth; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,4-oxathiane 4,4-dioxide" "p-thioxane sulfone" "1,4-thioxane-1,1-dioxide" "oxathiane 4,4-dioxide" "1,4-oxathiane, 4,4-dioxide" "usaf do-38" "4,4-dioxo-1,4-oxathiane" "1, 4,4-dioxide" "1,4-thioxane 1,1-dioxide" );

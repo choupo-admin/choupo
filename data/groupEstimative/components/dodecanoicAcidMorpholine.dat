@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 10; } { group COOH; count 1; } { group Morpholine; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 10; } { group c-CH2OCH2; count 1; } { group CH2NH; count 1; } { group COOH; count 1; } { group c-CH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 10; } { group CH2_ring; count 4; } { group O_ring; count 1; } { group COOH; count 1; } { group NH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dodecanoic acid, compd. with morpholine(1:1)" "lauric acid, compound with morpholine (1:1)" "dodecanoic acid, compd. with morpholine (1:1)" "dodecanoic acid; morpholine" "dodecanoic acid - morpholine (1:1)" "lauric acid, compound with morpholine (1:1);dodecanoic acid, compd. with morpholine;dodecanoic acid,compd. with morpholine" );

@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 6; } { group AC; count 3; } { group ACOH; count 1; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 6; } { group AC; count 3; } { group ACOH; count 1; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 6; } { group dC_ring; count 4; } { group OH_phenol; count 1; } { group CdO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-oxidanylnaphthalene-2-carboxamide" "2-hydroxy-3-naphthamide" "2-hydroxy-3-naphthoamide" "3-hydroxynaphthalene-2-carboxamide" "2-naphthalenecarboxamide, 3-hydroxy-" "2-hydroxy-3-naphthalenecarboxamide" "2-naphthamide, 3-hydroxy-" "3-hydroxy-2-naphthalenecarboxamide" );

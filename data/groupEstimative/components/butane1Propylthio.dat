@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 4; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 4; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 5; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-propylsulfanylbutane" "sulfide, butyl propyl" "n-butyl-n-propyl sulfide" "propyl butyl sulfide" "4-thiaoctane" "butyl propyl sulfide" "n-butyl n-propyl sulfide" );

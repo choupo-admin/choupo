@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2=C; count 1; } { group COOH; count 1; } { group Cl_C=C_; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=C; count 1; } { group COOH; count 1; } { group Cl_C=C_; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH2; count 1; } { group dC; count 1; } { group Cl; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-chloranylprop-2-enoic acid" "2-propenoic acid, 2-chloro-" "chloroacrylic acid" "acrylic acid, 2-chloro-" ".alpha.-chloroacrylic acid" "2-chloroprop-2-enoic acid" "2-chloro-2-propenoic acid" "2-chloroacrylate" "alpha-chloroacrylic acid" );

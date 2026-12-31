@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 6; } { group CH2; count 9; } { group CH; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 6; } { group CH2; count 9; } { group CH; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 6; } { group CH2; count 9; } { group CH; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,6,10,14-tetramethylpentadecane" "bute hydrocarbon" "norphytan" "norphytane" "pristan" "pentadecane, 2,6,10,14-tetramethyl-" "2,6,10,10-tetramethylpentadecane" "tetramethylpentadecane" "2,6,10,14-tetramethyl-pentadecane" "2,10,14-tetramethylpentadecane" "2,6,10,14-tetramethylpentadecan" "pentadecane,6,10,14-tetramethyl-" );

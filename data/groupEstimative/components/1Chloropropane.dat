@@ -88,6 +88,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-chloranylpropane" "propyl chloride" "propane, 1-chloro-" "n-propyl chloride" "1-chloro-propane" "chloropropane" "chloromethylethane" "1-propyl chloride" "1-chloropropane;propyl chloride;n-propyl chloride;" );

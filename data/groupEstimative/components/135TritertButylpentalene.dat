@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 9; } { group C; count 3; } { group CH=C; count 3; } { group C=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 9; } { group C; count 3; } { group CH=C; count 3; } { group C=C; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 9; } { group C; count 3; } { group dCH_ring; count 3; } { group dC_ring; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "pentalene,1,3,5-tris(1,1-dimethylethyl)-" "1,3,5-tri-tert-butylpentalene" );

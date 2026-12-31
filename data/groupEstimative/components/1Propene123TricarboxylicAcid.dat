@@ -46,6 +46,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 1; } { group CH=C; count 1; } { group COOH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH=C; count 1; } { group COOH; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group dCH; count 1; } { group dC; count 1; } { group COOH; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "prop-1-ene-1,2,3-tricarboxylic acid" "(1z)-1-propene-1,2,3-tricarboxylic acid" "1-propene-1,2,3-tricarboxylic acid, (1e)-" "1-propene-1,2,3-tricarboxylic acid, (1z)-" "trans-aconitic acid, reag" "trans-aconitic acid, 85%" "propene-trans-1,2,3-tricarboxylic acid" "1-propene-1,2,3-tricarboxylicacid, (1e)-" "1-propene-1,2,3-tricarboxylicacid, (e)- (8ci);aconitic acid, trans- (6ci);(1e)-prop-1-ene-1,2,3-tricarboxylic acid;(e)-1-propene-1,2,3-tricarboxylicacid;(e)-aconitic acid;trans-1-propene-1,2,3-tricarboxylic acid;" );

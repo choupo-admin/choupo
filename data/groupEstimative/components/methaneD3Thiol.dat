@@ -21,6 +21,7 @@ MW          51.121;      // g/mol [origin=calculated method=formula-sum]
 groups
 {
     unifac ( { group CH3SH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3SH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "trideuteriomethanethiol" "methyl-d3 mercaptan" "methanethiol, c-d3" "1,1,1-trideuteromethanethiol;methyl-d3 mercaptan" );

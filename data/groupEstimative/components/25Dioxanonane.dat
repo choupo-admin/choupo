@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 4; } { group CH3O; count 1; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 4; } { group CH3O; count 1; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 5; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-(2-methoxyethoxy)butane" "butyl 2-methoxyethyl ether" "ethane, 1-butoxy-2-methoxy-" "butane, 1-(2-methoxyethoxy)-" "butane,1-(2-methoxyethoxy)-" "ethane,1-butoxy-2-methoxy- (6ci,7ci,8ci); 1-(2-methoxyethoxy)butane;1-butoxy-2-methoxyethane; 2,5-dioxanonane; 2-butoxyethyl methyl ether; ethyleneglycol methyl butyl ether" );

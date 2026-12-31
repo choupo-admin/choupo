@@ -79,6 +79,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 6; } { group AC; count 4; } { group Br; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 6; } { group AC; count 4; } { group Br; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 6; } { group dC_ring; count 4; } { group Br; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3-bis(bromanyl)naphthalene" "naphthalene, 2,3-dibromo-" "2,3-dibromonaphthalene;" "pbn-10" "2,3-dibromo-naphthalene" );

@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group C5H3N; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group ACCH3; count 1; } { group AC2HN; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 2; } { group Br; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-bromanyl-5-methyl-pyridine" "2-bromo-5-picoline" "6-bromo-3-picoline" "2-bromo-5-methyl pyridine" "pyridine, 2-bromo-5-methyl-" "2-brom-5-methylpyridin" "2-bromo-5-methyl-pyridine" "pyridine, 2-bromo-5-methyl" "tpc-py066" "5-methyl-2-bromopyridine" "b210" "6-bromo-3-picoline; 2-bromo-5-picoline" );

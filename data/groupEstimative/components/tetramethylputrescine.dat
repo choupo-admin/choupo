@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 4; } { group CH3N; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 4; } { group CH3N; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 4; } { group N; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n,n,n',n'-tetramethylbutane-1,4-diamine" "n,n,n',n'-tetramethyl-1,4-butanediamine" "1,4-bis(dimethylamino)butane" "1,4-butanediamine, n,n,n',n'-tetramethyl-" "tetramethyldiaminobutane" "n,n,n',n'-tetramethyl-1,4-diaminobutane" "n,n,n',n'-tetramethyltetramethylenediamine" "alpha,delta-(tetramethyldiamino)butane" ".alpha.,.delta.-(tetramethyldiamino)butane" "n,n,n',n'-tetramethyl-1,4'-butanediamine" "1,4-butanediamine, n1,n1,n4,n4-tetramethyl-" "[4-(dimethylamino)butyl]dimethylamine" );

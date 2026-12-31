@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 1; } { group CH2=CH; count 1; } { group ACH; count 5; } { group ACCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH2=CH; count 1; } { group ACH; count 5; } { group ACCH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group dCH2; count 1; } { group dCH; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "but-3-enylbenzene" "benzene, 3-butenyl-" "1-butene, 4-phenyl-" "3-butenylbenzene" "4-phenylbutene-1" "1-phenyl-3-butene" "4-phenylbut-1-ene" "but-3-enyl-benzene" "benzene, 3-butenyl- (9ci)" "h333" );

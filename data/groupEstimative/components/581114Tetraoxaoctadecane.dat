@@ -87,6 +87,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 8; } { group CH2O; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 8; } { group CH2O; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 12; } { group O; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-[2-[2-(2-butoxyethoxy)ethoxy]ethoxy]butane" "triethylene glycol dibutyl ether" );

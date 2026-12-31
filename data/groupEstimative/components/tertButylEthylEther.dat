@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group C; count 1; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group C; count 1; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 1; } { group C; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-ethoxy-2-methyl-propane" "ethyl tert-butyl ether" "etbe" "2-ethoxy-2-methylpropane" "propane, 2-ethoxy-2-methyl-" "ether, tert-butyl ethyl" "ethyl tert-butyl oxide" "2-methyl-2-ethoxypropane" "ethyl t-butyl ether" "methyl-2-ethoxypropane" "2-methyl-2-ethoxypropane (etbe)" "1,1-dimethylethyl ethyl ether" );

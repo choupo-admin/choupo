@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH2COO; count 1; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH2COO; count 1; } { group CH3N; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 2; } { group COO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl 3-(dimethylamino)propanoate" "methyl beta-(dimethylamino)propionate" "n,n-dimethyl-beta-alanine methyl ester" "beta-alanine, n,n-dimethyl-, methyl ester" "methyl 3-dimethylaminopropionate" "methyl 3-dimethylaminopropanoate" "vsfjomfyabrohq-uhfffaoysa-" "b-alanine, n,n-dimethyl-, methylester" "methyl n,n-dimethyl-.beta.-aminopropionate" );

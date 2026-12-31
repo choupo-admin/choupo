@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 7; } { group CH2NH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 7; } { group CH2NH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 8; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "nonan-1-amine" "1-nonanamine" "1-aminononane" "n-nonylamine" "1-nonylamine" "nonyl-amine" "2016-39-9 (hydrochloride)" "72060-14-1 (sulfate[2:1])" "nonylamine(6ci,7ci,8ci);1-aminononane;1-nonylamine;monononylamine;n-nonylamine;" );

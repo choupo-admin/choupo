@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH2=C; count 1; } { group CF3; count 1; } { group CF2; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CH2=C; count 1; } { group CF3; count 1; } { group CF2; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group C; count 2; } { group dCH2; count 1; } { group dC; count 1; } { group F; count 5; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3,3,4,4,4-pentakis(fluoranyl)butyl 2-methylprop-2-enoate" "2-propenoic acid, 2-methyl-, 3,3,4,4,4-pentafluorobutyl ester" "methacrylic acid, 3,3,4,4,4-pentafluorobutyl ester" "3,3,4,4,4-pentafluorobutylmethacrylate" "3,3,4,4,4-pentafluorobutyl 2-methylprop-2-enoate" "2-propenoic acid,2-methyl-, 3,3,4,4,4-pentafluorobutyl ester" );

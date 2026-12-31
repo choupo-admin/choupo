@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 6; } { group AC; count 2; } { group ACNH2; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 6; } { group AC; count 2; } { group ACNH2; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 6; } { group dC_ring; count 6; } { group NH2; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-[3,4-bis(azanyl)phenyl]benzene-1,2-diamine" "3,3',4,4'-tetraaminobiphenyl" "3,3',4,4'-tetraaminodiphenyl" "3,3'-diaminobenzidene" "[1,1'-biphenyl]-3,3',4,4'-tetramine" "4-(3,4-diaminophenyl)benzene-1,2-diamine" "3,3',4,4'-diphenyltetramine" "3,3',4,4'-tetraminobiphenyl" "3,3'4,4'-biphenyltetramine" "biphenyl-3,3',4,4'-tetrayltetraamine" "(1,1'-biphenyl)-3,3',4,4'-tetramine" "3,3',4,4'-biphenyltetramine" );

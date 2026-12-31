@@ -78,6 +78,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 12; } { group AC; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 12; } { group AC; count 6; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 12; } { group dC_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "benzo[a]anthracene" "1,2-benzanthracene" "tetraphene" "benzanthracene" "benzanthrene" "naphthanthracene" "benz(a)anthracene" "benzoanthracene" "2,3-benzphenanthrene" "benzo(a)anthracene" "1,2-benzanthrene" "1,2-benzanthrazen" );

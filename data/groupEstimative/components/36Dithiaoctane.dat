@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH2S; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CH2S; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 4; } { group S; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2-bis(ethylsulfanyl)ethane" "1,2-bis(ethylthio)ethane" "ethane, 1,2-bis(ethylthio)-" "ethane,2-bis(ethylthio)-" "dimethylenebis[ethyl sulfide]" "ethane,1,2-bis(ethylthio)-" "dcxdvgktbdnyrx-uhfffaoysa-" "ethyl 2-(ethylthio)ethyl sulfide" "1,2-diethyl mercapto ethane" );

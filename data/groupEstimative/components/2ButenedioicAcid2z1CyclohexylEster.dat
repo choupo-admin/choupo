@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 5; } { group CH; count 1; } { group CH=CH; count 1; } { group COOH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 1; } { group COOH; count 1; } { group COO; count 1; } { group c-CH2; count 5; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH; count 2; } { group CH2_ring; count 5; } { group CH_ring; count 1; } { group COOH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-cyclohexyloxy-4-oxidanylidene-but-2-enoic acid" "2-butenedioic acid (2z)-, monocyclohexyl ester" "4-cyclohexyloxy-4-oxobut-2-enoic acid" );

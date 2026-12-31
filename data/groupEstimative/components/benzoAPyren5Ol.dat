@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 11; } { group AC; count 8; } { group ACOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 11; } { group AC; count 8; } { group ACOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 11; } { group dC_ring; count 9; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "5-hydroxybenz(a)pyrene" "5-hydroxybenzo(a)pyrene" "5-hydroxybenzo[a]pyrene" "benzo(a)pyren-5-ol" "benzo(a)pyrene, 5-hydroxy-" "benzo[pqr]tetraphen-5-ol" "5-hydroxy benzo[a]pyrene" "5-hydroxybenz[a]pyrene;5-hydroxybenzo[a]pyrene" );

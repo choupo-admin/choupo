@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group C; count 1; } { group CH3S; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group C; count 1; } { group CH3S; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group C; count 1; } { group S; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tetrakis(methylsulfanyl)methane" "tetrakis(methylthio)methane" "orthocarbonic acid, tetramethyl ester" "orthocarbonic acid, tetrathio-, tetramethyl ester" );

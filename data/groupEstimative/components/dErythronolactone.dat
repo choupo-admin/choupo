@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group CH; count 2; } { group OH; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group COO; count 1; } { group c-CH2; count 1; } { group c-CH; count 2; } { group OH_s; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 1; } { group CH_ring; count 2; } { group OH; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(3r,4r)-3,4-bis(oxidanyl)oxolan-2-one" "d-erythronic acid gamma-lactone" "(3r-cis) (-)-dihydro-3,4-dihydroxy-2(3h)-furanone" "(3r,4r)-3,4-dihydroxyoxolan-2-one" "d-erythronic " "a-lactone" "erythronic acid g-lactone" "d-erythronic gamma-lactone" "erythronic acid-1,4-lactone" "d-erythronic acid " "a-lactone" "delta-erythronic acid gamma-lactone" "3,4-dihydroxydihydro-2(3h)-furanone" "(3r,4r)-3,4-dihydroxy-2-oxolanone" );

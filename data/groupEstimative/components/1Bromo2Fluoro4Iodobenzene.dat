@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 2; } { group I; count 1; } { group Br; count 1; } { group ACF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 2; } { group I; count 1; } { group Br; count 1; } { group ACF; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group F; count 1; } { group Br; count 1; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-bromanyl-2-fluoranyl-4-iodanyl-benzene" "4-bromo-3-fluoroiodobenzene" "3-fluoro-4-bromo iodobenzene" "3-fluoro-4-bromo-iodobenzene" "benzene, 1-bromo-2-fluoro-4-iodo-" "n688" );

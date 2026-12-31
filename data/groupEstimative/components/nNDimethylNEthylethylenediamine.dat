@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH2NH; count 1; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CH2NH; count 1; } { group CH3N; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 3; } { group NH; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-ethyl-n',n'-dimethyl-ethane-1,2-diamine" "ethylenediamine, n'-ethyl-n,n-dimethyl-" "1,2-ethanediamine, n'-ethyl-n,n-dimethyl-" "n1-ethyl-n2,n2-dimethyl-1,2-ethanediamine" "[2-(dimethylamino)ethyl](ethyl)amine" "1,2-ethanediamine, n2-ethyl-n1,n1-dimethyl-" "2-ethylaminoethyldimethylamine" "n,n-diethyl-n'-erhylenediamine" "n'-ethyl-n,n-dimethylethane-1,2-diamine" );

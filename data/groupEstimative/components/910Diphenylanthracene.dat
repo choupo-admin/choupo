@@ -34,6 +34,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 18; } { group AC; count 8; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 18; } { group AC; count 8; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 18; } { group dC_ring; count 8; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "anthracene, 9,10-diphenyl-" "anthracene,10-diphenyl-" "9,10-diphenyl anthracene" "r496" );

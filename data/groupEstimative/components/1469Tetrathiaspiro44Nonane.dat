@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group C; count 1; } { group CH2S; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-C; count 1; } { group CH2S; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 4; } { group C_ring; count 1; } { group S_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "orthocarbonic acid, tetrathio-, cyclic diethylene ester" "1,4,6,9-tetrathiaspiro(4.4)nonane" "1,4,6,9-tetrathiaspiro[4.4]nonane(9ci)" );

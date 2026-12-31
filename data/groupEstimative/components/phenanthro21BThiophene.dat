@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 8; } { group AC; count 4; } { group C4H2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 9; } { group AC; count 5; } { group AC2HS; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 10; } { group dC_ring; count 6; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "naphtho[2,1-e][1]benzothiole" "phenanthro(2,1-b)thiophene" );

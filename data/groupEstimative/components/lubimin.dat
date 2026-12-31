@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 5; } { group CH; count 4; } { group C; count 1; } { group CH2=C; count 1; } { group OH; count 1; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2=C; count 1; } { group CHO; count 1; } { group c-CH2; count 5; } { group c-CH; count 4; } { group c-C; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group dCH2; count 1; } { group dC; count 1; } { group CH2_ring; count 5; } { group CH_ring; count 4; } { group C_ring; count 1; } { group OH; count 1; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(3r,6r,8s,10s)-6-methyl-8-oxidanyl-3-prop-1-en-2-yl-spiro[4.5]decane-10-carbaldehyde" "(2r,6s,8s,10r)-8-hydroxy-10-methyl-2-(prop-1-en-2-yl)spiro[4.5]decane-6-carbaldehyde" "(3r,6r,8s,10s)-8-hydroxy-6-methyl-3-prop-1-en-2-ylspiro[4.5]decane-10-carbaldehyde" "spiro(4.5)decane-6-carboxaldehyde, 8-hydroxy-10-methyl-2-(1-methylethenyl)-, (5s-(5alpha(s*),6beta,8beta,10beta))-" "spiro[4.5]decane-6-carboxaldehyde,8-hydroxy-10-methyl-2-(1-methylethenyl)-, (2r,5s,6s,8s,10r)-" "spiro[4.5]decane-6-carboxaldehyde,8-hydroxy-10-methyl-2-(1-methylethenyl)-, [5s-[5a(s*),6b,8b,10b]]-; lubimin" );

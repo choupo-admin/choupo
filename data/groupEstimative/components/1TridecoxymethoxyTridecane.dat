@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 23; } { group CH2O; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 23; } { group CH2O; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 25; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1'-[methylenebis(oxy)]bistridecane" "1,1'-(methylenebis(oxy))bistridecane" "tridecane, 1,1'-(methylenebis(oxy))bis-" "tridecane, 1,1'-[methylenebis(oxy)]bis-" "1,1'-methylenebis(oxy-n-tridecane)" "tridecane,1,1'-[methylenebis(oxy)]bis-" );

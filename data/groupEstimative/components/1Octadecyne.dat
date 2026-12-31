@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 15; } { group CH_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 15; } { group CHtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 15; } { group tCH; count 1; } { group tC; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "octadec-1-yne" "octadecyne" "octadec-1-in" "cetylacetylene" "hexadecylacetylene" "cetylacetylene;1-octadecyne;timtec-bb sbb009112;n-hexadecylacetylene;octadec-1-yne;octadecyne;1-octadecyne 90%;1-octadecyne tech 85%" );

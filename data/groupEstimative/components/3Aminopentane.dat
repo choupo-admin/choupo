@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CHNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CHNH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "pentan-3-amine" "3-pentanamine" "1-ethylpropylamine" "3-pentylamine" "propylamine, 1-ethyl-" "pent-3-ylamine" "1-ethyl-propylamine" "propylamine, 1-ethyl- (8ci)" "pqpffkcjenszkl-uhfffaoysa-" );

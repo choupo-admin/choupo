@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH; count 2; } { group CH=CH; count 1; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH; count 2; } { group CH=CH; count 1; } { group COO; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH; count 2; } { group dCH; count 2; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dipropan-2-yl but-2-enedioate" "2-butenedioic acid (2z)-, 1,4-bis(1-methylethyl) ester" "2-butenedioic acid(2e)-, 1,4-bis(1-methylethyl) ester" "2-butenedioic acid(2z)-, 1,4-bis(1-methylethyl) ester" "2-butenedioicacid (2z)-, bis(1-methylethyl) ester (9ci); 2-butenedioic acid (z)-,bis(1-methylethyl) ester; maleic acid, diisopropyl ester (6ci,7ci,8ci);diisopropyl maleate; isopropyl maleate" );

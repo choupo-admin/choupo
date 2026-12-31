@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2COO; count 1; } { group CH2CN; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2COO; count 1; } { group CH2CN; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group COO; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl 3-cyanopropionate" "propanoic acid, 3-cyano-, methyl ester" "3-cyanopropanoic acid methyl ester" "3-cyanopropionic acid methyl ester" "propionic acid, 3-cyano-, methyl ester" "3-cyanopropionic acid, methyl ester" "methyl .beta.-cyanopropionate" "bpskurpokfslhj-uhfffaoysa-" "propanoic acid,3-cyano-, methyl ester" );

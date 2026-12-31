@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 4; } { group C; count 1; } { group Br; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 4; } { group C; count 1; } { group Br; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 4; } { group C; count 1; } { group Br; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,3-bis(bromanyl)-2,2-bis(bromomethyl)propane" "pentaerythrityl tetrabromide" "tetra(bromomethyl)methane" "tetrakis(bromomethyl)methane" "pentaerythrityl bromide" "tetrabromoneopentane" "1,3-dibromo-2,2-bis(bromomethyl)propane" "propane, 1,3-dibromo-2,2-bis(bromomethyl)-" "ethanol, 2-chloro-,1,1'-carbonate" "2,2-bis(bromomethyl)-1,3-dibromopropane" "propane,3-dibromo-2,2-bis(bromomethyl)-" );

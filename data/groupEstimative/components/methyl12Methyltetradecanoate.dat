@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 10; } { group CH; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 10; } { group CH; count 1; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 11; } { group CH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tetradecanoic acid, 12-methyl-, methyl ester" "methyl 12-methylmyristate" "12-methyltetradecanoic acid methyl ester" "tetradecanoic acid,12-methyl-, methyl ester" "tetradecanoic acid, 12-methyl-, methyl ester, (s)-" "12-methyltetradecanoicacid methyl ester; methyl 12-methyltetradecanoate" );

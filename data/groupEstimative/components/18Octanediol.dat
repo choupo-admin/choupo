@@ -87,6 +87,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 8; } { group OH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 8; } { group OH_p; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 8; } { group OH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "octane-1,8-diol" "octamethylene glycol" "1,8-octandiol" "1,8-dihydroxyoctane" "1, 8-octandiol" "odi" "octamethylene glycol; 1,8-dihydroxyoctane" "octane-1,8-diol;18-octanediol;1,8-octandiol;" );

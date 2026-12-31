@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH; count 1; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2CO; count 1; } { group c-CH2; count 3; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 1; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-methylcyclohexan-1-one" "cyclohexanone, 4-methyl-" "4-methyl-1-cyclohexanone" "metylocykloheksanon [polish]" "methyl-4 cyclohexanone-1 [french]" "tetrahydro-p-cresol" "methycyclohexanone" "metylocykloheksanon" "p-methyl cyclohexanone" "methyl-4 cyclohexanone-1" "4-methyl-1-oxocyclohexane" "4-methyl-cyclohexan-1-one" );

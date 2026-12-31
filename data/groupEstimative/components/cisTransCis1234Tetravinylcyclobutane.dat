@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH; count 4; } { group CH2=CH; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 4; } { group c-CH; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH2; count 4; } { group dCH; count 4; } { group CH_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2,3,4-tetrakis(ethenyl)cyclobutane" "1,2,3,4-tetraethenylcyclobutane" "trans,trans,trans-1,2,3,4-tetravinylcyclobutane" "cis,trans,cis-1,2,3,4-tetraethenylcyclobutane" "trans,trans,trans-1,2,3,4-tetraethenylcyclobutane" );

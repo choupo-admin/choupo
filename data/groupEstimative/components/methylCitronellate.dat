@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 1; } { group CH=C; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 1; } { group CH=C; count 1; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 3; } { group CH; count 1; } { group dCH; count 1; } { group dC; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl 3,7-dimethyloct-6-enoate" "6-octenoic acid, 3,7-dimethyl-, methyl ester" "methyl rhodinolate" "agn-pc-00fas9" "formyl 3,7-dimethyl-6e-octenoate" "3,7-dimethyl-oct-6-enoic acid methyl ester" "we(1:0/8:1(6e)(3me,7me))" );

@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2SH; count 1; } { group CONHCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2SH; count 1; } { group CONHCH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group CdO; count 1; } { group NH; count 1; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-(2-sulfanylethyl)ethanamide" "acetylcysteamine" "2-acetamidoethanethiol" "n-(2-mercaptoethyl)acetamide" "n-acetylmercaptoethylamine" "cysteamine,n-acetyl" "cysteamine, n-acetyl-" "n-acetyl cysteamin" "n-(2-sulfanylethyl)acetamide" "n-acetyl cysteamine" "ethanethiol, 2-(acetylamino)-" "acetamide, n-(2-mercaptoethyl)-" );

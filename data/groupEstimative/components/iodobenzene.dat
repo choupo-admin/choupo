@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 5; } { group AC; count 1; } { group I; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group AC; count 1; } { group I; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 5; } { group dC_ring; count 1; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "iodanylbenzene" "benzene, iodo-" "benzene iodide" "phenyl iodide" "iodophenyl" "iodinebenzol" "iodo-benzene" "1-iodobenzene" "idobenzene" "phenyliodide" "agn-pc-00bjgw" );

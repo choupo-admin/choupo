@@ -21,6 +21,7 @@ MW          95.214;      // g/mol [origin=calculated method=formula-sum]
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,1,2,2-pentadeuterio-2-ethylsulfanyl-ethane" "(ethylsulfanyl)(2h5)ethane" "1,1,1,2,2-pentadeuterio-2-ethylsulfanylethane" );

@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 6; } { group CH2NH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2NH; count 3; } { group c-CH2; count 6; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 9; } { group NH_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "[12]anen3" "4,8,12-triazacyclododecan" );

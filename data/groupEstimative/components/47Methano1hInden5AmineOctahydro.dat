@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 5; } { group CH; count 4; } { group CHNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHNH2; count 1; } { group c-CH2; count 5; } { group c-CH; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 5; } { group CH_ring; count 5; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4,7-methano-1h-inden-5-amine, octahydro-, (3ar,4s,5r,7s,7ar)-rel-" "exo-5-aminotetrahydro-endo-dicyclopentadiene" "4,7-methano-1h-inden-5-amine, octahydro-" "tricyclo[5.2.1.0^{2,6}]decan-8-amine" );

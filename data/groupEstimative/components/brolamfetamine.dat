@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group ACH; count 2; } { group AC; count 3; } { group ACCH2; count 1; } { group CH3O; count 2; } { group CHNH2; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 2; } { group AC; count 3; } { group ACCH2; count 1; } { group CH3O; count 2; } { group CHNH2; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group dCH_ring; count 2; } { group dC_ring; count 4; } { group Br; count 1; } { group O; count 2; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-(4-bromanyl-2,5-dimethoxy-phenyl)propan-2-amine" "4-bromo-2,5-dimethoxyamphetamine" "dob-4" "2,5-dimethoxy-4-bromoamphetamine" "4-bromo-dma" "4-bromo-2,5-dimethoxyphenylisopropylamine" "2,5-dimethoxy-(4-bromo)phenylisopropylamine" "1-(2,5-dimethoxyphenyl-4-bromo)-2-aminopropane" "1-(4-bromo-2,5-dimethoxyphenyl)-2-aminopropane" "4-bromo-2,5-dimethoxy-alpha-methylbenzeneethanamine" "(+-)2,5-dimethoxy-4-bromoamphetamine" "1-(4-bromo-2,5-dimethoxyphenyl)propan-2-amine" );

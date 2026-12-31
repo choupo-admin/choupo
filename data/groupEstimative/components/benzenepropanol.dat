@@ -87,6 +87,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 2; } { group ACH; count 5; } { group ACCH2; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group ACH; count 5; } { group ACCH2; count 1; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 3; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-phenylpropan-1-ol" "3-phenyl-1-propanol" "hydrocinnamyl alcohol" "3-phenylpropyl alcohol" "1-propanol, 3-phenyl-" "3-phenylpropanol" "3-benzenepropanol" "3-phenylpropanol-1" "hydrocinnamic alcohol" "3-phenyl-n-propanol" "(3-hydroxypropyl)benzene" "benzylethyl alcohol" );

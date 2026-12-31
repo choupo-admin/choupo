@@ -21,6 +21,7 @@ MW          84.223;      // g/mol [origin=calculated method=formula-sum]
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,1,2,2,3,3,4,4,5,5,5-dodecadeuteriopentane" );

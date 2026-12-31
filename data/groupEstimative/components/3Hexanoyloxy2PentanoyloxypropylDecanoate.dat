@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 14; } { group CH; count 1; } { group CH2COO; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 14; } { group CH; count 1; } { group CH2COO; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 17; } { group CH; count 1; } { group COO; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(3-hexanoyloxy-2-pentanoyloxy-propyl) decanoate" "decanoic acid mixed esters with 2-ethylhexanoic acid heptanoic acid, hexanoic acid trimethylolpropane and valeric acid" "decanoic acid, mixed esters with 2-ethylhexanoic acid, heptanoic acid, hexanoic acid, trimethylolpropane and valeric acid" "trimethylolpropane, pentanoic, heptanoic, hexanoic, 2-ethylhexanoic and decanoic mixed esters" );

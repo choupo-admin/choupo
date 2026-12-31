@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH=CH; count 2; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 3; } { group CH=CH; count 2; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 3; } { group dCH; count 4; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2e,6z)-nona-2,6-dienal" "trans-2,cis-6-nonadienal" "cucumber aldehyde" "2,6-nonadienal, (2e,6z)-" "nona-2,6-dienal" "2,6-nonadienal, (e,z)-" "nonadien-2(trans)-6-(cis)-al" "(2e,6z)-nonadienal" "trans,cis-2,6-nonadienal" "(2e,6z)-nona-2,6-dien-1-al" "(e,z)-2,6-nonadienal" "2-trans-6-cis-nonadienal" );

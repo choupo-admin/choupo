@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 18; } { group CH=CH; count 1; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 18; } { group CH=CH; count 1; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 18; } { group dCH; count 2; } { group CdO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(z)-docos-13-enamide" "erucamide" "13-docosenamide, (z)-" "cis-13-docosenoamide" "erucyl amide" "erucic acid amide" "13-docosenamide, (13z)-" "13-docosenamide" "cis-13-docosenamide" "(z)-13-docosenamide" "(13z)docos-13-enamide" );

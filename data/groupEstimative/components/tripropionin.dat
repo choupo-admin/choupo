@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group CH2COO; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group CH2COO; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 5; } { group CH; count 1; } { group COO; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3-di(propanoyloxy)propyl propanoate" "propionin, tri-" "glycerol tripropionate" "glyceryl tripropionate" "tripropionine" "1,2,3-propanetriol, tripropanoate" "glycerine tripropionate" "tripropionylglycerol" "glyceryl tripropanoate" "propionic acid triglyceride" "1,2,3-propanetriol, 1,2,3-tripropanoate" "propionin, tri- (8ci)" );

@@ -89,6 +89,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 3; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 4; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-chloranylpentane" "pentane, 1-chloro-" "n-amyl chloride" "amyl chloride" "pentyl chloride" "n-pentyl chloride" "chloropentane" "pentane, chloro-" "1-chloro-pentane" "n-butylcarbonyl chloride" "7cl" );

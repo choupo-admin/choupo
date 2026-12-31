@@ -66,6 +66,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 14; } { group AC; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 14; } { group AC; count 6; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 14; } { group dC_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "anthracene, 9-phenyl-" "9-phenyl-anthracene" "anthracene, 9-phenyl- (8ci)(9ci)" "9-phenylanthracene,98%;9-phenylanthracene 97%;9-phenylanthracene oekanal, 250 mg;phenylanthracene,98%;" );

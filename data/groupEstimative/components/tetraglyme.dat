@@ -92,6 +92,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 5; } { group CH3O; count 2; } { group CH2O; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 5; } { group CH3O; count 2; } { group CH2O; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 8; } { group O; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-methoxy-2-[2-[2-(2-methoxyethoxy)ethoxy]ethoxy]ethane" "tetraethylene glycol dimethyl ether" "2,5,8,11,14-pentaoxapentadecane" "glyme 5" "dimethoxytetraethylene glycol" "dimethoxytetraglycol" "bis[2-(2-methoxyethoxy)ethyl] ether" "dimethyltetraglycol" "e181 (ether)" "bis(2-(2-methoxyethoxy)ethyl) ether" "ether, bis(2-(2-methoxyethoxy)ethyl)" "ether, bis[2-(2-methoxyethoxy)ethyl]" );

@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group Br; count 1; } { group CH_C; count 1; } { group C_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group Br; count 1; } { group CHtripleC; count 1; } { group CtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group tCH; count 1; } { group tC; count 3; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-bromanylbuta-1,3-diyne" "1-bromobuta-1,3-diyne" );

@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH; count 1; } { group CH3O; count 2; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH; count 1; } { group CH3O; count 2; } { group CH3N; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH; count 1; } { group O; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1-dimethoxy-n,n-dimethyl-methanamine" "1,1-dimethoxytrimethylamine" "1,1-dimethoxy-n,n-dimethylmethanamine" "methanamine, 1,1-dimethoxy-n,n-dimethyl-" "1,1-dimethoxy-n,n-dimethylmethanamin" "(dimethoxymethyl)dimethylamine" "dimethylformamide-dimethylacetal" "trimethylamine, 1,1-dimethoxy-" "1,1-dimethoxy-n,n-dimethylmethylamine" "dimethylformamide dimethyl acetal" "dmfdma, redistilled" "n,n-dimethylformamidedimethylacetal" );

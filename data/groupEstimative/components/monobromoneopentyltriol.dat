@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 4; } { group C; count 1; } { group OH; count 3; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 4; } { group C; count 1; } { group OH_p; count 3; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 4; } { group C; count 1; } { group Br; count 1; } { group OH; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(bromomethyl)-2-(hydroxymethyl)propane-1,3-diol" "tris(hydroxymethyl)(bromomethyl)methane" "1,3-propanediol, 2-(bromomethyl)-2-(hydroxymethyl)-" "2-(bromomethyl)-2-(hydroxymethyl)-1,3-propanediol" "1, 2-(bromomethyl)-2-(hydroxymethyl)-" "2,2-bis(hydroxymethyl)-3-bromopropan-1-ol" "1,3-propanediol,2-(bromomethyl)-2-(hydroxymethyl)-" "2-(bromomethyl)-2-(hydroxymethyl)-propane-1,3-diol" );

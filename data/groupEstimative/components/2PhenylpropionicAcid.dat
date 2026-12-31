@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group ACH; count 5; } { group ACCH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 5; } { group ACCH; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-phenylpropanoic acid" "hydratropic acid" "dl-2-phenylpropionic acid" "hydratropasaeure" "benzeneacetic acid, .alpha.-methyl-" "alpha-methylphenylacetic acid" "alpha-methylbenzeneacetic acid" "(+/-)-2-phenylpropionic acid" "(+-)-hydratropasaeure" "(+-)-hydratropic acid" "2-phenyl-propionic acid" "alpha-phenylpropioic acid" );

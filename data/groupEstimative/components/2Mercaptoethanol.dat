@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 1; } { group OH; count 1; } { group CH2SH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group OH_p; count 1; } { group CH2SH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group OH; count 1; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-sulfanylethanol" "mercaptoethanol" "thioglycol" "beta-mercaptoethanol" "ethanol, 2-mercapto-" "2-thioethanol" "2-hydroxyethyl mercaptan" "thioethylene glycol" "2-hydroxy-1-ethanethiol" "monothioglycol" "thiomonoglycol" "2-hydroxyethanethiol" );

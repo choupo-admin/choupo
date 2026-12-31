@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2Cl; count 1; } { group CH3S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2Cl; count 1; } { group CH3S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group Cl; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "chloranyl(methylsulfanyl)methane" "chlorodimethyl sulfide" "chloro(methylthio)methane" "chlorodimethyl thioether" "methylthiomethyl chloride" "monochlorodimethyl sulfide" "chloromethyl methyl sulphide" "chloromethyl methyl thioether" "methane, chloro(methylthio)-" "sulfide, chloromethyl methyl" "chloromethylmethyl sulfide" "chloro(methylsulfanyl)methane" );

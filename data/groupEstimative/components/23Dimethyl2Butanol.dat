@@ -72,6 +72,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 4; } { group CH; count 1; } { group C; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH; count 1; } { group C; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH; count 1; } { group C; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3-dimethylbutan-2-ol" "isopropyldimethylcarbinol" "thexyl alcohol" "2-butanol, 2,3-dimethyl-" "2,3-dimethyl-butan-2-ol" "2-butanol,2,3-dimethyl-" "ikeculihbucakr-uhfffaoysa-" );

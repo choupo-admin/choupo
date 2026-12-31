@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 7; } { group CH; count 4; } { group C; count 1; } { group CH=CH; count 2; } { group OH; count 2; } { group CH2CO; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 7; } { group CH; count 1; } { group C; count 1; } { group CH=CH; count 2; } { group CH2CO; count 1; } { group COO; count 1; } { group c-CH; count 3; } { group OH_s; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 7; } { group CH; count 1; } { group C; count 1; } { group dCH; count 4; } { group CH2_ring; count 1; } { group CH_ring; count 3; } { group OH; count 2; } { group CdO_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl (e)-7-[(1r,2r,3r)-2-[(e,3r)-4,4-dimethyl-3-oxidanyl-oct-1-enyl]-3-oxidanyl-5-oxidanylidene-cyclopentyl]hept-2-enoate" "gemoprost" "preglandin (tn)" "gemeprost (jan/usan/inn)" "n915" "methyl (e)-7-[(1r,2r,3r)-3-hydroxy-2-[(e,3r)-3-hydroxy-4,4-dimethyloct-1-enyl]-5-oxocyclopentyl]hept-2-enoate" );

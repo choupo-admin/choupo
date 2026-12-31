@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 9; } { group C; count 3; } { group Br; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group Br; count 6; } { group c-CH2; count 9; } { group c-C; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 9; } { group C_ring; count 3; } { group Br; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,2,2,3,3-hexakis(bromanyl)cyclododecane" "bre 5300;bromkal 73-6cd;cd 75;cd 75p;fr 104;fr 104 (fireproofing agent);fr 1206ilm;fr-cd;hbcd-lm;hbcd-lms;hbcd-sp 75;hp 900g;hexabromocyclododecane;myflam11645;nicca fi-none cg 1;niccafi-none ts 88;pyroguard f 800;pyroguard sr 103;pyroguard sr 103a;pyrovatex 3887;sp 75;safron 5261;saytex hbcd;saytexhbcd-lm;saytex hbcd-sf;saytex hp 900;saytex hp 900g;ym 88;" );

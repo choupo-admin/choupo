@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tetramethylene" "tetramethylene(7ci)" "agn-pc-0cpxhc" );

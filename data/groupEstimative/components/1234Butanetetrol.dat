@@ -59,6 +59,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 2; } { group CH; count 2; } { group OH; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH; count 2; } { group OH_p; count 2; } { group OH_s; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group CH; count 2; } { group OH; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "butane-1,2,3,4-tetrol" "dl-threitol" "erythrite" "erythrol" "erythrol (van)" "dl-1,2,3,4-butanetetrol" "l-threitol" "butane-1,2,3,4-tetraol" "antierythrite" "paycite" "1,2,3,4-butanetetrol, (2r,3s)-rel-" "1,2,3,4-butanetetrol, [s-(r*,r*)]-" );

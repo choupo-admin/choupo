@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 7; } { group CH; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 7; } { group CH; count 5; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 7; } { group CH; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3,5-trimethyl-4-propan-2-yl-hexane" "2,3,5-trimethyl-4-propan-2-ylhexane" );

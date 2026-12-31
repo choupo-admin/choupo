@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 9; } { group Br; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 9; } { group Br; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 9; } { group Br; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,9-bis(bromanyl)nonane" "nonane, 1,9-dibromo-" "nonamethylene dibromide" "nonamethylene bromide" "1,9-dibromnonane" "nonane,9-dibromo-" "1,9-dibromnonan;1,9-dibromo-nonan;nonane,1,9-dibromo-" );

@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 2; } { group CH; count 1; } { group CH2=CH; count 3; } { group CH2O; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH; count 1; } { group CH2=CH; count 3; } { group CH2O; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 5; } { group CH; count 1; } { group dCH2; count 3; } { group dCH; count 3; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2,3-tris(prop-2-enoxy)propane" "1-propene, 3,3',3''-(1,2,3-propanetriyltris(oxy))tris-" "1-propene, 3,3',3''-[1,2,3-propanetriyltris(oxy)]tris-" "3,3',3''-(1,2,3-propanetriyltris(oxy))trispropene" "1-propene,3,3',3''-[1,2,3-propanetriyltris(oxy)]tris-" "propane,1,2,3-tris(allyloxy)- (6ci,8ci); 1,2,3-triallyloxypropane; glycerol triallylether" );

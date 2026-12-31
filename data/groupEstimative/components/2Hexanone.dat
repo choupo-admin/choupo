@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH3CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 3; } { group CH3CO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 3; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "hexan-2-one" "n-butyl methyl ketone" "propylacetone" "hexanone" "butyl methyl ketone" "methyl butyl ketone" "methyl n-butyl ketone" "2-oxohexane" "hexanone-2" "mnbk" "ketone, butyl methyl" "2-hexanone methyl n-butyl ketone" );

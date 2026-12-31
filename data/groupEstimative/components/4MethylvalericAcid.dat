@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-methylpentanoic acid" "isocaproic acid" "isohexanoic acid" "pentanoic acid, 4-methyl-" "isobutylacetic acid" "valeric acid, 4-methyl-" "4-methyl-pentanoic acid" "4,4-dimethylbutanoic acid" "4-methyl valeric acid" "isohexoic acid" "4-methyl-n-valeric acid" "4-methyl-valeric acid" );

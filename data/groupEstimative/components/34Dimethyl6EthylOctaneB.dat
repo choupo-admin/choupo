@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 5; } { group CH2; count 4; } { group CH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 5; } { group CH2; count 4; } { group CH; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 5; } { group CH2; count 4; } { group CH; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "6-ethyl-3,4-dimethyl-octane" "3,4-dimethyl-6-ethyl-octane, a" "6-ethyl-3,4-dimethyloctane" "octane, 6-ethyl-3,4-dimethyl-" "3,4-dimethyl-6-ethyloctane" );

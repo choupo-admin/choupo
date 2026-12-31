@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH; count 1; } { group CH3COO; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH; count 1; } { group CH3COO; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH; count 1; } { group COOH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-acetyloxypropanoic acid" "acetolactate" "o-acetyllactic acid" "alpha-acetolactate" "lactic acid, acetate" "alpha-acetoxypropionic acid" ".alpha.-acetoxypropionic acid" "(+/-)-2-acetoxypropionic acid" "propanoic acid, 2-(acetyloxy)-" "o-acetyl-l-lactic acid" "2-acetoxypropionic acid" "lactic acid, acetate (8ci)" );

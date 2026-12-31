@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 15; } { group CH2=C; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 15; } { group CH2=C; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 15; } { group dCH2; count 1; } { group dC; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "hexadecyl 2-methylprop-2-enoate" "2-propenoic acid, 2-methyl-, hexadecyl ester" "cetyl methacrylate" "hexadecyl 2-methyl-2-propenoate" "methacrylic acid, hexadecyl ester" "poly(hexadecyl methacrylate) solution" "2-propenoic acid,2-methyl-, hexadecyl ester" "methacrylicacid, hexadecyl ester (6ci,7ci,8ci); 1-hexadecanol, methacrylate (8ci); blemmercma; cetyl methacrylate; hexadecyl 2-methyl-2-propenoate; hexadecylmethacrylate" );

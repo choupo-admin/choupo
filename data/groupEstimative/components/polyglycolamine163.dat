@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 3; } { group CH2O; count 1; } { group CH2NH2; count 1; } { group C2H5O2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 4; } { group OH_p; count 1; } { group CH2O; count 2; } { group CH2NH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 7; } { group OH; count 1; } { group O; count 2; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-[2-(3-azanylpropoxy)ethoxy]ethanol" "2-(3-aminopropoxy)ethoxyethanol" "3-aminopropoxy-2-ethoxy ethanol" "ethanol, 2-(3-aminopropoxy)ethoxy-" "2-(2-(3-aminopropoxy)ethoxy)ethanol" "ethanol, 2-(2-(3-aminopropoxy)ethoxy)-" "ethanol, 2-[2-(3-aminopropoxy)ethoxy]-" "polyglycolamine" "ethanol,2-[2-(3-aminopropoxy)ethoxy]-" );

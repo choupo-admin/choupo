@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 3; } { group ACCH3; count 2; } { group ACNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group ACCH3; count 2; } { group ACNH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,6-xylidine" "2-amino-m-xylene" "2-amino-1,3-dimethylbenzene" "benzenamine, 2,6-dimethyl-" "o-xylidine" "2,6-dimethylbenzenamine" "2,6-dimethylphenylamine" "2-amino-1,3-xylene" "2,6-xylylamine" "1-amino-2,6-dimethylbenzene" "vic-m-xylidine" "o-xylidine (van)" );

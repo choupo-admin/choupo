@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 7; } { group I; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 7; } { group I; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 7; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-iodanyloctane" "n-octyl iodide" "octyl iodide" "octane, 1-iodo-" "1-octyl iodide" "1-n-octyl iodide" "1-iodo-octane" "1-jodoktan" "uwlhshahtbjtba-uhfffaoysa-" "u396" "1-iodo-n-octane;1-iodooctane;1-octyl iodide;1-n-octyl iodide;octyl iodide;n-octyl iodide;" );

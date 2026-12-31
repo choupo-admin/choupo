@@ -65,6 +65,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 3; } { group ACOH; count 1; } { group C5H3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 2; } { group ACOH; count 1; } { group AC2H2N; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 6; } { group dC_ring; count 3; } { group OH_phenol; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "isoquinolin-7-ol" "7-isoquinolinol" "7-hydroxy-isoquinoline" "7-hydroxy-isoquinoline;7-isoquinolinol;" );

@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 24; } { group CH2COO; count 1; } { group CH2O; count 7; } { group C2H5O2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 25; } { group OH_p; count 1; } { group CH2COO; count 1; } { group CH2O; count 8; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 34; } { group OH; count 1; } { group O; count 8; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-[2-[2-[2-[2-[2-[2-[2-(2-hydroxyethyloxy)ethoxy]ethoxy]ethoxy]ethoxy]ethoxy]ethoxy]ethoxy]ethyl octadecanoate" "nonaethylene glycol monostearate" "26-hydroxy-3,6,9,12,15,18,21,24-octaoxahexacos-1-yl stearate" "stearic acid, monoester with nonaethylene glycol" "stearic acid, monoester with nonaethylene glycol (8ci)" "octadecanoic acid,6,9,12,15,18,21,24-octaoxahexacos-1-yl ester" "octadecanoic acid 26-hydroxy-3,6,9,12,15,18,21,24-octaoxahexacos-1-yl ester" "octadecanoic acid,26-hydroxy-3,6,9,12,15,18,21,24-octaoxahexacos-1-yl ester" "2-[2-[2-[2-[2-[2-[2-[2-(2-hydroxyethoxy)ethoxy]ethoxy]ethoxy]ethoxy]ethoxy]ethoxy]ethoxy]ethyl octadecanoate" );

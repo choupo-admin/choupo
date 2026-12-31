@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group COOH; count 1; } { group CF3; count 1; } { group CF2; count 12; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group COOH; count 1; } { group CF3; count 1; } { group CF2; count 12; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 13; } { group F; count 27; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,14-heptacosakis(fluoranyl)tetradecanoic acid" "heptacosafluorotetradecanoic acid" "perfluoromyristic acid" "tetradecanoic acid, 2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,14-heptacosafluoro-" "tetradecanoic acid, heptacosafluoro-" "2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,14-heptacosafluorotetradecanoic acid" "tetradecanoicacid, heptacosafluoro- (9ci);perfluoromyristic acid;perfluorotetradecanecarboxylic acid;" );

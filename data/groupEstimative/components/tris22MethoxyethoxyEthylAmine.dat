@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 8; } { group CH3O; count 3; } { group CH2O; count 3; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 8; } { group CH3O; count 3; } { group CH2O; count 3; } { group CH2N; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 12; } { group O; count 6; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(2-methoxyethoxy)-n,n-bis[2-(2-methoxyethoxy)ethyl]ethanamine" "tris(dioxa-3,6-heptyl)amine" "tris[2-(2-methoxyethoxy)ethyl]amine" "tris(3,6-dioxaheptyl)amine" "tda-1" "ethanamine, 2-(2-methoxyethoxy)-n,n-bis(2-(2-methoxyethoxy)ethyl)-" "ethanamine, 2-(2-methoxyethoxy)-n,n-bis[2-(2-methoxyethoxy)ethyl]-" "8-[2-(2-methoxyethoxy)ethyl]-2,5,11,14-tetraoxa-8-azapentadecane" );

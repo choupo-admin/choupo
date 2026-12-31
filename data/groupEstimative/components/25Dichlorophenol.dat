@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 3; } { group ACOH; count 1; } { group ACCl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group ACOH; count 1; } { group ACCl; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Cl; count 2; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,5-bis(chloranyl)phenol" "phenol, 2,5-dichloro-" "3,6-dichlorophenol" "2,5-dcp" "2,5-dichloro-phenol" "dichlorophenol-2,5" "68938-81-8 (potassium salt)" "2,5-dichlo-1-hydroxybenzene" "52166-72-0 (hydrochloride salt)" "6-hydroxy-1,4-dichlorobenzene" "2,5-dichloro-1-hydroxy-benzene" "s791" );

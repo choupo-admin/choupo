@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 2; } { group CHO; count 1; } { group CH3O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CHO; count 1; } { group CH3O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group O; count 1; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "propanal, 3-methoxy-" "3-methoxy-propionaldehyde" "3-methoxy propionaldehyde" "propionaldehyde,3-methoxy- (7ci,8ci); 3-methoxypropanal; 3-methoxypropionaldehyde; b-methoxypropionaldehyde" );

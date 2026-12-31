@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group ACH; count 5; } { group AC; count 1; } { group CCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group ACH; count 5; } { group AC; count 1; } { group CCl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group C; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-chloranylpropan-2-ylbenzene" "3-chloroisopropylbenzene" "2-chloropropan-2-ylbenzene" "alpha,alpha-dimethylbenzyl chloride" "alpha, alpha-dimethylbenzyl chloride" "benzene, (1-chloro-1-methylethyl)-" "a,a-dimethylbenzyl chloride" "(2-chloropropan-2-yl)benzene" "(alpha-chloro-isopropyl)-benzene" );

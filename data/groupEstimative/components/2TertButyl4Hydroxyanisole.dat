@@ -85,6 +85,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group C; count 1; } { group ACH; count 3; } { group AC; count 2; } { group ACOH; count 1; } { group CH3O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group C; count 1; } { group ACH; count 3; } { group AC; count 2; } { group ACOH; count 1; } { group CH3O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group C; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-tert-butyl-4-methoxy-phenol" "3-tert-butyl-4-methoxyphenol" "2-bha" "phenol, 3-(1,1-dimethylethyl)-4-methoxy-" "phenol, 3-tert-butyl-4-methoxy-" "butylated hydroxyanisole ii (d)" "3-butyl-4-hydroxyanisole" "4-methoxy-3-tert-butyl-phenol" "4-methoxy-3-tert-butylphenol" "3-tert-butylated hydroxyanisole" "2-tert-butyl-4-hydroxy anisole" "3-(tert-butyl)-4-methoxyphenol" );

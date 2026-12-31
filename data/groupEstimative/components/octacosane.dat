@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 26; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 26; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 26; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-octacosane" "octacosane, n-" "CCRIS 680" "VFF49836P8" "ai3-52615" "CH3-[CH2]26-ch3" "octacosane, analytical standard" "CH3-(CH2)26-CH3" "n-octcosane" "NSC5549" "STL453125" "HY-W272217" );

@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2=CH; count 1; } { group ACRY; count 1; } { group Cl_C=C_; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 1; } { group acrylonitrile; count 1; } { group Cl_C=C_; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH2; count 2; } { group dCH; count 2; } { group Cl; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "chloranylethene;prop-2-enenitrile" "acropore" "kanekalon" "modacryle" "dynel" "acropor an" "vinyon n" "dynel nygl" "skhn6" "2-propenenitrile, polymer with chloroethene" "acrylonitrile, polymer with chloroethylene" "chloroethene; prop-2-enenitrile" );

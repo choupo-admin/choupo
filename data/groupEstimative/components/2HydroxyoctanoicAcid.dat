@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 5; } { group CH; count 1; } { group OH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 5; } { group CH; count 1; } { group COOH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 5; } { group CH; count 1; } { group OH; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-oxidanyloctanoic acid" "2-hydroxycaprylic acid" "hydroxyoctanoate" "2-hydroxyoctans" "alpha-hydroxycaprylic acid" "2-hydroxy caprylic acid" "2-hydroxy-octanoic acid" "2-hydroxy-n-octanoic acid" "(+/-)-2-hydroxyoctanoic acid" "2-hydroxyoctanoate" "(2r)-2-hydroxyoctanoic acid" "a-hydroxycaprylate" );

@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 2; } { group CH; count 1; } { group CH=C; count 1; } { group ACH; count 5; } { group ACCH2; count 1; } { group CH3O; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH=C; count 1; } { group ACH; count 5; } { group ACCH2; count 1; } { group CH3O; count 1; } { group COO; count 1; } { group c-CH2; count 1; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group CH2_ring; count 1; } { group CH_ring; count 1; } { group dCH_ring; count 6; } { group dC_ring; count 2; } { group O; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-methoxy-2-(2-phenylethyl)-2,3-dihydropyran-6-one" "dihydrokawain" "7,8-dihydrokawain" "marindinin" "kavain, dihydro-" "kawain, dihydro-" "2h-pyran-2-one, 5,6-dihydro-4-methoxy-6-phenethyl-" "agn-pc-00q4y3" "4-methoxy-2-phenethyl-2,3-dihydropyran-6-one" "4-methoxy-6-(2-phenylethyl)-5,6-dihydro-2h-pyran-2-one" "2h-pyran-2-one, 5,6-dihydro-4-methoxy-6-(2-phenylethyl)-" "2h-pyran-2-one, 5,6-dihydro-4-methoxy-6-(2-phenylethyl)-, (s)-" );

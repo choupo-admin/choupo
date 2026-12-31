@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 1; } { group AC; count 2; } { group ACNH2; count 1; } { group ACCl; count 2; } { group Br; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 1; } { group AC; count 2; } { group ACNH2; count 1; } { group ACCl; count 2; } { group Br; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 1; } { group dC_ring; count 5; } { group Cl; count 2; } { group Br; count 2; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4,6-bis(bromanyl)-2,3-bis(chloranyl)aniline" "4,6-dibromo-2,3-dichlorophenylamine" "4,6-dibromo-2,3-dichloro-phenylamine" "benzenamine,4,6-dibromo-2,3-dichloro-" );

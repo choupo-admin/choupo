@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 5; } { group CH2O; count 2; } { group CH2Cl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 5; } { group CH2O; count 2; } { group CH2Cl; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 9; } { group Cl; count 2; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-chloranyl-4-(4-chloranylbutoxymethoxy)butane" "butane, 1,1'-[methylenebis(oxy)]bis[4-chloro-" "bis(chlorobutyl)formal" "1-chloro-4-(4-chlorobutoxymethoxy)butane" "1-chloro-4-[(4-chlorobutoxy)methoxy]butane" );

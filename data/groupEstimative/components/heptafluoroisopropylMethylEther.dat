@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3O; count 1; } { group CF3; count 2; } { group CF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3O; count 1; } { group CF3; count 2; } { group CF; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group C; count 3; } { group F; count 7; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,1,2,3,3,3-heptakis(fluoranyl)-2-methoxy-propane" "heptafluoroisopropyl methyl ether 99+%" "1,1,1,2,3,3,3-heptafluoro-2-methoxypropane" "propane,1,1,1,2,3,3,3-heptafluoro-2-methoxy-" "1,2,2,2-tetrafluoro-1-methoxy-1-(trifluoromethyl)ethane" "ether,methyl tetrafluoro-1-(trifluoromethyl)ethyl (8ci);1,1,1,2,3,3,3-heptafluoro-2-methoxypropane; hfe 347i; hfe 347mmy;heptafluoroisopropyl methyl ether; methyl perfluoroisopropyl ether;perfluoroisopropyl methyl ether" );

@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 12; } { group CH; count 6; } { group C; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group C; count 2; } { group c-CH2; count 12; } { group c-CH; count 6; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 2; } { group CH2_ring; count 12; } { group CH_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,2,2,2-pentacyclopropylethylcyclopropane" "ethane,hexacyclopropyl- (8ci)" "cyclopropane,1,1',1'',1''',1'''',1'''''-(1,2-ethanediylidyne)hexakis- (9ci)" );

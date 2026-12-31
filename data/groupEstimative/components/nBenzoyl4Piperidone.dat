@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group ACH; count 5; } { group AC; count 1; } { group CH2CO; count 1; } { group CON_CH2_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group AC; count 1; } { group CH2CO; count 1; } { group c-CH2; count 1; } { group AM_CH2_2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 4; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group CdO; count 1; } { group CdO_ring; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-(phenylcarbonyl)piperidin-4-one" "1-benzoylpiperidin-4-one" "1-benzoyl-4-piperidone" "4-piperidinone, 1-benzoyl-" "1-benzoyl-4-oxopiperidine" "1-benzoyl-4-piperidinone" "4-piperidone, 1-benzoyl-" );

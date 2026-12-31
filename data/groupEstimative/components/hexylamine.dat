@@ -90,6 +90,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 4; } { group CH2NH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 4; } { group CH2NH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 5; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "hexan-1-amine" "1-aminohexane" "n-hexylamine" "1-hexanamine" "mono-n-hexylamine" "hexanamine" "1-hexylamine" "hexyl-amine" "hexyl amine" "142-81-4 (hydrochloride)" );

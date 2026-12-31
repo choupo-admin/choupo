@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 6; } { group C; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 6; } { group C; count 2; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 6; } { group C; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tert-butyl 2,2-dimethylpropanoate" "tert-butyl trimethylacetate" "propanoic acid, 2,2-dimethyl, 1,1-dimethylethyl ester" "2,2-dimethylpropanoic acid tert-butyl ester" "2,2-dimethyl-propionic acid tert-butyl ester" "propanoic acid, 2,2-dimethyl-, 1,1-dimethylethyl ester" "propanoic acid,2,2-dimethyl-, 1,1-dimethylethyl ester" "pivalicacid, tert-butyl ester (6ci,7ci,8ci);tert-butyl pivalate;" );

@@ -88,6 +88,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 5; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 5; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 5; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-bromanylhexane" "hexyl bromide" "n-hexyl bromide" "bromohexane" "hexane, 1-bromo-" "1-hexyl bromide" "1-bromhexan" "bromohexane;" "1-bromo-hexane" "hexane, bromo-" );

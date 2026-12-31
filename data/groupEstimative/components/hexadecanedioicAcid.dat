@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 14; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 14; } { group COOH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 14; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "thapsic acid" "1,14-tetradecanedicarboxylic acid" "1,16-hexadecanedioic acid" "hexadecane-1,16-dioic acid" "n-tetradecane-.omega.,.omega.'-dicarboxylic acid" "1,16-hexadecanedioate" "thapsate" "hexadecanedioic" "a,w-tetradecanedicarboxylate" "1,14-tetradecanedicarboxylate" "a,w-tetradecanedicarboxylic acid" "n-tetradecane-w,w'-dicarboxylate" );

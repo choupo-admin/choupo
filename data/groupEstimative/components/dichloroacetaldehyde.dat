@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CHO; count 1; } { group CHCl2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHO; count 1; } { group CHCl2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH; count 1; } { group Cl; count 2; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2-bis(chloranyl)ethanal" "2,2-dichloroacetaldehyde" "acetaldehyde, dichloro-" "acetaldehyde, 2,2-dichloro-" "alpha,alpha-dichloroacetaldehyde" "2,2-dichloro-1,1-ethanediol" "acetaldehyde,2,2-dichloro-" "nwqwqkuxrjyxfh-uhfffaoysa-" ".alpha.,.alpha.-dichloroacetaldehyde" );

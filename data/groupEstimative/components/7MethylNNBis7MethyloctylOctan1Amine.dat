@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 6; } { group CH2; count 17; } { group CH; count 3; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 6; } { group CH2; count 17; } { group CH; count 3; } { group CH2N; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 6; } { group CH2; count 18; } { group CH; count 3; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-octanamine, 7-methyl-n,n-bis(7-methyloctyl)-" "triisononylamine" "triisononylamine;" "7,7',7''-trimethyltrioctylamine" "isononanamine,n,n-diisononyl- (9ci)" "trioctylamine, 7,7',7''-trimethyl-" );

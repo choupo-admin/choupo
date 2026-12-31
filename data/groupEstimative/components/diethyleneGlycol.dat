@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 2; } { group OH; count 1; } { group C2H5O2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group OH_p; count 2; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 4; } { group OH; count 2; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(2-hydroxyethyloxy)ethanol" "2,2'-oxydiethanol" "diglycol" "2-hydroxyethyl ether" "bis(2-hydroxyethyl) ether" "2,2'-oxybisethanol" "ethanol, 2,2'-oxybis-" "diethylenglykol" "digenos" "dicol" "digol" "brecolane ndg" );

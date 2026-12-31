@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group FCH2O; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2O[CH2]h; count 2; } { group c-[CH2]hO[CH2]h; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 4; } { group O_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,5-trioxepane" "1,5-trioxacycloheptane" );

@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 5; } { group CH2; count 10; } { group CH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 5; } { group CH2; count 10; } { group CH; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 5; } { group CH2; count 10; } { group CH; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,6,10-trimethylpentadecane" "norpristane" "pentadecane,2,6,10-trimethyl-" "2,6,10-trimethylpentadecane;norpristane" );

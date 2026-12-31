@@ -53,6 +53,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 1; } { group CH; count 1; } { group OH; count 1; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH; count 1; } { group COOH; count 2; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group CH; count 1; } { group OH; count 1; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2s)-2-oxidanylbutanedioic acid" "l-(-)-malic acid" "(-)-malic acid" "(2s)-2-hydroxybutanedioic acid" "(s)-2-hydroxysuccinic acid" "apple acid" "l-apple acid" "s-(-)-malic acid" "l-hydroxybutanedioic acid" "(-)-hydroxysuccinic acid" "s-2-hydroxybutanedioic acid" "(s)-malic acid" );

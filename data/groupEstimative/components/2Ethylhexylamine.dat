@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 1; } { group CH2NH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 1; } { group CH2NH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 5; } { group CH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-ethylhexan-1-amine" "1-hexanamine, 2-ethyl-" "hexylamine, 2-ethyl-" "2-ethyl hexylamine" "2-ethylhexanamine" "beta-ethylhexylamine" "1-amino-2-ethylhexane" "1-hexanamine, 2-ethyl-, (2s)-" "1-amino-2-ethylhexan" "2-ethyl-1-hexylamine" "3-(aminomethyl)heptane" "b-ethylhexylamine;hexylamine,2-ethyl- (6ci,8ci);1-amino-2-ethylhexane;2-ethyl-1-aminohexane;2-ethyl-1-hexanamine;2-ethyl-1-hexylamine;" );

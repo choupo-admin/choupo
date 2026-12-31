@@ -25,6 +25,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 16; } { group AC; count 14; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 16; } { group AC; count 14; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 16; } { group dC_ring; count 14; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2:7,8-dibenzanthanthrene" "1,2:7,8-dibenzanthanthrene;benzo[c]naphtho[3,2,1,8,7-rstuv]pentaphene; tribenzo[ghi,m,pqr]picene" );

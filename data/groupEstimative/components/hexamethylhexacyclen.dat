@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 12; } { group CH3N; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3N; count 6; } { group c-CH2; count 12; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 6; } { group CH2_ring; count 12; } { group N; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,4,7,10,13,16-hexamethyl-1,4,7,10,13,16-hexazacyclooctadecane" "1,4,7,10,13,16-hexamethyl-1,4,7,10,13,16-hexaazacyclooctadecane" );

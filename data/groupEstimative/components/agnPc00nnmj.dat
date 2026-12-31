@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH=C; count 1; } { group CH2O; count 1; } { group Cl_C=C_; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH=C; count 1; } { group CH2O; count 1; } { group Cl_C=C_; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH; count 1; } { group dC; count 1; } { group Cl; count 2; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2-bis(chloranyl)-1-ethoxy-ethene" "1,2-dichloro-1-ethoxyethene" "(z)-1,2-dichloro-1-ethoxyethene" "1,2-dichlorovinyl ethyl ether" );

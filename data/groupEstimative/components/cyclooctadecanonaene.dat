@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH=CH; count 9; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 9; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 18; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "[18]-annulene" "(18)-annulene" "(1,3,5,7,9,11,13,15,17)-cyclooctadecanonaene" "1,3,5,7,9,11,13,15,17-cyclooctadecanonaene" "[18]annulene" "cyclooctadeca-1,3,5,7,9,11,13,15,17-nonaene" "(1e,3z,5e,7e,9z,11e,13e,15z,17e)-cyclooctadeca-1,3,5,7,9,11,13,15,17-nonaene" "(1z,3e,5e,7e,9z,11z,13e,15e,17e)-cyclooctadeca-1,3,5,7,9,11,13,15,17-nonaene" );

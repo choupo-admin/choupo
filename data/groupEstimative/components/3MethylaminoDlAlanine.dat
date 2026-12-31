@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group CHNH2; count 1; } { group CH3NH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CHNH2; count 1; } { group CH3NH; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group COOH; count 1; } { group NH2; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-azanyl-3-(methylamino)propanoic acid" "dl-alanine, 3-(methylamino)-" "dl-alpha-amino-beta-methylaminopropionic acid" "propionic acid, 2-amino-3-(methylamino)-, dl-" "propionic acid, alpha-amino-beta-methylamino-, dl-" "l-bmaa" "2-amino-3-(methylamino)propanoic acid" "(s)-2-amino-3-(methylamino)propanoicacid" "propionic acid, alpha-amino-beta-methylamino-" "alanine, 3-(methylamino)-" "2-amino-3(methylamino)propionic acid" "2-amino-3-methylamino-propionic acid" );

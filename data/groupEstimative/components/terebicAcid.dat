@@ -72,6 +72,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH; count 1; } { group C; count 1; } { group CH2COO; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2COO; count 1; } { group COOH; count 1; } { group c-CH; count 1; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2_ring; count 1; } { group CH_ring; count 1; } { group C_ring; count 1; } { group COOH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2-dimethyl-5-oxidanylidene-oxolane-3-carboxylic acid" "terebinic acid" "tetrahydro-2,2-dimethyl-5-oxo-3-furoic acid" "2,2-dimethyl-5-oxotetrahydrofuran-3-carboxylic acid" "2,2-dimethyl-5-oxo-2,3,4-trihydrofuran-3-carboxylic acid" "dl-terebic acid" "2,2-dimethyl-5-oxooxolane-3-carboxylic acid" "2,2-dimethyl-5-oxo-tetrahydro-furan-3-carboxylic acid" );

@@ -88,6 +88,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 6; } { group CH2NH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 6; } { group CH2NH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 7; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "octan-1-amine" "n-octylamine" "1-octanamine" "1-aminooctane" "1-octylamine" "caprylamine" "caprylylamine" "armeen 8" "armeen 8d" "n-octylamine, mono-" "monoctylamine" "1-octanamin" );

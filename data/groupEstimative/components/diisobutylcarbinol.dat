@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 3; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 3; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 3; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,6-dimethylheptan-4-ol" "2,6-dimethyl-4-heptanol" "4-heptanol, 2,6-dimethyl-" "diisobutyl carbinol" "sec-nonyl alcohol" "nonyl alcohol, secondary" "2,6-dimethyl heptanol-4" "4-hydroxy-2,6-dimethyl heptane" "2,6-dimethylheptanol-4" "4-heptanol,6-dimethyl-" "2,6-dimethyl- 4-heptanol" "4-heptanol,2,6-dimethyl-" );

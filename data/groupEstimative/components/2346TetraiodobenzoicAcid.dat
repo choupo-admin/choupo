@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 1; } { group AC; count 5; } { group COOH; count 1; } { group I; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 1; } { group AC; count 5; } { group COOH; count 1; } { group I; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 1; } { group dC_ring; count 5; } { group I; count 4; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3,4,6-tetrakis(iodanyl)benzoic acid" "benzoic acid, 2,3,4,6-tetraiodo-" "2,4,5,6-tetraiodobenzoicacid" "benzoic acid,2,3,4,6-tetraiodo-" );

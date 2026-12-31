@@ -46,6 +46,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 2; } { group CH; count 1; } { group COOH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH; count 1; } { group COOH; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group CH; count 1; } { group COOH; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "propane-1,2,3-tricarboxylic acid" "1,2,3-propanetricarboxylic acid" "carballylic acid" "tricarballylate" "beta-carboxyglutaric acid" "trc" "propane 1,2,3-tricarboxylic acid" "3-carboxyglutaric acid" "carboxymethylsuccinic acid" "3-carboxypentanedioic acid" ".beta.-carboxyglutaric acid" "1,3-propanetricarboxylic acid" );

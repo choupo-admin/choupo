@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH=CH; count 2; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH=CH; count 2; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH; count 4; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2e,4e)-hexa-2,4-dien-1-ol" "sorbyl alcohol" "2,4-hexadien-1-ol" "hexacose" "hexadenol" "hexakose" "hexenol" "sorbinic alcohol" "hexene-ol" "2,4-hexadienol" "(e,e)-2,4-hexadien-1-ol" "trans,trans-2,4-hexadien-1-ol" );

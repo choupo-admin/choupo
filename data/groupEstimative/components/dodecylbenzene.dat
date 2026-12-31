@@ -87,6 +87,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 10; } { group ACH; count 5; } { group ACCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 10; } { group ACH; count 5; } { group ACCH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 11; } { group dCH_ring; count 5; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-phenyldodecane" "benzene, dodecyl-" "laurylbenzene" "n-dodecylbenzene" "dodecane, 1-phenyl-" "marlican" "alkane" "detergent alkylate" "alkylate p 1" "dodecylbenzene, crude" "phenyldodecan" "phenyldodecane" );

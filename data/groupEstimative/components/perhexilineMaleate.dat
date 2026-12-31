@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 14; } { group CH; count 4; } { group CH=CH; count 1; } { group CH2NH; count 1; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH; count 1; } { group CH=CH; count 1; } { group CH2NH; count 1; } { group COOH; count 2; } { group c-CH2; count 13; } { group c-CH; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group CH; count 1; } { group dCH; count 2; } { group CH2_ring; count 14; } { group CH_ring; count 3; } { group COOH; count 2; } { group NH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(z)-but-2-enedioic acid;2-(2,2-dicyclohexylethyl)piperidine" "pexid" "2-(2,2-dicyclohexylethyl)piperidine maleate" "perhexiline maleate (usan)" "perhexiline maleate [usan]" "2-(2,2-dicyclohexylethyl)piperidine acid maleate" "perhexiline maleate salt" "2-(2,2-dicyclohexylethyl)piperidinium hydrogen maleate" "2-(2,2-dicyclohexylethyl)piperidine (2z)-but-2-enedioate" "piperidine, 2-(2,2-dicyclohexylethyl)-, maleate (1:1)" "pexsid" "pexsig" );

@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH3S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 3; } { group CH3S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 3; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-methylsulfanylbutane" "1-(Methylsulfanyl)butane" "1-(Methylthio)butane" "2-thiahexane" "Butane, 1-(methylthio)-" "butyl methyl thioether" "methyl butyl sulfide" "methyl n-butyl sulfide" "sulfide, butyl methyl" "n-butyl methyl sulfide" "α-(methylthio)butane" "butyl methyl sulphide" );

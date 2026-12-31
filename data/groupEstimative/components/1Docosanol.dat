@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 21; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 21; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 21; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "docosan-1-ol" "behenyl alcohol" "docosanol" "behenic alcohol" "abreva" "docosyl alcohol" "n-docosanol" "lidakol" "lidavol" "tadenan" "erazaban" "healip" );

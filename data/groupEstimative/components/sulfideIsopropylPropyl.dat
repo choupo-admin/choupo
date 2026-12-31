@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-propan-2-ylsulfanylpropane" "isopropyl n-propyl sulfide" "isopropyl propyl sulfide" "propane, 1-[(1-methylethyl)thio]-" "1-(isopropylsulfanyl)propane" "1-((1-methylethyl)thio)propane" );

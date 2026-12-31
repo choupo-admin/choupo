@@ -46,6 +46,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 1; } { group CH2NH; count 1; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH2NH; count 1; } { group COOH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group COOH; count 2; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(2-hydroxy-2-oxoethylamino)ethanoic acid" "2,2'-iminodiacetic acid" "glycine, n-(carboxymethyl)-" "diglykokoll" "acetic acid, iminodi-" "aminodiacetic acid" "iminodiethanoic acid" "diglycocoll" "diglycin" "iminobis(acetic acid)" "n-(carboxymethyl)glycine" "hampshire" );

@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group COOH; count 1; } { group CF3; count 1; } { group CF2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group COOH; count 1; } { group CF3; count 1; } { group CF2; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 3; } { group F; count 7; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2,3,3,4,4,4-heptakis(fluoranyl)butanoic acid" "perfluorobutyric acid" "perfluorobutanoic acid" "heptafluorobutanoic acid" "butanoic acid, heptafluoro-" "heptafluoro-1-butanoic acid" "perfluoropropanecarboxylic acid" "edman reagent no. 3" "2,2,3,3,4,4,4-heptafluorobutanoic acid" "butanoic acid, 2,2,3,3,4,4,4-heptafluoro-" "hfba solution" "heptaflurorbutyric acid" );

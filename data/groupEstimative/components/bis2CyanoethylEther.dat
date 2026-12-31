@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 1; } { group CH2O; count 1; } { group CH2CN; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH2O; count 1; } { group CH2CN; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 4; } { group O; count 1; } { group CN; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-(2-cyanoethoxy)propanenitrile" "2,2′-dicyanodiethyl ether" "2-cyanoethyl ether" "3,3′-oxybis[propanenitrile]" "3,3′-oxybispropionitrile" "3,3′-oxydipropionitrile" "bis(propionitrile) ether" "Bis(β-cyanoethyl) ether" "propanenitrile, 3,3′-oxybis-" "propionitrile, 3,3′-oxydi-" "β,β′-Bis(cyanoethyl) ether" "β,β′-dicyanodiethyl ether" );

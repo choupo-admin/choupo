@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH=CH; count 1; } { group CH=C; count 1; } { group OH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 1; } { group CH=C; count 1; } { group COO; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 1; } { group OH_phenol; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-oxidanylpyran-2-one" "3-hydroxy-2-pyrone" "3-hydroxy-2-pyranone" "3-hydroxypyrone" "3-hydroxypyran-2-one" "2h-pyran-2-one,3-hydroxy-" "2h-pyran-2-one, 3-hydroxy-" "2h-pyran-4-one, 3-hydroxy-" "2,4-pentadienoicacid, 2,5-dihydroxy-, d-lactone (6ci,7ci);3-hydroxy-2-pyrone;3-hydroxy-2h-pyran-2-one;3-hydroxy-a-pyrone;3-hydroxypyran-2-one;" );

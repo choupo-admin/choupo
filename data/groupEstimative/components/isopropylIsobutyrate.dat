@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 4; } { group CH; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH; count 2; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "propan-2-yl 2-methylpropanoate" "isobutyric acid isopropyl ester" "propanoic acid, 2-methyl-, 1-methylethyl ester" "isobutyric acid, isopropyl ester" "isopropyl 2-methylpropanoate" "1-methylethyl 2-methylpropanoate" );

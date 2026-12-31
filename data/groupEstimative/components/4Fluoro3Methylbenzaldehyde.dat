@@ -21,6 +21,7 @@ MW          138.141;      // g/mol [origin=calculated method=formula-sum]
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 1; } { group ACCH3; count 1; } { group CHO; count 1; } { group ACF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 1; } { group ACCH3; count 1; } { group CHO; count 1; } { group ACF; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group F; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-fluoranyl-3-methyl-benzaldehyde" "4-fluoro-3-methyl benzaldehyde" "tpc-i120" "4-fluoro-3-methylbenzaldehyde," "4-fluoro-m-tolualdehyde" "benzaldehyde, 4-fluoro-3-methyl-" "3-methyl-4-fluorobenzaldehyde" "4-fluoro-3- methylbenzaldehyde" "u370" "135427-08-6 4-fluoro-3-methylbenzaldehyde" );

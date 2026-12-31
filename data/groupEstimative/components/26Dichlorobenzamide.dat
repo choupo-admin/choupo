@@ -73,6 +73,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 1; } { group ACCl; count 2; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 1; } { group ACCl; count 2; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Cl; count 2; } { group CdO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,6-bis(chloranyl)benzamide" "benzamide, 2,6-dichloro-" "2,6-bam" "benzamide,6-dichloro-" "2,6-dichlorobenzoic acid amide" );

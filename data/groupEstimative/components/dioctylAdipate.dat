@@ -85,6 +85,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 16; } { group CH2COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 16; } { group CH2COO; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 18; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dioctyl hexanedioate" "octyl adipate" "hexanedioic acid, dioctyl ester" "adipic acid, dioctyl ester" "adimoll do" "di-n-octyl adipate" "dicaprylyl adipate" "hexanedioic acid, 1,6-dioctyl ester" "dioctyl hexane-1,6-dioate" "dioctyl ester hexanedioic acid" "adipic acid, dioctyl ester (8ci)" "hexanedioic acid,1,6-dioctyl ester" );

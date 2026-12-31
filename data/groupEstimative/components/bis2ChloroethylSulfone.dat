@@ -21,6 +21,7 @@ MW          191.066;      // g/mol [origin=calculated method=formula-sum]
 groups
 {
     unifac ( { group CH2Cl; count 2; } { group CH2SuCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2Cl; count 2; } { group _CH2_2SU; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 4; } { group Cl; count 2; } { group dO_oth; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-chloranyl-2-(2-chloroethylsulfonyl)ethane" "mustard sulfone" "yperite sulfone" "h sulfone" "mustard gas sulfone" "sulfone, bis(2-chloroethyl)" "bis(.beta.-chloroethyl) sulfone" "bis(2-chloroethyl)sulfone" "bis(beta-chloroethyl)sulfone" "bis(beta-chloroethyl) sulfone" "ethane, 1,1'-sulfonylbis(2-chloro-" "ethane, 1,1'-sulfonylbis[2-chloro-" );

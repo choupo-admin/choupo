@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 7; } { group ACH; count 5; } { group ACCH2; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 7; } { group ACH; count 5; } { group ACCH2; count 1; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 8; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "8-phenyl-1-octanol" "8-phenyl-n-octanol" "benzeneoctanol" "8-phenyloctanol;8-phenyloctylalcohol;1-octanol,8-phenyl- (6ci,7ci,8ci);8-phenyl-1-octanol;" );

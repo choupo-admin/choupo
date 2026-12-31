@@ -86,6 +86,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 10; } { group CH; count 1; } { group CHS; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 10; } { group c-CH; count 1; } { group CHS; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 10; } { group CH_ring; count 2; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "cyclohexylsulfanylcyclohexane" "dicyclohexyl sulfide" "dicyclohexyl sulphide" );

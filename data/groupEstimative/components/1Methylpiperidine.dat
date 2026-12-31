@@ -87,6 +87,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 5; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3N; count 1; } { group c-CH2; count 5; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2_ring; count 5; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-methylpiperidine" "piperidine, 1-methyl-" "methylpiperidine" "1-methylpiperidine solution" "n-methylpiperidin" "lk 20" "n-methyl piperidine" "1-methyl-piperidine" "1-methylpiperidine;" "17874-59-8 (hydrochloride)" "s724" );

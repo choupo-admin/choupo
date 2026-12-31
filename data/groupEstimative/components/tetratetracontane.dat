@@ -74,6 +74,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 42; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 42; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 42; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-tetratetracontane" "ai3-36493" "tetratetracontane, analytical standard" "ntetratetracontane" "NSC102262" "HY-W540905" "AS-81740" "NS00043167" "tetratetracontane; nsc 102262; n-tetratetracontane" "Q20890372" "1208b570-4cb6-48fd-9f3f-67129c995357" "C44" );

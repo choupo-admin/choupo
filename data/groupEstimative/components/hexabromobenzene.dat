@@ -23,6 +23,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group AC; count 6; } { group Br; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group AC; count 6; } { group Br; count 6; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dC_ring; count 6; } { group Br; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2,3,4,5,6-hexakis(bromanyl)benzene" "benzene, hexabromo-" "perbromobenzene" "1,2,3,4,5,6-hexabromobenzene" "benzene, 1,2,3,4,5,6-hexabromo-" );

@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 2; } { group CH2NH2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH2NH2; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 4; } { group NH2; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "butane-1,4-diamine" "1,4-diaminobutane" "1,4-butanediamine" "tetramethylenediamine" "putrescin" "butylenediamine" "1,4-butylenediamine" "tetramethyldiamine" "1,4-tetramethylenediamine" "put" "putrescina" "putreszin" );

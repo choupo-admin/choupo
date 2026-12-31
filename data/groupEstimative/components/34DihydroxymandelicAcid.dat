@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 3; } { group ACCH; count 1; } { group OH; count 1; } { group ACOH; count 2; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group ACCH; count 1; } { group ACOH; count 2; } { group COOH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH; count 1; } { group OH_phenol; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-[3,4-bis(oxidanyl)phenyl]-2-oxidanyl-ethanoic acid" "dihydroxymandelic acid" "3,4-dihydroxymandelate" "dl-3,4-dihydroxymandelic acid" "dhma" "2-(3,4-dihydroxyphenyl)-2-hydroxyacetic acid" "mandelic acid, 3,4-dihydroxy-" "3,4-dihydroxyphenylglycolic acid" "3,4 dihydroxymandelic acid" "(3,4-dihydroxyphenyl)(hydroxy)acetic acid" "benzeneacetic acid, .alpha.,3,4-trihydroxy-" "dihydroxymandelate" );

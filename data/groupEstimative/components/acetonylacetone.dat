@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 2; } { group CH3CO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH3CO; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group CdO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "hexane-2,5-dione" "2,5-hexanedione" "diacetonyl" "acetonyl acetone" "1,2-diacetylethane" "2,5-diketohexane" "2,5-hexadione" "acetone, acetonyl-" "2,5-hexandione" ".alpha.,.beta.-diacetylethane" "alpha,beta-diacetylethane" "acetone, acetonyl" );

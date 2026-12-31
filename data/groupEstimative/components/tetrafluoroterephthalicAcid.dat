@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group AC; count 2; } { group COOH; count 2; } { group ACF; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group AC; count 2; } { group COOH; count 2; } { group ACF; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dC_ring; count 6; } { group F; count 4; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3,5,6-tetrakis(fluoranyl)terephthalic acid" "2,3,5,6-tetrafluoroterephthalic acid" "2,3,5,6-tetrafluoro-1,4-benzenedicarboxylic acid" "2,3,5,6-tetrafluoro terephthalic acid" "tetrafluorobenzene-1,4-dicarboxylic acid" "1,4-benzenedicarboxylicacid, 2,3,5,6-tetrafluoro-" "2,3,5,6-tetrafluorobenzene-1,4-dicarboxylic acid" );

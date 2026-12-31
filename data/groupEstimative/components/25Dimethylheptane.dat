@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 3; } { group CH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 3; } { group CH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 3; } { group CH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3,6-dimethylheptane" "2,5-dimethyl-heptane" "agn-pc-0d749e" "hqzhqnkzoyikqc-uhfffaoysa-" "2,5-dimethylheptane;3,6-dimethylheptane;2,5-dimethylheptane 99%;" );

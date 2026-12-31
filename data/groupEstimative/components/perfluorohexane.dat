@@ -88,6 +88,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CF3; count 2; } { group CF2; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CF3; count 2; } { group CF2; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 6; } { group F; count 14; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,1,2,2,3,3,4,4,5,5,6,6,6-tetradecakis(fluoranyl)hexane" "perflexane" "tetradecafluorohexane" "perfluoro-n-hexane" "flutec pp1" "hexane, tetradecafluoro-" "n-tetradecafluorohexane" "fluorinert fc72" "fluorinert fc-72" "fluorinertr(fc-72)" "perflexane [usan:inn]" "perfluoro-compound fc-72" );

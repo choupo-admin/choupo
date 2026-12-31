@@ -87,6 +87,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group ACH; count 5; } { group AC; count 1; } { group CHNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 5; } { group AC; count 1; } { group CHNH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(1r)-1-phenylethanamine" "(r)-1-phenylethanamine" "(r)-(+)-alpha-methylbenzylamine" "r-alfa-methylbenzylamine" "(r)-1-phenylethylamine" "d-alpha-methylbenzylamine" "benzenemethanamine, alpha-methyl-" "(r)-alpha-methylbenzenemethanamine" "d-" "a-methylbenzylamine" "(r)1-phenyl-ethylamine" "r(+)-a- phenylethylamine" "(1r)-1-phenylethan-1-amine" );

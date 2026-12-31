@@ -78,6 +78,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 5; } { group AC; count 2; } { group ACCH2; count 2; } { group ACNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group AC; count 4; } { group ACNH2; count 1; } { group c-CH2; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 2; } { group dCH_ring; count 5; } { group dC_ring; count 5; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2-dihydroacenaphthylen-5-amine" "5-aminoacenaphthene" "5-acenaphtheneamine" "1,2-dihydro-5-acenaphthylenamine" "5-acenaphthylenamine, 1,2-dihydro-" "acenaphthen-5-amine" "acenaphthen-5-ylamine" "acenaphthene-5-ylamine" "5-acenaphthylenamine,2-dihydro-" "5-acenaphthylenamine, 1,2-dihydro- (9ci)" );

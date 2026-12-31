@@ -21,6 +21,7 @@ MW          146.204;      // g/mol [origin=calculated method=formula-sum]
 groups
 {
     unifac ( { group CH2=CH; count 2; } { group CH2SuCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 2; } { group _CH2_2SU; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group dCH2; count 2; } { group dCH; count 2; } { group dO_oth; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-prop-2-enylsulfonylprop-1-ene" "allyl sulfone" "1-propene, 3,3'-sulfonylbis-" "diallylsulfone" "3-(allylsulfonyl)-1-propene" "3,3'-sulfonylbis(prop-1-ene)" "1-propene,3-(2-propen-1-ylsulfonyl)-" );

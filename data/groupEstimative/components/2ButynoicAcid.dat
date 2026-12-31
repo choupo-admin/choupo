@@ -82,6 +82,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group COOH; count 1; } { group C_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group COOH; count 1; } { group CtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group tC; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "but-2-ynoic acid" "tetrolic acid" "3-methylpropiolic acid" "1-propynecarboxylic acid" "2-butynoicacid" "tetrolic acid (8ci)" "b187" "l220" "tetrolicacid (6ci,7ci,8ci);1-propynecarboxylic acid;3-methylpropiolic acid;methylacetylenecarboxylic acid;methylpropynoic acid;" );

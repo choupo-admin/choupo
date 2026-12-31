@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 5; } { group CH2; count 10; } { group CH; count 4; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 5; } { group CH2; count 10; } { group CH; count 4; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 5; } { group CH2; count 10; } { group CH; count 4; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3,7,11,15-tetramethylhexadecanoic acid" "phytanate" "3,7,11,15-tetramethyl-hexadecansaeure" "3,7,11,15-tetramethyl-hexadecanoic acid" "3,7,11,15-tetramethylhexadecanoate" "phytanoate" "3,11,15-tetramethylhexadecanoic acid" "3,7,11,15-tetramethylhexadecoanoate" "3,7,11,15-tetramethyl-hexadecanoate" "3,7,11,15-tetramethylhexadecoanoic acid" "hexadecanoic acid,7,11,15-tetramethyl-" "3,7,11,15-tetramethyl hexadecanoic acid" );

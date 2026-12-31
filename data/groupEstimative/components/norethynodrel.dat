@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 8; } { group CH; count 3; } { group C; count 2; } { group OH; count 1; } { group CH2CO; count 1; } { group CH_C; count 1; } { group C=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2CO; count 1; } { group CHtripleC; count 1; } { group C=C; count 1; } { group c-CH2; count 8; } { group c-CH; count 3; } { group c-C; count 2; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group tCH; count 1; } { group tC; count 1; } { group CH2_ring; count 9; } { group CH_ring; count 3; } { group C_ring; count 2; } { group dC_ring; count 2; } { group OH; count 1; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(8r,9s,13s,14s,17r)-17-ethynyl-13-methyl-17-oxidanyl-1,2,4,6,7,8,9,11,12,14,15,16-dodecahydrocyclopenta[a]phenanthren-3-one" "norethinodrel" "noretynodrel" "enovid" "lynestrol" "19-norethynodrel" "noretinodrel [dcit]" "norethynodrel [progestins]" "noretynodrelum [inn-latin]" "17-ethinyl-5(10)-estraeneolone" "17alpha-ethinyl-5,10-estrenolone" "19-nor-ethinyl-5,10-testosterone" );

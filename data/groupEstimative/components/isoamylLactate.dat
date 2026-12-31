@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 2; } { group OH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 2; } { group COO; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 2; } { group OH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-methylbutyl 2-oxidanylpropanoate" "isopentyl lactate" "lactic acid isoamyl ester" "propanoic acid, 2-hydroxy-, 3-methylbutyl ester" "3-methylbutyl 2-hydroxypropanoate" "crorggswakixsa-uhfffaoysa-" "propanoic acid,2-hydroxy-, 3-methylbutyl ester" "2-hydroxy-propanoic acid 3-methylbutyl ester" "lacticacid, isopentyl ester (6ci,7ci,8ci);isopentyl alcohol, lactate (8ci);3-methylbutyl lactate;isoamyl lactate;isopentyl 2-hydroxypropanoate;isopentyl lactate;" );

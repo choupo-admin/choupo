@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH=CH; count 1; } { group ACH; count 5; } { group AC; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 1; } { group ACH; count 5; } { group AC; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH; count 2; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "[(z)-2-bromanylethenyl]benzene" "benzene, (2-bromoethenyl)-, (z)-" "bromostyrene" "benzene, ((1z)-2-bromoethenyl)-" "cis-styryl bromide" "(z)-styryl bromide" "cis-beta-bromostyrene" "(z)-beta-bromostyrene" "beta-bromostyrene, (z)-" "(z)-(2-bromovinyl)benzene" "cis-1-bromo-2-phenylethylene" "(z)-1-bromo-2-phenylethene" );

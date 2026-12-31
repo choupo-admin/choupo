@@ -84,7 +84,7 @@ standardThermochemistry
 }
 groups
 {
-    // UNRESOLVED unifac subgroup(s) not yet in data/standards/unifac/groups.dat: ?109:1
+    unifac ( { group CH2; count 1; } { group CH2Cl; count 1; } { group NCO; count 1; } );   // NCO is a group of the UNIFAC2 table only
     joback ( { group CH2; count 2; } { group dCd; count 1; } { group Cl; count 1; } { group dO_oth; count 1; } { group Nd; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-chloranyl-2-isocyanato-ethane" "2-chloroethylisocyanate" "chloroethylisocyanate" "1-chloro-2-isocyanatoethane" "ethane, 1-chloro-2-isocyanato-" "isocyanic acid, 2-chloroethyl ester" "isocyanic acid 2-chloroethyl ester" "2-chlorethylisokyanat" "2-chloroethanisocyanate" "2-chloro ethyl isocyanate" ".beta.-chloroethylisocyanate" "1-chloro-2-isocyanato-ethane" );

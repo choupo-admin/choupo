@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group CHO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group CHO; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group OdCH_al; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-methyl pentanedial" "pentanedial, 3-methyl-" "3-methylglutaraldehyde" "3-methyl glutaraldehyde" "3-methylglutardialdehyde" "glutaraldehyde, 3-methyl-" "3-methyl-1,5-pentadial" "3-methyl-pentanedial" "pentanedial, 3-methyl- (9ci)" );

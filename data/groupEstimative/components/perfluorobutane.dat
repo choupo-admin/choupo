@@ -77,6 +77,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CF3; count 2; } { group CF2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CF3; count 2; } { group CF2; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 4; } { group F; count 10; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,1,2,2,3,3,4,4,4-decafluorobutane" "ai 700" "butane, 1,1,1,2,2,3,3,4,4,4-decafluoro-" "butane, decafluoro-" "cea 410" "decafluorobutane" "fc 3110" "nc 100100" "pf 5040" "pfc 31-10" "perflubutane" "r 3110" );

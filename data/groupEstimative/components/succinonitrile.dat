@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2CN; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2CN; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group CN; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "butanedinitrile" "ethylene cyanide" "1,2-dicyanoethane" "deprelin" "ethylene dicyanide" "disuxyl" "succinil" "dician" "dinile" "evanex" "s-dicyanoethane" "succinodinitrile" );

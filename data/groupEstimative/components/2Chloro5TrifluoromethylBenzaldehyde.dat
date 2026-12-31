@@ -21,6 +21,7 @@ MW          208.563;      // g/mol [origin=calculated method=formula-sum]
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 2; } { group CHO; count 1; } { group ACCl; count 1; } { group CF3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 2; } { group CHO; count 1; } { group ACCl; count 1; } { group CF3; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group F; count 3; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-chloranyl-5-(trifluoromethyl)benzaldehyde" "2-chloro-5-trifluoromethylbenzaldehyde" "4-chloro-3-formylbenzotrifluoride" "2-chloro-5-trifluoromethyl benzaldehyde" "2-chloro-5-trifluoromethyl-benzaldehyde" "2-chloro-5-(trifluoromethyl) benzaldehyde" "2-chloro-5-(trifluoromethyl)benzaldehyde;" "benzaldehyde, 2-chloro-5-(trifluoromethyl)-" );

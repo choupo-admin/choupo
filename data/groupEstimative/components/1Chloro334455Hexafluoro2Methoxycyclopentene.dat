@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3O; count 1; } { group Cl_C=C_; count 1; } { group C=C; count 1; } { group CF2; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3O; count 1; } { group Cl_C=C_; count 1; } { group C=C; count 1; } { group CF2; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group C_ring; count 3; } { group dC_ring; count 2; } { group F; count 6; } { group Cl; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-chloranyl-3,3,4,4,5,5-hexakis(fluoranyl)-2-methoxy-cyclopentene" "cyclopentene,1-chloro-3,3,4,4,5,5-hexafluoro-2-methoxy-" );

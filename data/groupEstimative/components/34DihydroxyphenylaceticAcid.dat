@@ -58,6 +58,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 3; } { group ACCH2; count 1; } { group ACOH; count 2; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group ACCH2; count 1; } { group ACOH; count 2; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-[3,4-bis(oxidanyl)phenyl]ethanoic acid" "dopac" "homoprotocatechuic acid" "dopacetic acid" "benzeneacetic acid, 3,4-dihydroxy-" "homoprotocatechuate" "dihydroxyphenylacetic acid" "2-(3,4-dihydroxyphenyl)acetic acid" "4-carboxymethylcatechol" "acetic acid, (3,4-dihydroxyphenyl)-" "3,4-dihydroxybenzeneacetic acid" "3,4-dihydroxy-phenylacetic acid" );

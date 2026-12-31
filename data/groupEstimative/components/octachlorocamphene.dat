@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group C; count 1; } { group CH2=C; count 1; } { group CCl2; count 3; } { group CCl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2=C; count 1; } { group CCl; count 2; } { group CCl2; count 3; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group dCH2; count 1; } { group C_ring; count 6; } { group dC_ring; count 1; } { group Cl; count 8; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2,2,3,3,4,7,7-octakis(chloranyl)-5,5-dimethyl-6-methylidene-bicyclo[2.2.1]heptane" "1,2,2,3,3,4,7,7-octachloro-5,5-dimethyl-6-methylenebicyclo[2.2.1]heptane" "bicyclo(2.2.1)heptane, 2,2-dimethyl-3-methylene-, octachloro deriv." "bicyclo[2.2.1]heptane, 2,2-dimethyl-3-methylene-, octachloro deriv." "norbornane, 2,2-dimethyl-3-methylene-, octachloro deriv" "norbornane, 2,2-dimethyl-3-methylene-, octachloro deriv." "bicyclo(2.2.1)heptane, 2,2-dimethyl-3-methylene-, octachloro deriv" "1,2,2,3,3,4,7,7-octachloro-5,5-dimethyl-6-methylidenebicyclo[2.2.1]heptane" );

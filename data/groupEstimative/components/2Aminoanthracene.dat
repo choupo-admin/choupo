@@ -66,6 +66,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 9; } { group AC; count 4; } { group ACNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 9; } { group AC; count 4; } { group ACNH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 9; } { group dC_ring; count 5; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "anthracen-2-amine" "2-anthramine" "2-anthracenamine" "2-anthrylamine" "2-anthracylamine" "beta-aminoanthracene" "2-anthracenamide" ".beta.-aminoanthracene" "2-anthramine (8ci)" "ycsbaljagzkwff-uhfffaoysa-" );

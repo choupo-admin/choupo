@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 14; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 14; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 15; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "hexyl dodecanoate" "dodecanoic acid, hexyl ester" "hexyl dodecanoat" "laurinsaeurehexylester" "dodecanoic acid hexyl ester" "dodecanoic acid, hexylester" "we(6:0/12:0)" "lauricacid, hexyl ester (6ci,7ci,8ci);cetiol a;crodamol hl-r;hexyl dodecanoate;hexyl laurate;kak-hl;standamul cta;n-hexyl laurate;" );

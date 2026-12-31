@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 5; } { group CH; count 1; } { group CH2NH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2NH2; count 1; } { group c-CH2; count 5; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group CH2_ring; count 5; } { group CH_ring; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "cyclohexylmethanamine" "(aminomethyl)cyclohexane" "hexahydrobenzylamine" "aminomethylcyclohexane" "cyclohexanemethanamine" "1-cyclohexylmethanamine" "4-aminomethylcyclohexane" "cyclohexyl-methanamine" "cyclohexyl-methyl-amine" "decarboxylated derivative" "phenylmethanamine;1-phenylmethanamine;monobenzylamine;.omega.-aminotoluene;benzylazanium;(phenylmethyl)amine;benzenemethanamine;.alpha.-aminotoluene;benzylamine(ba);benzyl amine;n-benzylamine;benzylamine 99%;" );

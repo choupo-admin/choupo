@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH=CH; count 1; } { group CH_C; count 1; } { group CH3S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 1; } { group CHtripleC; count 1; } { group CH3S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH; count 2; } { group tCH; count 1; } { group tC; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(e)-1-methylsulfanylbut-1-en-3-yne" "but-1-en-3-ynyl methyl sulfide" "(1e)-1-(methylthio)but-1-en-3-yne" "1-buten-3-yne, 1-(methylthio)-, (1e)-" );

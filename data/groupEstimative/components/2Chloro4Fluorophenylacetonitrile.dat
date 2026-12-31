@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 1; } { group CH2CN; count 1; } { group ACCl; count 1; } { group ACF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 1; } { group CH2CN; count 1; } { group ACCl; count 1; } { group ACF; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group F; count 1; } { group Cl; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(2-chloranyl-4-fluoranyl-phenyl)ethanenitrile" "2-chloro-4-fluorobenzyl cyanide" "2-(2-chloro-4-fluorophenyl)acetonitrile" "2-chloro-4-fluorobenzylcyanide" "2-chloro-fluorophenylacetonitrile" "2-(2-chloro-4-fluorophenyl)ethanenitrile" "benzeneacetonitrile,2-chloro-4-fluoro-" "75279-56-0 2-chloro-4-fluorobenzyl cyanide" "2-chloro-4-fluorobenzylcyanide;2-chloro-4-fluorophenylacetonitrile;(2-chloro-4-fluorophenyl)acetonitrile;benzeneacetonitrile, 2-chloro-4-fluoro-;nc1r bg df;2-chloro-4-fluorobenzyl cyanide;" );

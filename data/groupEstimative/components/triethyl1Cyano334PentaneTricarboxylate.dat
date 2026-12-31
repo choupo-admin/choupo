@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 4; } { group CH; count 1; } { group C; count 1; } { group CH2CN; count 1; } { group COO; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 4; } { group CH; count 1; } { group C; count 1; } { group CH2CN; count 1; } { group COO; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 5; } { group CH; count 1; } { group C; count 1; } { group COO; count 3; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "triethyl 4-cyano-1-methyl-butane-1,2,2-tricarboxylate" "triethyl 4-cyano-1-methylbutane-1,2,2-tricarboxylate" "5-cyano-2,3,3-pentanetricarboxylic acid, triethyl ester" "2,3,3-pentanetricarboxylicacid, 5-cyano-, 2,3,3-triethyl ester" "1,1,2-triethyl 1-(2-cyanoethyl)-2-methylethane-1,1,2-tricarboxylate" );

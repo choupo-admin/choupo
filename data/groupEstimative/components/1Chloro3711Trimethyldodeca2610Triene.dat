@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 4; } { group CH=C; count 3; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 4; } { group CH=C; count 3; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 5; } { group dCH; count 3; } { group dC; count 3; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-chloranyl-3,7,11-trimethyl-dodeca-2,6,10-triene" "2,6,10-dodecatriene, 1-chloro-3,7,11-trimethyl-" "2,6,10-dodecatriene, 1-chloro-3,7,11-trimethyl-, (z,e)-" "2,6,10-dodecatriene, 1-chloro-3,7,11-trimethyl-, (2e,6e)-" );

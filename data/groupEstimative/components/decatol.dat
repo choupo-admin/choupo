@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 6; } { group CH; count 5; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH; count 1; } { group c-CH2; count 6; } { group c-CH; count 4; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH; count 1; } { group CH2_ring; count 6; } { group CH_ring; count 4; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "6-propan-2-yl-1,2,3,4,4a,5,6,7,8,8a-decahydronaphthalen-2-ol" "6-isopropyldecalol" "2-naphthalenol, decahydro-6-(1-methylethyl)-" "6-isopropyldecahydronaphthalen-2-ol" "6-isopropyldecahydro-2-naphthol" "decahydro-6-isopropyl-2-naphthol" "6-isopropyldecahydro-2-naphthalenol" "6-isopropyl-2-decahydro-naphthalenol" "6-(1-methylethyl)-2-decahydro-naphthalenol" "2-naphthol,decahydro-6-isopropyl- (8ci);6-isopropyl-2-decahydronaphthalenol;" );

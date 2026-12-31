@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 3; } { group CH3O; count 2; } { group CH2NH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 3; } { group CH3O; count 2; } { group CH2NH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group O; count 2; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(3,4-dimethoxyphenyl)methanamine" "3,4-dimethoxybenzylamine" "1-(3,4-dimethoxyphenyl)methanamine" "benzylamine, 3,4-dimethoxy-" "benzenemethanamine, 3,4-dimethoxy-" "(3,4-dimethoxyphenyl)methylamine" "3, 4-dimethoxybenzylamine" "3,4-(dimethoxy)benzylamine" "benzylamine,4-(dimethoxy)-" "benzenemethanamine,4-dimethoxy-" "benzenemethanamine,4-(dimethoxy)-" "p724" );

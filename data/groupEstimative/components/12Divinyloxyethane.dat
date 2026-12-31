@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2=CH; count 2; } { group CH2O; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 2; } { group CH2O; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group dCH2; count 2; } { group dCH; count 2; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2-bis(ethenoxy)ethane" "2-ethenoxyethoxyethene" "1,2-bis(vinyloxy)ethane" "ethane,2-bis(vinyloxy)-" "ethylene glycol divinyl ether" "[2-(ethenyloxy)ethoxy]ethene" "ethane, 1,2-bis(vinyloxy)-" "ethene,1'-[1,2-ethanediylbis(oxy)]bis-" "ethene,1,1'-[1,2-ethanediylbis(oxy)]bis-" "ethene, 1,1'-[1,2-ethanediylbis(oxy)]bis-" );

@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 4; } { group CH3N; count 4; } { group C=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH3N; count 4; } { group C=C; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 8; } { group dC; count 2; } { group N; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n1,n1,n1',n1',n2,n2,n2',n2'-octamethylethene-1,1,2,2-tetramine" "ethenetetramine, octamethyl-" "tdae" "octamethylethylenetetramine" "n1,n1,n1,n1,n2,n2,n2,n2-octamethylethene-1,1,2,2-tetramine" "1,1,2,2-ethenetetramine, n1,n1,n1',n1',n2,n2,n2',n2'-octamethyl-" "dimethyl[1,2,2-tris(dimethylamino)vinyl]amine" "tetrakis(dimethylamino)ethyl ene" "n,n',n'',n'''-tetramethylethylenediylidenetetraamine" "1-n,1-n,1-n',1-n',2-n,2-n,2-n',2-n'-octamethylethene-1,1,2,2-tetramine" );

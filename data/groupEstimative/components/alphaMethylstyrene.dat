@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2=C; count 1; } { group ACH; count 5; } { group AC; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2=C; count 1; } { group ACH; count 5; } { group AC; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH2; count 1; } { group dC; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "prop-1-en-2-ylbenzene" "2-phenyl-1-propene" "isopropenylbenzene" "2-phenylpropene" "benzene, (1-methylethenyl)-" "2-phenylpropylene" "1-methyl-1-phenylethylene" "alpha-methylstyrol" "beta-phenylpropene" "beta-phenylpropylene" "1-phenyl-1-methylethylene" ".alpha.-methylstyrene" );

@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3O; count 1; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3O; count 1; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group Cl; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "chloranyl(methoxy)methane" "methane, chloromethoxy-" "methoxymethyl chloride" "chlorodimethyl ether" "cmme" "chloro(methoxy)methane" "chloromethoxymethane" "methoxychloromethane" "methyl chloromethyl ether" "ether, chloromethyl methyl" "dimethylchloroether" "ether, dimethyl chloro" );

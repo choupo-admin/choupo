@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 2; } { group COOH; count 1; } { group CH2SH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group COOH; count 1; } { group CH2SH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 3; } { group COOH; count 1; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-sulfanylbutanoic acid" "gmba" "butanoic acid, 4-mercapto-" "gamma-mercaptobutyric acid" "butyric acid, 4-mercapto-" "4-mercaptobutanoic acid" "4-thiobutyric acid" "delta-mercaptobutyricacid" "butanoic acid,4-mercapto-" "13095-66-4 (parent)" "4-mercaptobutyric acid, technical grade" "butyricacid, 4-mercapto- (7ci,8ci); 4-mercaptobutanoic acid; 4-mercaptobutyric acid; g-mercaptobutyric acid" );

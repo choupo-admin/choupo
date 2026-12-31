@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH3CO; count 1; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH3CO; count 1; } { group CH3N; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 1; } { group CdO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-(dimethylamino)propan-2-one" "1-dimethylaminoacetone" "1-(dimethylamino)-2-propanone" "2-propanone, 1-(dimethylamino)-" "n,n-dimethylaminoacetone" "1-(dimethylamino)acetone" "(dimethylamino)-acetone" "dimethylamino-2-propanone" "dimethylaminoacetone" "1-dimethylamino-2-propanone" "2-propanone,1-(dimethylamino)-" "2-propanone, 1-(dimethylamino)- (8ci)(9ci)" );

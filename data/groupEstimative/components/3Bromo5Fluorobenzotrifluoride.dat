@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 2; } { group Br; count 1; } { group ACF; count 1; } { group CF3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 2; } { group Br; count 1; } { group ACF; count 1; } { group CF3; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group F; count 4; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-bromanyl-3-fluoranyl-5-(trifluoromethyl)benzene" "3-bromo-5-fluorotrifluoromethylbenzene" "1-bromo-3-fluoro-5-(trifluoromethyl)benzene" "3-fluoro-5-(trifluoromethyl)bromobenzene" "5-fluoro-3-bromobenzotrifluoride" "3-fluoro-5-trifluoromethylbromobenzene" "3-bromo-alpha,alpha,alpha,5-tetrafluorotoluene" "3-bromo-5-fluoro-trifluoromethylbenzene" "3-fluoro-5-bromobenzotrifluoride" "1-bromo-3-fluoro-5-trifluoromethyl benzene" "3-bromo-5-fluoro-1-(trifluoromethyl)benzene" "5-bromo-3-fluoro-1-(trifluoromethyl)benzene" );

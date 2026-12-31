@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 14; } { group CH=CH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 14; } { group CH=CH; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 14; } { group dCH; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(e)-octadec-11-enoic acid" "vaccenic acid" "trans-vaccenic acid" "trans-11-octadecenoic acid" "octadec-11-enoic acid" "trans-11-octadecensaeure" "11-cis-octadecenoic acid" "11-trans-octadecenoic acid" "c18:1n-7" "cis-vaccenoyl alcohol" "octadec-11-ensaeure" "11e-octadecenoic acid" );

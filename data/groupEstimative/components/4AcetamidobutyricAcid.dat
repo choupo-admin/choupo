@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 2; } { group COOH; count 1; } { group CONHCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group COOH; count 1; } { group CONHCH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 3; } { group CdO; count 1; } { group COOH; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-acetamidobutanoic acid" "4-(acetylamino)butanoic acid" "n-acetyl-4-aminobutyric acid" "n-acetyl-4-aminobutanoic acid" "n-acetyl-gamma-aminobutyrate" "n4-acetylaminobutanoate" "butyric acid, 4-acetamido-" "gamma-acetylaminobutyric acid" "4-acetamidobutyrate" "n-acetyl-.gamma.-aminobutyric acid" "n4-acetylaminobutanoic acid" "butanoic acid, 4-(acetylamino)-" );

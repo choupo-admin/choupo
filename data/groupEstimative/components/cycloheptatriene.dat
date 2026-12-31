@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 1; } { group CH=CH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 3; } { group c-CH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 1; } { group dCH_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "cyclohepta-1,3,5-triene" "tropilidene" "tropilidine" "tropiliden" "cycloheptatrien" "tropyliden" "zykloheptatrien" "1h-[7]annulene" "cycloheptatriene;tropiliden; tropilidene" );

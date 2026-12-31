@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CHO; count 1; } { group COOH; count 1; } { group CH2Cl; count 1; } { group Cl_C=C_; count 1; } { group C=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHO; count 1; } { group COOH; count 1; } { group CH2Cl; count 1; } { group Cl_C=C_; count 1; } { group C=C; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group dC; count 2; } { group Cl; count 2; } { group OdCH_al; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(z)-2-chloranyl-3-(chloromethyl)-4-oxidanylidene-but-2-enoic acid" "2-butenoic acid, 2-chloro-3-(chloromethyl)-4-oxo-, (2z)-" "(z)-2-chloro-3-(chloromethyl)-4-oxobut-2-enoic acid" );

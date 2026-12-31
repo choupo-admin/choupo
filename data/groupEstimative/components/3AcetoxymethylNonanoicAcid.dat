@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 7; } { group CH; count 1; } { group CH3COO; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 7; } { group CH; count 1; } { group CH3COO; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 7; } { group CH; count 1; } { group COOH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-(acetyloxymethyl)nonanoic acid" "3-[(acetoxy)methyl]nonan-1-oic acid" "3-((acetoxy)methyl)nonan-1-oic acid" "nonanoic acid, 3-((acetyloxy)methyl)-" "nonanoic acid, 3-[(acetyloxy)methyl]-" "3-acetoxymethylnonanoic acid" "nonanoic acid,3-[(acetyloxy)methyl]-" );

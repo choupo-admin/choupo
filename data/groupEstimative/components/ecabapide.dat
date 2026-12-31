@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 7; } { group AC; count 4; } { group ACCH2; count 1; } { group CH3O; count 2; } { group CH2NH; count 1; } { group CONHCH3; count 1; } { group CONHCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 7; } { group AC; count 4; } { group ACCH2; count 1; } { group CH3O; count 2; } { group CH2NH; count 1; } { group CONHCH3; count 1; } { group CONHCH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 3; } { group dCH_ring; count 7; } { group dC_ring; count 5; } { group O; count 2; } { group CdO; count 2; } { group NH; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-[[2-[2-(3,4-dimethoxyphenyl)ethylamino]-2-oxidanylidene-ethyl]amino]-n-methyl-benzamide" "m-((((3,4-dimethoxyphenethyl)carbamoyl)methyl)amino)-n-methylbenzamide" "3-((2-((2-(3,4-dimethoxyphenyl)ethyl)amino)-2-oxoethyl)amino)-n-methylbenzamide" "benzamide, 3-((2-((2-(3,4-dimethoxyphenyl)ethyl)amino)-2-oxoethyl)amino)-n-methyl-" "ecabamide" "muralis" "m-[[[(3,4-dimethoxyphenethyl)carbamoyl]methyl]amino]-n-methylbenzamide" "ecabapide [inn]" "3-2-2-(3,4-dimethoxyphenyl)ethylamino-2-oxoethylamino-n-methylbenzamide" "3-[[2-[2-(3,4-dimethoxyphenyl)ethylamino]-2-oxoethyl]amino]-n-methylbenzamide" );

@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 2; } { group C; count 1; } { group CH2O; count 1; } { group C2H5O2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 4; } { group CH; count 2; } { group C; count 1; } { group OH_p; count 2; } { group CH2O; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 7; } { group CH; count 2; } { group C; count 1; } { group OH; count 2; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-[2-[3-(2-hydroxyethyloxy)-2,2,4-trimethyl-pentoxy]ethoxy]ethanol" "2-({1-[2-(2-hydroxyethoxy)ethoxy]-2,2,4-trimethylpentan-3-yl}oxy)ethanol" "2-[3-[2-(2-hydroxyethoxy)ethoxy]-2,2-dimethyl-1-(isopropyl)propoxy]ethanol" "2-(3-(2-(2-hydroxyethoxy)ethoxy)-2,2-dimethyl-1-(1-methylethyl)propoxy)ethanol" "2-[3-[2-(2-hydroxyethoxy)ethoxy]-2,2-dimethyl-1-(1-methylethyl)propoxy]ethanol" "ethanol, 2-(3-(2-(2-hydroxyethoxy)ethoxy)-2,2-dimethyl-1-(1-methylethyl)propoxy)-" "ethanol, 2-[3-[2-(2-hydroxyethoxy)ethoxy]-2,2-dimethyl-1-(1-methylethyl)propoxy]-" "ethanol,2-[3-[2-(2-hydroxyethoxy)ethoxy]-2,2-dimethyl-1-(1-methylethyl)propoxy]-" );

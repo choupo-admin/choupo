@@ -23,7 +23,7 @@ vaporPressure
 }
 groups
 {
-    // UNRESOLVED unifac subgroup(s) not yet in data/standards/unifac/groups.dat: ?109:1
+    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH2COO; count 1; } { group NCO; count 1; } );   // NCO is a group of the UNIFAC2 table only
     joback ( { group CH3; count 1; } { group CH2; count 4; } { group dCd; count 1; } { group COO; count 1; } { group dO_oth; count 1; } { group Nd; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "butyl 2-isocyanatoethanoate" "n-butyl isocyanatoacetate" "butyl 2-isocyanatoacetate" "butyl n-(oxomethylene)glycinate" "acetic acid, isocyanato-, butyl ester" "acetic acid, 2-isocyanato-, butyl ester" "butyl n-(oxomethylidene)glycinate" "isocyanatoacetic acid butyl ester" "acetic acid,2-isocyanato-, butyl ester" );

@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 3; } { group ACCH3; count 1; } { group ACNH2; count 1; } { group ACF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group ACCH3; count 1; } { group ACNH2; count 1; } { group ACF; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group F; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-fluoranyl-4-methyl-aniline" "4-amino-3-fluorotoluene" "2-fluoro-p-toluidine" "2-fluoro-4-methyaniline" "p-toluidine, 2-fluoro-" "benzenamine, 2-fluoro-4-methyl-" "2-fluor-4-methylanilin" "2-fluoro-4-methyl-phenylamine" "2-fluoro-4-methylphenylamine" "2-fluoro-4-methyl aniline" "2-fluoro-4-methylbenzenamine" "tpc-i103" );

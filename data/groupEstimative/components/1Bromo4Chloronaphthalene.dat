@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 6; } { group AC; count 3; } { group ACCl; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 6; } { group AC; count 3; } { group ACCl; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 6; } { group dC_ring; count 4; } { group Cl; count 1; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-bromanyl-4-chloranyl-naphthalene" "naphthalene, 1-bromo-4-chloro-" );

@@ -88,6 +88,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 2; } { group CH3CO; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH3CO; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group CdO; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-oxidanylidenepentanoic acid" "4-oxopentanoic acid" "laevulinic acid" "pentanoic acid, 4-oxo-" "levulic acid" "4-oxovaleric acid" "gamma-ketovaleric acid" "3-acetylpropionic acid" "4-ketovaleric acid" "levulinsaeure" "acetopropionic acid" "leva" );

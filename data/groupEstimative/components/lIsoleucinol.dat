@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group OH; count 1; } { group CHNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group OH_p; count 1; } { group CHNH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 2; } { group OH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2s,3s)-2-azanyl-3-methyl-pentan-1-ol" "(s)-(+)-isoleucinol" "(2s,3s)-2-amino-3-methylpentan-1-ol" "l-(+)-isoleucinol" "h-isoleucinol" "l(+)-isoleucinol" "(2s,3s)-2-amino-3-methyl-1-pentanol" "(2s,3s)-(+)-2-amino-3-methyl-1-pentanol" "1-pentanol,2-amino-3-methyl-, l-erythro- (8ci);(2s,3s)-2-amino-3-methylpentan-1-ol;(2s,3s)-isoleucinol;(s)-isoleucinol;(s)-sec-leucinol;l-isoleucinol;[(1s,2s)-1-(hydroxymethyl)-2-methylbutyl]amine;l-ile-ol;h-isoleucinol;" );

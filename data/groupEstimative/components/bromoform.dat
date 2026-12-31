@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH; count 1; } { group Br; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH; count 1; } { group Br; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH; count 1; } { group Br; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tris(bromanyl)methane" "tribromomethane" "methane, tribromo-" "methyl tribromide" "methenyl tribromide" "tribrommethan" "bromoforme" "bromoformio" "tribrommethaan" "tribromometan" "bromoforme [french]" "tribrommethaan [dutch]" );

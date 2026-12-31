@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 6; } { group C; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 6; } { group c-C; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 6; } { group C_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "trispiro[2.0.2^{4}.0.2^{7}.0^{3}]nonane" "trispiro[2.0.2.0.2.0]nonane" );

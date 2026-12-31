@@ -87,6 +87,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 10; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 10; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 10; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-bromanylundecane" "undecane, 1-bromo-" "undecyl bromide" "hendecyl bromide" "n-undecyl-1-bromide" "bromoundecane" "1-bromo-undecane" "n-undecyl bromide" "undecane, bromo-" "k942" );

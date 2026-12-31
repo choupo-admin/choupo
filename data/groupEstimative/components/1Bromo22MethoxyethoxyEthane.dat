@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 3; } { group CH3O; count 1; } { group CH2O; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group CH3O; count 1; } { group CH2O; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 4; } { group Br; count 1; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-(2-bromoethyloxy)-2-methoxy-ethane" "1-(2-bromoethoxy)-2-methoxyethane" "ethane, 1-(2-bromoethoxy)-2-methoxy-" "1-bromo-3,6-dioxaheptane" "7-bromo-2,5-dioxaheptane" "2-(2-bromoethoxy)-1-methoxyethane" "ethane,1-(2-bromoethoxy)-2-methoxy-" );

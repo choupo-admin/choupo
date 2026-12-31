@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 27; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 27; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 27; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "celidoniol, deoxy-" "n-nonacosane" "ai3-36284" "nonacosane -" "octacosane, methyl-" "CH3-(CH2)27-CH3" "CH3-[CH2]27-ch3" "Nonacosane; Celidoniol, deoxy- (7CI); n-Nonacosane" "nonacosane, analytical standard" "CHEMBL428955" "HY-N5127" "N-c-29" );

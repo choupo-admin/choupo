@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 3; } { group CH3O; count 1; } { group Br; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 3; } { group CH3O; count 1; } { group Br; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Br; count 2; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,4-bis(bromanyl)-1-methoxy-benzene" "2,4-dibromo-1-methoxybenzene" "benzene, 2,4-dibromo-1-methoxy-" "xgxugxpkrbqins-uhfffaoysa-" "benzene,2,4-dibromo-1-methoxy-" );

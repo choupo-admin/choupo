@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 1; } { group C; count 1; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 1; } { group C; count 1; } { group CH2CO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 2; } { group C; count 1; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2-dimethylhexan-3-one" "tert-butyl propyl ketone" "3-hexanone, 2,2-dimethyl-" "3-hexanone,2-dimethyl-" "2,2-dimethyl-hexan-3-one" "3-hexanone,2,2-dimethyl-" );

@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group CH3S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group CH3S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-methylsulfanylbutane" "butane, 2-(methylthio)-" "sec-butyl methyl sulfide" "sulfide, sec-butyl methyl" "methyl sec-butyl sulfide" "sulfide,sec-butyl methyl (6ci,7ci,8ci); 2-(methylthio)butane; sec-butyl methyl sulfide" );

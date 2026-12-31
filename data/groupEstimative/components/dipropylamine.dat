@@ -89,6 +89,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 3; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 3; } { group CH2NH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 4; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-propylpropan-1-amine" "di-n-propylamine" "1-propanamine, n-propyl-" "n-dipropylamine" "n-propyl-1-propanamine" "dipropyl amine" "dipropyl-amine" "dipropylamine(8ci);di-n-propylamine;dipropanamine;n,n-dipropylamine;n-propyl-1-propanamine;n-dipropylamine;" );

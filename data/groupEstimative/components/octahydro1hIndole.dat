@@ -85,6 +85,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 5; } { group CH; count 2; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2NH; count 1; } { group c-CH2; count 5; } { group c-CH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 6; } { group CH_ring; count 2; } { group NH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3,3a,4,5,6,7,7a-octahydro-1h-indole" "1h-indole, octahydro-" "octahydro-indole" "perhydro-1h-indole" "7-azabicyclo[4.3.0]nonane" "indoline(6ci,7ci,8ci);1-azaindan;1h-indoline;2,3-dihydro-1h-indole;2,3-dihydroindole;1h-indole,2,3-dihydro-;" );

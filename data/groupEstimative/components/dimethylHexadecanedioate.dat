@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 12; } { group CH2COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 12; } { group CH2COO; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 14; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "hexadecanedioic acid, dimethyl ester" "hexadecanedioic acid dimethyl ester" "hexadecanedioic acid,1,16-dimethyl ester" "hexadecanedioicacid, dimethyl ester (6ci,7ci,8ci,9ci);1,14-tetradecanedicarboxylic aciddimethyl ester;dimethyl hexadecanedioate;dimethyl thapsate;" );

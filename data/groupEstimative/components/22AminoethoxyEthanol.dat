@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 1; } { group CH2NH2; count 1; } { group C2H5O2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group OH_p; count 1; } { group CH2O; count 1; } { group CH2NH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 4; } { group OH; count 1; } { group O; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(2-azanylethoxy)ethanol" "diglycolamine" "ethanol, 2-(2-aminoethoxy)-" "2-aminoethoxyethanol" "diethylene glycol amine" "diethylene glycol monoamine" "2-(2-hydroxyethoxy)ethylamine" "diethylene glycolamine" "2-amino-2'-hydroxydiethyl ether" "1-amino-2-(2-hydroxyethoxy)ethane" "5-hydroxy-3-oxapentylamine" ".beta.-(.beta.-hydroxyethoxy)ethylamine" );

@@ -73,6 +73,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 36; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 36; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 36; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-octatriacontane" "ai3-36495" "octatriacontane; n-octatriacontane" "HY-W613428" "ls-15413" "NS00044302" "O0110" "Q151204" "C38" "nc38" "n-c38" );

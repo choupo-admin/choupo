@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 3; } { group ACOH; count 1; } { group ACCl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group ACOH; count 1; } { group ACCl; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Cl; count 2; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,6-bis(chloranyl)phenol" "phenol, 2,6-dichloro-" "2,6-dichlorfenol" "2,6-dichloro-phenol" "2,6-dichlorophenol (2,6-dcp)" "2,6-dcp, 2,6-dichlorophenol" "2,6 dichlorophenol" "dichlorophenol(2,6)" "2,6-dichloro-1-hydroxybenzene" );

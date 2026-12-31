@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group C; count 1; } { group ACH; count 5; } { group ACCH; count 1; } { group OH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group C; count 1; } { group ACH; count 5; } { group ACCH; count 1; } { group COOH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH; count 1; } { group C; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group OH; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2-dimethyl-3-oxidanyl-3-phenyl-propanoic acid" "benzenepropanoic acid, b-hydroxy-a,a-dimethyl-" "hydracrylicacid, 2,2-dimethyl-3-phenyl- (8ci); hydrocinnamic acid, b-hydroxy-a,a-dimethyl- (4ci)" );

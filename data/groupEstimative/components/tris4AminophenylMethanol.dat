@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group C; count 1; } { group ACH; count 12; } { group AC; count 3; } { group OH; count 1; } { group ACNH2; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group C; count 1; } { group ACH; count 12; } { group AC; count 3; } { group ACNH2; count 3; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 1; } { group dCH_ring; count 12; } { group dC_ring; count 6; } { group OH; count 1; } { group NH2; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "pararosaniline base" "tris(p-aminophenyl)methanol" "benzenemethanol, 4-amino-.alpha.,.alpha.-bis(4-aminophenyl)-" "tris(4-aminophenyl)methan-1-ol" "fuchsin dye base" "tris (4-aminophenyl) carbinol" "methanol, tris(4-aminophenyl)-" "4,4',4''-triaminotrityl alcohol" "4,4',4''-triaminotriphenylcarbinol" "benzenemethanol, 4-amino-alpha,alpha-bis(4-aminophenyl)-" "methanol,tris(p-aminophenyl)- (7ci);parafuchsin carbinol (6ci);tris(4-aminophenyl)methanol;tris(p-aminophenyl)methanol;" );

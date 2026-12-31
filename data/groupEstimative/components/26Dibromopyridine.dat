@@ -71,6 +71,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group C5H3N; count 1; } { group Br; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC2N; count 1; } { group Br; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 2; } { group Br; count 2; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,6-bis(bromanyl)pyridine" "pyridine, 2,6-dibromo-" "2,6-dibromo-pyridine" "2,6-dibromo pyridine" );

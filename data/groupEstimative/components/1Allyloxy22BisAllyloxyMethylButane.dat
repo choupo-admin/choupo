@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 4; } { group C; count 1; } { group CH2=CH; count 3; } { group CH2O; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 4; } { group C; count 1; } { group CH2=CH; count 3; } { group CH2O; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 7; } { group C; count 1; } { group dCH2; count 3; } { group dCH; count 3; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-prop-2-enoxy-2,2-bis(prop-2-enoxymethyl)butane" "1-(allyloxy)-2,2-bis[(allyloxy)methyl]butane" "butane, 1-(2-propenyloxy)-2,2-bis((2-propenyloxy)methyl)-" "butane, 1-(2-propenyloxy)-2,2-bis[(2-propenyloxy)methyl]-" "butane, 1-(2-propen-1-yloxy)-2,2-bis((2-propen-1-yloxy)methyl)-" "butane, 1-(2-propen-1-yloxy)-2,2-bis[(2-propen-1-yloxy)methyl]-" "butane, 2,2-di((2-propenyloxy)methyl)-1-(2-propenyloxy)-" "1,1,1-trimethylolpropane triallyl ether" "butane,1-(2-propen-1-yloxy)-2,2-bis[(2-propen-1-yloxy)methyl]-" "butane,1-(2-propenyloxy)-2,2-bis[(2-propenyloxy)methyl]- (9ci); butane,1-(allyloxy)-2,2-bis[(allyloxy)methyl]- (7ci,8ci);1,1,1-tris(allyloxymethyl)propane; trimethylolpropane triallyl ether" );

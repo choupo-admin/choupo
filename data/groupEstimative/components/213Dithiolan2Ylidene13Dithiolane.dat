@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group C=C; count 1; } { group CH2S; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group C=C; count 1; } { group CH2S; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 4; } { group dC_ring; count 2; } { group S_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,3-dithiolane, 2-(1,3-dithiolan-2-ylidene)-" );

@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group CH2=C; count 1; } { group Cl_C=C_; count 1; } { group CF3; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH2=C; count 1; } { group Cl_C=C_; count 1; } { group CF3; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group C; count 1; } { group dCH2; count 1; } { group dC; count 1; } { group F; count 3; } { group Cl; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2,2-tris(fluoranyl)ethyl 2-chloranylprop-2-enoate" "2-propenoic acid, 2-chloro-, 2,2,2-trifluoroethyl ester, homopolymer" "2,2,2-trifluoroethyla-chloroacrylate" "2,2,2-trifluoroethyl 2-chloroprop-2-enoate" "2-propenoic acid,2-chloro-, 2,2,2-trifluoroethyl ester" );

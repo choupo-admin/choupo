@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 6; } { group ACH; count 3; } { group AC; count 1; } { group ACCH; count 1; } { group CH2CO; count 1; } { group COOH; count 1; } { group ACCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group ACH; count 3; } { group AC; count 2; } { group CH2CO; count 1; } { group COOH; count 1; } { group ACCl; count 1; } { group c-CH2; count 5; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group CH2_ring; count 5; } { group CH_ring; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Cl; count 1; } { group CdO; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-(3-chloranyl-4-cyclohexyl-phenyl)-4-oxidanylidene-butanoic acid" "esfar" "bucloxonic acid" "bucloxinsaeure [german]" "l'acide bucloxique [french]" "acide bucloxique [inn-french]" "acidum bucloxicum [inn-latin]" "4-(3-chloro-4-cyclohexylphenyl)-4-oxobutanoic acid" "3-(3-chloro-4-cyclohexylbenzoyl)propionic acid" "3-chloro-4-cyclohexyl-alpha-oxobenzenebutanoic acid" "4-(3-chloro-4-cyclohexylphenyl)-4-oxo-butyric acid" "4-(4-cyclohexyl-3-chlorophenyl)-4-oxobutyric acid" );

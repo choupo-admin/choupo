@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 3; } { group FCH2O; count 1; } { group CH2N; count 1; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group c-CH2OCH2; count 1; } { group CH2N; count 1; } { group CH2Cl; count 1; } { group c-CH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group CH2_ring; count 4; } { group Cl; count 1; } { group O_ring; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "morpholine, 4-(2-chloroethyl)-" "morpholinoethyl chloride" "beta-chloroethylmorpholine" "n-(chloroethyl)morpholine" "2-morpholinoethyl chloride" "n-(2-chloroethyl)morpholine" "4-(2-chloro-ethyl)-morpholine" "2-(4-morpholinyl)ethyl chloride" "4-(2-chloroethyl)morpholine, hydrochloride" "1-chloro-2-morpholinoethane;1-morpholino-2-chloroethane;2-(4-morpholinyl)ethyl chloride;2-morpholino-1-chloroethane;2-morpholinoethyl chloride;4-(2-chloroethyl)morpholine;morpholinoethyl chloride;n-(2-chloroethyl)morpholine;n-(chloroethyl)morpholine;b-chloroethylmorpholine;b-morpholinoethyl chloride;" );

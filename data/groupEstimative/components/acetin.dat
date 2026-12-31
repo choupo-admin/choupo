@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 2; } { group CH; count 1; } { group OH; count 2; } { group CH3COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH; count 1; } { group OH_p; count 1; } { group CH3COO; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group OH; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3-bis(oxidanyl)propyl ethanoate" "monoacetin" "2,3-dihydroxypropyl acetate" "glycerol monoacetate" "glyceryl monoacetate" "acetin, mono-" "monacetin" "glyceryl acetate" "1-monoacetin" "monoacetyl glycerine" "1,2,3-propanetriol, monoacetate" "glycerol 1-monoacetate" );

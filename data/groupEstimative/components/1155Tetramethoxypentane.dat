@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 3; } { group CH; count 2; } { group CH3O; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group CH; count 2; } { group CH3O; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 3; } { group CH; count 2; } { group O; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "glutaraldehyde, bis(dimethyl acetal)" "glutardialdehyde tetramethyl acetal" "pentane, 1,1,5,5-tetramethoxy-" "1,5,5-tetramethoxypentane" "pentane,1,5,5-tetramethoxy-" );

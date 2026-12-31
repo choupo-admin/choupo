@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 9; } { group CH; count 5; } { group CH=CH; count 2; } { group OH; count 3; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 8; } { group CH; count 1; } { group CH=CH; count 2; } { group COOH; count 1; } { group c-CH2; count 1; } { group c-CH; count 4; } { group OH_s; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 8; } { group CH; count 1; } { group dCH; count 4; } { group CH2_ring; count 1; } { group CH_ring; count 4; } { group OH; count 3; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(e)-7-[3,5-bis(oxidanyl)-2-[(e)-3-oxidanyloct-1-enyl]cyclopentyl]hept-5-enoic acid" "dl-prostaglandin f2-alpha" "prostaglandin f2alpha, dl-" "(e,z)-(1r,2r,3r,5s)-7-(3,5-dihydroxy-2-((3s)-(3-hydroxy-1-octenyl))cyclopentyl)-5-heptenoic acid" "pgf2-beta" "pgf(sub 2-beta)" "5-heptenoic acid, 7-(3,5-dihydroxy-2-(3-hydroxy-1-octenyl)cyclopentyl)-, (+-)-" "prostaglandin f(sub 2-beta)" "pgf2-alpha racemic mixt" "pgf2-alpha racemic mixt." "5-heptenoic acid, 7-(3,5-dihydroxy-2-(3-hydroxy-1-octenyl)cyclopentyl)-, stereoisomer" "prostaglandin f2-alpha, racemic mixt" );

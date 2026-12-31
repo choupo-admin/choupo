@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 1; } { group I; count 1; } { group ACF; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 1; } { group I; count 1; } { group ACF; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group F; count 2; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,4-bis(fluoranyl)-1-iodanyl-benzene" "2,4-difluoro-1-iodobenzene" "1,3-difluoro-4-iodobenzene" "2,4-difluoro-1-iodobenze" "2,4-difluoro iodobenzene" "benzene, 2,4-difluoro-1-iodo-" );

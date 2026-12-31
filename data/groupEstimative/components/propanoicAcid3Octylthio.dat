@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 8; } { group COOH; count 1; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 8; } { group COOH; count 1; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 9; } { group COOH; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-octylsulfanylpropanoic acid" "3-octylthiopropionic acid" "3-(octylthio)propionic acid" "3-octylthiopropanoic acid" "3-n-octylsulfanylpropionic acid" "3-(octylsulfanyl)propanoic acid" "propionic acid, 3-(octylthio)-" "propionic acid, 3-(octylthio)- (8ci)" );

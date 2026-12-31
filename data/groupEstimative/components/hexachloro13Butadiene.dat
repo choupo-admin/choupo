@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group Cl_C=C_; count 6; } { group C=C; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group Cl_C=C_; count 6; } { group C=C; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dC; count 4; } { group Cl; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,2,3,4,4-hexakis(chloranyl)buta-1,3-diene" "hexachlorobutadiene" "perchlorobutadiene" "hcbd" "hexachlorobuta-1,3-diene" "hexachlorbutadiene" "perchlorobuta-1,3-diene" "dolen-pur" "c 46" "1,1,2,3,4,4-hexachlorobuta-1,3-diene" "1,3-butadiene, 1,1,2,3,4,4-hexachloro-" "1,3-hexachlorobutadiene" );

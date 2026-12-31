@@ -76,6 +76,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 17; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 17; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 18; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-decoxydecane" "didecyl ether" "decane, 1,1'-oxybis-" "capric ether" "di-n-decyl ether" "n-decyl ether" "1,1'-oxybisdecane" "decane,1'-oxybis-" "decyl ether (8ci)" );

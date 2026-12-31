@@ -21,6 +21,7 @@ MW          123.169;      // g/mol [origin=calculated method=formula-sum]
 groups
 {
     unifac ( { group ACH; count 5; } { group AC; count 1; } { group CH3CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group AC; count 1; } { group CH3CO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2,2-trideuterio-1-phenyl-ethanone" "acetophenone-(methyl-d3)" "acetophenone-" "a," "a," "a-d3" "acetophenone-beta,beta,beta-d3" "acetophenone-alpha,alpha,alpha-d3" "de160" "2,2,2-trideuterio-1-phenylethanone" "aceto-d3-phenone >98.0 atom % d" "acetophenone-.alpha.,.alpha.,.alpha.-d3" );

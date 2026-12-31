@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 1; } { group ACCH2; count 1; } { group Br; count 1; } { group ACF; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 1; } { group ACCH2; count 1; } { group Br; count 1; } { group ACF; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group dCH_ring; count 1; } { group dC_ring; count 5; } { group F; count 4; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-(bromomethyl)-2,3,4,5-tetrakis(fluoranyl)benzene" "1-(bromomethyl)-2,3,4,5-tetrafluorobenzene" "2,3,4,5-tetrafluorobenzylbromide" "t186" "5-(bromomethyl)-1,2,3,4-tetrafluorobenzene" );

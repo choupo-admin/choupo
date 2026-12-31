@@ -60,6 +60,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 6; } { group CH; count 8; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 6; } { group c-CH; count 8; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 6; } { group CH_ring; count 8; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "diamantane" "diadamantane" "pentacyclo[7.3.1.1(4,12).0(2,7).0(6,11)]tetradecane" "decahydro-3,5,1,7-(1,2,3,4)butanetetraylnaphthalene" "decahydro-3,5,1,7-[1,2,3,4]butanetetraylnaphthalene" "diamantine" "ambap2292-79-7" "3,5,1,7-(1,2,3,4)butanetetraylnaphthalene, decahydro-" "4,4'-methylene-1,1'-methylene-5,6'-cyclo-3,2'-bicyclohexane" "pentacyclo[7.3.1.1.(4,12).0(2,7).0(6,11)]tetradecane(diamantan)" "pentacyclo[7.3.1.14,12.02,7.06,11]tetradecane (non-preferred name)" );

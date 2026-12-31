@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH2=C; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH2=C; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH2; count 1; } { group dC; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-methylidenebutanoic acid" "2-ethylpropenoic acid" "2-ethyl acrylic acid" "ethacrylate" "ethacrylic acid" "2-ethylacrylate" "2-ethylpropenoate" "2-methylenebutyrate" "2-ethyl-2-propenoic acid" "2-propenoic acid, ethyl-" "ch2=c(c2h5)cooh" "2-methylenebutyric acid" );

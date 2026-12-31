@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 5; } { group C; count 1; } { group CH-O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 5; } { group C; count 1; } { group CH-O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 5; } { group CH; count 1; } { group C; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-methyl-2-propan-2-yloxy-propane" "propane, 2-methyl-2-(1-methylethoxy)-" "isopropyl tert-butyl ether" "2-isopropoxy-2-methylpropane" "2-methyl-2-(1-methylethoxy)propane" "ether, tert-butyl isopropyl" "ether, tert-butyl isopropyl (6ci,7ci,8ci)" "2-methyl-2-propan-2-yloxypropane" "propane,2-methyl-2-(1-methylethoxy)-" "ether,tert-butyl isopropyl (6ci,7ci,8ci);2-isopropoxy-2-methylpropane;isopropyltert-butyl ether;tert-butyl isopropyl ether;2-isopropoxy-2-methyl-propane;" );

@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 4; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 4; } { group CH2CO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 5; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "octan-3-one" "ethyl amyl ketone" "n-octanone-3" "amyl ethyl ketone" "ethyl pentyl ketone" "ethyl n-amyl ketone" "ethyl n-pentyl ketone" "3-oxooctane" "ethyl n-amylketone" "3-octanone (natural)" "eak" "2-heptanone, methyl-" );

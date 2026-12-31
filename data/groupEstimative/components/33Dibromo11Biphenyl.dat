@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 8; } { group AC; count 4; } { group Br; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 8; } { group AC; count 4; } { group Br; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 8; } { group dC_ring; count 4; } { group Br; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-bromanyl-3-(3-bromophenyl)benzene" "1-bromo-3-(3-bromophenyl)benzene" "1,1'-biphenyl,3,3'-dibromo-" "1,1'-biphenyl, 3,3'-dibromo-" "biphenyl,3,3'-dibromo- (7ci,8ci); 3,3'-dibromo-1,1'-biphenyl; 3,3'-dibromobiphenyl;3,3'-dibromodiphenyl; pbb 11; m,m'-dibromobiphenyl" );

@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group CH2=C; count 1; } { group CH=C; count 1; } { group CH3COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group CH2=C; count 1; } { group CH=C; count 1; } { group CH3COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group dC; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(5-methyl-2-prop-1-en-2-yl-hex-4-enyl) ethanoate" "(-)-lavandulyl acetate" "(r)-lavandulyl acetate" "(-)-(r)-lavandulyl acetate" "4-hexen-1-ol, 5-methyl-2-(1-methylethenyl)-, acetate" "4-hexen-1-ol, 5-methyl-2-(1-methylethenyl)-, acetate, (2r)-" "(r)-2-isopropenyl-5-methylhex-4-enyl acetate" "5-methyl-2-(1-methylethenyl)-4-hexen-1-ol acetate" "4-hexen-1-ol, 5-methyl-2-(1-methylethenyl)-, 1-acetate" "4-hexen-1-ol, 5-methyl-2-(1-methylethenyl)-, acetate, (r)-" "4-hexen-1-ol, 5-methyl-2-(1-methylethenyl)-, 1-acetate, (2r)-" "(+-)-lavandulol acetate" );

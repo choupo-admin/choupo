@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 8; } { group AC; count 2; } { group ACOH; count 1; } { group ACNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 8; } { group AC; count 2; } { group ACOH; count 1; } { group ACNH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 8; } { group dC_ring; count 4; } { group OH_phenol; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-(4-aminophenyl)phenol" "4'-amino-4-biphenylol" "4-amino-4'-hydroxybiphenol" "4-biphenylol, 4'-amino-" "(1,1'-biphenyl)-4-ol, 4'-amino-" "4'-amino-biphenyl-4-ol" "4'-amino-[1,1'-biphenyl]-4-ol" "[1,1'-biphenyl]-4-ol,4'-amino-" "4-biphenylol,4'-amino- (8ci); phenol, p-(p-aminophenyl)- (6ci,7ci); 4-(4-aminophenyl)phenol;4-amino-4'-hydroxybiphenyl; 4'-amino-4-biphenylol; 4'-hydroxy-4-aminobiphenyl" );

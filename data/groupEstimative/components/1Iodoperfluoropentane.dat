@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group I; count 1; } { group CF3; count 1; } { group CF2; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group I; count 1; } { group CF3; count 1; } { group CF2; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 5; } { group F; count 11; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,1,2,2,3,3,4,4,5,5-undecakis(fluoranyl)-5-iodanyl-pentane" "perfluoropentyl iodide" "undecafluoropentyl iodide" "1,1,1,2,2,3,3,4,4,5,5-undecafluoro-5-iodopentane" "pentane, 1,1,1,2,2,3,3,4,4,5,5-undecafluoro-5-iodo-" "perfluoropentyliodide" "pentane, undecafluoro-5-iodo-" "1,1,1,2,2,3,3,4,4,5,5-undecafluoro-5-iodo" "pentane,1,1,1,2,2,3,3,4,4,5,5-undecafluoro-5-iodo-" "pentane,undecafluoro-1-iodo- (6ci,7ci,8ci); 1-iodoperfluoropentane;iodoundecafluoropentane; perfluoroamyl iodide; perfluoropentyliodide" );

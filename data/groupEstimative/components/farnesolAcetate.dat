@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 5; } { group CH=C; count 3; } { group CH3COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 5; } { group CH=C; count 3; } { group CH3COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 5; } { group CH2; count 5; } { group dCH; count 3; } { group dC; count 3; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "[(2e,6e)-3,7,11-trimethyldodeca-2,6,10-trienyl] ethanoate" "trans,trans-farnesyl acetate" "all-trans-farnesyl acetate" "[(2e,6e)-3,7,11-trimethyldodeca-2,6,10-trienyl] acetate" "2,6,10-dodecatrien-1-ol, 3,7,11-trimethyl-, acetate, (e,e)-" "(e,e)-3,7,11-trimethyl-2,6,10-dodecatrien-1-ol acetate" "(e,e)-3,7,11-trimethyl-2,6,10-dodecatrien-1-yl acetate" "farneoylacetate" "zgigzinmaoqwlx-nczffceisa-" "3,11-trimethyl-2,6,10-dodecatrienyl acetate" "2,10-dodecatrien-1-ol, 3,7,11-trimethyl-, acetate" "(2e,6e)-3,7,11-trimethyldodeca-2,6,10-trien-1-yl acetate" );

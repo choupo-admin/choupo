@@ -66,6 +66,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH; count 2; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-azanyl-3-methyl-butanoic acid" "valine, dl-" "valin" "dl-2-amino-3-methylbutanoic acid" "valina" "(+/-)-alpha-aminoisovaleric acid" "l -2-amino-3-methylbutanoic acid" "dl -2-amino-3-methylbutanoic acid" "hval" "h-dl-val-oh" "poly-l-valine" "dl-2-aminoisovaleric acid" );

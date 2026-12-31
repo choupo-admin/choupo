@@ -71,6 +71,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 6; } { group C; count 2; } { group ACH; count 3; } { group AC; count 2; } { group ACOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 6; } { group C; count 2; } { group ACH; count 3; } { group AC; count 2; } { group ACOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 6; } { group C; count 2; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,4-ditert-butylphenol" "phenol, 2,4-bis(1,1-dimethylethyl)-" "phenol, 2,4-di-tert-butyl-" "2,4-di-t-butylphenol" "antioxidant no. 33" "prodox 146a-85x" "1-hydroxy-2,4-di-tert-butylbenzene" "2,4-bis(tert-butyl)phenol" "phenol, 2,4-di(1,1-dimethylethyl)-" "24-ditert-butyl-phenol" "2,4-ditert-butyl-phenol" "phenol,4-di-tert-butyl-" );

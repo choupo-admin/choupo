@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 5; } { group CH2COO; count 1; } { group CH2Cl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 5; } { group CH2COO; count 1; } { group CH2Cl; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 8; } { group Cl; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "chloromethyl 8-chloranyloctanoate" "chloromethyl 8-chlorooctanoate" "8-chlorooctanoic acid, chloromethyl ester" "octanoic acid, 8-chloro-, chloromethyl ester" );

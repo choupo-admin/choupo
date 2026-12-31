@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH3CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CH3CO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "pentan-2-one" "methyl propyl ketone" "ethyl acetone" "pentanone" "propyl methyl ketone" "methyl n-propyl ketone" "ethylacetone" "metylopropyloketon" "methylpropyl ketone" "methyl-propyl-cetone" "2-pentanone (natural)" "metylopropyloketon [polish]" );

@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group ACH; count 5; } { group AC; count 1; } { group CH2COO; count 1; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group ACH; count 5; } { group AC; count 1; } { group CH2COO; count 1; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 3; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group O; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-phenoxyethyl propanoate" "2-phenoxyethyl propionate" "ethanol, 2-phenoxy-, propanoate" "propionic acid, 2-phenoxyethyl ester" "2-phenoxyethanol propionate" "ethanol, 2-phenoxy-, propionate" "ethyleneglycol monophenyl ether propionate" "ethanol, 2-phenoxy-, 1-propanoate" "ethylene glycol monophenyl ether propionate" "ethanol, propanoate" "ethanol, propionate" "ethanol, 2-phenoxy-,1-propanoate" );

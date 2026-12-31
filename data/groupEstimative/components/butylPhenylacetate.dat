@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 3; } { group ACH; count 5; } { group AC; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 3; } { group ACH; count 5; } { group AC; count 1; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 4; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "butyl 2-phenylethanoate" "butyl 2-phenylacetate" "benzeneacetic acid, butyl ester" "butyl alpha-toluate" "butyl benzeneacetate" "butyl phenylethanoate" "butyl benzene acetate" "n-butyl phenylacetate" "phenylethanoic acid butyl ester" "butyl phenyl acetate" "benzeneacetic acid,butyl ester" "2-phenylacetic acid butyl ester" );

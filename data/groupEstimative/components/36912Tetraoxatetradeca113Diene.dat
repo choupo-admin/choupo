@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 2; } { group CH2=CH; count 2; } { group CH2O; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH2=CH; count 2; } { group CH2O; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 6; } { group dCH2; count 2; } { group dCH; count 2; } { group O; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2-bis(2-ethenoxyethoxy)ethane" "rapi-cure dve-3" "triethylene glycol divinyl ether" "tri(ethylene glycol) divinyl ether" "divinyl ether of triethylene glycol" "triethyleneglycol divinyl ether" "2-[2-(2-ethenoxyethoxy)ethoxy]ethoxyethene" "1,6-hexanedithiol-triethyleneglycol divinyl ether copolymer; dve 3; rapi-cure dve 3; rapi-cure dvf;rapidcure chve 3; triethylene glycol divinyl ether" );

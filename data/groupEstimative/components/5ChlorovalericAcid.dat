@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 3; } { group COOH; count 1; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group COOH; count 1; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 4; } { group Cl; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "5-chloranylpentanoic acid" "5-chloropentanoic acid" "5-chloro-n-valeric acid" "5-chloro-valeric acid" "omega-chlorovaleric acid" "5-chloro-pentanoic acid" "omega-chloropentanoic acid" "ysxdkdwniposmf-uhfffaoysa-" "q724" "valericacid, 5-chloro- (6ci,7ci,8ci);5-chloropentanoic acid;d-chlorovaleric acid;w-chloropentanoic acid;w-monochlorovaleric acid;" );

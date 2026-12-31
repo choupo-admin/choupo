@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 4; } { group CH2=CH; count 1; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 4; } { group CH2=CH; count 1; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 5; } { group dCH2; count 1; } { group dCH; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-prop-2-enoxypentane" "ether, allyl pentyl" "pentane, 1-(2-propenyloxy)-" "allylpentyl ether" "pentane,1-(2-propen-1-yloxy)-" "ether,allyl pentyl (8ci); pentane, 1-(2-propenyloxy)- (9ci); 1-pentyl 2-propenylether; 2,2-dimethylpropionic acid 4-(4-allyloxybutyl)-[1,2,3]triazol-1-ylmethylester; allyl pentyl ether; pentyl allyl ether; n-pentyl allyl ether" );

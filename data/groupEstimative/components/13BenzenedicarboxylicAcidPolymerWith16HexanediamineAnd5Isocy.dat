@@ -15,7 +15,7 @@ MW          504.628;      // g/mol [origin=calculated method=formula-sum]
 
 groups
 {
-    // UNRESOLVED unifac subgroup(s) not yet in data/standards/unifac/groups.dat: ?109:2
+    unifac ( { group CH3; count 3; } { group CH2; count 8; } { group CH; count 1; } { group C; count 2; } { group ACH; count 4; } { group AC; count 2; } { group CH2NH2; count 2; } { group COOH; count 2; } { group NCO; count 2; } );   // NCO is a group of the UNIFAC2 table only
     joback ( { group CH3; count 3; } { group CH2; count 7; } { group dCd; count 2; } { group CH2_ring; count 3; } { group CH_ring; count 1; } { group C_ring; count 2; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group COOH; count 2; } { group dO_oth; count 2; } { group NH2; count 2; } { group Nd; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "benzene-1,3-dicarboxylic acid;hexane-1,6-diamine;5-isocyanato-1-(isocyanatomethyl)-1,3,3-trimethyl-cyclohexane" "isophthalic acid, hexamethylene diamine, isophorone diamine polymer" );

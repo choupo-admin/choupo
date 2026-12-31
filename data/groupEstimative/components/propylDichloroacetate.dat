@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CHCl2; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CHCl2; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group Cl; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "propyl 2,2-bis(chloranyl)ethanoate" "dichloroacetic acid, propyl ester" "acetic acid, dichloro-, propyl ester" "propyl 2,2-dichloroacetate" "acetic acid,2,2-dichloro-, propyl ester" "aceticacid, dichloro-, propyl ester (9ci); propyl dichloroacetate" );

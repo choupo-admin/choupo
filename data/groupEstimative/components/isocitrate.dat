@@ -46,6 +46,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 1; } { group CH; count 2; } { group OH; count 1; } { group COOH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH; count 2; } { group COOH; count 3; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group CH; count 2; } { group OH; count 1; } { group COOH; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-oxidanylpropane-1,2,3-tricarboxylic acid" "isocitric acid" "1-hydroxypropane-1,2,3-tricarboxylic acid" "i-cit" "1-hydroxytricarballylic acid" "d-isocitrate" "1-hydroxy-1,2,3-propanetricarboxylic acid" "3-carboxy-2,3-dideoxy-1-hydroxypropan-1,2,3-tricarboxylic acid" "isocitric acid(8ci)" "1-hydroxytricarballylate" "isocitric acid (8ci)" "threo-d(s)-iso-citrate" );

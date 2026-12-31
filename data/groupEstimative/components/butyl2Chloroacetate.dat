@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH2Cl; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 3; } { group CH2Cl; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 4; } { group Cl; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "butyl 2-chloranylethanoate" "butyl chloroacetate" "n-butyl chloroacetate" "acetic acid, chloro-, butyl ester" "acetic acid, 2-chloro-, butyl ester" "n-butyl-chloroacetate" "chloroacetic acid butyl ester" "2-chloroacetic acid butyl ester" "u415" );

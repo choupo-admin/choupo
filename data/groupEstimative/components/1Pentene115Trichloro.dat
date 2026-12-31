@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 2; } { group CH=C; count 1; } { group CH2Cl; count 1; } { group Cl_C=C_; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH=C; count 1; } { group CH2Cl; count 1; } { group Cl_C=C_; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 3; } { group dCH; count 1; } { group dC; count 1; } { group Cl; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,5-tris(chloranyl)pent-1-ene" "1,1-dichloro-1-pentenyl chloride" "1,1,5-trichloro-1-pentene" "1,1,5-trichloropent-1-ene" );

@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 2; } { group OH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 2; } { group COO; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 2; } { group OH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-methylpropyl 2-oxidanylpropanoate" "isobutyl d-lactate" "2-methylpropyl 2-hydroxypropanoate" "propanoic acid, 2-hydroxy-, 2-methylpropyl ester" "r-(+)-isobutyl lactate" "agn-pc-0d5tit" "isobutyl 2-hydroxypropanoate" "2-methylpropyl 2-hydroxypropionate" "(r)-(+)-lactic acid isobutyl ester" "2-hydroxypropanoic acid 2-methylpropyl ester" );

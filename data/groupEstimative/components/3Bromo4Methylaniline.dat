@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 1; } { group ACCH3; count 1; } { group ACNH2; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 1; } { group ACCH3; count 1; } { group ACNH2; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Br; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-bromanyl-4-methyl-aniline" "3-bromo-p-toluidine" "p-toluidine, 3-bromo-" "3-bromo-4-methyl-phenylamine" "4-amino-2-bromotoluene" "benzenamine, 3-bromo-4-methyl-" "3-bromo-1,4-toluidine" "3-bromo-4-methylphenylamine" "3-bromo-para-toluidine" "3-bromo-4-methylaniline," "3-bromo-4-methylbenzenamine" "grxmmibzrmkadt-uhfffaoysa-" );

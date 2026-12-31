@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 2; } { group C; count 1; } { group CH2=CH; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group C; count 1; } { group CH2=CH; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group C; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-methylhex-5-en-3-ol" "methylaethylallylcarbinol" "5-hexen-3-ol, 3-methyl-" "methylethylallylcarbinol" "methylaethylallylcarbinol [german]" "5-hexen-3-ol, 3-methyl-, (3r)-" "3-methyl-5-hexen-3-ol;4-ethyl-4-methyl-1-buten-4-ol; methylethylallylcarbinol" );

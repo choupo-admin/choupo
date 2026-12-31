@@ -47,6 +47,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group C; count 1; } { group COOH; count 1; } { group Br; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group C; count 1; } { group COOH; count 1; } { group Br; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 1; } { group Br; count 3; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2,2-tris(bromanyl)ethanoic acid" "tribromacetic acid" "2,2,2-tribromoacetic acid" "acetic acid, tribromo-" "acetic acid, 2,2,2-tribromo-" "snpljqbkdvidtaetp@" );

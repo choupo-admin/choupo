@@ -35,6 +35,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 16; } { group AC; count 10; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 16; } { group AC; count 10; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 16; } { group dC_ring; count 10; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dibenzo(b,k)chrysene" "anth(2,1-a)anthrene" "anthraceno(2,1-a)anthracene" "2',1'-anthra-1,2-anthracene" "anthraceno(2',1':1,2)anthracene" "2',1'-anthra-1,2-anthracene;anth[2,1-a]anthrene;anthraceno(2',1':1,2)anthracene;anthraceno[2,1-a]anthracene;" );

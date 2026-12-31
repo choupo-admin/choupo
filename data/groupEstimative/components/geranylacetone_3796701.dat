@@ -85,6 +85,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 4; } { group CH=C; count 2; } { group CH3CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 4; } { group CH=C; count 2; } { group CH3CO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 4; } { group dCH; count 2; } { group dC; count 2; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(5e)-6,10-dimethylundeca-5,9-dien-2-one" "trans-geranylacetone" "dihydropseudoionone" "geranyl acetone" "5,9-undecadien-2-one, 6,10-dimethyl-, (e)-" "geranylacetone, trans-" "(e)-6,10-dimethylundeca-5,9-dien-2-one" "(e)-6,10-dimethyl-5,9-undecadien-2-one" "trans-6,10-dimethyl-5,9-undecadien-2-one" "5,9-undecadien-2-one, 6,10-dimethyl-, (5e)-" "6,10-dimethyl-5,9-undecadien-2-one" "2,6-dimethyl-2,6-undecadien-2-one, trans-" );

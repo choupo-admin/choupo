@@ -78,6 +78,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 1; } { group ACNH2; count 1; } { group ACF; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 1; } { group ACNH2; count 1; } { group ACF; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 1; } { group dC_ring; count 5; } { group F; count 4; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3,4,6-tetrakis(fluoranyl)aniline" "2,4,5,6-tetrafluoroaniline" "benzenamine, 2,3,4,6-tetrafluoro-" "2,3,4,6-tetrafluorophenylamine" "benzenamine,2,3,4,6-tetrafluoro-" "aniline,2,3,4,6-tetrafluoro- (8ci);2,3,4,6-tetrafluoroaniline;4-amino-1,2,3,5-tetrafluorobenzene;" );

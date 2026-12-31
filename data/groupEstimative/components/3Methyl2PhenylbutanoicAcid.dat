@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH; count 1; } { group ACH; count 5; } { group ACCH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH; count 1; } { group ACH; count 5; } { group ACCH; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH; count 2; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-methyl-2-phenyl-butanoic acid" "alpha-isopropylphenylacetic acid" "3-methyl-2-phenyl-butyric acid" "2-isopropyl-2-phenylacetic acid" "3-methyl-2-phenylbutyric acid" "butyric acid, 3-methyl-2-phenyl-" "benzeneacetic acid, alpha-(1-methylethyl)-" "(s)-3-methyl-2-phenyl-butyric acid" "benzeneacetic acid, alpha-(1-methylethyl)- (9ci)" "benzeneacetic acid, a-(1-methylethyl)-, sodium salt(1:1)" );

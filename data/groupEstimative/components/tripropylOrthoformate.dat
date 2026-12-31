@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 3; } { group CH; count 1; } { group CH2O; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 3; } { group CH; count 1; } { group CH2O; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 6; } { group CH; count 1; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-(dipropoxymethoxy)propane" "tri-n-propyl orthoformate" "orthoformic acid tripropyl ester" "tripropoxymethane" "1-(dipropoxy-methoxy)-propane" "rwnxxqfjbalkax-uhfffaoysa-" "orthoformic acid tri-n-propyl ester" "1,1',1''-(methylidynetris(oxy))trispropane" "propane, 1,1',1''-(methylidynetris(oxy))tris-" );

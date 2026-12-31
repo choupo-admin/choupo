@@ -81,6 +81,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 6; } { group C; count 2; } { group C_C; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 6; } { group C; count 2; } { group CtripleC; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 6; } { group C; count 2; } { group tC; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2,7,7-tetramethylocta-3,5-diyne" "bis(tert-butyl)diacetylene" "(tert-c4h9c.equiv.c)2" "3, 2,2,7,7-tetramethyl-" "2,7,7-tetramethyl-3,5-octadiyne" );

@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group OH; count 1; } { group CHNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group OH_p; count 1; } { group CHNH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group OH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2r)-2-azanylpropan-1-ol" "d-alaninol" "(2r)-2-amino-1-propanol" "r-2-amino-1-propanol" "(2r)-2-aminopropan-1-ol" "(r)-2-aminopropan-1-ol" "(2s)-(+)-2-amino-1-hydroxypropane" "1-propanol,2-amino-, (r)-;(-)-2-amino-1-propanol;(-)-2-aminopropanol;(-)-alaninol;(2r)-2-amino-1-propanol;(r)-(-)-2-aminopropanol;(r)-2-aminopropanol;(r)-alaninol;d-2-amino-1-propanol;r-(-)-alaninol;d-ala-ol;" "2a3" );

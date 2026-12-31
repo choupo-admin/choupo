@@ -21,6 +21,7 @@ MW          48.077;      // g/mol [origin=calculated method=formula-sum]
 groups
 {
     unifac ( { group CH3; count 1; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2,2,2-tetradeuterioethanone" "acetaldehyde-d4" "acetaldehyde-d4-" "e(r) uooe(c)" "(1,2,2,2-2h4)acetaldehyde" "acetaldehyde-d4(6ci,7ci,8ci,9ci);tetradeuteroacetaldehyde;perdeuterioacetaldehyde;ethanal-d4;perdeuteroacetaldehyde;" );

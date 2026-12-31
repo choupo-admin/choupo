@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 9; } { group CH2; count 3; } { group CH; count 1; } { group C; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 9; } { group CH2; count 3; } { group CH; count 1; } { group C; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 9; } { group CH2; count 3; } { group CH; count 1; } { group C; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2,4,4,6,6,8-heptamethylnonane" "nonane, 2,2,4,4,6,6,8-heptamethyl-" );

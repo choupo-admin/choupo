@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 16; } { group AC; count 18; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 16; } { group AC; count 18; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 16; } { group dC_ring; count 18; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "benzo[pqr]dinaphtho[8,1,2-bcd:2,1,8-lmn]perylene" "benzo(pqr)dinaphtho(8,1,2-bcd:2,1,8-lmn)perylene" "dibenzo[de,kl]phenanthro[2,1,10,9,8,7-pqrstuv]pentaphene" );

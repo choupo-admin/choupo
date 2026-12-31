@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group COOH; count 1; } { group Cl_C=C_; count 3; } { group C=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group COOH; count 1; } { group Cl_C=C_; count 3; } { group C=C; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dC; count 2; } { group Cl; count 3; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3,3-tris(chloranyl)prop-2-enoic acid" "2,3,3-trichloroacrylic acid" "2,3,3-trichloroprop-2-enoic acid" "perchlorovinylic acid" "trichloroprop-2-enoic acid" "2-propenoic acid, 2,3,3-trichloro-" "acrylicacid, trichloro- (6ci,7ci,8ci); 2,3,3-trichloroacrylic acid; perchlorovinylicacid; trichloroacrylic acid" );

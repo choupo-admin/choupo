@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 5; } { group CH2COO; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 5; } { group CH2COO; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 6; } { group Br; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl 6-bromanylhexanoate" "6-bromohexanoic acid ethyl ester" "ethyl 6-bromocaproate" "ethyl 6-bromocapronate" "ethyl omega-bromocaproate" "ethyl .omega.-bromocaproate" "6-bromocaproic acid ethyl ester" "dxbulvyhticwkt-uhfffaoysa-" "hexanoic acid, 6-bromo-, ethyl ester" "epsilon-bromo-caproic acid, ethyl ester" "q069" "5-carbethoxypentylbromide;6-bromohexanoic acid ethyl ester;ethyl 6-bromocaproate;ethyl6-bromohexanoate;" );

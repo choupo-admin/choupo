@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 1; } { group AC; count 1; } { group CH3CO; count 1; } { group ACF; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 1; } { group AC; count 1; } { group CH3CO; count 1; } { group ACF; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 1; } { group dC_ring; count 5; } { group F; count 4; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-[2,3,4,5-tetrakis(fluoranyl)phenyl]ethanone" "1-(2,3,4,5-tetrafluorophenyl)ethanone" "2',3',4',5'-tertafluoroacetophenone" "2',3',4',5'- tertafluoroacetophenone" "1-(2,3,4,5-tetrafluorophenyl)ethan-1-one" "2' 3' 4' 5'-tetrafluoroacetophenone" "1-acetyl-2,3,4,5-tetrafluorobenzene" "2',3',4',5',-tetrafluoroacetophenone" "2,3,4,5-tetrafluoroacetophenone" "ethanone,1-(2,3,4,5-tetrafluorophenyl)-" "ethanone, 1-(2,3,4,5-tetrafluorophenyl)-" );

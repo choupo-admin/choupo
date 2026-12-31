@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group CH; count 5; } { group OH; count 6; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH; count 5; } { group OH_p; count 1; } { group COOH; count 1; } { group OH_s; count 5; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group CH; count 5; } { group OH; count 6; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2s,3s,4s,5s,6s)-2,3,4,5,6,7-hexakis(oxidanyl)heptanoic acid" "manganese, bis((2.xi.)-d-gluco-heptonato)-" "(2s,3s,4s,5s,6s)-2,3,4,5,6,7-hexahydroxyheptanoic acid" );

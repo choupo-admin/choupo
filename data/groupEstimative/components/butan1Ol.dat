@@ -158,3 +158,7 @@ surfaceTension   // measured-fit
     Tmin  200.0;
     Tmax  390.8;
 }
+groups
+{
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 3; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
+}

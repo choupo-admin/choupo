@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 5; } { group CH2; count 6; } { group C; count 1; } { group CH2=CH; count 1; } { group CH=C; count 3; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 5; } { group CH2; count 6; } { group C; count 1; } { group CH2=CH; count 1; } { group CH=C; count 3; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 5; } { group CH2; count 6; } { group C; count 1; } { group dCH2; count 1; } { group dCH; count 4; } { group dC; count 3; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3,7,11,15-tetramethyl-1,6,10,14-hexadecatetraene-3-ol" "1,6,10,14-hexadecatetraen-3-ol,3,7,11,15-tetramethyl-" "3,7,11,15-tetramethyl-3-hydroxyl-1,6,10,14-hexadecatetraen" "1,6,10,14-hexadecatetraen-3-ol,3,7,11,15-tetramethyl-, (e,e)- (8ci);(e,e)-geranyllinalool;geranyllinalool;linalool, geranyl-;" );

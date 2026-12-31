@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 12; } { group CH2; count 9; } { group CH; count 4; } { group C; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 12; } { group CH2; count 9; } { group CH; count 4; } { group C; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 12; } { group CH2; count 9; } { group CH; count 4; } { group C; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tridecane, 2,2,4,10,12,12-hexamethyl-7-(3,5,5-trimethylhexyl)-" "2,4,10,12,12-hexamethyl-7-(3,5,5-trimethylhexyl)tridecane" "tridecane,2,2,4,10,12,12-hexamethyl-7-(3,5,5-trimethylhexyl)-" "tridecane,2,4,10,12,12-hexamethyl-7-(3,5,5-trimethylhexyl)-" );

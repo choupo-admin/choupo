@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 2; } { group COOH; count 2; } { group _CH2OH_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group COOH; count 2; } { group DOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 4; } { group OH; count 2; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "butanedioic acid;ethane-1,2-diol" "succinic acid ethyleneglycol polymer" "butanedioic acid, polymer with 1,2-ethanediol" "poly(ethylene glycol succinate)" "poly(ethylene succinate)" "butanedioic acid; ethane-1,2-diol" "butanedioicacid,polymerwith1,2-ethanediol;ethylene glycol succinate polyester;poly(ethylene succinate);poly(ethylene glycol succinate);succinate ethylene glycol polyester;ethylene glycol succinate, for gc;poly(ethylene glycol succinate) [liquid phase for gc];ethylene succinate homopolymer" );

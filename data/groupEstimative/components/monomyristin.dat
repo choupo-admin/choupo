@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 13; } { group CH; count 1; } { group OH; count 2; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 13; } { group CH; count 1; } { group OH_p; count 1; } { group CH2COO; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 14; } { group CH; count 1; } { group OH; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3-bis(oxidanyl)propyl tetradecanoate" "2,3-dihydroxypropyl tetradecanoate" "myristin, 1-mono-" "glyceryl monomyristate" "rac-1-myristoylglycerol" "tetradecanoic acid, 2,3-dihydroxypropyl ester" "2,3-dihydroxypropyl myristate" "1-monotetradecanoyl-rac-glycerol" "dl-alpha-myristin" "glycerol monomyristate" "rac-glycerol 1-myristate" "tetradecanoic acid, monoester with 1,2,3-propanetriol" );

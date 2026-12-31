@@ -78,6 +78,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH; count 1; } { group CH3NH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH; count 1; } { group CH3NH; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH; count 1; } { group COOH; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2s)-2-(methylamino)propanoic acid" "n-methylalanine" "l-alanine, n-methyl-" "n-methyl alanine" "methylalanine, dl-" "n-me-l-ala" "h-n-me-ala-oh" "dl-alanine, n-methyl-" "n-" "a-methyl-l-alanine" "(s)-2-(methylamino)propanoic acid" );

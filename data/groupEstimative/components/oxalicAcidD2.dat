@@ -21,6 +21,7 @@ MW          92.046;      // g/mol [origin=calculated method=formula-sum]
 groups
 {
     unifac ( { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group COOH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dideuterio ethanedioate" "oxalic (2h)acid" "ethanedioic acid-d2" "dideuterio oxalate" );

@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } { group CF3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } { group CF3; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH; count 2; } { group C; count 1; } { group F; count 3; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-azanyl-4,4,4-tris(fluoranyl)-3-methyl-butanoic acid" "2-amino-4,4,4-trifluoro-3-methylbutanoic acid" "l-valine, 4,4,4-trifluoro-, (s)-" "valine,4,4,4-trifluoro-" "4,4,4-trifluoro-dl-valine" "dl-valine,4,4,4-trifluoro-;" );

@@ -71,6 +71,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 4; } { group CONHCH2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 4; } { group CONHCH2; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 6; } { group CdO; count 2; } { group NH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-(6-acetamidohexyl)ethanamide" "hexamethylenebisacetamide" "hexamethylene bisacetamide" "n,n'-hexamethylenebisacetamide" "hexamethylenediacetamide" "diacetyldiaminohexane" "n,n'-diacetyl-1,6-hexanediamine" "n,n'-diacetyl-1,6-diaminohexane" "n,n'-diacetylhexamethylenediamine" "n,n'-hexane-1,6-diyldiacetamide" "n,n'-hexamethylene-bis-acetamide" "n,n'-1,6-hexanediylbisacetamide" );

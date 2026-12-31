@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 13; } { group CCl3; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 13; } { group CCl3; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 13; } { group C; count 1; } { group Cl; count 3; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tetradecyl 2,2,2-tris(chloranyl)ethanoate" "trichloroacetic acid, tetradecyl ester" "tetradecyl 2,2,2-trichloroacetate" "acetic acid,2,2,2-trichloro-, tetradecyl ester" "aceticacid, trichloro-, tetradecyl ester (9ci); tetradecyl trichloroacetate" );

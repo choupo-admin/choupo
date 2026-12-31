@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH; count 1; } { group CH3O; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH; count 1; } { group CH3O; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH; count 1; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dimethyl acetal" "ethane, 1,1-dimethoxy-" "dimethylacetal" "acetaldehyde dimethyl acetal" "acetaldehyde, dimethyl acetal" "methyl formyl" "ethylidene dimethyl ether" "dimethoxy ethane" "dimethyl aldehyde" "acetaldehyde methyl acetal" "3-methyl-2,4-dioxapentane" "dimethoxyethan" );

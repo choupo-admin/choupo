@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 13; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 13; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 13; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "pentadecylic acid" "n-pentadecanoic acid" "pentadecyclic acid" "n-pentadecylic acid" "c15:0" "f15" "pentadecyclate" "n-pentadecylate" "n-pentadecanoate" "pentadecans&#xe4;ure" "9b1c70c0-ef6e-4fcf-a3d3-daccdccf791c" );

@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 10; } { group C; count 5; } { group C_C; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 10; } { group CtripleC; count 5; } { group c-C; count 5; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 10; } { group tC; count 10; } { group C_ring; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3,3,6,6,9,9,12,12,15,15-decamethylcyclopentadeca-1,4,7,10,13-pentayne" "decamethyl-(5)pericyclyne" );

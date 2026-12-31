@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 1; } { group CH2=CH; count 1; } { group CH3O; count 1; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH2=CH; count 1; } { group CH3O; count 1; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group dCH2; count 1; } { group dCH; count 1; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-ethenoxy-2-methoxy-ethane" "ethene, (2-methoxyethoxy)-" "vinyl 2-methoxyethyl ether" "ethane, 1-methoxy-2-(vinyloxy)-" "2-methoxyethyl ethenyl ether" "1-methoxy-2-(vinyloxy)ethane" "1-methoxy-2-vinyloxyethane" "ether, 2-methoxyethyl vinyl" "ethylene glykol methyl vinyl ether" "1-ethenoxy-2-methoxyethane" "ethene,(2-methoxyethoxy)-" "methylvinylether ethylenglykolu" );

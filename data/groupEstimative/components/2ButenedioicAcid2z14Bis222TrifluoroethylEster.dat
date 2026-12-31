@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 2; } { group CH=CH; count 1; } { group CF3; count 2; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH=CH; count 1; } { group CF3; count 2; } { group COO; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group C; count 2; } { group dCH; count 2; } { group F; count 6; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "bis[2,2,2-tris(fluoranyl)ethyl] but-2-enedioate" "bis(2,2,2-trifluoroethyl)maleate 97%" "bis(2,2,2-trifluoroethyl) but-2-enedioate" "2-butenedioic acid bis(2,2,2-trifluoroethyl) ester" "2-butenedioicacid (2e)-, bis(2,2,2-trifluoroethyl) ester (9ci); 2-butenedioic acid (e)-,bis(2,2,2-trifluoroethyl) ester; fumaric acid, bis(2,2,2-trifluoroethyl) ester(6ci,8ci); bis(1,1-dihydrotrifluoroethyl) fumarate" "2-butenedioicacid (2z)-, bis(2,2,2-trifluoroethyl) ester (9ci); 2-butenedioic acid (z)-,bis(2,2,2-trifluoroethyl) ester; di(2,2,2-trifluoroethyl) maleate" );

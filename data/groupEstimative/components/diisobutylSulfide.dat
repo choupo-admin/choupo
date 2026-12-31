@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 1; } { group CH; count 2; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 1; } { group CH; count 2; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 2; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-methyl-1-(2-methylpropylsulfanyl)propane" "isobutyl sulfide" "isobutylsulfhydrate" "diisobutyl sulfide hydrate" "propane, 1,1'-thiobis[2-methyl-" "di(2-methylpropyl)sulfide hydrate" "propane, 1,1'-thiobis(2-methyl-" "sulfide, diisobutyl-, hydrate" "2-methyl-1-(2-methylpropylthio)propane" "sulfide, hydrate" "isobutyl sulfide (8ci)" "propane,1'-thiobis[2-methyl-" );

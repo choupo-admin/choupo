@@ -47,6 +47,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } { group CONHCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } { group CONHCH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 2; } { group CdO; count 1; } { group COOH; count 1; } { group NH2; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-[[(2s)-2-azanyl-4-methyl-pentanoyl]amino]ethanoic acid" "n-l-leucylglycine" "l-leu-gly" "(s)-2-(2-amino-4-methylpentanamido)acetic acid" "l-leucylglycin" "leucyl-glycine" "l-leucyl-glycine" "h-leu-gly-oh" "glycine, n-l-leucyl-" "glycine, leucyl- (9ci)" "2-[[(2s)-2-amino-4-methylpentanoyl]amino]acetic acid" "dl-leucylglycine;2-(2-amino-4-methylpentanoylamino)acetic acid;" );

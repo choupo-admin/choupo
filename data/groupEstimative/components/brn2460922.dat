@@ -21,6 +21,7 @@ MW          270.331;      // g/mol [origin=calculated method=formula-sum]
 groups
 {
     unifac ( { group ACH; count 10; } { group AC; count 7; } { group ACCH3; count 1; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 10; } { group AC; count 7; } { group ACCH3; count 1; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 10; } { group dC_ring; count 8; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "12-methylbenzo[a]anthracene-7-carbaldehyde" "12-methylbenz(a)anthracene-7-carboxaldehyde" "benz(a)anthracene-7-carboxaldehyde, 12-methyl-" "12-methyltetraphene-7-carbaldehyde" "benz[a]anthracene-7-carboxaldehyde,12-methyl-" "12-methylbenz[a]anthracene-7-carboxaldehyde;7-formyl-12-methylbenz[a]anthracene" );

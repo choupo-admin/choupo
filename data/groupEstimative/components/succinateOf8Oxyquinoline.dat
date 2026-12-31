@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 2; } { group ACH; count 3; } { group ACOH; count 1; } { group C5H3N; count 1; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group ACH; count 5; } { group AC; count 1; } { group ACOH; count 1; } { group AC2HN; count 1; } { group COOH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group dCH_ring; count 6; } { group dC_ring; count 3; } { group OH_phenol; count 1; } { group COOH; count 2; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "butanedioic acid;quinolin-8-ol" "8-hydroxyquinoline succinate" "8-quinolinol, succinate (salt)" "butanedioic acid, compounds, compd. with 8-quinolinol" "butanedioic acid; quinolin-8-ol" "quinolin-8-ol butanedioate (1:1)" );

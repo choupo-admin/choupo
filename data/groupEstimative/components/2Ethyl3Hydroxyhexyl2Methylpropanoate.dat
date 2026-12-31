@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 4; } { group CH; count 3; } { group OH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 4; } { group CH; count 3; } { group COO; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 4; } { group CH; count 3; } { group OH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2-ethyl-3-oxidanyl-hexyl) 2-methylpropanoate" "propanoic acid, 2-methyl-, 2-ethyl-3-hydroxyhexyl ester" "(2-ethyl-3-hydroxyhexyl) 2-methylpropanoate" "isobutyric acid 2-ethyl-3-hydroxyhexyl ester" );

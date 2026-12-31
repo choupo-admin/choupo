@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 3; } { group CH; count 3; } { group CH=CH; count 1; } { group CH2Cl; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH=CH; count 1; } { group CH2Cl; count 1; } { group COO; count 1; } { group c-CH2; count 2; } { group c-CH; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group CH2_ring; count 2; } { group CH_ring; count 3; } { group dCH_ring; count 2; } { group Cl; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "5-bicyclo[2.2.1]hept-2-enylmethyl 2-chloranylethanoate" "sipomer cca" "5-[(chloroacetoxy)methyl]-2-norbornene" "5-((chloroacetoxy)methyl)-2-norbornene" "bicyclo(2.2.1)hept-5-en-2ylmethyl chloroacetate" "bicyclo(2.2.1)hept-5-en-2-ylmethyl chloroacetate" "acetic acid, chloro-, 5-norbornen-2-ylmethyl ester" "bicyclo(2.2.1)hept-5-en-2-ylmethyl monochloroacetate" "acetic acid, chloro-, bicyclo(2.2.1)hept-5-en-2-ylmethyl ester" "acetic acid, chloro-, bicyclo(2.2.1)hept-5-en-2ylmethyl ester" "acetic acid, 2-chloro-, bicyclo(2.2.1)hept-5-en-2-ylmethyl ester" "acetic acid, 2-chloro-, bicyclo[2.2.1]hept-5-en-2-ylmethyl ester" );

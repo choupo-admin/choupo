@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 12; } { group CH2O; count 2; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 12; } { group CH2O; count 2; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 14; } { group O; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(2-dodecoxyethoxy)ethanoic acid" "sodium laureth-11 carboxylate" "sodium laureth-13 carboxylate" "sodium laureth-14 carboxylate" "sodium laureth-17 carboxylate" "2-(2-dodecoxyethoxy)acetic acid" "polyethylene glycol (5) lauryl ether carboxylic acid, sodium salt" "laureth-5 carboxylic acid, sodium salt" "laureth-6 carboxylic acid, sodium salt" "laureth-11 carboxylic acid, sodium salt" "laureth-13 carboxylic acid, sodium salt" "laureth-14 carboxylic acid, sodium salt" );

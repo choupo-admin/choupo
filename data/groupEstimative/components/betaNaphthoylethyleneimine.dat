@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 7; } { group AC; count 3; } { group CON_CH2_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 7; } { group AC; count 3; } { group AM_CH2_2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 2; } { group dCH_ring; count 7; } { group dC_ring; count 3; } { group CdO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "aziridin-1-yl(naphthalen-2-yl)methanone" "aziridine, 1-(2-naphthoyl)-" "1-(2-naphthoyl)-aziridine" "1-(2-naphthalenylcarbonyl)aziridine" "aziridine, 1-(2-naphthalenylcarbonyl)-" );

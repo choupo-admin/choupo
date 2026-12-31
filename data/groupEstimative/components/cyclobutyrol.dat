@@ -72,6 +72,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 6; } { group CH; count 1; } { group C; count 1; } { group OH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group COOH; count 1; } { group c-CH2; count 5; } { group c-C; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group CH2_ring; count 5; } { group C_ring; count 1; } { group OH; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(1-oxidanylcyclohexyl)butanoic acid" "ciclobutirol" "cyclobutyrolum" "cyclobutyral" "hebucol" "1-cyclohexanol-alpha-butyric acid" "alpha-(1-hydroxycyclohexyl)butyric acid" "1-hydroxy-alpha-ethylcyclohexylacetic acid" "alpha-ethyl-1-hydroxycyclohexaneacetic acid" "2-(1-hydroxycyclohexyl)butanoic acid" "cyclobutyrolum [inn-latin]" "(rs)-2-(1-hydroxycyclohexyl)buttersaeure" );

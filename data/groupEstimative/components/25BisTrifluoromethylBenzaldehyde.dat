@@ -21,5 +21,6 @@ MW          242.118;      // g/mol [origin=calculated method=formula-sum]
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 3; } { group CHO; count 1; } { group CF3; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 3; } { group CHO; count 1; } { group CF3; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 2; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group F; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }

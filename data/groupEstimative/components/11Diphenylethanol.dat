@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group C; count 1; } { group ACH; count 10; } { group AC; count 2; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group C; count 1; } { group ACH; count 10; } { group AC; count 2; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group C; count 1; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "benzhydrol, .alpha.-methyl-" "diphenylmethylcarbinol" "methyldiphenylcarbinol" "alpha-methylbenzhydrol" "1,1-diphenyl-1-ethanol" "benzenemethanol, .alpha.-methyl-.alpha.-phenyl-" "1,1-diphenylethan-1-ol" "a-methylbenzhydrol" "1,1-diphenyl-ethanol" ".alpha.-methylbenzhydrol" "alpha-methylbenzhydryl alcohol" "1,1-diphenyl ethanol" );

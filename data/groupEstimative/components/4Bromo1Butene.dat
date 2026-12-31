@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 2; } { group CH2=CH; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH2=CH; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group dCH2; count 1; } { group dCH; count 1; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-bromanylbut-1-ene" "4-bromobut-1-ene" "1-butene, 4-bromo-" "3-butenyl bromide" "4-bromo-1-buten" "4-bromo-but-1-ene" "homoallyl bromide" "1-bromo-3-butene" "sjphabijuh@" "4-bromo-1 butene" "3-buten-1-yl bromide" );

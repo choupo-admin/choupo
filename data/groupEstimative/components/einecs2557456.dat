@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 26; } { group CH; count 1; } { group CH=C; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 26; } { group CH=C; count 1; } { group COO; count 1; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 26; } { group dCH; count 1; } { group CH_ring; count 1; } { group dC_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(4z)-4-pentadecylidene-3-tetradecyl-oxetan-2-one" "4-pentadecylidene-3-tetradecyloxetan-2-one" "(4z)-4-pentadecylidene-3-tetradecyloxetan-2-one" "2-oxetanone 3-c12-16-alkyl-4-c13-17-alkylidene derivatives" "2-oxetanone, 3-c12-16-alkyl-4-c13-17-alkylidene derivs." );

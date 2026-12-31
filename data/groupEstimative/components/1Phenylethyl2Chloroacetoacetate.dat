@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group ACH; count 5; } { group ACCH; count 1; } { group CH3CO; count 1; } { group CHCl; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 5; } { group ACCH; count 1; } { group CH3CO; count 1; } { group CHCl; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH; count 2; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group Cl; count 1; } { group CdO; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-phenylethyl 2-chloranyl-3-oxidanylidene-butanoate" "1-phenylethyl 2-chloro-3-oxobutanoate" "butanoic acid, 2-chloro-3-oxo-, 1-phenylethyl ester" "alpha-methylbenzyl 2-chloroacetoacetate" "2-chloro-3-oxo-butanoic acid 1-phenylethyl ester" );

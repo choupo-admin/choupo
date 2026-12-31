@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 2; } { group CH; count 4; } { group OH; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH; count 4; } { group OH_p; count 2; } { group OH_s; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group CH; count 4; } { group OH; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2s,3s,4s,5s)-hexane-1,2,3,4,5,6-hexol" "mannitolum" "maniton s" "mannit p" "d-(-)-mannitol" "brightmoon" "pearlitol" "mannogem ez" "perteck m" "d-mannit" "mannit s" "parteck delta m" );

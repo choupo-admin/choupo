@@ -89,6 +89,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 17; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 17; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 18; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl icosanoate" "eicosanoic acid, methyl ester" "methyl arachisate" "methyl eicosanoate" "arachidic acid methyl ester" "arachidic acid methylester" "icosanoic acid methyl ester" "eicosanoic acid methyl ester" "eicosanoic acid methyl ester (fame mix)" "4b020cf8-8307-42ee-ae7f-95190ab03dfa" "arachicacid methyl ester;arachidic acid methyl ester;methyl arachate;methylarachidate;methyl eicosanoate;" );

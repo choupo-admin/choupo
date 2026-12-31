@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 1; } { group C; count 1; } { group ACH; count 10; } { group AC; count 1; } { group ACCH; count 1; } { group CHNH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 1; } { group C; count 1; } { group ACH; count 10; } { group AC; count 1; } { group ACCH; count 1; } { group CHNH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 1; } { group CH; count 2; } { group C; count 1; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-tert-butyl-4,4-diphenyl-butan-2-amine" "terodilinum [inn-latin]" "terodiline [inn:ban:jan]" "n-tert-butyl-4,4-diphenylbutan-2-amine" "propylamine, n-tert-butyl-1-methyl-3,3-diphenyl-" "benzenepropanamine, n-(1,1-dimethylethyl)-alpha-methyl-gamma-phenyl-" "benzenepropanamine, n-(1,1-dimethylethyl)-.alpha.-methyl-.gamma.-phenyl-" "terodilina" "terodilinum" "agn-pc-00nrtp" "n-tert-butyl-1-methyl-3,3-diphenylpropylamine" "n-tert-butyl-3,3-diphenyl-1-methylpropylamine" );

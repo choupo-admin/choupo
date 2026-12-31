@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 1; } { group CH3O; count 1; } { group CF3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH3O; count 1; } { group CF3; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group C; count 1; } { group F; count 3; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,1-tris(fluoranyl)-2-methoxy-ethane" "1,1,1-trifluoro-2-methoxyethane" "ethane,1,1,1-trifluoro-2-methoxy-" "ethane, 1,1,1-trifluoro-2-methoxy-" "ether,methyl 2,2,2-trifluoroethyl (6ci,8ci); 1,1,1-trifluoro-2-methoxyethane;2,2,2-trifluoroethyl methyl ether; r-e 143a" );

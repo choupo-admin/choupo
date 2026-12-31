@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH2CN; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CH2CN; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 3; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "pentanenitrile" "butyl cyanide" "n-valeronitrile" "1-cyanobutane" "1-butyl cyanide" "n-butyl cyanide" "agn-pc-0d3aby" "1-butyl cyanide;1-cyanobutane;butane, 1-cyano-;butyl cyanide;n-butyl cyanide;n-pentanenitrile;n-valeronitrile;pentanenitrile;" );

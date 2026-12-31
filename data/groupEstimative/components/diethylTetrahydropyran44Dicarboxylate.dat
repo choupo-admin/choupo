@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 5; } { group C; count 1; } { group FCH2O; count 1; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group c-CH2OCH2; count 1; } { group COO; count 2; } { group c-CH2; count 2; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH2_ring; count 4; } { group C_ring; count 1; } { group O_ring; count 1; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "diethyl oxane-4,4-dicarboxylate" "diethyl tetrahydro-4h-pyran-4,4-dicarboxylate" "ilumjwcfqofdma-uhfffaoysa-" "oxane-4,4-dicarboxylic acid diethyl ester" "diethyl dihydro-2h-pyran-4,4(3h)-dicarboxylate" );

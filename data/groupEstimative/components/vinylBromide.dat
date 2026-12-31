@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2=CH; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH2; count 1; } { group dCH; count 1; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "bromanylethene" "bromoethylene" "ethene, bromo-" "bromoethene" "monobromoethylene" "vinylbromid" "polyvinylbromide" "polybromoethylene" "1-bromoethylene" "polyvinyl bromide" "bromure de vinyle" "ethylene, bromo-" );

@@ -73,6 +73,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group COOH; count 1; } { group CF3; count 1; } { group CF2; count 9; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group COOH; count 1; } { group CF3; count 1; } { group CF2; count 9; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 10; } { group F; count 21; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,11-henicosakis(fluoranyl)undecanoic acid" "henicosafluoroundecanoic acid" "perfluoro-n-undecanoic acid" "eicosafluorondecanoic acid" "2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,11-heneicosafluoroundecanoic acid" "2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,11-henicosafluoroundecanoic acid" "undecanoic acid,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,11-heneicosafluoro-" "undecanoicacid, heneicosafluoro- (6ci,8ci,9ci); heneicosafluoroundecanoic acid;perfluoroundecanoic acid; perfluoroundecylic acid" );

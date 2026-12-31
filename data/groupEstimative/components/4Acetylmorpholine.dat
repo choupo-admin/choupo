@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group FCH2O; count 1; } { group CON_CH2_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group c-CH2OCH2; count 1; } { group AM_CH2_2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2_ring; count 4; } { group O_ring; count 1; } { group CdO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-morpholin-4-ylethanone" "n-acetylmorpholine" "morpholine, 4-acetyl-" "1-morpholinoethanone" "ethanone, 1-(4-morpholinyl)-" "n-acetylmorfolin" "n-acetyl morpholine" "1-(4-morpholinyl)ethanone" "1-(morpholin-4-yl)ethanone" "q128" );

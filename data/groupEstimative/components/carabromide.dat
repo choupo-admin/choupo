@@ -72,6 +72,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 2; } { group C; count 1; } { group Br; count 1; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group C; count 1; } { group Br; count 1; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group C; count 1; } { group Br; count 1; } { group CdO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-bromanyl-2-ethyl-butanamide" "neuronal" "carbromide" "diethylbromoacetamide" "butanamide, 2-bromo-2-ethyl-" "butyramide, 2-bromo-2-ethyl-" "2-bromo-2-ethylbutyramide" "2-ethyl-2-bromobutyramide" "2-bromo-2,2-diethylacetamide" "2-bromo-2-ethylbutanamide" "bromodiethylacetamide" "butanamide,2-bromo-2-ethyl-" );

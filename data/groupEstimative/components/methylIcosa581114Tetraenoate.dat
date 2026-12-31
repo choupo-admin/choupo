@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 9; } { group CH=CH; count 4; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 9; } { group CH=CH; count 4; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 10; } { group dCH; count 8; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "agn-pc-00b9q5" "5,8,11,14-eicosatetraenoic acid, methyl ester" "5,8,11,14-eicosatetraenoicacid, methyl ester, (5z,8z,11z,14z)-" "5,8,11,14-eicosatetraenoicacid, methyl ester, (all-z)- (8ci); arachidonic acid, methyl ester (6ci,7ci);methyl 5z,8z,11z,14z-eicosatetraenoate; methylall-cis-5,8,11,14-eicosatetraenoate; methyl arachidonate; methylcis,cis,cis,cis-eicosa-5,8,11,14-tetraenoate" );

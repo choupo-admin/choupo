@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 3; } { group ACCl; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group ACCl; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Cl; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2,3-tris(chloranyl)benzene" "vic-trichlorobenzene" "benzene, 1,2,3-trichloro-" "trichlorobenzene" "1,2,6-trichlorobenzene" "benzene, trichloro-" "1,2,3-trichlorbenzene" "1,2,3-tcb" "trichlorbenzene" "*chlorobenzens" "trichlorobenzenes" "invalon tc" );

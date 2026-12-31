@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 5; } { group CH; count 2; } { group CH3NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group CH3NH; count 1; } { group c-CH2; count 4; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-cyclopentyl-n-methyl-propan-2-amine" "cyclopentadrin" "cyclonarol" "cyclopentamin" "cyklosan" "sinos" "cyclopentaminum [inn-latin]" "cyclopentamine (pharmacetical)" "1-cyclopentyl-n-methylpropan-2-amine" "2-cyclopentyl-n,1-dimethylethylamine" "n,alpha-dimethylcyclopentaneethylamine" "cyclopentaneethanamine, n,.alpha.-dimethyl-" );

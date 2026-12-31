@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 2; } { group ACH; count 5; } { group ACCH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group ACH; count 5; } { group ACCH; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl 2-phenylbutanoate" "2-phenylbutyric acid, ethyl ester" "benzeneacetic acid, .alpha.-ethyl-, ethyl ester" "butyric acid, 2-phenyl-, ethyl ester" "ethyl alpha-phenylbutyrate" "dl-ethyl 2-phenyl-mutyrate" "ethyl .alpha.-phenylbutyrate" "2-phenyl-butyric acid ethyl ester" "benzeneacetic acid, ?-ethyl-, ethyl ester" "benzeneacetic acid, a-ethyl-, ethyl ester" "benzeneacetic acid, alpha-ethyl-, ethyl ester" "butyric acid, 2-phenyl-, ethyl ester (8ci)" );

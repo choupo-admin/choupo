@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group CH; count 1; } { group CH3NH; count 1; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH; count 1; } { group CH3NH; count 1; } { group COOH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group COOH; count 2; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2r)-2-(methylamino)butanedioic acid" "nmda" "n-methyl-d-aspartate" "n-methylaspartate" "methyl aspartic acid" "n-methyl aspartic acid" "n-me-d-asp-oh" "d-aspartic acid, n-methyl-" "(r)-2-(methylamino)succinic acid" "n-methyl-d-aspartic acid, hydrate" "aspartic acid, n-methyl-" "n-methyl-<scp" );

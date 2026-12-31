@@ -80,6 +80,7 @@ surfaceTension   // network, screening only
 groups
 {
     unifac ( { group ACH; count 5; } { group AC; count 1; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group AC; count 1; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 5; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "benzoic aldehyde" "benzenecarbonal" "artificial almond oil" "phenylmethanal" "benzenecarboxaldehyde" "benzenemethylal" "benzene carboxaldehyde" "oil of bitter almond" "benzaldehyde ffc" "benzene carbaldehyde" "benzanoaldehyde" "benzoyl hydride" );

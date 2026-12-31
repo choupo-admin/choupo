@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2=C; count 1; } { group CH_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2=C; count 1; } { group CHtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH2; count 1; } { group dC; count 1; } { group tCH; count 1; } { group tC; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-methylbut-1-en-3-yne" "1-buten-3-yne, 2-methyl-" "2-methyl-1-buten-1-yne" "2-methyl-1-butene-3-yne" "2-methyl-1-butenyne" "2-methylbutenyne" "3-methyl-3-buten-1-yne" "3-methyl-3-butene-1-yne" "isopropenylacetylene" "valylene" "BRN 0969175" "ai3-25132" );

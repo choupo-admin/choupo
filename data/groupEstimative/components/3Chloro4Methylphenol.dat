@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 3; } { group ACCH3; count 1; } { group ACOH; count 1; } { group ACCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group ACCH3; count 1; } { group ACOH; count 1; } { group ACCl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Cl; count 1; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-chloranyl-4-methyl-phenol" "phenol, 3-chloro-4-methyl-" "3-chloro-p-cresol" "p-cresol, 3-chloro-" "3-chloro-4-methyl-phenol" "2-chloro-4-hydroxytoluene" "2-chloro-4-methyl-phenol" "phenol,3-chloro-4-methyl-" "p-cresol, 3-chloro- (8ci)" );

@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 6; } { group CH2; count 2; } { group C; count 2; } { group CH2=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 6; } { group CH2; count 2; } { group C; count 2; } { group CH2=C; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 6; } { group CH2; count 2; } { group C; count 2; } { group dCH2; count 1; } { group dC; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-heptene, 2,4,4,6,6-pentamethyl-" "2,4,4,6,6-pentamethylheptene-1" );

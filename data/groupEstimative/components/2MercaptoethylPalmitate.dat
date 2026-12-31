@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 14; } { group CH2COO; count 1; } { group CH2SH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 14; } { group CH2COO; count 1; } { group CH2SH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 16; } { group COO; count 1; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-sulfanylethyl hexadecanoate" "2-sulfanylethyl palmitate" "hexadecanoic acid, 2-mercaptoethyl ester" "2-mercaptoethyl hexadecanoate" "hexadecanoic acid,2-mercaptoethyl ester" "palmiticacid, 2-mercaptoethyl ester (8ci); 1-hexadecanoyloxy-2-ethanethiol;2-mercaptoethyl hexadecanoate; 2-mercaptoethyl palmitate; b-mercaptoethyl palmitate" );

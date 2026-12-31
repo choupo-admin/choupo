@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH=C; count 1; } { group CH3CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CH=C; count 1; } { group CH3CO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 2; } { group dCH; count 1; } { group dC; count 1; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "6-methylhept-5-en-2-one" "sulcatone" "methylheptenone" "heptenone, methyl-" "2-methyl-2-hepten-6-one" "6-methyl-5-heptene-2-one" "2-methyl-6-oxo-2-heptene" "2-oxo-6-methylhept-5-ene" "6-methyl-5-hepten-2-one (natural)" "6-methyl-hept-5-en-2-one" "6-methylheptan-5-ene-2-one" "0vt" );

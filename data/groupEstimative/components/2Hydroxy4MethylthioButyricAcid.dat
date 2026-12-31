@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 2; } { group CH; count 1; } { group OH; count 1; } { group COOH; count 1; } { group CH3S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH; count 1; } { group COOH; count 1; } { group OH_s; count 1; } { group CH3S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group OH; count 1; } { group COOH; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-methylsulfanyl-2-oxidanyl-butanoic acid" "alimet" "desmeninol" "mha acid" "butanoic acid, 2-hydroxy-4-(methylthio)-" "mha-fa" "methionine hydroxy analog" "2-hydroxy-4-(methylthio)butanoic acid" "dl-2-hydroxy-4-methylthiobuttersaeure" "2-hydroxy-4-(methylthio) butanoic acid" "2-hydroxy-4-(methylsulfanyl)butanoic acid" "butyric acid, 2-hydroxy-4-(methylthio)-" );

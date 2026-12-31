@@ -79,6 +79,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 5; } { group AC; count 2; } { group ACCl; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group AC; count 2; } { group ACCl; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 5; } { group dC_ring; count 5; } { group Cl; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,3,7-tris(chloranyl)naphthalene" "naphthalene, 1,3,7-trichloro-" "pcn 21" );

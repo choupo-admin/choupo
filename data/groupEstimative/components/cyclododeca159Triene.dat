@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 6; } { group CH=CH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 3; } { group c-CH2; count 6; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 6; } { group dCH_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,5,9-cyclododecatriene" "cis,trans,trans-1,5,9-cyclododecatriene" "(1z,5e,9e)-cyclododeca-1,5,9-triene" "1,5,9-cyclododecatriene, (1e,5e,9z)-" "1,5,9-butadiene trimer" );

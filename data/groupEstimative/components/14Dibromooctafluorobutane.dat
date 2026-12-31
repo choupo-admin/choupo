@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group Br; count 2; } { group CF2; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group Br; count 2; } { group CF2; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 4; } { group F; count 8; } { group Br; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,4-bis(bromanyl)-1,1,2,2,3,3,4,4-octakis(fluoranyl)butane" "1,4-dibromoperfluorobutane" "1,4-dibromo-1,1,2,2,3,3,4,4-octafluorobutane" "butane,1,4-dibromo-1,1,2,2,3,3,4,4-octafluoro-" );

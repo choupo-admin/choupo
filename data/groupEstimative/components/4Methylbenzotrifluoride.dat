@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 4; } { group AC; count 1; } { group ACCH3; count 1; } { group CF3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 1; } { group ACCH3; count 1; } { group CF3; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group C; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group F; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-methyl-4-(trifluoromethyl)benzene" "p-methylbenzotrifluoride" "4-(trifluoromethyl)toluene" "alpha,alpha,alpha-trifluoro-p-xylene" "benzene, 1-methyl-4-(trifluoromethyl)-" "1-methyl-4-(trifluormethyl)benzol" "4-methyl-1-(trifluoromethyl)benzene" "1-methyl-4-(trifluoromethyl)-benzene" "p-xylene, .alpha.,.alpha.,.alpha.-trifluoro-" );

@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 5; } { group CH; count 1; } { group CH3O; count 2; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 5; } { group CH; count 1; } { group CH3O; count 2; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 6; } { group CH; count 1; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "hexane, 1-(2,2-dimethoxyethoxy)-" "hexoxy dimethyl acetal" "hexoxyacetaldehyde dimethyl acetal" "acetaldehyde, (hexyloxy)-, dimethyl acetal" "hexoxyacetaldehyde dimethylacetal" "2-hexoxyacetaldehyde dimethylacetal" "2-hexoxyacetaldehyde dimethyl acetal" );

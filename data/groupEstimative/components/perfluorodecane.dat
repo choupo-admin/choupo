@@ -78,6 +78,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CF3; count 2; } { group CF2; count 8; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CF3; count 2; } { group CF2; count 8; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 10; } { group F; count 22; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,10-docosafluorodecane" "decane, 1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,10-docosafluoro-" "decane, docosafluoro-" "docosafluorodecane" "perfluoro-n-decane" "BRN 1810507" "n-perfluorodecane" "1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,10-docosakis(fluoranyl)decane" "perfluorooctylethane" "perfluorodecane 95%" "dsstox_cid_9059" "dsstox_rid_78664" );

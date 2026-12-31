@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 4; } { group CH; count 3; } { group CH3N; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3N; count 1; } { group Br; count 1; } { group c-CH2; count 4; } { group c-CH; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 3; } { group Br; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-bromanyl-8-methyl-8-azabicyclo[3.2.1]octane" "8-azabicyclo(3.2.1)octane, 3-bromo-8-methyl-, endo-" "8-azabicyclo(3.2.1)octane, 3-bromo-8-methyl-, exo-" "8-azabicyclo[3.2.1]octane,3-bromo-8-methyl-endo-" "8-azabicyclo[3.2.1]octane,3-bromo-8-methyl-exo-" "(1r,5s)-3-bromo-8-methyl-8-azabicyclo[3.2.1]octane" );

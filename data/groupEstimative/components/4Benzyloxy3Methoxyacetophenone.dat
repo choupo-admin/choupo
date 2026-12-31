@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 8; } { group AC; count 4; } { group CH3CO; count 1; } { group CH3O; count 1; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 8; } { group AC; count 4; } { group CH3CO; count 1; } { group CH3O; count 1; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group dCH_ring; count 8; } { group dC_ring; count 4; } { group O; count 2; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-(3-methoxy-4-phenylmethoxy-phenyl)ethanone" "1-(4-(benzyloxy)-3-methoxyphenyl)ethanone" "4'-benzyloxy-3'-methoxyacetophenone" "1-[4-(benzyloxy)-3-methoxyphenyl]ethanone" "acetophenone, 4'-(benzyloxy)-3'-methoxy-" "1-(3-methoxy-4-phenylmethoxyphenyl)ethanone" "1-acetyl-3-methoxy-4-(phenylmethoxy)benzene" "1-(3-methoxy-4-(phenylmethoxy)phenyl)ethanone" "1-[4-(benzyloxy)-3-methoxyphenyl]ethan-1-one" "1-[3-methoxy-4-(phenylmethoxy)phenyl]ethanone" "ethanone,1-[3-methoxy-4-(phenylmethoxy)phenyl]-" "ethanone, 1-(3-methoxy-4-(phenylmethoxy)phenyl)-" );

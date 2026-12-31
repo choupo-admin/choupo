@@ -90,6 +90,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 10; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 10; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 10; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "undecan-1-ol" "undecanol" "n-undecanol" "hendecyl alcohol" "1-hendecanol" "n-undecyl alcohol" "tip-nip" "hendecanoic alcohol" "n-undecan-1-ol" "alcohol c-11" "decyl carbinol" "n-hendecylenic alcohol" );

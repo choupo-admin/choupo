@@ -72,6 +72,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 2; } { group C; count 2; } { group OH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 2; } { group C; count 2; } { group OH_t; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 2; } { group C; count 2; } { group OH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,5-dimethylhexane-2,5-diol" "2,5-hexanediol, 2,5-dimethyl-" "1,1,4,4-tetramethyl-1,4-butanediol" "2,5-dihydroxy-2,5-dimethylhexane" "dimethylhexanediol" "2,5-dimethylhexanediol" "2,5-dimethyl-hexane-2,5-diol" "1,4,4-tetramethyl-1,4-butanediol" "l099" );

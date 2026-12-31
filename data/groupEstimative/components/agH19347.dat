@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 5; } { group CH; count 5; } { group CH2=CH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 1; } { group COO; count 1; } { group c-CH2; count 5; } { group c-CH; count 5; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH2; count 1; } { group dCH; count 1; } { group CH2_ring; count 5; } { group CH_ring; count 5; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-propenoic acid,octahydro-4,7-methano-1h-inden-5-yl ester" "acrylicacid, hexahydro-4,7-methanoindan-5-yl ester (7ci,8ci); 4,7-methanoindan-5-ol,hexahydro-, acrylate (8ci); dicyclopentanyl acrylate; fa 513a; fa 513as;fancryl 513a; fancryl fa 513a; mpl 209s; tetrahydrodicyclopentadienyl acrylate;tricyclo[5.2.1.02,6]decanyl acrylate; tricyclodecanyl acrylate" );

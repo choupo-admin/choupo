@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2=CH; count 1; } { group HCOO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 1; } { group HCOO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH2; count 1; } { group dCH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethenyl methanoate" "formic acid, vinyl ester" "formic acid, ethenyl ester" "vinyl methanoate" "ethenyl formate" "vinylester kyseliny mravenci" "gfjvxxwopwlrnu-uhfffaoysa-" "formic acid, ethenylester (9ci)" );

@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH2COO; count 1; } { group I; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CH2COO; count 1; } { group I; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 3; } { group I; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl 3-iodanylpropanoate" "ethyl-3-iodopropionate" "ethyl beta-iodopropionate" "ethyl 3-iodopropionate" "propanoic acid,3-iodo-, ethyl ester" "propionicacid, 3-iodo-, ethyl ester (7ci,8ci);3-iodopropanoic acid ethyl ester;ethyl3-iodopropanoate;ethyl 3-iodopropionate;" );

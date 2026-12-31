@@ -21,6 +21,7 @@ MW          102.133;      // g/mol [origin=calculated method=formula-sum]
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 3; } { group HCOO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 3; } { group HCOO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "butyl methanoate" "n-butyl formate" "formic acid, butyl ester" "n-butyl methanoate" "formic acid butyl ester" "n-butylformate" "butylester kyseliny mravenci" );

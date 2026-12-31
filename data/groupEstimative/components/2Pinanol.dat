@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 3; } { group CH; count 2; } { group C; count 2; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group c-CH2; count 3; } { group c-CH; count 2; } { group c-C; count 2; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2_ring; count 3; } { group CH_ring; count 2; } { group C_ring; count 2; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4,6,6-trimethylbicyclo[3.1.1]heptan-4-ol" "pinene hydrate" "cis-2-pinanol" "pinan-2-alpha-ol" "2-pinanol, cis-" ".beta.-pinene hydroxide" "bicyclo[3.1.1]heptan-2-ol, 2,6,6-trimethyl-" "2,6,6-trimethylbicyclo[3.1.1]heptan-2-ol" "trans-2-pinanol" "(1alpha,2alpha,5alpha)-2,2,6-trimethylbicyclo(3.1.1)heptan-2-ol" "2,6,6-trimethylbicyclo(3.1.1)heptan-2-ol, (1alpha,2alpha,5alpha)-" "bicyclo(3.1.1)heptan-2-ol, 2,6,6-trimethyl-, (1r,2s,5s)-rel-" );

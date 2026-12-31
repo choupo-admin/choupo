@@ -21,6 +21,7 @@ MW          119.12;      // g/mol [origin=calculated method=formula-sum]
 groups
 {
     unifac ( { group HCOOH; count 1; } { group DMF-1; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group HCOOH; count 1; } { group DMF; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group COOH; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n,n-dimethylmethanamide;methanoic acid" "formic acid compd. with n,n-dimethylformamide (1:1)" "formic acid, compd. with n,n-dimethylformamide (1:1)" "formic acid, compound with n,n-dimethylformamide (1:1)" "n,n-dimethylformamide; formic acid" "formic acid, n,n-dimethylformamide salt" );

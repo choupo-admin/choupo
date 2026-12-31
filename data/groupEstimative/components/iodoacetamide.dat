@@ -78,6 +78,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 1; } { group I; count 1; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group I; count 1; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group I; count 1; } { group CdO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-iodanylethanamide" "2-iodoacetamide" "surauto" "monoiodoacetamide" "alpha-iodoacetamide" "usaf d-1" "2-iodo-acetamide" "n-(3-methoxy-4-butoxybenzyl)thiobarbituric acid" "iodoacetoamide" "anti-mek" "sjyhcaviktp@" ".alpha.-iodoacetamide" );

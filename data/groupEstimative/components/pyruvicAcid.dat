@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3CO; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3CO; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CdO; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-oxidanylidenepropanoic acid" "2-oxopropanoic acid" "pyroracemic acid" "acetylformic acid" "2-oxopropionic acid" "alpha-ketopropionic acid" "pyruvate" "2-ketopropionic acid" "propanoic acid, 2-oxo-" "2-oxopropanoate" "2-oxopropansaeure" "2-oxopropionsaeure" );

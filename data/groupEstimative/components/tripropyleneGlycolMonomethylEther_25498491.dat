@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 2; } { group CH3O; count 1; } { group CH2O; count 1; } { group C2H4O2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 3; } { group CH3O; count 1; } { group CH2O; count 2; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 3; } { group CH; count 3; } { group OH; count 1; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-[1-(1-methoxypropan-2-yloxy)propan-2-yloxy]propan-2-ol" "arcosolv tpm" "dowanol tpm" "dowfroth 200" "mftg" "O-methyltripropylene glycol" "propanol, [2-(2-methoxymethylethoxy)methylethoxy]-" "tripropylene glycol monomethyl ether (6CI,7CI)" "tripropyleneglycol methyl ether" "xus 40782.00" "[2-(2-Methoxymethylethoxy)methylethoxy]propanol" "2-Propanol, 1-[2-(2-methoxy-1-methylethoxy)-1-methylethoxy]-" );

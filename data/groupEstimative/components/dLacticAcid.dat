@@ -72,6 +72,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH; count 1; } { group OH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH; count 1; } { group COOH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH; count 1; } { group OH; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2r)-2-oxidanylpropanoic acid" "(r)-2-hydroxypropanoic acid" "d-lactate" "(r)-lactate" "(r)-lactic acid" "(-)-lactic acid" "(r)-(-)-lactic acid" "d-(-)-lactic acid" "(r)-alpha-hydroxypropionic acid" "d-milchsaeure" "r-lactic acid" "d-2-hydroxypropanoic acid" );

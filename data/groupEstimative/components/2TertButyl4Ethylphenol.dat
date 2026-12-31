@@ -72,6 +72,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 4; } { group C; count 1; } { group ACH; count 3; } { group AC; count 1; } { group ACCH2; count 1; } { group ACOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group C; count 1; } { group ACH; count 3; } { group AC; count 1; } { group ACCH2; count 1; } { group ACOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 1; } { group C; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-tert-butyl-4-ethyl-phenol" "2-t-butyl-4-ethylphenol" "2-(tert-butyl)-4-ethylphenol" "phenol, 2-(1,1-dimethylethyl)-4-ethyl-" "4-ethyl-2-tert-butylphenol" "lzhcvniaruxhal-uhfffaoysa-" "phenol, 2-tert-butyl-4-ethyl-" "benzene, 2-tert-butyl-4-ethyl-1-hydroxy-" "[2-(methylamino)acetyl] (2s)-2-[[(2r)-2-[[(2s)-2-amino-3-(4-hydroxyphenyl)propanoyl]amino]-5-guanidino-pentanoyl]amino]-3-phenyl-propanoate" );

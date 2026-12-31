@@ -91,6 +91,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 12; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 12; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 13; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl tetradecanoate" "tetradecanoic acid, ethyl ester" "myristic acid, ethyl ester" "myristic acid ethyl ester" "ethyl myristate (natural)" "ethyl-myristate" "ethylmyristate" "tetradecanoic acid ethyl ester" "myristic acid, ethyl ester (8ci)" "we(2:0/14:0)" );

@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH2COO; count 1; } { group CF3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CH2COO; count 1; } { group CF3; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 3; } { group C; count 1; } { group F; count 3; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2,2-tris(fluoranyl)ethyl butanoate" "2,2,2-trifluoroethyl butanoate" "2,2,2-trifluoroethylbutyrate" "butyric acid, tfe" "2-tfb" "butanoic acid,2,2,2-trifluoroethyl ester" "butyric acid 2,2,2-trifluoroethyl ester" "butanoic acid, 2,2,2-trifluoroethyl ester" "butyricacid, 2,2,2-trifluoroethyl ester (6ci,7ci,8ci); 2,2,2-trifluoroethyl butanoate;2,2,2-trifluoroethyl butyrate" );

@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 7; } { group C_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CtripleC; count 1; } { group c-CH2; count 7; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group tC; count 2; } { group CH2_ring; count 7; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "cyclononenyl" );

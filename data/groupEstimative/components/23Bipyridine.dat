@@ -71,6 +71,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group C5H4N; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group AC; count 1; } { group AC2H2N; count 1; } { group AC2HN; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 8; } { group dC_ring; count 2; } { group Nd_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-pyridin-3-ylpyridine" "2,3'-bipyridyl" "2,3'-dipyridyl" "isonicoteine" "2,3'-dipyridine" "alpha,beta-dipyridyl" "alpha,beta'-bipyridine" "2,3'-bipyridinyl" "[2,3']bipyridinyl" "poly(2,5 pyridine)" "[2,3'']bipyridinyl" "2-(pyridin-3-yl)pyridine" );

@@ -21,6 +21,7 @@ MW          47.075;      // g/mol [origin=calculated method=formula-sum]
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "deuteriooxyethane" "ethanol-d1" "ethanol-od" "ethan(ol-d)" "ethyl alcohol-d1" "deuteroethanol" "ethyl alcohol-d" "ethyl (2)alcohol" "ethanol-d >99.5 atom % d" );

@@ -21,6 +21,7 @@ MW          282.342;      // g/mol [origin=calculated method=formula-sum]
 groups
 {
     unifac ( { group ACH; count 13; } { group AC; count 7; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 13; } { group AC; count 7; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 13; } { group dC_ring; count 7; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-naphthalen-1-ylnaphthalene-2-carbaldehyde" "methanone, 1-naphthalenyl-2-naphthalenyl-" );

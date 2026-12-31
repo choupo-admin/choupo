@@ -75,6 +75,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CF3; count 3; } { group CF2; count 2; } { group CF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CF3; count 3; } { group CF2; count 2; } { group CF; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 6; } { group F; count 14; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,1,2,2,3,3,4,5,5,5-undecakis(fluoranyl)-4-(trifluoromethyl)pentane" "tetradecafluoro-2-methylpentane" "perfluoroisohexane" "perfluoro-2-methylpentane" "1,1,1,2,2,3,3,4,5,5,5-undecafluoro-4-(trifluoromethyl)pentane" "pentane, 1,1,1,2,2,3,3,4,5,5,5-undecafluoro-4-(trifluoromethyl)-" "perfluoroiso-hexane" "tetradecafluoro-2-methyl pentane" "perfluoro-2 methylpentane; perfluoroisohexane" "pentane,1,1,1,2,2,3,3,4,5,5,5-undecafluoro-4-(trifluoromethyl)-" "pentane,undecafluoro-2-(trifluoromethyl)- (6ci,7ci,8ci);1,1,1,2,2,3,3,4,5,5,5-undecafluoro-4-(trifluoromethyl)pentane;2-(trifluoromethyl)perfluoropentane; perfluoro(2-methylpentane);tetradecafluoro-2-methylpentane; undecafluoro-2-(trifluoromethyl)pentane" );

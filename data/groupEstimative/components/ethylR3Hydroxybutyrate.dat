@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group OH; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group CH2COO; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group OH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl (3r)-3-oxidanylbutanoate" "ethyl (r)-(-)-3-hydroxybutyrate" "ethyl (r)-3-hydroxybutanoate" "ethyl (3r)-3-hydroxybutanoate" "(r)-(-)-3-hydroxybutyric acid ethyl ester" "ethyl ((r)-3-hydroxybutyrate" "r-3-hydroxybutyric acid ethyl ester" "(r)-ethyl 3-hydroxybutanoate" "m385" "butanoicacid, 3-hydroxy-, ethyl ester, (r)-;butyric acid, 3-hydroxy-, ethyl ester,(-)- (8ci);(-)-ethyl 3-hydroxybutyrate;(3r)-3-hydroxybutanoic acid ethylester;(r)-(-)-ethyl 3-hydroxybutyrate;(r)-3-hydroxybutanoic acid ethyl ester;(r)-3-hydroxybutyric acid ethyl ester;(r)-ethyl 3-hydroxybutanoate;(r)-ethyl3-hydroxybutyrate;(r)-ethyl b-hydroxybutyrate;d-3-hydroxybutyric acid ethyl ester;ethyl (-)-b-hydroxybutyrate;" );

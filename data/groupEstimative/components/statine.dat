@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 2; } { group OH; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 2; } { group CHNH2; count 1; } { group COOH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 3; } { group OH; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(3s,4s)-4-azanyl-6-methyl-3-oxidanyl-heptanoic acid" "ahmha" "(3s,4s)-4-amino-3-hydroxy-6-methylheptanoic acid" "heptanoic acid, 4-amino-3-hydroxy-6-methyl-, (3s,4s)-" "heptanoicacid, 4-amino-3-hydroxy-6-methyl-, [s-(r*,r*)]-;(-)-(3s,4s)-4-amino-3-hydroxy-6-methylheptanoic acid;(3s,4s)-4-amino-3-hydroxy-6-methylheptanoic acid;(3s,4s)-statine;(s,s)-statine;statine;" );

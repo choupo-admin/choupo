@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH=CH; count 1; } { group CCl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH=CH; count 1; } { group CCl; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group C; count 2; } { group dCH; count 2; } { group Cl; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,5-bis(chloranyl)-2,5-dimethyl-hex-3-ene" "(e)-2, 5-dichloro-2, 5-dimethyl-hex-3-ene" "trans-2, 5-dichloror-2, 5-dimethyl-3-hexene;" );

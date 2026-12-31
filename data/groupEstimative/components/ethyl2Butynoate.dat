@@ -81,6 +81,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 1; } { group C_C; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CtripleC; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group tC; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl but-2-ynoate" "ethyl tetrolate" "2-butynoic acid ethyl ester" "tetrolic acid ethyl ester" "but-2-ynoic acid ethyl ester" "2-butynoic acid, ethyl ester" "2-butinoic acid ethyl ester" "m389" "tetrolicacid, ethyl ester (6ci,7ci,8ci);ethyl 1-propynecarboxylate;ethyl 3-methylpropiolate;ethyl tetrolate;2-butynoic acid, ethylester;" );

@@ -85,6 +85,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group CH2=CH; count 2; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH2=CH; count 2; } { group CH2NH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group dCH2; count 2; } { group dCH; count 2; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-prop-2-enylprop-2-en-1-amine" "2-propen-1-amine, n-2-propenyl-" "di-2-propenylamine" "amine, diallyl-" "diprop-2-enylamine" "n-2-propenyl-2-propen-1-amine" "2-propen-1-amine, n-2-propen-1-yl-" "n-allylprop-2-en-1-amine" "diallyl-amine" "n,n-diallylamine" "bis(prop-2-en-1-yl)amine" "2-propen-1-amine, n-2-propen-1-yl-;n-(prop-2-en-1-yl)prop-2-en-1-amine;n-allyl-2-propen-1-amine;n-allylprop-2-en-1-amine;" );

@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH=C; count 1; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH=C; count 1; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group dCH; count 1; } { group dC; count 1; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-methylbut-2-enal" "senecialdehyde" "prenal" "3-methylcrotonaldehyde" "3,3-dimethylacrolein" "senecioaldehyde" "2-butenal, 3-methyl-" "crotonaldehyde, 3-methyl-" "beta-methylcrotonaldehyde" "beta,beta-dimethylacrolein" "3,3-dimethyl-acrylaldehyde" "beta,beta-dimethylacrylic aldehyde" );

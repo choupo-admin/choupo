@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 7; } { group CH; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 7; } { group CH; count 1; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 8; } { group CH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-methylbutyl octanoate" "isoamyl caprylate" "octanoic acid, 3-methylbutyl ester" "octanoic acid, isopentyl ester" "isopentyl octanoate" "isoamyl octylate" "isopentyl octylate" "isoamyl n-octanoate" "isoamyl octanoate (natural)" "isopentyl alcohol, octanoate" "isopentyl n-octanoate" "n-octanoic acid isoamyl ester" );

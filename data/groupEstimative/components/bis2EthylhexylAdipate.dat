@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 12; } { group CH; count 2; } { group CH2COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 12; } { group CH; count 2; } { group CH2COO; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 14; } { group CH; count 2; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "bis(2-ethylhexyl) hexanedioate" "di(2-ethylhexyl) adipate" "di(2-ethylhexyl)adipate" "deha" "beha" "plastomoll doa" "vestinol oa" "bisoflex doa" "effomoll doa" "kodaflex doa" "monoplex doa" "di-2-ethylhexyl adipate" );

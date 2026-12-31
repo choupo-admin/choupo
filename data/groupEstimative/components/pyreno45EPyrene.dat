@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 16; } { group AC; count 14; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 16; } { group AC; count 14; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 16; } { group dC_ring; count 14; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tetrabenzo[de,hi,mn,qr]naphthacene" "tetrabenzo(de,hi,mn,qr)naphthacene" "pyreno(1',2':1,2)pyrene" "tetrabenzo[de,hi,mn,qr]tetracene" );

@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 5; } { group ACOH; count 3; } { group C5H3N; count 3; } { group ACCl; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 11; } { group AC; count 3; } { group ACOH; count 3; } { group AC2HN; count 3; } { group ACCl; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 14; } { group dC_ring; count 13; } { group Cl; count 4; } { group OH_phenol; count 3; } { group Nd_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "5,7-bis(chloranyl)quinolin-8-ol;5-chloranylquinolin-8-ol;7-chloranylquinolin-8-ol" "5-chloroquinolin-8-ol; 7-chloroquinolin-8-ol; 5,7-dichloroquinolin-8-ol" "5,7-dichloro-8-quinolino & 5-chloro-8-quinolino & 7-chloro-8-quinnolinol" "5,7-bis(chloranyl)quinolin-8-ol; 5-chloranylquinolin-8-ol; 7-chloranylquinolin-8-ol" );

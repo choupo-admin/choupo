@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 3; } { group C5H3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group AC; count 1; } { group AC2HN; count 1; } { group c-CH2; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 3; } { group dCH_ring; count 3; } { group dC_ring; count 2; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "6,7-dihydro-5h-cyclopenta[b]pyridine" "5h-1-pyrindine, 6,7-dihydro-" "6,7-dihydro-5h-cyclopenta(b)pyridine" "2,3-cyclopentapyridine" "tpc-i140" "5h,6h,7h-cyclopenta[b]pyridine" "6,7-dihydro-5h-cyclopanta[b]pyridine" "5h-cyclopenta[b]pyridine,6,7-dihydro-" "5h-cyclopenta[b]pyridine, 6,7-dihydro-" );

@@ -21,6 +21,7 @@ MW          203.01;      // g/mol [origin=calculated method=formula-sum]
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 2; } { group CHO; count 1; } { group Br; count 1; } { group ACF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 2; } { group CHO; count 1; } { group Br; count 1; } { group ACF; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group F; count 1; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-bromanyl-2-fluoranyl-benzaldehyde" "2-fluoro-4-bromobenzaldehyde" "benzaldehyde, 4-bromo-2-fluoro-" "4-bromo-2-fluoro-benzaldehyde" "upcarqplanfgqj-uhfffaoysa-" "b137" "57848-46-1 4-bromo-2-fluorobenzaldehyde" "4-bromo-2-fluoro-benzaldehyde;2-fluoro-4-bromobenzaldehyde;2-bromo-4-fluorobenzaldehyde;" );

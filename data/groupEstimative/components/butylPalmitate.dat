@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 16; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 16; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 17; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "butyl hexadecanoate" "hexadecanoic acid, butyl ester" "n-butyl palmitate" "palmitic acid, butyl ester" "n-butyl hexadecanoate" "palmitic acid butyl ester" "hexadecanoic acid,butyl ester" "palmitic acid n-butyl ester" "palmitic acid, butyl ester (8ci)" );

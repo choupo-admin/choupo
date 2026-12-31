@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 5; } { group AC; count 1; } { group CH2O; count 1; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group AC; count 1; } { group CH2O; count 1; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group Cl; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-chloroethyloxybenzene" "(2-chloroethoxy)benzene" "2-phenoxyethyl chloride" "benzene, (2-chloroethoxy)-" "2-chloroethyl phenyl ether" "2-chloroethoxybenzene" "phenetole, .beta.-chloro-" "2-chloroethylphenylether" "b-chlorophenetole" "a-chlorophenetole" "phenoxyethyl chloride" ".beta.-chlorophenetole" );

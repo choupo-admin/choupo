@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group COOH; count 1; } { group CF3; count 1; } { group CF2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group COOH; count 1; } { group CF3; count 1; } { group CF2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 2; } { group F; count 5; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2,3,3,3-pentakis(fluoranyl)propanoic acid" "perfluoropropionic acid" "pentafluoropropanoic acid" "propanoic acid, pentafluoro-" "2,2,3,3,3-pentafluoropropionic acid" "ipc-pffa-3" "2,2,3,3,3-pentafluoropropanoic acid" "propionic acid, pentafluoro-" "propanoic acid, 2,2,3,3,3-pentafluoro-" "pentafluoro-propionic acid" "perfluoropropanoic acid" "378-76-7 (potassium salt)" );

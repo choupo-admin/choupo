@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 4; } { group C=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group C=C; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group dC; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3-dimethylbut-2-ene" "tetramethylethylene" "2-butene, 2,3-dimethyl-" "1,1,2,2-tetramethylethylene" "2,3-dimethylbutene-2" "2-butene,3-dimethyl-" "1,2,2-tetramethylethylene" "2,3-dimethyl-2-butene solution" );

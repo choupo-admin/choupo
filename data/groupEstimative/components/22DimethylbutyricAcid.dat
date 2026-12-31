@@ -72,6 +72,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 1; } { group C; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 1; } { group C; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 1; } { group C; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2-dimethylbutanoic acid" "2,2-dimethyl butanoic acid" "2,2-dimethyl-butyric acid" "2,2-dimethyl-butanoic acid" "butyric acid, 2,2-dimethyl-" "butanoic acid, 2,2-dimethyl-" "neohexanoic acid" "dimethyl ethyl acetic acid" "butanoic acid,2-dimethyl-" "alpha,alpha-dimethylbutyric acid" "alpha,alpha-dimethylbutanoic acid" ".alpha.,.alpha.-dimethylbutyric acid" );

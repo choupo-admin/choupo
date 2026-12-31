@@ -52,6 +52,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 6; } { group CH2NH; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2NH; count 4; } { group c-CH2; count 6; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 10; } { group NH_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,4,8,11-tetrazacyclotetradecane" "cyclam" "ips2" "[14]anen4" "1,8,11-tetraazacyclotetradecane" "wt664" "1,4,8,11tetraaza-cyclotetradecane" "1,4,8,11-tetraazacyclo-tetradecane" "295-37-4 1,4,8,11-tetraazacyclotetradecane" );

@@ -49,6 +49,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 4; } { group CONH2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 4; } { group CONH2; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 4; } { group CdO; count 2; } { group NH2; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "hexanediamide" "adipic diamide" "adipic acid amide" "adipic acid diamide" "1,4-butanedicarboxamide" "butane-1,4-dicarboxamide" "hexanedioic diamide" "hexanedoic acid, diamide" "gvnwzkbfmfuvnx-uhfffaoysa-" "d4733c63-3c78-4f1e-b531-6c2c98ec3f28" );

@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 22; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 22; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 23; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dodecyl tetradecanoate" "dodecyl myristate" "tetradecanoic acid, dodecyl ester" "dodecanyl tetradecanoate" "tetradecanoic acid,dodecyl ester" "we(12:0/14:0)" "dodecylalcohol, myristate (5ci); myristic acid, dodecyl ester (6ci,7ci,8ci); dodecylmyristate; dodecyl tetradecanoate; lauryl myristate" );

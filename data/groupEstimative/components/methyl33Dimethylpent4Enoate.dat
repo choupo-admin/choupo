@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group C; count 1; } { group CH2=CH; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group C; count 1; } { group CH2=CH; count 1; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 1; } { group C; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl 3,3-dimethyl-4-pentenoate" "3,3-dimethyl-4-pentenoic acid methyl ester" "4-pentenoic acid, 3,3-dimethyl-, methyl ester" "3,3-dimethyl-4-pentenoic acid, methyl ester" "penten-4-oic acid, 3,3-dimethyl, methyl ester" "mklkduhmzcibsj-uhfffaoysa-" "k010" "urea,3-(p-acetamidophenyl)-1-(cyanomethyl)-1-methyl- (6ci,7ci,8ci)" );

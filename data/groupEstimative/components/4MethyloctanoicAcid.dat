@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 5; } { group CH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 5; } { group CH; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 5; } { group CH; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "octanoic acid, 4-methyl-" "4-methyl-n-octanoic acid" "(+/-)-4-methyloctanoic acid" "4-methyl-octanoic acid" "octanoic acid, 4-methyl-, (r)-" "octanoic acid, 4-methyl-, (4s)-" "4-methylcaprylic acid" "(r,s)-(+/-)-4-methyloctanoic acid" "r584" "4-methylcaprylicacid;4-methyloctanoic acid;hircinoic acid;4-methyl octanoic acid;" );

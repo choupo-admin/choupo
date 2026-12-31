@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group CH; count 3; } { group OH; count 3; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group OH_p; count 1; } { group COO; count 1; } { group c-CH; count 3; } { group OH_s; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group CH_ring; count 3; } { group OH; count 3; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(3s,4s,5r)-5-(hydroxymethyl)-3,4-bis(oxidanyl)oxolan-2-one" "1,4-d-arabinonolactone" "d-arabinono-1,4-lactone" "arabinonic acid, gamma-lactone, d-" "(3s,4s,5r)-3,4-dihydroxy-5-(hydroxymethyl)oxolan-2-one" "d-arabino-1,4-lactone" "arabinonic acid-1,4-lactone" "d-arabinonic acid " "a-lactone" "cuokhacjlgprhd-jjyyjpossa-" "d-arabinonic acid, gamma-lactone" "e6b670a8-4605-455a-b696-7c0b3a83d3e3" );

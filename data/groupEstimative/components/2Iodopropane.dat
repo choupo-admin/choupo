@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH; count 1; } { group I; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH; count 1; } { group I; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH; count 1; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-iodanylpropane" "isopropyl iodide" "propane, 2-iodo-" "2-propyl iodide" "sec-propyl iodide" "2-iodo-propane" "1-jodpropan" "2-jodpropan" "agn-pc-00px22" "u140" "1-methylethyliodide;2-propyl iodide;isopropyl iodide;sec-propyl iodide;" );

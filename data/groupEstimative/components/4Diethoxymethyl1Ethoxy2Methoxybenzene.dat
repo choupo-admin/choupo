@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group ACH; count 3; } { group AC; count 2; } { group ACCH; count 1; } { group CH3O; count 1; } { group CH2O; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group ACH; count 3; } { group AC; count 2; } { group ACCH; count 1; } { group CH3O; count 1; } { group CH2O; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 3; } { group CH; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group O; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-(diethoxymethyl)-1-ethoxy-2-methoxy-benzene" "benzene, 4-(diethoxymethyl)-1-ethoxy-2-methoxy-" "ethylvanillin diethyl acetal" );

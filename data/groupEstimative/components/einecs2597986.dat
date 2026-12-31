@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 4; } { group CH; count 4; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2COO; count 1; } { group c-CH2; count 4; } { group c-CH; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 5; } { group CH_ring; count 4; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "octahydro-1,5-methano-3h-cyclopen(c)oxepin-3-one" "8-oxa-9-ketotricyclo(5.3.1.0(sup 2,6))undecane" "octahydro-1,5-methano-3h-cyclopent(c)oxepin-3-one" "1,5-methano-3h-cyclopent(c)oxepin-3-one, octahydro-" "8-oxatricyclo(5.3.1.0(sup 2,6))undecane, 9-oxo-" "1,5-methano-3h-cyclopent[c]oxepin-3-one, octahydro-" );

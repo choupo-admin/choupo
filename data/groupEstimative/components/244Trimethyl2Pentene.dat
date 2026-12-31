@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 5; } { group C; count 1; } { group CH=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 5; } { group C; count 1; } { group CH=C; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 5; } { group C; count 1; } { group dCH; count 1; } { group dC; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,4,4-trimethylpent-2-ene" "2-pentene, 2,4,4-trimethyl-" "beta-diisobutylene" "2,2,4-trimethyl-3-pentene" "2,4,4-trimethylpentene-2" "agn-pc-00e9s2" "propene, 1-tert-butyl-2-methyl-" "2,2,4-trimethyl-3-pentene;2,4,4-trimethyl-2-pentene;propene, 1-tert-butyl-2-methyl-;" );

@@ -21,6 +21,7 @@ MW          80.126;      // g/mol [origin=calculated method=formula-sum]
 groups
 {
     unifac ( { group CH2; count 2; } { group CH_C; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CHtripleC; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group tCH; count 2; } { group tC; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,5-hexadiyne-1,6-d2" "1,5-hexadiyne-1,6-d2(9ci)" );

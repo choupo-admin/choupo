@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 12; } { group CH=CH; count 2; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 12; } { group CH=CH; count 2; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 12; } { group dCH; count 4; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "octadeca-10,12-dienoic acid" "conjugated linoleic acid (10e,12z)" "10,12-octadecadienoic acid, (z,z)-" "10,12-octadecadienoicacid, (10z,12e)-" "10,12-octadecadienoic acid, (10e,12e)-" "10,12-octadecadienoicacid, (10e,12z)- (9ci)" "10,12-octadecadienoicacid, (e,z)- (8ci); 10-cis,12-trans-linoleic acid;10-cis,12-trans-octadecadienoic acid" );

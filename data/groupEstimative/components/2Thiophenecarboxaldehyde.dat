@@ -83,6 +83,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CHO; count 1; } { group C4H3S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group CHO; count 1; } { group AC2HS; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 1; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "thiophene-2-carbaldehyde" "2-thenaldehyde" "2-formylthiophene" "2-thienylaldehyde" "2-thiophenealdehyde" "thiophene-2-aldehyde" "2-thienylcarboxaldehyde" ".alpha.-formylthiophene" "2-thienaldehyde" "alpha-formylthiophene" "2-thiophenecarbaldehyde" "alpha-thiophenecarboxaldehyde" );

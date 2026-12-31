@@ -21,6 +21,7 @@ MW          116.16;      // g/mol [origin=calculated method=formula-sum]
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group HCOO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group HCOO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "pentan-2-yl methanoate" "2-pentanol, formate" "pentan-2-yl formate" );

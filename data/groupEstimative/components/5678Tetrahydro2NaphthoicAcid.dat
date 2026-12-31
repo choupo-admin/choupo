@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 2; } { group ACH; count 3; } { group AC; count 1; } { group ACCH2; count 2; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 3; } { group COOH; count 1; } { group c-CH2; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 4; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "5,6,7,8-tetrahydronaphthalene-2-carboxylic acid" "5,6,7,8-tetrahydro-naphthalene-2-carboxylic acid" "1,2,3,4-tetrahydronaphthalene-6-carboxylic acid" "5,6,7,8-tetrahydro-2-naphthalenecarboxylic acid" "tetralin-" "a-carboxylic acid" "tetralin-beta-carboxylic acid" );

@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 7; } { group CH3S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 7; } { group CH3S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 7; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-methylsulfanyloctane" "octane, 1-(methylthio)-" "methyl octyl sulfide" "methyl octyl sulphide" "1-(methylsulfanyl)octane" "sulfide,methyl octyl (6ci,7ci,8ci);methyl n-octyl sulfide;methyl octyl sulfide;octyl methyl sulfide;n-octyl methyl sulfide;1-methylthiooctane;2-thiadecane;methyl 1-octylsulfide;" );

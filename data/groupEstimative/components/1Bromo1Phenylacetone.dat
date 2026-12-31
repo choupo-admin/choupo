@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 5; } { group ACCH; count 1; } { group CH3CO; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group ACCH; count 1; } { group CH3CO; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group Br; count 1; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-bromanyl-1-phenyl-propan-2-one" "1-bromo-1-phenylpropan-2-one" "1-bromo-1-phenyl-2-propanone" "2-propanone, 1-bromo-1-phenyl-" "bromophenyl ethyl ketone" "1-bromo-1phenyl-2-propanone" "1-bromo-1-phenyl-2-propanon" "2-propanone,1-bromo-1-phenyl-" "u801" "1-bromo-1-phenylacetone;a-bromo-a-phenylacetone;a-bromobenzyl methyl ketone;" );

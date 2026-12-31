@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group ACH; count 7; } { group AC; count 2; } { group ACCH; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 7; } { group AC; count 2; } { group ACCH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH; count 1; } { group dCH_ring; count 7; } { group dC_ring; count 3; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-naphthalen-1-ylethanol" "1-naphthalen-1-yl-ethanol" "1-(naphthalen-1-yl)ethanol" "(+/-)-1-(1-naphthyl)ethanol" "r-(-)-1-(1-napthalenyl)ethanol" "naphthylethanol" "s-(-)-1-(1-napthalenyl)ethanol" "1-naphthylethan-1-ol" "1-(1-naphthalenyl)ethanol" "ethanol, 1-(1-naphthyl)" "()-1-(1-naphthyl)ethanol" "1-(1-hydroxyethyl)naphthalene" );

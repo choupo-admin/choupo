@@ -79,6 +79,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 9; } { group AC; count 3; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 9; } { group AC; count 3; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 9; } { group dC_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-biphenylcarboxaldehyde" "p-phenylbenzaldehyde" "p-biphenylcarboxaldehyde" "4-biphenylaldehyde" "p-biphenylylaldehyde" "biphenyl-4-carboxaldehyde" "4-biphenylylcarboxaldehyde" "4-formylbiphenyl" "p-biphenylaldehyde" "(1,1'-biphenyl)-4-carboxaldehyde" "[1,1'-biphenyl]-4-carboxaldehyde" "biphenyl-4-carbaldehyde" );

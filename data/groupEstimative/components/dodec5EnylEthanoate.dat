@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 9; } { group CH=CH; count 1; } { group CH3COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 9; } { group CH=CH; count 1; } { group CH3COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 9; } { group dCH; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(z)-5-dodecen-1-yl acetate" "5-dodecen-1-ol, acetate, (5e)-" "5-dodecen-1-ol, acetate, (5z)-" "5-dodecen-1-ol, 1-acetate, (5e)-" "5-dodecen-1-ol, 1-acetate, (5z)-" "5-dodecen-1-ol,1-acetate, (5z)-" "5-dodecen-1-ol,acetate, (5z)- (9ci); 5-dodecen-1-ol, acetate, (z)- (8ci); (z)-5-dodecen-1-olacetate; (z)-5-dodecenyl acetate; 5(z)-dodecenyl acetate; cis-5-dodecen-1-olacetate; cis-5-dodecen-1-yl acetate; cis-5-dodecenyl acetate" );

@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 1; } { group CH2O; count 2; } { group CH2Cl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH2O; count 2; } { group CH2Cl; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 5; } { group Cl; count 2; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-chloro-2-(2-chloroethoxymethoxy)ethane" "1,1′-[Methylenebis(oxy)]bis[2-chloroethane]" "1,7-dichloro-3,5-dioxaheptane" "Bis(2-chloroethyl) formal" "Bis(β-chloroethyl) formal" "Di(2-chloroethoxy)methane" "di-2-chloroethyl formal" "Ethane, 1,1′-[methylenebis(oxy)]bis[2-chloro-" "Formaldehyde bis(2-chloroethyl) acetal" "Formaldehyde bis(β-chloroethyl) acetal" "Methane, bis(2-chloroethoxy)-" "dichloroethylformal" );

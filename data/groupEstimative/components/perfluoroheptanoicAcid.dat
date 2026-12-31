@@ -78,6 +78,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group COOH; count 1; } { group CF3; count 1; } { group CF2; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group COOH; count 1; } { group CF3; count 1; } { group CF2; count 5; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 6; } { group F; count 13; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2,3,3,4,4,5,5,6,6,7,7,7-tridecakis(fluoranyl)heptanoic acid" "tridecafluoroheptanoic acid" "perfluoro-n-heptanoic acid" "perfluoroenanthic acid" "tridecafluoro-1-heptanoic acid" "2,2,3,3,4,4,5,5,6,6,7,7,7-tridecafluoroheptanoic acid" "heptanoic acid, 2,2,3,3,4,4,5,5,6,6,7,7,7-tridecafluoro-" "n-perfluoroheptanoic acid" "tridecafluoroenanthic acid" "ipc-pffa-7" "ipc-pffa-7 hg" "heptanoic acid, tridecafluoro-" );

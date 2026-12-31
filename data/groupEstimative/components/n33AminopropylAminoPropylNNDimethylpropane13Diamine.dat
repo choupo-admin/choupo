@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 6; } { group CH2NH2; count 1; } { group CH2NH; count 2; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 6; } { group CH2NH2; count 1; } { group CH2NH; count 2; } { group CH3N; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 9; } { group NH2; count 1; } { group NH; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n'-[3-[3-(dimethylamino)propylamino]propyl]propane-1,3-diamine" "1,3-propanediamine, n'-(3-((3-aminopropyl)amino)propyl)-n,n-dimethyl-" "1,3-propanediamine, n'-[3-[(3-aminopropyl)amino]propyl]-n,n-dimethyl-" "1,3-propanediamine, n3-(3-((3-aminopropyl)amino)propyl)-n1,n1-dimethyl-" "1,3-propanediamine, n3-[3-[(3-aminopropyl)amino]propyl]-n1,n1-dimethyl-" "n'-[3-[(3-aminopropyl)amino]propyl]-n,n-dimethylpropane-1,3-diamine" );

@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 4; } { group CH; count 2; } { group COO; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 4; } { group CH; count 2; } { group COO; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 4; } { group CH; count 2; } { group COO; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tetraethyl ethane-1,1,2,2-tetracarboxylate" "1,1,2,2-tetracarbethoxyethane" "1,1,2,2-ethanetetracarboxylic acid, tetraethyl ester" "1,2,2-tetracarbethoxyethane" "tetrakis(ethoxycarbonyl)ethane" "tetraethyl 1,2,2-ethanetetracarboxylate" "tetraethyl-1,1,2,2-ethanetetracarboxylate" "diethyl 2,3-bis(ethoxycarbonyl)butane-1,4-dioate" "1,2,2-ethanetetracarboxylic acid, tetraethyl ester" "1,1,2,2-ethanetetracarboxylicacid, 1,1,2,2-tetraethyl ester" "1,1,2,2-ethanetetracarboxylic acid, tetraethyl ester; tetraethyl 1,1,2,2-ethanetetracarboxylate; tetrakis(ethoxycarbonyl)ethane" );

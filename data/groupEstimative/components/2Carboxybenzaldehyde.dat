@@ -79,6 +79,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 4; } { group AC; count 2; } { group CHO; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 2; } { group CHO; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 4; } { group dC_ring; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-formylbenzoic acid" "benzoic acid, 2-formyl-" "phthalaldehydic acid" "o-carboxybenzaldehyde" "o-formylbenzoic acid" "benzoic acid, formyl-" "BRN 0742381" "benzaldehyde-2-carboxylic acid" "phthalaldehydsure" "formylbenzoic acid" "carboxybenzaldehyde" "phthalaldehydic acid; 2-formylbenzoic acid; nsc 5045; o-carboxybenzaldehyde; o-formylbenzoic acid" );

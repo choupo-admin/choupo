@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2=CH; count 1; } { group CH3CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 1; } { group CH3CO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "but-3-en-2-one" "3-buten-2-one" "butenone" "vinyl methyl ketone" "1-buten-3-one" "methylene acetone" "2-butenone" "methylvinyl ketone" "methyl ethenyl ketone" "acetyl ethylene" "methylvinylketon" "3-butenone-2" );

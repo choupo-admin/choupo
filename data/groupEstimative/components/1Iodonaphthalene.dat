@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 7; } { group AC; count 3; } { group I; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 7; } { group AC; count 3; } { group I; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 7; } { group dC_ring; count 3; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-iodanylnaphthalene" "naphthalene, 1-iodo-" "1-naphthyl iodide" ".alpha.-iodonaphthalene" "alpha-iodonaphthalene" "1-iodo-naphthalene" "1-naphthyliodide" "agn-pc-00d0fa" );

@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 4; } { group OH; count 2; } { group _CH2OH_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 4; } { group OH_p; count 2; } { group DOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 6; } { group OH; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "butane-1,4-diol;ethane-1,2-diol" "polytetrahydrofuran, linear-chain polymer with oxirane" "a-hydro-" "o-hydroxypoly(oxy-1,4-butanediyl, oxy-1,2-ethanediyl)" );

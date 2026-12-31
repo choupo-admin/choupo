@@ -34,6 +34,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 18; } { group AC; count 10; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 18; } { group AC; count 10; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 18; } { group dC_ring; count 10; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "9-phenanthren-9-ylphenanthrene" "9,9'-biphenanthrene" );

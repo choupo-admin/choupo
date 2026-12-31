@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 17; } { group CH; count 1; } { group CH2CO; count 3; } { group CH2COO; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 17; } { group CH; count 1; } { group CH2CO; count 3; } { group CH2COO; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 23; } { group CH; count 1; } { group CdO; count 3; } { group COO; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3-bis(3-oxidanylidenedecanoyloxy)propyl 3-oxidanylidenedecanoate" "glyceryl tri(3-oxodecanoate)" "2,3-bis(3-oxodecanoyloxy)propyl 3-oxodecanoate" "decanoic acid, 3-oxo-, 1,2,3-propanetriyl ester" );

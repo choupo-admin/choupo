@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group C; count 1; } { group ACH; count 19; } { group AC; count 4; } { group ACOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group C; count 1; } { group ACH; count 19; } { group AC; count 4; } { group ACOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 1; } { group dCH_ring; count 19; } { group dC_ring; count 5; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-(triphenylmethyl)phenol" "4-triphenylmethylphenol" "phenol, 4-(triphenylmethyl)-" "p-cresol, .alpha.,.alpha.,.alpha.-triphenyl-" "p-tritylphenol" "4-hydroxytetraphenylmethane" "4-[tri(phenyl)methyl]phenol" "4-(2-benzhydrylphenyl)phenol" "nipkxtkkyskeon-uhfffaoysa-" );

@@ -73,6 +73,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 28; } { group CH2COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 28; } { group CH2COO; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 30; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-hexadecanoyloxyethyl hexadecanoate" "palmitic acid, ethylene ester" "hexadecanoic acid, 1,2-ethanediyl ester" "ethylene dipalmitate" "ethylene glycol dipalmitate" "ethane-1,2-diyl palmitate" "ethylene glycol dihexadecanoate" "1,2-di-o-hexadecanoylethanediol" );

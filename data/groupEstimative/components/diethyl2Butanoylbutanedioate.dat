@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 3; } { group CH; count 1; } { group CH2CO; count 1; } { group CH2COO; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 3; } { group CH; count 1; } { group CH2CO; count 1; } { group CH2COO; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 5; } { group CH; count 1; } { group CdO; count 1; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-butyryl-succinic acid diethyl ester" "butanedioic acid, (1-oxobutyl)-, diethyl ester" "butanedioic acid, 2-(1-oxobutyl)-, 1,4-diethyl ester" "diethyl butyryl succinate" "diethyl (1-oxobutyl)succinate" "2-butanoyl-butanedioic acid diethyl ester" "1,4-diethyl 2-butanoylbutanedioate" );

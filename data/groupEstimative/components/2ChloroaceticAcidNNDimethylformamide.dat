@@ -21,6 +21,7 @@ MW          167.589;      // g/mol [origin=calculated method=formula-sum]
 groups
 {
     unifac ( { group COOH; count 1; } { group CH2Cl; count 1; } { group DMF-1; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group COOH; count 1; } { group CH2Cl; count 1; } { group DMF; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group Cl; count 1; } { group COOH; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-chloranylethanoic acid;n,n-dimethylmethanamide" "acetic acid, chloro-, compd. with n,n-dimethylformamide (1:1)" "acetic acid, 2-chloro-, compd. with n,n-dimethylformamide (1:1)" "chloroacetic acid, compound with n,n-dimethylformamide (1:1)" "chloroacetic acid, n,n-dimethylformamide salt" "chloroacetic acid - n,n-dimethylformamide (1:1)" );

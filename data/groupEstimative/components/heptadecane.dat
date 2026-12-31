@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 15; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 15; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 15; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ecojour ts 7" "pcm 17" "ts 7" "n-heptadecane" "heptadekan" "normal-heptadecane" "BRN 1738898" "ai3-36898" "CH3-[CH2]15-ch3" "4-01-00-00548 (Beilstein Handbook Reference)" "hexadecane, methyl-" "heptadecane, analytical standard" );

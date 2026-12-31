@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 13; } { group AC; count 8; } { group ACF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 13; } { group AC; count 8; } { group ACF; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 13; } { group dC_ring; count 9; } { group F; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "6-fluoranylnaphtho[1,2-b]phenanthrene" "4-fluoro-1,2:5,6-dibenzanthracene" "dibenz(a,h)anthracene, 6-fluoro-" "6-fluoronaphtho[1,2-b]phenanthrene" );

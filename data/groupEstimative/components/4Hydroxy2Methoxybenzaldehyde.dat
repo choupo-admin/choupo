@@ -60,6 +60,7 @@ surfaceTension   // network, screening only
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 2; } { group ACOH; count 1; } { group CHO; count 1; } { group CH3O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 2; } { group ACOH; count 1; } { group CHO; count 1; } { group CH3O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-methoxy-4-oxidanyl-benzaldehyde" "4-hydroxy-o-anisaldehyde" "4-hydroxy-2-methoxybenaldehyde" "4-hydroxyl-2-methoxyl benzaldehyde" "benzaldehyde, 4-hydroxy-2-methoxy-" "argogel&trade;-mb-cho" "4-formyl-3-methoxyphenol" "2-formyl-5-hydroxyanisole" "4-hydroxy-o-anisaldehyde;" "benzaldehyde,4-hydroxy-2-methoxy-" "i691" );

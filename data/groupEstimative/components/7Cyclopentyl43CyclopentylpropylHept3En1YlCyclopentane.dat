@@ -75,6 +75,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 20; } { group CH; count 3; } { group CH=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 8; } { group CH=C; count 1; } { group c-CH2; count 12; } { group c-CH; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 8; } { group dCH; count 1; } { group dC; count 1; } { group CH2_ring; count 12; } { group CH_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "[7-cyclopentyl-4-(3-cyclopentylpropyl)hept-3-enyl]cyclopentane" "cyclopentane,1'-[4-(3-cyclopentylpropyl)-3-heptene-1,7-diyl]bis-" "cyclopentane,1,1'-[4-(3-cyclopentylpropyl)-3-heptene-1,7-diyl]bis- (9ci)" );

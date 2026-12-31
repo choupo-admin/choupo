@@ -85,6 +85,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 1; } { group CH3NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 1; } { group CH3NH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 4; } { group CH; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-methylheptan-2-amine" "pacamine" "neosupranol" "oenethyl" "methylaminoheptane" "2-heptylmethylamine" "2-methylaminoheptane" "2-heptanamine, n-methyl-" "hexylamine, n,1-dimethyl-" "hexylamine,1-dimethyl-" "2-heptanamine,n-methyl-" "2-heptanamine, n-methyl- (9ci)" );

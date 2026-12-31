@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 4; } { group OH; count 1; } { group CH3S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 4; } { group OH_p; count 1; } { group CH3S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 4; } { group OH; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-methylsulfanylbutan-1-ol" "4-(methylthio)-1-butanol" "4-(methylsulfanyl)-1-butanol" "4-(methylthio)-1-butanol, polymer-bound" "4-methylthiobutan-1-ol" "1-butanol,4-(methylthio)-" "1-butanol, 4-(methylthio)-" );

@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group C; count 1; } { group CH2=CH; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group C; count 1; } { group CH2=CH; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group C; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-methylbut-3-en-2-ol" "3-buten-2-ol, 2-methyl-" "methylbutenol" "1,1-dimethylallyl alcohol" "dimethylvinylcarbinol" "dimethylvinylmethanol" "vinyldimethylcarbinol" "3-hydroxy-3-methyl-1-butene" "1,1-dimethylallyl alchol" "1,1-dimethyl-2-propenol" "3-hydroxy-3-methylbutene" ".alpha.,.alpha.-dimethylallyl alcohol" );

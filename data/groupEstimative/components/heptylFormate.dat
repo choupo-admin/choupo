@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 6; } { group HCOO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 6; } { group HCOO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "heptyl methanoate" "heptyl methanote" "n-heptyl formate" "heptanol, formate" "n-heptyl methanoate" "heptyl alcohol formate" "formic acid, heptylester" "heptylalcohol formate (6ci); 1-heptyl formate; heptyl formate; n-heptyl formate" );

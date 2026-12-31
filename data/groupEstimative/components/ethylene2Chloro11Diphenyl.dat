@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH=C; count 1; } { group ACH; count 10; } { group AC; count 2; } { group Cl_C=C_; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=C; count 1; } { group ACH; count 10; } { group AC; count 2; } { group Cl_C=C_; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH; count 1; } { group dC; count 1; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2-chloranyl-1-phenyl-ethenyl)benzene" "benzene, 1,1'-(chloroethenylidene)bis-" "(2-chloro-1-phenylethenyl)benzene" "(2-chloro-1-phenylvinyl)benzene" );

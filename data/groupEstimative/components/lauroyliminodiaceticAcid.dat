@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 10; } { group COOH; count 2; } { group CON_CH2_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 10; } { group COOH; count 2; } { group AM_CH2_2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 12; } { group CdO; count 1; } { group COOH; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-[dodecanoyl(2-hydroxy-2-oxoethyl)amino]ethanoic acid" "acetic acid, (lauroylimino)di-" "glycine, n-(carboxymethyl)-n-(1-oxododecyl)-" "2,2'-(dodecanoylimino)diacetic acid" "n-carboxymethyl-n-(1-oxododecyl)-glycine" "n-lauroyliminodiacetic acid" "o193" "[n-(carboxymethyl)dodecanamido]acetic acid" "n-(carboxymethyl)-n-(1-oxododecyl)glycine" "2-[carboxymethyl(dodecanoyl)amino]acetic acid" "glycine,n-(carboxymethyl)-n-(1-oxododecyl)-" "2-[n-(carboxymethyl)dodecanoylamino]acetic acid" );

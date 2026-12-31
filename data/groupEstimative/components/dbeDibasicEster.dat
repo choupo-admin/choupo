@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 6; } { group CH2; count 3; } { group CH2COO; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 6; } { group CH2; count 3; } { group CH2COO; count 6; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 6; } { group CH2; count 9; } { group COO; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dimethyl butanedioate;dimethyl hexanedioate;dimethyl pentanedioate" "estasol" "dimethyl butanedioate; dimethyl hexanedioate; dimethyl pentanedioate" "dba dibasic acid (mixture of glutaric acid, succinic acid and adipic acid)" "dibasic ester" "rdpe" "hexanedioic acid, dimethyl ester, mixt. with dimethyl butanedioate and dimethyl pentanedioate" "dibasic dimethyl esters of adipic acid, succinic acid  glutaric acid" "pentanedioic acid, dimethyl ester, mixt. with dimethyl butanedioate and dimethyl hexanedioate" "hexanedioic acid, dimethyl ester, mixt. with dimethyl butandedioate and dimethyl pentanedioate" );

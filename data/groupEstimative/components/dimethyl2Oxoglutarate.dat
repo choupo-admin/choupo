@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2CO; count 1; } { group CH2COO; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2CO; count 1; } { group CH2COO; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group CdO; count 1; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dimethyl 2-oxidanylidenepentanedioate" "dimethyl " "a-ketoglutarate" "dimethyl 2-oxopentanedioate" "dimethyl 2-ketoglutarate" "2-oxopentanedioic acid, dimethyl ether" "dimethyl-alpha-ketoglutarate" "2-oxoglutaric acid dimethyl ester" "2-ketoglutaric acid dimethyl ester" "2-oxopentanedioic acid dimethyl ester" "glutaric acid, 2-oxo-, dimethyl ester" "pentanedioic acid, 2-oxo-, dimethyl ester" "pentanedioic acid,2-oxo-, 1,5-dimethyl ester" );

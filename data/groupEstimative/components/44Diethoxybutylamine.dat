@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group CH2O; count 2; } { group CH2NH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group CH2O; count 2; } { group CH2NH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 5; } { group CH; count 1; } { group O; count 2; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4,4-diethoxybutan-1-amine" "4-aminobutyraldehyde diethyl acetal" "1-butanamine, 4,4-diethoxy-" "agn-pc-0d2xpt" "butyraldehyde,4-amino-, diethyl acetal (6ci,7ci,8ci);butylamine, 4,4-diethoxy- (8ci);4,4-diethoxy-1-butanamine;4-aminobutanal diethylacetal;4-aminobutyraldehyde diethyl acetal;" );

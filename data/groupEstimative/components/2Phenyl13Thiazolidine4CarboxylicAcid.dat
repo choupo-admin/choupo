@@ -60,6 +60,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 5; } { group ACCH; count 1; } { group CHNH; count 1; } { group COOH; count 1; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group AC; count 1; } { group CHNH; count 1; } { group COOH; count 1; } { group c-CH; count 1; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 1; } { group CH_ring; count 2; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group COOH; count 1; } { group NH_ring; count 1; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-phenyl-4-thiazolidinecarboxylic acid" "2-phenylthiazolidine-4-carboxylic acid" "4-carboxy-2-phenylthiazolidine" "4-thiazolidinecarboxylic acid, 2-phenyl-" "4-thiazolidinecarboxylic acid 2-phenyl-" "2-phenyl-thiazolidine-4-carboxylic acid" "2-phenyl-4-thiazolidine-4-carboxylic acid" "2-phenyl-1,3-thiazolane-4-carboxylic acid" "agn-pc-0cpana" "phenylthiazolanecarboxylicacid" "sdccgmls-0064685.p001" "(2r)-2-phenyl-1,3-thiazolidine-4-carboxylic acid" );

@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 10; } { group AC; count 1; } { group ACCH; count 1; } { group CH2NH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 10; } { group AC; count 1; } { group ACCH; count 1; } { group CH2NH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group CH; count 1; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2-diphenylethanamine" "2,2-diphenyl-ethylamine" "1-amino-2,2-diphenylethane" "2,2-di(phenyl)ethanamine" "2,2-diphenyl-ethyl-amine" "2,2-diphenylethan-1-amine" "benzeneethanamine, b-phenyl-" "diphenylalkylamine (dpa), 4a" "rxmtuvikzrxssm-uhfffaoysa-" "ppa-0-0" "1-amino-2,2-diphenyl ethane" "l010" );

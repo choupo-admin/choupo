@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 27; } { group CH3N; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 27; } { group CH3N; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 27; } { group COOH; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n,n-dimethyldodecan-1-amine;octadecanoic acid" "octadecanoic acid, compd. with n,n-dimethyl-1-dodecanamine(1:1)" "octadecanoic acid compd. with n,n-dimethyl-1-dodecanamine (1:1)" "lauryldimethylamine stearate" "stearic acid, compound with n,n-dimethyldodecylamine (1:1)" "n,n-dimethyldodecan-1-amine; octadecanoic acid" "octadecanoic acid - n,n-dimethyldodecan-1-amine (1:1)" );

@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2COO; count 1; } { group CHNH2; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2COO; count 1; } { group CHNH2; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group COO; count 2; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dimethyl 2-azanylbutanedioate" "aspartic acid, dimethyl ester" "dimethyl 2-aminosuccinate" "dimethyl 2-aminobutanedioate" "l-aspartic acid, dimethyl ester" "asparticacid, 1,4-dimethyl ester" "asparticacid, dimethyl ester (9ci); dl-aspartic acid, dimethyl ester; o,o-dimethyl-dl-asparticacid" );

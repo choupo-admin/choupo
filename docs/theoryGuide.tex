@@ -9804,6 +9804,39 @@ should be avoided.  Alcohol/alcohol and alkane/alkane pairs inherit the
 limitations Weidlich and Gmehling list (zero residual part for a single main
 group).  A main-group pair absent from Table~IV makes the whole mixture refuse.
 
+\subsection{The completed tables: UNIFAC2 and UNIFACDortmund2}%
+\label{sec:unifac-completed}
+
+A group-contribution model is only as wide as its interaction table.  Where the
+table of Hansen \emph{et al.} has no $a_{mn}$, \code{UNIFAC} takes
+$\Psi_{mn}=1$ and says so; where the 1993 table has no triple,
+\code{UNIFACDortmund} refuses.  Hayer \emph{et al.}\ \cite{Hayer2025} close the
+gaps with a \emph{matrix-completion} model.  The parameters $a_{mn}$ form a
+square matrix, group against group.  Each group is given a short vector of
+latent features, each $a_{mn}$ is computed from the vectors of $m$ and $n$, and
+the vectors are trained so that $\ln\gamma_i$, through the unchanged UNIFAC
+equations, reproduces the measured activity coefficients.  A pair nobody
+measured gets its value from what its two groups do with all the others.  The
+same authors completed the modified UNIFAC (Dortmund), training on activity
+coefficients and excess enthalpies together \cite{Hayer2025mod}.
+
+\code{model UNIFAC2;} and \code{model UNIFACDortmund2;} are these two tables
+under the equations of Sections~\ref{sec:unifac} and
+\ref{sec:unifac-dortmund}; not one line of the model changes, only the folder
+of \file{data/standards/parameters/} that is read.  Three consequences:
+\begin{itemize}
+\item \emph{Every} value is a prediction, also where the older table holds a
+      fitted one.  The run announces it.
+\item One case uses one table.  Filling the holes of the older table with rows
+      of the newer one would join two sets that were each obtained as a whole.
+\item The decomposition is that of the model completed: \code{unifac} for
+      \code{UNIFAC2}, with the extra group \code{NCO} of the isocyanates;
+      \code{unifacDortmund} for \code{UNIFACDortmund2}, whose 63 main groups
+      include carbonates, epoxides, amides, sulfides and sulfones.  The three
+      pyridine groups differ from those of 1993: \code{AC2H2N}, \code{AC2HN} and
+      \code{AC2N} are the ring nitrogen with its two neighbours, not the ring.
+\end{itemize}
+
 \subsection{COGNAC: one group per atom, parameters predicted by a network}%
 \label{sec:cognac-table}
 
@@ -57592,6 +57625,17 @@ Original Wilson paper.
 J. M., ``Group-Contribution Estimation of Activity Coefficients in
 Nonideal Liquid Mixtures'', \emph{AIChE J.}, 21, 1086--1099 (1975). The
 original UNIFAC paper.
+
+\bibitem{Hayer2025} Hayer, N., Wendel, T., Mandt, S., Hasse, H., \& Jirasek, F.,
+``Advancing thermodynamic group-contribution methods by machine learning:
+UNIFAC 2.0'', \emph{Chem. Eng. J.}, 504, 158667 (2025).
+doi:10.1016/j.cej.2024.158667. The table bundled in
+\file{data/standards/parameters/UNIFAC2/}.
+
+\bibitem{Hayer2025mod} Hayer, N., Hasse, H., \& Jirasek, F., ``Modified UNIFAC
+2.0 --- A Group-Contribution Method Completed with Machine Learning'',
+\emph{Ind. Eng. Chem. Res.}, 64, 10304--10313 (2025). doi:10.1021/acs.iecr.5c00077.
+The table bundled in \file{data/standards/parameters/UNIFACDortmund2/}.
 
 \bibitem{Gmehling1993} Gmehling, J., Li, J., \& Schiller, M., ``A Modified UNIFAC
 Model. 2.\ Present Parameter Matrix and Results for Different Thermodynamic

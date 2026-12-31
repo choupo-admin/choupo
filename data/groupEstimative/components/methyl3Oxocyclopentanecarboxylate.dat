@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group CH2CO; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2CO; count 1; } { group COO; count 1; } { group c-CH2; count 2; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2_ring; count 3; } { group CH_ring; count 1; } { group CdO_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl 3-oxidanylidenecyclopentane-1-carboxylate" "methyl 3-oxocyclopentane-1-carboxylate" "cyclopentanecarboxylic acid, 3-oxo-, methyl ester" "3-oxo-cyclopentanecarboxylic acid methyl ester" "3-(methoxycarbonyl)cyclopentan-1-one" "3-(methoxycarbonyl)-1-oxocyclopentane" "agn-pc-00g715" "3-oxo-1-cyclopentanecarboxylic acid methyl ester" "3-oxo-cyclopentane-1-carboxylic acid methyl ester" );

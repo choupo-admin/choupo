@@ -90,6 +90,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 3; } { group CH; count 1; } { group OH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 3; } { group CH; count 1; } { group COO; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 3; } { group CH; count 1; } { group OH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "butyl 2-oxidanylpropanoate" "n-butyl lactate" "lactic acid, butyl ester" "butyl 2-hydroxypropanoate" "propanoic acid, 2-hydroxy-, butyl ester" "butyl lactate (natural)" "2-hydroxypropanoic acid butyl ester" "butyl alpha-hydroxypropionate" "(+/-)-butyl lactate" "lactic acid butyl ester" "propanoic acid, 2-hydroxy-, butyl ester, (2s)-" "butyl 2-hydroxypropionate" );

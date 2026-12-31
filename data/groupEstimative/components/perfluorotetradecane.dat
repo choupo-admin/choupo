@@ -66,6 +66,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CF3; count 2; } { group CF2; count 12; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CF3; count 2; } { group CF2; count 12; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 14; } { group F; count 30; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,14-triacontakis(fluoranyl)tetradecane" "1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,14-triacontafluorotetradecane" "triacontafluorotetradecane" "tetradecane,1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,14-triacontafluoro-" "tetradecane,triacontafluoro- (6ci,8ci,9ci); perfluorotetradecane;triacontafluorotetradecane; n-perfluorotetradecane" );

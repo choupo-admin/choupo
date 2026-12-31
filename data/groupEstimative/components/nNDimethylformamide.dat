@@ -21,6 +21,7 @@ MW          73.095;      // g/mol [origin=calculated method=formula-sum]
 groups
 {
     unifac ( { group DMF-1; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group DMF; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n,n-dimethylmethanamide" "dimethylformamide" "n-formyldimethylamine" "formamide, n,n-dimethyl-" "dimethyl formamide" "dmf" "dimethylformamid" "dimetilformamide" "dwumetyloformamid" "n,n-dimethyl formamide" "formyldimethylamine" "dmf (amide)" );

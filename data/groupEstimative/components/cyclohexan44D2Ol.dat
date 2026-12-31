@@ -21,6 +21,7 @@ MW          102.173;      // g/mol [origin=calculated method=formula-sum]
 groups
 {
     unifac ( { group CH2; count 5; } { group CH; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 5; } { group c-CH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 5; } { group CH_ring; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4,4-dideuteriocyclohexan-1-ol" "(4,4-2h2)cyclohexanol" );

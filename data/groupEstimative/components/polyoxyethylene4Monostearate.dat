@@ -72,6 +72,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 19; } { group CH2COO; count 1; } { group CH2O; count 2; } { group C2H5O2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 20; } { group OH_p; count 1; } { group CH2COO; count 1; } { group CH2O; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 24; } { group OH; count 1; } { group O; count 3; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-[2-[2-(2-hydroxyethyloxy)ethoxy]ethoxy]ethyl octadecanoate" "2-(2-(2-(2-hydroxyethoxy)ethoxy)ethoxy)ethyl stearate" "octadecanoic acid, 2-[2-[2-(2-hydroxyethoxy)ethoxy]ethoxy]ethyl ester" "peg-4 stearate" "2-(2-(2-(2-hydroxyethoxy)ethoxy)ethoxy)ethyl octadecanoate" "2-[2-[2-(2-hydroxyethoxy)ethoxy]ethoxy]ethyl octadecanoate" "octadecanoic acid, 2-(2-(2-(2-hydroxyethoxy)ethoxy)ethoxy)ethyl ester" "polyethylene glycol 200 monostearate" "octadecanoic acid,2-[2-[2-(2-hydroxyethoxy)ethoxy]ethoxy]ethyl ester" "octadecanoic acid 2-[2-[2-(2-hydroxyethoxy)ethoxy]ethoxy]ethyl ester" "stearicacid, 2-[2-[2-(2-hydroxyethoxy)ethoxy]ethoxy]ethyl ester (8ci); tetraethyleneglycol, monostearate (8ci); awiwol as 4; tetraethylene glycolmonooctadecanoate, octadecanoate" );

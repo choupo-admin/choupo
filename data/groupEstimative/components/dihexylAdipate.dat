@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 12; } { group CH2COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 12; } { group CH2COO; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 14; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dihexyl hexanedioate" "hexanedioic acid, dihexyl ester" "adipic acid, dihexyl ester" "di-n-hexyl adipate" "plasticizer dihexyl adipate" "hexanedioic acid, 1,6-dihexyl ester" "dihexyl hexane-1,6-dioate" "hexanedioic acid dihexyl ester" "hexanedioic acid,1,6-dihexyl ester" "adipicacid, dihexyl ester (6ci,7ci,8ci); hexanedioic acid, dihexyl ester (9ci);dihexyl adipate; dihexyl hexanedioate; plastomoll dha" );

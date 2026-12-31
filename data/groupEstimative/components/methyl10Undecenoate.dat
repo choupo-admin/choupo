@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 7; } { group CH2=CH; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 7; } { group CH2=CH; count 1; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 8; } { group dCH2; count 1; } { group dCH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl undec-10-enoate" "10-undecenoic acid, methyl ester" "10-undecenoic acid methyl ester" "methyl undecenoate" "methyl 10-undecenate" "undecylenic acid methyl ester" "undecenoic acid, methyl ester" "undecylenic acid, methyl ester" "undec-10-enoic acid methyl ester" );

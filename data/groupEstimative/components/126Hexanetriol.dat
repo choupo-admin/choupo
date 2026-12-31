@@ -71,6 +71,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 5; } { group CH; count 1; } { group OH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 5; } { group CH; count 1; } { group OH_p; count 2; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 5; } { group CH; count 1; } { group OH; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "hexane-1,2,6-triol" "1,2,6-trihydroxyhexane" "hexanetriol-1,2,6" "1,6-hexanetriol" "hexanetriol-1,6" "hexane-1,6-triol" "1,6-trihydroxyhexane" "agn-pc-0cjg1u" );

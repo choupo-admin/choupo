@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 12; } { group AC; count 4; } { group ACOH; count 2; } { group C=C; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 12; } { group AC; count 4; } { group ACOH; count 2; } { group C=C; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 12; } { group dC_ring; count 8; } { group OH_phenol; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-(4-hydroxyphenyl)-7-oxidanyl-4-phenyl-chromen-2-one" "7-hydroxy-4-phenyl-3-(4-hydroxyphenyl)coumarin" "coumarin, 7-hydroxy-3-(p-hydroxyphenyl)-4-phenyl-" "2h-1-benzopyran-2-one,7-hydroxy-3-(4-hydroxyphenyl)-4-phenyl-" "2h-1-benzopyran-2-one, 7-hydroxy-3-(4-hydroxyphenyl)-4-phenyl-" "7-hydroxy-3-(4-hydroxyphenyl)-4-phenylchromen-2-one" );

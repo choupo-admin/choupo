@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group ACH; count 11; } { group AC; count 7; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 11; } { group AC; count 7; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH_ring; count 11; } { group dC_ring; count 7; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl 2-benzo[a]anthracen-7-ylethanoate" "1,2-benzanthracene-10-acetic acid, methyl ester" "methyl tetraphen-7-ylacetate" "methyl benz[a]anthracene-7-acetate" "methyl 2-benzo[a]anthracen-7-ylacetate" "benz[a]anthracene-7-acetic acid methyl ester" );

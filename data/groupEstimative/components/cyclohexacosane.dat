@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 26; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 26; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 26; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 standardThermochemistry

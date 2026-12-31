@@ -60,6 +60,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 2; } { group C; count 1; } { group Br; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group C; count 1; } { group Br; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group C; count 1; } { group Br; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2,2,3-tetrakis(bromanyl)propane" "1,2,2,3-tetrabromopropane;" "propane,1,2,2,3-tetrabromo-" );

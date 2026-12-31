@@ -43,6 +43,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group COOH; count 1; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group COOH; count 1; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CdO; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-azanyl-2-oxidanylidene-ethanoic acid" "oxamate" "acetic acid, aminooxo-" "aminooxoacetic acid" "oxalic acid monoamide" "oxalamic acid" "oxamidic acid" "amino(oxo)acetic acid" "glycine, 2-oxo-" "oxamate (repellent)" "glyoxylic acid, amino-" "formic acid, carbamoyl-" );

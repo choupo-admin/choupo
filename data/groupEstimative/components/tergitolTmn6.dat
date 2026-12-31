@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 5; } { group CH2; count 3; } { group CH; count 4; } { group C2H5O2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 5; } { group CH2; count 4; } { group CH; count 4; } { group OH_p; count 1; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 5; } { group CH2; count 5; } { group CH; count 4; } { group OH; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(2,6,8-trimethylnonan-4-yloxy)ethanol" "tergitol tmn-10" "2-(2,6,8-trimethyl-4-nonyloxy)ethanol" "glycols, polyethylene mono(trimethylnonyl)" "2-((1-isobutyl-3,5-dimethylhexyl)oxy)ethanol" "polyoxyethylene 2,6,8-trimethyl-4-nonyl ether" "ethyleneglycolmono-2,6,8-trimethyl-4-nonyl ether" "ethanol, 2-((1-isobutyl-3,5-dimethylhexyl)oxy)-" "poly(oxy-1,2-ethanediyl), alpha-(3,5-dimethyl-1-(2-methylpropyl)hexyl)-omega-hydroxy-" "poly(oxy-1,2-ethanediyl)-alpha-(3,5-dimethyl-1-(2-methylpropyl)hexyl)-omega-hydroxy-" "ethylene glycol mono-2,6,8-trimethyl-4-nonyl ether" "polyethylene glycol mono(3,5-dimethyl-1-isobutylhexyl) ether" );

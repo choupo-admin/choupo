@@ -72,6 +72,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 9; } { group CH2NH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 9; } { group CH2NH2; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 10; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "11-azanylundecanoic acid" "undecanoic acid, 11-amino-" "11-aminoundecylic acid" "aminoundecanoic acid" "omega-aminoundecanoic acid" "undecanoic acid, 11-amino-, homopolymer" "11-aminoundecanoic acid homopolymer" "nylon-11" "11-aminoundecyclic acid" "11-amino-undecanoic acid" "undecanoic acid, 11-amino-, polyamide" "poly(imino(1-oxo-1,11-undecanediyl))" );

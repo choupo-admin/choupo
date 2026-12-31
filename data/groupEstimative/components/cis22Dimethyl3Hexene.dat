@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 1; } { group C; count 1; } { group CH=CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 1; } { group C; count 1; } { group CH=CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 1; } { group C; count 1; } { group dCH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(z)-2,2-dimethylhex-3-ene" "(z)-2,2-dimethyl-3-hexene" "3-hexene, 2,2-dimethyl-, (z)-" "2,2-dimethyl-cis-3-hexene" "(z)-2,2-dimethyl-hex-3-ene" "3-hexene,2-dimethyl-, (z)-" );

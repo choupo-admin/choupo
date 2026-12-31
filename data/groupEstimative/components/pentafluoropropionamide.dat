@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CF3; count 1; } { group CF2; count 1; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CF3; count 1; } { group CF2; count 1; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 2; } { group F; count 5; } { group CdO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2,3,3,3-pentakis(fluoranyl)propanamide" "2,2,3,3,3-pentafluoropropanamide" "propanamide, 2,2,3,3,3-pentafluoro-" "pentafluoropropanamide" "2,2,3,3,3-pentafluoropropionamide" "2,2,3,3,3-pentafluoropropionamide," "propanamide,2,2,3,3,3-pentafluoro-" "propionamide,2,2,3,3,3-pentafluoro- (6ci,7ci,8ci);2,2,3,3,3-pentafluoropropionamide;pentafluoropropionamide;" );

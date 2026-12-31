@@ -80,6 +80,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 7; } { group AC; count 3; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 7; } { group AC; count 3; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 7; } { group dC_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "naphthalene-2-carbaldehyde" "2-naphthalenecarboxaldehyde" "beta-naphthaldehyde" "2-formylnaphthalene" "beta-formylnaphthalene" "beta-naphthylaldehyde" "beta-naphthylcarboxaldehyde" "a-naphthaldehyde" ".beta.-naphthaldehyde" ".beta.-naphthylaldehyde" ".beta.-formylnaphthalene" ".beta.-naphthylcarboxaldehyde" );

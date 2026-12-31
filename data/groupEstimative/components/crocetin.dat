@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH=CH; count 3; } { group CH=C; count 4; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH=CH; count 3; } { group CH=C; count 4; } { group COOH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group dCH; count 10; } { group dC; count 4; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2e,4e,6e,8e,10e,12e,14e)-2,6,11,15-tetramethylhexadeca-2,4,6,8,10,12,14-heptaenedioic acid" "trans-crocetin" "8,8'-diapocarotenedioic acid" "natural yellow 6" "8,8'-diapocarotene-8,8'-dioic acid" "8,8'-diapo-psi,psi-carotenedioic acid" ".alpha.-crocetin" "2,6,11,15-tetramethylhexadeca-2,4,6,8,10,12,14-heptaenedoic acid" "8,8'-diapo-8,8'-carotenedioic acid" "8,8'-diapo-.psi.,.psi.-carotenedioic acid" "2,4,6,8,10,12,14-hexadecaheptaenedioic acid, 2,6,11,15-tetramethyl-" "2,4,6,8,10,12,14-hexadecaheptaenedioic acid, 2,6,11,15-tetramethyl-, (all-e)-" );

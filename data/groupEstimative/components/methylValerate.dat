@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 3; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl pentanoate" "pentanoic acid, methyl ester" "valeric acid, methyl ester" "methyl n-valerate" "methyl valerianate" "pentanoic acid methyl ester" "valeric acid methyl ester" "mentholum valerianicum" "0a8c9e39-6d10-4689-a5d6-e822ce8e0f98" "valeric acid,methyl ester (6ci,8ci); 4-methylbutanoic acid methyl ester; methyl n-valerate;methyl pentanoate; methyl valerate; methyl valerianate" );

@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-ethylsulfanyl-2-methyl-propane" "sulfide, ethyl isobutyl" "propane, 1-(ethylthio)-2-methyl-" "1-ethylsulfanyl-2-methylpropane" "propane,1-(ethylthio)-2-methyl-" "sulfide,ethyl isobutyl (6ci,7ci,8ci); ethyl isobutyl sulfide" );

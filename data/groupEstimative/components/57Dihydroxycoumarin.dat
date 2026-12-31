@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH=CH; count 1; } { group ACH; count 2; } { group AC; count 2; } { group ACOH; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 1; } { group ACH; count 2; } { group AC; count 2; } { group ACOH; count 2; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 4; } { group dC_ring; count 4; } { group OH_phenol; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "5,7-bis(oxidanyl)chromen-2-one" "5,7-dihydroxy-2h-chromen-2-one" "5,7-dihydroxychromen-2-one" "5,7-dihydroxy-coumarin" "coumarin derivative, 1a" "5,7-dihydroxy-chromen-2-one" "5,7-dihydroxy-1-benzopyran-2-one" "2h-1-benzopyran-2-one, 5,7-dihydroxy-" "coumarin,5,7-dihydroxy- (6ci,7ci,8ci);5,7-dihydroxy-2h-chromen-2-one;2h-1-benzopyran-2-one,5,7-dihydroxy-;" );

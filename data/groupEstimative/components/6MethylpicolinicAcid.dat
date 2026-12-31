@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group C5H3N; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 3; } { group AC2N; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 2; } { group COOH; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "6-methylpyridine-2-carboxylic acid" "6-methyl-2-pyridinecarboxylic acid" "6-methyl-2-picolinic acid" "6-methyl-2-picolinicacid" "2-carboxy-6-methylpyridine" "picolinic acid, 6-methyl-" "2-pyridinecarboxylic acid, 6-methyl-" "2-picoline-6-carboxylic acid" "6-methyl picolinic acid" "tpc-py028" "ltuugsgsuzrprv-uhfffaoysa-" "picolinic acid, 6-methyl- (8ci)" );

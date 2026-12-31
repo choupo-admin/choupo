@@ -21,6 +21,7 @@ MW          74.079;      // g/mol [origin=calculated method=formula-sum]
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group HCOO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group HCOO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl methanoate" "areginal" "formic acid, ethyl ester" "ethyl formic ester" "aethylformiat" "ethylformiaat" "formic ether" "formic acid ethyl ester" "ethylformiat" "mrowczan etylu" "carboxylic acid oxaethane" "ethylformiaat [dutch]" );

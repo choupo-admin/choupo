@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 7; } { group AC; count 2; } { group ACCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 7; } { group AC; count 2; } { group ACCl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 7; } { group dC_ring; count 3; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-chloranylnaphthalene" "naphthalene, 1-chloro-" "alpha-chloronaphthalene" "chloronaphthalene" "1-naphthyl chloride" "alpha-naphthyl chloride" ".alpha.-chloronaphthalene" "1-chlornaphthalen" "1-chloro-naphthalene" "1-chloro naphthalene" "alpha-chlornaphthalene" "1-chlornaftalen" );

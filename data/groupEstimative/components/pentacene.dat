@@ -34,6 +34,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 14; } { group AC; count 8; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 14; } { group AC; count 8; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 14; } { group dC_ring; count 8; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "lin-dibenzanthracene" "benzo[b]naphthacene" "lin-naphthoanthracene" "2,3:6,7-dibenzanthracene" "benzo(b)naphthacene" "2,7-dibenzanthracene" "u372" );

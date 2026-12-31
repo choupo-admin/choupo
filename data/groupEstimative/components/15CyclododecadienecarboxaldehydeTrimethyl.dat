@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 6; } { group CH; count 2; } { group CH=C; count 2; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH=C; count 2; } { group CHO; count 1; } { group c-CH2; count 6; } { group c-CH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2_ring; count 6; } { group CH_ring; count 2; } { group dCH_ring; count 2; } { group dC_ring; count 2; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(1e,5e,9r,10s)-6,9,10-trimethylcyclododeca-1,5-diene-1-carbaldehyde" );

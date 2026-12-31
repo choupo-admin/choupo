@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH2=C; count 1; } { group CH3CO; count 1; } { group CH2COO; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CH2=C; count 1; } { group CH3CO; count 1; } { group CH2COO; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 3; } { group dCH2; count 1; } { group dC; count 1; } { group CdO; count 1; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(2-methylprop-2-enoyloxy)ethyl 3-oxobutanoate" "2-(Acetylacetoxy)ethyl methacrylate" "2-(Methacryloyloxy)ethyl acetoacetate" "2-(Methacryloyloxy)ethyl3-oxobutanoate" "2-hydroxyethyl methacrylate acetoacetate" "2-[(2-Methylprop-2-enoyl)oxy]ethyl 3-oxobutanoate" "3-Oxo-butyric acid 2-(2-methylacryloyloxy)ethyl ester" "aaem" "acetoacetic acid, 2-hydroxyethyl ester methacrylate" "Butanoic acid, 3-oxo-, 2-[(2-methyl-1-oxo-2-propen-1-yl)oxy]ethyl ester" "Butanoic acid, 3-oxo-, 2-[(2-methyl-1-oxo-2-propenyl)oxy]ethyl ester" "eastman aaem" );

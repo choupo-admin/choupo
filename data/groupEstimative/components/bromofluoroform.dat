@@ -65,6 +65,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group Br; count 1; } { group CF3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group Br; count 1; } { group CF3; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 1; } { group F; count 3; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "bromanyl-tris(fluoranyl)methane" "bromotrifluoromethane" "methane, bromotrifluoro-" "trifluorobromomethane" "trifluoromethyl bromide" "bromo(trifluoro)methane" "monobromotrifluoromethane" "halocarbon 13b1" "carbon monobromide trifluoride" "refrigerant 13b1" "daiflon 13b1" "khladon 13b1" );

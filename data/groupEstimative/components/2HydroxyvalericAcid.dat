@@ -72,6 +72,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group OH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group COOH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group OH; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-oxidanylpentanoic acid" "2-hydroxypentanoic acid" "2-hydroxy-pentanoic acid" "dl-2-hydroxy valeric acid" "pentanoic acid, 2-hydroxy-" "(+-)-2-hydroxypentanoic acid" "2-hydroxyvalerate" "2-hydroxypentanoate" "(s)-2-hydroxyvaleric acid" "2-hydroxy-pentanoate" "alpha-hydroxyvaleric acid" "(+-)-2-hydroxypentanoate" );

@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH2Cl; count 1; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH2Cl; count 1; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 3; } { group Cl; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-chloranyl-2-ethylsulfanyl-ethane" "1-chloro-2-(ethylthio)ethane" "ethane, 1-chloro-2-(ethylthio)-" "half-mustard gas" "2-ethylthioethyl chloride" "2-(ethylthio)chloroethane" "sulfide, chloroethyl ethyl" "ethyl 2-chloroethyl sulfide" "2-chloroethyl ethyl thioether" "sulfide, 2-chloroethyl ethyl" "h-mg" "h-mg; half-mustard gas" );

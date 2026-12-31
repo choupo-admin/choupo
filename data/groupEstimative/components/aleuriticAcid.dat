@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 13; } { group CH; count 2; } { group OH; count 3; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 13; } { group CH; count 2; } { group OH_p; count 1; } { group COOH; count 1; } { group OH_s; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 13; } { group CH; count 2; } { group OH; count 3; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "9,10,16-tris(oxidanyl)hexadecanoic acid" "9,10,16-trihydroxyhexadecanoic acid" "alpha-aleuritic acid" "erythro-aleuritic acid" "aleuritic acid (alpha)" "synthetic aleuritic acid" "dl-erythro-aleuritic acid" "(.+/-.)-aleuritic acid" "(+-)-erythro-aleuritic acid" "hexadecanoic acid, 9,10,16-trihydroxy-, (9r,10s)-rel-" "8,9,15-trihydroxypentadecane-1-carboxylic acid" "dl-erythro-9,10,16-trihydroxyhexadecanoic acid" );

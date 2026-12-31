@@ -65,6 +65,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 6; } { group OH; count 2; } { group CH2N; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 4; } { group OH_p; count 2; } { group CH2N; count 2; } { group c-CH2; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 4; } { group CH2_ring; count 4; } { group OH; count 2; } { group N; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-[4-(2-hydroxyethyl)piperazin-1-yl]ethanol" "1,4-bis(2-hydroxyethyl)piperazine" "n,n'-bis(2-hydroxyethyl)piperazine" "2,2'-(piperazine-1,4-diyl)diethanol" "n,n'-dihydroxyethylpiperazine" "1,4-di(2-hydroxyethyl)piperazine" "n,n'-di(2-hydroxyethyl)piperazine" "2,2'-piperazine-1,4-diyldiethanol" "1,4-bis(beta-hydroxyethyl)piperazine" "n,n'-bis(beta-hydroxyethyl)piperazine" "piperazine, n,n'-bis(2-hydroxyethyl)-" "piperazine,n'-bis(2-hydroxyethyl)-" );

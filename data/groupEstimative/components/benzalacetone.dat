@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH=CH; count 1; } { group ACH; count 5; } { group AC; count 1; } { group CH3CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 1; } { group ACH; count 5; } { group AC; count 1; } { group CH3CO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH; count 2; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(e)-4-phenylbut-3-en-2-one" "benzylideneacetone" "methyl styryl ketone" "acetocinnamone" "4-phenyl-3-buten-2-one" "benzylidene acetone" "trans-benzalacetone" "benzalaceton" "styryl methyl ketone" "3-buten-2-one, 4-phenyl-" "4-phenylbutenone" "benzilideneacetone" );

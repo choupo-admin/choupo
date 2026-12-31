@@ -71,6 +71,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 9; } { group AC; count 3; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 9; } { group AC; count 3; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 9; } { group dC_ring; count 3; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-phenylbenzoic acid" "o-phenylbenzoic acid" "biphenyl-2-carboxylic acid" "[1,1'-biphenyl]-2-carboxylic acid" "biphenylcarboxylic acid" "(1,1'-biphenyl)carboxylic acid" "2-phenyl-menzoic acid" "diphenyl-2-carboxylic acid" "2-carboxyl diphenyl" "[1,1'-biphenyl]carboxylicacid" "ilysakhoybpspc-uhfffaoysa-" "1,1'-biphenyl-2-carboxylic acid" );

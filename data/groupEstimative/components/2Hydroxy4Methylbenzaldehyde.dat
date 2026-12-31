@@ -79,6 +79,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 1; } { group ACCH3; count 1; } { group ACOH; count 1; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 1; } { group ACCH3; count 1; } { group ACOH; count 1; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-methyl-2-oxidanyl-benzaldehyde" "4-methylsalicylaldehyde" "benzaldehyde, 2-hydroxy-4-methyl-" "2,4-cresotaldehyde" "homosalicylaldehyde, m-" "2-formyl-5-methylphenol" "4-methylsalicyclic aldehyde" "4-methyl-2-hydroxybenzaldehyde" "4-methyl-2-hydroxy benzaldehyde" "2-hydroxy-4-methyl-benzaldehyde" "2,4-cresotaldehyde(6ci,7ci,8ci);2-formyl-5-methylphenol;2-hydroxy-4-methylbenzaldehyde;4-methyl-2-hydroxybenzaldehyde;4-methylsalicylaldehyde;m-homosalicylaldehyde;" );

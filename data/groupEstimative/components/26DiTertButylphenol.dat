@@ -71,6 +71,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 6; } { group C; count 2; } { group ACH; count 3; } { group AC; count 2; } { group ACOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 6; } { group C; count 2; } { group ACH; count 3; } { group AC; count 2; } { group ACOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 6; } { group C; count 2; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,6-ditert-butylphenol" "2,6-bis(tert-butyl)phenol" "phenol, 2,6-bis(1,1-dimethylethyl)-" "2,6-di-t-butylphenol" "2,6-bis(1,1-dimethylethyl)phenol" "phenol, 2,6-di-tert-butyl-" "2,6 di-tert-butylphenol" "2,1-dimethylethyl)phenol" "2,6-di- t-butylphenol" "2,6-di-tert.-butylphenol" "2,6-dtbl" "24676-69-5 (potassium salt)" );

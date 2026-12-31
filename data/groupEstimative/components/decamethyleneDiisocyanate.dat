@@ -23,7 +23,7 @@ vaporPressure
 }
 groups
 {
-    // UNRESOLVED unifac subgroup(s) not yet in data/standards/unifac/groups.dat: ?109:2
+    unifac ( { group CH2; count 10; } { group NCO; count 2; } );   // NCO is a group of the UNIFAC2 table only
     joback ( { group CH2; count 10; } { group dCd; count 2; } { group dO_oth; count 2; } { group Nd; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,10-diisocyanatodecane" );

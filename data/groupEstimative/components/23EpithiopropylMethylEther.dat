@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group CH; count 1; } { group CH3O; count 1; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH3O; count 1; } { group c-CH; count 1; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH2_ring; count 1; } { group CH_ring; count 1; } { group O; count 1; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(methoxymethyl)thiirane" "methoxymethylthiirane" "thiirane, (methoxymethyl)-" "(methoxymethyl)thiirane" "thiirane, 2-(methoxymethyl)-" "2,3-epithiopropyl methoxy ether" "ether,3-epithiopropyl methyl" "thiirane,2-(methoxymethyl)-" "thiirane, (methoxymethyl)- (9ci)" );

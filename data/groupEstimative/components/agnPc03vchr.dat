@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 16; } { group CH2Cl; count 1; } { group CHCl; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 16; } { group CH2Cl; count 1; } { group CHCl; count 6; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 17; } { group CH; count 6; } { group Cl; count 7; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,3,7,11,15,19,23-heptakis(chloranyl)tetracosane" "chlorinated paraffins: c23, 43% chlorine" "1,3,7,11,15,19,23-heptachlorotetracosane" );

@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3NH; count 1; } { group CON_CH3_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3NH; count 1; } { group AM_CH3_2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CdO; count 1; } { group NH; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,3-trimethylurea" "n,n,n'-trimethylurea" "urea, trimethyl-" "n,n'-dimethyl-n-methylurea" "n,n',n'-trimethylurea" "trimethylharnstoff [german]" "urea, n,n,n'-trimethyl-" "urea, 1,1,3-trimethyl-" "trimethylharnstoff" "1,3-trimethylurea" "n,n'-trimethylurea" "urea,1,3-trimethyl-" );

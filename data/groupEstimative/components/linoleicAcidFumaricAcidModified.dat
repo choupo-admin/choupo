@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 12; } { group CH=CH; count 3; } { group COOH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 12; } { group CH=CH; count 3; } { group COOH; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 12; } { group dCH; count 6; } { group COOH; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(e)-but-2-enedioic acid;(9z,12z)-octadeca-9,12-dienoic acid" "2-butenedioic acid (2e)-, reaction products with linoleic acid" "(e)-but-2-enedioic acid; (9z,12z)-octadeca-9,12-dienoic acid" );

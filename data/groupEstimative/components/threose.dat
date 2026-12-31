@@ -58,6 +58,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 1; } { group CH; count 2; } { group OH; count 3; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH; count 2; } { group OH_p; count 1; } { group CHO; count 1; } { group OH_s; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group CH; count 2; } { group OH; count 3; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2s,3r)-2,3,4-tris(oxidanyl)butanal" "d-(-)-threose" "d-threose" "(2s,3r)-2,3,4-trihydroxybutanal" "threotetrose" "dl-threose" "threose, dl-" "(+/-)-threose" "threose, (+/-)-" "butanal, 2,3,4-trihydroxy-, (2r,3s)-rel-" "9b9d25d1-bacd-403a-8bfd-5f1befd8b9b3" );

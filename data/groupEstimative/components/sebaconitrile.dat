@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 6; } { group CH2CN; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 6; } { group CH2CN; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 8; } { group CN; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "decanedinitrile" "octamethylene dicyanide" "1,8-dicyanooctane" "oktamethylendikyanid" "octane-1,8-dicarbonitrile" );

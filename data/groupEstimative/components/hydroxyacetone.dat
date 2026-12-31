@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 1; } { group OH; count 1; } { group CH3CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group OH_p; count 1; } { group CH3CO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group OH; count 1; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-oxidanylpropan-2-one" "acetol" "acetone alcohol" "2-propanone, 1-hydroxy-" "1-hydroxy-2-propanone" "1-hydroxyacetone" "acetylmethanol" "1-hydroxypropan-2-one" "methanol, acetyl-" "hydroxy-2-propanone" "methylketol" "pyruvinalcohol" );

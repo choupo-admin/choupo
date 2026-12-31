@@ -93,6 +93,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 2; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2COO; count 1; } { group c-CH2; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 3; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "oxolan-2-one" "4-butyrolactone" "butyrolactone" "dihydrofuran-2(3h)-one" "1,4-butanolide" "4-butanolide" "2(3h)-furanone, dihydro-" "butyric acid lactone" "4-deoxytetronic acid" "4-hydroxybutyric acid lactone" "2-oxolanone" "butyrylactone" );

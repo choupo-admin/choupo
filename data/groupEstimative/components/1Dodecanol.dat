@@ -91,6 +91,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 11; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 11; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 11; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dodecan-1-ol" "dodecyl alcohol" "lauryl alcohol" "dodecanol" "lauric alcohol" "laurinic alcohol" "undecyl carbinol" "n-dodecyl alcohol" "n-dodecan-1-ol" "pisol" "duodecyl alcohol" "1-hydroxydodecane" );

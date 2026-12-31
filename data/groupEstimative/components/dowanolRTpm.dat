@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 7; } { group OH; count 1; } { group CH3O; count 1; } { group CH2O; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 7; } { group OH_p; count 1; } { group CH3O; count 1; } { group CH2O; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 9; } { group OH; count 1; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-[3-(3-methoxypropoxy)propoxy]propan-1-ol" "tri(propylene glycol) methyl ether, mixture of isomers" "4,8,12-trioxatridecan-1-ol" "3-[3-(3-methoxypropoxy)propoxy]-1-propanol" "1-propanol,3-[3-(3-methoxypropoxy)propoxy]-" "3-[3-(3-methoxypropoxy)propoxy]- 1-propanol" "4,8,12-trioxatridecan-1-ol;1-propanol, 3-3-(3-methoxypropoxy)propoxy-" );

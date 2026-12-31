@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 8; } { group CH2SH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 8; } { group CH2SH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 9; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "decane-1-thiol" "1-decylthiol" "1-mercaptodecane" "decanethiol" "decyl mercaptan" "n-decanethiol" "n-decylthiol" "decylmercaptan" "ai3-06520" "Decanethiol-(1)" "N-decatyl mercaptan" "decanthiol" );

@@ -73,6 +73,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 33; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 33; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 33; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-pentatriacontane" "pentatriacontane (8CI)(9CI)" "pentatriacontane (8CI)" "pentatriacontane, analytical standard" "N-c-35" "NSC125400" "HY-W343304" "AS-87643" "CS-0454353" "NS00010793" "P0062" "Q151158" );

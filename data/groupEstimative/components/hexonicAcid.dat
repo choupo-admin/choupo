@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group CH; count 4; } { group OH; count 5; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH; count 4; } { group OH_p; count 1; } { group COOH; count 1; } { group OH_s; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group CH; count 4; } { group OH; count 5; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3,4,5,6-pentakis(oxidanyl)hexanoic acid" "gluconic acid" "2,3,4,5,6-pentahydroxyhexanoic acid" "gluconic acid, technical" "(2r,3s,4s,5r)-2,3,4,5,6-pentahydroxyhexanoic acid" "gluconic acid, 50% soln" "2,4,5,6-pentahydroxyhexanoic acid" "2ae9dbcc-aa23-41df-a72a-3d31b8b4b1a1" "calcium galactonate;d-galactonic acid hemicalcium" );

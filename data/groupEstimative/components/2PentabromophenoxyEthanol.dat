@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group AC; count 6; } { group Br; count 5; } { group C2H5O2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group AC; count 6; } { group OH_p; count 1; } { group CH2O; count 1; } { group Br; count 5; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group dC_ring; count 6; } { group Br; count 5; } { group OH; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-[2,3,4,5,6-pentakis(bromanyl)phenoxy]ethanol" "ethanol, 2-(pentabromophenoxy)-" "ethanol, 2-(2,3,4,5,6-pentabromophenoxy)-" "hydroxyethyl pentabromophenyl ether" "2-(2,3,4,5,6-pentabromophenoxy)ethanol" );

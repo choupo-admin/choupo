@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 6; } { group ACH; count 3; } { group ACCH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 6; } { group ACH; count 3; } { group ACCH; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 6; } { group CH; count 3; } { group dCH_ring; count 3; } { group dC_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2,4-tri(propan-2-yl)benzene" "benzene, 1,2,4-tris(1-methylethyl)-" "1,2,4-tri-isopropylbenzene" "1,2,4-tri-iso-propylbenzene" );

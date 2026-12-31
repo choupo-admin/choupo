@@ -71,6 +71,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 2; } { group OH; count 1; } { group CH2NH2; count 1; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group OH_p; count 1; } { group CH2NH2; count 1; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 4; } { group OH; count 1; } { group NH2; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(2-azanylethylsulfanyl)ethanol" "2-[(2-aminoethyl)sulfanyl]ethanol" "2-[(2-aminoethyl)thio]ethan-1-ol" "2-[(2-aminoethyl)thio]ethanol" "2-(2-aminoethylthio)ethan-1-ol" "2-(2-aminoethylsulfanyl)ethanol" "ethanol,2-[(2-aminoethyl)thio]-" "ethanol, 2-[(2-aminoethyl)thio]-" "2-[(2-aminoethyl)sulfanyl]ethan-1-ol" );

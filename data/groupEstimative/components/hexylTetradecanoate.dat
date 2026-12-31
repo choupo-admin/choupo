@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 16; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 16; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 17; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tetradecanoic acid, hexyl ester" "hexyl myristate" "tetradecanoic acid,hexyl ester" "tetradecanoic acid hexyl ester" "we(6:0/14:0)" "hexylmyristate; hexyl tetradecanoate; myristic acid hexyl ester; n-hexyl myristate;n-hexyl n-tetradecanoate" );

@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group CH2O; count 1; } { group Br; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group CH2O; count 1; } { group Br; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group Br; count 2; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2-bis(bromanyl)-1-ethoxy-ethane" "ethane, 1,2-dibromo-1-ethoxy-" "1,2-dibromo-1-ethoxy-ethane" "ethane,1,2-dibromo-1-ethoxy-" "ether,1,2-dibromoethyl ethyl (6ci,7ci,8ci);1,2-dibromo-1-ethoxyethane;1,2-dibromo-2-ethoxyethane;1,2-dibromodiethyl ether;1,2-dibromoethyl ethylether;" );

@@ -34,6 +34,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 14; } { group AC; count 10; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 14; } { group AC; count 10; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 14; } { group dC_ring; count 10; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dibenzo[a,i]pyrene" "dibenzo(a,i)pyrene" "3,4:9,10-dibenzopyrene" "benzo(rst)pentaphene" "db(a,i)p" "1,2:7,8-dibenzpyrene" "dibenz(a,i)pyrene" "dibenz[a,i]pyrene" "dibenzo(b,h)pyrene" "benzo(r,s,t)pentaphene" "1,2,7,8-dibenzopyrene" "3,4:9,10-dibenzpyrene" );

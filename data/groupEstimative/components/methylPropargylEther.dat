@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 1; } { group CH3O; count 1; } { group CH_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH3O; count 1; } { group CHtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group tCH; count 1; } { group tC; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-methoxyprop-1-yne" "methyl 2-propynyl ether" "3-methoxypropyne" "3-methoxy-propyne" "methylpropargylether" "3-methoxyprop-1-in" "3-methoxy-1-propyne" "1-propyne, 3-methoxy-" "ghl.pd_mitscher_leg0.442" "propyne,3-methoxy   methylpropargylether" );

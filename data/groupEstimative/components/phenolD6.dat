@@ -21,6 +21,7 @@ MW          100.149;      // g/mol [origin=calculated method=formula-sum]
 groups
 {
     unifac ( { group ACH; count 5; } { group ACOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group ACOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 5; } { group dC_ring; count 1; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2,3,4,5-pentadeuterio-6-deuteriooxy-benzene" "phenol-d6-" "hexadeuterophenol" "(2h6)phenol" "phenol-d6 >98 atom % d" "1-[(2h)oxy](2h5)benzene" "de890" "1,2,3,4,5-pentadeuterio-6-deuteriooxybenzene" );

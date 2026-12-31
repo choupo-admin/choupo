@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 9; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 9; } { group CH3N; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 9; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n,n-dimethyldecan-1-amine" "decyldimethylamine" "dimethyl-n-decylamine" "1-decanamine, n,n-dimethyl-" "1-(dimethylamino)decane" "n,n-dimethyl-n-decylamine" "decylamine, n,n-dimethyl-" "decyl dimethyl amine" "decylamine,n-dimethyl-" "n-decyldimethylamine" "1-decanamine,n-dimethyl-" "1-decanamine,n,n-dimethyl-" );

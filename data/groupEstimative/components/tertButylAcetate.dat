@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group C; count 1; } { group CH3COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group C; count 1; } { group CH3COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group C; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tert-butyl ethanoate" "t-butyl acetate" "acetic acid, tert-butyl ester" "acetic acid, 1,1-dimethylethyl ester" "texaco lead appreciator" "acetic acid tert-butyl ester" "1,1-dimethyl acetate" "1,1-dimethylethyl acetate" "tert-butylacetat" "tert butyl acetate" "tert.-butyl acetate" "t-butylacetate" );

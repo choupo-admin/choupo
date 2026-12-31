@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 4; } { group C; count 1; } { group OH; count 1; } { group CH_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 4; } { group C; count 1; } { group CHtripleC; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 4; } { group C; count 1; } { group tCH; count 1; } { group tC; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-methyloct-1-yn-3-ol" "3-methyl-1-octyn-3-ol" "(?a'a a'a currency)-3-methyl-1-octyn-3-ol;2-ethynyl-2-heptanol;2-pentyl-3-butyn-2-ol;3-hydroxy-3-methyl-1-octyne;3-methyl-1-octyn-3-ol;" );

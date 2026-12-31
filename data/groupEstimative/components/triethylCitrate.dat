@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 3; } { group C; count 1; } { group OH; count 1; } { group CH2COO; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 3; } { group C; count 1; } { group CH2COO; count 2; } { group COO; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 5; } { group C; count 1; } { group OH; count 1; } { group COO; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "triethyl 2-oxidanylpropane-1,2,3-tricarboxylate" "ethyl citrate" "citroflex 2" "eudraflex" "hydragen cat" "citric acid, triethyl ester" "triaethylcitrat [german]" "citric acid triethyl ester" "1,2,3-propanetricarboxylic acid, 2-hydroxy-, triethyl ester" "triethyl 2-hydroxy-1,2,3-propanetricarboxylate" "2-hydroxy-1,2,3-propanetricarboxylic acid, triethyl ester" "2-hydroxy-1,2,3-propanetricarboxylic acid, delta triethyl ester" );

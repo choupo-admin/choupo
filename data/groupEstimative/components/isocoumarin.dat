@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH=CH; count 1; } { group ACH; count 4; } { group AC; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 1; } { group ACH; count 4; } { group AC; count 2; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 6; } { group dC_ring; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "isochromen-1-one" "1h-2-benzopyran-1-one" "iso-coumarin" "3,4-benzo-2-pyrone" "1h-isochromen-1-one" "benzoic acid, 2-(2-hydroxyethenyl)-, delta-lactone" );

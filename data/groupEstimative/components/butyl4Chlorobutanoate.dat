@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 4; } { group CH2COO; count 1; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 4; } { group CH2COO; count 1; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 6; } { group Cl; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "butyl 4-chloranylbutanoate" "n-butyl-4-chlorobutyrate" "butanoic acid, 4-chloro, butyl ester" "butanoic acid,4-chloro-, butyl ester" "butyricacid, 4-chloro-, butyl ester (6ci,7ci,8ci); butyl 4-chlorobutanoate; butyl4-chlorobutyrate" );

@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH3CO; count 1; } { group CON_CH2_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH3CO; count 1; } { group AM_CH2_2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 3; } { group CdO; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n,n-diethyl-3-oxidanylidene-butanamide" "n,n-diethyl-3-oxobutanamide" "butanamide, n,n-diethyl-3-oxo-" "diethylacetoacetamide" "deaa" "n,n-diethylacetylacetamide" "n,n-diethyl-3-oxobutyramide" "1-(diethylcarbamoyl)-2-propanone" "acetoacetdiethylamide" "n-acetoacetyldiethylamine" "diethylamid kyseliny acetoctove" "butanamide,n,n-diethyl-3-oxo-" );

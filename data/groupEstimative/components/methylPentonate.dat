@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 3; } { group OH; count 4; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 3; } { group OH_p; count 1; } { group COO; count 1; } { group OH_s; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 3; } { group OH; count 4; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl 2,3,4,5-tetrakis(oxidanyl)pentanoate" "arabinonic acid, methyl ester" "methyl 2,3,4,5-tetrahydroxypentanoate" "agn-pc-02x60f" "methyl (2r,3r,4r)-2,3,4,5-tetrahydroxypentanoate" );

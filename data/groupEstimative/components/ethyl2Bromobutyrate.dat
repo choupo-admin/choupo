@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group Br; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group Br; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group Br; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl 2-bromanylbutanoate" "ethyl 2-bromobutanoate" "2-bromobutanoic acid ethyl ester" "dl-ethyl 2-bromobutyrate" "butanoic acid, 2-bromo-, ethyl ester" "butyric acid, 2-bromo-, ethyl ester" "ethyl alpha-bromobutyrate" "ethyl .alpha.-bromobutyrate" "ethyl beta-bromobutyrate" "2-bromobutyric acid ethyl ester" "2-bromo-butyric acid ethyl ester" "butyric acid, 2-bromo-, ethyl ester (8ci)" );

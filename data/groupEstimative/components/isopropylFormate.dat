@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH; count 1; } { group HCOO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH; count 1; } { group HCOO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "propan-2-yl methanoate" "formic acid, 1-methylethyl ester" "formic acid isopropyl ester" "formic acid, isopropyl ester" "isopropyl methanoate" "propan-2-yl formate" "1-methylethyl formate" "iso-propyl formate" "formic acid propan-2-yl ester" "formic acid 1-methylethyl ester" "formicacid, isopropyl ester (6ci,7ci,8ci);iso-propyl methanoate;isopropyl formate;" );

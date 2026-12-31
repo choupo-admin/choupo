@@ -71,6 +71,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 3; } { group ACOH; count 2; } { group ACCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group ACOH; count 2; } { group ACCl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Cl; count 1; } { group OH_phenol; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-chloranylbenzene-1,2-diol" "4-chlorobenzene-1,2-diol" "4-chloropyrocatechol" "pyrocatechol, 4-chloro-" "1,2-benzenediol, 4-chloro-" "4-chloro-1,2-benzenediol" "4-chloro-1,2-dihydroxybenzene" "1,2-benzenediol,4-chloro-" "4-chloro-benzene-1,2-diol" "4cl" "pyrocatechol,4-chloro- (6ci,7ci,8ci);4-chloro-1,2-benzenediol;4-chloro-1,2-dihydroxybenzene;4-chlorocatechol;4-chloropyrocatechol;" );

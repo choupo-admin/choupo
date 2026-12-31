@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 1; } { group ACCH3; count 2; } { group I; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 1; } { group ACCH3; count 2; } { group I; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-iodanyl-1,4-dimethyl-benzene" "2-iodo-1,4-dimethylbenzene" "p-xylene, 2-iodo-" "1,4-dimethyl-2-iodobenzene" "2-iodo-4-xylene" "benzene, 2-iodo-1,4-dimethyl-" "1-iodo-2,5-dimethylbenzene" "2,5-dimethyliodobenzene" "2,5-dimethyl-1-iodobenzene" "2-iodo-p-xylene, tech" "2-iodo-p-xylene, tech." "2-iodo-1,4-dimethyl-benzene" );

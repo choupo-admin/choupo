@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 1; } { group C; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 1; } { group C; count 1; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 1; } { group C; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2-dimethylpropan-1-ol" "tert-butylcarbinol" "2,2-dimethyl-1-propanol" "2,2-dimethylpropanol" "1-propanol, 2,2-dimethyl-" "tert-butyl carbinol" "neopentylalcohol" "neoamyl alcohol" "neopentanol" "tert-butylmethanol" "2,2-dimethylpropyl alcohol" "2,2-dimethyl-propan-1-ol" );

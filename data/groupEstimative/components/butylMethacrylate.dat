@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 3; } { group CH2=C; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 3; } { group CH2=C; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 3; } { group dCH2; count 1; } { group dC; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "butyl 2-methylprop-2-enoate" "butylmethacrylate" "methacrylic acid, butyl ester" "n-butyl methacrylate" "butyl 2-methacrylate" "2-propenoic acid, 2-methyl-, butyl ester" "2-methyl-butylacrylate" "poly(butyl methacrylate)" "butylmethacrylaat" "butil metacrilato" "butyl 2-methyl-2-propenoate" "butyl methacrylate homopolymer" );

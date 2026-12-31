@@ -25,6 +25,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 1; } { group AC; count 5; } { group COOH; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 1; } { group AC; count 5; } { group COOH; count 5; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 1; } { group dC_ring; count 5; } { group COOH; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "benzene-1,2,3,4,5-pentacarboxylic acid" "pentacarboxy benzene" "benzenepentacarboxylate" "1,2,3,4,5-benzenepentacarboxylicacid" "1,2,3,4,5-benzenepentacarboxylic acid" );

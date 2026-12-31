@@ -73,6 +73,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 23; } { group CH2COO; count 2; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 23; } { group CH2COO; count 2; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 26; } { group COO; count 2; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dodecyl 3-(3-dodecoxy-3-oxidanylidene-propyl)sulfanylpropanoate" "dilauryl thiodipropionate" "dltdp" "dmptp" "carstab dltdp" "antioxidant as" "stabilizer dlt" "plastanox ltdp" "milban f" "antioxidant ltdp" "neganox dltp" "dilauryl 3,3'-thiodipropionate" );

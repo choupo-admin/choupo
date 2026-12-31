@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group CH2=CH; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group CH2=CH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "hex-5-en-2-ol" "methyl(2-vinylethyl)carbinol" "(r)-(-)-hydroxyhex-5-ene" "agn-pc-00hevx" "lnpnxwkvafkibx-uhfffaoysa-" "1-hexen-5-ol;5-hydroxy-1-hexene" "5-hexen-2-ol, (.+-.)-" "5-hexen-2-ol, (.+/-.)-" );

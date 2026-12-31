@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 2; } { group CH=CH; count 1; } { group OH; count 1; } { group COOH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH=CH; count 1; } { group OH_p; count 1; } { group COOH; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group dCH; count 2; } { group OH; count 1; } { group COOH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-(2-hydroxyethyloxy)-4-oxidanylidene-but-2-enoic acid" "2-butenedioic acid (2e)-, 1-(2-hydroxyethyl) ester" "2-butenedioic acid (2z)-, 1-(2-hydroxyethyl) ester" "2-butenedioic acid (2e)-, mono(2-hydroxyethyl) ester" "2-butenedioic acid(2z)-, 1-(2-hydroxyethyl) ester" "2-butenedioicacid (2z)-, mono(2-hydroxyethyl) ester (9ci); 2-butenedioic acid (z)-,mono(2-hydroxyethyl) ester; maleic acid, 2-hydroxyethyl ester (6ci,7ci); maleicacid, mono(2-hydroxyethyl) ester (8ci); ethylene glycol, maleate (6ci);ethylene glycol, mono(hydrogen maleate) (8ci); 2-hydroxyethyl hydrogen maleate;ethylene glycol monomaleate; ethylene glycol, mono(hydrogen butenedioate);hydrogen 2-hydroxyethyl maleate; mono(2-hydroxyethyl) maleate" );

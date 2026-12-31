@@ -78,6 +78,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACCl; count 3; } { group ACF; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACCl; count 3; } { group ACF; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dC_ring; count 6; } { group F; count 3; } { group Cl; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,3,5-tris(chloranyl)-2,4,6-tris(fluoranyl)benzene" "1,3,5-trichlorotrifluorobenzene" "benzene, 1,3,5-trichloro-2,4,6-trifluoro-" "sym-trichlorotrifluorobenzene" "sym-trifluorotrichlorobenzene" "1,3,5-trifluorotrichlorobenzene" "2,4,6-trifluorotrichlorobenzene" "1,3,5-trifluoro-2,4,6-trichlorobenzene" "1,5-trichlorotrifluorobenzene" "1,5-trichloro-2,4,6-trifluorobenzene" "benzene,3,5-trichloro-2,4,6-trifluoro-" "benzene,1,3,5-trichloro-2,4,6-trifluoro-" );

@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 1; } { group ACH; count 5; } { group AC; count 1; } { group CH2O; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group ACH; count 5; } { group AC; count 1; } { group CH2O; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group O; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-phenoxypropanoic acid" "propanoic acid, 3-phenoxy-" "phenoxypropionic acid" "beta-phenoxypropionic acid" "b-phenoxypropionate" "3-phenoxypropionate" "3-phenoxy-propanoate" "beta-phenoxypropionate" "b-phenoxypropionic acid" "a-phenoxypropionic acid" "3-phenoxy-propanoic acid" "propionicacid, 3-phenoxy- (6ci,7ci,8ci); 3-phenoxypropanoic acid; 3-phenoxypropionicacid; phenoxy-b-propionicacid" );

@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 2; } { group AC; count 2; } { group ACCH3; count 2; } { group CH2SH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group AC; count 2; } { group ACCH3; count 2; } { group CH2SH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group dCH_ring; count 2; } { group dC_ring; count 4; } { group SH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "[4,5-dimethyl-2-(sulfanylmethyl)phenyl]methanethiol" "durene-a1,a2-dithiol" "1,2-benzenedimethanethiol, 4,5-dimethyl-" "durene-alpha1,alpha2-dithiol" "4,5-dimethyl-o-xylylenedithiol" "o-xylene-.alpha., 4,5-dimethyl-" "1,2-dimethyl-4,5-bis(mercaptomethyl)benzene" "1,2,4,5-tetramethylbenzene-alpha,alpha'-dithiol" "[2-(mercaptomethyl)-4,5-dimethylphenyl]methanethiol" "o-xylene-.alpha.,.alpha.'-dithiol, 4,5-dimethyl-" "o-xylene-alpha,alpha'-dithiol, 4,5-dimethyl- (8ci)" "[4,5-dimethyl-2-(sulfanylmethyl)phenyl]methane-1-thiol" );

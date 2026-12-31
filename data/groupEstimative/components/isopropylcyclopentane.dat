@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH; count 1; } { group c-CH2; count 4; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "propan-2-ylcyclopentane" "cyclopentane, (1-methylethyl)-" "cyclopentane, isopropyl-" "propane, 2-cyclopentyl-" "agn-pc-0d8h8k" "cyclopentane,(1-methylethyl)-" "cyclopentane, isopropyl- (8ci)" "cyclopentane, (1-methylethyl)- (9ci)" );

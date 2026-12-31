@@ -85,6 +85,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group ACH; count 5; } { group ACCH2; count 1; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group ACH; count 5; } { group ACCH2; count 1; } { group CH2NH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 3; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-(phenylmethyl)propan-1-amine" "n-benzyl-n-propylamine" "benzyl-propyl-amine" "n-propylbenzylamine" "benzenemethanamine, n-propyl-" "n-benzylpropan-1-amin" "benzylpropylamine" "n-(n-propyl)benzylamine" "benzyl(propyl)amine" "n-benzyl-1-propanamine" "n-(phenylmethyl)propylamine" "benzenemethanamine,n-propyl-" );

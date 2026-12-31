@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group AC; count 2; } { group ACF; count 4; } { group CF3; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group AC; count 2; } { group ACF; count 4; } { group CF3; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 2; } { group dC_ring; count 6; } { group F; count 10; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2,3,4-tetrakis(fluoranyl)-5,6-bis(trifluoromethyl)benzene" "1,2,3,4-tetrafluoro-5,6-bis(trifluoromethyl)benzene" "o-xylene, decafluoro-," );

@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 9; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 9; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 10; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-hexoxyhexane" "hexyl ether" "hexane, 1,1'-oxybis-" "ether, dihexyl" "n-hexyl ether" "bis(1-hexyl)ether" "di-n-hexyl ether" "bis(1-hexyl) ether" "1,1'-oxybis(hexane)" "hexyloxyhexane" "1-(hexyloxy)hexane" "hexane,1'-oxybis-" );

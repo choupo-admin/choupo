@@ -94,6 +94,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 10; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 10; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 11; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl dodecanoate" "dodecanoic acid, ethyl ester" "lauric acid, ethyl ester" "ethyl laurinate" "ethyl dodecylate" "lauric acid ethyl ester" "ethyl laurate (natural)" "lauric acid, ethyl ester (8ci)" "dodecanoic acid,ethyl ester" "e(r) paragraph signthorneaooo yen" "we(2:0/12:0)" );

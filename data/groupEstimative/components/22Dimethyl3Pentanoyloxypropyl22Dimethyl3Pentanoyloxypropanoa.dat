@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 6; } { group CH2; count 7; } { group C; count 2; } { group CH2COO; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 6; } { group CH2; count 7; } { group C; count 2; } { group CH2COO; count 2; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 6; } { group CH2; count 9; } { group C; count 2; } { group COO; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2,2-dimethyl-3-pentanoyloxy-propyl) 2,2-dimethyl-3-pentanoyloxy-propanoate" "pentanoic acid, 3-(2,2-dimethyl-1-oxo-3-((1-oxopentyl)oxy)propoxy)-2,2-dimethylpropyl ester" "pentanoic acid 3-[2,2-dimethyl-1-oxo-3-[(1-oxopentyl)oxy]propoxy]-2,2-dimethylpropyl ester" "pentanoic acid, 3-[2,2-dimethyl-1-oxo-3-[(1-oxopentyl)oxy]propoxy]-2,2-dimethylpropyl ester" "pentanoic acid,3-[2,2-dimethyl-1-oxo-3-[(1-oxopentyl)oxy]propoxy]-2,2-dimethylpropyl ester" );

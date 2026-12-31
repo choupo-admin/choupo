@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 2; } { group CH; count 4; } { group OH; count 4; } { group I; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH; count 4; } { group I; count 2; } { group OH_s; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group CH; count 4; } { group I; count 2; } { group OH; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,6-bis(iodanyl)hexane-2,3,4,5-tetrol" "1,6-dideoxy-1,6-diiodo-d-mannitol" "1,6-diiodo-1,6-dideoxy-d-sorbitol" "1,6-didesoxy-1,6-diiodo-d-mannitol" "d-glucitol, 1,6-dideoxy-1,6-diiodo-" "1,6-dijod-1,6-didesoxy-d-mannit [german]" "mannitol, 1,6-didehydroxy-1,6-diiodo-, d-" "djm" "mannitol, 1,6-dideoxy-1,6-diiodo-, (d)-" "1,6-didesoxy-d-mannit" "1,6-diiodo-d-mannitol" "1,6-diiodo-d-mannitol-" );

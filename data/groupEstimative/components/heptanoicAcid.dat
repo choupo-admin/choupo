@@ -89,6 +89,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 5; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 5; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 5; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-heptanoic acid" "enanthylic acid" "oenanthic acid" "n-heptoic acid" "n-heptylic acid" "heptylic acid" "heptoic acid" "oenanthylic acid" "1-hexanecarboxylic acid" "hexacid c-7" "heptanoic acid (natural)" "enanthylate" );

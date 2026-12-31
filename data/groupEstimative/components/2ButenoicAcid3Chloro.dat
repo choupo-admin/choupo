@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH=C; count 1; } { group COOH; count 1; } { group Cl_C=C_; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH=C; count 1; } { group COOH; count 1; } { group Cl_C=C_; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH; count 1; } { group dC; count 1; } { group Cl; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(z)-3-chloranylbut-2-enoic acid" "crotonic acid, (z)-" "3-chloro-cis-crotonic acid" "cis-.beta.-chlorocrotonic acid" "3-chloro-2-butenoic acid" "(z)-3-chlorobut-2-enoic acid" "(2z)-3-chlorobut-2-enoic acid" "2-butenoic acid, 3-chloro-, (2z)-" );

@@ -72,6 +72,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 4; } { group AC; count 1; } { group ACNH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 1; } { group ACNH2; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 4; } { group dC_ring; count 2; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-azanylbenzoic acid" "m-aminobenzoic acid" "m-carboxyaniline" "benzoic acid, 3-amino-" "gabaculine" "3-carboxyaniline" "benzoic acid, m-amino-" "maba" "aniline-3-carboxylic acid" "3-aminobenzoicacid" "3-aminobenzoate" "meta-aminobenzoic acid" );

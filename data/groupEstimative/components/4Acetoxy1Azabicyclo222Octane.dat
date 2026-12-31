@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 5; } { group C; count 1; } { group CH3COO; count 1; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3COO; count 1; } { group CH2N; count 1; } { group c-CH2; count 5; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2_ring; count 6; } { group C_ring; count 1; } { group COO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-azabicyclo[2.2.2]octan-4-yl ethanoate" "1-azabicyclo[2.2.2]octane-4-ol acetate(ester)" "1-azabicyclo(2.2.2)octane-4-ol acetate (ester)" "1-azabicyclo[2.2.2]oct-4-yl acetate" "1-azabicyclo[2.2.2]octan-4-yl acetate" );

@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 3; } { group ACNH2; count 1; } { group ACCl; count 1; } { group ACF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group ACNH2; count 1; } { group ACCl; count 1; } { group ACF; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group F; count 1; } { group Cl; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-chloranyl-2-fluoranyl-aniline" "2-fluoro-3-chloroaniline" "benzenamine, 3-chloro-2-fluoro-" "3-chloro-2-fluorophenylamine" "zr cg bf" "aniline, 3-chloro-2-fluoro-" "l503" "1-bromo-3-fluoro-5-trifluoromethylbenzene;3-fluoro-5-(trifluoromethyl)bromobenzene;3-fluoro-5-trifluoromethyl-1-bromobenzene;3-bromo-5-fluorotrifluoromethylbenzene;" );

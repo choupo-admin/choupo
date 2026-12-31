@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 3; } { group C; count 1; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2CO; count 1; } { group c-CH2; count 3; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2_ring; count 4; } { group C_ring; count 1; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2-dimethylcyclohexan-1-one" "cyclohexanone, 2,2-dimethyl-" "dimethylcyclohexanone" "cyclohexanone, dimethyl-" "cyclohexanone,2-dimethyl-" "agn-pc-04y21n" "2,2-dimethyl-cyclohexan-1-one" "2,2-dimethyl cyclohexan-1-one" "2,2-dimethyl cyclohexanone" );

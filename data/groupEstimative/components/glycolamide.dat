@@ -71,6 +71,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 1; } { group OH; count 1; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group OH_p; count 1; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group OH; count 1; } { group CdO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-oxidanylethanamide" "2-hydroxyacetamide" "glycollamide" "2-hydroxyacetimidic acid" "glycolamide (8ci)" "alpha-hydroxyacetamide" "acetamide, 2-hydroxy-" "acetamide, 2-hydroxy-(9ci)" "acetamide, 2-hydroxy- (9ci)" );

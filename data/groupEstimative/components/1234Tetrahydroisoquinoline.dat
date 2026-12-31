@@ -85,6 +85,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 4; } { group ACCH2; count 2; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 2; } { group CH2NH; count 1; } { group c-CH2; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 3; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group NH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tetrahydroisoquinoline" "1,2,3,4-tetrahydro-isoquinoline" "isoquinoline, 1,2,3,4-tetrahydro-" "1,2,3,4-tetrahydro isoquinoline" "tetrahydroisoquinolin" "thiq 6" "1,3,4-tetrahydroisoquinoline" "1,2,3,4-tetrahydroleucoline" "14099-81-1 (hydrochloride)" "1,2,3,4-tetrahydro-2-isoquinoline" "1,2,3,4-tetrahydro-2-azanaphthalene" "brd-k18436203-001-01-4" );

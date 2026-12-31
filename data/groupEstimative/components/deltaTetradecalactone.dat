@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 10; } { group CH; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 8; } { group CH2COO; count 1; } { group c-CH2; count 2; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 8; } { group CH2_ring; count 3; } { group CH_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "6-nonyloxan-2-one" "2h-pyran-2-one, tetrahydro-6-nonyl-" "5-tetradecanolide" "delta-tetradecanolide" "tetrahydro-6-nonyl-2h-pyran-2-one" ".delta.-nonyl-.delta.-valeralactone" "5-hydroxytetradecanoic acid delta-lactone" "delta-myristolactone" "a-tetradecalactone" "2h-pyran-2-one, tetrahydro-6-nonyl-, (s)-" "a-tetradecane lactone" "delta-tetradecanolactone" );

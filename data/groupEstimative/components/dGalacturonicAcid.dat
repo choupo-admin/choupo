@@ -40,6 +40,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH; count 4; } { group OH; count 4; } { group CHO; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH; count 4; } { group CHO; count 1; } { group COOH; count 1; } { group OH_s; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH; count 4; } { group OH; count 4; } { group OdCH_al; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2s,3r,4s,5r)-2,3,4,5-tetrakis(oxidanyl)-6-oxidanylidene-hexanoic acid" "(2s,3r,4s,5r)-2,3,4,5-tetrahydroxy-6-oxohexanoic acid" "galacturonic acid, d-" "d-galactopyranuronic acid" "dgu" "dl-galacturonic acid" "aldehydo-d-galacturonic acid" "d-galacturonic acid, homopolymer" "d-galactopyranuronic acid;d-galacturonate" "594208b9-401c-4893-9727-674a8b6d6a89" );

@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH=CH; count 1; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 1; } { group COOH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH; count 2; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(e)-but-2-enedioic acid" "trans-butenedioic acid" "2-butenedioic acid" "allomaleic acid" "lichenic acid" "boletic acid" "fumarate" "tumaric acid" "2-butenedioic acid (e)-" "trans-1,2-ethylenedicarboxylic acid" "(2e)-but-2-enedioic acid" "allomalenic acid" );

@@ -72,6 +72,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH; count 1; } { group ACH; count 7; } { group AC; count 3; } { group CH2NH; count 1; } { group C2H4O2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH; count 2; } { group ACH; count 7; } { group AC; count 3; } { group CH2O; count 1; } { group CH2NH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 2; } { group dCH_ring; count 7; } { group dC_ring; count 3; } { group OH; count 1; } { group O; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-naphthalen-1-yloxy-3-(propan-2-ylamino)propan-2-ol" "propanolol" "beta-propranolol" "propanalol" "dociton" "inderal" "euprovasin" "propanix" "sumial" "propranololo" "avlocardyl" "betalong" );

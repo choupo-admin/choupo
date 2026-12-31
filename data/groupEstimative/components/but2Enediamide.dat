@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH=CH; count 1; } { group CONH2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 1; } { group CONH2; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH; count 2; } { group CdO; count 2; } { group NH2; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "maleic acid diamide" "(2e)-2-butenediamide" "2-butenediamide, (2e)-" "2-butenediamide,(e)-;fumaramide (6ci,7ci,8ci);fumaric acid diamide;fumaric diamide;" );

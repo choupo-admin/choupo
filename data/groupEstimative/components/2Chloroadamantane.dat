@@ -73,6 +73,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 5; } { group CH; count 4; } { group CHCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHCl; count 1; } { group c-CH2; count 5; } { group c-CH; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 5; } { group CH_ring; count 5; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-chloranyladamantane" "adamantane, 2-chloro" "ambap7346-41-0" "2-chlorotricyclo(3.3.1.13,7)decane" "adamantane,2-chloro- (6ci,7ci,8ci);2-adamantyl chloride;2-chloradamantane;tricyclo[3.3.1.13,7]decane,2-chloro-;" );

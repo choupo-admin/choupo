@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 5; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 5; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 6; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "hexyl propanoate" "propanoic acid, hexyl ester" "propionic acid, hexyl ester" "1-hexyl propanoate" "1-hexyl propionate" "hexyl propionate (natural)" "propionic acid, hexyl ester (6ci,7ci,8ci)" "propionic acid hexyl ester" "s222" "we(6:0/3:0)" "propionicacid, hexyl ester (6ci,7ci,8ci);1-hexyl propanoate;1-hexyl propionate;hexylpropanoate;n-hexyl propionate;" );

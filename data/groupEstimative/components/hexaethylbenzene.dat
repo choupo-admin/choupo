@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 6; } { group ACCH2; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 6; } { group ACCH2; count 6; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 6; } { group CH2; count 6; } { group dC_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2,3,4,5,6-hexaethylbenzene" "benzene, hexaethyl-" "benzene, 1,2,3,4,5,6-hexaethyl-" "1,2,3,4,5,6-hexaethyl-benzene" "benzene,1,2,3,4,5,6-hexaethyl-" );

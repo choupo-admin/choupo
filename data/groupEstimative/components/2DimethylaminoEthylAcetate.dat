@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH3COO; count 1; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CH3COO; count 1; } { group CH3N; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 2; } { group COO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(dimethylamino)ethyl ethanoate" "2-dimethylaminoethyl acetate" "dimethylaminoethanol acetate" "dimethylaminoethyl acetate" "2-dimethylaminoethanol acetate" "agn-pc-0cynu0" "2-dimethylaminoethyl acrylate" "golsfpmyaslxjc-uhfffaoysa-" "acetic acid,2-(dimethylamino)ethyl ester" "acetic acid 2-(dimethylamino)ethyl ester" );

@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 9; } { group CH2O; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 9; } { group CH2O; count 6; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 15; } { group O; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-[2-[2-[2-(2-butoxyethoxy)ethoxymethoxy]ethoxy]ethoxy]butane" "butylcarbitol formal" "cryoflex" "dibutylcarbitol formal" "bis(butylcarbitol)formal" "dibutoxyethoxyethyl formal" "bis(butoxyethoxyethyl)formal" "bis(butoxyethoxyethoxy)methane" "dibutylcarbitolformal" "tp 90b" "methane, bis(2-(2-butoxyethoxy)ethoxy)-" "bis(2-(2-butoxyethoxy)ethoxy)methane" );

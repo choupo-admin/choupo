@@ -76,6 +76,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH2SuCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group _CH2_2SU; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 4; } { group dO_oth; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-propylsulfonylpropane" "dipropyl sulfone" "propane, 1,1'-sulfonylbis-" "dipropyl sulphone" "di-n-propyl sulfone" "(propylsulfonyl)propane" "propyl sulfone (8ci)" "propane,1'-sulfonylbis-" "1-(propylsulfonyl)propane" "propane,1,1'-sulfonylbis-" );

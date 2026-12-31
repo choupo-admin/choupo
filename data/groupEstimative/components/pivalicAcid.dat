@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 3; } { group C; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group C; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group C; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2-dimethylpropanoic acid" "trimethylacetic acid" "neopentanoic acid" "propanoic acid, 2,2-dimethyl-" "2,2-dimethylpropionic acid" "tert-pentanoic acid" "pivalicacid" "acetic acid, trimethyl-" "versatic 5" "2,2-dimethyl-propionic acid" "propionic acid, 2,2-dimethyl-" "alpha,alpha-dimethylpropionic acid" );

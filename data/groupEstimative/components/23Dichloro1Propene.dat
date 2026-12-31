@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2=C; count 1; } { group CH2Cl; count 1; } { group Cl_C=C_; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=C; count 1; } { group CH2Cl; count 1; } { group Cl_C=C_; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group dCH2; count 1; } { group dC; count 1; } { group Cl; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3-bis(chloranyl)prop-1-ene" "2,3-dichloropropene" "2,3-dichloropropylene" "2-chloroallyl chloride" "2,3-dichloroprop-1-ene" "1-propene, 2,3-dichloro-" "propene, 2,3-dichloro-" "propylene, 2,3-dichloro" "1,2-dichloro-2-propene" "2,3-dichloro-propene" "2-hydroxy-2-(trifluoromethyl)butanoic acid;" );

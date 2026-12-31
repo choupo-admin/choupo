@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH2COO; count 1; } { group CH2SH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH2COO; count 1; } { group CH2SH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 3; } { group COO; count 1; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl 3-sulfanylpropanoate" "3-mercaptopropanoic acid ethyl ester" "propanoic acid, 3-mercapto-, ethyl ester" "propionic acid, 3-mercapto-, ethyl ester" "ethyl 3-thiopropionate" "ethyl 3-mercaptopropanoate" "ethyl beta-mercaptopropionate" "ethyl .beta.-mercaptopropionate" "cjqwlnncqihkhp-uhfffaoysa-" "3-mercaptopropionic acid ethyl ester" "propanoic acid,3-mercapto-, ethyl ester" "u519" );

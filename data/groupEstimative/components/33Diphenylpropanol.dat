@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 2; } { group ACH; count 10; } { group AC; count 1; } { group ACCH; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group ACH; count 10; } { group AC; count 1; } { group ACCH; count 1; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group CH; count 1; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3,3-diphenylpropan-1-ol" "3,3-diphenyl-1-propanol" "3,3-diphenyl-propan-1-ol" "benzenepropanol, .gamma.-phenyl-" "1-propanol, 3,3-diphenyl-" "benzenepropanol, .beta.-phenyl-" "1-propanol,3-diphenyl-" "idcxqmvsiijueh-uhfffaoysa-" );

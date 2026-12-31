@@ -73,6 +73,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 30; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 30; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 31; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "hexadecyl octadecanoate" "palmityl stearate" "octadecanoic acid, hexadecyl ester" "stearic acid, hexadecyl ester" "we(16:0/18:0)" "hexadecyl stearate" "n-hexadecyl stearate" "cetyl alcohol stearate" "1-hexadecyloctadecanoate" "hexadecanyl octadecanoate" "1-o-hexadecyl octadecanoate" "stearic acid hexadecyl ester" );

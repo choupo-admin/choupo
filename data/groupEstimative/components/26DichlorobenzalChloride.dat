@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 1; } { group CHCl2; count 1; } { group ACCl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 1; } { group CHCl2; count 1; } { group ACCl; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Cl; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-[bis(chloranyl)methyl]-1,3-bis(chloranyl)benzene" "benzene, 1,3-dichloro-2-(dichloromethyl)-" "2,6-dichlorobenzylidene chloride" "alpha,alpha,2,6-tetrachlorotoluene" "1,3-dichloro-2-(dichloromethyl)benzene" "a," "a-2,6-tetrachlorotoluene" "alpha,alpha2,6-tetrachlorotoluene" "1,3-dichloro-2-dichloromethylbenzene" "toluene, .alpha.,.alpha.2,6-tetrachloro-" "2,6,alpha,alpha-tetrachlorotoluene" "a,a-2,6-tetrachlorotoluene" ".alpha.,6-tetrachlorotoluene" );

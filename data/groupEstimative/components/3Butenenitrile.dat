@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2=CH; count 1; } { group CH2CN; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 1; } { group CH2CN; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "but-3-enenitrile" "allyl cyanide" "allylnitrile" "vinylacetonitrile" "3-butenonitrile" "3-cyanopropene" "3-butenylnitrile" "propene-3-nitrile" ".beta.-butenonitrile" "3-cyano-1-propene" "acetonitrile, vinyl-" "1-butene-4-nitrile" );

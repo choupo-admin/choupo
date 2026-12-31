@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH=CH; count 8; } { group C=C; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 8; } { group C=C; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 16; } { group dC_ring; count 8; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "agn-pc-04xje2" "(4az,8az,12az,16az)-tetraphenylene" "tetrabenzocyclooctatetraene;o-tetraphenylene" "(4az,8az,12az,16az)-2,15-dideuteriotetraphenylene" );

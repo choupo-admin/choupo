@@ -21,6 +21,7 @@ MW          47.031;      // g/mol [origin=calculated method=formula-sum]
 groups
 {
     unifac ( { group HCOOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group HCOOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "deuteriomethanoic acid" "formic acid c-d" "de830" "formic-d acid (95% in h2o) >98.0 atom % d" );

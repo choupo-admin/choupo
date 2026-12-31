@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH; count 4; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group COO; count 1; } { group c-CH; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH_ring; count 4; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-oxatricyclo[3.1.0.02,6]hexan-4-one" "kaymrzotmlptha-uhfffaoysa-" );

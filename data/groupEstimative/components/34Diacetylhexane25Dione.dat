@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH; count 2; } { group CH3CO; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH; count 2; } { group CH3CO; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH; count 2; } { group CdO; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3,4-diethanoylhexane-2,5-dione" "3,4-diacetyl-2,5-hexanedione" "sym-tetraacetylethane" "1,1,2,2-tetraacetylethane" "tetraacetylethane" "3,5-hexanedione" "bis(acetylacetone)" "2, 3,4-diacetyl-" "1,2,2-tetraacetylethane" "3,4-diacetyl-hexane-2,5-dione" "2,5-hexanedione,3,4-diacetyl-" );

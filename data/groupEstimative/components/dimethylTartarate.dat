@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH; count 2; } { group OH; count 2; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH; count 2; } { group COO; count 2; } { group OH_s; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH; count 2; } { group OH; count 2; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dimethyl 2,3-bis(oxidanyl)butanedioate" "dimethyl 2,3-dihydroxysuccinate" "d(-)-dimethyl d-tartrate" "dimethyl 2,3-dihydroxybutanedioate" "tartaric acid, dimethyl ester, (+)-" "butanedioic acid, 2,3-dihydroxy-, dimethyl ester" "butanedioic acid, 2,3-dihydroxy- [r-(r*,r*)]-, dimethyl ester" "(+)-dimethyl-l-tartrate" "dimethyl (2r,3r)-2,3-dihydroxybutanedioate" "dl-dimethyl tartarate" "l-dimethyl tartrate" "tartaric acid, methyl ester" );

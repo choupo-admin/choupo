@@ -88,6 +88,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 5; } { group AC; count 1; } { group CH3COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group AC; count 1; } { group CH3COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "phenyl ethanoate" "phenol acetate" "acetylphenol" "acetic acid, phenyl ester" "acetic acid phenyl ester" "acetyl phenol" "acetic acid,phenyl ester" "acetoxybenzene" "acetates" "(acetyloxy)benzene" "(4-acetoxy)polystyrene" "fenylester kyseliny octove" );

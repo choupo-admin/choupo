@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group ACH; count 9; } { group AC; count 2; } { group ACCH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group ACH; count 9; } { group AC; count 2; } { group ACCH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH; count 1; } { group dCH_ring; count 9; } { group dC_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-phenyl-3-propan-2-yl-benzene" "3-isopropylbiphenyl" "3-isopropyl-1,1'-biphenyl" "ambap20282-30-8" "1-phenyl-3-propan-2-ylbenzene" "3-(1-methylethyl)-1,1'-biphenyl" "1,1'-biphenyl,3-(1-methylethyl)-" "biphenyl,3-isopropyl- (6ci,8ci); 3-isopropylbiphenyl; 3-isopropyldiphenyl;m-isopropylbiphenyl" );

@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 5; } { group OH; count 5; } { group CH2S; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 5; } { group OH_p; count 1; } { group OH_s; count 4; } { group CH2S; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 3; } { group CH; count 5; } { group OH; count 5; } { group S; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "6,6-bis(ethylsulfanyl)hexane-1,2,3,4,5-pentol" "d-glucose diethyl dithioacetal" "6,6-di(ethylthio)hexane-1,2,3,4,5-pentaol" "glucose diethylmercaptal" "d-glucose diethylmercaptal" "agn-pc-04sx8w" "d-glucose-diethyldithioacetal" "diethyl mercaptal of d-mannose" "d-(-)-glucose diethyl mercaptal" "6,6-diethylthiohexane-1,2,3,4,5-pentaol" "(2s,3s,4s,5s)-6,6-bis(ethylsulfanyl)hexane-1,2,3,4,5-pentol" );

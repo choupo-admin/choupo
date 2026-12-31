@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group CH; count 1; } { group COOH; count 2; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH; count 1; } { group COOH; count 2; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group CH; count 1; } { group Br; count 1; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2s)-2-bromanylbutanedioic acid" "(s)-(-)-2-bromosuccinic acid" "s-(-)-2-bromosuccinic acid" "(s)-(-)-bromosuccinic acid" "(2s)-2-bromobutanedioic acid" "(s)-(-)-bromosuccinicacid" "(s)-bromosuccinic acid" "l-alpha-bromosuccinic acid" "s-(-)-bromosuccinic acid" "bromosuccinic acid, (-)-" "(s)-(-)bromosuccinic acid" "(s)-2-bromobutanedioic acid" );

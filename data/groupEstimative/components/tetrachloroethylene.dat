@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group Cl_C=C_; count 4; } { group C=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group Cl_C=C_; count 4; } { group C=C; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dC; count 2; } { group Cl; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,2,2-tetrakis(chloranyl)ethene" "perchloroethylene" "tetrachloroethene" "ethene, tetrachloro-" "perc" "tetrachlorethylene" "perchlorethylene" "ethylene tetrachloride" "ankilostin" "didakene" "perclene" "tetracap" );

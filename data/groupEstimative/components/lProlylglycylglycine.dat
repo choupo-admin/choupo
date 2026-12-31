@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 2; } { group CH; count 1; } { group CH2NH; count 1; } { group COOH; count 1; } { group CONHCH2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2NH; count 1; } { group COOH; count 1; } { group c-CH2; count 2; } { group c-CH; count 1; } { group CONHCH2; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group CH2_ring; count 3; } { group CH_ring; count 1; } { group CdO; count 2; } { group COOH; count 1; } { group NH; count 2; } { group NH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-[2-[[(2s)-pyrrolidin-2-yl]carbonylamino]ethanoylamino]ethanoic acid" "pro-gly-gly" "prolyl-glycyl-glycine" "glycine, n-(n-l-prolylglycyl)-" "2-[[2-[[(2s)-pyrrolidine-2-carbonyl]amino]acetyl]amino]acetic acid" );

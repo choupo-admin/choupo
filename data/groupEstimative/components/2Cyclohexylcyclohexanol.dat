@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 9; } { group CH; count 3; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 9; } { group c-CH; count 3; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 9; } { group CH_ring; count 3; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-cyclohexylcyclohexan-1-ol" "[1,1'-bicyclohexyl]-2-ol" "cyclohexanol, 2-cyclohexyl-" "(1,1'-bicyclohexyl)-2-ol" "[bicyclohexyl]-2-ol" "(bicyclohexyl)-2-ol (8ci)" );

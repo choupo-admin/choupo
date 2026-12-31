@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 5; } { group CH2; count 1; } { group CH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 5; } { group CH2; count 1; } { group CH; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 5; } { group CH2; count 1; } { group CH; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-ethyl-2,4-dimethyl-pentane" "3-ethyl-2,4-dimethylpentane" "pentane, 3-ethyl-2,4-dimethyl-" "2,4-dimethyl-3-ethyl pentane" "pentane,3-ethyl-2,4-dimethyl-" "pentane, 3-ethyl-2,4-dimethyl- (8ci)(9ci)" );

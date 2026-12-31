@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 5; } { group CH2; count 22; } { group CH; count 1; } { group C; count 1; } { group CH2COO; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 5; } { group CH2; count 22; } { group CH; count 1; } { group C; count 1; } { group CH2COO; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 5; } { group CH2; count 26; } { group CH; count 1; } { group C; count 1; } { group COO; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "[2-(heptanoyloxymethyl)-2-(3-methylbutanoyloxymethyl)-3-octanoyloxy-propyl] dodecanoate" "decanoic acid, mixed esters with heptanoic acid, isovaleric acid, octanoic acid and pentaerythritol" "decanoic acid mixed esters with heptanoic acid isovaleric acid octanoic acid and pentaerythritol" "[2-(heptanoyloxymethyl)-2-(3-methylbutanoyloxymethyl)-3-octanoyloxypropyl] dodecanoate" );

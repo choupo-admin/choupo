@@ -75,6 +75,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group Br; count 1; } { group CF3; count 1; } { group CF2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group Br; count 1; } { group CF3; count 1; } { group CF2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 2; } { group F; count 5; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-bromanyl-1,1,2,2,2-pentakis(fluoranyl)ethane" "ethane, bromopentafluoro-" "1-bromo-1,1,2,2,2-pentafluoroethane" "2-bromo-1,1,1,2,2-pentafluoroethane" "ethane,1-bromo-1,1,2,2,2-pentafluoro-" "ethane,bromopentafluoro- (6ci,7ci,8ci,9ci);bromopentafluoroethane;pentafluoroethylbromide;perfluoroethyl bromide;" );

@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 17; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 17; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 17; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-nonadecane" "nonadekan" "istd" "nonadecane, n-" "ai3-36122" "CH3-[CH2]17-ch3" "nonadecane, analytical standard" "CH3-(CH2)17-CH3" "nonadecane; nsc 77136; n-nonadecane" "nonadecan" "nonadecane,(S)" "qspl 079" );

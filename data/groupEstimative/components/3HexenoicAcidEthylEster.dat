@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH=CH; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CH=CH; count 1; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 3; } { group dCH; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl (e)-hex-3-enoate" "ethyl 3-hexenoate" "ethyl (e)-3-hexenoate" "3-hexenoic acid, ethyl ester, (e)-" "ethyl trans-3-hexenoate" "ethyl hex-3-enoate" "ethyl hydrosorbate" "3-hexenoic acid, ethyl ester, (3e)-" "ethyl (e)hex-3-enoate" "ethyl 3-hexenoate (natural)" "(e)-3-hexenoic acid ethyl ester" );

@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 4; } { group OH; count 3; } { group COO; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 4; } { group COO; count 3; } { group OH_s; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 4; } { group OH; count 3; } { group COO; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3-bis(2-oxidanylpropanoyloxy)propyl 2-oxidanylpropanoate" "propane-1,2,3-triyl trilactate" "2,3-bis(2-hydroxypropanoyloxy)propyl 2-hydroxypropanoate" "propanoic acid,2-hydroxy-, 1,1',1''-(1,2,3-propanetriyl) ester" "propanoic acid, 2-hydroxy-, 1,1',1''-(1,2,3-propanetriyl) ester, (2s,2's,2''s)-" "propanoic acid, 2-hydroxy-, 1,2,3-propanetriyl ester, [2s-[2r*[2(r*),3(r*)]]]-" "lacticacid, 1,2,3-propanetriyl ester (8ci); lactic acid, triester with glycerol(6ci,7ci); propanoic acid, 2-hydroxy-, 1,2,3-propanetriyl ester (9ci);glycerol, trilactate (7ci); 1,2,3-glyceryl trilactate; glyceryl trilactate;propane-1,2,3-triyl trilactate; trilactin" );

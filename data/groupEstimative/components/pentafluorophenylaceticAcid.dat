@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACCH2; count 1; } { group COOH; count 1; } { group ACF; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACCH2; count 1; } { group COOH; count 1; } { group ACF; count 5; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group dC_ring; count 6; } { group F; count 5; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-[2,3,4,5,6-pentakis(fluoranyl)phenyl]ethanoic acid" "2,3,4,5,6-pentafluorophenylacetic acid" "(pentafluorophenyl)acetic acid" "2,3,4,5,6-pentafluorphenylacetic acid" "2-(2,3,4,5,6-pentafluorophenyl)acetic acid" "2-(perfluorophenyl)acetic acid" "2-(pentafluorophenyl)acetic acid" "l016" "benzeneacetic acid,2,3,4,5,6-pentafluoro-" );

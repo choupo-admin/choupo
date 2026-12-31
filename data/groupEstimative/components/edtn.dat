@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2N; count 2; } { group CH2CN; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2N; count 2; } { group CH2CN; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 6; } { group N; count 2; } { group CN; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-[2-[bis(cyanomethyl)amino]ethyl-(cyanomethyl)amino]ethanenitrile" "(ethylenedinitrilo)tetraacetonitrile" "ethylenediaminetetraacetonitrile" "acetonitrile, 2,2',2'',2'''-(1,2-ethanediyldinitrilo)tetrakis-" "n,n,n',n'-tetracyanomethylethylenediamine" "n,n,n',n'-tetracyanomethylaethylenediamin [german]" "2,2',2'',2'''-(ethane-1,2-diyldinitrilo)tetraacetonitrile" "n,n',n'-tetracyanomethylaethylenediamin" "n,n',n'-tetracyanomethylethylenediamine" "acetonitrile, (ethylenedi-nitrilo)tetra-" "n,n,n',n'-tetracyanomethylaethylenediamin" "acetonitrile,2',2'',2'''-(1,2-ethanediyldinitrilo)tetrakis-" );

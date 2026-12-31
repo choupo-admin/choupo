@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2=CH; count 1; } { group COO; count 1; } { group CONCH3CH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2=CH; count 1; } { group COO; count 1; } { group AMCH3CH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group CdO; count 1; } { group COO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl 2-[methyl(prop-2-enoyl)amino]ethanoate" "n-acryloylsarcosine methyl ester" "methyl 2-(n-methylprop-2-enoylamino)acetate" "2-[methyl(1-oxoprop-2-enyl)amino]acetic acid methyl ester" "glycine,n-methyl-n-(1-oxo-2-propen-1-yl)-, methyl ester" "glycine,n-methyl-n-(1-oxo-2-propenyl)-, methyl ester (9ci); acryloylsarcosine methylester" );

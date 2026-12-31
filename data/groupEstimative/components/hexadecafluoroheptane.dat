@@ -87,6 +87,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CF3; count 2; } { group CF2; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CF3; count 2; } { group CF2; count 5; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 7; } { group F; count 16; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,7-hexadecakis(fluoranyl)heptane" "perfluoro-n-heptane" "heptane, hexadecafluoro-" "perfluoroheptane (mixed isomers)" "1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,7-hexadecafluoroheptane" "heptane, 1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,7-hexadecafluoro-" "perfluoroheptanes" "perfluoroheptane(s)" );

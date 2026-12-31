@@ -76,6 +76,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH_C; count 1; } { group CF3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHtripleC; count 1; } { group CF3; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 1; } { group tCH; count 1; } { group tC; count 1; } { group F; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3,3,3-tris(fluoranyl)prop-1-yne" "3,3,3-trifluoropropyne" "(trifluoromethyl)acetylene" "3,3,3-trifluoro-1-propyne" "1-propyne, 3,3,3-trifluoro-" "trifluoromethylacetylene" "3,3,3-trifluoro-prop-1-yne" "1-propyne,3,3,3-trifluoro-" "propyne,3,3,3-trifluoro- (6ci,7ci,8ci); (trifluoromethyl)acetylene;1,1,1-trifluoro-2-propyne; 1,1,1-trifluoropropyne; 3,3,3-trifluoro-1-propyne;3,3,3-trifluoropropyne; trifluoromethylethyne" );

@@ -40,6 +40,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 7; } { group AC; count 4; } { group ACOH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 7; } { group AC; count 4; } { group ACOH; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 7; } { group dC_ring; count 7; } { group OH_phenol; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "anthracene-1,8,9-triol" "1,8,9-anthracenetriol" "lasan" "dioxyanthranol" "dermaline" "derobin" "1,8,9-anthratriol" "1,8-dihydroxyanthranol" "1,8-dihydroxy-9-anthranol" "psoriacide" "batidrol" "cygnolin" );

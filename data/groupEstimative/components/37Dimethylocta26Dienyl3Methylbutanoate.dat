@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 5; } { group CH2; count 3; } { group CH; count 1; } { group CH=C; count 2; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 5; } { group CH2; count 3; } { group CH; count 1; } { group CH=C; count 2; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 5; } { group CH2; count 4; } { group CH; count 1; } { group dCH; count 2; } { group dC; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "geranyl isovalerate" "neryl isovalerate" "butanoic acid, 3-methyl-, 3,7-dimethyl-2,6-octadienyl ester" "butanoic acid, 3-methyl-, (2z)-3,7-dimethyl-2,6-octadien-1-yl ester" "butanoic acid, 3-methyl-, 3,7-dimethyl-2,6-octadienyl ester, (e)-" "butanoic acid,3-methyl-, (2e)-3,7-dimethyl-2,6-octadien-1-yl ester" "geraniol isovalerate;geranyl3-methylbutanoate;isovaleric acid geranyl ester;3,7-dimethyl-2,6-octadien-1-yl 3-methylbutanoate, trans-;butanoicacid, 3-methyl-, (2e)-3,7-dimethyl-2,6-octadienyl ester (9ci);butanoic acid,3-methyl-, 3,7-dimethyl-2,6-octadienyl ester, (e)-;isovaleric acid,3,7-dimethyl-2,6-octadienyl ester, (e)- (8ci);" );

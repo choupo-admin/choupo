@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group C; count 1; } { group OH; count 2; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group C; count 1; } { group OH_p; count 1; } { group CH2NH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group C; count 1; } { group OH; count 2; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2s)-3-(tert-butylamino)propane-1,2-diol" "(s)-(-)-3-tert-butylamino-1,2-propanediol" "s-(-)-3-(3-tert-butylamino)-1,2-propanediol" "(s)-( pound inverted question mark)-3-tert-butylamino-1,2-propanediol" "(s)-3-(tert-butylamino)propane-1,2-diol" "jwbmvcazxjmsox-lurjtmiesa-" "r770" "(s)-3-tert-butylamino-propane-1,2-diol" "(s)-(&#8722;)-3-tert-butylamino-1,2-propanediol" );

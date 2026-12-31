@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 3; } { group CHNH2; count 2; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group CHNH2; count 2; } { group COOH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 3; } { group CH; count 2; } { group COOH; count 2; } { group NH2; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,6-bis(azanyl)heptanedioic acid" "2,6-diaminoheptanedioic acid" "diaminopimelic acid" "dl-2,6-diaminoheptanedioic acid" "heptanedioic acid, 2,6-diamino-" "dl-alpha,epsilon-diaminopimelic acid" "(2r,6r)-2,6-diaminoheptanedioic acid" "d,l-diaminopimelate" "ll-a2pm" "d,l-meso-diaminoheptanedioate" "m-dap" "l,l-a2pm" );

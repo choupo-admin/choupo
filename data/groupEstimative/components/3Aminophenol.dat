@@ -72,6 +72,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 4; } { group ACOH; count 1; } { group ACNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group ACOH; count 1; } { group ACNH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 4; } { group dC_ring; count 2; } { group OH_phenol; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-azanylphenol" "m-aminophenol" "m-hydroxyaniline" "phenol, 3-amino-" "3-hydroxyaniline" "1-amino-3-hydroxybenzene" "3-amino-1-hydroxybenzene" "fouramine eg" "futramine eg" "fourrine eg" "pelagol eg" "tertral eg" );

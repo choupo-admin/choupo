@@ -23,7 +23,7 @@ vaporPressure
 }
 groups
 {
-    // UNRESOLVED unifac subgroup(s) not yet in data/standards/unifac/groups.dat: ?109:1
+    unifac ( { group CH3; count 3; } { group CH2; count 2; } { group CH2=C; count 2; } { group COO; count 2; } { group NCO; count 1; } );   // NCO is a group of the UNIFAC2 table only
     joback ( { group CH3; count 3; } { group CH2; count 2; } { group dCH2; count 2; } { group dC; count 2; } { group dCd; count 1; } { group COO; count 2; } { group dO_oth; count 1; } { group Nd; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-propenoic acid, 2-methyl-, 2-isocyanatoethyl ester, polymer with methyl 2-methyl-2-propenoate" );

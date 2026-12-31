@@ -71,6 +71,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 3; } { group COOH; count 2; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group COOH; count 2; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 4; } { group COOH; count 2; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-(3-hydroxy-3-oxopropylsulfanyl)propanoic acid" "bis(2-carboxyethyl) sulfide" "propanoic acid, 3,3'-thiobis-" "tyox a" "thiodipropionic acid" "tdpa" "thiodihydracrylic acid" "4-thiaheptanedioic acid" "propionic acid, 3,3'-thiodi-" "thiahydracrylic acid" "sulfide, bis(2-carboxyethyl)" "diethyl sulfide 2,2'-dicarboxylic acid" );

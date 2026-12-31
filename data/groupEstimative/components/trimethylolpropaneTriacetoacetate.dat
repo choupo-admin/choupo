@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 4; } { group C; count 1; } { group CH3CO; count 3; } { group CH2COO; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 4; } { group C; count 1; } { group CH3CO; count 3; } { group CH2COO; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 7; } { group C; count 1; } { group CdO; count 3; } { group COO; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2-bis(3-oxidanylidenebutanoyloxymethyl)butyl 3-oxidanylidenebutanoate" "2,2-bis{[(3-oxobutanoyl)oxy]methyl}butyl 3-oxobutanoate" "2-ethyl-2-(hydroxymethyl)-1,3-propanediol triacetoacetate" "acetoacetic acid, 1,1,1-trihydroxy-methylpropane triester" "1,3-propanediol, 2-ethyl-2-(hydroxymethyl)-, triacetoacetate" "butanoic acid, 3-oxo-, 2-((1,3-dioxobutoxy)methyl)-2-ethyl-1,3-propanediyl ester" "butanoic acid, 3-oxo-, 1,1'-(2-((1,3-dioxobutoxy)methyl)-2-ethyl-1,3-propanediyl) ester" "butanoic acid, 3-oxo-, 1,1'-[2-[(1,3-dioxobutoxy)methyl]-2-ethyl-1,3-propanediyl] ester" "butanoic acid, 3-oxo-, 2-[(1,3-dioxobutoxy)methyl]-2-ethyl-1,3-propanediyl ester" "2,2-bis(3-oxobutanoyloxymethyl)butyl 3-oxobutanoate" "acetoacetic acid, triester with 2-ethyl-2-(hydroxymethyl)-1,3-propanediol" "acetoacetic acid, triester with 2-ethyl-2-(hydroxymethyl)-1,3-propanediol (8ci)" );

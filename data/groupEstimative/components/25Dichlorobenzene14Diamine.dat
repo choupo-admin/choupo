@@ -79,6 +79,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 2; } { group ACNH2; count 2; } { group ACCl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group ACNH2; count 2; } { group ACCl; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 2; } { group dC_ring; count 4; } { group Cl; count 2; } { group NH2; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,5-bis(chloranyl)benzene-1,4-diamine" "2,5-dichloro-1,4-phenylenediamine" "2,5-dichloro-p-phenylenediamine" "2,5-dichloro-1,4-benzenediamine" "1,4-diamino-2,5-dichlorobenzene" "1,4-benzenediamine, 2,5-dichloro-" "1,4-diamino-3,6-dichlorobenzene" "p-phenylenediamine, 2,5-dichloro-" "benzene, 2,5-dichloro, 1,4-diamino" "2,5-dichlor-1,4-fenylendiamin" "2,5-dichloro-1,4-diaminobenzene" "i643" );

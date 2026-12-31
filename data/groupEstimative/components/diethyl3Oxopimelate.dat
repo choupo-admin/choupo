@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 3; } { group CH2CO; count 1; } { group CH2COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 3; } { group CH2CO; count 1; } { group CH2COO; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 6; } { group CdO; count 1; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "diethyl 3-oxidanylideneheptanedioate" "diethyl 3-oxoheptanedioate" "diethyl 3-oxoheptane-1,7-dioate" "1,7-diethyl 3-oxoheptanedioate" "3-oxopimelic acid diethyl ester" "3-oxoheptanedioic acid diethyl ester" "heptanedioic acid, 3-oxo-, diethyl ester" "heptanedioic acid,3-oxo-, 1,7-diethyl ester" );

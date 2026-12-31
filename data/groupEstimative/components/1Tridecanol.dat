@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 12; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 12; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 12; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tridecan-1-ol" "tridecanol" "tridecyl alcohol" "n-tridecan-1-ol" "n-tridecanol" "n-tridecyl alcohol" "fatty alcohol c-13" "alcohols, c12-14" "agn-pc-00gu0s" "tridecanol  (mixture of isomers)" "22758-82-3 (tri-aluminum salt)" "tridecyl alcohol,mix prim alcohols" );

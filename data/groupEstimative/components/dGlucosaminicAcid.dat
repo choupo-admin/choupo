@@ -31,6 +31,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 1; } { group CH; count 3; } { group OH; count 4; } { group CHNH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH; count 3; } { group OH_p; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } { group OH_s; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group CH; count 4; } { group OH; count 4; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2r,3r,4s,5r)-2-azanyl-3,4,5,6-tetrakis(oxidanyl)hexanoic acid" "glucosaminate" "2-amino-2-deoxy-d-gluconic acid" "d-glucosamic acid" "d-glucosaminate" "(3r,4s,5r)-3,4,5,6-tetrahydroxy-d-norleucin" "2-amino-2-deoxygluconic acid" "2-amino-2-deoxy-d-gluconate" "glucosaminic acid" "(2r,3r,4s,5r)-2-amino-3,4,5,6-tetrahydroxyhexanoic acid" "gluconic acid, 2-amino-2-deoxy-" "d-gluconic acid, 2-amino-2-deoxy-" );

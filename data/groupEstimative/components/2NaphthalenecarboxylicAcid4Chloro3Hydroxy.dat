@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 5; } { group AC; count 3; } { group ACOH; count 1; } { group COOH; count 1; } { group ACCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group AC; count 3; } { group ACOH; count 1; } { group COOH; count 1; } { group ACCl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 5; } { group dC_ring; count 5; } { group Cl; count 1; } { group OH_phenol; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-chloranyl-3-oxidanyl-naphthalene-2-carboxylic acid" "4-chloro-3-hydroxy-2-naphthoic acid" "4-chloro-3-hydroxy-2-naphthalenecarboxylic acid" "4-chloro-3-hydroxynaphthalene-2-carboxylic acid" );

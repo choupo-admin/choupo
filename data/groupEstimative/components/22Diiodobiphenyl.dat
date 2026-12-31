@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 8; } { group AC; count 4; } { group I; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 8; } { group AC; count 4; } { group I; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 8; } { group dC_ring; count 4; } { group I; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-iodanyl-2-(2-iodanylphenyl)benzene" "2,2'-diiodo-1,1'-biphenyl" "1-iodo-2-(2-iodophenyl)benzene" "ambap2236-52-4" "1,1'-biphenyl,2,2'-diiodo-" "2,2'-diiodo-1,1'-biphenyl;1-iodo-2-(2-iodophenyl)benzene;" );

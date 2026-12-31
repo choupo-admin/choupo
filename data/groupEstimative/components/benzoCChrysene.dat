@@ -54,6 +54,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 14; } { group AC; count 8; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 14; } { group AC; count 8; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 14; } { group dC_ring; count 8; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "benzo(c)chrysene" "1,2,5,6-dibenzphenanthrene" "1,2:5,6-dibenzophenanthrene" );

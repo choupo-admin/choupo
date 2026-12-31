@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH=C; count 2; } { group Cl_C=C_; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=C; count 2; } { group Cl_C=C_; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH; count 2; } { group dC; count 2; } { group Cl; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2,3,4-tetrakis(chloranyl)buta-1,3-diene" );

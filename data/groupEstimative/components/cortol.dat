@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 9; } { group CH; count 7; } { group C; count 3; } { group OH; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group OH_p; count 1; } { group c-CH2; count 8; } { group c-CH; count 6; } { group c-C; count 3; } { group OH_s; count 3; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group CH2_ring; count 8; } { group CH_ring; count 6; } { group C_ring; count 3; } { group OH; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(3r,5r,8s,9s,10s,11s,13s,14s,17r)-17-[(1s)-1,2-bis(oxidanyl)ethyl]-10,13-dimethyl-1,2,3,4,5,6,7,8,9,11,12,14,15,16-tetradecahydrocyclopenta[a]phenanthrene-3,11,17-triol" "20alpha-cortol" "5beta-pregnane-3alpha,11beta,17,20,21-pentol" "3alpha,11beta,17,20alpha,21-pentahydroxypregnane" "a-cortol" ".alpha.-cortol" "20.alpha.-cortol" "alpha-cortol" "3.alpha.,17,20.alpha.,21-pentahydroxypregnane" "5.beta.-pregnane-3.alpha.,17,20.alpha.,21-pentol" "pregnane-3,11,17,20,21-pentol, (3alpha,5beta,11beta,20s)-" "pregnane-3,17,20,21-pentol, (3.alpha.,5.beta.,11.beta.,20s)-" );

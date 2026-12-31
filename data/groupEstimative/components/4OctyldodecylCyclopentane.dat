@@ -76,6 +76,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 21; } { group CH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 17; } { group CH; count 1; } { group c-CH2; count 4; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 17; } { group CH; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-octyldodecylcyclopentane" "cyclopentane, (4-octyldodecyl)-" "heptadecane, 9-(3-cyclopentylpropyl)-" "1-cyclopentyl-4-n-octyldodecane" "heptadecane, 9- (3-cyclopentylpropyl)-;9-(3-cyclopentylpropyl)heptadecane;cyclopentane, (4-octyldodecyl)-;" );

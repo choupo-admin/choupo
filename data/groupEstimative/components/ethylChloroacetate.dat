@@ -88,6 +88,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH2Cl; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH2Cl; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group Cl; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl 2-chloroacetate" "(ethoxycarbonyl)methyl chloride" "2-chloroacetic acid ethyl ester" "acetic acid, 2-chloro-, ethyl ester" "acetic acid, chloro-, ethyl ester" "chloroacetic acid ethyl ester" "ethyl 2-monochloroacetate" "ethyl chloracetate" "ethyl chloroethanoate" "ethyl monochloracetate" "ethyl monochloroacetate" "ethyl α-chloroacetate" );

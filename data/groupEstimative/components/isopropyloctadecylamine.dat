@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 16; } { group CH; count 1; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 16; } { group CH; count 1; } { group CH2NH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 17; } { group CH; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-propan-2-yloctadecan-1-amine" "1-octadecanamine, n-(1-methylethyl)-" "n-isopropyloctadecylamine" "octadecylamine, n-isopropyl-" "n-(1-methylethyl)-1-octadecanamine" "octadecyl(propan-2-yl)amine" "n-(propan-2-yl)octadecan-1-amine" );

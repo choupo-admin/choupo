@@ -49,6 +49,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2NH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2NH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group NH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2-diethyldiazane" "n,n'-diethylhydrazine" "hydrazoethane" "1,2-diethylhydrazine" "hydroazoethane" "sym-diethylhydrazine" "sdeh" "n-n'-diethylhydrazine" "symmetrical-diethylhydrazine" "1,2-diaethylhydrazin [german]" "1,2-diaethylhydrazin" "1,2-diethyl-hydrazine" );

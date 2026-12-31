@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 6; } { group CH2; count 10; } { group CH; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 6; } { group CH2; count 10; } { group CH; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 6; } { group CH2; count 10; } { group CH; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,6,10,14-tetramethylhexadecane" "phytan" "hexadecane, 2,6,10,14-tetramethyl-" "2,6,10,14-tetramethylhexadecan" "2,6,10,14-tetramethyl-hexadecane" "hexadecane,2,6,10,14-tetramethyl-" );

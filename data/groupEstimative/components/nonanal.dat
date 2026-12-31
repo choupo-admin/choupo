@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 7; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 7; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 7; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "pelargonaldehyde" "1-nonanal" "nonanaldehyde" "n-nonaldehyde" "nonaldehyde" "nonyl aldehyde" "n-nonanal" "nonylic aldehyde" "1-nonaldehyde" "aldehyde c-9" "nonylaldehyde" "nonanoic aldehyde" );

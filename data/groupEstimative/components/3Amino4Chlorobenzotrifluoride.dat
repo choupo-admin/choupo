@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 1; } { group ACNH2; count 1; } { group ACCl; count 1; } { group CF3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 1; } { group ACNH2; count 1; } { group ACCl; count 1; } { group CF3; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group F; count 3; } { group Cl; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-chloranyl-5-(trifluoromethyl)aniline" "2-chloro-5-(trifluoromethyl)aniline" "fast orange rd oil" "benzenamine, 2-chloro-5-(trifluoromethyl)-" "fast orange salt rd" "orange salt nrd" "2-chloro-5-trifluoromethylaniline" "fast orange rd salt" "daito orange salt rd" "diazo fast orange rd" "fast orange salt rda" "fast orange salt rdn" );

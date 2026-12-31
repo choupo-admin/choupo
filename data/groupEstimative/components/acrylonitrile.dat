@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACRY; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group acrylonitrile; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH2; count 1; } { group dCH; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "prop-2-enenitrile" "vinyl cyanide" "propenenitrile" "polyacrylonitrile" "cyanoethylene" "carbacryl" "fumigrain" "acritet" "acrylon" "ventox" "miller's fumigrain" "acrylonitrile monomer" );

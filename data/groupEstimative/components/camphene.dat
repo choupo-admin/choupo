@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 3; } { group CH; count 2; } { group C; count 1; } { group CH2=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2=C; count 1; } { group c-CH2; count 3; } { group c-CH; count 2; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group dCH2; count 1; } { group CH2_ring; count 3; } { group CH_ring; count 2; } { group C_ring; count 1; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3,3-dimethyl-2-methylidene-bicyclo[2.2.1]heptane" "comphene" "2,2-dimethyl-3-methylenenorbornane" "3,3-dimethyl-2-methylenenorbornane" "3,3-dimethyl-2-methylenenorcamphane" "2,2-dimethyl-3-methylenebicyclo[2.2.1]heptane" "bicyclo[2.2.1]heptane, 2,2-dimethyl-3-methylene-" "camphene, (1r,4s)-(+)-" "2,2-dimethyl-3-methylidenebicyclo[2.2.1]heptane" "3,3-dimethyl-2-methylenenorcamphene" "2,2-dimethyl-3-methylenebicyclo(2.2.1)heptane" "camphene (2,2-dimethyl-3-methylene-norbornane)" );

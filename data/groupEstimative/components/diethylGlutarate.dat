@@ -87,6 +87,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 3; } { group CH2COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 3; } { group CH2COO; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 5; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "diethyl pentanedioate" "pentanedioic acid, diethyl ester" "glutaric acid diethyl ester" "ethyl glutarate" "glutaric acid, diethyl ester" "pentanedioic acid, 1,5-diethyl ester" "pentanedioic acid, c18-28-alkyl esters" "pentanedioic acid, di-c8-26-alkyl esters" "pentanedioic acid diethyl ester" "glutaric acid, diethyl ester (8ci)" "(c8-c26) alkylalcohol glutarate diester" "o394" );

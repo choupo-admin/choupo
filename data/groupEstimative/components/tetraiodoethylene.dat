@@ -37,6 +37,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group I; count 4; } { group C=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group I; count 4; } { group C=C; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dC; count 2; } { group I; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,2,2-tetrakis(iodanyl)ethene" "ethene, tetraiodo-" "periodoethene" "tetraiodoethene" "diiodoform" "ethylene, tetraiodo-" "ethylene periodide" "ethylene tetraiodide" "diodoform" "ethene, 1,1,2,2-tetraiodo-" "1,1,2,2-tetraiodoethene" "ethene,1,1,2,2-tetraiodo-" );

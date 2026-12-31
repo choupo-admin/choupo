@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2=C; count 2; } { group ACH; count 8; } { group AC; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=C; count 2; } { group ACH; count 8; } { group AC; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH2; count 2; } { group dCH_ring; count 8; } { group dC_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "9,10-dimethylideneanthracene" "anthracene,9,10-dihydro-9,10-bis(methylene)-" );

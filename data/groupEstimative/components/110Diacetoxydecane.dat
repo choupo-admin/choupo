@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 10; } { group CH3COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 10; } { group CH3COO; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 10; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "10-acetyloxydecyl ethanoate" "1,10-decanediol, diacetate" "decamethylene diacetate" "1,10-decanediol, 1,10-diacetate" "10-acetyloxydecyl acetate" "1,10-decanediol diacetate" "decamethylene glycol diacetate" "1,10-decanediol,1,10-diacetate" "1,10-decanediol,diacetate (6ci,7ci,8ci,9ci); 1,10-diacetoxydecane; decaethylene glycoldiacetate" );

@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH=C; count 1; } { group ACH; count 10; } { group AC; count 2; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=C; count 1; } { group ACH; count 10; } { group AC; count 2; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH; count 1; } { group dC; count 1; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(e)-2,3-diphenylprop-2-enal" "3,3-diphenyl acrolein" "benzeneacetaldehyde, a-(phenylmethylene)-, (ae)-" "acrolein,2,3-diphenyl-, (e)- (8ci); benzeneacetaldehyde, a-(phenylmethylene)-, (e)-;(e)-2,3-diphenyl-2-propenal; (e)-2,3-diphenylacrolein;(e)-2,3-diphenylpropenal; (e)-a,b-diphenylacrolein; (e)-a-phenylcinnamaldehyde" );

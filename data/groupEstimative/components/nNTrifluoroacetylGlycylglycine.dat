@@ -46,6 +46,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group COOH; count 1; } { group CF3; count 1; } { group CONHCH2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group COOH; count 1; } { group CF3; count 1; } { group CONHCH2; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group C; count 1; } { group F; count 3; } { group CdO; count 2; } { group COOH; count 1; } { group NH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-[2-[2,2,2-tris(fluoranyl)ethanoylamino]ethanoylamino]ethanoic acid" "n-(n-(trifluoroacetyl)glycylglycine" "2-[[2-[(2,2,2-trifluoroacetyl)amino]acetyl]amino]acetic acid" );

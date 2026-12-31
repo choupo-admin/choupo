@@ -66,6 +66,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CF3; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CF3; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 2; } { group F; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,1,2,2,2-hexakis(fluoranyl)ethane" "hexafluoroethane" "ethane, hexafluoro-" "1,1,1,2,2,2-hexafluoroethane" "1,1,1,2,2,2-hexafluoro-ethane" "ethane, 1,1,1,2,2,2-hexafluoro-" "ethforane" "carbon hexafluoride" "hexafluoroethane (fc-116)" "ethane,1,1,1,2,2,2-hexafluoro-" "hexafluoroethane, compressed or refrigerant gas r116" "ethane,hexafluoro- (8ci,9ci);ethyl hexafluoride;f 116;f 116 (fluorocarbon);fc 116;fc 1160;freon 116;hfc 116;hexafluoroethane;pfc 116;perfluorocarbon 116;perfluoroethane;r 116;" );

@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 14; } { group AC; count 4; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 14; } { group AC; count 4; } { group COO; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 14; } { group dC_ring; count 4; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "diphenyl benzene-1,4-dicarboxylate" "1,4-benzenedicarboxylic acid, diphenyl ester" "1,4-benzenedicarboxylic acid, 1,4-diphenyl ester" "terephthalic acid, diphenyl ester" "phenyl 4-(phenoxycarbonyl)benzoate" "1,4-diphenyl benzene-1,4-dicarboxylate" "terephthalic acid, diphenyl ester (8ci)" );

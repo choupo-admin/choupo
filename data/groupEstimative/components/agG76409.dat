@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 25; } { group CH; count 1; } { group CH3N; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 25; } { group CH; count 1; } { group CH3N; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 5; } { group CH2; count 25; } { group CH; count 1; } { group COOH; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n,n-dimethyldodecan-1-amine;16-methylheptadecanoic acid" "n,n-dimethyldodecan-1-amine; 16-methylheptadecanoic acid" "16-methylheptadecanoic acid-n,n-dimethyldodecan-1-amine(1:1)" "dimethyl lauramine isostearate" "dimethyl laurylamine isostearate" "isooctadecanoic acid, compound with n,n-dimethyldodecylamine (1:1)" "16-methylheptadecanoic acid - n,n-dimethyldodecan-1-amine (1:1)" "isooctadecanoic acid, compound with n,n-dimethyldodecylamine (1:1);dimethyl lauramine isostearate;isooctadecanoic acid, compd. with n,n-dimethyl-1-dodecanamine (1:1);dimethyl lauramine isostearate, dimethyl laurylamine isostearate" );

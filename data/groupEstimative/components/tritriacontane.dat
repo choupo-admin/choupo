@@ -77,6 +77,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 31; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 31; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 31; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-tritriacontane" "CH3-[CH2]31-ch3" "CH3-(CH2)31-CH3" "tritriacontane, 98%" "tritriacontane; n-tritriacontane" "tritriacontane, analytical standard" "N-c-33" "HY-W540836" "bs-49205" "NS00010792" "t0968" "C08393" );

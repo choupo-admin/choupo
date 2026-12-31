@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group COOH; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group COOH; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group Br; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-bromanylpentanoic acid" "2-bromopentanoic acid" ".alpha.-bromovaleric acid" "pentanoic acid, 2-bromo-" "alpha-bromovaleric acid" "alpha-bromopentanoic acid" "valeric acid, 2-bromo-" "alpha-bromo-n-valeric acid" ".alpha.-bromopentanoic acid" "valeric acid, alpha-bromo-" "valeric acid, .alpha.-bromo-" "valeric acid, 2-bromo- (8ci)" );

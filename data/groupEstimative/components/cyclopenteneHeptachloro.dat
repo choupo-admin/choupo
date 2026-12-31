@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CHCl; count 1; } { group CCl2; count 2; } { group Cl_C=C_; count 2; } { group C=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHCl; count 1; } { group CCl2; count 2; } { group Cl_C=C_; count 2; } { group C=C; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH_ring; count 1; } { group C_ring; count 2; } { group dC_ring; count 2; } { group Cl; count 7; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2,3,3,4,4,5-heptakis(chloranyl)cyclopentene" "heptachlorocyclopentene" "1,2,3,3,4,4,5-heptachlorocyclopentene" );

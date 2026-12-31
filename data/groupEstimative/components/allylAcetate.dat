@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 1; } { group CH2=CH; count 1; } { group CH3COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH2=CH; count 1; } { group CH3COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "prop-2-enyl ethanoate" "3-acetoxypropene" "acetic acid, 2-propenyl ester" "2-propenyl acetate" "2-propenyl ethanoate" "2-propenyl methanoate" "3-acetoxy-1-propene" "acetic acid, 2-propen-1-yl ester" "acetic acid prop-2-enyl ester" "alloac" "prop-2-enyl acetate" "acetic acid allyl ester" );

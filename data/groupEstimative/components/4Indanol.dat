@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group ACH; count 3; } { group ACCH2; count 2; } { group ACOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 2; } { group ACOH; count 1; } { group c-CH2; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 3; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3-dihydro-1h-inden-4-ol" "indan-4-ol" "1h-inden-4-ol,2,3-dihydro-" "1h-inden-4-ol, 2,3-dihydro-" "1h-inden-4-ol, 2,3-dihydro- (9ci)" "indan-4-ol; 4-hydroxyindane; 2,3-dihydro-1hinden-4-ol; 1hinden-4-ol,2,3-dihydro-" );

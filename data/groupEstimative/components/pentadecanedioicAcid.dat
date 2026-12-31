@@ -76,6 +76,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 13; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 13; } { group COOH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 13; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,15-pentadecanedioic acid" "m805" "1,13-tridecamethylenedicarboxylicacid;1,13-tridecanedicarboxylic acid;1,15-pentadecanedioic acid;" );

@@ -21,6 +21,7 @@ MW          43.083;      // g/mol [origin=calculated method=formula-sum]
 groups
 {
     unifac ( { group CH3; count 1; } { group CH_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CHtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group tCH; count 1; } { group tC; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3,3,3-trideuterioprop-1-yne" "methyl-d3-acetylene" "propyne-3,3,3-d3" "(3,3,3-2h3)prop-1-yne" );

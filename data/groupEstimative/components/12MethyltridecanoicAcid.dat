@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 10; } { group CH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 10; } { group CH; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 10; } { group CH; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "isomyristic acid" "12-methyltridecylic acid" "aseanostatin p1" "(+)-isomyristic acid" "12-methyltridecansaeure" "12-methyl-tridecanoic acid" "12-methyltridecancarbonsaeure" "tridecanoic acid, 12-methyl" "tridecanoic acid,12-methyl-" "dimethyldodecanoic acid" "tridecanoic acid, 12-methyl-" "i14:0" );

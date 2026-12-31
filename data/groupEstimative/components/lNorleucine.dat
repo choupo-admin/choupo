@@ -66,6 +66,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CHNH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 3; } { group CHNH2; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 3; } { group CH; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2s)-2-azanylhexanoic acid" "norleucine" "(s)-2-aminohexanoic acid" "glycoleucine" "caprine" "l-(+)-norleucine" "l-2-aminohexanoic acid" "2-aminocaproic acid" "l-2-aminohexanoate" "(2s)-2-aminohexanoic acid" "alpha-aminocaproic acid" "l(+)-norleucine" );

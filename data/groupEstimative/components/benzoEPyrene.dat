@@ -35,6 +35,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 12; } { group AC; count 8; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 12; } { group AC; count 8; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 12; } { group dC_ring; count 8; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "benzo(e)pyrene" "1,2-benzpyrene" "4,5-benzopyrene" "4,5-benzpyrene" "1,2-benzopyrene" "9,10-benzpyrene" "benzo(l)pyrene" "b(e)p" "benz[e]pyrene" "benz(e)pyrene" "benzo[e]pyrene solution" "1,2-benzopyrene (van)" );

@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group Br; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group Br; count 2; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group Br; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl 2,2-bis(bromanyl)ethanoate" "acetic acid, dibromo-, ethyl ester" "dibromoacetic acid, ethyl ester" "acetic acid, 2,2-dibromo-, ethyl ester" "ethyl 2,2-dibromoacetate" "dibromoacetic acid ethyl ester" "ethyl 2,2-dibromoacetate;acetic acid, dibromo-, ethyl ester;ethyl dibromoacetate;" );

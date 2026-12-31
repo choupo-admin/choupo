@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CHCl2; count 1; } { group CCl2; count 1; } { group CCl3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHCl2; count 1; } { group CCl2; count 1; } { group CCl3; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH; count 1; } { group C; count 2; } { group Cl; count 7; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,1,2,2,3,3-heptakis(chloranyl)propane" "asym-heptachloropropane" "propane, heptachloro-" "propane,1,1,2,2,3,3-heptachloro-" "1,1,1,2,2,3,3-heptachloro-propane" "propane, 1,1,1,2,2,3,3-heptachloro-" );

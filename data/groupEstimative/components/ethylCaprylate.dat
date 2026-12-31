@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 6; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 6; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 7; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl octanoate" "octanoic acid, ethyl ester" "ethyl n-octanoate" "ethyl octoate" "ethyl octylate" "caprylic acid ethyl ester" "octanoic acid ethyl ester" "ethyl octanoate (natural)" "caprylic acid ethylester" "n-octanoic acid ethyl ester" "we(2:0/8:0)" "octanoic acid, ethyl ester;ethyl octanoate;ethyl n-octanoate;ethyl octoate;ethyl octylate;" );

@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 2; } { group ACCH2; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group AC; count 6; } { group c-CH2; count 8; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 8; } { group dC_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2-cyclobuta-3,4:5,6-bi(cyclopenta)benzene" "1,2-cyclobuteno-3,4:5,6-bi(cyclopenteno)benzene" );

@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2=CH; count 1; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 1; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH2; count 1; } { group dCH; count 1; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "prop-2-enal" "acrylaldehyde" "acrylic aldehyde" "propenal" "allyl aldehyde" "ethylene aldehyde" "acraldehyde" "aqualin" "magnacide h" "acquinite" "aqualine" "slimicide" );

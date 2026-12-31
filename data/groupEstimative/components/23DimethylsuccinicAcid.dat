@@ -72,6 +72,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH; count 2; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH; count 2; } { group COOH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH; count 2; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3-dimethylbutanedioic acid" "2,3-butanedicarboxylic acid" "(-)-2,3-dimethylbutanedioic acid" "meso-2,3-dimethyl-butanedioic acid" "racemic-2,3-dimethyl-succinic acid" ".alpha.,.beta.-dimethylsuccinic acid" "racemic-2,3-dimethyl-butanedioic acid" "polymaleic acid" "maleic acid homopolymer" "poly(maleic acid)" "maleic acid, polymers" "2-butenedioic acid (2z)-, homopolymer" );

@@ -26,6 +26,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH=CH; count 1; } { group ACH; count 7; } { group AC; count 2; } { group ACOH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 1; } { group ACH; count 7; } { group AC; count 2; } { group ACOH; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH; count 2; } { group dCH_ring; count 7; } { group dC_ring; count 5; } { group OH_phenol; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "5-[(e)-2-(4-hydroxyphenyl)ethenyl]benzene-1,3-diol" "trans-resveratrol" "3,4',5-trihydroxystilbene" "3,5,4'-trihydroxystilbene" "resvida" "3,4',5-stilbenetriol" "(e)-resveratrol" "3,4',5-trihydroxy-trans-stilbene" "(e)-5-(4-hydroxystyryl)benzene-1,3-diol" "resveratrol, e-" "prestwick_619" "s1396_selleck" );

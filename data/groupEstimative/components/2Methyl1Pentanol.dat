@@ -87,6 +87,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 3; } { group CH; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 3; } { group CH; count 1; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 3; } { group CH; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-methylpentan-1-ol" "1-pentanol, 2-methyl-" "2-methylpentanol-1" "sec-amyl carbinol" "2-methylamyl alcohol" "(+-)-2-methylpentanol" "2-mpoh" "(+-)-2-methyl-1-pentanol" "amyl methyl alcohol" "(r)-2-methylpentanol" "2-methylpentanol" "2-propylpropanol" );

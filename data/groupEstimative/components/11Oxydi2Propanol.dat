@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group OH; count 1; } { group C2H4O2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 2; } { group CH2O; count 1; } { group OH_s; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 2; } { group OH; count 2; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-(2-oxidanylpropoxy)propan-2-ol" "2-propanol, 1,1'-oxybis-" "bis(2-hydroxypropyl) ether" "2-propanol, 1,1'-oxydi-" "4-oxaheptane-2,6-diol" "1,1'-oxydipropan-2-ol" "1,1'-oxybis-2-propanol" "2,2'-dihydroxydipropyl ether" "niax catalyst d-19" "1,1'-dimethyldiethylene glycol" "2-propanol,1'-oxydi-" "2-propanol,1'-oxybis-" );

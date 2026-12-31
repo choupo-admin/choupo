@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 4; } { group AC; count 2; } { group ACCl; count 6; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 2; } { group ACCl; count 6; } { group COO; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 4; } { group dC_ring; count 8; } { group Cl; count 6; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "bis[2,4,6-tris(chloranyl)phenyl] ethanedioate" "tcpo" "oxalic acid bis(2,4,6-trichlorophenyl) ester" "bis(2,4,6-trichlorophenyl)oxalate" "bis(2,4,6-trichlorophenyl)ethanedioate" "2,4,6-trichlorophenyl oxalate" "bis[2,4,6-trichlorophenyl]oxalate" "bis-tcpo" "gevpiwpywjzspr-uhfffaoysa-" "bis(2,4,6-trichlorophenyl) ethanedioate" "o485" "oxalic acid, bis(2,4,6-trichlorophenyl) ester" );

@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group C; count 1; } { group CH2COO; count 1; } { group CH3O; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group C; count 1; } { group CH2COO; count 1; } { group CH3O; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 1; } { group C; count 1; } { group Br; count 1; } { group O; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-methoxypropan-2-yl 2-bromanylethanoate" "1-methoxy-1-methylethyl bromoacetate" "2-methoxypropan-2-yl 2-bromoacetate" "acetic acid, 2-bromo-,1-methoxy-1-methylethyl ester" "aceticacid, bromo-, 1-methoxy-1-methylethyl ester (9ci)" );

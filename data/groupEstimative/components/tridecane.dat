@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 11; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 11; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 11; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "cactus normal paraffin n 13" "n 13" "n 13 (paraffin)" "paraffin n 13" "n-tridecane" "tridekan" "tridecane, n-" "N-tridecane [HSDB]" "EC 211-093-4" "CH3-[CH2]11-ch3" "dodecane, methyl-" "trd" );

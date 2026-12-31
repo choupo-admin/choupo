@@ -25,6 +25,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 18; } { group AC; count 16; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 18; } { group AC; count 16; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 18; } { group dC_ring; count 16; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tetrabenzo[de,hi,op,st]pentacene" "1,9:5,10-di(perinaphthylene)anthracene" );

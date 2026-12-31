@@ -87,6 +87,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 2; } { group OH; count 1; } { group CH3COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group OH_p; count 1; } { group CH3COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group OH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-hydroxyethyl ethanoate" "2-acetoxyethanol" "ethylene glycol, monoacetate" "1,2-ethanediol, monoacetate" "ethylene glycol monoacetate" "ethylenediol, monoacetate" "glycol monoacetate" "acetic acid 2-hydroxyethyl ester" "beta-hydroxyethyl acetate" "1,2-ethanediol, 1-acetate" "ethylene glycol acetate" "laneth-9 acetate" );

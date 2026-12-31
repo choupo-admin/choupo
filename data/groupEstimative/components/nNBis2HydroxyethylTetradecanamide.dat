@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 14; } { group OH; count 2; } { group CON_CH2_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 14; } { group OH_p; count 2; } { group AM_CH2_2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 16; } { group OH; count 2; } { group CdO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tetradecanamide, n,n-bis(2-hydroxyethyl)-" "n,n-bis(2-hydroxyethyl)tetradecamide" "myristic acid diethanolamide" "myristamide dea" "myristic diethanolamide" "myristoyl diethanolamide" "amides, c14-16, n,n-bis(hydroxyethyl)" "tetradecamide, n,n-bis" "n,n-bis(2-hydroxyethyl)myristamide" "diethanolamine myristic acid condensate" "(c14-c18)alkylcarboxylic acid, diethanolamide" );

@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 10; } { group CH2NH2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 10; } { group CH2NH2; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 12; } { group NH2; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dodecane-1,12-diamine" "1,12-dodecanediamine" "dodecyldiamine" "dodecamethylenediamine" "1,12-dodecamethylenediamine" "1,12-diamindodecane" "1,12'-dodecylenediamine" "1,12'-dodecamethylenediamine" "1,12-dodecylenediamine" "15536-18-2 (di-hydrochloride)" "k836" );

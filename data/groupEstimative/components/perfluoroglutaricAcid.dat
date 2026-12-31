@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group COOH; count 2; } { group CF2; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group COOH; count 2; } { group CF2; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 3; } { group F; count 6; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2,3,3,4,4-hexakis(fluoranyl)pentanedioic acid" "hexafluoroglutaric acid" "hexafluoropentanedioic acid" "pentanedioic acid, hexafluoro-" "2,2,3,3,4,4-hexafluoropentanedioic acid" "pentanedioic acid, 2,2,3,3,4,4-hexafluoro-" "perfluoropentanedioic acid" "glutaric acid, hexafluoro-" "glutaric acid, hexafluoro- (8ci)" );

@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 16; } { group C; count 1; } { group CH2COO; count 3; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 16; } { group C; count 1; } { group CH2COO; count 3; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 19; } { group C; count 1; } { group COO; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "trihexyl 2-butanoyloxypropane-1,2,3-tricarboxylate" "1,2,3-propanetricarboxylic acid, 2-(1-oxobutoxy)-, trihexyl ester" "1,2,3-propanetricarboxylic acid, 2-(1-oxobutoxy)-, 1,2,3-trihexyl ester" "butyryl-n-trihexylcitrate" "butyryl trihexyl citrate" "n-butyryl tri-n-hexyl citrate" );

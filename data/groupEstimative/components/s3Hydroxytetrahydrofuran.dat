@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 2; } { group CH; count 1; } { group OH; count 1; } { group FCH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2OCH2; count 1; } { group c-CH2; count 1; } { group c-CH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 3; } { group CH_ring; count 1; } { group OH; count 1; } { group O_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(3s)-oxolan-3-ol" "(s)-3-hydroxytetrahydrofuran" "(s)-(+)-tetrahyro-3-furanol" "(s)-(+)-tetrahydro-3-furanol" "(s)-tetrahydro-3-furanol" "(s)-(+)-3-hydoxy tetahydro tetrahydro furan" "(s)-tetrahydrofuran-3-ol" "(3s)oxolan-3-ol" "s-3-hydroxytetrahydrofuran" "3s-hydroxytetrahydrofuran" "(2s)-2-hydroxy-1,4-epoxybutane" "(3s)-tetrahydrofuran-3-ol" );

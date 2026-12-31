@@ -72,6 +72,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group C; count 1; } { group OH; count 1; } { group CH3O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group C; count 1; } { group CH3O; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 1; } { group CH; count 1; } { group C; count 1; } { group OH; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-methoxy-4-methyl-pentan-2-ol" "pent-oxol solvent" "pent-oxol" "2-pentanol, 4-methoxy-4-methyl-" "4-methoxy-4-methylpentan-2-ol" "2-pentanol,4-methoxy-4-methyl-" "4-methoxy-4-methyl-2-pentanol;4-methyl-4-methoxy-2-pentanol; pent-oxol; pent-oxol solvent" );

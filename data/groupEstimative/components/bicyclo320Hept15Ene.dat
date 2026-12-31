@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 5; } { group C=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group C=C; count 1; } { group c-CH2; count 5; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 5; } { group dC_ring; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "bicyclo[3.2.0]hept-1(5)-ene" "bicyclo[3.2.0]hept-5(1)-ene" );

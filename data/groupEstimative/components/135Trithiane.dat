@@ -59,6 +59,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2S; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2S; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 3; } { group S_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "s-trithiane" "trithioformaldehyde" "thioform" "sym-trithian" "trimethylene trisulfide" "thioformaldehyde trimer" "sym-trithiane" "sym.-trithiane" "1,3,5-trithiacyclohexane" "trimethylentrisulfid" "formaldehyde, thio-, trimer" "thioforr" );

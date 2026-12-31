@@ -53,6 +53,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH=C; count 1; } { group ACH; count 4; } { group AC; count 2; } { group OH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=C; count 1; } { group ACH; count 4; } { group AC; count 2; } { group COO; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 5; } { group dC_ring; count 3; } { group OH_phenol; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-oxidanylchromen-2-one" "4-coumarinol" "benzotetronic acid" "coumarin, 4-hydroxy-" "4-hydroxy-2h-chromen-2-one" "2h-1-benzopyran-2-one, 4-hydroxy-" "4-hydroxy-2h-1-benzopyran-2-one" "4-hydroxy-1-benzopyran-2-one" "4-hydroxychromen-2-one" "4hc" "4-hydroxycoumarins" "2-hydroxychromone" );

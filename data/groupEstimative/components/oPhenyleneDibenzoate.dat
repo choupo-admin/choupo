@@ -79,6 +79,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 14; } { group AC; count 4; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 14; } { group AC; count 4; } { group COO; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 14; } { group dC_ring; count 4; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "[2-(phenylcarbonyloxy)phenyl] benzoate" "1,2-phenylene dibenzoate" "1,2-bis(benzoyloxy)benzene" "1,2-benzenediol, dibenzoate" "(2-benzoyloxyphenyl) benzoate" "2-phenylcarbonyloxyphenyl benzoate" "1,2-benzenediol,1,2-dibenzoate" "brd-k52892284-001-01-7" );

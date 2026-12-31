@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 3; } { group CH; count 1; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH; count 1; } { group CH2CO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-methylpentan-3-one" "2-methyl-3-pentanone" "3-pentanone, 2-methyl-" "4-methyl-3-pentanone" "isopropyl ethyl ketone" "2-methyl-3-pentanal" "iso-c3h7coc2h5" "2-methyl-3-pentanone;4-methyl-3-pentanone;ethyl isopropyl ketone;isopropyl ethyl ketone;" );

@@ -85,7 +85,7 @@ standardThermochemistry
 }
 groups
 {
-    // UNRESOLVED unifac subgroup(s) not yet in data/standards/unifac/groups.dat: ?109:1
+    unifac ( { group CH3; count 1; } { group CH2; count 3; } { group NCO; count 1; } );   // NCO is a group of the UNIFAC2 table only
     joback ( { group CH3; count 1; } { group CH2; count 3; } { group dCd; count 1; } { group dO_oth; count 1; } { group Nd; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-isocyanatobutane" "butane, 1-isocyanato-" "n-butyl isocyanate" "isocyanic acid, butyl ester" "isocyanic acid butyl ester" "1-butyl isocyanate" "1-isocyanato-butane" "bic" "butanisocyanate" );

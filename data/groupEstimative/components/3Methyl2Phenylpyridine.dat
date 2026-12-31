@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group ACH; count 5; } { group AC; count 1; } { group C5H3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 7; } { group AC; count 1; } { group ACCH3; count 1; } { group AC2HN; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 8; } { group dC_ring; count 3; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-methyl-2-phenyl-pyridine" "pyridine, methylphenyl-" "pyridine, 3-methyl-2-phenyl-" "methyl(phenyl)pyridine" "2-phenyl-beta-picoline" "agn-pc-0czk25" "bjatuppybzheio-uhfffaoysa-" "p805" );

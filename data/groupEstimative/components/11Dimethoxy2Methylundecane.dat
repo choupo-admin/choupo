@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 8; } { group CH; count 2; } { group CH3O; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 8; } { group CH; count 2; } { group CH3O; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 8; } { group CH; count 2; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1-dimethoxy-2-methyl-undecane" "mna dimethyl acetal" "aldehyde c-12 mna dimethyl acetal" "undecane, 1,1-dimethoxy-2-methyl-" "methyl nonyl acetaldehyde dimethyl acetal" "2-methylundecanal dimethyl acetal" "methylnonylacetaldehyde dimethacetal" "alpha-methyl-alpha-nonylacetaldehyde, dimethyl acetal" );

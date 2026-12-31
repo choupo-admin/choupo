@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group ACH; count 4; } { group AC; count 2; } { group COO; count 1; } { group CH3S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 4; } { group AC; count 2; } { group COO; count 1; } { group CH3S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group COO; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl 2-methylsulfanylbenzoate" "methyl 2-(methylsulfanyl)benzoate" "benzoic acid, 2-(methylthio)-, methyl ester" "2-methylthiobenzoic acid, methyl ester" "methyl 2-methylthiobenzoate" "benzoic acid,2-(methylthio)-, methyl ester" "benzoic acid,2-methylthio,methyl ester" );

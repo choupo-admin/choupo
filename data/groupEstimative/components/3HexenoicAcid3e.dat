@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH=CH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CH=CH; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group dCH; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "hex-3-enoic acid" "3-hexenoic acid, (3z)-" "(e)-2,5-dideuteriohex-3-enoic acid" "3-hexenoicacid, (e)- (8ci);(e)-3-hexenoic acid;3(e)-hexenoic acid;" "3-hexenoicacid, (z)- (8ci); (z)-3-hexenoic acid; cis-3-hexenoic acid" );

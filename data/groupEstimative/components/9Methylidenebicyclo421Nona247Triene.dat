@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH; count 2; } { group CH=CH; count 3; } { group CH2=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 3; } { group CH2=C; count 1; } { group c-CH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH2; count 1; } { group CH_ring; count 2; } { group dCH_ring; count 6; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "bicyclo[4.2.1]nona-2,4,7-triene,9-methylene-" "bicyclo(4.2.1)nona-2,4,7-triene, 9-methylene-" );

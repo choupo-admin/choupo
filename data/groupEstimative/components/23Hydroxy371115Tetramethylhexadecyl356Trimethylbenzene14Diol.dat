@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 5; } { group CH2; count 10; } { group CH; count 3; } { group C; count 1; } { group ACCH3; count 3; } { group ACCH2; count 1; } { group OH; count 1; } { group ACOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 5; } { group CH2; count 10; } { group CH; count 3; } { group C; count 1; } { group ACCH3; count 3; } { group ACCH2; count 1; } { group ACOH; count 2; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 8; } { group CH2; count 11; } { group CH; count 3; } { group C; count 1; } { group dC_ring; count 6; } { group OH; count 1; } { group OH_phenol; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3,5-trimethyl-6-(3,7,11,15-tetramethyl-3-oxidanyl-hexadecyl)benzene-1,4-diol" "alpha-tocopherol quinol" "1,4-benzenediol, 2-((3r,7r,11r)-3-hydroxy-3,7,11,15-tetramethylhexadecyl)-3,5,6-trimethyl-" "1,4-benzenediol, 2-[(3r,7r,11r)-3-hydroxy-3,7,11,15-tetramethylhexadecyl]-3,5,6-trimethyl-" "1,4-benzenediol, 2-(3-hydroxy-3,7,11,15-tetramethylhexadecyl)-3,5,6-trimethyl-" "2-(3-hydroxy-3,7,11,15-tetramethylhexadecyl)-3,5,6-trimethyl-1,4-benzenediol (3r-(3r*,7r*,11r*))-" );

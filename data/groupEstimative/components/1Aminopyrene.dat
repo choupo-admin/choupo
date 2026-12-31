@@ -67,6 +67,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 9; } { group AC; count 6; } { group ACNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 9; } { group AC; count 6; } { group ACNH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 9; } { group dC_ring; count 7; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "pyren-1-amine" "1-pyrenamine" "3-aminopyrene" "pyrene, amino-" "alpha-aminopyrene" "pyren-1-ylamine" "pyrenylamine" "n-1-aminopyrene" "yzvwkhvrbdqpmq-uhfffaoysa-" );

@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group ACH; count 7; } { group AC; count 3; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 7; } { group AC; count 3; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 7; } { group dC_ring; count 3; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl naphthalene-2-carboxylate" "2-naphthalenecarboxylic acid, methyl ester" "2-naphthoic acid, methyl ester" "2-carbomethoxynaphthalene" "methyl 2-naphthalenecarboxylate" "2-naphthalenecarboxylic acid methyl ester" "2-naphthalenecarboxylicacid, methyl ester" "naphthalene-2-carboxylic acid methyl ester" );

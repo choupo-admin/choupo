@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 8; } { group C; count 2; } { group OH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 8; } { group C; count 2; } { group OH_p; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 8; } { group C; count 2; } { group OH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2,9,9-tetramethyldecane-1,10-diol" "gemcadiolum [inn-latin]" "2,2,9,9-tetramethyl-1,10-decanediol" "2,2,9,9-tetramethyldecan-1,10-diol" "1,10-decanediol, 2,2,9,9-tetramethyl-" "gemcadiolum" "gemcadiol (usan/inn)" "gemcadiol [usan:inn]" "1, 2,2,9,9-tetramethyl-" "2,9,9-tetramethyldecan-1,10-diol" "2,9,9-tetramethyl-1,10-decanediol" );

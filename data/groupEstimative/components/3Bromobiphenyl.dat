@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 9; } { group AC; count 3; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 9; } { group AC; count 3; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 9; } { group dC_ring; count 3; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-bromanyl-3-phenyl-benzene" "1,1'-biphenyl, 3-bromo-" "biphenyl, 3-bromo-" "m-bromobiphenyl" "3-bromo-biphenyl" "1-bromo-3-phenylbenzene" "3-bromodiphenyl" "3-bromo-1-phenylbenzene" "3-bromo-1,1'-biphenyl" "2113-57-7 3-bromobiphenyl" "l494" );

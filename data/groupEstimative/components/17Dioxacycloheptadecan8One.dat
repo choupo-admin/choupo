@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 12; } { group CH2COO; count 1; } { group FCH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2COO; count 1; } { group c-CH2OCH2; count 1; } { group c-CH2; count 11; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 14; } { group O_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "11-oxahexadecanolide" "musk r 1" "11-oxahexadecan-16-olide" "16-hydroxy-11-oxahexadecanoic acid, omega-lactone" "decanoic acid, 10-((5-hydroxypentyl)oxy)-, o-lactone" "1,7dioxa-cycloheptadecan-8-one" );

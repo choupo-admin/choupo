@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 10; } { group CH2=CH; count 1; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 10; } { group CH2=CH; count 1; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 11; } { group dCH2; count 1; } { group dCH; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-ethenoxydodecane" "dodecyl vinyl ether" "lauryl vinyl ether" "dodecane, 1-(ethenyloxy)-" "1-(vinyloxy)dodecane" "1-(ethenyloxy)dodecane" "dodecane,1-(ethenyloxy)-" "r835" "ether,dodecyl vinyl (6ci,7ci,8ci); dodecyl vinyl ether; lauryl vinyl ether; rapi-cureddve" );

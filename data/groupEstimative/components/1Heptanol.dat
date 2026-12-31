@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 6; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 6; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 6; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "heptan-1-ol" "heptanol" "n-heptanol" "enanthic alcohol" "n-heptyl alcohol" "gentanol" "1-hydroxyheptane" "n-heptan-1-ol" "hydroxyheptane" "hexyl carbinol" "hydroxy heptane" "enanthyl alcohol" );

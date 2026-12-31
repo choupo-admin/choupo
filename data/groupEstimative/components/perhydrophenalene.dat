@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 9; } { group CH; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 9; } { group c-CH; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 9; } { group CH_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3,3a,4,5,6,6a,7,8,9,9a,9b-dodecahydro-1h-phenalene" "dodecahydro-1h-phenalene" "1h-phenalene,dodecahydro-" "1h-phenalene, dodecahydro-" "perhydrophenalene, (3a.alpha., 6a.alpha., 9a.alpha., 9b.beta.)-" );

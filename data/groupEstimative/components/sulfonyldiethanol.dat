@@ -21,6 +21,7 @@ MW          154.18;      // g/mol [origin=calculated method=formula-sum]
 groups
 {
     unifac ( { group CH2; count 2; } { group OH; count 2; } { group CH2SuCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group OH_p; count 2; } { group _CH2_2SU; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 4; } { group OH; count 2; } { group dO_oth; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(2-hydroxyethylsulfonyl)ethanol" "diethanol sulfone" "2,2'-sulfonyldiethanol" "ethanol, 2,2'-sulfonylbis-" "beta-hydroxyethyl sulfone" "2,2'-sulfonyl bisethanol" "bis(2-hydroxyethyl) sulfone" "bhes 50" "2,2'-sulfonyldiethanol(65% in water)" "ethanol,2'-sulfonyldi-" "bis(hydroxyethyl) sulfone" "ethanol,2'-sulfonylbis-" );

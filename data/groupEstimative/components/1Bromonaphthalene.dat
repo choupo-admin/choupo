@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 7; } { group AC; count 3; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 7; } { group AC; count 3; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 7; } { group dC_ring; count 3; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-bromanylnaphthalene" "naphthalene, 1-bromo-" "alpha-bromonaphthalene" "bromonaphthalene" "1-naphthyl bromide" ".alpha.-bromonaphthalene" "alpha-naphthyl bromide" "naphthalene, bromo-" "1-bromo-naphthalene" ".alpha.-naphthyl bromide" "agn-pc-00ckkf" "1-bromonaphthalene solution" );

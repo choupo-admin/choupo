@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group AC; count 6; } { group ACF; count 18; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group AC; count 6; } { group ACF; count 18; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dC_ring; count 24; } { group F; count 18; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2,3,4,5-pentakis(fluoranyl)-6-[2,3,5,6-tetrakis(fluoranyl)-4-[2,3,5,6-tetrakis(fluoranyl)-4-[2,3,4,5,6-pentakis(fluoranyl)phenyl]phenyl]phenyl]benzene" "p-quaterphenyl, octadecafluoro-" "1,1'':4'',1'''-quaterphenyl, 2,2',2'',2''',3,3',3'',3''',4,4''',5,5',5'',5''',6,6',6'',6'''-octadecafluoro-" "1,2,3,4,5-pentafluoro-6-[2,3,5,6-tetrafluoro-4-[2,3,5,6-tetrafluoro-4-(2,3,4,5,6-pentafluorophenyl)phenyl]phenyl]benzene" "2,2',2'',2''',3,3',3'',3''',4,4''',5,5',5'',5''',6,6',6'',6'''-octadecafluoro-1,1':4',1'':4'',1'''-quaterphenyl" "p-quaterphenyl,2',2'',2''',3,3',3'',3''',4,4''',5,5',5'',5''',6,6',6'',6'''-octadecafluoro-" );

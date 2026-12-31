@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 3; } { group ACOH; count 1; } { group ACCl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group ACOH; count 1; } { group ACCl; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Cl; count 2; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,4-bis(chloranyl)phenol" "4,6-dichlorophenol" "phenol, 2,4-dichloro-" "2,4-dcp" "1-hydroxy-2,4-dichlorobenzene" "2,4-dichloro-phenol" "24-dichlorophenol" "2,4-dichlorohydroxybenzene" "2,4-dichlorphenol" "2,4-dichlorophenol [polychlorophenols and their sodium salts]" "dichlorophenol" "2,4-dichlorophenate" );

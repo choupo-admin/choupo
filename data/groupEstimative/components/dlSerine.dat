@@ -47,6 +47,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 1; } { group OH; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group OH_p; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group CH; count 1; } { group OH; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-azanyl-3-oxidanyl-propanoic acid" "serine, dl-" "serin" "3-hydroxyalanine" "serine dl-form" "serine, (l)" "serine, d-" "2-amino-3-hydroxypropanoic acid" "l-(1-13c)serine" "poly-l-serine" "dl-2-amino-3-hydroxypropionic acid" "l -2-amino-3-hydroxypropionic acid" );

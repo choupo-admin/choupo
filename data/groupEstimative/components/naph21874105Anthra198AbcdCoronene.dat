@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 16; } { group AC; count 22; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 16; } { group AC; count 22; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 16; } { group dC_ring; count 22; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "naphth[2',1',8',7':4,10,5]anthra[1,9,8-abcd]coronene" "naph(2,1,8,7:4,10,5)anthra(1,9,8-abcd)coronene" "naphtho[7',8',1',2':5,10,4]anthra[1,9,8-abcd]coronene" "naphth[2',1',8',7':4,10,5]anthra[1,9,8-abcd]- coronene" );

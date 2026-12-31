@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 6; } { group CH2; count 24; } { group CH; count 4; } { group CH2COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 6; } { group CH2; count 24; } { group CH; count 4; } { group CH2COO; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 6; } { group CH2; count 26; } { group CH; count 4; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "o6-[(2r,5s)-2-butyl-5-propyl-nonyl] o1-[(4r,5s)-4-butyl-5-propyl-nonyl] hexanedioate" "hexanedioic acid, di-c16-28-branched alkyl esters" "6-o-[(2r,5s)-2-butyl-5-propylnonyl] 1-o-[(4r,5s)-4-butyl-5-propylnonyl] hexanedioate" );

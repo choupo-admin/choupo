@@ -58,6 +58,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CONHCH3; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CONHCH3; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CdO; count 2; } { group NH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n,n'-dimethylethanediamide" "nn'-dimethyloxamide" "n,n'-dimethyloxalamide" "n1,n2-dimethyloxalamide" "ethanediamide,n'-dimethyl-" "ethanediamide, n,n'-dimethyl-" "n1,n2-dimethylethanediamide" "n-methyl-n'-methylethane-1,2-diamide" "r814" );

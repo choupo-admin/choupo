@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH3O; count 1; } { group CF2; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH3O; count 1; } { group CF2; count 2; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group C; count 2; } { group F; count 4; } { group O; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl 2,2,3,3-tetrakis(fluoranyl)-3-methoxy-propanoate" "methyl 2,2,3,3-tetrafluoro-3-methoxypropanoate" "methyl 2,2,3,3-tetrafluoro-3-methoxypropionate" "methyl 3-methoxytetrafluoropropanoate" "propanoic acid, 2,2,3,3-tetrafluoro-3-methoxy-, methyl ester" "2,2,3,3-tetrafluoro-3-methoxypropanoic acid, methyl ester" "propanoic acid,2,2,3,3-tetrafluoro-3-methoxy-, methyl ester" "2,2,3,3-tetrafluoro-3-methoxy-propionic acid methyl ester" "propionicacid, 2,2,3,3-tetrafluoro-3-methoxy-, methyl ester (7ci,8ci);methyl2,2,3,3-tetrafluoro-3-methoxypropionate;methyl 3-methoxyperfluoropropionate;methyl 3-methoxytetrafluoropropionate;methyl 2,2,3,3-tetrafluoro-3-methoxypropanoate;" );

@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH3N; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n,n-dimethylmethanamine" "methanamine, n,n-dimethyl-" "n-trimethylamine" "trimethylamine solution" "dimethylmethaneamine" "trimethylamin" "trimethyl-amine" "trimethyl amine" "(ch3)3n" "trimethylamine, in aqueous solution" "trimethylamine solution (30% or less)" "trimethylamino" );

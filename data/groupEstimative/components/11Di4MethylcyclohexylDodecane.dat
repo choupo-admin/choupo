@@ -75,6 +75,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 18; } { group CH; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 10; } { group CH; count 1; } { group c-CH2; count 8; } { group c-CH; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 10; } { group CH; count 1; } { group CH2_ring; count 8; } { group CH_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-methyl-4-[1-(4-methylcyclohexyl)dodecyl]cyclohexane" "cyclohexane, 1,1'-dodecylidenebis[4-methyl-" "cyclohexane,1'-dodecylidenebis[4-methyl-" );

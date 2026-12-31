@@ -87,6 +87,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 3; } { group ACNH2; count 1; } { group ACCl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group ACNH2; count 1; } { group ACCl; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Cl; count 2; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3,5-bis(chloranyl)aniline" "benzenamine, 3,5-dichloro-" "m-dichloroaniline" "aniline, 3,5-dichloro-" "3,5 dichloraniline" "dichloroaniline(3,5)" "3,5-dichlorobenzenamine" "3,5-dichloro benzenamine" "3,5-dichlorophenylamine" "3,5-dichloranilin" "3,5-dichloro aniline" );

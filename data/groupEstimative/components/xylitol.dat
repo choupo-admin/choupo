@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 2; } { group CH; count 3; } { group OH; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH; count 3; } { group OH_p; count 2; } { group OH_s; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group CH; count 3; } { group OH; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "pentane-1,2,3,4,5-pentol" "c-xylidex cr 16055" "dl-xylitol" "eutrit" "fluorette" "klinit" "kylit" "wood sugar alcohol" "x 0018" "xivia cm 90" "xylisorb" "xylisorb 300" );

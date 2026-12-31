@@ -33,6 +33,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 2; } { group CH; count 4; } { group OH; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH; count 4; } { group OH_p; count 2; } { group OH_s; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group CH; count 4; } { group OH; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2r,3r,4r,5s)-hexane-1,2,3,4,5,6-hexol" "sorbitol" "d-glucitol" "glucitol" "l-gulitol" "(-)-sorbitol" "sorbilande" "diakarmon" "esasorb" "glucarine" "multitol" "neosorb" );

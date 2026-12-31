@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 5; } { group AC; count 2; } { group ACOH; count 1; } { group ACCl; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group AC; count 2; } { group ACOH; count 1; } { group ACCl; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 5; } { group dC_ring; count 7; } { group Cl; count 4; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-[2,3,4,5-tetrakis(chloranyl)phenyl]phenol" "2',3',4',5'-tetrachloro-4-biphenylol" "4-hydroxy-2',3',4',5'-tetrachlorobiphenyl" "4-hydroxy-2',3',4'-5'-tetrachlorobiphenyl" "2',3',4',5'-tetrachloro-(1,1'-biphenyl)-4-ol" "oh-pcb-61" "(1,1'-biphenyl)-4-ol, 2',3',4',5'-tetrachloro-" "[1,1'-biphenyl]-4-ol, 2',3',4',5'-tetrachloro-" "4-(2,3,4,5-tetrachlorophenyl)phenol" "2',3',4',5'-tetrachlorobiphenyl-4-ol" "4'-hydroxy-2,3,4,5-tetrachlorobiphenyl" "[1,1'-biphenyl]-4-ol, 2',3',4',5'-tetrachloro- (9ci)" );

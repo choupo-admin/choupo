@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 7; } { group COOH; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 7; } { group COOH; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 7; } { group Br; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "8-bromanyloctanoic acid" "8-bromocaprylic acid" "octanoicacid, 8-bromo-" "octanoic acid, 8-bromo-" "omega-bromocaprylic acid" "caprylicacid, h-bromo- (4ci);8-bromocaprylic acid;w-bromooctanoicacid;" );

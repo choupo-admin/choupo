@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 7; } { group AC; count 2; } { group ACF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 7; } { group AC; count 2; } { group ACF; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 7; } { group dC_ring; count 3; } { group F; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-fluoranylnaphthalene" "fluoronaphthalene" "naphthalene, 1-fluoro-" "alpha-fluoronaphthalene" ".alpha.-fluoronaphthalene" "1-fluornaftalen" "naphthalene, fluoro-" "2-bromo-naphthalen;2-naphthyl bromide;naphthalene, 2-bromo-;naphthalene,2-bromo-" );

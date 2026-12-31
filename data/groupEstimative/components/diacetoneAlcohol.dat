@@ -88,6 +88,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 1; } { group C; count 1; } { group OH; count 1; } { group CH3CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group C; count 1; } { group CH3CO; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 1; } { group C; count 1; } { group OH; count 1; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-methyl-4-oxidanyl-pentan-2-one" "4-hydroxy-4-methyl-2-pentanone" "4-hydroxy-4-methylpentan-2-one" "diacetonalkohol" "diketone alcohol" "acetonyldimethylcarbinol" "diacetonalcohol" "2-pentanone, 4-hydroxy-4-methyl-" "2-methyl-2-pentanol-4-one" "tyranton" "4-hydroxy-2-keto-4-methylpentane" "diacetone-alcool" );

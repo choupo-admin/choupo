@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 4; } { group AC; count 2; } { group Br; count 1; } { group CH_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 2; } { group Br; count 1; } { group CHtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group tCH; count 1; } { group tC; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-bromanyl-4-ethynyl-benzene" "4-bromophenylacetylene" "1-bromo-4-ethynyl-benzene" "benzene, 1-bromo-4-ethynyl-" "(4-bromophenyl)acetylene" "4'-bromophenylacetylene" "4'-bromophenyl acetylene" "(4-bromphenyl)acetylene" "4-bromo-1-ethynylbenzene" "b180" "(4-bromophenyl)ethyne;(p-bromophenyl)acetylene;(p-bromophenyl)ethyne;1-(4-bromophenyl)acetylene;1-bromo-4-ethynylbenzene;4-bromo(ethynyl)benzene;4-bromo-1-ethynylbenzene;p-ethynylbromobenzene;" );

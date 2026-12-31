@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 2; } { group CH=C; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 2; } { group CH=C; count 2; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 2; } { group dCH; count 2; } { group dC; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl 3,7-dimethylocta-2,6-dienoate" "2,6-octadienoic acid, 3,7-dimethyl-, methyl ester, (2e)-" "2,6-octadienoic acid, 3,7-dimethyl-, methyl ester, (2z)-" "2,6-octadienoic acid,3,7-dimethyl-, methyl ester, (2e)-" "2,6-octadienoicacid, 3,7-dimethyl-, methyl ester, (e)- (8ci); 2,6-octadienoic acid,3,7-dimethyl-, methyl ester, trans- (7ci); geranic acid methyl ester (6ci);methyl (e)-geranate; methyl geranate; methyl trans-geranate; trans-geranic acidmethyl ester" );

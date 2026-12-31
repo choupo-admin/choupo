@@ -179,16 +179,16 @@ UNIFAC::UNIFAC(const DictPtr& dict, const std::vector<std::string>& names,
     //  the shape the ProblemDivergence contract exists to catch, and UNIFAC
     //  was on its own list of UNCOVERED downgrades.
     //
-    //  MEASURED ON THIS CATALOGUE before the announcement was written: 245
-    //  components carry groups, giving 29 890 binary combinations, of which
-    //  671 (2.2 %) touch at least one of the 30 main-group pairs missing from
-    //  the 210 in play.  Small, and not nothing -- and invisible either way.
+    //  HOW OFTEN: on the reviewed records 17 % of the binary combinations
+    //  touch a missing main-group pair, on the predicted catalogue's
+    //  distillation candidates 44 % (counted 2026-12-31).  `model UNIFAC2;`
+    //  is the same model with a table that has none missing.
     //
     //  ANNOUNCED, NOT REFUSED, and the reason is that the gap is in the
     //  PUBLISHED TABLE.  Hansen 1991 genuinely does not report every
     //  main-group pair; a fluorocarbon beside an ester is a hole in the
     //  literature, not a hole in this catalogue, and no curation act can fill
-    //  it.  Refusing would make 671 usable-with-a-caveat systems unusable.
+    //  it.  Refusing would make usable-with-a-caveat systems unusable.
     //  Same posture as the extrapolated sub-273 K Antoine and the sub-band
     //  Davies: the engine states what it did and judges nothing.
     //

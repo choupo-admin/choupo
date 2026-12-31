@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 9; } { group CH; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 9; } { group c-CH; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 9; } { group CH_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3,4,4a,4b,5,6,7,8,8a,9,9a-dodecahydro-1h-fluorene" "perhydrofluorene" "1h-fluorene, dodecahydro-" "fluorene, dodecahydro-" "agn-pc-00mps5" "fluorene, dodecahydro- (8ci)" "olwazobrcqwwdb-uhfffaoysa-" "1h-fluorene, dodecahydro- (9ci)" "tricyclo[7.4.0.0<2,7>]tridecane" );

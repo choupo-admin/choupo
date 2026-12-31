@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 2; } { group CH2NH2; count 1; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH2NH2; count 1; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 3; } { group CdO; count 1; } { group NH2; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-azanylbutanamide" "4-aminobutanamide" "gaba amide" "gamma-aminobutyric acid amide" "butyramide, 4-amino-" "butanamide, 4-amino-" "butanamide, 4-amino- (9ci)" "10.14272/wcvpfjvxexjflb-uhfffaoysa-n" "doi:10.14272/wcvpfjvxexjflb-uhfffaoysa-n" );

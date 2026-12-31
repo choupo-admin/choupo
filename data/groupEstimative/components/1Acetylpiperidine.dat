@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CON_CH2_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group c-CH2; count 3; } { group AM_CH2_2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2_ring; count 5; } { group CdO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-piperidin-1-ylethanone" "piperidine, 1-acetyl-" "n-acetylpiperidin" "acetic acid, piperidide" "n-acetylpiperidine" "ethanone, 1-(1-piperidinyl)-" "methyl 1-piperidyl ketone" "1-(piperidin-1-yl)ethanone" "1-(1-piperidinyl)ethanone" "1-piperidin-1-yl-ethanone" "n-acetylpiperidin [german]" "n-acetyl piperidine" );

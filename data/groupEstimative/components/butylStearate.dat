@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 18; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 18; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 19; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "butyl octadecanoate" "n-butyl stearate" "octadecanoic acid, butyl ester" "kesscoflex bs" "stearic acid, butyl ester" "kessco bsc" "n-butyl octadecanoate" "tegester butyl stearate" "rc plasticizer b-17" "stearic acid butyl ester" "apex 4" "uniflex bys" );

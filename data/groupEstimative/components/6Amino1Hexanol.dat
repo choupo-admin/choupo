@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 5; } { group OH; count 1; } { group CH2NH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 5; } { group OH_p; count 1; } { group CH2NH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 6; } { group OH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "6-azanylhexan-1-ol" "6-aminohexan-1-ol" "1-hexanol, 6-amino-" "1-amino-6-hexanol" "6-aminohexanol" "6-hydroxyhexylamine" "aminohexyl alcohol" "hexanol, 6-amino-" "amidohexylalkohol [german]" "6-amino-hexan-1-ol" "amidohexylalkohol" "6-hydroxy-1-hexylamine" );

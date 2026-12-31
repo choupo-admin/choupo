@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2Cl2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2Cl2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group Cl; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "bis(chloranyl)methane" "methylene chloride" "methane, dichloro-" "methylene dichloride" "methylene bichloride" "methane dichloride" "solaesthin" "solmethine" "freon 30" "narkotil" "aerothene mm" "chlorure de methylene" );

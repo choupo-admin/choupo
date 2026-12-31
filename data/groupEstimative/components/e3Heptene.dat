@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 3; } { group CH=CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 3; } { group CH=CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 3; } { group dCH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(e)-hept-3-ene" "3-heptene, (e)-" "trans-3-heptene" "hept-3-ene" "3-heptene (c,t)" "(z)-hept-3-ene" "(3e)-hept-3-ene" "hydrocarbons, aliph.-arom.-c4-5-olefinic" "wzhkdgjsxctsck-fnorwqnlsa-" "3-heptene, (e)- (8ci)(9ci)" "hydrocarbons, aliph-arom-c4-5-olefinic" );

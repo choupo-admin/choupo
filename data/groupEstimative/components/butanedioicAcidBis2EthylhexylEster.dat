@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 10; } { group CH; count 2; } { group CH2COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 10; } { group CH; count 2; } { group CH2COO; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 12; } { group CH; count 2; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "bis(2-ethylhexyl) butanedioate" "butanedioic acid, 1,4-bis(2-ethylhexyl) ester" "di-2-ethylhexyl succinate" "bis(2-ethylhexyl) succinate" "di(2-ethylhexyl)butanedioate" "di-(2-ethylhexyl) succinate" "succinic acid, bis(2-ethylhexyl) ester" "butanedioic acid, bis(2-ethylhexyl) ester  y" "butanedioic acid,1,4-bis(2-ethylhexyl) ester" "butanedioicacid, bis(2-ethylhexyl) ester (9ci);succinic acid, bis(2-ethylhexyl) ester(6ci,7ci,8ci);bis(2-ethylhexyl) succinate;crodamol osu;di-2-ethylhexylsuccinate;dioctyl succinate;wickenol 159;" );

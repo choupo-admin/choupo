@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH; count 1; } { group CH2O; count 2; } { group CH_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH; count 1; } { group CH2O; count 2; } { group CHtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group tCH; count 1; } { group tC; count 1; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3,3-diethoxyprop-1-yne" "propargylaldehyde diethyl acetal" "propiolaldehyde diethyl acetal" "1-propyne, 3,3-diethoxy-" "1,1-diethoxyprop-2-yne" "propargyl aldehyde diethylacetal" "3,3-diethoxypropyne" "3,3-diethoxy-propyne" "3,3-diethoxy-prop-1-yne" "1-propyne,3,3-diethoxy-" "propynal diethyl acetal" "rguxewwhsqgvrz-uhfffaoysa-" );

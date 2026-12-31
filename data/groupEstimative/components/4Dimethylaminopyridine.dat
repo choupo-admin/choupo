@@ -87,6 +87,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH3N; count 1; } { group C5H4N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 2; } { group AC; count 1; } { group CH3N; count 1; } { group AC2H2N; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group dCH_ring; count 4; } { group dC_ring; count 1; } { group N; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n,n-dimethylpyridin-4-amine" "dmap" "4-(dimethylamino)pyridine" "4-pyridinamine, n,n-dimethyl-" "pyridine, 4-(dimethylamino)-" "4-dimethylamino pyridine" "n,n-dimethyl-4-pyridinamine" "p-dimethylaminopyridine" "4-(dimethylamino)-pyridine" "n-(4-pyridyl)dimethylamine" "gamma-(dimethylamino)pyridine" "4-(n,n-dimethylamino)pyridine" );

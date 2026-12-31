@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 14; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 14; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 14; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "cetane" "mpcm 18d" "s 6 (alkane)" "ts 6" "ts paraffin ts 6" "n-cetane" "n-hexadecane" "hexadekan" "cetan" "zetan" "CCRIS 5833" "BRN 1736592" );

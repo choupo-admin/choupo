@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 4; } { group CH; count 1; } { group CH=CH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH=CH; count 1; } { group COO; count 1; } { group c-CH2; count 3; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH2_ring; count 3; } { group CH_ring; count 1; } { group dCH_ring; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl cyclohex-3-ene-1-carboxylate" "3-cyclohexene-1-carboxylic acid, ethyl ester" "ethyl 3-cyclohexene-1-carboxylate" "3-cyclohexene-1-carboxylic acid ethyl ester" "ethyl cyclohex-3-enecarboxylate" "3-cyclhexene-1-carboxylic acid, ethyl ester" "3-cyclohexene-1-carboxylicacid, ethyl ester" "ethyl3-cyclohexene-1-carboxylate; ethyl cyclohex-3-enecarboxylate; ethyl d3-cyclohexenecarboxylate" );

@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 5; } { group CH; count 2; } { group C; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 5; } { group CH; count 2; } { group C; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 5; } { group CH; count 2; } { group C; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3,4-trimethylpentan-3-ol" "1,1-diisopropylethanol" "3-pentanol, 2,3,4-trimethyl-" "diisopropylmethylcarbinol" "plsmhhufdlyurk-uhfffaoysa-" "2,3,4-trimethyl-3-pentanol [fhfi]" "pentanol,2,2,4-trimethyl- (8ci,9ci)" );

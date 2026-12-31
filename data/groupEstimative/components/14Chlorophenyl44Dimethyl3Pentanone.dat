@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group C; count 1; } { group ACH; count 4; } { group ACCH2; count 1; } { group CH2CO; count 1; } { group ACCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group C; count 1; } { group ACH; count 4; } { group ACCH2; count 1; } { group CH2CO; count 1; } { group ACCl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 2; } { group C; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group Cl; count 1; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-(4-chlorophenyl)-4,4-dimethyl-pentan-3-one" "3-pentanone, 1-(4-chlorophenyl)-4,4-dimethyl-" "hwg 1608-alkylketon" "4-chlorobenzyl pinacolone" "1-(4-chlorphenyl)-4,4-dimethylpentan-3-on" "1-(4-chlorophenyl)-4,4-dimethylpentan-3-one" "s698" "1-(4-chlorophenyl)-4,4-dimethylpentan-3-one;hwg 1608-alkylketon;" );

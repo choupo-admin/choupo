@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 7; } { group AC; count 2; } { group ACCH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 7; } { group AC; count 2; } { group ACCH2; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group dCH_ring; count 7; } { group dC_ring; count 3; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-naphthalen-2-ylethanoic acid" "2-naphthaleneacetic acid" "betoxan" "beta-naphthaleneacetic acid" "2-(naphthalen-2-yl)acetic acid" "2-(2-naphthyl)acetic acid" "beta-naphthaleneacetate" "beta-naphthylacetic acid" "2-naphthalene acetic acid" ".beta.-naphthaleneacetic acid" "naphthalen-2-ylacetic acid" "acide beta-naphthylacetique [french]" );

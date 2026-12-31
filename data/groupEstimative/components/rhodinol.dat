@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 5; } { group CH; count 1; } { group CH2=C; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 5; } { group CH; count 1; } { group CH2=C; count 1; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 5; } { group CH; count 1; } { group dCH2; count 1; } { group dC; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(3s)-3,7-dimethyloct-7-en-1-ol" "1-citronellol" "rhodinol (natural)" "rhodinol, (-)-" "(-)-.alpha.-citronellol" "alpha-citronellol, (-)-" "7-octen-1-ol, 3,7-dimethyl-, (s)-" "(s)-3,7-dimethyl-7-octen-1-ol" "7-octen-1-ol, 3,7-dimethyl-, (3s)-" "(s)-(-)-" "a-citronellol" "7-octen-1-ol,3,7-dimethyl-, (3s)-" "rhodinol (6ci);(-)-rhodinol;(-)-a-citronellol;(s)-a-citronellol;rhodinol, (-)-;a-citronellol, (-)-;" );

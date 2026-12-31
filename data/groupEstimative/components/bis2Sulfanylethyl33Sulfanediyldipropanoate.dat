@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 3; } { group CH2COO; count 2; } { group CH2SH; count 2; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group CH2COO; count 2; } { group CH2SH; count 2; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 8; } { group COO; count 2; } { group SH; count 2; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-sulfanylethyl 3-[3-oxidanylidene-3-(2-sulfanylethoxy)propyl]sulfanylpropanoate" "bis(2-mercaptoethyl) 3,3'-thiodipropionate" "propanoic acid, 3,3'-thiobis-, 1,1'-bis(2-mercaptoethyl) ester" "bis(2-mercaptoethyl) 3,3'-thiobispropionate" "bis(2-mercaptoethyl ester) 3,3'-thiodipropionic acid" "propanoic acid, 3,3'-thiobis-, bis(2-mercaptoethyl) ester" "2-sulfanylethyl 3-[3-oxo-3-(2-sulfanylethoxy)propyl]sulfanylpropanoate" );

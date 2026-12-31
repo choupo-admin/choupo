@@ -52,6 +52,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 4; } { group C; count 2; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group C; count 2; } { group COOH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group C; count 2; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2,3,3-tetramethylbutanedioic acid" "tetramethylbutanedioic acid" "butanedioic acid, tetramethyl-" "2,2,3,3-tetramethylsuccinic acid" "2,2,3,3-tetramethylbutane-1,4-dioic acid" "succinic acid, tetramethyl-" "butanedioic acid,2,2,3,3-tetramethyl-" "2,2,3,3-tetramethyl-1,4-butanedioic acid" );

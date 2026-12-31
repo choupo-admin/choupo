@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH2=CH; count 1; } { group CH2O; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 3; } { group CH2=CH; count 1; } { group CH2O; count 2; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 5; } { group dCH2; count 1; } { group dCH; count 1; } { group O; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(2-ethoxyethoxy)ethyl prop-2-enoate" "2-(2-ethoxyethoxy)ethyl acrylate" "2-propenoic acid, 2-(2-ethoxyethoxy)ethyl ester" "di(ethylene glycol) ethyl ether acrylate" "2-(2-ethoxyethoxy)ethylacrylate" "ftaltlpzdvfjss-uhfffaoysa-" "p538" "diethylene glycol monoethyl ether acrylate" "acrylic acid 2-(2-ethoxyethoxy)ethyl ester" "2-propenoic acid 2-(2-ethoxyethoxy)ethyl ester" "2-propenoic acid,2-(2-ethoxyethoxy)ethyl ester" "acrylicacid, 2-(2-ethoxyethoxy)ethyl ester (7ci,8ci);ethanol, 2-(2-ethoxyethoxy)-,acrylate (8ci);2-(2-ethoxyethoxy)ethyl acrylate;carbitol acrylate;diethyleneglycol ethyl ether acrylate;ethylcarbitol acrylate;irr 184;light acrylateec-a;light ester eca;miramer 170;miramer m 170;r 672;rc 20;reactomer rc20;sr 256;sr 2564;sartomer 256;sartomer sr 256;v 190;viscoat 190;" );

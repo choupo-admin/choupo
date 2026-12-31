@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH=CH; count 1; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CH=CH; count 1; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group dCH; count 2; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(z)-hex-3-enal" "3-hexenal, (z)-" "3-hexenal, cis-" "(3z)-hexenal" "3-(z)-hexenal" "cis-3-hexenal solution" "cis-beta,gamma-hexylenic aldehyde" "3-hexenal" "3-hexenal, (3z)-" "hex-3-enal" "3z-hexenal" );

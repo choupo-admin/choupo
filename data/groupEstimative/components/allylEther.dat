@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 1; } { group CH2=CH; count 2; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH2=CH; count 2; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group dCH2; count 2; } { group dCH; count 2; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-prop-2-enoxyprop-1-ene" "diallyl ether" "1-propene, 3,3'-oxybis-" "allylether" "ether, diallyl" "diallylether" "propenyl ether" "ether, propenyl" "3,3'-oxybis(1-propene)" "allyl ether (8ci)" "1-propene,3'-oxybis-" "3-prop-2-enoxy-1-propene" );

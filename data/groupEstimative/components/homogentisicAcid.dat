@@ -58,6 +58,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 3; } { group ACCH2; count 1; } { group ACOH; count 2; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group ACCH2; count 1; } { group ACOH; count 2; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-[2,5-bis(oxidanyl)phenyl]ethanoic acid" "2,5-dihydroxyphenylacetic acid" "homogentisate acid" "alcapton" "homogentisinic acid" "homogentisate" "benzeneacetic acid, 2,5-dihydroxy-" "2,5-dihydroxy-alpha-toluic acid" "2,5-dihydroxyphenylacetate" "acetic acid, (2,5-dihydroxyphenyl)-" "2,5-dihydroxybenzeneacetic acid" "(2,5-dihydroxyphenyl)acetic acid" );

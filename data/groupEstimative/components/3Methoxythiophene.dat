@@ -73,6 +73,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3O; count 1; } { group C4H3S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 1; } { group AC; count 1; } { group CH3O; count 1; } { group AC2H2S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 1; } { group O; count 1; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "thiophene, 3-methoxy-" "p-methoxythiophene" "3-methoxy-thiophene" "3-methoxythiofuran;methyl 3-thienyl ether;" "(1s,4s)-tert-butyl 2,5-diaza-bicyclo[2.2.1]heptane-2-carboxylate" );

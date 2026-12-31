@@ -53,6 +53,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 2; } { group ACNH2; count 1; } { group COOH; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 2; } { group ACNH2; count 1; } { group COOH; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Br; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-azanyl-5-bromanyl-benzoic acid" "5-bromoanthranilic acid" "anthranilic acid, 5-bromo-" "2-amino-5-bromo-benzoic acid" "benzoic acid, 2-amino-5-bromo-" "2-amino-5-bromobenzoicacid" "2-amino-6-bromobenzoicacid" "2-amino-5-bromo benzoic acid" "5-bromo anthranilic acid" "5-bromo-2-aminobenzoic acid" "5-bromoanthranilic acid;anthranilic acid, 5-bromo-;benzoic acid, 2-amino-5-bromo-;" "sx1" );

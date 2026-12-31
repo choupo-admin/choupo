@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CHCl; count 1; } { group CHCl2; count 1; } { group CF3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHCl; count 1; } { group CHCl2; count 1; } { group CF3; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH; count 2; } { group C; count 1; } { group F; count 3; } { group Cl; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3,3-tris(chloranyl)-1,1,1-tris(fluoranyl)propane" "propane, 2,3,3-trichloro-1,1,1-trifluoro-" "2,3,3-trichloro-1,1,1-trifluoropropane" "propane,2,3,3-trichloro-1,1,1-trifluoro-" "1,1,1-trifluoro-2,3,3-trichloropropane;2,3,3-trichloro-1,1,1-trifluoropropane" );

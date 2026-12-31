@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CHO; count 1; } { group CH_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHO; count 1; } { group CHtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group tCH; count 1; } { group tC; count 1; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "prop-2-ynal" "2-propynal" "propioaldehyde" "propargylaldehyde" "propynal" "propiolaldehye" "propyn-3-al" "2-propyn-1-al" "formylacetylene" "hc.equiv.ccho" "agn-pc-0d7cfg" "hc.$.ccho" );

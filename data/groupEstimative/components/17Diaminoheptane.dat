@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 5; } { group CH2NH2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 5; } { group CH2NH2; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 7; } { group NH2; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "heptane-1,7-diamine" "1,7-heptanediamine" "heptamethylenediamine" "heptan-1,7-diamin" "h2n(ch2)7nh2" "1,7-heptanediamine (8ci)(9ci)" "1,7-heptanediamine; heptamethylenediamine" );

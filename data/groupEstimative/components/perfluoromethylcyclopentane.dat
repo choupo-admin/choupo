@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CF3; count 1; } { group CF2; count 4; } { group CF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CF3; count 1; } { group CF2; count 4; } { group CF; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 1; } { group C_ring; count 5; } { group F; count 12; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,2,2,3,3,4,4,5-nonakis(fluoranyl)-5-(trifluoromethyl)cyclopentane" "perfluoro(methylcyclopentane)" "1,1,2,2,3,3,4,4,5-nonafluoro-5-(trifluoromethyl)cyclopentane" "nonafluoro(trifluoromethyl)cyclopentane" "cyclopentane, nonafluoro(trifluoromethyl)-" "cyclopentane, 1,1,2,2,3,3,4,4,5-nonafluoro-5-(trifluoromethyl)-" "perfluoro(methylcyclopentane), (pmcp)" "s062" "cyclopentane,1,1,2,2,3,3,4,4,5-nonafluoro-5-(trifluoromethyl)-" "cyclopentane,nonafluoro(trifluoromethyl)- (7ci,8ci,9ci);(trifluoromethyl)perfluorocyclopentane; flutec pci;nonafluoro(trifluoromethyl)cyclopentane; perfluoromethylcyclopentane" );

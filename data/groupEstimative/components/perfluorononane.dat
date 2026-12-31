@@ -87,6 +87,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CF3; count 2; } { group CF2; count 7; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CF3; count 2; } { group CF2; count 7; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 9; } { group F; count 20; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,9-icosakis(fluoranyl)nonane" "eicosafluorononane" "nonane, eicosafluoro-" "icosafluorononane" "perfluoro-n-nonane" "1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,9-eicosafluorononane" "1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,9-icosafluorononane" "nonane,1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,9-eicosafluoro-" );

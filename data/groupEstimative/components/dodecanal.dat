@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 10; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 10; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 10; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "lauraldehyde" "dodecyl aldehyde" "lauric aldehyde" "lauryl aldehyde" "dodecanaldehyde" "n-dodecanal" "1-dodecanal" "n-dodecyl aldehyde" "n-lauraldehyde" "duodecylic aldehyde" "1-dodecyl aldehyde" "n-dodecylic aldehyde" );

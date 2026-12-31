@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 3; } { group C; count 1; } { group CH2=CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group C; count 1; } { group CH2=CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group C; count 1; } { group dCH2; count 1; } { group dCH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3,3-dimethylbut-1-ene" "1-butene, 3,3-dimethyl-" "neohexene" "tert-butylethene" "tert-butylethylene" "tert-hexene" "trimethylvinylmethane" "3,3-dimethylbutene" "2,2-dimethyl-3-butene" "3,3-dimethyl-2-butenyl" );

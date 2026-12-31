@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 4; } { group FCH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2OCH2; count 1; } { group c-CH2; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 5; } { group O_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "oxane" "oxacyclohexane" "tetrahydro-2h-pyran" "pentamethylene oxide" "2h-pyran, tetrahydro-" "tetrahydropyrane" "pye" "tetrahydro-pyran" "2h-tetrahydropyran" "oxane (van)" );

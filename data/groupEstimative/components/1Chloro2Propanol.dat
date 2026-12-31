@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH; count 1; } { group OH; count 1; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH; count 1; } { group CH2Cl; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group Cl; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-chloranylpropan-2-ol" "1-chloropropan-2-ol" "2-propanol, 1-chloro-" "chloroisopropyl alcohol" "propene chlorohydrin" "1-chloroisopropyl alcohol" "sec-propylene chlorohydrin" ".alpha.-propylene chlorohydrin" "1-chloro-2-hydroxypropane" "1-cloro-2-propanol, technical" "1-chloropropane-2-ol" "1-chloro-2-propanol, technical grade (~75% 1-chloro-2-propanol; ~25% 2-chloro-1-propanol)" );

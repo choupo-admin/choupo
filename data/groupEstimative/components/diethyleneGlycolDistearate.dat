@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 33; } { group CH2COO; count 2; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 33; } { group CH2COO; count 2; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 36; } { group O; count 1; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(2-octadecanoyloxyethoxy)ethyl octadecanoate" "octadecanoic acid, oxydi-2,1-ethanediyl ester" "octadecanoic acid, 1,1'-(oxydi-2,1-ethanediyl) ester" "witconol cad" "oxydiethylene stearate" "oxydiethane-1,2-diyl distearate" "stearic acid, oxydiethylene ester" "oxydi-2,1-ethanediyl dioctadecanoate" "oxydiethane-2,1-diyl dioctadecanoate" );

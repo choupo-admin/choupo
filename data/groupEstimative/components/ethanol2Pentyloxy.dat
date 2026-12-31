@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 4; } { group C2H5O2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 5; } { group OH_p; count 1; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 6; } { group OH; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-pentoxyethanol" "c5e1" "pentylglycol" "2-(pentyloxy)ethanol" "ethylene glycol monopentyl ether" "pentylglycol;n-pentylmonooxyethylene;2-(pentyloxy)ethanol;ethyleneglycolmonopentyl ether;c5e1;2-(pentyloxy)ethanol,  c5e1,  pentylglycol" );

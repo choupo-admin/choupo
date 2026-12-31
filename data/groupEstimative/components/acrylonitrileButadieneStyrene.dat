@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2=CH; count 3; } { group ACH; count 5; } { group AC; count 1; } { group ACRY; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 3; } { group ACH; count 5; } { group AC; count 1; } { group acrylonitrile; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH2; count 4; } { group dCH; count 4; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "abs resin" "buta-1,3-diene;ethenylbenzene;prop-2-enenitrile" "acrylonitrile-butadiene-styrene copolymer" "acrylonitrile-butadiene-styrene copolymers" "styrene, acrylonitrile, butadiene polymer" "2-propenenitrile, polymer with 1,3-butadiene and ethenylbenzene" "buta-1,3-diene; prop-2-enenitrile; styrene" "abs" "acrylonitrile, polymer with 1,3-butadiene and styrene" "poly(acrylonitrile-co-butadiene-co-styrene)" "acrylonitrile 1,3-butadiene styrene polymer" "67952-85-6 (ammonium salt)" );

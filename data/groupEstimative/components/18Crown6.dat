@@ -74,6 +74,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 6; } { group FCH2O; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2OCH2; count 6; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 12; } { group O_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,4,7,10,13,16-hexaoxacyclooctadecane" "ethylene oxide cyclic hexamer" "18-crown-6 ether" "hexaoxacyclooctadecane" "1,4,7,10,13,16-hexanoxacyclooctadecane" "18-crown 6-ether" "wt603" "1,7,10,13,16-hexaoxacyclooctadecane" "1,7,10,13,16-hexanoxacyclooctadecane" "17455-13-9 18-crown-6" "3,6,9,12,15,18-hexaoxacyclooctadecan" "1,4,7,10,13,16-hexoxacyclooctadecane" );

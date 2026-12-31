@@ -59,6 +59,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CHCl; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHCl; count 6; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH_ring; count 6; } { group Cl; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2,3,4,5,6-hexakis(chloranyl)cyclohexane" "gamma-bhc" "beta-hch" "alpha-hch" "gamma-hch" "kwell" "beta-bhc" "hexachlorane" "aalindan" "beta-lindane" "gamma-hexachlorocyclohexane" "1,2,3,4,5,6-hexachlorocyclohexane" );

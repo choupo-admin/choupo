@@ -87,6 +87,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH2COO; count 1; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH2COO; count 1; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 3; } { group Cl; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl 4-chloranylbutanoate" "methyl 4-chlorobutanoate" "butanoic acid, 4-chloro-, methyl ester" "methyl-4-chlorbutanoat" "4-chlorobutyric acid methyl ester" "butyric acid, 4-chloro-, methyl ester" "gamma-chlorobutyric acid methyl ester" "agn-pc-00bzdy" "methyl omega-chlorobutyrate" "methyl .omega.-chlorobutyrate" ".gamma.-chlorobutyric acid methyl ester" "butyric acid, 4-chloro-, methyl ester (8ci)" );

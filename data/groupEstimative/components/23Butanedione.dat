@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3CO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3CO; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CdO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "butane-2,3-dione" "diacetyl" "biacetyl" "dimethylglyoxal" "2,3-diketobutane" "dimethyl glyoxal" "dimethyl diketone" "2,3-dioxobutane" "butanedione" "2,3-butadione" "glyoxal, dimethyl-" "diacetyl (natural)" );

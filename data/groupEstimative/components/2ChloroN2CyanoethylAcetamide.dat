@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2CN; count 1; } { group CH2Cl; count 1; } { group CONHCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2CN; count 1; } { group CH2Cl; count 1; } { group CONHCH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 3; } { group Cl; count 1; } { group CdO; count 1; } { group NH; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-chloranyl-n-(2-cyanoethyl)ethanamide" "ceca" "udankor" "udonkor" "nf 21" "acetamide, 2-chloro-n-(2-cyanoethyl)-" "n-(beta-cyanoethyl)chloroacetamide" "n-(beta-cyanoethyl)monochloroacetamide" );

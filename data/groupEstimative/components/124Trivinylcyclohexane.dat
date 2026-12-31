@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 3; } { group CH; count 3; } { group CH2=CH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 3; } { group c-CH2; count 3; } { group c-CH; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH2; count 3; } { group dCH; count 3; } { group CH2_ring; count 3; } { group CH_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2,4-tris(ethenyl)cyclohexane" "cyclohexane, 1,2,4-triethenyl-" "cyclohexane, 1,2,4-trivinyl-" "cyclohexane-1,2,4-triyltris(ethylene)" "1,2,4-trivinylcyclohexane, mixture of isomers" "trivinyl cyclohexane" "1,4-trivinylcyclohexane" "cyclohexane,2,4-trivinyl-" "cyclohexane,2,4-triethenyl-" );

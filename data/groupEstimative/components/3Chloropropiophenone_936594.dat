@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 5; } { group AC; count 1; } { group CH2CO; count 1; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group AC; count 1; } { group CH2CO; count 1; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group Cl; count 1; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-chloranyl-1-phenyl-propan-1-one" "3-chloro-1-phenylpropan-1-one" "1-propanone, 3-chloro-1-phenyl-" "3-chloropropanophenone" ".beta.-chloropropiophenone" "3-chloro-1-phenyl-propan-1-one" "2-chloroethyl phenyl ketone" "3-chloro-1-phenyl-1-propanone" "beta-chloropropiophenone" "propiophenone, 3-chloro-" ".omega.-chloropropiophenone" ".beta.-chloroethyl phenyl ketone" );

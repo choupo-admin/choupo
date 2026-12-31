@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 6; } { group CH2NH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 6; } { group CH2NH2; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 7; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "8-azanyloctanoic acid" "8-aminocaprylic acid" "omega-aminocaprylic acid" "octanoic acid, 8-amino-" "8-amino-octanoic acid" ".omega.-aminocaprylic acid" "8-amino capylic acid" "8ac" "gamma-aminocaprylic acid" "4e709dfa-3a0e-43bb-abac-b157b44a07f9" );

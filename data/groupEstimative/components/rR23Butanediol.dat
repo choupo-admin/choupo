@@ -88,6 +88,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH; count 2; } { group OH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH; count 2; } { group OH_s; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH; count 2; } { group OH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2r,3r)-butane-2,3-diol" "(r,r)-butane-2,3-diol" "(2r,3r)-butan-2,3-diol" "(2r,3r)-(-)-2,3-butanediol" "(r,r)-2,3-butylene glycol" "(r,r)-(-)-2,3-butanediol" "bu3" "(r,r)-(-)-butane-2,3-diol" "(r,r)-(-)-2,3-butylene glycol" "2,3-butanediol, (r*,r*)-(+-)-" "d(-)-2,3-butanediol" "d-(-)-2,3-butanediol" );

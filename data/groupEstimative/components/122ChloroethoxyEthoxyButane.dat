@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 4; } { group CH2O; count 2; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 4; } { group CH2O; count 2; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 7; } { group Cl; count 1; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-[2-(2-chloroethyloxy)ethoxy]butane" "1-(2-butoxyethoxy)-2-chloroethane" "1-(2-(2-chloroethoxy)ethoxy)butane" "butane, 1-(2-(2-chloroethoxy)ethoxy)-" "butane, 1-[2-(2-chloroethoxy)ethoxy]-" "2-beta-butoxyethoxyethyl chloride" "ethane, 1-butoxy-2-(2-chloroethoxy)-" );

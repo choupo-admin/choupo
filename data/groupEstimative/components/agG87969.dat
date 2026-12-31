@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 19; } { group CH2NH2; count 2; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 19; } { group CH2NH2; count 2; } { group COOH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 21; } { group COOH; count 2; } { group NH2; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dodecanedioic acid;undecane-1,11-diamine" "dodecanedioic acid, polymer with 1,11-undecanediamine" "dodecanedioic acid, compd. with 1,11-undecanediamine (1:1)" "dodecanedioic acid, 1,11-undecanediamine polymer" );

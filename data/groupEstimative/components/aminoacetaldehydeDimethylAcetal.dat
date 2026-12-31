@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH; count 1; } { group CH3O; count 2; } { group CH2NH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH; count 1; } { group CH3O; count 2; } { group CH2NH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group O; count 2; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2-dimethoxyethanamine" "2,2-dimethoxyethylamine" "ethanamine, 2,2-dimethoxy-" "dimethylaminoacetal" "amino acetaldehyde dimethyl acetal" "ethanamine,2-dimethoxy-" "2,2-dimethoxyethan-1-amine" "1-amino-2,2-dimethoxyethane" "i402" "2-aminoacetaldehyde dimethyl acetal" "acetaldehyde, amino-, dimethyl acetal (8ci)" );

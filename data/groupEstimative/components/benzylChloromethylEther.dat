@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 5; } { group AC; count 1; } { group CH2O; count 1; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group AC; count 1; } { group CH2O; count 1; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group Cl; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "chloromethyloxymethylbenzene" "(chloromethoxymethyl)benzene" "benzyloxymethyl chloride" "chloromethoxymethyl-benzene" "((chloromethoxy)methyl)benzene" "[(chloromethoxy)methyl]benzene" "benzene, [(chloromethoxy)methyl]-" "1-[(chloromethoxy)methyl]benzene" "1-((chloromethoxy)methyl)benzene" "chloromethoxymethylbenzene" "benzyl-chloromethyl ether" "chloro(phenylmethoxy)methane" );

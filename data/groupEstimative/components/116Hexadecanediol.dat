@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 16; } { group OH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 16; } { group OH_p; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 16; } { group OH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "hexadecane-1,16-diol" "hexadecamethylene glycol" "1,16-dihydroxyhexadecane" "1,16-hexadecandiol" "1,16 hexadecandiol" );

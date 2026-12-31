@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 6; } { group CH; count 2; } { group CH2COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 6; } { group CH; count 2; } { group CH2COO; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 8; } { group CH; count 2; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "bis(3-methylbutyl) hexanedioate" "di(3-methylbutyl)adipate" "bis(3-methylbutyl) adipate" "adipic acid bis(3-methylbutyl) ester" "adipic acid, diisopentyl ester" "hexanedioic acid, bis(3-methylbutyl) ester" "hexanedioic acid,1,6-bis(3-methylbutyl) ester" "hexanedioic acid, bis(3-methylbutyl) ester (9ci)" );

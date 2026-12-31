@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 1; } { group OH; count 1; } { group CH2Cl; count 1; } { group CHCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group OH_p; count 1; } { group CH2Cl; count 1; } { group CHCl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group CH; count 1; } { group Cl; count 2; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3-bis(chloranyl)propan-1-ol" "2,3-dichloropropan-1-ol" "1-propanol, 2,3-dichloro-" "2,3-dichloropropanol" "alpha,beta-dichlorohydrin" "2,3-dichloropropyl alcohol" "glycerol 1,2-dichlorohydrin" "glycerol alpha,beta-dichlorohydrin" "1,2-dichloro-3-propanol" "2,3-dichloropropane-1-ol" ".alpha.,.beta.-dichlorohydrin" "2,3-dichloro-propane-1-ol" );

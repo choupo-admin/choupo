@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group I; count 2; } { group CF2; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group I; count 2; } { group CF2; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 4; } { group F; count 8; } { group I; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,2,2,3,3,4,4-octakis(fluoranyl)-1,4-bis(iodanyl)butane" "octafluoro-1,4-diiodobutane" "1,1,2,2,3,3,4,4-octafluoro-1,4-diiodobutane" "perfluoro-1,4-diiodobutane" "butane, 1,1,2,2,3,3,4,4-octafluoro-1,4-diiodo-" "1,4-diiodoperfluorobutane" "1,4-diiodo octafluorobutane" "butane,1,1,2,2,3,3,4,4-octafluoro-1,4-diiodo-" "butane,octafluoro-1,4-diiodo- (7ci,8ci); 1,1,2,2,3,3,4,4-octafluoro-1,4-diiodobutane;1,4-diiodo-1,1,2,2,3,3,4,4-octafluorobutane; 1,4-diiodooctafluorobutane;1,4-diiodoperfluorobutane; octafluoro-1,4-diiodobutane; a,w-diiodoperfluorobutane" );

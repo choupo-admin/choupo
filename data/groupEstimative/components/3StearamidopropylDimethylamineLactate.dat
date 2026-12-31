@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 18; } { group CH; count 1; } { group OH; count 1; } { group CH3N; count 1; } { group COOH; count 1; } { group CONHCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 18; } { group CH; count 1; } { group CH3N; count 1; } { group COOH; count 1; } { group OH_s; count 1; } { group CONHCH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 19; } { group CH; count 1; } { group OH; count 1; } { group CdO; count 1; } { group COOH; count 1; } { group NH; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-[3-(dimethylamino)propyl]octadecanamide;2-oxidanylpropanoic acid" "(3-stearylamidopropyl)dimethylammonium lactate" "propanoic acid, 2-hydroxy-, compd. with n-(3-(dimethylamino)propyl)octadecanamide (1:1)" "dimethyl((3-stearoylamino)propyl)ammonium lactate" "n,n-dimethyl-n-(3-stearamidopropyl)amine, lactate" "n,n-dimethyl-n-(3-stearamidopropyl)amine, (+-)-lactic acid salt" "n-[3-(dimethylamino)propyl]octadecanamide; 2-hydroxypropanoic acid" "2-hydroxypropanoic acid - n-[3-(dimethylamino)propyl]octadecanamide (1:1)" "(1)-lactic acid, compound with n-(3-(dimethylamino)propyl)octadecanamide (1:1)" );

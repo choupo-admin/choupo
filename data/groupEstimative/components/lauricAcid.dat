@@ -89,6 +89,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 10; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 10; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 10; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dodecanoic acid" "n-dodecanoic acid" "dodecylic acid" "vulvic acid" "laurostearic acid" "dodecoic acid" "duodecylic acid" "1-undecanecarboxylic acid" "aliphat no. 4" "neo-fat 12" "c12 fatty acid" "dodecanoate" );

@@ -46,6 +46,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group AC; count 5; } { group ACOH; count 1; } { group Br; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group AC; count 5; } { group ACOH; count 1; } { group Br; count 5; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dC_ring; count 6; } { group Br; count 5; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3,4,5,6-pentakis(bromanyl)phenol" "flammex 5bp" "phenol, pentabromo-" "2,3,4,5,6-pentabromophenol" "phenol, 2,3,4,5,6-pentabromo-" "pbr" "pentabromfenol" "phenol,2,3,4,5,6-pentabromo-" "h194" );

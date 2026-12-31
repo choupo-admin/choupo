@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2CN; count 1; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2CN; count 1; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group Cl; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-chloranylpropanenitrile" "3-chloropropanenitrile" "propanenitrile, 3-chloro-" "3-chloropropiononitrile" "1-chloro-2-cyanoethane" "3-chloropropanonitrile" ".beta.-chloropropionitrile" "propionitrile, 3-chloro-" "beta-chloropropionitrile" "3-chlorpropannitril" "a-chloropropionitrile" "l520" );

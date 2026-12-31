@@ -89,6 +89,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 5; } { group CH; count 1; } { group CH3COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 5; } { group CH; count 1; } { group CH3COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 5; } { group CH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-ethylhexyl ethanoate" "acetic acid, 2-ethylhexyl ester" "2-ethyl-1-hexanol acetate" "2-ethyl-1-hexyl acetate" "2-ethylhexanyl acetate" "beta-ethylhexyl acetate" "acetic acid 2-ethylhexyl ester" "acetic acid alpha-ethylhexyl ester" "2eh acetate" "2-ethylhexylacetate" "2-ethyl hexyl acetate" ".beta.-ethylhexyl acetate" );

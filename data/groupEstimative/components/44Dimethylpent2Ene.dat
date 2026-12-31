@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group C; count 1; } { group CH=CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group C; count 1; } { group CH=CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group C; count 1; } { group dCH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "cis-4,4-dimethyl-2-pentene" "trans-4,4-dimethyl-2-pentene" "2,2-dimethylpentene" "2-pentene,4,4-dimethyl-" "2 3-dimethyl-2-pentanol 98%" "4,4-dimethyl-2-pentene;4-methyl-4-phenyl-2-pentene;" );

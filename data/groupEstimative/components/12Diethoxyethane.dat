@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH2O; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CH2O; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 4; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethylene glycol diethyl ether" "diethyl cellosolve" "ethane, 1,2-diethoxy-" "hisolve eme" "3,6-dioxaoctane" "glyme-1" "egdee" "2-ethoxyethyl ethyl ether" "1,2-ethanediol, diethyl ether" "1,2-diethoxyethan" "diethyl glycol" "1,2-diethoxy ethane" );

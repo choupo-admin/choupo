@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 5; } { group FCH2O; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2OCH2; count 5; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 10; } { group O_ring; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,4,7,10,13-pentaoxacyclopentadecane" "15-crown-5 ether" "1,4,10,13-pentaoxacyclopentadecane" "15-crown 5-ether" "1,4,7,10,13pentaoxa-cyclopentadecane" "10caf7bc-91ec-44df-a9eb-501ea2c83e15" "15-crown-5(1,4,7,10,13-pentaoxacyclopentadecane)" );

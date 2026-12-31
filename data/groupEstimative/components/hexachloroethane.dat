@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CCl3; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CCl3; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 2; } { group Cl; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,1,2,2,2-hexakis(chloranyl)ethane" "perchloroethane" "avlothane" "ethane, hexachloro-" "carbon hexachloride" "ethylene hexachloride" "distokal" "distopan" "distopin" "falkitol" "mottenhexe" "phenohep" );

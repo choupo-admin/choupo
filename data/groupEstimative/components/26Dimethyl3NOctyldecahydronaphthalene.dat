@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 12; } { group CH; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 7; } { group c-CH2; count 5; } { group c-CH; count 5; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 7; } { group CH2_ring; count 5; } { group CH_ring; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,6-dimethyl-3-octyl-1,2,3,4,4a,5,6,7,8,8a-decahydronaphthalene" "2,6-dimethyl-3-octyldecahydronaphthalene" "naphthalene, decahydro-2,6-dimethyl-3-octyl-" "decahydro-2,6-dimethyl-3-octylnaphthalene" "2, 6-dimethyl-3-n-octyldecahydronaphthalene" "3,8-dimethyl-4-n-octylbicyclo[4.4.0]decane" );

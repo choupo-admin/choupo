@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH; count 2; } { group CH2NH; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2NH; count 4; } { group c-CH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 4; } { group CH_ring; count 2; } { group NH_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2,3,4,4a,5,6,7,8,8a-decahydropyrazino[2,3-b]pyrazine" "decahydropyrazino(2,3-b)pyrazine" "decahydro-pyrazino[2,3-b]pyrazine" "pyrazino(2,3-b)pyrazine, decahydro-" "pyrazino[2,3-b]pyrazine, decahydro-" "2,5,7,10-tetraazabicyclo[4.4.0]decane" "pyrazino[2, decahydro-" "1,4,5,8-tetraazadecalin" "decahydropyrazino[2,3-b]piperazine" "decahydro-pyrazino[2,3-b ]pyrazine" "pyrazino[2,3-b]pyrazine, decahydro-, trans-" );

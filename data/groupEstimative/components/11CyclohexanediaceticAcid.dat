@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 7; } { group C; count 1; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group COOH; count 2; } { group c-CH2; count 5; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group CH2_ring; count 5; } { group C_ring; count 1; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-[1-(2-hydroxy-2-oxoethyl)cyclohexyl]ethanoic acid" "cyclohexanediacetic acid" "1,1-cyclohexane diacetic acid" "1,1-cyclohexanediaceticacid" "[1-(carboxymethyl)cyclohexyl]acetic acid" "2-[1-(carboxymethyl)cyclohexyl]acetic acid" "2-[(carboxymethyl)cyclohexyl]acetic acid" "yqpchpbgaalcrt-uhfffaoysa-" );

@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 3; } { group ACCl; count 2; } { group ACF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group ACCl; count 2; } { group ACF; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group F; count 1; } { group Cl; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2-bis(chloranyl)-3-fluoranyl-benzene" "1,2-dichloro-3-fluorobenzene" "benzene, 1,2-dichloro-3-fluoro-" "benzene, dichlorofluoro-" "2,3-dichloro-1-fluorobenzene" "1,2-dichloro-3-fluoro-benzen;1,2-dichloro-3-fluorobenzene" );

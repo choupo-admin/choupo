@@ -72,6 +72,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 2; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 2; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 2; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-methylpentan-2-ol" "2-pentanol, 3-methyl-" "threo-3-methylpentan-2-ol" "2-pentanol, 3-methyl-, (2s,3r)-" "3-methyl-4-pentanol" "sec-butyl methyl carbinol" "agn-pc-04rw2i" "sec-butyl methylcarbinol" "zxnbbwhrusxufz-uhfffaoysa-" "2-pentanol, 3-methyl- (8ci)(9ci)" );

@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 13; } { group CH=CH; count 2; } { group OH; count 1; } { group CONHCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 13; } { group CH=CH; count 2; } { group OH_p; count 1; } { group CONHCH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 14; } { group dCH; count 4; } { group OH; count 1; } { group CdO; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-(2-hydroxyethyl)octadeca-9,12-dienamide" "9,12-octadecadienamide, n-(2-hydroxyethyl)-, (9z,12z)-" "9,12-octadecadienamide,n-(2-hydroxyethyl)-, (z,z)-; linoleamide, n-(2-hydroxyethyl)- (7ci); linoleicacid monoethanolamide; n-(2-hydroxyethyl)-(z,z)-9,12-octadecadienamide;n-(2-hydroxyethyl)linoleamide; n-linoleoylethanolamine" );

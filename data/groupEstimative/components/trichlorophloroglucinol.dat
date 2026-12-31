@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACOH; count 3; } { group ACCl; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACOH; count 3; } { group ACCl; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dC_ring; count 6; } { group Cl; count 3; } { group OH_phenol; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,4,6-tris(chloranyl)benzene-1,3,5-triol" "trichloro-1,3,5-trihydroxybenzene" "phloroglucinol, trichloro-" "2,4,6-trichlorobenzene-1,3,5-triol" );

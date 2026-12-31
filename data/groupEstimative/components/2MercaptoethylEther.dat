@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 1; } { group CH2O; count 1; } { group CH2SH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH2O; count 1; } { group CH2SH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 4; } { group O; count 1; } { group SH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(2-sulfanylethoxy)ethanethiol" "1,5-dimercapto-3-oxapentane" "2,2′-dimercaptodiethyl ether" "2,2′-oxybis[ethanethiol]" "2,2′-oxydi-1-ethanethiol" "2,2′-oxydiethanethiol" "2-(2-sulfanylethoxy)ethane-1-thiol" "2-(2-Sulfanylethoxy)ethyl hydrosulfide" "3-oxapentane-1,5-dithiol" "Bis(2-mercaptoethyl) ether" "bis(mercaptoethyl) ether" "dithiodiglycol" );

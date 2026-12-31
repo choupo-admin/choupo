@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2=CH; count 1; } { group CON_CH3_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 1; } { group AM_CH3_2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group dCH2; count 1; } { group dCH; count 1; } { group CdO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n,n-dimethylprop-2-enamide" "2-propenamide, n,n-dimethyl-" "acylamide, n,n-dimethyl" "n,n-dimethyl-2-propenamide" "acylamide,n-dimethyl" "acrylamide,n-dimethyl-" "2-propenamide,n-dimethyl-" "nn-dimethylacrylamide" "n,n-dimethyl-acrylamide" "dimethylamid kyseliny akrylove" "ylgyacdqvqqzsw-uhfffaoysa-" "r449" );

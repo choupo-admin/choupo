@@ -95,6 +95,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 2; } { group CH3O; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH3O; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "monoglyme" "glyme" "ethylene glycol dimethyl ether" "ethane, 1,2-dimethoxy-" "dimethyl cellosolve" "2,5-dioxahexane" "dimethoxyethane" "egdme" "glycol dimethyl ether" "ethylene dimethyl ether" "dimethylglycol" "dimethyl glycol" );

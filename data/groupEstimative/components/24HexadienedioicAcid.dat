@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH=CH; count 2; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 2; } { group COOH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH; count 4; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "hexa-2,4-dienedioic acid" "cis cis-muconic acid" "2,4-hexadienedioicacid, (2e,4e)-" "2,4-hexadienedioicacid, (2z,4z)-" "2,4-hexadienedioicacid, (e,e)- (8ci);trans,trans-2,4-hexadienedioic acid;" "2,4-hexadienedioicacid, (z,z)- (8ci);(z,z)-muconic acid;cis,cis-muconic acid;" );

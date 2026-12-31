@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group AC; count 4; } { group ACCH3; count 1; } { group ACOH; count 1; } { group Br; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group AC; count 4; } { group ACCH3; count 1; } { group ACOH; count 1; } { group Br; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dC_ring; count 6; } { group Br; count 4; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3,5,6-tetrakis(bromanyl)-4-methyl-phenol" "2,3,5,6-tetrabromo-p-cresol" "phenol, 2,3,5,6-tetrabromo-4-methyl-" "tetrabromo-p-cresol" "4-methyl-2,3,5,6-tetrabromophenol" "phenol,2,3,5,6-tetrabromo-4-methyl-" "2,3,5,6-tetrabromo-4-methylphenol;2,3,5,6-tetrabromo-p-cresol;4-methyl-2,3,5,6-tetrabromophenol;tetrabromo-p-cresol;" );

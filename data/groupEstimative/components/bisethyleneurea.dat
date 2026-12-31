@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group CH2N; count 1; } { group CON_CH2_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2N; count 1; } { group c-CH2; count 1; } { group AM_CH2_2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 4; } { group CdO; count 1; } { group N; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "bis(aziridin-1-yl)methanone" "n,n'-diethyleneurea" "carbonylbis(aziridine)" "diethyleneurea" "carbonylbis(1-aziridine)" "bis(1-aziridinyl) ketone" "bis(1-aziridinyl)ketone" "aziridine, 1,1'-carbonylbis-" "aziridine,1'-carbonylbis-" "aziridine, 1,1'-carbonylbis-, homopolymer" );

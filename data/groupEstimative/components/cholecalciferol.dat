@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 11; } { group CH; count 5; } { group C; count 1; } { group CH2=C; count 1; } { group CH=C; count 2; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 3; } { group CH; count 2; } { group CH2=C; count 1; } { group CH=C; count 2; } { group c-CH2; count 8; } { group c-CH; count 3; } { group c-C; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 3; } { group CH; count 2; } { group dCH2; count 1; } { group dCH; count 2; } { group CH2_ring; count 8; } { group CH_ring; count 3; } { group C_ring; count 1; } { group dC_ring; count 3; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-[2-[7a-methyl-1-(6-methylheptan-2-yl)-2,3,3a,5,6,7-hexahydro-1h-inden-4-ylidene]ethylidene]-4-methylidene-cyclohexan-1-ol" "vitamin d3" "vitamin d3 powder" "9,10-secocholesta-5,7,10-trien-3-ol" "(3s)-9,10-secocholesta-5,7,10-trien-3-ol" "9,10-secocholesta-5,7,10(19)-trien-3beta-ol" "(3r,5e,7e,17alpha)-9,10-secocholesta-5,7,10-trien-3-ol" "(1s,3z)-3-[(2e)-2-[(7ar)-7a-methyl-1-[(2r)-6-methylheptan-2-yl]-2,3,3a,5,6,7-hexahydro-1h-inden-4-ylidene]ethylidene]-4-methylidenecyclohexan-1-ol" "3-[2-[7a-methyl-1-(6-methylheptan-2-yl)-2,3,3a,5,6,7-hexahydro-1h-inden-4-ylidene]ethylidene]-4-methylidenecyclohexan-1-ol" );

@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 4; } { group C; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group C; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group C; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl 2,2-dimethylpropanoate" "methyl trimethylacetate" "pivalic acid, methyl ester" "propanoic acid, 2,2-dimethyl-, methyl ester" "1x1&1&vo1" "pivalic acid methyl ester" "methyl 2,2-dimethylpropionate" "trimethylacetic acid methyl ester" "2,2-dimethylpropionic acid methyl ester" "2,2-dimethyl-propionic acid methyl ester" "pivalicacid, methyl ester (6ci,7ci,8ci);methyl 2,2-dimethylpropanoate;methyl2,2-dimethylpropionate;methyl pivalate;methyl trimethylacetate;" );

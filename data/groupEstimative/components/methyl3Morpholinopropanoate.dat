@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH2COO; count 1; } { group FCH2O; count 1; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2COO; count 1; } { group c-CH2OCH2; count 1; } { group CH2N; count 1; } { group c-CH2; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group CH2_ring; count 4; } { group O_ring; count 1; } { group COO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl 3-morpholin-4-ylpropanoate" "4-morpholinepropanoic acid, methyl ester" "methyl 3-(4-morpholinyl)propanoate" "methyl 3-(morpholin-4-yl)propanoate" "methyl 3-morpholinopropionate" "methyl 4-morpholinepropionate" "methyl-3-morpholinopropionate" "3-morpholin-4-yl-propionic acid methyl ester" "3-morpholinyl methyl propionate" "methyl 3-(n-morpholino)propionate" "methyl 3-(4-morpholinyl)propanoate;" "4-morpholinepropanoicacid, methyl ester" );

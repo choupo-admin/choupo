@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group CH; count 1; } { group C; count 2; } { group CH2Cl; count 3; } { group CHCl; count 2; } { group CCl2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2Cl; count 3; } { group CHCl; count 2; } { group CCl2; count 1; } { group c-CH2; count 1; } { group c-CH; count 1; } { group c-C; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 3; } { group CH2_ring; count 1; } { group CH_ring; count 3; } { group C_ring; count 3; } { group Cl; count 7; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3,5,5-tetrakis(chloranyl)-4,7,7-tris(chloromethyl)bicyclo[2.2.1]heptane" "heptachlorobornane" "2,2,5-endo,6-exo,8,9,10-heptachlorobornane" "bicyclo(2.2.1)heptane, 2,2,5,6-tetrachloro-1,7,7-tris(chloromethyl)-, (5-endo,6-exo)-" "5-endo,6-exo-2,2,5,6-tetrachloro-1,7,7-tris(chloromethyl)-bicyclo(2.2.1)heptane" "2,3,5,5-tetrachloro-4,7,7-tris(chloromethyl)bicyclo[2.2.1]heptane" "(1s,2s,3s,4s)-2,3,5,5-tetrachloro-4,7,7-tris(chloromethyl)bicyclo[2.2.1]heptane" );

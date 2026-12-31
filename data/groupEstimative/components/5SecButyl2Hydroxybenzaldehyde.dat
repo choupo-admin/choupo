@@ -21,6 +21,7 @@ MW          178.231;      // g/mol [origin=calculated method=formula-sum]
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 1; } { group ACH; count 3; } { group AC; count 1; } { group ACCH; count 1; } { group ACOH; count 1; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group ACH; count 3; } { group AC; count 1; } { group ACCH; count 1; } { group ACOH; count 1; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "5-butan-2-yl-2-oxidanyl-benzaldehyde" "5-butan-2-yl-2-hydroxybenzaldehyde" "5-(sec-butyl)-2-hydroxybenzenecarbaldehyde" "benzaldehyde, 2-hydroxy-5-(1-methylpropyl)-" );

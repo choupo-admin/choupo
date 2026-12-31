@@ -65,6 +65,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group C; count 1; } { group Br; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group C; count 1; } { group Br; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 1; } { group Br; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tetrakis(bromanyl)methane" "tetrabromomethane" "methane, tetrabromo-" "carbon bromide" "methane tetrabromide" "carbon bromide (cbr4)" "methane, tetrabromide" "tetrabrommethan" "bromid uhlicity" "tetrabromidocarbon" "carbontetrabromide" "tetrabromkohlenstoff" );

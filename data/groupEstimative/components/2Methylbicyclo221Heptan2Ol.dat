@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 4; } { group CH; count 2; } { group C; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group c-CH2; count 4; } { group c-CH; count 2; } { group c-C; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 2; } { group C_ring; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-methylbicyclo[2.2.1]heptan-3-ol" "endo-2-methyl-2-norborneol" "endo-2-methyl-2-norbornanol" "2-norbornanol, stereoisomer" "2-methyl-endo-norbornanol" "agn-pc-00hory" "2-endo-methyl-exo-fenchol" "exo-2-methyl-2-norborneol" "exo-2-methyl-2-norbornanol" "2-exo-methyl-endo-camphenilol" "2-bicyclo[2.2.1]heptanol, 2-methyl-" "2-methylbicyclo[2.2.1]heptan-endo-2-ol" );

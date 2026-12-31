@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group OH; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group OH_p; count 1; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group OH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl 3-oxidanylpropanoate" "hydracrylic acid, methyl ester" "propanoic acid, 3-hydroxy-, methyl ester" "methyl hydracrylate" "methyl beta-hydroxypropionate" "3-hydroxy-propanoic acid methyl ester" "propanoic acid,3-hydroxy-, methyl ester" "hydracrylicacid, methyl ester (7ci,8ci);3-hydroxypropanoic acid methyl ester;methyl3-hydroxypropanoate;methyl 3-hydroxypropionate;methyl hydracrylate;methyl b-hydroxypropionate;b-hydroxypropionic acid methylester;" );

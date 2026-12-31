@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 6; } { group CH; count 11; } { group CH2NH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2NH2; count 1; } { group c-CH2; count 6; } { group c-CH; count 11; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group CH2_ring; count 6; } { group CH_ring; count 11; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,4:5,8:9,10-trimethanoanthracene-2-methanamine, tetradecahydro-" "tetradecahydro-1,4:5,8:9,10-trimethylanthracene-2-methylamine" "1-(hexacyclo[6.6.1.13,6.110,13.02,7.09,14]heptadec-4-yl)methanamine (non-preferred name)" );

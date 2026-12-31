@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CON_CH2_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group AM_CH2_2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2_ring; count 2; } { group CdO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-(aziridin-1-yl)ethanone" "1-acetylaziridine" "acetylethyleneimine" "aziridine, 1-acetyl-" "n-acetylethyleneimine" "ethanone, 1-(1-aziridinyl)-" "acetylethylenimide" "n-acetylaziridine" "n-acetylethylenimine" "1-(1-aziridinyl)ethanone" "n-acetylethylenimine, contains 30% benzene" "aziridine,1-acetyl- (6ci,7ci,8ci,9ci); 1-acetylaziridine; 1-acetylethylenimine;acetylethylenimide; acetylethylenimine; n-acetylaziridine; n-acetylethylenimine" );

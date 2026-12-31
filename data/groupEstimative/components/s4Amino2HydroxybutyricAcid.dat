@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group CH; count 1; } { group OH; count 1; } { group CH2NH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH; count 1; } { group CH2NH2; count 1; } { group COOH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group CH; count 1; } { group OH; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2s)-4-azanyl-2-oxidanyl-butanoic acid" "(s)-4-amino-2-hydroxybutyric acid" "(s)-4-amino-2-hydroxybutanoic acid" "(s)-(-)-amino-2-hydroxybutyric acid" "(2s)-4-amino-2-hydroxybutanoic acid" "l-2-hydroxy-4-aminobutyric acid" "s-4-amino-2-hydroxybutyric acid" "l-(-)-a-hydroxy-g-aminobutyric acid" "l-(-)-alpha-hydroxy-gamma-aminobutyric acid" "(s)-(-)-4-amino-2-hydroxybutyric acid 13477-53-7" );

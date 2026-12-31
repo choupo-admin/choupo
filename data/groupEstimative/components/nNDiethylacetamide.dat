@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 3; } { group CON_CH2_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group AM_CH2_2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 2; } { group CdO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n,n-diethylethanamide" "diethylacetamide" "acetamide, n,n-diethyl-" "n-acetyldiethylamine" "n,n-diaethylacetamid [german]" "acetic acid, amide, n,n-diethyl" "n,n-diaethylacetamid" "n,n-diethylacetoamide" "n,n-diethyl acetamide" "n,n-diethyl-acetamide" "acetic acid diethylamide" "p948" );

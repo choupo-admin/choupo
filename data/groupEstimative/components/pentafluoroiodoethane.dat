@@ -69,6 +69,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group I; count 1; } { group CF3; count 1; } { group CF2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group I; count 1; } { group CF3; count 1; } { group CF2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 2; } { group F; count 5; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,1,2,2-pentakis(fluoranyl)-2-iodanyl-ethane" "pentafluoroethyl iodide" "pentafluoroethyliodide" "ethane, pentafluoroiodo-" "c2f5i" "iodopentafluoroethane" "1,1,1,2,2-pentafluoro-2-iodoethane" "ethane, 1,1,1,2,2-pentafluoro-2-iodo-" "iodoperfluoroethane" "perfluoroiodoethane" "perfluoroethyl iodide" "nc971" );

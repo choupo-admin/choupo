@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 10; } { group AC; count 1; } { group ACCH2; count 1; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 10; } { group AC; count 1; } { group ACCH2; count 1; } { group CH2CO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,3-diphenylpropan-1-one" "3-phenylpropiophenone" "benzylacetophenone" "hydrochalcone" "hydrocinnamophenone" ".beta.-phenylpropiophenone" ".omega.-benzyl acetophenone" "1,3-diphenyl-1-propanone" "1,3-diphenyl-1-oxopropane" "phenethyl phenyl ketone" "phenyl phenethyl ketone" "1-propanone, 1,3-diphenyl-" );

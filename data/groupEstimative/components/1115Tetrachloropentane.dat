@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 3; } { group CH2Cl; count 1; } { group CCl3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group CH2Cl; count 1; } { group CCl3; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 4; } { group C; count 1; } { group Cl; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,1,5-tetrakis(chloranyl)pentane" "pentane, 1,1,1,5-tetrachloro-" "1,1,5-tetrachloropentane" "pentane,1,1,5-tetrachloro-" "pentane,1,1,1,5-tetrachloro-" );

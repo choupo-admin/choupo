@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 5; } { group CH=C; count 3; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 5; } { group CH=C; count 3; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 5; } { group dCH; count 3; } { group dC; count 3; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,6,10-dodecatrien-1-ol, 3,7,11-trimethyl-, (2e,6z)-" "2,6,10-dodecatrien-1-ol, 3,7,11-trimethyl-, (2z,6z)-" "agn-pc-04y22v" "2,6,10-dodecatrien-1-ol,3,7,11-trimethyl-(farnesol) (7ci);2,6,10-dodecatrien-1-ol, 3,7,11-trimethyl-,(e,e)- (8ci);(2e,6e)-farnesol;(e)-b-farnesol;2,6,10-dodecatrien-1-ol,3,7,11-trimethyl-, (2e,6e)-;2,6-di-trans-farnesol;2-trans,6-trans-farnesol;3,7,11-trimethyldodeca-2-trans,6-trans,10-trien-1-ol;inhibitor a2;all-e-farnesol;all-trans-farnesol;trans,trans-farnesol;trans-farnesol;" );

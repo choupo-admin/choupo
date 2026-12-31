@@ -21,6 +21,7 @@ MW          170.592;      // g/mol [origin=calculated method=formula-sum]
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 2; } { group ACOH; count 1; } { group CHO; count 1; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 2; } { group ACOH; count 1; } { group CHO; count 1; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Cl; count 1; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "5-(chloromethyl)-2-oxidanyl-benzaldehyde" "5-chloromethyl-2-hydroxy-benzaldehyde" "benzaldehyde, 5-(chloromethyl)-2-hydroxy-" "2-hydroxy-5-chloromethylbenzaldehyde" "2,5-cresotaldehyde, .alpha.-chloro-" "2, .alpha.-chloro-" "5-(chloromethyl)salicylaldehyde" "5-(chloromethyl)salicylaldehyde;" "3-formyl-4-hydroxybenzyl chloride" "benzaldehyde,5-(chloromethyl)-2-hydroxy-" );

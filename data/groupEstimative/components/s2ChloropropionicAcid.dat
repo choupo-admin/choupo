@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group COOH; count 1; } { group CHCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group COOH; count 1; } { group CHCl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH; count 1; } { group Cl; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2s)-2-chloranylpropanoic acid" "(s)-2-chloropropanoic acid" "(s)-2-chloropropionic acid" "(2s)-2-chloropropanoic acid" "l-2-chloropropanoic acid" "l-2-chloropropionic acid" "(2s)-chloropropionic acid" "alpha-l-chloropropionic acid" "(2s)-chloropropanoic acid" "2(s)-chloropropionic acid" "propanoic acid, 2-chloro-, (s)-" "(s)-2-chloropropanoate" );

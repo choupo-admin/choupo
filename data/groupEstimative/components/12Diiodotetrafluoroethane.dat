@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group I; count 2; } { group CF2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group I; count 2; } { group CF2; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 2; } { group F; count 4; } { group I; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,2,2-tetrakis(fluoranyl)-1,2-bis(iodanyl)ethane" "1,2-diiodoperfluoroethane" "1,1,2,2-tetrafluoro-1,2-diiodoethane" "1,2-diiodo-1,1,2,2-tetrafluoroethane" "ethane, 1,1,2,2-tetrafluoro-1,2-diiodo-" "ethane,tetrafluoro-1,2-diiodo- (7ci,8ci);1,1,2,2-tetrafluoro-1,2-diiodoethane;1,2-diiodo-1,1,2,2-tetrafluoroethane;ethane,1,1,2,2-tetrafluoro-1,2-diiodo-;1,2-diiodotetrafluoroethane;tetrafluoro-1,2-diiodoethane;a,w-diiodoperfluoroethane;" );

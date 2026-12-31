@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH=CH; count 1; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH=CH; count 1; } { group COO; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group dCH; count 2; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dimethyl (e)-but-2-enedioate" "fumaric acid, dimethyl ester" "fumaderm" "methyl fumarate" "2-butenedioic acid (e)-, dimethyl ester" "dimethyl trans-ethylenedicarboxylate" "boletic acid dimethyl ester" "fumaric acid dimethyl ester" "trans-butenedioic acid dimethyl ester" "allomaleic acid dimethyl ester" "trans-1,2-ethylenedicarboxylic acid dimethyl ester" "dimethyl (2e)-but-2-enedioate" );

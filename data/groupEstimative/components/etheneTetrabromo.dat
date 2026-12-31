@@ -71,6 +71,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group Br; count 4; } { group C=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group Br; count 4; } { group C=C; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dC; count 2; } { group Br; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,2,2-tetrakis(bromanyl)ethene" "tetrabromoethylene" "ethylene, tetrabromo-" "tetrabromoethene" "ethene, 1,1,2,2-tetrabromo-" "1,1,2,2-tetrabromoethene" "ethylene, tetrabromo- (8ci)" "ethene,1,1,2,2-tetrabromo-" );

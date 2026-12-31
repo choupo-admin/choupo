@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CHCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CHCl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-chloranylbutane" "sec-butyl chloride" "butane, 2-chloro-" "2-chloro-butane" "1-methylpropyl chloride" "alkanes, c11-14, 2-chloro" "sjphadilup@" "(+/-)-2-chlorobutane" "butane, 2-chloro-, (r)-" "butane, 2-chloro-, (.+/-.)-" "1-methylpropylchloride;sec-butyl chloride;" );

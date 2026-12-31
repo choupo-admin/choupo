@@ -67,6 +67,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2s)-2-azanylpropanoic acid" "alanine" "l-alpha-alanine" "l-2-aminopropionic acid" "(s)-alanine" "(s)-2-aminopropanoic acid" "2-aminopropionic acid" "l-(+)-alanine" "(2s)-2-aminopropanoic acid" "l-2-aminopropanoic acid" "l-alpha-aminopropionic acid" "(s)-(+)-alanine" );

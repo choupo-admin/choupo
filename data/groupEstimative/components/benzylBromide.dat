@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 5; } { group ACCH2; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group ACCH2; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "bromomethylbenzene" "alpha-bromotoluene" "(bromomethyl)benzene" "benzene, (bromomethyl)-" "bromophenylmethane" "benzene, bromomethyl-" "1-bromotoluene" "cyclite" "phenylmethyl bromide" "bromotoluene" "toluene, alpha-bromo-" "benzylbromide" );

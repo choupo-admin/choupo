@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2NH2; count 1; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2NH2; count 1; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group CdO; count 1; } { group NH2; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-azanylethanamide" "2-aminoacetamide" "glycine amide" "acetamide, 2-amino-" "glycinamid" "aminomethylamide" "aminoacetamide" "glycinamide hcl" "glycinimidic acid" "2-amino-acetamide" "glycineamide, g-nh2" "598-41-4 (parent)" );

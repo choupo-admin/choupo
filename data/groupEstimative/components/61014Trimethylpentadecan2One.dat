@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 9; } { group CH; count 3; } { group CH3CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 9; } { group CH; count 3; } { group CH3CO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 5; } { group CH2; count 9; } { group CH; count 3; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-pentadecanone, 6,10,14-trimethyl-" "hexahydrofarnesyl acetone" "fitone" "hexahydrofarnesylacetone" "hexahydrofarnezylacetone" "(6r,10r)-6,10,14-trimethylpentadecan-2-one" "2-pentadecanone,6,10,14-trimethyl-" "6,10,14-trimethyl-2-pentadecanone" "(?a'a a'a currency)-phytone; 6,10,14-trimethylpentadecane-2-one; 6,10,14-trimethyl-2-pentadecanone; hexahydrofarnesylacetone; perhydrofarnesyl acetone" );

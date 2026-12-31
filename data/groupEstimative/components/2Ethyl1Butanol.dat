@@ -87,6 +87,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 3; } { group CH; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 3; } { group CH; count 1; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 3; } { group CH; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-ethylbutan-1-ol" "1-butanol, 2-ethyl-" "2-ethylbutyl alcohol" "pseudohexyl alcohol" "2-ethylbutanol" "ethylbutanol" "3-pentylcarbinol" "3-methylolpentane" "sec-pentylcarbinol" "2-ethylbutanol-1" "ethyl butanol" "2-ethyl-butan-1-ol" );

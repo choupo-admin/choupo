@@ -40,3 +40,7 @@ liquidViscosity
         Tmax  230.0;
     }
 }
+groups
+{
+    unifacDortmund ( { group CH3; count 1; } { group CF3; count 1; } );   // modified UNIFAC (Dortmund) groups
+}

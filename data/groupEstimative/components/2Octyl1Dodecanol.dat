@@ -76,6 +76,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 17; } { group CH; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 17; } { group CH; count 1; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 17; } { group CH; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-octyldodecan-1-ol" "octyldodecanol" "2-octyldodecanol" "standamul g" "eutanol g" "2-octyl dodecanol" "1-dodecanol, 2-octyl-" "octyl dodecanol" "isofol 20" "kalcohl 200g" "rilanit g 20" "exxal 20" );

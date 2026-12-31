@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 4; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 4; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 5; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "propyl pentanoate" "pentanoic acid, propyl ester" "valeric acid, propyl ester" "n-propyl n-valerate" "n-propyl valerate" "pentanoic acid, propylester" "ethyl-2-methyl pentanoate" "valeric acid, propyl ester (8ci)" "pentanoic acid, propyl ester (9ci)" );

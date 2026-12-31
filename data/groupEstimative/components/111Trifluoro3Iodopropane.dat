@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 2; } { group I; count 1; } { group CF3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group I; count 1; } { group CF3; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group C; count 1; } { group F; count 3; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,1-tris(fluoranyl)-3-iodanyl-propane" "1-iodo-3,3,3-trifluoropropane" "3,3,3-trifluoropropyl iodide" "3-iodo-1,1,1-trifluoropropane" "1-iodo-2-(perfluoroalkyl)ethane" "1-iodo-3,3,3-trifluoropropane 98%" "poly(difluoromethylene), alpha-fluoro-omega-(2-iodoethyl)-" "1-iodo-3,3,3-trifluoro propane" "1,1,1-trifluoro-3-iodopropane;3,3,3-trifluoro-1-iodopropane;3,3,3-trifluoropropyl iodide;" );

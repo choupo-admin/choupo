@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 3; } { group CH2NH2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group CH2NH2; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 5; } { group NH2; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "pentane-1,5-diamine" "cadaverine" "1,5-pentanediamine" "pentamethylenediamine" "cadaverin" "animal coniine" "1,5-pentamethylenediamine" "cadaverine dihydrochloride" "biodex 1-" "n2p" "pentamethylenediamine dihydrochloride" "1,5-amylene diamine" );

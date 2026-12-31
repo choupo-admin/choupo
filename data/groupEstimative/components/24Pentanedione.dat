@@ -89,6 +89,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 1; } { group CH3CO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH3CO; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group CdO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "pentane-2,4-dione" "acetylacetone" "acetoacetone" "diacetylmethane" "2,4-dioxopentane" "2,4-pentadione" "pentanedione" "acetone, acetyl-" "pentanedione-2,4" "acetyl 2-propanone" "pentan-2,4-dione" "2-propanone, acetyl-" );

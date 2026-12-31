@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 17; } { group CH=CH; count 1; } { group OH; count 2; } { group CH2NH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 17; } { group CH=CH; count 1; } { group OH_p; count 2; } { group CH2NH; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 18; } { group dCH; count 2; } { group OH; count 2; } { group COOH; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(2-hydroxyethylamino)ethanol;(z)-octadec-9-enoic acid" "diethanolammonium oleate" "oleic acid diethanolamine salt" "oleic acid diethanolamine (1:1)" "ethanol, 2,2'-iminodi-, oleate (salt)" "oleic acid diethanolamine condensate (1:1)" "oleic acid, compound with diethanolamine (1:1)" "oleic acid, compd with 2,2'-iminodiethanol (1:1)" "ethanol, 2,2'-imino-, (9z)-9-octadecenoate (salt)" "oleic acid, compound with 2,2'-iminodiethanol (1:1)" "ethanol, 2,2'-iminobis-, (z)-9-octadecenoate (salt)" "9-octadecenoic acid (z)-, compd. with 2,2'-iminobis(ethanol) (1:1)" );

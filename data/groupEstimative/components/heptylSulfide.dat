@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 11; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 11; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 12; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-heptylsulfanylheptane" "heptane, 1,1'-thiobis-" "n-heptyl sulfide" "diheptyl sulfide" "diheptyl sulphide" "heptylthioheptane" "diheptyl sulfide;di-n-heptylthioether;di-n-heptyl sulfide;8-thiapentadecane;heptylsulfide (6ci,7ci,8ci);" );

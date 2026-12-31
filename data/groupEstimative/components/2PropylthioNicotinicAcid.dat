@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group C5H3N; count 1; } { group COOH; count 1; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group ACH; count 2; } { group AC; count 1; } { group AC2HN; count 1; } { group COOH; count 1; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group dCH_ring; count 3; } { group dC_ring; count 2; } { group COOH; count 1; } { group Nd_ring; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-propylsulfanylpyridine-3-carboxylic acid" "2-propylthiopyridine-3-carboxylic acid" "2-(n-propylthio)nicotinic acid" "2-(prop-1-ylthio)nicotinic acid" "3-pyridinecarboxylicacid, 2-(propylthio)-" "2-(propylsulfanyl)pyridine-3-carboxylic acid" "2-(prop-1-ylsulphanyl)pyridine-3-carboxylic acid" "2-(propylsulfanyl)nicotinicacid;2-(propylthio)nicotinic acid;" );

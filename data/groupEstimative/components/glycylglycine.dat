@@ -53,6 +53,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2NH2; count 1; } { group COOH; count 1; } { group CONHCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2NH2; count 1; } { group COOH; count 1; } { group CONHCH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group CdO; count 1; } { group COOH; count 1; } { group NH2; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(2-azanylethanoylamino)ethanoic acid" "n-glycylglycine" "diglycine" "glycine, n-glycyl-" "glycine dipeptide" "gly-gly" "glycyl-glycine" "glycine, glycyl-" "alpha-glycylglycine" "gly2" "glygly" "2-(aminoacetamido)acetic acid" );

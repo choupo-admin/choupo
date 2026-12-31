@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group ACH; count 5; } { group AC; count 1; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group ACH; count 5; } { group AC; count 1; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "propoxybenzene" "phenyl propyl ether" "propoxyphenyl" "propyl phenyl ether" "ether, phenyl propyl" "ether, propyl phenyl" "agn-pc-0d68w3" "ether, phenylpropyl (6ci,7ci,8ci); 1-phenoxypropane; phenyl propyl ether; propoxybenzene;propyl phenyl ether; propyloxybenzene" );

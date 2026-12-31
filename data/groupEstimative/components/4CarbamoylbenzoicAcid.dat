@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 4; } { group AC; count 2; } { group COOH; count 1; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 2; } { group COOH; count 1; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 4; } { group dC_ring; count 2; } { group CdO; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-aminocarbonylbenzoic acid" "terephthalamic acid" "terephthalic acid monoamide" "terephthalamidic acid" "4-(aminocarbonyl)benzoic acid" "p-carboxylic acid benzamide" "benzoic acid, 4-(aminocarbonyl)-" "4-carboxybenzamide" "4-carboxamidobenzoic acid" "terephthalamicacid (6ci,7ci,8ci);4-(aminocarbonyl)benzoic acid;4-carbamoylbenzoic acid;p-carbamoylbenzoic acid;p-carboxybenzamide;" );

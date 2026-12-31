@@ -79,6 +79,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 3; } { group OH; count 1; } { group I; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group OH_p; count 1; } { group I; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 3; } { group I; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-iodanylpropan-1-ol" "3-iodopropan-1-ol" "3-iodo-1-propanol" "1-propanol, 3-iodo-" "3-iodo-propan-1-ol" "1-hydroxy-3-iodopropane;1-iodo-3-propanol;3-iodo-1-propanol;3-iodopropanol;" );

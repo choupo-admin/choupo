@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 24; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 24; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 25; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "decyl octadecanoate" "octadecanoic acid, decyl ester" "stearic acid, decyl ester" "n-decyl stearate" "octadecanoic acid,decyl ester" "stearic acid, 2-decanol ester" "stearicacid, decyl ester (8ci); decyl octadecanoate; decyl stearate" );

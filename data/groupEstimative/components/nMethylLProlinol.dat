@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 4; } { group CH; count 1; } { group OH; count 1; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group OH_p; count 1; } { group CH3N; count 1; } { group c-CH2; count 3; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH2_ring; count 3; } { group CH_ring; count 1; } { group OH; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "[(2s)-1-methylpyrrolidin-2-yl]methanol" "(s)-(-)-1-methyl-2-pyrrolidinemethanol" "(s)-2-hydroxymethyl-1-methylpyrrolidine" "n-methylprolinol" "1-methyl-l-prolinol" "(s)-1-methylpyrrolidine-2-methanol" "[(2s)-1-methyl-2-pyrrolidinyl]methanol" "(s)-(-)-2-hydroxymethyl-1-methylpyrrolidine" "racemic-[(2s)-1-methylpyrrolidin-2-yl]methanol" "2-pyrrolidinemethanol,1-methyl-, (s)-;(-)-(s)-1-methyl-2-pyrrolidinemethanol;(2s)-(hydroxymethyl)-1-methylpyrrolidine;(2s)-1-methylpyrrolidin-2-ylmethanol;(2s)-1-methylpyrrolidine-2-methanol;(s)-(-)-(1-methyl-2-pyrrolidinyl)methanol;(s)-(-)-1-methylpyrrolidine-2-methanol;(s)-(-)-2-hydroxymethyl-1-methylpyrrolidine;(s)-1-methyl-2-pyrrolidinemethanol;(s)-1-methylpyrrolidin-2-ylmethanol;(s)-2-(hydroxymethyl)-1-methylpyrrolidine;(s)-n-methylpyrrolidine-2-methanol;l-(-)-n-methyl-2-pyrrolidinylmethanol;l-n-methylprolinol;2-pyrrolidinemethanol,1-methyl-, (2s)-;" );

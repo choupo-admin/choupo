@@ -37,6 +37,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group AC; count 2; } { group ACF; count 8; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group AC; count 2; } { group ACF; count 8; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dC_ring; count 10; } { group F; count 8; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2,3,4,5,6,7,8-octakis(fluoranyl)naphthalene" "perfluoronaphthalene" "1,2,3,4,5,6,7,8-octafluoronaphthalene" "octafluoronapthalene" "naphthalene, octafluoro-" "naphthalene,octafluoro- (6ci,7ci,8ci,9ci);1,2,3,4,5,6,7,8-octafluoronaphthalene;1,2,3,4,5,6,7,8-octafluoronaphthlene;octafluoronaphthalene;perfluoronaphthalene;naphthalene, octafluoro-;" );

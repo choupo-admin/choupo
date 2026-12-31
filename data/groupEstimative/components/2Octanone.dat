@@ -88,6 +88,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 5; } { group CH3CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 5; } { group CH3CO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 5; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "octan-2-one" "n-hexyl methyl ketone" "hexyl methyl ketone" "methyl hexyl ketone" "methyl n-hexyl ketone" "octanone" "2-octanon" "2-oxooctane" "2-octanone (natural)" "sec-octanone" "2-octanone(methyl hexyl ketone)" "i854" );

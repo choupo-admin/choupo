@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 10; } { group CH; count 2; } { group CH2=C; count 1; } { group CH2COO; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 10; } { group CH; count 2; } { group CH2=C; count 1; } { group CH2COO; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 11; } { group CH; count 2; } { group dCH2; count 1; } { group dC; count 1; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "bis(2-ethylhexyl) 2-methylidenebutanedioate" "bis(2-ethylhexyl) itaconate" "butanedioic acid, 2-methylene, di(2-ethylhexyl) ester" "dioctyl itaconate" "itaconic acid dioctyl ester" "cgnrqcgwxxltia-uhfffaoysa-" "itaconic acid di(2-ethylhexyl) ester" "itaconic acid bis(2-ethylhexyl) ester" "butanedioic acid, 2-methylene-, 1,4-bis(2-ethylhexyl) ester" "butanedioic acid, methylene-, bis(2-ethylhexyl) ester (9ci); succinicacid, methylene-, bis(2-ethylhexyl)ester (7ci,8ci); bis(2-ethylhexyl) itaconate; di-2-ethylhexyl itaconate" );

@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 7; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 7; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 8; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl caprate" "decanoic acid, methyl ester" "capric acid methyl ester" "methyl caprinate" "methyl-n-caprate" "decanoic acid methyl ester" "uniphat a30" "methyl n-caprate" "methyl n-decanoate" "methyl decanoate (natural)" "formyl decanoate" "decanoic acid,methyl ester" );

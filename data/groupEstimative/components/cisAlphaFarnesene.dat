@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 3; } { group CH2=CH; count 1; } { group CH=C; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 3; } { group CH2=CH; count 1; } { group CH=C; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 3; } { group dCH2; count 1; } { group dCH; count 4; } { group dC; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(3z,6e)-3,7,11-trimethyldodeca-1,3,6,10-tetraene" "(z,e)-alpha-farnesene" "(z,e)-.alpha.-farnesene" "1,3,6,10-dodecatetraene, 3,7,11-trimethyl-, (z,e)-" "cis-alpha-farnesene" "cis,trans-alpha-farnesene" "alpha-farnesene, (3z,6e)-" "1,3,6,10-dodecatetraene, 3,7,11-trimethyl-, (3z,6e)-" );

@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 6; } { group CH; count 5; } { group OH; count 1; } { group CHNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHNH2; count 1; } { group c-CH2; count 6; } { group c-CH; count 5; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 6; } { group CH_ring; count 6; } { group OH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "5-azanyl-1,2,3,3a,4,5,5a,6,7,8,8a,8b-dodecahydro-as-indacen-4-ol" "5-amino-1,2,3,3a,4,5,5a,6,7,8,8a,8b-dodecahydro-as-indacen-4-ol" "(7s,8r)-7-hydroxy-8-amino-trans-anti-trans-tricyclo[7.3.0.0(2,6)]dodecane" "3-amino-tricyclo(7.3.0.04,8)dodecan-2-ol" "3-amino-tricyclo [7.3.0.04,8]dodecan-2-ol" );

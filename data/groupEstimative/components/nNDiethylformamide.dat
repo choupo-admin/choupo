@@ -80,6 +80,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CONCH3CH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group HCON_CH2_2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n,n-diethylmethanamide" "diethylformamide" "formamide, n,n-diethyl-" "formyldiethylamine" "n-formyldiethylamine" "diethyl formamide" "n,n-diethylcarboxamide" "formamide, diethyl-" "formamide,n-diethyl-" "n,n-diethyl-formamide" "diethylamid kyseliny mravenci" );

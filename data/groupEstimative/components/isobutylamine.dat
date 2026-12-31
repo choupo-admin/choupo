@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH; count 1; } { group CH2NH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH; count 1; } { group CH2NH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-methylpropan-1-amine" "1-amino-2-methylpropane" "1-propanamine, 2-methyl-" "2-methyl-1-aminopropane" "2-methyl-1-propanamine" "2-methylpropanamine" "2-methylpropylamine" "3-methyl-2-propylamine" "monoisobutylamine" "valamine" "i-butylamine" "iso-butylamine" );

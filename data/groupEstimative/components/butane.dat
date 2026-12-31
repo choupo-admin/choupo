@@ -66,3 +66,7 @@ liquidThermalConductivity
         Tmax  272.7;
     }
 }
+groups
+{
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } );   // modified UNIFAC (Dortmund) groups
+}

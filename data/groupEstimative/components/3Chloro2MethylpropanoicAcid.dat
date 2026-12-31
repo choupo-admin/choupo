@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH; count 1; } { group COOH; count 1; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH; count 1; } { group COOH; count 1; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group Cl; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-chloranyl-2-methyl-propanoic acid" "3-chloro-2-methylpropionic acid" "3-cmpa" "propanoic acid,3-chloro-2-methyl-" "propanoic acid, 3-chloro-2-methyl-" "isobutyricacid, b-chloro- (4ci); propionic acid,3-chloro-2-methyl- (6ci,7ci,8ci); 3-chloro-2-methylpropanoic acid; 3-chloro-2-methylpropionicacid; b-chloroisobutyric acid" );

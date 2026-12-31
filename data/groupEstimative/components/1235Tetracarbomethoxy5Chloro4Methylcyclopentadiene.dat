@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 5; } { group C=C; count 2; } { group COO; count 4; } { group CCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 5; } { group CCl; count 1; } { group C=C; count 2; } { group COO; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 5; } { group C_ring; count 1; } { group dC_ring; count 4; } { group Cl; count 1; } { group COO; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tetramethyl 1-chloranyl-5-methyl-cyclopenta-2,4-diene-1,2,3,4-tetracarboxylate" "tetramethyl 1-chloro-5-methylcyclopenta-2,4-diene-1,2,3,4-tetracarboxylate" );

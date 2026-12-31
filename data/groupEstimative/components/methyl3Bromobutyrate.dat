@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH; count 1; } { group CH2COO; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH; count 1; } { group CH2COO; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group Br; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl 3-bromanylbutanoate" "methyl 3-bromobutanoate" "3-bromobutyric acid methyl ester" "butanoic acid, 3-bromo-, methyl ester" "butanoic acid,3-bromo-, methyl ester" "butyric acid, 3-bromo-, methyl ester" "butyricacid, 3-bromo-, methyl ester (8ci);methyl 3-bromobutanoate;methyl3-bromobutyrate;" );

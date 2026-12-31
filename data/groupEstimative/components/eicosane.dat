@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 18; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 18; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 18; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "icosane" "MPCM 37" "parafol 20z" "n-eicosane" "n-icosane" "CCRIS 663" "octyldodecane" "ai3-28404" "EC 204-018-1" "eicosane, analytical standard" "nonadecane, methyl-" "eicosane; mpcm 37; nsc 62789; parafol 20z; n-eicosane" );

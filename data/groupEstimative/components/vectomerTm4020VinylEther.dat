@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 11; } { group CH; count 4; } { group CH2=CH; count 2; } { group CH2COO; count 2; } { group CH2O; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group CH2=CH; count 2; } { group CH2COO; count 2; } { group CH2O; count 2; } { group c-CH2; count 8; } { group c-CH; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 7; } { group dCH2; count 2; } { group dCH; count 2; } { group CH2_ring; count 8; } { group CH_ring; count 4; } { group O; count 2; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "bis[[4-(ethenoxymethyl)cyclohexyl]methyl] pentanedioate" "bis[4-(vinyloxymethyl)cyclohexylmethyl] glutarate" "pentanedioic acid, bis((4-((ethenyloxy)methyl)cyclohexyl)methyl) ester" "pentanedioic acid,1,5-bis[[4-[(ethenyloxy)methyl]cyclohexyl]methyl] ester" "pentanedioic acid, 1,5-bis((4-((ethenyloxy)methyl)cyclohexyl)methyl) ester" "pentanedioic acid, 1,5-bis[[4-[(ethenyloxy)methyl]cyclohexyl]methyl] ester" "pentanedioic acid, bis[[4-[(ethenyloxy)methyl]cyclohexyl]methyl] ester" "vectomer&reg; 4020 vinyl ether" );

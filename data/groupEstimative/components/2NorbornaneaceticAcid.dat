@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 5; } { group CH; count 3; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group COOH; count 1; } { group c-CH2; count 4; } { group c-CH; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 3; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(3-bicyclo[2.2.1]heptanyl)ethanoic acid" "bicyclo[2.2.1]heptane-2-acetic acid" "2-bicyclo[2.2.1]hept-2-ylacetic acid" "2-norbornaneacetate" "norborn-2-ylacetic acid" "norbornaneacetate (nba)" "norbornyl-2-acetic acid" "fyhbmpwrhcwnbc-uhfffaoysa-" "bicyclo[2.2.1]heptane-2-aceticacid" "bicyclo[2.2.1]hept-2-ylacetic acid" "bicyclo[2.2.1]heptan-2-ylacetic acid" "2-(3-bicyclo[2.2.1]heptanyl)acetic acid" );

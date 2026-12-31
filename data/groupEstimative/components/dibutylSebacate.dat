@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 12; } { group CH2COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 12; } { group CH2COO; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 14; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dibutyl decanedioate" "butyl sebacate" "sebacic acid, dibutyl ester" "polycizer dbs" "kodaflex dbs" "dibutyl sebacinate" "staflex dbs" "decanedioic acid, dibutyl ester" "bis(n-butyl) sebacate" "sebacic acid dibutyl ester" "monoplex dbs" "di-n-butylsebacate" );

@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 5; } { group CH; count 1; } { group C2H5O2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 6; } { group CH; count 1; } { group OH_p; count 1; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 7; } { group CH; count 1; } { group OH; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(2-ethylhexoxy)ethanol" "eeh solvent" "ethanol, 2-[(2-ethylhexyl)oxy]-" "ethylene glycol, mono(2-ethylhexyl) ether" "2-((2-ethylhexyl)oxy)ethanol" "ethanol, 2-((ethylhexyl)oxy)-" "ethylene glycol 2-ethylhexyl ether" "ethanol, 2-((2-ethylhexyl)oxy)-" "2-(2-ethylhexyl-oxy)ethanol" "polyethylene glycol mono(2-ethylhexyl) ether" "poly(oxy-1,2-ethanediyl), alpha-(2-ethylhexyl)-omega-hydroxy-" );

@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 2; } { group Br; count 2; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 2; } { group Br; count 2; } { group COO; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 4; } { group CH; count 2; } { group Br; count 2; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "diethyl 2,5-bis(bromanyl)hexanedioate" "diethyl 2,5-dibromoadipate" "diethyl meso-2,5-dibromoadipate" "diethyl 2,5-dibromohexane-1,6-dioate" "1,6-diethyl 2,5-dibromohexanedioate" "2,5-dibromoadipic acid diethyl ester" "diethyl (2r,5s)-2,5-dibromohexanedioate;" "hexanedioic acid, 2,5-dibromo-, 1,6-diethyl ester" );

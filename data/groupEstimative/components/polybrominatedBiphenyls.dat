@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 4; } { group AC; count 8; } { group Br; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 8; } { group Br; count 6; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 4; } { group dC_ring; count 8; } { group Br; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2,3-tris(bromanyl)-4-[3,4,5-tris(bromanyl)phenyl]benzene" "firemaster bp 6" "2,3,3',4,4',5'-hexabromo-1,1'-biphenyl" "firemaster bp-6" "pbb's" "hexabromobiphenyl (technical grade)" "biphenyl, hexabromo- (technical grade)" "2,3,3',4,4',5'-hexabromobiphenyl" "1,2,3-tribromo-4-(3,4,5-tribromophenyl)benzene" "1,1'-biphenyl, 2,3,3',4,4',5'-hexabromo-" );

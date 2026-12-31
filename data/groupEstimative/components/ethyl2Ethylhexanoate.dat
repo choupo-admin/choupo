@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 5; } { group CH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 5; } { group CH; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 5; } { group CH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl 2-ethylcaproate" "hexanoic acid, 2-ethyl-, ethyl ester" "ethyl 2-ethyl hexanoate" "yxagirhbjjlwhw-uhfffaoysa-" "hexanoic acid,2-ethyl-, ethyl ester" "ethyl2-ethylhexanoate;ethyl a-ethylcaproate;ethyl 2-ethylhexanoat;" );

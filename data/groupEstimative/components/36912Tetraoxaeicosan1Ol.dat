@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 10; } { group CH2O; count 3; } { group C2H5O2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 11; } { group OH_p; count 1; } { group CH2O; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 15; } { group OH; count 1; } { group O; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-[2-[2-(2-octoxyethoxy)ethoxy]ethoxy]ethanol" "(hydroxyethyloxy)tri(ethyloxy)octane" "3,6,9,12-tetraoxaicosan-1-ol" "tetraethylene glycol monoctyl ether" "tetraethylene glycol monooctyl ether" "c8e" "tetraethyleneglycol monooctyl ether solution" "tetraethyleneglycol monooctyl ether 1 mm solution" "octyltetraglycol" "c8e4" "octyl tetraethylene glycol ether" "ote" );

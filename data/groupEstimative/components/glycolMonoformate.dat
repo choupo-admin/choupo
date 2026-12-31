@@ -21,6 +21,7 @@ MW          90.078;      // g/mol [origin=calculated method=formula-sum]
 groups
 {
     unifac ( { group CH2; count 2; } { group OH; count 1; } { group HCOO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group OH_p; count 1; } { group HCOO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-hydroxyethyl methanoate" "2-hydroxyethyl formate" "1,2-ethanediol, monoformate" "ethylene glycol, monoformate" "1,2-ethanediol, 1-formate" "1, monoformate" "1,2-ethanediol monoformate" "ethylene glycol, monoformate (8ci)" );

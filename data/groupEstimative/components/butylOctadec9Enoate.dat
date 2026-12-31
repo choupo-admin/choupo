@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 16; } { group CH=CH; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 16; } { group CH=CH; count 1; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 17; } { group dCH; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "oleic acid n-butyl ester" "9-octadecenoic acid,butyl ester, (9e)-" "9-octadecenoicacid, butyl ester, (e)- (9ci); elaidic acid, butyl ester (6ci,8ci); butylelaidate" "kesscoflex bo;plasthall 914;wilmar butyloleate;witcizer 100;witcizer 101;n-butyl oleate;9-octadecenoicacid (z)-, butyl ester;oleic acid, butyl ester (6ci,7ci,8ci);advaplast 42;butyl (z)-9-octadecenoate;butyl cis-9-octadecenoate;hallco c503;kemester 4000;kessco 554;sinochem bot;" );

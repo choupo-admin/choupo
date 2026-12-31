@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH; count 1; } { group ACH; count 7; } { group AC; count 3; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH; count 1; } { group ACH; count 7; } { group AC; count 3; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group dCH_ring; count 7; } { group dC_ring; count 3; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(2-methylpropoxy)naphthalene" "fragarol" "nerolin fragarol" "2-naphthyl isobutyl ether" "isobutyl 2-naphthyl ether" "naphthalene, 2-(2-methylpropoxy)-" "naphthalene, 2-isobutoxy-" "beta-naphthol isobutyl ether" "beta-naphthyl isobutyl ether" "isobutyl beta-naphthyl ether" "ether, isobutyl(2-naphthyl)" "naphthalene, 2-isobutoxy- (7ci,8ci)" );

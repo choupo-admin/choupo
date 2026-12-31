@@ -79,6 +79,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 8; } { group AC; count 5; } { group ACCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 8; } { group AC; count 6; } { group c-CH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 1; } { group dCH_ring; count 8; } { group dC_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "benzo[def]fluorene" "methylenephenanthrene" "4-h-cyclopenta(d,e,f)phenanthrene" "4,5-phenanthrylenemethane" "benzo(def)fluorene" "4h-cyclopenta(def)phenanthrene" "cyclopenta[d,e,f]phenanthrene" "methane, 4,5-phenanthrylene-" "phenanthrene, 4,5-methylene-" "methane,5-phenanthrylene-" "phenanthrene,5-methylene-" );

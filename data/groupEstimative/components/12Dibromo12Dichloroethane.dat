@@ -78,6 +78,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CHCl; count 2; } { group Br; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHCl; count 2; } { group Br; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH; count 2; } { group Cl; count 2; } { group Br; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2-bis(bromanyl)-1,2-bis(chloranyl)ethane" "1,2-dibrom-1,2-dichlorethan" "ethane, 1,2-dibromo-1,2-dichloro-" "1,2-dbdce" "1,2-dibromoethylene dichloride" "1,2-dichloroethylene dibromide" "1,2-dichloro-1,2-dibromoethane" "ethane,2-dibromo-1,2-dichloro-" "ethane,1,2-dibromo-1,2-dichloro-" "ethane, 1,2-dibromo-1,2-dichloro- (8ci)(9ci)" );

@@ -85,6 +85,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 1; } { group C; count 1; } { group Br; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 1; } { group C; count 1; } { group Br; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 1; } { group C; count 1; } { group Br; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl 2-bromanyl-2-methyl-propanoate" "ethyl 2-bromo-2-methylpropanoate" "ethyl 2-bromo-2-methylpropionate" "ethyl .alpha.-bromoisobutyrate" "ethyl alpha-bromoisobutyrate" "propanoic acid, 2-bromo-2-methyl-, ethyl ester" "2-bromo-2-methylpropanoic acid, ethyl ester" ".alpha.-bromoisobutyric acid, ethyl ester" "ethyl .alpha.-bromo-.alpha.-methylpropionate" "alpha-bromoisobutyric acid, ethyl ester" "ethyl a-bromoisobutyrate" "6-hydroxydopamine bromide" );

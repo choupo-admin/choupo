@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 5; } { group COOH; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 5; } { group COOH; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 5; } { group Br; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "6-bromanylhexanoic acid" "6-bromocaproic acid" "hexanoic acid, 6-bromo-" "6-bromo-hexanoic acid" "6-bromo-n-caproic acid" "nvrvnshhlpqgcu-uhfffaoysa-" "6-bromocaproicacid;w-bromohexanoic acid;" "h246" );

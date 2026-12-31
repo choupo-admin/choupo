@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 9; } { group AC; count 2; } { group ACCl; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 9; } { group AC; count 2; } { group ACCl; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 9; } { group dC_ring; count 3; } { group Cl; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(4-chlorophenyl) benzoate" "benzoic acid, 4-chlorophenyl ester" "p-chlorophenol benzoate" "p-chlorophenyl benzoate" "benzoic acid,4-chlorophenyl ester" "benzoic acid 4-chlorophenyl ester" "benzoic acid, p-chlorophenyl ester" "bim-0005214.p001" );

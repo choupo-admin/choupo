@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH; count 1; } { group CH2=CH; count 1; } { group OH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH; count 1; } { group CH2=CH; count 1; } { group COOH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group OH; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-oxidanylbut-3-enoic acid" "2-hydroxybut-3-enoic acid" "vinylglycolic acid" "3-butenoic acid, 2-hydroxy-, (2s)-" "3-butenoic acid,2-hydroxy-" "agn-pc-00gt17" "3-butenoic acid, 2-hydroxy-" "(?a'a a'a currency)-vinylglycolic acid;2-hydroxy-3-butenoic acid; dl-vinylglycolic acid; vinylglycolic acid" );

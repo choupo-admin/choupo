@@ -71,6 +71,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 7; } { group AC; count 3; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 7; } { group AC; count 3; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 7; } { group dC_ring; count 3; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "naphthalene-1-carboxylic acid" "1-naphthalenecarboxylic acid" "1-carboxynaphthalene" "alpha-naphthoic acid" "naphthoic acid" "naphthalenecarboxylic acid" "carboxynaphthalene" "alpha-naphthylcarboxylic acid" "naphthalene-alpha-carboxylic acid" ".alpha.-naphthoic acid" "k965" );

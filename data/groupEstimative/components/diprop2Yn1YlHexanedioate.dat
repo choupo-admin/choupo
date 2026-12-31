@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 4; } { group CH2COO; count 2; } { group CH_C; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 4; } { group CH2COO; count 2; } { group CHtripleC; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 6; } { group tCH; count 2; } { group tC; count 2; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "bis(prop-2-ynyl) hexanedioate" "di-2-propynyl adipate" "adipic acid, di-2-propynyl ester" "hexanedioic acid, di-2-propynyl ester" "hexanedioic acid, di-2-propynyl ester (9ci)" );

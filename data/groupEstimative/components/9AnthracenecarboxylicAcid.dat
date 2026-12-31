@@ -66,6 +66,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 9; } { group AC; count 5; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 9; } { group AC; count 5; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 9; } { group dC_ring; count 5; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "anthracene-9-carboxylic acid" "9-anthroic acid" "anca" "9-carboxyanthracene" "9-anthracene carboxylic acid" "anthracene-10-carboxylic acid" "a9c" "xgwfjbfnaqhlef-uhfffaoysa-" "9-a-c" "(9-ac)" "16336-69-9 (hydrochloride salt)" "upcmld0enat5641092:001" );

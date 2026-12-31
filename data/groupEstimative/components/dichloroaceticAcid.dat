@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group COOH; count 1; } { group CHCl2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group COOH; count 1; } { group CHCl2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH; count 1; } { group Cl; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2-bis(chloranyl)ethanoic acid" "dichloracetic acid" "2,2-dichloroacetic acid" "dichloroethanoic acid" "acetic acid, dichloro-" "urner's liquid" "bichloracetic acid" "dichlorethanoic acid" "bichloroacetic acid" "dca (acid)" "acetic acid, 2,2-dichloro-" "dichloro-acetic acid" );

@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2Cl; count 1; } { group CCl3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2Cl; count 1; } { group CCl3; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group C; count 1; } { group Cl; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,1,2-tetrakis(chloranyl)ethane" "ethane, 1,1,1,2-tetrachloro-" "1,1,1,2-tetrachlorethane" "asym-tetrachloroethane" "tca;tetrachloroethane" "agn-pc-01ze8s" "1,1,1,2-tetrachloraethan" "1,1,1,2-tetrachloro-ethane" "1112-tetrachloroethane" "tetrachloroethane, 1,1,1,2-" "r-130a" "ethyl, 1,2,2,2-tetrachloro-" );

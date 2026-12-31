@@ -21,6 +21,7 @@ MW          220.271;      // g/mol [origin=calculated method=formula-sum]
 groups
 {
     unifac ( { group ACH; count 8; } { group AC; count 5; } { group ACCH3; count 1; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 8; } { group AC; count 5; } { group ACCH3; count 1; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 8; } { group dC_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "10-methylanthracene-9-carbaldehyde" "9-anthracenecarboxaldehyde, 10-methyl-" "9-methyl-10-anthraldehyde" "9-anthracenecarboxaldehyde,10-methyl-" );

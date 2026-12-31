@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 8; } { group CH2; count 12; } { group CH; count 6; } { group C; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 8; } { group CH2; count 3; } { group CH; count 2; } { group c-CH2; count 9; } { group c-CH; count 4; } { group c-C; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 8; } { group CH2; count 3; } { group CH; count 2; } { group CH2_ring; count 9; } { group CH_ring; count 4; } { group C_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4,4,10,13,14-pentamethyl-17-(6-methylheptan-2-yl)-2,3,5,6,7,8,9,11,12,15,16,17-dodecahydro-1h-cyclopenta[a]phenanthrene" "1h-cyclopenta[a]phenanthrene, 17-(1,5-dimethylhexyl)hexadecahydro-4,4,10,13,14-pentamethyl-, [5s-[5.alpha.,8.beta.,9.alpha.,10.beta.,13.beta.,14.alpha.,17.beta.(s*)]]-" "(8r,9s,10r,13r,14s,17r)-4,4,10,13,14-pentamethyl-17-[(2r)-6-methylheptan-2-yl]-2,3,5,6,7,8,9,11,12,15,16,17-dodecahydro-1h-cyclopenta[a]phenanthrene" );

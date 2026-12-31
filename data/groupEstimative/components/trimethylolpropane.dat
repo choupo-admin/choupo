@@ -65,6 +65,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 4; } { group C; count 1; } { group OH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 4; } { group C; count 1; } { group OH_p; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 4; } { group C; count 1; } { group OH; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-ethyl-2-(hydroxymethyl)propane-1,3-diol" "ethriol" "2-ethyl-2-(hydroxymethyl)-1,3-propanediol" "hexaglycerine" "ettriol" "etriol" "trimethylol propane" "tmp (alcohol)" "1,3-propanediol, 2-ethyl-2-(hydroxymethyl)-" "1,1,1-tris(hydroxymethyl)propane" "ethyltrimethylolmethane" "tri(hydroxymethyl)propane" );

@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 4; } { group AC; count 1; } { group ACNH2; count 1; } { group CH_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 1; } { group ACNH2; count 1; } { group CHtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group tCH; count 1; } { group tC; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-aminophenylacetylene" "1-amino-4-ethynylbenzene" "p-apac" "benzenamine, 4-ethynyl-" "(4-ethynyl-phenyl)-amine" "4-h2n-c6h4-cch" "e104" "aniline,p-ethynyl- (6ci,7ci,8ci);(4-ethynylphenyl)amine;1-amino-4-ethynylbenzene;4-amino-1-ethynylbenzene;4-aminophenylacetylene;p-ethynylaniline;4-ethynylbenzenamine;p-apac;p-aminophenylacetylene;" );

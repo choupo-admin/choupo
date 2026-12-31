@@ -59,6 +59,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 1; } { group CHNH2; count 1; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CHNH2; count 1; } { group COOH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group CH; count 1; } { group COOH; count 2; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2s)-2-azanylbutanedioic acid" "aspartic acid" "h-asp-oh" "asparagic acid" "l-asparaginic acid" "l-aspartate" "asparaginic acid" "l-asparagic acid" "(2s)-aspartic acid" "aspatofort" "(s)-2-aminosuccinic acid" "aspartate" );

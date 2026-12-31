@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group C; count 1; } { group ACH; count 17; } { group AC; count 3; } { group OH; count 1; } { group ACNH2; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group C; count 1; } { group ACH; count 17; } { group AC; count 3; } { group ACNH2; count 4; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 1; } { group dCH_ring; count 17; } { group dC_ring; count 7; } { group OH; count 1; } { group NH2; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "spirit blue base" "aniline; tris(4-aminophenyl)methanol" "benzenemethanol, 4-amino-alpha,alpha-bis(4-aminophenyl)-, reaction products with aniline" "benzenemethanol, 4-amino-alpha,alpha-bis(4-aminophenyl)-, reactionproducts with aniline" );

@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH; count 1; } { group CH3O; count 2; } { group CH2CN; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH; count 1; } { group CH3O; count 2; } { group CH2CN; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group O; count 2; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3,3-dimethoxypropionitrile" "3,3-dimethoxy-propionitrile" "3,3-dimethoxypropiononitrile" "propanenitrile,3,3-dimethoxy-" "propanenitrile, 3,3-dimethoxy-" "cyanoacetaldehyde dimethyl acetal" );

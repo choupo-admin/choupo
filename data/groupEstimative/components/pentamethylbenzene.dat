@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 1; } { group ACCH3; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 1; } { group ACCH3; count 5; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 5; } { group dCH_ring; count 1; } { group dC_ring; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2,3,4,5-pentamethylbenzene" "benzene, pentamethyl-" "benzene, 1,2,3,4,5-pentamethyl-" "pentamethylbenzol" "agn-pc-00mbh7" "agn-pc-0d5xo8" "1,3,4,5-pentamethylbenzene" "1,2,3,4,5-pentamethyl-benzene" "1,2,3,4,5-pentamethylcyclohexa-1,3,5-triene" );

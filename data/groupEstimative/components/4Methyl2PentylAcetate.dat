@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 2; } { group CH3COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 2; } { group CH3COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 1; } { group CH; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-methylpentan-2-yl ethanoate" "1,3-dimethylbutyl acetate" "methylamyl acetate" "methyl amyl acetate" "2-pentanol, 4-methyl-, acetate" "methylisoamyl acetate" "4-methyl-2-amyl acetate" "sec-hexyl acetate" "1,3-dimethylbutyl ethanoate" "methylisobutylcarbinol acetate" "methylisobutylcarbinyl acetate" "4-methyl-2-pentanol, acetate" );

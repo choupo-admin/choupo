@@ -78,6 +78,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 6; } { group AC; count 2; } { group ACCl; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 6; } { group AC; count 2; } { group ACCl; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 6; } { group dC_ring; count 6; } { group Cl; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2-bis(chloranyl)-3-(3,4-dichlorophenyl)benzene" "1,1'-biphenyl, 2,3,3',4'-tetrachloro-" "2,3,3',4'-tetrachloro-1,1'-biphenyl" "1,1'-biphenyl,2,3,3',4'-tetrachloro-" "1,2-dichloro-3-(3,4-dichlorophenyl)benzene" "2,3,3',4'-tetrachloro-1,1'-biphenyl;2,3,3',4'-tetrachlorobiphenyl; 3,4,2',3'-tetrachlorobiphenyl; pcb 56" );

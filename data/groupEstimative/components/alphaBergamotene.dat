@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 4; } { group CH; count 2; } { group C; count 1; } { group CH=C; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 2; } { group CH=C; count 2; } { group c-CH2; count 2; } { group c-CH; count 2; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 2; } { group dCH; count 1; } { group dC; count 1; } { group CH2_ring; count 2; } { group CH_ring; count 2; } { group C_ring; count 1; } { group dCH_ring; count 1; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4,6-dimethyl-6-(4-methylpent-3-enyl)bicyclo[3.1.1]hept-3-ene" "bicyclo[3.1.1]hept-2-ene, 2,6-dimethyl-6-(4-methyl-3-pentenyl)-" "2-norpinene, 2,6-dimethyl-6-(4-methyl-3-pentenyl)" "2-norpinene, 2,6-dimethyl-6-(4-methyl-3-pentenyl)-" "2,6-dimethyl-6-(4-methyl-3-pentenyl)bicyclo[3.1.1]hept-2-ene" "2,6-dimethyl-6-(4-methyl-3-pentenyl)bicyclo(3.1.1)hept-2-ene" "bicyclo(3.1.1)hept-2-ene, 2,6-dimethyl-6-(4-methyl-3-pentenyl)-" ".alpha.-trans-bergamotene" "trans-.alpha.-bergamotene" "agn-pc-00ocg5" "2,6-dimethyl-6-(4-methylpent-3-en-1-yl)bicyclo[3.1.1]hept-2-ene" );

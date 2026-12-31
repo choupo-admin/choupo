@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 4; } { group CH2NH; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2NH; count 4; } { group c-CH2; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 8; } { group NH_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,4,7,10-tetrazacyclododecane" "1,4,7,10-tetraazacyclododecane" "cyclen ips1" "tetraaza-12-crown-4" "g00008-watson-int" "[12]anen4" "294-90-6 cyclen" "tpc-m003" "1,4,7,10tetraaza-cyclododecane" "wt665" "1,4,7,10-tetraaza-cyclododecane" "1,4,7,10-tetracyclododecane" );

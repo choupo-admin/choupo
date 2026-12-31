@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 2; } { group CH; count 1; } { group CHO; count 1; } { group FCH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHO; count 1; } { group c-CH2OCH2; count 1; } { group c-CH2; count 1; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 3; } { group CH_ring; count 1; } { group O_ring; count 1; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "oxolane-3-carbaldehyde" "3-furancarboxaldehyde, tetrahydro-" "tetrahydro-3-furancarbaldehyde" "tetrahydrofuran-3-carboxaldehyde solution" "3-furaldehyde,tetrahydro- (6ci); tetrahydro-3-furancarboxaldehyde" );

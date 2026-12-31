@@ -74,6 +74,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 7; } { group OH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 7; } { group OH_p; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 7; } { group OH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "heptane-1,7-diol" "heptamethylene glycol" "1,7-dihydroxyheptane" "alpha,omega-heptanediol" ".alpha.,.omega.-heptanediol" "p195" "alpha,omega-heptanediol;heptane-1,7-diol;omega-heptanediol;?,?-heptanediol;" );

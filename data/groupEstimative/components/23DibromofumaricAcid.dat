@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group COOH; count 2; } { group Br; count 2; } { group C=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group COOH; count 2; } { group Br; count 2; } { group C=C; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dC; count 2; } { group Br; count 2; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3-bis(bromanyl)but-2-enedioic acid" "2-butenedioic acid, 2,3-dibromo-, (2z)-" "2,3-dibromobut-2-enedioic acid" "2-butenedioic acid,2,3-dibromo-, (2z)-" "2-butenedioicacid, 2,3-dibromo-, (z)-;" );

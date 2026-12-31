@@ -50,6 +50,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 4; } { group AC; count 8; } { group Br; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 8; } { group Br; count 6; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 4; } { group dC_ring; count 8; } { group Br; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2,4-tris(bromanyl)-5-[2,4,5-tris(bromanyl)phenyl]benzene" "2,2',4,4',5,5'-hexabromobiphenyl" "2,2',4,4',5,5'-hexabromo-1,1'-biphenyl" "1,1'-biphenyl, 2,2',4,4',5,5'-hexabromo-" "polybrominated biphenyl mixture" "2,4,5,2',4',5'-hexabromobiphenyl" "2,2'4,4'5,5'-hexabromo-1,1'-biphenyl" "2,2'4,4',5,5'-hexabromo-1,1'-biphenyl" "brominated biphenyl" "polybrominated biphenyl" "polybrominated biphenyl (ff-1)" "1,1'-biphenyl,2,2',4,4',5,5'-hexabromo-" );

@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 2; } { group CH3CO; count 1; } { group CH2CN; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH3CO; count 1; } { group CH2CN; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 3; } { group CdO; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "5-oxidanylidenehexanenitrile" "5-ketohexanenitrile" "hexanenitrile, 5-oxo-" "5-oxohexanonitrile" "5-oxo-hexanenitrile" "4-acetylbutyronitrile" "4-acetylbutyronitrile;5-ketohexanenitrile;5-oxohexanenitrile;5-oxo-hexanenitril;ketohexanenitrile;5-oxohexanonitrile;5-ketohexanenitrile 95+%" );

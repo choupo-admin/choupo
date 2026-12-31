@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH=CH; count 1; } { group ACH; count 5; } { group AC; count 1; } { group C5H4N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 1; } { group ACH; count 7; } { group AC; count 2; } { group AC2H2N; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH; count 2; } { group dCH_ring; count 9; } { group dC_ring; count 2; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-(2-phenylethenyl)pyridine" "pyridine,3-(2-phenylethenyl)-" "3-stilbazole(6ci); pyridine, 3-styryl- (7ci,8ci); 1-phenyl-2-(3'-pyridyl)-ethylene;3-styrylpyridine; b-(3-pyridyl)styrene" );

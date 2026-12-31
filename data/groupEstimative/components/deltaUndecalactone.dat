@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 7; } { group CH; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 5; } { group CH2COO; count 1; } { group c-CH2; count 2; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 5; } { group CH2_ring; count 3; } { group CH_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "6-hexyloxan-2-one" "2h-pyran-2-one, 6-hexyltetrahydro-" "5-undecanolide" "undecanolide-1,5" "delta-undecanolactone" "5-hydroxyundecanoic acid lactone" "delta-hexylvalerolactone" "undecanoic delta-lactone" "6-hexyltetrahydro-2h-pyran-2-one" ".delta.-hexylvalerolactone" "2h-pyran-2-one, tetrahydro-3-hexyl-" "5-hexyl-5-hydroxypentanoic acid lactone" );

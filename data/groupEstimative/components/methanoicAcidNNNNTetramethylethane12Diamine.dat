@@ -21,6 +21,7 @@ MW          208.258;      // g/mol [origin=calculated method=formula-sum]
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH3N; count 2; } { group HCOOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CH3N; count 2; } { group HCOOH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 2; } { group COOH; count 2; } { group N; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "formic acid, compd. with n,n,n',n'-tetramethyl-1,2-ethanediamine (2:1)" "formic acid, compd. with n,n,n,n-tetramethyl-1,2-ethanediamine (2:1)" "formic acid, compd. with n1,n1,n2,n2-tetramethyl-1,2-ethanediamine (2:1)" );

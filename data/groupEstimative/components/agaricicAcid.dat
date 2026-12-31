@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 16; } { group CH; count 1; } { group C; count 1; } { group OH; count 1; } { group COOH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 16; } { group CH; count 1; } { group C; count 1; } { group COOH; count 3; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 16; } { group CH; count 1; } { group C; count 1; } { group OH; count 1; } { group COOH; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-oxidanylnonadecane-1,2,3-tricarboxylic acid" "agaricin" "agaric acid" "agaricinic acid" "laricic acid" "agaricinsaeure" "alpha-cetylcitric acid" "n-hexadecylcitric acid" "2-hydroxynonadecane-1,2,3-tricarboxylic acid" "1,2,3-nonadecanetricarboxylic acid, 2-hydroxy-" ".alpha.-cetylcitric acid" "2-hydroxy-1,2,3-nonadecanetricarboxylic acid" );

@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 10; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 10; } { group COOH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 10; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,12-dodecanedioic acid" "1,10-decanedicarboxylic acid" "decamethylenedicarboxylic acid" "1,10-dicarboxydecane" "decane-1,10-dicarboxylic acid" "n-dodecanedioate" "corfree m 2" "n-dodecanedioic acid" "1,12-dodecanedioate" "n-dodecane-a,w-dioate" "sl-ah" "decamethylenedicarboxylate" );

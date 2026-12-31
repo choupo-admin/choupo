@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group OH; count 1; } { group CH3CO; count 1; } { group C_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH3CO; count 1; } { group CtripleC; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group tC; count 2; } { group OH; count 1; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "5-oxidanylpent-4-yn-2-one" "1-hydroxy-2-pentyne-4-one" "4-pentyn-2-one, 5-hydroxy-" "4-pentyn-2-one,5-hydroxy-" "5-hydroxy-4-pentyn-2-one" );

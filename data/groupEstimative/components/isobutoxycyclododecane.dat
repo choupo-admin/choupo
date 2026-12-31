@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 11; } { group CH; count 2; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH; count 1; } { group CH2O; count 1; } { group c-CH2; count 11; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group CH2_ring; count 11; } { group CH_ring; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-methylpropoxycyclododecane" "cyclododecane, (2-methylpropoxy)-" "cyclododecyl isobutyl ether" "(2-methylpropoxy)cyclododecane" "cyclododecane,(2-methylpropoxy)-" "ether,cyclododecyl isobutyl (7ci,8ci); (2-methylpropoxy)cyclododecane" );

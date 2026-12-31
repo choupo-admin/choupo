@@ -79,6 +79,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 2; } { group CH=CH; count 1; } { group Br; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH=CH; count 1; } { group Br; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group dCH; count 2; } { group Br; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(e)-1,4-bis(bromanyl)but-2-ene" "(e)-1,4-dibromo-2-butene" "(e)-1,4-dibromobut-2-ene" "2-butene, 1,4-dibromo-" "dibromobutene" "(2e)-1,4-dibromobut-2-ene" "1,4-dibromobut-2-ene" "trans-1,4-dibromobut-2-ene" "tl 80" "2-butene, 1,4-dibromo-, (2e)-" "2-butene, 1,4-dibromo-, (e)-" "2-butene, 1,4-dibromo-, trans-" );

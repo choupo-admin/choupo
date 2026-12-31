@@ -82,6 +82,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 4; } { group C_C; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 4; } { group CtripleC; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 4; } { group tC; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl oct-2-ynoate" "folione" "methyl heptine carbonate" "2-octynoic acid, methyl ester" "methyl 2-octynate" "methyl 2-octinate" "vert de violette, artificial" "methyl hept-1-yne-1-carboxylate" "methyl pentylacetylenecarboxylate" "octynoic acid, methyl ester" "2-octynoic acid methyl ester" "methyl 1-heptyne-1-carboxylate" );

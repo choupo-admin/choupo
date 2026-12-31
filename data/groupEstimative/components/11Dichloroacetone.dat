@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3CO; count 1; } { group CHCl2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3CO; count 1; } { group CHCl2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH; count 1; } { group Cl; count 2; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1-bis(chloranyl)propan-2-one" "1,1-dichloro-2-propanone" "2-propanone, 1,1-dichloro-" "1,1-dichloropropanone" "dichloromethyl methyl ketone" ".alpha.,.alpha.-dichloroacetone" "alpha,alpha-dichloroacetone" "1,1-dca" "dichloropropanone" "asym-dichloroacetone" "sgqdbhaqbs]tp@" "2-propanone, dichloro-" );

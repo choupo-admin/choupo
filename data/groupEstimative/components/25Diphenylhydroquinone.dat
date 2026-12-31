@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 12; } { group AC; count 4; } { group ACOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 12; } { group AC; count 4; } { group ACOH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 12; } { group dC_ring; count 6; } { group OH_phenol; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,5-diphenylbenzene-1,4-diol" "p-terphenyl-2',5'-diol" "[1,1':4',1''-terphenyl]-2',5'-diol" "(1,1':4',1''-terphenyl)-2',5'-diol" "hydroquinone,5-diphenyl-" "hydroquinone, 2,5-diphenyl-" "[1,1''-terphenyl]-2',5'-diol" );

@@ -77,6 +77,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 29; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 29; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 29; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "untriacontane" "n-hentriacontane" "hentriacontan" "n-hentriacontanone" "CH3-[CH2]29-ch3" "CH3-(CH2)29-CH3" "hentriacontane; untriacontane; n-hentriacontane" "CHEMBL257490" "hentriacontane, analytical standard" "HY-N9971" "N-c-31" "STL564734" );

@@ -80,6 +80,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 1; } { group OH; count 1; } { group CF3; count 1; } { group CF2; count 7; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group OH_p; count 1; } { group CF3; count 1; } { group CF2; count 7; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group C; count 8; } { group F; count 17; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,9-heptadecakis(fluoranyl)nonan-1-ol" "1h,1h-perfluoro-1-nonanol" "2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,9-heptadecafluoro-1-nonanol" "1h,1h-perfluorononan-1-ol" "1h,1h-heptadecafluoro-1-nonanol" "2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,9-heptadecafluorononan-1-ol" "1h,1h-heptadecafluorononanol" "1-nonanol, 2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,9-heptadecafluoro-" "1-nonanol,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,9-heptadecafluoro-" "2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,9-heptadecafluoro-1-nonanol;1,1-dihydroperfluoronon-1-yl alcohol;perfluorooctylmethanol;1h,1h-perfluoro-1-nonanol;1,1-dihydroperfluoro-1-nonanol;(heptadecafluorooctyl)methanol;" );

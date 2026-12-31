@@ -66,6 +66,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 8; } { group AC; count 2; } { group ACOH; count 1; } { group ACNH2; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 8; } { group AC; count 2; } { group ACOH; count 1; } { group ACNH2; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 8; } { group dC_ring; count 4; } { group OH_phenol; count 1; } { group COO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "phenyl 4-azanyl-2-oxidanyl-benzoate" "fenamisal" "phenyl pas" "tebamyn" "tebanyl" "p-aminosalol" "tebamin-leo" "pheny-pas-tebamin" "tebamin" "phenyl aminosalicylate" "phenyl-pas-tebamin" "phenyl p-aminosalicylate" );

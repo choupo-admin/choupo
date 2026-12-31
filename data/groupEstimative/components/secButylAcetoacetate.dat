@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group CH3CO; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group CH3CO; count 1; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group CdO; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "butan-2-yl 3-oxidanylidenebutanoate" "acetoacetic acid, sec-butyl ester" "butanoic acid, 3-oxo-, 1-methylpropyl ester" "butan-2-yl 3-oxobutanoate" "acetoacetic acid sec-butyl ester" "butanoic acid, 3-oxo-,1-methylpropyl ester" "acetoaceticacid, sec-butyl ester (7ci,8ci);sec-butyl acetoacetate;" );

@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 5; } { group CH; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 3; } { group CH2COO; count 1; } { group c-CH2; count 2; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 3; } { group CH2_ring; count 3; } { group CH_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "6-butyloxan-2-one" "2h-pyran-2-one, 6-butyltetrahydro-" ".delta. nonalactone" "5-hydroxynonanoic acid, lactone" "5-nonalactone" "a-nonalactone" "5-nonanolide" "hydroxynonanoic acid delta-lactone" "delta-nonanolactone" "delta-pelargonolactone" "2h-pyran-2-one, 6-butyltetrahydro-, (r)-" "2h-pyran-2-one, 6-butyltetrahydro-, (s)-" );

@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 2; } { group CH3O; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH3O; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group Br; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-bromanyl-2-methoxy-ethane" "1-bromo-2-methoxyethane" "2-methoxyethyl bromide" "ethane, 1-bromo-2-methoxy-" "1-bromo-2-methoxy-ethane" "2-bromoethoxymethane" "2-bromoethylmethyl ether" "2-bromoethylmethyl-ether" "1-methoxy-2-bromoethane" "2-bromo-1-methoxyethane" "2-bromo ethyl methyl ether" "ether, 2-bromoethyl methyl" );

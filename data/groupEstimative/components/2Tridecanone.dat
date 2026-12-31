@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 10; } { group CH3CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 10; } { group CH3CO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 10; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tridecan-2-one" "methyl undecyl ketone" "mathyl undecyl kepoje" "tridecanone" "hendecyl methyl ketone" "2-tridecanone (natural)" "2-tridecankje" "tridec-12-en-2-one" "h645" "methylundecyl ketone;tridecan-2-one;tridecanone-2;" "2td" );

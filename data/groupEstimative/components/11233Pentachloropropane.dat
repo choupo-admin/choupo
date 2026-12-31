@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CHCl; count 1; } { group CHCl2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHCl; count 1; } { group CHCl2; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH; count 3; } { group Cl; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,2,3,3-pentakis(chloranyl)propane" "propane, 1,1,2,3,3-pentachloro-" "panvcebtpstuel-uhfffaoysa-" );

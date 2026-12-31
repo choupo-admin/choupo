@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 6; } { group CH; count 8; } { group Br; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH; count 2; } { group Br; count 6; } { group c-CH2; count 6; } { group c-CH; count 6; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH; count 2; } { group CH2_ring; count 6; } { group CH_ring; count 6; } { group Br; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-[2-[3,4-bis(bromanyl)cyclohexyl]-1,2-bis(bromanyl)ethyl]-1,2-bis(bromanyl)cyclohexane" "cyclohexane, 1,1'-(1,2-dibromo-1,2-ethanediyl)bis(3,4-dibromo-" "cyclohexane, 1,1'-(1,2-dibromo-1,2-ethanediyl)bis[3,4-dibromo-" "1,1'-(1,2-dibromo-1,2-ethanediyl)bis(3,4-dibromocyclohexane)" "1,2-dibromo-4-[1,2-dibromo-2-(3,4-dibromocyclohexyl)ethyl]cyclohexane" );

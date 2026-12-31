@@ -75,6 +75,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CF3; count 3; } { group CF2; count 1; } { group CF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CF3; count 3; } { group CF2; count 1; } { group CF; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 5; } { group F; count 12; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,1,2,2,3,4,4,4-nonakis(fluoranyl)-3-(trifluoromethyl)butane" "perflisopent" "1,1,1,2,2,3,4,4,4-nonafluoro-3-(trifluoromethyl)butane" "butane, 1,1,1,2,3,3,4,4,4-nonafluoro-2-(trifluoromethyl)-" "perflisopent (usan/inn)" );

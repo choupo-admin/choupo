@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 2; } { group COOH; count 1; } { group Br; count 1; } { group ACF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 2; } { group COOH; count 1; } { group Br; count 1; } { group ACF; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group F; count 1; } { group Br; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-bromanyl-4-fluoranyl-benzoic acid" "4-fluoro-2-bromobenzoic acid" "2-bromo-4-fluorbenzoic acid" "benzoic acid, 2-bromo-4-fluoro-" "2-bromo-4-fluorobenzoicacid" "benzoicacid, 2-bromo-4-fluoro-" "rrkpmlzrlktdqv-uhfffaoysa-" "buttpark 18\02-85" "wt481" "l204" "1006-41-3 2-bromo-4-fluorobenzoic acid" "2-bromo-4-fluorobenzoicacid;4-fluoro-2-bromobenzoic acid;" );

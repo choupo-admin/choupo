@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 3; } { group OH; count 1; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group OH_p; count 1; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 3; } { group OH; count 1; } { group CdO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-oxidanylbutanamide" "4-hydroxybutyramide" "4-hydroxybutanamide" "4-hydroxy-butyramide" "butyramide, 4-hydroxy-" "4-hydroxybutyric acid amide" "hydroxybutyramide" "4-hydroxybutryamide" "gamma-hydroxybutyramide" ".gamma.-hydroxybutyramide" );

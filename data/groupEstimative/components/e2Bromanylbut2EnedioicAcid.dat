@@ -46,5 +46,6 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH=C; count 1; } { group COOH; count 2; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=C; count 1; } { group COOH; count 2; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH; count 1; } { group dC; count 1; } { group Br; count 1; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }

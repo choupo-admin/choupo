@@ -89,6 +89,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group ACH; count 5; } { group AC; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group ACH; count 5; } { group AC; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "benzoic acid, ethyl ester" "ethyl benzenecarboxylate" "benzoic ether" "benzoyl ethyl ether" "benzoic acid ethyl ester" "ethyl benzoate (natural)" "benzoic acid, c9-11-alkyl esters" "benzoic acid, c12-13-alkyl esters" "benzoic acid, c14-15-alkyl esters" "ethylester kyseliny benzoove" );

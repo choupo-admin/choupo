@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group I; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group I; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-iodanyl-3-methyl-butane" "1-iodo-3-methylbutane" "isopentyl iodide" "butane, 1-iodo-3-methyl-" "iso-amyliodide" "3-methylbutyliodide" "1-iodo-3-methyl butane" "1-jod-3-methylbutan" "isoamyl iodide; isopentyl iodide" "buzzuhjodkqytf-uhfffaoysa-" "1-iodo-3-methylbutane;3-methyl-1-iodobutane;3-methylbutyliodide;4-iodo-2-methylbutane;iso-amyliodide;isoamyl iodide;isopentyl iodide;" );

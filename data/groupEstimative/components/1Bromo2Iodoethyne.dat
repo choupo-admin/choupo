@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group I; count 1; } { group Br; count 1; } { group C_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group I; count 1; } { group Br; count 1; } { group CtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group tC; count 2; } { group Br; count 1; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-bromanyl-2-iodanyl-ethyne" "1-bromo-2-iodoacetylene" "brc.equiv.ci" "bromoiodoacetylene" );

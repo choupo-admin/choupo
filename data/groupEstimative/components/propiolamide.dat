@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH_C; count 1; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHtripleC; count 1; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group tCH; count 1; } { group tC; count 1; } { group CdO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "prop-2-ynamide" "propynoic acid amide" "2-propynamide" "propiolic acid amide" "hc.equiv.cconh2" "2-propynamide (9ci)" "hc.$.cconh2" "propynoic acid amide, propynamide" );

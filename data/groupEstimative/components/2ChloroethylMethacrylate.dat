@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH2=C; count 1; } { group CH2Cl; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH2=C; count 1; } { group CH2Cl; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group dCH2; count 1; } { group dC; count 1; } { group Cl; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-chloroethyl 2-methylprop-2-enoate" ".beta.-chloroethyl methacrylate" "2-propenoic acid, 2-methyl-, 2-chloroethyl ester" "chloroethyl methacrylate" "methacrylic acid, 2-chloroethyl ester" "methacrylic acid beta-chloroethyl ester" "methacrylic acid .beta.-chloroethyl ester" "2-propenoic acid,2-methyl-, 2-chloroethyl ester" );

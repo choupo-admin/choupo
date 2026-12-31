@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2=CH; count 1; } { group CHCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2=CH; count 1; } { group CHCl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-chloranylbut-1-ene" "1-butene, 3-chloro-" "3-chlorobut-1-ene" "1-methylallyl chloride" ".alpha.-methallyl chloride" "alpha-methallyl chloride" "alpha-methylallyl chloride" "gamma-chloro-alpha-butylene" "sjphadiluh@" ".alpha.-methylallyl chloride" ".gamma.-chloro-.alpha.-butylene" );

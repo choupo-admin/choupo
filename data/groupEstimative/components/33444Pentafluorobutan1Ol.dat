@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 2; } { group OH; count 1; } { group CF3; count 1; } { group CF2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group OH_p; count 1; } { group CF3; count 1; } { group CF2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group C; count 2; } { group F; count 5; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3,3,4,4,4-pentakis(fluoranyl)butan-1-ol" "1-butanol, 3,3,4,4,4-pentafluoro-" "pentafluorobutanol-1" "2-(perfluoroethyl)ethanol;" "3,3,4,4,4-pentafluorobutanol-1" "1,1,2,2-tetrahydroperfluoro-1-butanol" );

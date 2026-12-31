@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 3; } { group CH; count 1; } { group C; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 3; } { group CH; count 1; } { group C; count 1; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 3; } { group CH; count 1; } { group C; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3,5,5-trimethylhexan-1-ol" "nonylol" "1-hexanol, 3,5,5-trimethyl-" "3,5,5-trimethylhexyl alcohol" "3,5-trimethylhexanol" "3,5-trimethyl-1-hexanol" "1-hexanol,5,5-trimethyl-" "i-nonyl alcohol" "trimethylhexyl alcohol" "1-hexanol,3,5,5-trimethyl-" "3,5,5-trimethyl-1-hexanol, tech" );

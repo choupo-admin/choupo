@@ -87,6 +87,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 3; } { group CH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group c-CH2; count 3; } { group c-CH; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2_ring; count 3; } { group CH_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "cyclohexane, 1,2,4-trimethyl-" "cyclohexane, 1,2,4-trimethyl-, trans,cis-" "1,4-trimethylcyclohexane" "cyclohexane,2,4-trimethyl-" "1,2,4-trimethyl cyclohexane" "cyclohexane, 1,2,4-trimethyl-, (1.alpha.,2.beta.,4.beta.)-" "cyclohexane, 1,2,4-trimethyl-, (1r,2r,4r)-rel-" "1,2,4-trimethylcyclohexane mixture of isomers" "1,2,4-trimethylcyclohexane, mixture of isomers" "cyclohexane, 1,2,4-trimethyl- (8ci)(9ci)" "cyclohexane, 1,2,4-trimethyl-, (1alpha,2beta,4beta)-" );

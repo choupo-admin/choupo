@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 9; } { group OH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 9; } { group OH_p; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 9; } { group OH; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "10-oxidanyldecanoic acid" "decanoic acid, 10-hydroxy-" "10-oh-capric acid" "10-hydroxycapric acid" "10-oh-decanoic acid" "10-hydroxy capric acid" "10-hydroxy-decanoic acid" "decanoic acid,10-hydroxy-" );

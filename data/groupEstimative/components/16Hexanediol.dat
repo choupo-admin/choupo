@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 6; } { group OH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 6; } { group OH_p; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 6; } { group OH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "hexane-1,6-diol" "hexamethylene glycol" "hexamethylenediol" "1,6-dihydroxyhexane" ".alpha.,.omega.-hexanediol" "alpha,omega-hexanediol" "1,6-hexylene glycol" "1,6-hexanediol solution" "hez" ".omega.-hexanediol" "agn-pc-0cri4t" );

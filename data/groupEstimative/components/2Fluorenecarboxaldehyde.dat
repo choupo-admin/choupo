@@ -80,6 +80,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 7; } { group AC; count 4; } { group ACCH2; count 1; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 7; } { group AC; count 5; } { group CHO; count 1; } { group c-CH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 1; } { group dCH_ring; count 7; } { group dC_ring; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "9h-fluorene-2-carbaldehyde" "fluorene-2-carboxaldehyde" "fluorene-2-carbaldehyde" "9h-fluorene-2-carboxaldehyde" "fluorene-2-carboxaldehyde;2-fluorenecarboxaldehyde;2-formyl-9h-fluorene;" );

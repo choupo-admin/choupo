@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 6; } { group CH2SH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 6; } { group CH2SH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 7; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "octane-1-thiol" "n-octyl mercaptan" "1-mercaptooctane" "octyl mercaptan" "octylmercaptan" "octylthiol" "1-octylthiol" "n-octanethiol" "n-octanethiolate" "n-octylmercaptan" "mercaptan c8" "nanothinks(tm) 8" );

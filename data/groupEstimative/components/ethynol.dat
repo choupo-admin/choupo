@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group OH; count 1; } { group CH_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHtripleC; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group tCH; count 1; } { group tC; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ynol" "ethynylalcohol" "ynols" "hydroxyacetylene" "ethynyl alcohol" "alk-1-yn-1-ols" "ethynol (8ci,9ci)" "ethynylalcohol; hydroxyacetylene" );

@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group CH2O; count 1; } { group CH2NH2; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH2O; count 1; } { group CH2NH2; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 3; } { group CH; count 1; } { group O; count 1; } { group COOH; count 1; } { group NH2; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-azanyl-3-(2-azanylethoxy)propanoic acid" "(l)-3-(2-aminoethoxy)alanine" "o-(2-aminoethyl)-l-serine" "alanine, 3-(2-aminoethoxy)-, l-" "3-(2-aminoethoxy)alanine" "aminoethylserine" "o-(2-aminoethyl)serine" "l-serine, o-(2-aminoethyl)-" "l-serine, o-(2-aminoethyl)- (9ci)" "2-amino-3-(2-aminoethoxy)propanoic acid" );

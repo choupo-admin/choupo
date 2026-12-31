@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2Cl; count 1; } { group I; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2Cl; count 1; } { group I; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group Cl; count 1; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "chloranyl(iodanyl)methane" "chloro(iodo)methane" "methane, chloroiodo-" "chlor(iod)methan" "chloro-iodomethane" "chloromethyl iodide" "chloro-iodo-methane" "qmablxaih@" "chloro-iodo-methane;" "methylene chloroiodide" "pjgjqvrxeuvaft-uhfffaoysa-" "chloroiodomethane, stab. with copper" );

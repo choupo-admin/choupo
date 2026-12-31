@@ -47,6 +47,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 3; } { group COOH; count 2; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 3; } { group COOH; count 2; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Br; count 1; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-bromanylphthalic acid" "4-bromophthalicacid" "4-bromobenzene-1,2-dicarboxylic acid" "1,2-benzenedicarboxylic acid, 4-bromo-" "1,2-benzenedicarboxylicacid, 4-bromo-" "q268" );

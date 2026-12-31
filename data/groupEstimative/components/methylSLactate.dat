@@ -89,6 +89,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH; count 1; } { group OH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH; count 1; } { group COO; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH; count 1; } { group OH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl (2s)-2-oxidanylpropanoate" "(s)-lactic acid methyl ester" "(-)-methyl l-lactate" "propanoic acid, 2-hydroxy-, methyl ester, (2s)-" "methyl (r)-lactate" "methyl l-lactate" "d-lactate methyl ester" "d-lactic acid methyl ester" "(s)-methyl lactate" "(-)-methyl lactate" "propanoic acid, 2-hydroxy-, methyl ester, (s)-" "methyl l-(-)-lactate" );

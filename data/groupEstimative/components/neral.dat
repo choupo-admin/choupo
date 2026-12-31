@@ -89,6 +89,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 2; } { group CH=C; count 2; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 2; } { group CH=C; count 2; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 2; } { group dCH; count 2; } { group dC; count 2; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2z)-3,7-dimethylocta-2,6-dienal" "cis-citral" "neroli aldehyde" "citral b" "2,6-octadienal, 3,7-dimethyl-, (z)-" "(z)-3,7-dimethylocta-2,6-dienal" "2,6-octadienal, 3,7-dimethyl-, (2z)-" ".beta.-citral" "3,7-dimethylocta-2,6-dienal" "beta-citral" "(z)-citral" "(z)-neral" );

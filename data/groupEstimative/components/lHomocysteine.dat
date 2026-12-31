@@ -53,6 +53,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } { group CH2SH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } { group CH2SH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group CH; count 1; } { group COOH; count 1; } { group NH2; count 1; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2s)-2-azanyl-4-sulfanyl-butanoic acid" "homocysteine" "(2s)-2-amino-4-sulfanylbutanoic acid" "2-amino-4-mercapto-butyric acid" "l-2-amino-4-mercaptobutyric acid" "hcs" "butyric acid, 2-amino-4-mercapto-" "hcy" "homocysteine (van)" "2-amino-4-mercaptobutyric acid (van)" "butyric acid, 2-amino-4-mercapto- (8ci)" "butanoic acid, 2-amino-4-mercapto- (van)" );

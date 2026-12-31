@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 3; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-ethylsulfanylpropane" "propane, 1-(ethylthio)-" "sulfide, ethyl propyl" "ethyl n-propyl sulfide" "1-(ethylthio)propane" "propyl ethyl sulfide" "3-thiahexane" "ethyl propyl sulphide" "ethyl propyl thio ether" "r576" );

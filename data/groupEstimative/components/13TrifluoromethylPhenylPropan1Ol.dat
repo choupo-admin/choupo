@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group ACH; count 4; } { group AC; count 1; } { group ACCH; count 1; } { group OH; count 1; } { group CF3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group ACH; count 4; } { group AC; count 1; } { group ACCH; count 1; } { group CF3; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group C; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group F; count 3; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-((3-trifluoromethyl)phenyl)propanol-1" "1-[(3-trifluoromethyl)phenyl]propanol-1" "3-trifluoromethylphenylpropanol" "1-[3-(trifluoromethyl)phenyl]propanol-1" "1-[3-(trifluoromethyl)phenyl]-1-propanol" "(1s)-1-[3-(trifluoromethyl)phenyl]propan-1-ol" "benzylalcohol, a-ethyl-m-(trifluoromethyl)-(8ci); 1-(3-trifluoromethylphenyl)-1-propanol" );

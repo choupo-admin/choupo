@@ -69,6 +69,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CF3; count 3; } { group CF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CF3; count 3; } { group CF; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 4; } { group F; count 10; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,1,2,3,3,3-heptakis(fluoranyl)-2-(trifluoromethyl)propane" "1,1,1,2,3,3,3-heptafluoro-2-(trifluoromethyl)propane" "perflisobutane" "perfluoroisobutane" "coqiqrbkegprsg-uhfffaoysa-" "propane,1,1,1,2,3,3,3-heptafluoro-2-(trifluoromethyl)-" "propane, 1,1,1,2,3,3,3-heptafluoro-2-(trifluoromethyl)-" "propane,heptafluoro-2-(trifluoromethyl)- (6ci,7ci,8ci);2-(trifluoromethyl)perfluoropropane; decafluoro-2-methylpropane;decafluoroisobutane; fluorotris(trifluoromethyl)methane; perflisobutane;perfluoroisobutane" );

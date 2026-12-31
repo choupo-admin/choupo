@@ -71,6 +71,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 12; } { group OH; count 2; } { group CON_CH2_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 12; } { group OH_p; count 2; } { group AM_CH2_2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 14; } { group OH; count 2; } { group CdO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "lauric diethanolamide" "standamidd ld" "lauryl diethanolamide" "rolamid cd" "dodecanamide, n,n-bis(2-hydroxyethyl)-" "condensate pl" "lankrostat jp" "comperlan ld" "incromide lr" "mackamide ll" "standamid ld" "alkamide le" );

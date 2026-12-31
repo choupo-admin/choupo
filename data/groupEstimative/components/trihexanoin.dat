@@ -85,6 +85,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 11; } { group CH; count 1; } { group CH2COO; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 11; } { group CH; count 1; } { group CH2COO; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 14; } { group CH; count 1; } { group COO; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3-di(hexanoyloxy)propyl hexanoate" "glycerol trihexanoate" "tricaproin" "tricapronin" "hexanoin, tri-" "caproic triglyceride" "glycerol tricaproate" "glyceryl tricaproate" "trihexanoyl glycerol" "palmitic acid triglyceride" "hexanoic acid, 1,2,3-propanetriyl ester" "tricaproylglycerol" );

@@ -21,6 +21,7 @@ MW          191.042;      // g/mol [origin=calculated method=formula-sum]
 groups
 {
     unifac ( { group CHO; count 1; } { group Br; count 1; } { group C4H2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 1; } { group AC; count 1; } { group CHO; count 1; } { group Br; count 1; } { group AC2HS; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 2; } { group dC_ring; count 2; } { group Br; count 1; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-bromanylthiophene-2-carbaldehyde" "4-bromothiophene-2-carboxaldehyde" "4-bromothiophene-2-carbaldehyde" "4-bromo-2-thiophenecarboxaldehyde" "4-bromo-2-formylthiophene" "4-bromo-2-thiophene carboxaldehyde" "4-bromothiophene-2-aldehyde" "4-bromthiophen-2-carbaldehyd" "4-bromo-2-thiophenecarbaldehyde" "4-bromo-thiophene-2-carbaldehyde" "4-bromo2-thiophenecarboxaldehyde" "4-bromothiophen-2-carboxaldehyde" );

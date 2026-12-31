@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 10; } { group AC; count 1; } { group ACCH2; count 1; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 10; } { group AC; count 1; } { group ACCH2; count 1; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "phenylmethoxymethylbenzene" "dibenzyl ether" "benzyl oxide" "plastikator ba" "ba (plasticizer)" "dibenzylether" "benzene, 1,1'-[oxybis(methylene)]bis-" "ether, dibenzyl" "plasticator ba" "1,1-oxybis methylene, bis benzene" "(oxybis(methylene))dibenzene" "1,1-oxybismethylene, bis benzene" );

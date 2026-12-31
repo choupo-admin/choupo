@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 4; } { group AC; count 1; } { group ACCl; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 1; } { group ACCl; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 4; } { group dC_ring; count 2; } { group Cl; count 1; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-bromanyl-4-chloranyl-benzene" "1-bromo-4-chlorobenzene" "p-bromochlorobenzene" "4-chlorobromobenzene" "benzene, 1-bromo-4-chloro-" "p-chlorophenyl bromide" "p-chlorobromobenzene" "4-chlorophenyl bromide" "1-chloro-4-bromobenzene" "4-chloro-1-bromobenzene" "p-bromoclorobenzene" "p-bromophenyl chloride" );

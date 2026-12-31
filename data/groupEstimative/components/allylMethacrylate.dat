@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH2=CH; count 1; } { group CH2=C; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH2=CH; count 1; } { group CH2=C; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH2; count 2; } { group dCH; count 1; } { group dC; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "prop-2-enyl 2-methylprop-2-enoate" "methacrylic acid, allyl ester" "ageflex ama" "2-propenoic acid, 2-methyl-, 2-propenyl ester" "prop-2-en-1-yl 2-methylprop-2-enoate" "2-propenoic acid, 2-methyl-, 2-propen-1-yl ester" "allyl 2-methylacrylate" "methacrylic acid allyl ester" "allylester kyseliny methakrylove" "methacrylic acid, allyl ester (8ci)" );

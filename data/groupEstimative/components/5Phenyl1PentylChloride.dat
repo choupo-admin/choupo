@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 3; } { group ACH; count 5; } { group ACCH2; count 1; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group ACH; count 5; } { group ACCH2; count 1; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 5; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "5-chloranylpentylbenzene" "(5-chloropentyl)benzene" "1-chloro-5-phenylpentane" "5-chloropentylbenzene" "benzene,(5-chloropentyl)-" "5-phenylpentylchloride" "benzene, (5-chloropentyl)-" "5-phenylpentyl chloride" "(5-chloropentyl)benzene;1-chloro-5-phenylpentane;5-phenyl-1-chloropentane;5-phenylpentyl chloride;" );

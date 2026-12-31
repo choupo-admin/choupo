@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 2; } { group ACH; count 5; } { group ACCH2; count 1; } { group CH3COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group ACH; count 5; } { group ACCH2; count 1; } { group CH3COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 3; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-phenylpropyl ethanoate" "hydrocinnamyl acetate" "benzenepropanol, acetate" "3-phenyl-1-propanol, acetate" "phenylpropyl acetate" "(3-acetoxypropyl)benzene" "3-acetoxy-1-phenylpropane" "3-phenyl-1-propyl acetate" "benzenepropyl acetate" "1-acetoxy-3-phenylpropane" "benzenepropanol, 1-acetate" "3-phenylpropyl acetate (natural)" );

@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 9; } { group C; count 1; } { group CH3COO; count 1; } { group CH2COO; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 9; } { group C; count 1; } { group CH3COO; count 1; } { group CH2COO; count 2; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 11; } { group C; count 1; } { group COO; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tributyl 2-acetyloxypropane-1,2,3-tricarboxylate" "citroflex a" "tributyl o-acetylcitrate" "blo-trol" "citroflex a 4" "2-acetyltributylcitrate" "tributyl citrate acetate" "acetyltributyl citrate" "tributyl acetyl citrate" "1,2,3-propanetricarboxylic acid, 2-(acetyloxy)-, tributyl ester" "acetylcitric acid, tributyl ester" "tributyl 2-acetoxypropane-1,2,3-tricarboxylate" );

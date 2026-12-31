@@ -57,3 +57,7 @@ surfaceTension   // network, screening only
     Tmin  339.0;
     Tmax  550.0;
 }
+groups
+{
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 41; } { group CH; count 1; } { group CH2COO; count 3; } );   // modified UNIFAC (Dortmund) groups
+}

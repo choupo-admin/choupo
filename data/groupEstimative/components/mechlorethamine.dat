@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 2; } { group CH3N; count 1; } { group CH2Cl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH3N; count 1; } { group CH2Cl; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 4; } { group Cl; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-chloranyl-n-(2-chloroethyl)-n-methyl-ethanamine" "chlormethine" "nitrogen mustard" "chlorethazine" "mustargen" "mustine" "caryolysine" "embichin" "bis(2-chloroethyl)methylamine" "nitrogranulogen" "cloramin" "dichloren" );

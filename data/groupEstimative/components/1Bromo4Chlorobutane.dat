@@ -87,6 +87,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 3; } { group CH2Cl; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group CH2Cl; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 4; } { group Cl; count 1; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-bromanyl-4-chloranyl-butane" "butane, 1-bromo-4-chloro-" "tetramethylene chlorobromide" "1-brom-4-chlorbutan" "1-chloro-4-bromobutane" "4-bromo-1-chlorobutane" "4-bromobutyl chloride" "4-chlorobutyl bromide" );

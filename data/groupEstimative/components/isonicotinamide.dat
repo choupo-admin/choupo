@@ -80,6 +80,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group C5H4N; count 1; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group AC; count 1; } { group AC2H2N; count 1; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 4; } { group dC_ring; count 1; } { group CdO; count 1; } { group NH2; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "pyridine-4-carboxamide" "4-pyridinecarboxamide" "isonicotinic acid amide" "4-carbamoylpyridine" "isonicotineamide" "pyridine-4-carboxylic acid amide" "gamma-pyridinecarboxamide" "isonicotinate amide" ".gamma.-pyridinecarboxamide" "m584" "brd-k37606513-001-01-4" );

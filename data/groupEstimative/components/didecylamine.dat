@@ -85,6 +85,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 17; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 17; } { group CH2NH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 18; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-decyldecan-1-amine" "di-n-decylamine" "1-decanamine, n-decyl-" "amines, di-c10-25-alkyl" "didecyl amine" "didecylamine;" "bis(decyl)amine" "di(c10-c25)alkyl" "n-decyl-1-decanamine" "di-n-decylamine, pract" );

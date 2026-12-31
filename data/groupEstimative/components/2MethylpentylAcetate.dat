@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 3; } { group CH; count 1; } { group CH3COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 3; } { group CH; count 1; } { group CH3COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 3; } { group CH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-methylpentyl ethanoate" "acetic acid 2-methylpentyl ester" "1-pentanol, 2-methyl-, acetate" "2-methylamyl acetate" "acetic acid, 2-methylamyl ester" "1-pentanol, 2-methyl-, 1-acetate" "2-methylamylester kyseliny octove" "1-pentanol, 2-methyl-,1-acetate" "1-pentanol,2-methyl-, acetate (8ci,9ci)" );

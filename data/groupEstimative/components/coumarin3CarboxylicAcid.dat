@@ -65,6 +65,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH=C; count 1; } { group ACH; count 4; } { group AC; count 2; } { group COOH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=C; count 1; } { group ACH; count 4; } { group AC; count 2; } { group COOH; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 5; } { group dC_ring; count 3; } { group COOH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-oxidanylidenechromene-3-carboxylic acid" "3-carboxycoumarin" "2-oxo-2h-chromene-3-carboxylic acid" "2-oxochromene-3-carboxylic acid" "2h-1-benzopyran-3-carboxylic acid, 2-oxo-" "g 1 (rodenticide)" "2-oxobenzopyran-3-carboxylic acid" "g 1 (the rodenticide) (van)" "g 1 (van)" "malonic acid, salicylidene-, delta-lactone" "g 1 (the rodenticide)" "malonic acid, .delta.-lactone" );

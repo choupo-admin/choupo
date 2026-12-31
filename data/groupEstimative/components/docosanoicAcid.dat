@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 20; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 20; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 20; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "behenic acid" "1-docosanoic acid" "n-docosanoic acid" "docosoic acid" "glycon b-70" "behensaeure" "docosansaeure" "dokosansaeure" "docosanic acid" "n-docosanoate" "1-docosanoate" "glycon b 70" );

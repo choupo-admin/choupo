@@ -66,6 +66,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 2; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-azanyl-4-methyl-pentanoic acid" "leucine" "leucine, dl-" "2-amino-4-methylpentanoic acid" "leucine,d" "(rs)-leucine" "leucine, d-" "(+-)-leucine" "dl-2-amino-4-methylpentanoic acid" "l-(1-13c)leucine" "l-(1-14c)leucine" "(r)-leucine" );

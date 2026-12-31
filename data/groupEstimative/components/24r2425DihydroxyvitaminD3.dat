@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 10; } { group CH; count 5; } { group C; count 2; } { group CH2=C; count 1; } { group CH=C; count 2; } { group OH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 2; } { group C; count 1; } { group CH2=C; count 1; } { group CH=C; count 2; } { group c-CH2; count 8; } { group c-CH; count 3; } { group c-C; count 1; } { group OH_s; count 2; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 2; } { group C; count 1; } { group dCH2; count 1; } { group dCH; count 2; } { group CH2_ring; count 8; } { group CH_ring; count 3; } { group C_ring; count 1; } { group dC_ring; count 3; } { group OH; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(3r,6r)-6-[(1r,3as,7ar)-7a-methyl-4-[2-[(5s)-2-methylidene-5-oxidanyl-cyclohexylidene]ethylidene]-2,3,3a,5,6,7-hexahydro-1h-inden-1-yl]-2-methyl-heptane-2,3-diol" "(3r,6r)-6-[(1r,3as,7ar)-4-[2-[(5s)-5-hydroxy-2-methylidenecyclohexylidene]ethylidene]-7a-methyl-2,3,3a,5,6,7-hexahydro-1h-inden-1-yl]-2-methylheptane-2,3-diol" );

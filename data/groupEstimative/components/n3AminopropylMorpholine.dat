@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 4; } { group FCH2O; count 1; } { group CH2NH2; count 1; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group c-CH2OCH2; count 1; } { group CH2NH2; count 1; } { group CH2N; count 1; } { group c-CH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 3; } { group CH2_ring; count 4; } { group O_ring; count 1; } { group NH2; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-morpholin-4-ylpropan-1-amine" "3-morpholinopropylamine" "n-aminopropylmorpholine" "4-(3-aminopropyl)morpholine" "morpholine, 4-(3-aminopropyl)-" "4-aminopropylmorpholine" "4-morpholinepropylamine" "(3-aminopropyl)morpholine" "morpholine, 4-aminopropyl-" "morpholine, n-aminopropyl-" "1-amino-3-morpholinopropane" "3-morpholinopropanamine" );

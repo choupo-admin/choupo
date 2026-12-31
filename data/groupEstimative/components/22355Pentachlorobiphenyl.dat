@@ -53,3 +53,7 @@ idealGasHeatCapacity
     coefficients  (-17.330703 1.2061591 -0.0010839137 3.8614276e-07);
     Trange        (298.15  1000);
 }
+groups
+{
+    unifacDortmund ( { group ACH; count 5; } { group AC; count 2; } { group ACCl; count 5; } );   // modified UNIFAC (Dortmund) groups
+}

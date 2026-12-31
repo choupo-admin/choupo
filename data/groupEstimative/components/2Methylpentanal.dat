@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-methylvaleraldehyde" "pentanal, 2-methyl-" "methyl valeraldehyde" "valeraldehyde, 2-methyl-" "2-formylpentane" "2-methylpentaldehyde" "alpha-methylpentanal" "alpha-methylpentenal" "2-methylvaleric aldehyde" "2-methyl valeraldehyde" "2-methyl-pentanal" ".alpha.-methylpentenal" );

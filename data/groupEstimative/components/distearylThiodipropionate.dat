@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 35; } { group CH2COO; count 2; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 35; } { group CH2COO; count 2; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 38; } { group COO; count 2; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "octadecyl 3-(3-octadecoxy-3-oxidanylidene-propyl)sulfanylpropanoate" "dioctadecyl 3,3'-thiodipropionate" "plastanox stdp" "antioxidant stdp" "cyanox-stdp" "distearyl 3,3'-thiodipropionate" "sumilizer tps" "antiok s" "dioctadecyl thiodipropionate" "arbestab dstdp" "lusmit ss" "plastanox stdp antioxidant" );

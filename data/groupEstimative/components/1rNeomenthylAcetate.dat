@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 3; } { group CH; count 4; } { group CH3COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH; count 1; } { group CH3COO; count 1; } { group c-CH2; count 3; } { group c-CH; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH; count 1; } { group CH2_ring; count 3; } { group CH_ring; count 3; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "[(1r,2r,5s)-5-methyl-2-propan-2-yl-cyclohexyl] ethanoate" "(-)-(1r,2r,5s)-neomenthyl acetate" "menthol, acetate, neo-" "cyclohexanol, 5-methyl-2-(1-methylethyl)-, acetate, (1.alpha.,2.alpha.,5.beta.)-" "(1r,2r,5s)-(-)-neomenthyl acetate" "[(1r,2r,5s)-5-methyl-2-propan-2-ylcyclohexyl] acetate" );

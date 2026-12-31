@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 1; } { group CH3O; count 1; } { group ACNH2; count 1; } { group ACCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 1; } { group CH3O; count 1; } { group ACNH2; count 1; } { group ACCl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Cl; count 1; } { group O; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-chloranyl-2-methoxy-aniline" "4-chloro-2-methoxyphenylamine" "p-chloro-o-anisidine" "benzenamine, 4-chloro-2-methoxy-" "4-chloro-o-anisidine" "2-amino-5-chloroanisole" "4-chloro-2-methoxybenzenamine" "2-amino-5-chloroanisole  hcl" "4-chloro-2-methoxy-phenylamine" "woxlpnaoccizgp-uhfffaoysa-" );

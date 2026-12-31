@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH; count 1; } { group CH3CO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH; count 1; } { group CH3CO; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH; count 1; } { group CdO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-methylpentane-2,4-dione" "3-methyl-2,4-pentanedione" "1,1-diacetylethane" "2,4-pentanedione, 3-methyl-" "3-methyl-2,4-pentanedione, mixture of tautomers" "agn-pc-0d7jba" "3-methyl-pentane-2,4-dione" "2,4-pentanedione,3-methyl-" "2,4-pentanedione, 3-methyl- (8ci)(9ci)" );

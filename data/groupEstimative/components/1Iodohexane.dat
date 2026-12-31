@@ -87,6 +87,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 5; } { group I; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 5; } { group I; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 5; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-iodanylhexane" "hexyl iodide" "n-hexyl iodide" "hexane, 1-iodo-" "1-hexyl iodide" "1-iodo-hexane" "hexane, iodo-" "hexane,1-iodo-" "iodohexane" "anootoptcjrupk-uhfffaoysa-" );

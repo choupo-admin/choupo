@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH=CH; count 1; } { group ACH; count 7; } { group AC; count 4; } { group CH3O; count 2; } { group ACNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 1; } { group ACH; count 7; } { group AC; count 4; } { group CH3O; count 2; } { group ACNH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group dCH; count 2; } { group dCH_ring; count 7; } { group dC_ring; count 5; } { group O; count 2; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-[(e)-2-(2,5-dimethoxyphenyl)ethenyl]aniline" "stilbenamine, 2',5'-dimethoxy-" "4'-stilbenamine, 2,5-dimethoxy-" "4-(2,5-dimethoxyphenethyl)aniline" "2,5-dimethoxy-4'-aminostilbene(trans)" "4-[2-(2,5-dimethoxyphenyl)ethenyl]aniline" "4-(2-(2,5-dimethoxyphenyl)ethyl)benzenamine" "2,5-dimethoxy-4'-aminostilbene" "dmbas" "2',5'-dimethoxy-4-stilbenamine" "2,5-dimethoxy-4'-amino-trans-stilbene" "benzenamine, 4-(2-(2,5-dimethoxyphenyl)ethyl)- (9ci)" );

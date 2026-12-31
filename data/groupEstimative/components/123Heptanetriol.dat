@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 4; } { group CH; count 2; } { group OH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 4; } { group CH; count 2; } { group OH_p; count 1; } { group OH_s; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 4; } { group CH; count 2; } { group OH; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "heptane-1,2,3-triol" "1,2,3-trihydroxyheptane" "1,2,3-heptanetriol solution" "1,2,3-heptanetriol isomer t 1 m solution" "1,2,3-heptanetriol isomer h 0.5 solution" "1-butylglycerol" "1-n-butylglycerol" "1,2,3-heptanetriol isomer t 1 m  solution" );

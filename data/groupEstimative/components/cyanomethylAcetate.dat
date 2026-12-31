@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3COO; count 1; } { group CH2CN; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3COO; count 1; } { group CH2CN; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group COO; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "cyanomethyl ethanoate" "acetoxyacetonitrile" "glycolonitrile, acetate" "glycolonitrile, acetate (ester)" "acetonitrile, (acetyloxy)-" "acetyloxyacetonitrile" "2-acetoxyacetonitrile" "acetic acid cyanomethyl ester" "(acetyloxy)acetonitrile" "kyanmethylester kyseliny octove" "acetonitrile, (acetyloxy)- (9ci)" "glycolonitrile, acetate (ester) (8ci)" );

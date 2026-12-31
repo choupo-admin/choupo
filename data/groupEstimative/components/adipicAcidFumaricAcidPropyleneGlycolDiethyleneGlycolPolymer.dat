@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 7; } { group CH; count 1; } { group CH=CH; count 1; } { group OH; count 3; } { group COOH; count 4; } { group C2H5O2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 8; } { group CH; count 1; } { group CH=CH; count 1; } { group OH_p; count 3; } { group CH2O; count 1; } { group COOH; count 4; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 9; } { group CH; count 1; } { group dCH; count 2; } { group OH; count 4; } { group O; count 1; } { group COOH; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(e)-but-2-enedioic acid;hexanedioic acid;2-(2-hydroxyethyloxy)ethanol;propane-1,2-diol" "(e)-but-2-enedioic acid; hexanedioic acid; 2-(2-hydroxyethoxy)ethanol; propane-1,2-diol" "hexanedioic acid, polymer with (2e)-2-butenedioic acid, 2,2'-oxybis(ethanol) and 1,2-propanediol" );

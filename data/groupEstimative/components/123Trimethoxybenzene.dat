@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 3; } { group CH3O; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 3; } { group CH3O; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methylsyringol" "pyrogallol trimethyl ether" "benzene, 1,2,3-trimethoxy-" "tri-o-methylpyrogallol" "3,4,5-trimethoxybenzene" "trimethoxybenzene" "benzene, trimethoxy-" "methylsyringol (van)" "1,3-trimethoxybenzene" "cruilbnaqilvhz-uhfffaoysa-" );

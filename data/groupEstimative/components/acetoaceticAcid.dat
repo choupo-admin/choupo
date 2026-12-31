@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 1; } { group CH3CO; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH3CO; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group CdO; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-oxidanylidenebutanoic acid" "3-ketobutyrate" "3-oxobutyric acid" "3-oxobutanoic acid" "oxobutyrate" "beta-ketobutyric acid" "3-ketobutyric acid" "diacetic acid" "3-oxo-butanoic acid" "butanoic acid, 3-oxo-" "3-oxo-butyric acid" "3-oxobutanate" );

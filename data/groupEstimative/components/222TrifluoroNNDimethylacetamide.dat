@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CF3; count 1; } { group CON_CH3_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CF3; count 1; } { group AM_CH3_2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group C; count 1; } { group F; count 3; } { group CdO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2,2-tris(fluoranyl)-n,n-dimethyl-ethanamide" "n,n-dimethyltrifluoroacetamide" "acetamide, 2,2,2-trifluoro-n,n-dimethyl-" "n,ndimethyltrifluoroacetamide" "nn-dimethyltrifluoroacetamide" "n,n-dimethyl-trifluoroacetamide" "2,2,2-trifluoro-nn-dimethylacetamide" "acetamide,2,2,2-trifluoro-n,n-dimethyl-" "2,2,2-trifluoro-n,n-dimethylacetamide;dimethyltrifluoroacetamide;n,n-dimethyltrifluoroacetamide;trifluoro-n,n-dimethylacetamide;" );

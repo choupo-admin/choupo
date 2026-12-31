@@ -81,6 +81,7 @@ surfaceTension   // measured-fit
 groups
 {
     unifac ( { group HCOOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group HCOOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methanoic acid" "formylic acid" "aminic acid" "hydrogen carboxylic acid" "bilorin" "formisoton" "formira" "myrmicyl" "collo-bueglatt" "collo-didax" "add-f" "acide formique" );

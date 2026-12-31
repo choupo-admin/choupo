@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH=C; count 1; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH=C; count 1; } { group COO; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group dCH; count 1; } { group dC; count 1; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dimethyl 2-methylbut-2-enedioate" "2-butenedioic acid, 2-methyl-, 1,4-dimethyl ester, (2z)-" "2-butenedioic acid, 2-methyl-, dimethyl ester, (e)-" "2-butenedioic acid,2-methyl-, 1,4-dimethyl ester, (2z)-" "2-butenedioicacid, 2-methyl-, dimethyl ester, (2z)- (9ci); 2-butenedioic acid, 2-methyl-,dimethyl ester, (z)-; citraconic acid, dimethyl ester (6ci,7ci,8ci); dimethylcitraconate; dimethyl methylmaleate; methylmaleic acid, dimethyl ester" );

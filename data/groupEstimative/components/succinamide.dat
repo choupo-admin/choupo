@@ -49,6 +49,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 2; } { group CONH2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CONH2; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group CdO; count 2; } { group NH2; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "butanediamide" "succindiamide" "succinic amide" "succinic acid diamide" "succinic diamide" "ethane-1,2-dicarboxamide" "succinamide(6ci,8ci);succindiamide;succinic acid diamide;succinic amide;" );

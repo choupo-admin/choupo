@@ -71,6 +71,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 3; } { group ACH; count 3; } { group AC; count 3; } { group COO; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group ACH; count 3; } { group AC; count 3; } { group COO; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group COO; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "trimethyl benzene-1,3,5-tricarboxylate" "trimethyl 1,3,5-benzenetricarboxylate" "trimesic acid trimethyl ester" "1,3,5-benzenetricarboxylic acid, trimethyl ester" "methyl 3,5-bis(methoxycarbonyl)benzoate" "trimethyl 1,5-benzenetricarboxylate" "1,5-benzenetricarboxylic acid trimethyl ester" "1,5-benzenetricarboxylic acid, trimethyl ester" "benzene-1,3,5-tricarboxylic acid trimethyl ester" "1,3,5-benzenetricarboxylic acid,trimethyl ester" );

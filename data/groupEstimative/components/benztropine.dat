@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 4; } { group CH; count 3; } { group ACH; count 10; } { group AC; count 2; } { group CH-O; count 1; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 10; } { group AC; count 2; } { group CH-O; count 1; } { group CH3N; count 1; } { group c-CH2; count 4; } { group c-CH; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 3; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group O; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-(diphenylmethyl)oxy-8-methyl-8-azabicyclo[3.2.1]octane" "3-(diphenylmethoxy)-8-methyl-8-azabicyclo[3.2.1]octane" "3-benzhydryloxy-8-methyl-8-azabicyclo[3.2.1]octane" "benzatropina" "benzatropine" "benzatropinum" "cogentinol" "cogentine" "benzatropine [inn]" "tropine benzohydryl ether" "nk 02" "8-azabicyclo[3.2.1]octane, 3-(diphenylmethoxy)-8-methyl-, endo-" );

@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 2; } { group CH2CN; count 1; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH2CN; count 1; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 4; } { group Cl; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "5-chloranylpentanenitrile" "5-chloropentanenitrile" "5-chloro-n-valeronitrile" "pentanenitrile, 5-chloro-" "snxhfhaiuzjp@" "5-chlorovaieronitrile" "4-chlorobutyl cyanide" "valeronitrile, 5-chloro-" ".delta.-chlorovaleronitrile" "jsawfgsxrpcfsw-uhfffaoysa-" "l818" );

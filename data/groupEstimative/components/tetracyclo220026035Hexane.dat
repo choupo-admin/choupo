@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH; count 6; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "prismane" "ladenburgbenzene; prisman; prismane; tetracyclo[3.1.0.02,4.03,6]hexane; triprismane;[3]prismane" );

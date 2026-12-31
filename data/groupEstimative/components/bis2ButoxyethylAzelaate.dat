@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 13; } { group CH2COO; count 2; } { group CH2O; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 13; } { group CH2COO; count 2; } { group CH2O; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 17; } { group O; count 2; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "bis(2-butoxyethyl) nonanedioate" "nonanedioic acid, bis(2-butoxyethyl) ester" "nonanedioic acid, 1,9-bis(2-butoxyethyl) ester" "di(butoxyethyl) azelate" "bis(2-butoxyethyl) azelate" "nonanedioic acid bis(2-butoxyethyl) ester" );

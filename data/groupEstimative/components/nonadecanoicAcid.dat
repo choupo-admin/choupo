@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 17; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 17; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 17; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-nonadecanoic acid" "nonadecylic acid" "nonadecanoate" "fatty acids, c16-22" "n-nonadecanoate" "n-nonadecylate" "n-nonadecylic acid" "nonadecans&#xe4;ure" "agn-pc-00smjc" "(c16-c22)alkylcarboxylic acid" "(c16-c22) alkylcarboxylic acid" "c19:0" );

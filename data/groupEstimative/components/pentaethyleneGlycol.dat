@@ -78,6 +78,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 4; } { group CH2O; count 2; } { group C2H5O2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 6; } { group OH_p; count 2; } { group CH2O; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 10; } { group OH; count 2; } { group O; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-[2-[2-[2-(2-hydroxyethyloxy)ethoxy]ethoxy]ethoxy]ethanol" "3,6,9,12-tetraoxatetradecane-1,14-diol" "3,6,9,12-tetraoxatetradocane-1,14-diol" "1pe" "pentaglycol" "2-(2-{2-[2-(2-hydroxyethoxy)ethoxy]ethoxy}ethoxy)ethan-1-ol" "2-[2-[2-[2-(2-hydroxyethoxy)ethoxy]ethoxy]ethoxy]ethanol" "ho[ch2ch2o]5h" "edo-edo-edo-edo-edo" "1pe-1pe" "12p-12p" "2-[2-[2-[2-(2-hydroxy-ethoxy)-ethoxy]-ethoxy]-ethoxy]-ethanol" );

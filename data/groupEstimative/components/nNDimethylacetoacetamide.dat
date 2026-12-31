@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group CH3CO; count 1; } { group CON_CH3_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH3CO; count 1; } { group AM_CH3_2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 1; } { group CdO; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n,n-dimethyl-3-oxidanylidene-butanamide" "n,n-dimethyl-3-oxobutanamide" "butanamide, n,n-dimethyl-3-oxo-" "n,n-dimethyl-3-oxobutyramide" "n-acetoacetyldimethylamine" "acetylacetamide, n,n-dimethyl-" "n,n-dimethylacetoacetamide solution" "nn-dimethylacetoacetamide" "acetoacetamide,n-dimethyl-" "acetylacetamide,n-dimethyl-" "butanamide,n-dimethyl-3-oxo-" "dimethylamid kyseliny acetoctove" );

@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 24; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 24; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 25; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dodecyl hexadecanoate" "dodecyl palmitate" "hexadecanoic acid, dodecyl ester" "c12-14-alkyl palmitates" "n-dodecyl palmitate" "dodecanyl hexadecanoate" "hexadecanoic acid, c12-14-alkyl esters" "palmitic acid dodecyl ester" "palmitic acid, dodecyl ester" "spw 3" "hexadecanoic acid dodecyl ester" "hexadecanoic acid,esters,dodecyl ester;" );

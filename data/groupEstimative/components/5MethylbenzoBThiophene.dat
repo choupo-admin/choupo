@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 3; } { group ACCH3; count 1; } { group C4H2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 1; } { group ACCH3; count 1; } { group AC2HS; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 3; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "5-methyl-1-benzothiophene" "benzo[b]thiophene, 5-methyl-" "5-methylbenzo(b)thiophene" "benzo(b)thiophene, 5-methyl-" "5-methylthianaphthene" "5-methylbenzothiophene" "agn-pc-0cw4qh" "5-methyl benzo[b]thiophene" "5-methyl-benzo[b]thiophene" );

@@ -85,6 +85,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 7; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 7; } { group CH2NH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 8; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-pentylpentan-1-amine" "diamylamine" "di-n-amylamine" "1-pentanamine, n-pentyl-" "pentylamine, pentyl-" "di-n-pentylamine" "diamyl amine" "amine, dipentyl" "jacmpvxhearcbo-uhfffaoysa-" "dipentylamine, mixture of isomers" );

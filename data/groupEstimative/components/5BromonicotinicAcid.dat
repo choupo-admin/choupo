@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group C5H3N; count 1; } { group COOH; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 1; } { group AC; count 2; } { group AC2H2N; count 1; } { group COOH; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 2; } { group Br; count 1; } { group COOH; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "5-bromanylpyridine-3-carboxylic acid" "5-bromopyridine-3-carboxylic acid" "5-bromo-3-pyridinecarboxylic acid" "5-bromo nicotinic acid" "5-bromo-nicotinic acid" "3-pyridinecarboxylic acid, 5-bromo-" "nicotinic acid, 5-bromo-" "tpc-py044" "3-bromopyridine-5-carboxylic acid" "3-bromo pyridine-5-carboxylic acid" "3-bromo-5-pyridine carboxylic acid" "5-bromo-pyridine-3-carboxylic acid" );

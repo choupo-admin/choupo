@@ -87,6 +87,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 5; } { group CH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group COOH; count 1; } { group c-CH2; count 5; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 5; } { group CH_ring; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "hexahydrobenzoic acid" "cyclohexanoic acid" "benzoic acid, hexahydro-" "carboxycyclohexane" "cyclohexylcarboxylic acid" "cyclohexylformic acid" "cyclohexylmethanoic acid" "cyclohexancarbonsaeure" "cyclohexane-1-carboxylate" "cyclohexane-carboxylic acid" "cyclohexanecarboxylicacid" "cyclohexancarbons&#xe4;ure" );

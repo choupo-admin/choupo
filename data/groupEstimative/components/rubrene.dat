@@ -25,6 +25,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 28; } { group AC; count 14; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 28; } { group AC; count 14; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 28; } { group dC_ring; count 14; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "5,6,11,12-tetraphenyltetracene" "5,6,11,12-tetraphenylnaphthacene" "rubren" "naphthacene, 5,6,11,12-tetraphenyl-" "5,11,12-tetraphenyltetracene" "5,11,12-tetraphenylnaphthacene" "naphthacene,6,11,12-tetraphenyl-" "5,6,11,12-tetraphenylnaphthacene;5,6,11,12-tetraphenyltetracene;rubren;" );

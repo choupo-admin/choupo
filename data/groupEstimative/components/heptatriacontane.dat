@@ -73,6 +73,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 35; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 35; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 35; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-heptatriacontane" "heptatriacontane; n-heptatriacontane" "heptatriacontane, analytical standard" "N-c-37" "ls-15400" "H0920" "NS00044301" "Q151192" "C37" "nc37" "n-c37" );

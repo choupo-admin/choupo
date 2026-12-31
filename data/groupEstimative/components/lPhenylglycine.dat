@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 5; } { group AC; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group AC; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2s)-2-azanyl-2-phenyl-ethanoic acid" "h-phg-oh" "l-2-phenylglycine" "l-(+)-alpha-phenylglycine" "(s)-2-amino-2-phenylacetic acid" "(s)-(+)-2-phenylglycine" "(2s)-amino(phenyl)acetic acid" "l-(+)-2-phenylglycine" "(s)-phenylglycine" "phenylglycine" "dl-phenylglycine" "l-(+)-a-phenylglycine" );

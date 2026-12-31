@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH; count 1; } { group CH3S; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH; count 1; } { group CH3S; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH; count 1; } { group S; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tris(methylsulfanyl)methane" "methane, tris(methylthio)-" "trimethyl trithioorthoformate" "orthoformic acid, trithio-, trimethyl ester" "trithiomethoxymethane" "methyl orthotrithioformate" "methane,tris(methylthio)-" );

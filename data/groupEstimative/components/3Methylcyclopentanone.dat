@@ -78,6 +78,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2CO; count 1; } { group c-CH2; count 2; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2_ring; count 3; } { group CH_ring; count 1; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-methylcyclopentan-1-one" "cyclopentanone, 3-methyl-" "3-methyl-1-cyclopentanone" "dl-3-methylcyclopentanone" "cyclopentanone, 3-methyl-, (r)-" "(r)-(+)-3-methylcyclopentanone" "3-methyl-cyclopentan-1-one" "(+)-3-methylcyclopentanone" "cyclopentanone, 3-methyl- (8ci)(9ci)" );

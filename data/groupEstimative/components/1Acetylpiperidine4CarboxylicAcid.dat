@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group COOH; count 1; } { group CON_CH2_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group COOH; count 1; } { group c-CH2; count 2; } { group c-CH; count 1; } { group AM_CH2_2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 1; } { group CdO; count 1; } { group COOH; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-ethanoylpiperidine-4-carboxylic acid" "1-acetyl-4-piperidinecarboxylic acid" "1-acetylisonipecotic acid" "1-acetyl-4-piperidine carboxylic acid" "1-acetylpiperidine-4-carboxylic acid," "acetylisonipecotic acid" "n-acetylisonipecotic acid" "4-carboxypiperidineacetamide" "n-acetyl-4-piperidinecarboxylic acid" "n-acetyl-4-piperidine carboxylic acid" "1-acetyl-piperidine-4-carboxylic acid" "4-piperidinecarboxylicacid, 1-acetyl-" );

@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 3; } { group CH; count 1; } { group CHNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH; count 1; } { group CHNH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH; count 2; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-methylbutan-2-amine" "2-butanamine, 3-methyl-" "3-methyl-2-butanamine" "2-amino-3-methylbutane" "iso-amylamine" "propylamine, 1,2-dimethyl-" "1,2-dimethylpropanamine" "1,2-dimethyl-propylamine" "jozzaiigwflona-uhfffaoysa-" "(r)-(-)-3-methyl-2-butylamine, 98%" "(s)-(+)-3-methyl-2-butylamine, 98+%" "propylamine,1,2-dimethyl- (6ci,7ci,8ci); (3-methylbutan-2-yl)amine; (?a'a a'a currency)-3-methyl-2-butanamine; (?a'a a'a currency)-3-methyl-2-butylamine;1,2-dimethylpropanamine; 1,2-dimethylpropylamine; 2-amino-3-methylbutane;3-methyl-2-aminobutane; 3-methyl-2-butanamine; 3-methyl-2-butylamine" );

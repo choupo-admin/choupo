@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 1; } { group CF3; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CF3; count 2; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group C; count 2; } { group F; count 6; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2,2-tris(fluoranyl)ethyl 2,2,2-tris(fluoranyl)ethanoate" "2,2,2-trifluoroethyl 2,2,2-trifluoroacetate" "trifluoroacetic acid 2,2,2-trifluoroethyl ester" "acetic acid, trifluoro-, 2,2,2-trifluoroethyl ester" "2,2,2-trifluoroethyl 2,2,2-trifluoroethanoate" "aceticacid, trifluoro-, 2,2,2-trifluoroethyl ester (6ci,7ci,8ci,9ci);ethanol,2,2,2-trifluoro-, trifluoroacetate (8ci);2,2,2-trifluoroethyltrifluoroacetate;trifluoroethyl trifluoroacetate;" );

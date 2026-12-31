@@ -71,6 +71,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 2; } { group CH; count 1; } { group CH2CO; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2CO; count 1; } { group COOH; count 1; } { group c-CH2; count 2; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 3; } { group CH_ring; count 1; } { group CdO_ring; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-oxidanylidenecyclopentane-1-carboxylic acid" "3-oxo-cyclopentane-carboxylic acid" "3-oxo-1-cyclopentanecarboxylic acid" "3-oxocyclopentane-1-carboxylic acid" "3-oxo cyclopentane 1-carboxylic acid" "cyclopentanecarboxylic acid, 3-oxo-" "3-oxo-1-cyclo pentanecarboxylic acid" "3-carboxycyclopentanone" "3-ketocyclopentanecarboxylic acid" "cyclopentanone-3-carboxylic acid" "cyclopentanecarboxylicacid, 3-oxo-" );

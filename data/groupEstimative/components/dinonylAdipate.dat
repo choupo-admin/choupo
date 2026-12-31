@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 18; } { group CH2COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 18; } { group CH2COO; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 20; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dinonyl hexanedioate" "adimoll dn" "hexanedioic acid, dinonyl ester" "plastomoll na" "bisoflex dna" "adipic acid, dinonyl ester" "di-n-nonyl adipate" "hexanedioic acid, 1,6-dinonyl ester" "di-c9-11-alkyl adipates" "bisoflex dinonyl adipate" "hexanedioic acid, di-c9-11-alkyl esters" "bis((c9-11)alkyl) adipate" );

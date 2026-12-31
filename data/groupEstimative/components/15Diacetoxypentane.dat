@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 5; } { group CH3COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 5; } { group CH3COO; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 5; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "5-acetyloxypentyl ethanoate" "1,5-pentanediol diacetate" "pentamethylene acetate" "5-acetyloxypentyl acetate" "1,5-pentanediol, diacetate" "1,5-pentanediol, 1,5-diacetate" "pentamethylene diacetate" "pentane-1,5-diyl diacetate" "1,5-pentanediol,1,5-diacetate" );

@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 14; } { group CH; count 1; } { group CH=CH; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 12; } { group CH=CH; count 1; } { group CH2COO; count 1; } { group c-CH2; count 2; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 13; } { group CH2_ring; count 2; } { group CH_ring; count 1; } { group dCH_ring; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl 13-cyclopent-2-en-1-yltridecanoate" "chaulmoogric acid ethyl ester" "ethy6l chaulmoograte" "2-cyclopentene-1-tridecanoic acid, ethyl ester" "ethyl 2-cyclopentene-1-tridecanoate" "2-cyclopentene-1-tridecanoic acid, ethyl ester, (s)-" "ethyl 13-(cyclopent-2-enyl)tridecanoate" "ethyl 13-(cyclopent-2-en-1-yl)tridecanoate" "ethyl chaulmoograte" "ethyl 13-[(1s)-cyclopent-2-en-1-yl]tridecanoate" "2-cyclopentene-1-tridecanoicacid, ethyl ester, (1s)-" );

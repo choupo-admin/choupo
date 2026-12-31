@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 3; } { group C; count 1; } { group CON_CH3_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group C; count 1; } { group AM_CH3_2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 5; } { group C; count 1; } { group CdO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n,n,2,2-tetramethylpropanamide" "n,n,2,2-tetramethylpropionamide" "nn-dimethylpivalamide" "n,n-dimethyl-tert-butylcarboxamide" "propanamide,n,n,2,2-tetramethyl-" "2,2-dimethyl-n,n-dimethylpropanamide" "propionamide,n,n,2,2-tetramethyl- (8ci); 2,2,n,n-tetramethylpropanamide;2,2,n,n-tetramethylpropionamide; n,n,2,2-tetramethylpropionamide;n,n-dimethylpivalamide" );

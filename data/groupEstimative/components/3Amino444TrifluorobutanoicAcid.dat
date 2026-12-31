@@ -73,6 +73,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } { group CF3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } { group CF3; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group CH; count 1; } { group C; count 1; } { group F; count 3; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-azanyl-4,4,4-tris(fluoranyl)butanoic acid" "3-amino-4,4,4-trifluorobutyric acid" "4,4,4-trifluoro-beta-homoalanine" "butanoic acid, 3-amino-4,4,4-trifluoro-, (3r)-" "butanoic acid,3-amino-4,4,4-trifluoro-" );

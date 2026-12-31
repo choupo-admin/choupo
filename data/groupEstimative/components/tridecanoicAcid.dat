@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 11; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 11; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 11; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-tridecanoic acid" "tridecylic acid" "n-tridecoic acid" "tridecanoic acid anion" "fatty acids, c10-16" "tridecylate" "n-tridecanoate" "n-tridecoate" "tridecans&#xe4;ure" "(s)-2-aminotridecanoate" "(c10-c16) carboxylic acid" "(c10-c16)alkylcarboxylic acid" );

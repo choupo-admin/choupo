@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 14; } { group AC; count 8; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 14; } { group AC; count 8; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 14; } { group dC_ring; count 8; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "benzo[c]tetraphene" "2,3-benzochrysene" "3,4-benzotetracene" "3,4-benztetraphene" "3,4-benzotetraphene" "benzo(b)chrysene" "benzo(c)tetraphene" "1,2:6,7-dibenzophenanthrene" "naphth(2,1-a)anthracene" "2,3:7,8-dibenzophenanthrene" "1,7-dibenzophenanthrene" "2,8-dibenzophenanthrene" );

@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3CO; count 1; } { group CH2CO; count 1; } { group CF3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3CO; count 1; } { group CH2CO; count 1; } { group CF3; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group C; count 1; } { group F; count 3; } { group CdO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,1-tris(fluoranyl)pentane-2,4-dione" "1,1,1-trifluoro-2,4-pentanedione" "(trifluoroacetyl)acetone" "1,1,1-trifluoropentane-2,4-dione" "1,1,1-trifluoroacetylacetone" "acetyl trifluoroacetone" "2,4-pentanedione, 1,1,1-trifluoro-" "tfpd-h" "alpha,alpha,alpha-trifluoroacetylacetone" "a,a,a-trifluoroacetylacetone" "(2,2,2-trifluoroacetyl)acetone" "agn-pc-0d6mjq" );

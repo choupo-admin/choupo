@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 2; } { group CH; count 1; } { group Br; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group Br; count 1; } { group COO; count 1; } { group c-CH2; count 2; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 2; } { group CH_ring; count 1; } { group Br; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-bromanyloxolan-2-one" "alpha-bromo-gamma-butyrolactone" "2-bromobutyrolactone" "2(3h)-furanone, 3-bromodihydro-" "3-bromo-2-furanone" "3-bromooxolan-2-one" ".alpha.-bromo-.gamma.-butyrolactone" "3-bromdihydrofuran-2(3h)-on" "a-bromo-" "a-butyrolatone" ".alpha.-bromobutyrolactone" "2-bromo-.gamma.-butyrolactone" "3-bromo-3,4,5-trihydrofuran-2-one" );

@@ -79,6 +79,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group COOH; count 1; } { group CCl3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group COOH; count 1; } { group CCl3; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 1; } { group Cl; count 3; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2,2-tris(chloranyl)ethanoic acid" "acetic acid, trichloro-" "trichloroethanoic acid" "aceto-caustin" "trichloressigsaeure" "konesta" "acide trichloracetique" "trichloracetic acid" "acido tricloroacetico" "tca" "amchem grass killer" "tecane" );

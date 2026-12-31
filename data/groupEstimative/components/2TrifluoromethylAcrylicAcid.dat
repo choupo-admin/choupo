@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2=C; count 1; } { group COOH; count 1; } { group CF3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=C; count 1; } { group COOH; count 1; } { group CF3; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 1; } { group dCH2; count 1; } { group dC; count 1; } { group F; count 3; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(trifluoromethyl)prop-2-enoic acid" "2-(trifluoromethyl)propenoic acid" "tfmaa" "2-trifluoromethylacrylic acid" "2-trifluoromethyl-acrylic acid" "vlsrkcibhnjfha-uhfffaoysa-" "tfmaa; 2-(trifluoromethyl)propenoic acid" "acrylicacid, 2-(trifluoromethyl)- (8ci);2-trifluoromethylpropenoic acid;a-(trifluoromethyl)acrylic acid;" );

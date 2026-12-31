@@ -25,6 +25,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group AC; count 6; } { group COOH; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group AC; count 6; } { group COOH; count 6; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dC_ring; count 6; } { group COOH; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "benzene-1,2,3,4,5,6-hexacarboxylic acid" "mellitic acid" "mellic acid" "hexacarboxybenzene" "benzene hexacarboxylic acid" "1,2,3,4,5,6-benzenehexacarboxylic acid" "1,3,4,5,6-benzenehexacarboxylic acid" );

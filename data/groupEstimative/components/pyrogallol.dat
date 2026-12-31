@@ -58,6 +58,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 3; } { group ACOH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group ACOH; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "benzene-1,2,3-triol" "1,2,3-trihydroxybenzene" "pyrogallic acid" "1,2,3-benzenetriol" "fouramine brown ap" "fourrine pg" "fourrine 85" "c.i. oxidation base 32" "piral" "fouramine base ap" "ci oxidation base 32" "benzene, 1,2,3-trihydroxy-" );

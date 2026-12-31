@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 10; } { group CH2=CH; count 2; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 10; } { group CH2=CH; count 2; } { group COO; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 10; } { group dCH2; count 2; } { group dCH; count 2; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "10-prop-2-enoyloxydecyl prop-2-enoate" "1,10-decanediol diacrylate" "decane-1,10-diyl bisacrylate" "2-propenoic acid, 1,1'-(1,10-decanediyl) ester" "1,10-decanediyl diacrylate" "decane-1,10-diyl diacrylate" "decamethylene glycol diacrylate" "acrylic acid, decamethylene ester" "1,10-decamethylene glycol diacrylate" "2-propenoic acid, 1,10-decanediyl ester" "2-propenoic acid,1,1'-(1,10-decanediyl) ester" "2-propenoic acid,1,10-decanediyl ester (9ci); acrylic acid, decamethylene ester (7ci,8ci);1,10-decanediol, diacrylate (8ci); a-dod; decamethylene acrylate;decamethyleneglycol diacrylate; nk ester a-dod" );

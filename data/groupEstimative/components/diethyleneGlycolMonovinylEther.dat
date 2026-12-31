@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group CH2=CH; count 1; } { group CH2O; count 1; } { group C2H5O2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH2=CH; count 1; } { group OH_p; count 1; } { group CH2O; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 4; } { group dCH2; count 1; } { group dCH; count 1; } { group OH; count 1; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(2-ethenoxyethoxy)ethanol" "di(ethylene glycol) vinyl ether" "degmve [russian]" "ethanol, 2-[2-(vinyloxy)ethoxy]-" "ethanol, 2-(2-(ethenyloxy)ethoxy)-" "ethanol, 2-[2-(ethenyloxy)ethoxy]-" "diethyleneglycol vinyl ether" "diethylen-glycol monovinyl ester" "2-(2-(ethenyloxy)ethoxy)ethanol" "ethanol, 2-(2-(vinyloxy)ethoxy)-" "degmve" "vinyl carbitol" );

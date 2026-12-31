@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CHCl; count 1; } { group I; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHCl; count 1; } { group I; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH; count 1; } { group Cl; count 1; } { group Br; count 1; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "bromanyl-chloranyl-iodanyl-methane" "methane, bromochloroiodo-" "methane, bromochloroiodo-, (s)-" "bromo(chloro)iodomethane" "bromo-chloro-iodomethane" "bromo-chloro-iodo-methane" );

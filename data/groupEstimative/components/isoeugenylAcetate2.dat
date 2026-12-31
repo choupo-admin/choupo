@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH=CH; count 1; } { group ACH; count 3; } { group AC; count 3; } { group CH3COO; count 1; } { group CH3O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH=CH; count 1; } { group ACH; count 3; } { group AC; count 3; } { group CH3COO; count 1; } { group CH3O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group dCH; count 2; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group O; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "[2-methoxy-4-[(z)-prop-1-enyl]phenyl] ethanoate" "isoeugenyl acetate, (z)-" "[2-methoxy-4-[(z)-prop-1-enyl]phenyl] acetate" "phenol, 2-methoxy-4-(1z)-1-propenyl-, acetate" "phenol, 2-methoxy-4-(1-propenyl)-, acetate, (z)-" "phenol, 2-methoxy-4-(1z)-1-propen-1-yl-, 1-acetate" );

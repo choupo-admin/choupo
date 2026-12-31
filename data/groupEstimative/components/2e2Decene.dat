@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 6; } { group CH=CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 6; } { group CH=CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 6; } { group dCH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(E)-dec-2-ene" "(E)-2-Decene" "2-Decene, (2E)-" "2-Decene, (E)-" "2-Decene, (E)- (8CI)" "trans-2-decene" "β-trans-decene" "2-decene" "(2E)-2-Decene #" "(E)-2-C10H20" "NS00009277" "EC 246-870-7" );

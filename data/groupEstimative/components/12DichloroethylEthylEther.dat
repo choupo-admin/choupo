@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2O; count 1; } { group CH2Cl; count 1; } { group CHCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2O; count 1; } { group CH2Cl; count 1; } { group CHCl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group Cl; count 2; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2-bis(chloranyl)-1-ethoxy-ethane" "ethane, 1,2-dichloro-1-ethoxy-" "1,2-dichloro-2-ethoxyethane" "1,2-dichlor-1-ethoxyethan" "1,2-dichloro-1-ethoxyethane" "ether, 1,2-dichloroethyl ethyl" "1,2-dichlorodiethyl ether" "ether,2-dichloroethyl ethyl" "ethane,2-dichloro-1-ethoxy-" "ethyl 1,2-dichloroethyl ether" "1,2-dichloro-1-ethoxy-ethane" "ethane,1,2-dichloro-1-ethoxy-" );

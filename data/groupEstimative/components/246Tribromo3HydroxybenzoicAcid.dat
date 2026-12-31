@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 1; } { group AC; count 4; } { group ACOH; count 1; } { group COOH; count 1; } { group Br; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 1; } { group AC; count 4; } { group ACOH; count 1; } { group COOH; count 1; } { group Br; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 1; } { group dC_ring; count 5; } { group Br; count 3; } { group OH_phenol; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,4,6-tris(bromanyl)-3-oxidanyl-benzoic acid" "3-hydroxy-2,4,6-tribromobenzoic acid" "benzoic acid, 2,4,6-tribromo-3-hydroxy-" "2,4,6-thba" "p330" "2,4,6-tribromo-3-hydroxybenzoicacid;tbhba;" );

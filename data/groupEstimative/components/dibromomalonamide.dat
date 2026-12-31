@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group C; count 1; } { group Br; count 2; } { group CONH2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group C; count 1; } { group Br; count 2; } { group CONH2; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 1; } { group Br; count 2; } { group CdO; count 2; } { group NH2; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2-bis(bromanyl)propanediamide" "2,2-dibromomalonamide" "2,2-dibromopropanediamide" "propanediamide, 2,2-dibromo-" "dibromo malonamide" "dibromomalonic diamide" "dibromomalonic acid diamide" "propanediamide,2,2-dibromo-" "dibromomethane-1,1-dicarboxamide" "malonamide,2,2-dibromo- (7ci);2,2-dibromopropanediamide;dibromomalonic acid diamide;" );

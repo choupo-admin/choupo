@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group CH2=CH; count 1; } { group CF3; count 1; } { group CF2; count 5; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH2=CH; count 1; } { group CF3; count 1; } { group CF2; count 5; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group C; count 6; } { group dCH2; count 1; } { group dCH; count 1; } { group F; count 13; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2,3,3,4,4,5,5,6,6,7,7,7-tridecakis(fluoranyl)heptyl prop-2-enoate" "2,2,3,3,4,4,5,5,6,6,7,7,7-tridecafluoroheptyl acrylate" "2,2,3,3,4,4,5,5,6,6,7,7,7-tridecafluoroheptyl prop-2-enoate" "2-propenoic acid, 2,2,3,3,4,4,5,5,6,6,7,7,7-tridecafluoroheptyl ester" "2-propenoic acid,2,2,3,3,4,4,5,5,6,6,7,7,7-tridecafluoroheptyl ester" "2-propenoic acid, 2,2,3,3,4,4,5,5,6,6,7,7,7-tridecafluoroheptyl ester (9ci)" "acrylicacid, 2,2,3,3,4,4,5,5,6,6,7,7,7-tridecafluoroheptyl ester (8ci); 1-heptanol,2,2,3,3,4,4,5,5,6,6,7,7,7-tridecafluoro-, acrylate (8ci);1,1-dihydroperfluoroheptyl acrylate; 1h,1h-tridecafluoroheptyl acrylate; a,a-dihydroperfluoroheptyl acrylate" );

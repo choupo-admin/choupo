@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 1; } { group OH; count 1; } { group CF3; count 1; } { group CF2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group OH_p; count 1; } { group CF3; count 1; } { group CF2; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group C; count 3; } { group F; count 7; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2,3,3,4,4,4-heptakis(fluoranyl)butan-1-ol" "2,2,3,3,4,4,4-heptafluorobutan-1-ol" "1h,1h-heptafluorobutanol-1" "1h,1h-heptafluoro-1-butanol" "1,1-dihydroperfluorobutyl alcohol" "1,1-dihydroperfluorobutanol" "1,1-h,h-heptafluorobutanol" "perfluoro-1,1-dihydrobutanol" "1h,1h-heptafluorobutan-1-ol" "1-butanol, 2,2,3,3,4,4,4-heptafluoro-" "alpha,alpha-dihydroperfluorobutanol" "2,2,3,3,4,4,4-heptafluoro-butanol" );

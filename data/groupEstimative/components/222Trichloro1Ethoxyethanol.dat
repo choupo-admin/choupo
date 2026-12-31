@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH; count 1; } { group OH; count 1; } { group CH2O; count 1; } { group CCl3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH; count 1; } { group CH2O; count 1; } { group CCl3; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group C; count 1; } { group Cl; count 3; } { group OH; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2,2-tris(chloranyl)-1-ethoxy-ethanol" "chloral alcoholate" "chloral semiacetal" "chloral ethylalcoholate" "chloral, ethyl hemiacetal" "ethanol chloral hemiacetal" "ethanol, 2,2,2-trichloro-1-ethoxy-" "trichloroacetaldehyde monoethylacetal" "1-ethoxy-2,2,2-trichloroethanol" "ethanol, 1-ethoxy-2,2,2-trichloro-" "chloralalkoholat" "2,2-trichloro-1-ethoxyethanol" );

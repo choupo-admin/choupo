@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 11; } { group CH2NH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 11; } { group CH2NH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 12; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tridecan-1-amine" "1-aminotridecane" "n-tridecylamine" "1-tridecanamine" "tridecanamine" "monotridecylamine" "1-tridecylamine" "tridecyl-amine" "n-tridecylamine(primary amine)" "tridecylamine(6ci,7ci,8ci);1-aminotridecane;1-tridecylamine;monotridecylamine;tridecanamine;n-tridecylamine;tridecan-1-amine;" );

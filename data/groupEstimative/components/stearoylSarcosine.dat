@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 16; } { group COOH; count 1; } { group CONCH3CH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 16; } { group COOH; count 1; } { group AMCH3CH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 17; } { group CdO; count 1; } { group COOH; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-[methyl(octadecanoyl)amino]ethanoic acid" "n-methyl-n-stearoylglycine" "glycine, n-methyl-n-(1-oxooctadecyl)-" "stearoyl n-methylaminoacetic acid" "stearoyl n-methylglycine" "n-(1-oxooctadecyl)sarcosine" "n-methyl-n-octadecanoylglycine" "2-(n-methylstearamido)acetic acid" "(n-methyloctadecanamido)acetic acid" "n-methyl-n-(1-oxooctadecyl)glycine" "2-[methyl(octadecanoyl)amino]acetic acid" );

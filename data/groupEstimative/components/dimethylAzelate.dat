@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 5; } { group CH2COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 5; } { group CH2COO; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 7; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dimethyl nonanedioate" "methyl azelate" "nonanedioic acid, dimethyl ester" "azelaic acid dimethyl ester" "azelaic acid, dimethyl ester" "nonanedioic acid, 1,9-dimethyl ester" "dimethyl nonane-1,9-dioate" "1,9-dimethyl nonanedioate" "nonanedioic acid dimethyl ester" "azelaic acid, dimethyl ester (8ci)" );

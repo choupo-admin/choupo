@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 6; } { group CH2; count 3; } { group C; count 2; } { group ACH; count 3; } { group AC; count 3; } { group CH2O; count 1; } { group CH2CN; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 6; } { group CH2; count 3; } { group C; count 2; } { group ACH; count 3; } { group AC; count 3; } { group CH2O; count 1; } { group CH2CN; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 6; } { group CH2; count 5; } { group C; count 2; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group O; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-[2,4-bis(2-methylbutan-2-yl)phenoxy]butanenitrile" "4-(2,4-di-tert-pentylphenoxy)butyronitrile" "4-(2,4-di-tert-pentylphenoxy)butanenitrile" "4-[2,4-bis(1,1-dimethylpropyl)phenoxy]butanenitrile" "butanenitrile, 4-(2,4-bis(1,1-dimethylpropyl)phenoxy)-" "butanenitrile, 4-[2,4-bis(1,1-dimethylpropyl)phenoxy]-" "4-(2,4-bis(tert-pentyl)phenoxy)butyronitrile" "butanenitrile,4-[2,4-bis(1,1-dimethylpropyl)phenoxy]-" "4-(2,4-di-tert-pentylphenoxy)butyronitrile;4-[2,4-bis(1,1-dimethylpropyl)phenoxy]-butanenitril;4-[2,4-bis(1,1-dimethylpropyl)phenoxy]-butanenitrile;butanenitrile,4-[2,4-bis(1,1-dimethylpropyl)phenoxy]-;4-(2,4-di-tert-amylphenoxy)butyronitrile;labotest-bb lt00847748;4-[2,4-bis(tert-pentyl)phenoxy]butyronitrile;2,4-di-tert-amylphenoxybutyronitrile" );

@@ -71,6 +71,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 3; } { group CH3COO; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 3; } { group CH3COO; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group COO; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2,3-diacetyloxyphenyl) ethanoate" "pyrogallol triacetate" "lenigallol" "pyracetol" "triacetylpyrogallol" "1,2,3-benzenetriol, triacetate" "1,2,3-triacetoxybenzene" "1,2,3-benzenetriol, 1,2,3-triacetate" "pyrogallol, triacetate" "1,3-benzenetriol, triacetate" "2,6-diacetyloxyphenyl acetate" "pyrogallol, triacetate (8ci)" );

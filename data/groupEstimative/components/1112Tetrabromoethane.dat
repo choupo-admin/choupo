@@ -66,6 +66,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 1; } { group C; count 1; } { group Br; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group C; count 1; } { group Br; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group C; count 1; } { group Br; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,1,2-tetrakis(bromanyl)ethane" "tetrabromoethane" "ethane, 1,1,1,2-tetrabromo-" "halogenated ethanes cs (1,1, 1,2-tetrabromoethane)" "1,1,1,2-tetrabromoethane (seealso halogenated ethanes cs (1,1,1,2-tetrabromoethane))" );

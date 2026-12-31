@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2=CH; count 1; } { group CH=CH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 1; } { group CH=CH; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH2; count 1; } { group dCH; count 3; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2e)-penta-2,4-dienoic acid" "penta-2,4-dienoic acid" "1,3-butadiene-1-carboxylic acid" "(e)-2,4-pentadienoic acid" "trans-2,4-pentadienoic acid" "beta-vinyl acrylic acid" "vynilacrylic acid" "trans-1-carboxybutadiene" "penta-2,4-dienoic acids" "1,3-butadiene-1-carboxylic acids" "but-1,3-diene-1-carboxylic acid" "but-1,3-diene-1-carboxylic acids" );

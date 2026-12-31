@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CF2; count 2; } { group CONH2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CF2; count 2; } { group CONH2; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 2; } { group F; count 4; } { group CdO; count 2; } { group NH2; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2,3,3-tetrakis(fluoranyl)butanediamide" "2,2,3,3-tetrafluorobutanediamide" "1,1,2,2-tetrafluoroethane-1,2-dicarboxamide" "tetrafluorobutanediamide" "butanediamide,n1,n1,n4,n4,2,2,3,3-octafluoro-" "butanediamide,octafluoro- (9ci); succinamide, octafluoro- (8ci); perfluorosuccinamide" );

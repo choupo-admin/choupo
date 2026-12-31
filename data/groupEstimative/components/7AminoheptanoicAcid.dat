@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 5; } { group CH2NH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 5; } { group CH2NH2; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 6; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "7-azanylheptanoic acid" "7-aminoenanthic acid" "aminoenanthic acid" "7-aminoheptanoicacid" "amino-enanthylic acid" "7-aminooenanthic acid" "omega-aminoenantic acid" "7-amino-heptanoic acid" "omega-aminoheptanoic acid" "aek" "7-aminohepentanoic acid" "zeta-aminoheptanoic acid" );

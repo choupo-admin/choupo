@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 2; } { group ACCl; count 1; } { group Br; count 1; } { group CF3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 2; } { group ACCl; count 1; } { group Br; count 1; } { group CF3; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group F; count 3; } { group Cl; count 1; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-bromanyl-1-chloranyl-4-(trifluoromethyl)benzene" "2-bromo-1-chloro-4-(trifluoromethyl)benzene" "benzene, 2-bromo-1-chloro-4-(trifluoromethyl)-" "3-bromo-4-chloro-alpha,alpha,alpha-trifluorotoluene" "apsisoswyxceqx-uhfffaoysa-" "4-chloro-3-bromobenzotrifluoride" "2-bromo-1-chloro-4-(trifluoromethyl)-benzene" "2-chloro-5-(trifluoromethyl)bromobenzene" "3-bromo-4-chloro-a,a,a-trifluorotoluene" );

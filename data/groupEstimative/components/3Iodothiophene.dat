@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group I; count 1; } { group C4H3S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 1; } { group AC; count 1; } { group I; count 1; } { group AC2H2S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 1; } { group I; count 1; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-iodanylthiophene" "thiophene, 3-iodo-" "3-iodothiophene, stab. with copper" "3-thienyl iodide" "thien-3-yl iodide" "agn-pc-00e9xq" "3-thienyl iodide;3-iodthiophen;" );

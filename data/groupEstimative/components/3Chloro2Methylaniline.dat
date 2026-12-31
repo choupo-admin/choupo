@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 3; } { group ACCH3; count 1; } { group ACNH2; count 1; } { group ACCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group ACCH3; count 1; } { group ACNH2; count 1; } { group ACCl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Cl; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-chloranyl-2-methyl-aniline" "3-chloro-o-toluidine" "2-amino-6-chlorotoluene" "benzenamine, 3-chloro-2-methyl-" "o-toluidine, 3-chloro-" "scarlet tr base" "6-chloro-2-aminotoluene" "fast scarlet tr base" "3-chloro-2-toluidine" "o-methyl-m-chloroaniline" "azoic diazo component 46" "3-chloro-2-methylphenylamine" );

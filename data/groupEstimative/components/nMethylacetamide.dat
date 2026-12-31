@@ -90,6 +90,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CONHCH3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CONHCH3; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CdO; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-methylethanamide" "methylacetamide" "acetamide, n-methyl-" "monomethylacetamide" "acetylmethylamine" "methyl acetamide" "n-methyl acetamide" "n-methyl-acetamide" "acetamide, methyl-" "n-monomethylacetamide" "n-acetyl-n-methylamine" "x 44" );

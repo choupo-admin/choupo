@@ -89,6 +89,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 4; } { group CH2NH2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 4; } { group CH2NH2; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 6; } { group NH2; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "hexane-1,6-diamine" "hexamethylenediamine" "1,6-diaminohexane" "hmda" "1,6-hexylenediamine" "1,6-diamino-n-hexane" "1,6-hexamethylenediamine" "hexamethylene diamine" "1,6-hexanediamine (solution)" "hexane, 1,6-diamino-" "hexamethylenediamine solution" "16d" );

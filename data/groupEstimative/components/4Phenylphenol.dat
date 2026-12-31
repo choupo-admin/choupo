@@ -78,6 +78,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 9; } { group AC; count 2; } { group ACOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 9; } { group AC; count 2; } { group ACOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 9; } { group dC_ring; count 3; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-hydroxybiphenyl" "p-phenylphenol" "p-hydroxybiphenyl" "biphenyl-4-ol" "4-biphenylol" "4-hydroxydiphenyl" "paraxenol" "[1,1'-biphenyl]-4-ol" "p-biphenylol" "4-diphenylol" "p-hydroxydiphenyl" "phenol p-phenyl" );

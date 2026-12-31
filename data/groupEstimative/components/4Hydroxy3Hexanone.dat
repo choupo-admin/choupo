@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group OH; count 1; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group CH2CO; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group OH; count 1; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-oxidanylhexan-3-one" "propioin" "4-hydroxyhexan-3-one" "3-hexanone, 4-hydroxy-" "propionoin" "3-hexanone, 4-hydroxy-, (4r)-" "3-hexanone, 4-hydroxy-, (4s)-" "3-hydroxyhexan-4-one" "agn-pc-00axwj" "skcyvgucbrygte-uhfffaoysa-" );

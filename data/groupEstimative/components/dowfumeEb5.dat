@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 2; } { group CH2Cl; count 2; } { group CCl4; count 1; } { group Br; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH2Cl; count 2; } { group CCl4; count 1; } { group Br; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 4; } { group C; count 1; } { group Cl; count 6; } { group Br; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2-bis(bromanyl)ethane;1,2-bis(chloranyl)ethane;tetrakis(chloranyl)methane" "carbon tetrachloride mixt. with 1,2-dichloroethane  and ethylene dibromide" "ethane, 1,2-dibromo-, mixt. with 1,2-dichloroethane and tetrachloromethane" "1,2-dibromoethane; 1,2-dichloroethane; tetrachloromethane" );

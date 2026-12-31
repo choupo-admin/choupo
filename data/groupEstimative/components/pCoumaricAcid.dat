@@ -58,6 +58,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH=CH; count 1; } { group ACH; count 4; } { group AC; count 1; } { group ACOH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 1; } { group ACH; count 4; } { group AC; count 1; } { group ACOH; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH; count 2; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group OH_phenol; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(e)-3-(4-hydroxyphenyl)prop-2-enoic acid" "p-hydroxycinnamic acid" "4-coumaric acid" "4-hydroxycinnamic acid" "trans-p-coumaric acid" "para-coumaric acid" "p-cumaric acid" "hydroxycinnamic acid" "3-(4-hydroxyphenyl)acrylic acid" "trans-4-hydroxycinnamic acid" "naringeninic acid" "4'-hydroxycinnamic acid" );

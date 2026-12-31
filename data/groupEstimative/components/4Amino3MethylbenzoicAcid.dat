@@ -71,6 +71,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 1; } { group ACCH3; count 1; } { group ACNH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 1; } { group ACCH3; count 1; } { group ACNH2; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-azanyl-3-methyl-benzoic acid" "4-amino-m-toluic acid" "3-methyl-4-aminobenzoic acid" "4-amino-3-methyl benzoic acid" "benzoic acid, 3-methyl-4-amino" "benzoic acid, 4-amino-3-methyl-" "4-amino-3-methyl benzoate" "3-methyl-4-aminobenzoicacid" "4-amino-3-methylbenzoicacid" "4-amino-3-methylbenzenecarboxylic acid" "4-amino-3-methylbenzoic" "2-amino-5-carboxytoluene" );

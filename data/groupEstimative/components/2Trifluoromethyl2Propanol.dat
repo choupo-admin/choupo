@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group C; count 1; } { group OH; count 1; } { group CF3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group C; count 1; } { group CF3; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group C; count 2; } { group F; count 3; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,1-tris(fluoranyl)-2-methyl-propan-2-ol" "1,1,1-trifluoro-2-methylpropan-2-ol" "2-trifluoromethylpropanol-2" "2,2,2-trifluoro-tert-butanol" "2-(trifluormethyl)-2-propanol" "2-(trifluoromethyl)propan-2-ol" "2-propanol,1,1,1-trifluoro-2-methyl-" );

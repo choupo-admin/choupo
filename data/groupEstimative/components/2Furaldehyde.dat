@@ -20,6 +20,7 @@ MW          96.085;      // g/mol [origin=calculated method=formula-sum]
 
 groups
 {
+    unifacDortmund ( { group furfural; count 1; } );   // modified UNIFAC (Dortmund) groups
     // UNRESOLVED unifac subgroup(s) not yet in data/standards/unifac/groups.dat: ?61:1
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 1; } { group O_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }

@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2CN; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2CN; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group COOH; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-cyanoethanoic acid" "acetic acid, cyano-" "malonic mononitrile" "monocyanoacetic acid" "acide cyanacetique" "2-cyanoacetic acid" "cyanessigsaeure" "malonic acid mononitrile" "usaf kf-17" "acetic acid, 2-cyano-" "cyanessigsaeure [german]" "acide cyanacetique [french]" );

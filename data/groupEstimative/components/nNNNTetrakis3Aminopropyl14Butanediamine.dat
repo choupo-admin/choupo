@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 10; } { group CH2NH2; count 4; } { group CH2N; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 10; } { group CH2NH2; count 4; } { group CH2N; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 16; } { group NH2; count 4; } { group N; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n,n,n',n'-tetrakis(3-azanylpropyl)butane-1,4-diamine" "1,4-butanediamine, n,n,n',n'-tetrakis(3-aminopropyl)-" "1,4-butanediamine, n1,n1,n4,n4-tetrakis(3-aminopropyl)-" "dab-am-4, polypropylenimine tetramine dendrimer, generation 1" "n,n,n',n'-tetrakis(3-aminopropyl)butane-1,4-diamine" "n,n,n inverted exclamation marka,n inverted exclamation marka-tetrakis(3-aminopropyl)-1,4-butanediamine" );

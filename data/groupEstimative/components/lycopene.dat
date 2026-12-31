@@ -60,6 +60,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 10; } { group CH2; count 4; } { group CH=CH; count 5; } { group CH=C; count 8; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 10; } { group CH2; count 4; } { group CH=CH; count 5; } { group CH=C; count 8; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 10; } { group CH2; count 4; } { group dCH; count 18; } { group dC; count 8; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(6e,8e,10e,12e,14e,16e,18e,20e,22e,24e,26e)-2,6,10,14,19,23,27,31-octamethyldotriaconta-2,6,8,10,12,14,16,18,20,22,24,26,30-tridecaene" "all-trans-lycopene" "psi,psi-carotene" "trans-lycopene" "lycopene 7" "lycopene (van)" "lycopene, all-trans-" ".psi.,.psi.-carotene" "lyc" "lyco vit" "lycopene all-trans-" "ambotz502-65-8" );

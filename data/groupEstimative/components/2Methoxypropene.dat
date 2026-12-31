@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2=C; count 1; } { group CH3O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2=C; count 1; } { group CH3O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group dCH2; count 1; } { group dC; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-methoxyprop-1-ene" "1-propene, 2-methoxy-" "isopropenyl methyl ether" "2-methoxy-1-propene" "methyl isopropenyl ether" "ether, isopropenyl methyl" "propene, 2-methoxy-" "2-methyoxypropene" "2-methoxy propene" "2-methoxypropene st. 0.5% potassium carbonate" "isopropenyl methyl ether;methyl 1-methylvinyl ether;methyl isopropenyl ether;ether,isopropenyl methyl (6ci,7ci,8ci);2-methoxyprop-1-ene;" );

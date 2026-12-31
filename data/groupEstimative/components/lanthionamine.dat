@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 1; } { group CH2NH2; count 2; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH2NH2; count 2; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 4; } { group NH2; count 2; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(2-azanylethylsulfanyl)ethanamine" "2,2'-thiobis(ethylamine)" "3-thiacadaverine" "bis(2-aminoethyl) sulfide" "monoethanolamine sulfide" "2,2'-thiodiethylamine" "2,2'-thiobisethylamine" "1,7-diaza-4-thiaheptane" "1,5-diamino-3-thiapentane" "ethanamine, 2,2'-thiobis-" "2-(2-aminoethylsulfanyl)ethanamine" "2,2'-thiobis[ethylamine]" );

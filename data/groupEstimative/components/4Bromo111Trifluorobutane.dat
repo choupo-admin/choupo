@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 3; } { group Br; count 1; } { group CF3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group Br; count 1; } { group CF3; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 3; } { group C; count 1; } { group F; count 3; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-bromanyl-1,1,1-tris(fluoranyl)butane" "1-bromo-4,4,4-trifluorobutane" "4,4,4-trifluoro-1-bromobutane" "4,4,4-trifluorobutylbromide" "4,4,4-trifluorobutyl bromide" "butane,4-bromo-1,1,1-trifluoro-" "1,1,1-trifluoro-4-bromobutane;1-bromo-4,4,4-trifluorobutane;4,4,4-trifluoro-1-bromobutane;4,4,4-trifluorobutyl bromide;" );

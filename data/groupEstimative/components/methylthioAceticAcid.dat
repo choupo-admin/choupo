@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 1; } { group COOH; count 1; } { group CH3S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group COOH; count 1; } { group CH3S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group COOH; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-methylsulfanylethanoic acid" "2-methylthioacetic acid" "2-(methylthio)acetic acid" "acetic acid,(methylthio)-" "acetic acid, (methylthio)-" "methylmercaptoacetic acid" "methylsulfenylacetic acid" "mtg" "2-methylsulfanylacetic acid" "(methylmercapto)acetic acid" "2-(methylsulfanyl)acetic acid" );

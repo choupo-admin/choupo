@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 19; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 19; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 19; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "icosan-1-ol" "arachidyl alcohol" "n-eicosanol" "arachidic alcohol" "arachic alcohol" "eicosyl alcohol" "eicosan-1-ol" "n-1-eicosanol" "icosanol" "eicosanol" "1-icosanol" "pri-n-eicosyl alcohol" );

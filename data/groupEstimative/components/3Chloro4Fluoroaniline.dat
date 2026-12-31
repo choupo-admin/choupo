@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 3; } { group ACNH2; count 1; } { group ACCl; count 1; } { group ACF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group ACNH2; count 1; } { group ACCl; count 1; } { group ACF; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group F; count 1; } { group Cl; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-chloranyl-4-fluoranyl-aniline" "benzenamine, 3-chloro-4-fluoro-" "3-chloro-4-fluorobenzenamine" "3-chloro-4-fluorophenylamine" "3-chloro-4-fluoro-phenylamine" "aniline, 3-chloro-4-fluoro-" "3-chlor-4-fluoranilin" "chlorofluoroaniline" "3-chloro-4-fluoro aniline" "agn-pc-00b8mp" "4-fluoro-3-chloroaniline" "wt174" );

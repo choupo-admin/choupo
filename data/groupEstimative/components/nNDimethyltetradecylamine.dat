@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 13; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 13; } { group CH3N; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 13; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n,n-dimethyltetradecan-1-amine" "n,n-dimethylmyristylamine" "dimethyltetradecylamine" "1-tetradecanamine, n,n-dimethyl-" "dimethyl myristamine" "1-(dimethylamino)tetradecane" "armeen dm 14d" "tetradecyldimethylamine" "myristyl dimethyl amine" "n,n-dimethyl-1-tetradecanamine" "tetradecylamine, n,n-dimethyl-" "dimethyl-n-tetradecylamine" );

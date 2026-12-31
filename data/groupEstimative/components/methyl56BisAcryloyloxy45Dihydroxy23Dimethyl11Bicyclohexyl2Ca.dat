@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 3; } { group CH; count 9; } { group CH2=CH; count 2; } { group OH; count 2; } { group COO; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2=CH; count 2; } { group COO; count 3; } { group c-CH2; count 3; } { group c-CH; count 9; } { group OH_s; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group dCH2; count 2; } { group dCH; count 2; } { group CH2_ring; count 3; } { group CH_ring; count 9; } { group OH; count 2; } { group COO; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl 6-methyl-2-(2-methyl-4-oxidanyl-5-prop-2-enoyloxy-cyclohexyl)-4-oxidanyl-3-prop-2-enoyloxy-cyclohexane-1-carboxylate" "(1,1'-bicyclohexyl)-2-carboxylic acid, 4',5-dihydroxy-2',3-dimethyl-5',6-bis((1-oxo-2-propen-1-yl)oxy)-, methyl ester" "(1,1'-bicyclohexyl)-2-carboxylic acid, 4',5-dihydroxy-2',3-dimethyl-5',6-bis((1-oxo-2-propenyl)oxy)-, methyl ester" "[1,1'-bicyclohexyl]-2-carboxylic acid, 4',5-dihydroxy-2',3-dimethyl-5',6-bis[(1-oxo-2-propen-1-yl)oxy]-, methyl ester" "[1,1'-bicyclohexyl]-2-carboxylic acid, 4',5-dihydroxy-2',3-dimethyl-5',6-bis[(1-oxo-2-propenyl)oxy]-, methyl ester" "methyl 4-hydroxy-2-(4-hydroxy-2-methyl-5-prop-2-enoyloxycyclohexyl)-6-methyl-3-prop-2-enoyloxycyclohexane-1-carboxylate" "methyl 5',6-bis(acryloyloxy)-4',5-dihydroxy-2',3-dimethyl-1,1'-bi(cyclohexyl)-2-carboxylate" );

@@ -71,6 +71,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group Br; count 3; } { group CCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CCl; count 1; } { group Br; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 1; } { group Cl; count 1; } { group Br; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tris(bromanyl)-chloranyl-methane" "tribromo(chloro)methane" "methane, tribromochloro-" "chlorotribromomethane" "chlorotribromomethane;tribromochloromethane" "methane,tribromochloro- (6ci,7ci,8ci,9ci)" );

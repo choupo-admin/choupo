@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 8; } { group ACH; count 5; } { group AC; count 1; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 8; } { group ACH; count 5; } { group AC; count 1; } { group CH2CO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 9; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-phenylundecan-1-one" "n-undecanophenone" "1-undecanone, 1-phenyl-" "1-phenylundecanone" "decyl phenyl ketone" "1-phenyl-undecan-1-one" "undecanophenone(7ci,8ci);1-phenyl-1-undecanone;decyl phenyl ketone;undecanoylbenzene;" );

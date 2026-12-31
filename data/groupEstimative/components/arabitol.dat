@@ -77,6 +77,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 2; } { group CH; count 3; } { group OH; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH; count 3; } { group OH_p; count 2; } { group OH_s; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group CH; count 3; } { group OH; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2r,4r)-pentane-1,2,3,4,5-pentol" "d-arabinitol" "d-arabitol" "d-arabinol" "d-(+)-arabitol" "d-(+)-arabinitol" "l-arabitol" "d-lyxitol" "dl-arabinitol" "lyxitol" "d(+)-arabitol" "71178e4d-023f-48c4-8185-e944e5e3fa19" );

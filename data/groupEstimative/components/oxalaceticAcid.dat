@@ -52,6 +52,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2CO; count 1; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2CO; count 1; } { group COOH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group CdO; count 1; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-oxidanylidenebutanedioic acid" "oxaloacetic acid" "ketosuccinic acid" "2-oxobutanedioic acid" "2-oxosuccinic acid" "oxosuccinic acid" "oxaloacetate" "2-ketosuccinic acid" "oxobutanedioic acid" "butanedioic acid, oxo-" "oxalacetate" "oxalacetic acetic" );

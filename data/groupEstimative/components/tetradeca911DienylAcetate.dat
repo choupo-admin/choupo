@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 9; } { group CH=CH; count 2; } { group CH3COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 9; } { group CH=CH; count 2; } { group CH3COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 9; } { group dCH; count 4; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tetradeca-9,11-dienyl ethanoate" "(e,e)-tetradeca-9,11-dienyl acetate" "(z,e)-tetradeca-9,11-dienyl acetate" "9,11-tetradecadien-1-ol, acetate, (9e,11e)-" "9,11-tetradecadien-1-ol, acetate, (9e,11z)-" "9,11-tetradecadien-1-ol, acetate, (9z,11z)-" "9,11-tetradecadien-1-ol, 1-acetate, (9e,11e)-" "9,11-tetradecadien-1-ol, 1-acetate, (9e,11z)-" "9,11-tetradecadien-1-ol, 1-acetate, (9z,11e)-" "9,11-tetradecadien-1-ol, 1-acetate, (9z,11z)-" "9,11-tetradecadien-1-ol,1-acetate, (9e,11z)-" "9,11-tetradecadien-1-ol,acetate, (9e,11z)- (9ci);9,11-tetradecadien-1-ol, acetate, (z,e)- (8ci);trans-9,cis-11-tetradecadienyl acetate;(9e,11z)-tetradeca-9,11-dien-1-yl acetate;9,11-tetradecadien-1-ol, acetate, (9e,11z)-;" );

@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH=CH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH=CH; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(e)-but-2-enoic acid" "trans-2-butenoic acid" "2-butenoic acid" "3-methylacrylic acid" "but-2-enoic acid" "trans-crotonic acid" "beta-methylacrylic acid" "(e)-2-butenoic acid" "crotonic acid, (e)-" "alpha-butenoic acid" "alpha-crotonic acid" "solid crotonic acid" );

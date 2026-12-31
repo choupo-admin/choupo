@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH2CO; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH2CO; count 1; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 3; } { group CdO; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl 3-oxidanylidenepentanoate" "ethyl 3-oxopentanoate" "ethyl 3-oxovalerate" "ethyl 3-oxo-n-valerate" "3-oxovaleric acid ethyl ester" "3-oxopentanoic acid ethyl ester" "propionylacetic acid ethyl ester" "ethylpropionylacetate" "3-ketovaleric acid ethyl ester" "udrconfhwygwfi-uhfffaoysa-" "3-oxo-pentanoic acid ethyl ester" "pentanoic acid, 3-oxo-, ethyl ester" );

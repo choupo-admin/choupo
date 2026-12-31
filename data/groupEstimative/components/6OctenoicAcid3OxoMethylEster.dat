@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH=CH; count 1; } { group CH2CO; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH=CH; count 1; } { group CH2CO; count 1; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 3; } { group dCH; count 2; } { group CdO; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl 3-oxidanylideneoct-6-enoate" "methyl 3-oxooct-6-enoate" "methyl3-oxo-6-octenoate" "agn-pc-00maxa" "methyl 3-oxo-6-octenoate" "6-octenoic acid, 3-oxo-, methyl ester" "6-octenoic acid, 3-oxo-, methyl ester, (z)-" "6-octenoic acid, 3-oxo-, methyl ester, (6e)-" );

@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 1; } { group CH3COO; count 1; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH3COO; count 1; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group Cl; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-chloroethyl ethanoate" "ethanol, 2-chloro-, acetate" "2-acetoxyethyl chloride" "beta-chloroethyl acetate" "acetic acid 2-chloroethyl ester" "1-acetoxy-2-chloroethane" "2-acetoxy-1-chloroethane" ".beta.-chloroethyl acetate" "acetoxyethyl chloride" "2-chloroethanol acetate" "2-chlorethylacetat [german]" "ethanol, 2-chloro-, 1-acetate" );

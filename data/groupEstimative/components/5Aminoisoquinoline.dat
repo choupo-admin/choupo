@@ -79,6 +79,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 3; } { group ACNH2; count 1; } { group C5H3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 2; } { group ACNH2; count 1; } { group AC2H2N; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 6; } { group dC_ring; count 3; } { group NH2; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "isoquinolin-5-amine" "5-isoquinolinamine" "isoquinoline, 5-amino-" "isoquinolin-5-ylamine" "5-isoquinolylamine" "5iq" "5-aminoisoquinolin" "isoquinol-5-ylamine" "5-amino isoquinoline" "5-amino-isoquinoline" "isoquinoline, 5-amino- (8ci)" "u223" );

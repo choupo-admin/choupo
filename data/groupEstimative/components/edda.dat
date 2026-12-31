@@ -37,6 +37,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 2; } { group CH2NH; count 2; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH2NH; count 2; } { group COOH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 4; } { group COOH; count 2; } { group NH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-[2-(2-hydroxy-2-oxoethylamino)ethylamino]ethanoic acid" "glycine, n,n'-1,2-ethanediylbis-" "n,n'-ethylenediglycine" "ethylenediamine-n,n'-diacetic acid" "glycine, n,n'-ethylenedi-" "2-[2-(carboxymethylamino)ethylamino]acetic acid" "ethylene-n,n'-diglycine" "ethylenediamine-n,n'-di(acetic acid)" "38011-25-5 (di-hydrochloride salt)" "32575-57-8 (unspecified copper salt)" "({2-[(carboxymethyl)amino]ethyl}amino)acetic acid" "2-({2-[(carboxymethyl)amino]ethyl}amino)acetic acid" );

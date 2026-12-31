@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 7; } { group C; count 2; } { group CH3COO; count 6; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 7; } { group C; count 2; } { group CH3COO; count 6; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 6; } { group CH2; count 8; } { group C; count 2; } { group O; count 1; } { group COO; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "[3-acetyloxy-2-[[3-acetyloxy-2,2-bis(acetyloxymethyl)propoxy]methyl]-2-(acetyloxymethyl)propyl] ethanoate" "1,3-propanediol, 2,2'-(oxybis(methylene))bis(2-((acetyloxy)methyl)-, tetraacetate" "1,3-propanediol, 2,2'-[oxybis(methylene)]bis[2-[(acetyloxy)methyl]-, tetraacetate" "1,3-propanediol, 2,2'-(oxybis(methylene))bis(2-((acetyloxy)methyl)-, 1,1',3,3'-tetraacetate" "1,3-propanediol, 2,2'-[oxybis(methylene)]bis[2-[(acetyloxy)methyl]-, 1,1',3,3'-tetraacetate" "2,2'-(oxybis(methylene))bis(2-((acetyloxy)methyl)propane-1,2-diyl)tetraacetate" "[3-acetyloxy-2-[[3-acetyloxy-2,2-bis(acetyloxymethyl)propoxy]methyl]-2-(acetyloxymethyl)propyl] acetate" "3-(acetyloxy)-2-({3-(acetyloxy)-2,2-bis[(acetyloxy)methyl]propoxy}methyl)-2-[(acetyloxy)methyl]propyl acetate" );

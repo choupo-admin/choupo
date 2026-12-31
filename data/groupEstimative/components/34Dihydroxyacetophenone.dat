@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 1; } { group ACOH; count 2; } { group CH3CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 1; } { group ACOH; count 2; } { group CH3CO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 2; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-[3,4-bis(oxidanyl)phenyl]ethanone" "3,4-dihydroxyacetophenone" "qingxintong" "4-acetylpyrocatechol" "1-(3,4-dihydroxyphenyl)ethanone" "acetopyrocatechol" "4-acetopyrocatechol" "ethanone, 1-(3,4-dihydroxyphenyl)-" "acetophenone-3',4'-dihydroxy" "1-acetyl-3,4-dihydroxybenzene" "4-acetocatechol" "3,4'-dihydroxyacetophenone" );

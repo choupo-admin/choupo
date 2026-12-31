@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group CH2Cl; count 2; } { group CH2S; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH2Cl; count 2; } { group CH2S; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 5; } { group Cl; count 2; } { group S; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-chloranyl-2-(2-chloroethylsulfanylmethylsulfanyl)ethane" "1-chloro-2-(([(2-chloroethyl)sulfanyl]methyl)sulfanyl)ethane" "bis((2-chloroethyl)thio)methane" "bis(2-chloroethylthiomethyl)ether" "1-chloro-2-(2-chloroethylsulfanylmethylsulfanyl)ethane" );

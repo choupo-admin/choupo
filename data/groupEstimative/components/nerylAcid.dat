@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 2; } { group CH=C; count 2; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 2; } { group CH=C; count 2; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 2; } { group dCH; count 2; } { group dC; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2z)-3,7-dimethylocta-2,6-dienoic acid" "geranium acid" "neranic acid" "cis-geranic acid" "geranic acid b" "(z)-3,7-dimethylocta-2,6-dienoic acid" "(z)-geranic acid" "geranic acid, (z)-" "(2z)-3,7-dimethyl-2,6-octadienoic acid" "geranic acid, (2z)-" "3,7-dimethyl-2z,6e-octadienoic acid" "2,6-octadienoic acid, 3,7-dimethyl-, (z)-" );

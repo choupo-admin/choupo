@@ -76,6 +76,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2SuCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group _CH2_2SU; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group dO_oth; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-ethylsulfonylethane" "ethyl sulfone" "ethane, 1,1'-sulfonylbis-" "diethylsulfone" "diethyl sulphone" "ethyl sulfone (8ci)" "1-(ethylsulfonyl)ethane" "ethane,1'-sulfonylbis-" "ethane,1,1'-sulfonylbis-" "3',4'-dipropionylhelveticosol" "ethane, 1,1'-sulfonylbis- (9ci)" "card-20(22)-enolide, 3-((2,6-dideoxy-3,4-bis-o-(1-oxopropyl)-beta-d-ribo-hexopyranosyl)oxy)-5,14,19-trihydroxy-" );

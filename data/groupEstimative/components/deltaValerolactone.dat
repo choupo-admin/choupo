@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 3; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2COO; count 1; } { group c-CH2; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 4; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "oxan-2-one" "5-valerolactone" "2h-pyran-2-one, tetrahydro-" "tetrahydro-2h-pyran-2-one" ".delta.-valerolactone" "penta-1,5-lactone" "tetrahydro-2-pyranone" "2-perhydropyranone" "tetrahydro-2h-2-pyranone" "3h-4,5,6-trihydropyran-2-one" "a-valerolactone" "delta-valeryllactone" );

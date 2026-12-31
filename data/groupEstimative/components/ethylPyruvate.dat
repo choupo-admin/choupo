@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH3CO; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH3CO; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group CdO; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl 2-oxidanylidenepropanoate" "ethyl 2-oxopropanoate" "pyruvic acid, ethyl ester" "ethyl 2-oxopropionate" "ethylpyruvate" "propanoic acid, 2-oxo-, ethyl ester" "ethyl pyroracemate" "ethyl acetylformate" "cti-01" "pyruvic acid ethyl ester" "2-oxo-propionic acid ethyl ester" "ethyl pyruvate (natural)" );

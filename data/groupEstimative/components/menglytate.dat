@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 3; } { group CH; count 4; } { group CH2COO; count 1; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH; count 1; } { group CH2COO; count 1; } { group CH2O; count 1; } { group c-CH2; count 3; } { group c-CH; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 1; } { group CH2_ring; count 3; } { group CH_ring; count 3; } { group O; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "[(1r,2s,5r)-5-methyl-2-propan-2-yl-cyclohexyl] 2-ethoxyethanoate" "acetic acid, ethoxy-,(1r,2s,5r)-5-methyl-2-(1-methylethyl)cyclohexyl ester, rel-" "menglitato" "menglytatum" "menglytatum [inn-latin]" "o-ethylglykolsaeurementhylester" "acetic acid, 2-ethoxy-, (1r,2s,5r)-5-methyl-2-(1-methylethyl)cyclohexyl ester, rel-" "acetic acid, ethoxy-, (1r,2s,5r)-5-methyl-2-(1-methylethyl)cyclohexyl ester, rel-" "1alpha,4beta-4-menthan-3alpha-yl ethoxyacetat" "[(1r,2s,5r)-5-methyl-2-propan-2-ylcyclohexyl] 2-ethoxyacetate" "acetic acid, ethoxy-, 5-methyl-2-(1-methylethyl)cyclohexyl ester, (1?,2ss,5?)-" "acetic acid, ethoxy-, 5-methyl-2-(1-methylethyl)cyclohexyl ester, (1alpha,2beta,5alpha)-" );

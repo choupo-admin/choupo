@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group CH3CO; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group CH3CO; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group CdO; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl 2-methyl-3-oxidanylidene-butanoate" "ethyl 2-methyl-3-oxobutanoate" "ethyl-2-methyl acetoacetate" "ethyl methylacetoacetate" "ethyl 2-acetylpropionate" "butanoic acid, 2-methyl-3-oxo-, ethyl ester" "ethyl 2-methyl-3-oxobutyrate" "acetoacetic acid, 2-methyl-, ethyl ester" "ethyl2-methylacetoacetate" "ethyl alpha-acetylpropionate" "alpha-methylacetoacetic ester" "ethyl .alpha.-acetylpropionate" );

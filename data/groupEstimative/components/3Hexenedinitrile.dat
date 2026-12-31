@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH=CH; count 1; } { group CH2CN; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 1; } { group CH2CN; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group dCH; count 2; } { group CN; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "hex-3-enedinitrile" "1,4-dicyano-2-butene" "1,4-dicyano butene-2" "3-hexenedinitrile,(3e)-" "3-hexenedinitrile,(e)- (8ci); trans-b-hydromucononitrile (6ci); (e)-3-hexenedinitrile;1,4-dicyano-trans-2-butene; trans-1,4-dicyano-2-butene;trans-2-butene-1,4-dicarbonitrile" );

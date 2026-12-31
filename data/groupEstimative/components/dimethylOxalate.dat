@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group COO; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dimethyl ethanedioate" "oxalic acid dimethyl ester" "ethanedioic acid, dimethyl ester" "oxalic acid, dimethyl ester" "methyl oxalate" "ethanedioic acid, 1,2-dimethyl ester" "dimethyl ethane-1,2-dioate" "methyl oxalate; oxalic acid dimethyl ester" );

@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 21; } { group CHNH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 16; } { group CHNH2; count 1; } { group COOH; count 1; } { group c-CH2; count 5; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 16; } { group CH2_ring; count 5; } { group CH_ring; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "cyclohexanamine;octadecanoic acid" "cyclohexylammonium stearate" "stearic acid, compd. with cyclohexylamine (1:1)" "cyclohexanamine; octadecanoic acid" "stearic acid, cyclohexylamine salt" "stearic acid, compd. with cyclohexylamine" "stearic acid, cyclohexylamine salt (6ci)" "octadecanoic acid - cyclohexanamine (1:1)" "stearic acid, compd. with cyclohexylamine (7ci)" "octadecanoic acid, compd. with cyclohexanamine (1:1)" "octadecanoic acid, compd. with cyclohexanamine (1:1) (9ci)" );

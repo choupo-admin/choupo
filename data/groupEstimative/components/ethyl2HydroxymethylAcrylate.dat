@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH2=C; count 1; } { group OH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CH2=C; count 1; } { group OH_p; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group dCH2; count 1; } { group dC; count 1; } { group OH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl 2-(hydroxymethyl)prop-2-enoate" "ethyl 2-(hydroxymethyl)-2-propenoate" "2-(hydroxymethyl)acrylic acid ethyl ester" "ethyl alpha-(hydroxymethyl) acrylate" "2-(hydroxymethyl)-acrylic acid ethyl ester" "2-(hydroxymethyl)-2-propenoic acid ethyl ester" "2-propenoic acid, 2-(hydroxymethyl)-, ethyl ester" "2-propenoic acid, 2-(hydroxymethyl)-, ethyl ester (9ci)" "acrylicacid, 2-(hydroxymethyl)-, ethyl ester (8ci);hydracrylic acid, 2-methylene-,ethyl ester (7ci);ethyl 2-(hydroxymethyl)acrylate;ethyl2-hydroxymethyl-2-propenoate;ethyl a-(hydroxymethyl)acrylate;ethyl a-hydroxymethacrylate;rhma-e;2-propenoic acid,2-(hydroxymethyl)-, ethyl ester;" );

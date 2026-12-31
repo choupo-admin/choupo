@@ -37,6 +37,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 2; } { group CH2N; count 1; } { group COOH; count 2; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH2N; count 1; } { group COOH; count 2; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 3; } { group CdO; count 1; } { group COOH; count 2; } { group NH2; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-[(2-azanyl-2-oxidanylidene-ethyl)-(2-hydroxy-2-oxoethyl)amino]ethanoic acid" "carbamoylmethylaminodiacetic acid" "ada" "n-(carbamoylmethyl)iminodiacetic acid" "2,2'-((2-amino-2-oxoethyl)azanediyl)diacetic acid" "2,2'-[(2-amino-2-oxoethyl)imino]diacetic acid" "n-carbamoylmethyliminodi(acetic acid)" "glycine, n-(2-amino-2-oxoethyl)-n-(carboxymethyl)-" "(carbamoylmethyl-carboxymethyl-amino)-acetic acid" "mha" "2-[(carbamoylmethyl)(carboxymethyl)amino]acetic acid" "n-[2-acetamido]-2-iminodiacetic acid" );

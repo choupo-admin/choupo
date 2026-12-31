@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 21; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 21; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 22; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-dodecylsulfanyldodecane" "dilauryl sulfide" "didodecyl sulfide" "dodecane, 1,1'-thiobis-" "n-dodecyl sulfide" "bis(dodecyl)sulfide" "bis(n-dodecyl)sulfide" "dodecylthiododecane" "lauryl sulfide" "didodecyl sulphide" "dodecane,1'-thiobis-" "dodecyl sulfide (8ci)" );

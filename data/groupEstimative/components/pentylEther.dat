@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 7; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 7; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 8; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-pentoxypentane" "amyl ether" "dipentyl ether" "diamyl ether" "pentane, 1,1'-oxybis-" "pentyloxypentane" "n-pentyl ether" "n-amyl ether" "di-n-amyl ether" "di-n-pentyl ether" "ether, di-n-pentyl-" "1,1'-oxydipentane" );

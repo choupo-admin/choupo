@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 3; } { group CHNH2; count 1; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group CHNH2; count 1; } { group COOH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 3; } { group CH; count 1; } { group COOH; count 2; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2s)-2-azanylhexanedioic acid" "(s)-2-aminohexanedioic acid" "l-homoglutamic acid" "(2s)-2-aminohexanedioic acid" "l-alpha-aminoadipate" "l-a-aminoadipic acid" "l-alpha-aminoadipic acid" "l-2-amino adipic acid" "l-2-aminoadipate" "l-2-aminohexanedioate" "aminoadipate" "l-2-aminoadipicacid" );

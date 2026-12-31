@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 4; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2COO; count 1; } { group c-CH2; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 5; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "oxepan-2-one" "6-hexanolactone" "epsilon-caprolactone" "caprolactone" "hexan-6-olide" "6-hexanolide" "hexano-6-lactone" "1-oxa-2-oxocycloheptane" "e-caprolactone" "1,6-hexanolide" "epsilon-caprolactone monomer" ".epsilon.-caprolactone" );

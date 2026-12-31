@@ -90,6 +90,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 6; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 6; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 6; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "caprylic acid" "n-octanoic acid" "n-caprylic acid" "octylic acid" "n-octylic acid" "octoic acid" "n-octoic acid" "neo-fat 8" "1-heptanecarboxylic acid" "enantic acid" "octic acid" "capryloate" );

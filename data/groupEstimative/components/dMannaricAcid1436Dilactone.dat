@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH; count 4; } { group OH; count 2; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group COO; count 2; } { group c-CH; count 4; } { group OH_s; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH_ring; count 4; } { group OH; count 2; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3,6-bis(oxidanyl)-3,3a,6,6a-tetrahydrofuro[3,2-b]furan-2,5-dione" "agn-pc-00c4o1" "2,6-dihydroxy-4,8-dioxabicyclo[3.3.0]octane-3,7-dione" "3,6-dihydroxy-3,3a,6,6a-tetrahydrofuro[3,2-b]furan-2,5-dione" "3,6-dihydroxytetrahydrofuro[3,2-b]furan-2,5-dione (non-preferred name)" );

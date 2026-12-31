@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 5; } { group CH; count 3; } { group C; count 1; } { group ACH; count 3; } { group AC; count 1; } { group ACCH2; count 1; } { group ACCH; count 1; } { group CH3O; count 1; } { group CH2O; count 1; } { group CH2CN; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 3; } { group AC; count 3; } { group CH3O; count 1; } { group CH2O; count 1; } { group CH2CN; count 1; } { group c-CH2; count 6; } { group c-CH; count 4; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH2_ring; count 6; } { group CH_ring; count 4; } { group C_ring; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group O; count 2; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-[[(8r,9s,13s,14s,17s)-3-methoxy-13-methyl-6,7,8,9,11,12,14,15,16,17-decahydrocyclopenta[a]phenanthren-17-yl]oxy]propanenitrile" "3-methoxy-17-beta-cyanethoxyestra-1,3,5(10)-trien" "3-methoxy-17-beta-cyanethoxyoestra-1,3,5(10)-trien" "3-((3-methoxyestra-1,3,5(10)-trien-17-beta-yl)oxy)propionitrile" "propionitrile, 3-((3-methoxyestra-1,3,5(10)-trien-17-beta-yl)oxy)-" );

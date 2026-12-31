@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 4; } { group CH; count 10; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 4; } { group c-CH; count 10; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 4; } { group CH_ring; count 10; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "rj 5" "endo,endo-dihydrodi(norbornadiene)" "4,7-methano-2,3,8-methenocyclopent(a)indene, dodecahydro-, stereoisomer" "4,7-methano-2,3,8-methenocyclopent(a)indene, dodecahydro-" "4,7-methano-2,3,8-methenocyclopent[a]indene, dodecahydro-" "dodecahydro-4,7-methano-2,3,8-methenocyclopent(a)indene" );

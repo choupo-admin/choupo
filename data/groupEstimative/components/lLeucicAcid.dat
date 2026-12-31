@@ -71,6 +71,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 2; } { group OH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 2; } { group COOH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 2; } { group OH; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2s)-4-methyl-2-oxidanyl-pentanoic acid" "(s)-leucic acid" "(s)-2-hydroxy-4-methylpentanoic acid" "(2s)-2-hydroxy-4-methylpentanoic acid" "l-leucicacid" "l-2-hydroxy-4-methylvaleric acid" "(s)-2-hydroxy-4-methylvaleric acid" "l-2-hydroxyisocaproic acid" "(s)-2-hydroxyisocaproic acid" "(+)-2-hydroxyisocaproic acid" "(+)-alpha-hydroxyisocaproic acid" "s-2-hydroxy-4-methylpentanoicacid" );

@@ -72,6 +72,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 1; } { group ACCH2; count 1; } { group OH; count 1; } { group ACOH; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 1; } { group ACCH2; count 1; } { group OH_p; count 1; } { group ACOH; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Br; count 1; } { group OH; count 1; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-bromanyl-2-(hydroxymethyl)phenol" "4-bromo-2-(hydroxymethyl)phenol" "5-bromosalicyl alcohol" "bromosaligenin" "bromsalizol" "5-bromosaligenin" "benzenemethanol, 5-bromo-2-hydroxy-" "2-hydroxymethyl-4-bromophenol" "4-bromo-2-hydroxymethylphenol" "benzyl alcohol, 5-bromo-2-hydroxy-" "5-bromosalicyl  alcohol" "agn-pc-0cri4i" );

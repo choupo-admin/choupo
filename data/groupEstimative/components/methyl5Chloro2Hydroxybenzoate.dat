@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group ACH; count 3; } { group AC; count 1; } { group ACOH; count 1; } { group ACCl; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 3; } { group AC; count 1; } { group ACOH; count 1; } { group ACCl; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Cl; count 1; } { group OH_phenol; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl 5-chloranyl-2-oxidanyl-benzoate" "methyl 5-chlorosalicylate" "benzoic acid, 5-chloro-2-hydroxy-, methyl ester" "buttpark 34\07-98" "methyl-5-chloro-2-hydroxybenzoate" "benzoic acid,5-chloro-2-hydroxy-, methyl ester" "salicylic acid, 5-chloro-, methyl ester (8ci)" "5-chloro-2-hydroxybenzoic acid methyl ester" );

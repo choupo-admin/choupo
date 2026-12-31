@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group ACH; count 5; } { group AC; count 1; } { group CH2O; count 1; } { group CON_CH2_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group ACH; count 5; } { group AC; count 1; } { group CH2O; count 1; } { group AM_CH2_2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 3; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group O; count 1; } { group CdO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n,n-diethyl-2-phenoxy-ethanamide" "beta-repellin" "phenoxyacetic n,n-diethylamide" "phenoxyacetic acid diethylamide" "n,n-diethylamide of phenoxyacetic acid" "acetamide,n,n-diethyl-2-phenoxy-" "n,n-diethyl-2-phenoxyacetamide;n,n-diethylphenoxyacetamide; phenoxyacetic acid diethylamide; r 203; r 203(insect repellent); b-repellin" );

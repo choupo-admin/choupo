@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 3; } { group ACCH2; count 1; } { group Br; count 1; } { group ACF; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group ACCH2; count 1; } { group Br; count 1; } { group ACF; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group F; count 2; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-(bromomethyl)-2,4-bis(fluoranyl)benzene" "1-(bromomethyl)-2,4-difluorobenzene" "2,4-difluorobenzylbromide" "alpha-bromo-2,4-difluorotoluene" "fr cf d1e" "2,4-difluoro benzyl bromide" "a-bromo-2,4-difluorotoluene" "iblmygxjkqigsn-uhfffaoysa-" ".alpha.-bromo-2,4-difluorotoluene" "a-chloroquinaldine hydrochloride" "2-(chloromethyl)quinoline hcl salt" "2-(chloromethyl)quinoline monohydrochloride" );

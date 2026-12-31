@@ -53,6 +53,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 5; } { group AC; count 1; } { group COOH; count 1; } { group CONHCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group AC; count 1; } { group COOH; count 1; } { group CONHCH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group CdO; count 1; } { group COOH; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-benzamidoethanoic acid" "n-benzoylglycine" "benzoylglycine" "glycine, n-benzoyl-" "2-benzamidoacetic acid" "benzamidoacetic acid" "hippursaeure" "phenylcarbonylaminoacetic acid" "benzamidoessigsaeure" "(benzoylamino)acetic acid" "hippurate" "benzoylaminoessigsaeure" );

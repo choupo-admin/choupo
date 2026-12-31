@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 16; } { group CON_CH3_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 16; } { group AM_CH3_2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 16; } { group CdO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n,n-dimethylstearamide" "hallcomid m 18" "octadecanamide, n,n-dimethyl-" "octadecanoic acid dimethylamide" "dimethylamid kyseliny stearove" "octadecanamide,n,n-dimethyl-" "stearamide,n,n-dimethyl- (4ci);hallcomid m 18;n,n-dimethyloctadecanamide;n,n-dimethylstearamide;n,n-dimethylstearylamide;octadecanoic aciddimethylamide;stearic acid n,n-dimethylamide;" );

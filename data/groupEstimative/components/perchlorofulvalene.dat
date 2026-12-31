@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group Cl_C=C_; count 8; } { group C=C; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group Cl_C=C_; count 8; } { group C=C; count 5; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dC_ring; count 10; } { group Cl; count 8; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2,3,4-tetrakis(chloranyl)-5-[2,3,4,5-tetrakis(chloranyl)cyclopenta-2,4-dien-1-ylidene]cyclopenta-1,3-diene" "octachlorofulvalene" "octachloropentafulvalene" "2,2',3,3',4,4',5,5'-octachloro-1,1'-bi(cyclopenta-2,4-dien-1-ylidene)" "bicyclopentadienylidene, octachloro-" "1,3-cyclopentadiene, 1,2,3,4-tetrachloro-5-(2,3,4,5-tetrachloro- 2,4-cyclopentadiene-1-ylidene)-" "1,3-cyclopentadiene, 1,2,3,4-tetrachloro-5-(2,3,4,5-tetrachloro-2,4-cyclopentadien-1-ylidene)-" "bi-2, 2,2',3,3',4,4',5,5'-octachloro-" "1, 1,2,3,4-tetrachloro-5-(2,3,4,5-tetrachloro-2,4-cyclopentadien-1-ylidene)-" "1,2,3,4-tetrachloro-5-(2,3,4,5-tetrachlorocyclopenta-2,4-dien-1-ylidene)cyclopenta-1,3-diene" "octachlorobicyclopentadienylidene" "bicyclopentadienylidene, octachloro- (7ci)" );

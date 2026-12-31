@@ -21,6 +21,7 @@ MW          258.442;      // g/mol [origin=calculated method=formula-sum]
 groups
 {
     unifac ( { group CH2; count 9; } { group CH2N; count 2; } { group CS2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2N; count 2; } { group CS2; count 1; } { group c-CH2; count 9; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group dCd; count 1; } { group CH2_ring; count 10; } { group N; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "piperidine, 1,1'-methylenebis-, polymer with carbon disulfide" "methanedithione; 1-(piperidin-1-ylmethyl)piperidine" );

@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 4; } { group CH2=CH; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 4; } { group CH2=CH; count 1; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 5; } { group dCH2; count 1; } { group dCH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "prop-2-enyl hexanoate" "allyl caproate" "hexanoic acid, 2-propenyl ester" "hexanoic acid, allyl ester" "2-propenyl n-hexanoate" "allyl n-caproate" "2-propenyl hexanoate" "allyl hexanoate (natural)" "hexanoic acid, 2-propen-1-yl ester" "allocopen" "hexanoic acid allyl ester" "allylester kyseliny kapronove" );

@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 8; } { group AC; count 2; } { group ACOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 8; } { group AC; count 2; } { group ACOH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 8; } { group dC_ring; count 4; } { group OH_phenol; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-phenylbenzene-1,2-diol" "4-phenylpyrocatechol" "[1,1'-biphenyl]-3,4-diol" "3,4-biphenyldiol" "3,4-dihydroxybiphenyl" "4-phenyl-1,2-benzenediol" "1,1'-biphenyl-3,4-diol" "(1,1'-biphenyl)-3,4-diol" "bp7" "biphenyl-3,4-diol" "[1,4-diol" "1,2-benzenediol, 4-phenyl-" );

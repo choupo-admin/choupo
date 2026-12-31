@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 14; } { group CH; count 7; } { group COOH; count 3; } { group COO; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH; count 1; } { group COOH; count 3; } { group COO; count 3; } { group c-CH2; count 12; } { group c-CH; count 6; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group CH; count 1; } { group CH2_ring; count 12; } { group CH_ring; count 6; } { group COOH; count 3; } { group COO; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-[2,3-bis[(2-carboxycyclohexyl)carbonyloxy]propoxycarbonyl]cyclohexane-1-carboxylic acid" "1,2-cyclohexanedicarboxylic acid, 1,2,3-propanetriyl ester" "1,2-cyclohexanedicarboxylic acid, 1,1',1''-(1,2,3-propanetriyl) ester" "glycerol tri(hexahydrophthalate)" "propane-1,2,3-triyl tris(cyclohexane-1,2-dicarboxylate)" "2-[2,3-bis[(2-carboxycyclohexanecarbonyl)oxy]propoxycarbonyl]cyclohexane-1-carboxylic acid" );

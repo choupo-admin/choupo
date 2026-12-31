@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group C; count 1; } { group CHO; count 1; } { group Br; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group C; count 1; } { group CHO; count 1; } { group Br; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 1; } { group Br; count 3; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2,2-tris(bromanyl)ethanal" "bromal" "acetaldehyde, tribromo-" "2,2,2-tribromoacetaldehyde" "acetaldehyde, 2,2,2-tribromo-" "bromal (6ci)" "2,2,2-tribromoethanal" "2,2-tribromoacetaldehyde" "acetaldehyde,2,2,2-tribromo-" );

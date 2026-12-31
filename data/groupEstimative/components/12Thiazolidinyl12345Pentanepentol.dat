@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group CH; count 5; } { group OH; count 5; } { group CH2NH; count 1; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH; count 4; } { group OH_p; count 1; } { group CH2NH; count 1; } { group c-CH; count 1; } { group OH_s; count 4; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group CH; count 4; } { group CH2_ring; count 2; } { group CH_ring; count 1; } { group OH; count 5; } { group NH_ring; count 1; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-(1,3-thiazolidin-2-yl)pentane-1,2,3,4,5-pentol" "1-thiazolidin-2-yl-pentane-1,2,3,4,5-pentaol" "1,2,3,4,5-pentanepentol, 1-(2-thiazolidinyl)-" "2-(1,2,3,4,5-pentahydroxy-n-pentyl)thiazolidine" "d-gluco-1-(2-thiazolidinyl)-1,2,3,4,5-pentanepentol" "pentahydroxy-1,2,3,4,5 pentyl-2 thiazolidine [french]" "1,2,3,4,5-pentanepentol, 1-(2-thiazolidinyl)-, d-gluco-" "pentahydroxy-1,2,3,4,5 pentyl-2 thiazolidine" "1-(1,3-thiazolan-2-yl)pentane-1,2,3,4,5-pentaol" "1-(1,3-thiazolidin-2-yl)pentane-1,2,3,4,5-pentaol" );

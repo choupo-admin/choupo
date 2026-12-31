@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 5; } { group AC; count 2; } { group ACCl; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group AC; count 2; } { group ACCl; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 5; } { group dC_ring; count 5; } { group Cl; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3,6-tris(chloranyl)naphthalene" "naphthalene, 2,3,6-trichloro-" "2,3,7-trichloronaphthalene" "naphthalene,2,3,6-trichloro-" "pcn 26" "2,3,6-trichloronaphthalene;2,3,7-trichloronaphthalene; pcn 26" );

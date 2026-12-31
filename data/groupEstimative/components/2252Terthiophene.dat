@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group C4H3S; count 2; } { group C4H2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 6; } { group AC2HS; count 2; } { group AC2S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 8; } { group dC_ring; count 4; } { group S_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,5-dithiophen-2-ylthiophene" "alpha-terthienyl" "alpha-terthiophene" "2,5-di(2-thienyl)thiophene" "2,2',5',2''-terthienyl" "terthienyl" "a-terthienyl" "a-terthienyl" ".a.-terthienyl" ".alpha.-terthienyl" ".alpha.-terthiophene" "2,2':5',2-terthienyl" );

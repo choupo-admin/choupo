@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH; count 6; } { group OH; count 5; } { group CH3O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3O; count 1; } { group c-CH; count 6; } { group OH_s; count 5; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH_ring; count 6; } { group OH; count 5; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(1r,2s,4s,5r)-6-methoxycyclohexane-1,2,3,4,5-pentol" "(-)-quebrachitol" "quebrachitol, l-" "2-o-methyl-chiro-inositol" "ambap642-38-6" "1l-2-o-methyl-chiro-inositol" "d-chiro-inositol, 2-o-methyl-" "2b678708-4698-466e-88d8-3443a058e849" );

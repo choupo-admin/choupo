@@ -87,6 +87,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 8; } { group CH2COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 8; } { group CH2COO; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 10; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dibutyl hexanedioate" "di-n-butyl adipate" "butyl adipate" "hexanedioic acid, dibutyl ester" "adipic acid, dibutyl ester" "unitolate b" "di-butyl adipate" "cetiol b" "experimental tick repellent 3" "experimental tick repellent 3ps" "adipic acid dibutyl ester" "hexanedioic acid, 1,6-dibutyl ester" );

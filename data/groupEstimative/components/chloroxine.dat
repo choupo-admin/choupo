@@ -67,6 +67,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 1; } { group ACOH; count 1; } { group C5H3N; count 1; } { group ACCl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 1; } { group ACOH; count 1; } { group AC2HN; count 1; } { group ACCl; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 4; } { group dC_ring; count 5; } { group Cl; count 2; } { group OH_phenol; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "5,7-bis(chloranyl)quinolin-8-ol" "5,7-dichloro-8-hydroxyquinoline" "5,7-dichloroquinolin-8-ol" "capitrol" "chlorquinol" "5,7-dichloro-8-quinolinol" "endiaron" "quixalin" "dichloroxin" "dikhloroskin" "clofuzid" "quinolor" );

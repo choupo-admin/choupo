@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group CH; count 5; } { group OH; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 1; } { group c-CH; count 5; } { group OH_s; count 5; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 1; } { group CH_ring; count 5; } { group OH; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(1r,2s,4s,5r)-cyclohexane-1,2,3,4,5-pentol" "(+)-quercitol" "(+)-proto-quercitol" "viburnitol" "d-chiro-inositol, 2-deoxy-" "1l-1,3,4/2,5-cyclohexanepentol" "5-deoxyinositol" "quercitol" "acorn sugar" );

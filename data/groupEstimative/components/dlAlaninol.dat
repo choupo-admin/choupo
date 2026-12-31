@@ -72,6 +72,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group OH; count 1; } { group CHNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group OH_p; count 1; } { group CHNH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group OH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-azanylpropan-1-ol" "alaninol" "1-propanol, 2-amino-" "d-alaninol" "2-amino-1-propanol" "2-aminopropanol" "2-aminopropan-1-ol" "2-amino-2-methylethanol" "dl-2-amino-1-propanol" "1-hydroxy-2-aminopropane" "(+)-2-aminopropan-1-ol" "1-methyl-2-hydroxyethylamine" );

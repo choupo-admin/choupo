@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 6; } { group CH; count 2; } { group OH; count 2; } { group CH2COO; count 1; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 6; } { group CH; count 2; } { group OH_p; count 1; } { group CH2COO; count 1; } { group OH_s; count 1; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 8; } { group CH; count 2; } { group OH; count 2; } { group COO; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "6-methylheptyl 2-[2,3-bis(oxidanyl)propylsulfanyl]ethanoate" "6-methylheptyl[(2,3-dihydroxypropyl)sulfanyl]acetate" "acetic acid, ((2,3-dihydroxypropyl)thio)-, isooctyl ester" "acetic acid, [(2,3-dihydroxypropyl)thio]-, isooctyl ester" "acetic acid, 2-((2,3-dihydroxypropyl)thio)-, isooctyl ester" "acetic acid, 2-[(2,3-dihydroxypropyl)thio]-, isooctyl ester" "isooctyl ((2,3-dihydroxypropyl)thio)acetate" "6-methylheptyl [(2,3-dihydroxypropyl)sulfanyl]acetate" "6-methylheptyl 2-(2,3-dihydroxypropylsulfanyl)acetate" );

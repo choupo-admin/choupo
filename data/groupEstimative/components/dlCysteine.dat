@@ -47,6 +47,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CHNH2; count 1; } { group COOH; count 1; } { group CH2SH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHNH2; count 1; } { group COOH; count 1; } { group CH2SH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group CH; count 1; } { group COOH; count 1; } { group NH2; count 1; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-azanyl-3-sulfanyl-propanoic acid" "2-amino-3-mercaptopropanoic acid" "(+-)-cysteine" "dl-cysteina [polish]" "2-amino-3-sulfanylpropanoic acid" "l-hsch2ch(nh2)cooh" "beta-mercapto-l -alanine" "( inverted exclamation marka)-2-amino-3-mercaptopropionic acid" "dl-cysteine hydrochloride hydrate" "(+/-)-2-amino-3-mercaptopropionic acid" "zystein" "hcys" );

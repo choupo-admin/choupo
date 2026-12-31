@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 6; } { group CH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 6; } { group CH; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 6; } { group CH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "hexyl 2-methylbutyrate" "butanoic acid, 2-methyl-, hexyl ester" "butyric acid, 2-methyl-, hexyl ester" "hexyl 2-methylbutanoate (natural)" "2-methylbutanoic acid, n-hexyl ester" "butyricacid, 2-methyl-, hexyl ester (8ci);1-hexanol 2-methylbutyrate;2-methylbutyricacid hexyl ester;hexyl 2-methylbutanoate;n-hexyl2-methylbutyrate;" );

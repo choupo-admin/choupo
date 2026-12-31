@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2COO; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2COO; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group Br; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl 2-bromanylethanoate" "methyl 2-bromoacetate" "bromoacetic acid methyl ester" "methyl monobromoacetate" "methyl alpha-bromoacetate" "acetic acid, 2-bromo-, methyl ester" "methyl .alpha.-bromoacetate" "methylester kyseliny bromoctove" "2-bromoacetic acid methyl ester" );

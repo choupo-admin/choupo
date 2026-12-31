@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group C; count 1; } { group COOH; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group C; count 1; } { group COOH; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group C; count 1; } { group Br; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-bromanyl-2-methyl-propanoic acid" "2-bromoisobutyric acid" "2-bromo-2-methylpropanoic acid" "isobromobutyric acid" "alpha-bromoisobutyric acid" "propanoic acid, 2-bromo-2-methyl-" ".alpha.-bromoisobutyric acid" "propionic acid, 2-bromo-2-methyl-" "alpha-bromo-alpha-methylpropionic acid" "2-bromo isobutyric acid" "2-bromo-2-methyl-propanoic acid" "xxspgboglxkmdu-uhfffaoysa-" );

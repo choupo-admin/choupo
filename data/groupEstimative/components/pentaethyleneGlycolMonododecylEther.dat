@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 15; } { group CH2O; count 4; } { group C2H5O2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 16; } { group OH_p; count 1; } { group CH2O; count 5; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 21; } { group OH; count 1; } { group O; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-[2-[2-[2-(2-dodecoxyethoxy)ethoxy]ethoxy]ethoxy]ethanol" "laureth-5" "polyoxyethylene (5) lauryl ether" "dodecylpentaglycol" "peg-5 lauryl ether" "pentaethylene glycol lauryl ether" "pentaoxyethylene monododecyl ether" "dodecyl pentaethylene glycol ether" "pentaethylene glycol dodecyl ether" "c12e5" "polyethylene glycol (5) lauryl ether" "lauryl alcohol tetra(oxyethylene) ethanol" );

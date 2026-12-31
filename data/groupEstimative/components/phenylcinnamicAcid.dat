@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH=C; count 1; } { group ACH; count 10; } { group AC; count 2; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=C; count 1; } { group ACH; count 10; } { group AC; count 2; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH; count 1; } { group dC; count 1; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3-diphenylprop-2-enoic acid" "2,3-diphenyl-2-propenoic acid" "2,3-diphenylacrylic acid" "2,3-diphenylpropenoic acid" "2-phenylcinnamic acid" "2-propenoic acid, 2,3-diphenyl-" "acrylic acid, 2,3-diphenyl-" "Benzeneacetic acid, α-(phenylmethylene)-" "α-(phenylmethylene)benzeneacetic acid" "α-stilbenecarboxylic acid" "2,3-diphenyl-acrylic acid" "ncistruc1_000625" );

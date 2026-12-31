@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 4; } { group AC; count 1; } { group CH2NH2; count 1; } { group ACF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 1; } { group CH2NH2; count 1; } { group ACF; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group F; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(3-fluorophenyl)methanamine" "m-fluorobenzylamine" "benzenemethanamine, 3-fluoro-" "1-(3-fluorophenyl)methanamine" "m-fluorobenzyl amine" "3-fluoro-benzylamine" "benzylamine, m-fluoro-" "(3-fluorophenyl)methylamine" "z1r cf" "3-fluoro benzylamine" "(3-fluorobenzyl)amine" "3-fluorobenzylamine 97%" );

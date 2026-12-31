@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH=CH; count 1; } { group CH3COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH=CH; count 1; } { group CH3COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group dCH; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "but-2-enyl ethanoate" "2-buten-1-ol, acetate, (2e)-" "2-buten-1-ol, 1-acetate, (2e)-" "but-2-enyl acetate" "2-buten-1-ol,1-acetate, (2e)-" "2-buten-1-ol,acetate, (2e)- (9ci); 2-buten-1-ol, acetate, (e)- (8ci);(e)-1-acetoxy-2-butene; (e)-2-buten-1-yl acetate; (e)-2-butenyl acetate;(e)-but-2-enyl acetate; (e)-crotyl acetate; acetic acid (e)-2-butenyl ester;trans-crotyl acetate" );

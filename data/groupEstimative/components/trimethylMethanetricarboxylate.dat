@@ -85,6 +85,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH; count 1; } { group COO; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH; count 1; } { group COO; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH; count 1; } { group COO; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,1-trimethyl methanetricarboxylate" "methanetricarboxylic acid, trimethyl ester" "methanetricarboxylicacid, 1,1,1-trimethyl ester" "methanetricarboxylicacid, trimethyl ester (6ci,7ci,8ci,9ci);tricarbomethoxymethane;trimethylmethanetricarboxylate;" );

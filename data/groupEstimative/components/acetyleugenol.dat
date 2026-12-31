@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2=CH; count 1; } { group ACH; count 3; } { group AC; count 2; } { group ACCH2; count 1; } { group CH3COO; count 1; } { group CH3O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 1; } { group ACH; count 3; } { group AC; count 2; } { group ACCH2; count 1; } { group CH3COO; count 1; } { group CH3O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group O; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2-methoxy-4-prop-2-enyl-phenyl) ethanoate" "eugenyl acetate" "aceteugenol" "acetyl eugenol" "4-allyl-2-methoxyphenyl acetate" "phenol, 2-methoxy-4-(2-propenyl)-, acetate" "phenol, 4-allyl-2-methoxy-, acetate" "4-allyl-2-methoxyphenol acetate" "1-acetoxy-2-methoxy-4-allylbenzene" "1,3,4-eugenol acetate" "2-methoxy-4-(2-propenyl)phenyl acetate" "2-methoxy-4-(2-propen-1-yl)phenyl acetate" );

@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 11; } { group OH; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 11; } { group OH_p; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 11; } { group Br; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "11-bromanylundecan-1-ol" "11-bromoundecan-1-ol" "1-undecanol, 11-bromo-" "undecamethylene bromohydrin" "11-bromoundecanol" "1-bromo-11-hydroxyundecane" "11-bromoundecyl alcohol" "p226" );

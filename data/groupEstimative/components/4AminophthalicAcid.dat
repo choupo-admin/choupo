@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 2; } { group ACNH2; count 1; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 2; } { group ACNH2; count 1; } { group COOH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group COOH; count 2; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-azanylphthalic acid" "4-amino-1,2-benzenedicarboxylic acid" "4-aminobenzene-1,2-dicarboxylic acid" "1,2-benzenedicarboxylic acid, 4-amino-" "4-amino phthalic acid" "l643" "4-amino-1,2-benzenedicarboxylic acid;1,2-benzenedicarboxylic acid, 4-amino-;1,2 benzenedicarboxylicacid, 4-amino-;" );

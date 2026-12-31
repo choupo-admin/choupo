@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 3; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 3; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 4; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-propoxypropane" "dipropyl ether" "di-n-propyl ether" "propane, 1,1'-oxybis-" "dipropyl oxide" "n-propyl ether" "4-oxaheptane" "1,1'-oxybispropane" "ether, di-n-propyl-" "di-n-propylether" "1,1'-oxydipropane" "dipropylether" );

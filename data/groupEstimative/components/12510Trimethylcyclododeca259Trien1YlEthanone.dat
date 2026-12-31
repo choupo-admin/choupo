@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 5; } { group CH; count 1; } { group CH=C; count 3; } { group CH3CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH=C; count 3; } { group CH3CO; count 1; } { group c-CH2; count 5; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2_ring; count 5; } { group CH_ring; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "acetic acid, anhydride,reaction products with 1,5,10-trimethyl-1,5,9-cyclododecatriene" "2,5,10-trimethyl-2,5,9-cyclododecatrien-1-yl methyl ketone" "2,5,10-trimethyl-2,5,9-cyclododecatrien-1-yl methyl ketone;trimofix a'a inverted exclamation marka'a a'a inverted exclamation marka'a oa'a inverted exclamation marka'a a'a inverted exclamation marka'a ;aceticacid,anhydride,reactionproductswith1,5,10-trimethyl-1,5,9-cyclodode;catriene;aceticacid,anhydride,reactionproductswith1,5,10-trimethyl-1,5,9-cyclododecatriene" );

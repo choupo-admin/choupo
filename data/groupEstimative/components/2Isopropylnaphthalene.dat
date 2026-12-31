@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group ACH; count 7; } { group AC; count 2; } { group ACCH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group ACH; count 7; } { group AC; count 2; } { group ACCH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH; count 1; } { group dCH_ring; count 7; } { group dC_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-propan-2-ylnaphthalene" "naphthalene, 2-isopropyl-" "naphthalene, 2-(1-methylethyl)-" "2-(1-methylethyl)naphthalene" "beta-isopropylnaphthalene" "2-(methylethyl)naphthalene" "naphthalene, isopropylated" "2-iso-propylnaphthalene" ".beta.-isopropylnaphthalene" "tvyvqnhyihajtd-uhfffaoysa-" );

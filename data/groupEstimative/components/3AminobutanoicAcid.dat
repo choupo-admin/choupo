@@ -79,6 +79,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-azanylbutanoic acid" "3-aminobutyric acid" "beta-aminobutyric acid" "dl-3-aminobutyric acid" "butanoic acid, 3-amino-" "dl-beta-homo-alanine" "3-amino-butyric acid" "(+/-)-3-aminobutyric acid" "dl-beta-amino-n-butyric acid" "butyric acid, 3-amino-" "dl-3-aminobutyric" "baba" );

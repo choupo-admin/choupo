@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2=CH; count 1; } { group ACH; count 9; } { group AC; count 7; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 1; } { group ACH; count 9; } { group AC; count 7; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH2; count 1; } { group dCH; count 1; } { group dCH_ring; count 9; } { group dC_ring; count 7; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-vinylpyrene" "3-vinylpyrene" "pyrene, 3-vinyl-" "pyrene, 1-ethenyl-" "pyrene, 1-ethenyl- (9ci)" "pyrene,3-vinyl- (8ci); 1-ethenylpyrene; 1-vinylpyrene; 3-vinylpyrene" );

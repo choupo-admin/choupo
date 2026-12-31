@@ -72,6 +72,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 3; } { group ACOH; count 1; } { group C5H3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group AC; count 1; } { group ACOH; count 1; } { group AC2HN; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 6; } { group dC_ring; count 3; } { group OH_phenol; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "quinolin-8-ol" "8-quinolinol" "oxyquinoline" "oxine" "quinophenol" "8-oxyquinoline" "8-quinol" "oxychinolin" "bioquin" "oxybenzopyridine" "oxin" "1-azanaphthalene-8-ol" );

@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CCl4; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CCl4; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 1; } { group Cl; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tetrakis(chloranyl)methane" "tetrachloromethane" "methane, tetrachloro-" "carbona" "tetrasol" "carbon chloride" "perchloromethane" "vermoestricid" "benzinoform" "flukoids" "necatorina" "necatorine" );

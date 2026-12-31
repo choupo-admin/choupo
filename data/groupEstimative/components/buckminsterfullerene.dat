@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group AC; count 60; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group AC; count 60; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dC_ring; count 60; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(c\{60}-i\{h})[5,6]fullerene" "fullerene c60" "[60]fullerene" "footballene" "buckyball" "fullerene" "fullerene 60" "(c60-ih)[5,6]fullerene" "carbon c60" "buckminsterfullerene c60" "[5,6]fullerene-c60-ih" "(5,6)fullerene-c60-ih" );

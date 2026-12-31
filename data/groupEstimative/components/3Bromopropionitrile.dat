@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 1; } { group CH2CN; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH2CN; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group Br; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-bromanylpropanenitrile" "3-bromopropanenitrile" "propanenitrile, 3-bromo-" "propionitrile, 3-bromo-" "2-bromoethyl cyanide" "1-bromo-2-cyanoethane" "usaf do-51" "2-cyanoethyl bromide" "3-bromopropiononitrile" "beta-bromopropionitrile" "beta-bromopriopionitrile" "propionitrile, beta-bromo-" );

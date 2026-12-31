@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 4; } { group ACCl; count 1; } { group ACF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group ACCl; count 1; } { group ACF; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 4; } { group dC_ring; count 2; } { group F; count 1; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-chloranyl-2-fluoranyl-benzene" "o-chlorofluorobenzene" "2-chlorofluorobenzene" "benzene, 1-chloro-2-fluoro-" "2-chloro-1-fluorobenzene" "o-fluorochlorobenzene" "1-fluoro-2-chlorobenzene" "1-chloro-2-fluoro-benzene" "2-fluorochlorobenzene" "benzene, chlorofluoro-" "1-chloro-2-flurobenzene" "m-chlorofluorobenzene;1-chloro-3-fluoro-benzen" );

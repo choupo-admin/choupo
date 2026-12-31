@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 5; } { group ACCH2; count 1; } { group C2H5O2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group ACH; count 5; } { group AC; count 1; } { group OH_p; count 1; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 3; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group OH; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-phenylmethoxyethanol" "2-benzyloxyethanol" "ethanol, 2-(phenylmethoxy)-" "ethylene glycol monobenzyl ether" "ethanol, 2-(benzyloxy)-" "2-benzyloxy-1-ethanol" "benzyl cellosolve" "glycol benzyl ether" "glycol monobenzyl ether" "2-(benzyloxy) ethanol" "2-(phenylmethoxy)ethan-1-ol" "benzylcelosolv" );

@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 6; } { group CH; count 1; } { group CH=C; count 2; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 6; } { group CH; count 1; } { group CH=C; count 2; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 6; } { group CH; count 1; } { group dCH; count 2; } { group dC; count 2; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(6e)-3,7,11-trimethyldodeca-6,10-dien-1-ol" "2,3-dihydrofarnesol" "6,10-dodecadien-1-ol, 3,7,11-trimethyl-" "(+/-)-dihydrofarnesol" "6,10-dodecadien-1-ol, 3,7,11-trimethyl-, (e)-" "dihydrofarnesol, (+/-)-" "2,3-dihydro-6-trans-farnesol" "2,3-dihydro-(e)-6-farnesol" "(+/-)-dihydrofarnesol [fifh]" "2,3-dihydro-6-trans-farnesol (dl-)" "3,7,11-trimethyl-6e,10-dodecadien-1-ol" "6,10-dodecadien-1-ol, 3,7,11-trimethyl-, (6e)-" );

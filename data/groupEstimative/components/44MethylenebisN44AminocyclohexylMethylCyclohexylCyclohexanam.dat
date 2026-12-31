@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 27; } { group CH; count 8; } { group CHNH2; count 2; } { group CHNH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group CHNH2; count 2; } { group CHNH; count 2; } { group c-CH2; count 24; } { group c-CH; count 8; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 3; } { group CH2_ring; count 24; } { group CH_ring; count 12; } { group NH2; count 2; } { group NH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-[[4-[[4-[[4-[[4-[(4-azanylcyclohexyl)methyl]cyclohexyl]amino]cyclohexyl]methyl]cyclohexyl]amino]cyclohexyl]methyl]cyclohexan-1-amine" "cyclohexanamine, 4,4'-methylenebis(n-(4-((4-aminocyclohexyl)methyl)cyclohexyl)-" "cyclohexanamine, 4,4'-methylenebis[n-[4-[(4-aminocyclohexyl)methyl]cyclohexyl]-" "4,4'-methanediylbis(n-{4-[(4-aminocyclohexyl)methyl]cyclohexyl}cyclohexanamine)" "4-[[4-[[4-[[4-[[4-[(4-aminocyclohexyl)methyl]cyclohexyl]amino]cyclohexyl]methyl]cyclohexyl]amino]cyclohexyl]methyl]cyclohexan-1-amine" );

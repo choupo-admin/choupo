@@ -73,6 +73,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CF3; count 2; } { group CF2; count 11; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CF3; count 2; } { group CF2; count 11; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 13; } { group F; count 28; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,13-octacosakis(fluoranyl)tridecane" "octacosafluorotridecane" "1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,13-octacosafluorotridecane" "perfluoro-n-tridecane" "tridecane,octacosafluoro- (8ci,9ci)" "tridecane,1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,13-octacosafluoro-" );

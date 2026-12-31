@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 7; } { group CH; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 7; } { group CH; count 1; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 7; } { group CH; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "8-methylnonan-1-ol" "exxal 10" "isodecyl alcohol" "8-methyl-1-nonanol" "8-methylnonanol" "1-nonanol, 8-methyl-" "iso-decylalcohol" "iso-decyl alcohol" "8-methyl-nonan-1-ol" "EC 271-360-6" "isodecyl alcohol [HSDB]" "98% pound sum of C9-C11 pound(c)" );

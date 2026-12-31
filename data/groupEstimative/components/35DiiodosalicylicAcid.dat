@@ -38,6 +38,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 2; } { group AC; count 3; } { group ACOH; count 1; } { group COOH; count 1; } { group I; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group AC; count 3; } { group ACOH; count 1; } { group COOH; count 1; } { group I; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 2; } { group dC_ring; count 4; } { group I; count 2; } { group OH_phenol; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3,5-bis(iodanyl)-2-oxidanyl-benzoic acid" "2-hydroxy-3,5-diiodobenzoic acid" "3,5-diiodo-2-hydroxybenzoic acid" "3,5-diiodosalicylate" "salicylic acid, 3,5-diiodo-" "benzoic acid, 2-hydroxy-3,5-diiodo-" "2-hydroxy-3,5-diiodobenzoate" "2-hydroxy-3,5-diiodo-benzoic acid" "2-hydroxy-3,5-diiodobenzenecarboxylic acid" "benzoic acid, 3,5-diiodo-2-hydroxy-" "diu" "salicylic acid,5-diiodo-" );

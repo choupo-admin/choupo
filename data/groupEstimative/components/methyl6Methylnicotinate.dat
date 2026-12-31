@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group C5H3N; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group ACH; count 2; } { group AC; count 1; } { group AC2HN; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group dCH_ring; count 3; } { group dC_ring; count 2; } { group COO; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl 6-methylpyridine-3-carboxylate" "6-methylnicotinic acid methyl ester" "methyl 6-methyl nicotinate" "6-methylpyridine-3-carboxylic acid methyl ester" "6-methyl-nicotinic acid methyl ester" "3-pyridinecarboxylic acid, 6-methyl-, methyl ester" "agn-pc-0cupcr" "5-carbomethoxy-2-picoline" "methyl-6-methyl nicotinate" "6-methyl nicotinic acid methyl ester" "3-(methoxycarbonyl)-6-methylpyridine" "5-(methoxycarbonyl)-2-methylpyridine" );

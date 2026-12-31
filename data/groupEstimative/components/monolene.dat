@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group OH; count 1; } { group CH2NH2; count 1; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group CH2NH2; count 1; } { group CH2NH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 3; } { group CH; count 1; } { group OH; count 1; } { group NH2; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-(2-azanylethylamino)propan-2-ol" "n-(2-hydroxypropyl)ethylenediamine" "1-(2-aminoethylamino)propan-2-ol" "1-((2-aminoethyl)amino)propan-2-ol" "1-(2-aminoethylamino)-2-propanol" "n-(.beta.-hydroxypropyl)ethylenediamine" "2-propanol, 1-((2-aminoethyl)amino)-" "1-[(2-aminoethyl)amino]propan-2-ol" "2-propanol, 1-[(2-aminoethyl)amino]-" "n-aminoethylisopropanolamine" "cwkvfrncodqpdb-uhfffaoysa-" "2-(2-aminoethylamino)isopropanol" );

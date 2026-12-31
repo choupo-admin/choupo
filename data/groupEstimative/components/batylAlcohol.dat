@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 18; } { group OH; count 1; } { group C2H4O2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 18; } { group CH; count 1; } { group OH_p; count 1; } { group CH2O; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 19; } { group CH; count 1; } { group OH; count 2; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-octadecoxypropane-1,2-diol" "batilol" "1-o-octadecylglycerol" "stearyl monoglyceride" "glycerol 1-octadecyl ether" "batilolum" "3-(octadecyloxy)-1,2-propanediol" "glyceryl-1-octadecyl ether" "glycerol monooctadecyl ether" "c18:0 glyceryl 1-ether" "glycerine 1-monostearyl ether" "monooctadecyl ether of glycerol" );

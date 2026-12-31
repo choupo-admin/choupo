@@ -21,6 +21,7 @@ MW          344.413;      // g/mol [origin=calculated method=formula-sum]
 groups
 {
     unifac ( { group ACH; count 12; } { group AC; count 11; } { group ACCH3; count 1; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 12; } { group AC; count 11; } { group ACCH3; count 1; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 12; } { group dC_ring; count 12; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "8-methylbenzo(rst)pentaphene-5-carboxaldehyde" "benzo(rst)pentaphene-5-carboxaldehyde, 8-methyl-" "8-methylbenzo[rst]pentaphene-5-carbaldehyde" );

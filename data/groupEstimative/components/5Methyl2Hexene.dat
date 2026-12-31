@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group CH=CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group CH=CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group dCH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "5-methylhex-2-ene" "cis-5-methyl-2-hexene" "trans-5-methyl-2-hexene" "(e)-5-methylhex-2-ene" "2-hexene, 5-methyl-,(2z)-" "2-hexene,5-methyl-, (z)- (8ci); (z)-5-methyl-2-hexene; 5-methyl-cis-2-hexene;cis-5-methyl-2-hexene" );

@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH; count 1; } { group CH3CO; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH; count 1; } { group CH3CO; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH; count 1; } { group Br; count 1; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-bromanylbutan-2-one" "3-bromobutan-2-one" "2-butanone, 3-bromo-" "3-bromobut-2-one" "2-bromobutan-2-one" "2-bromo-3-oxobutane" "3-bromo-butan-2-one" "1-bromoethyl methyl ketone" "(?a'a a'a currency)-a-bromoethyl methyl ketone;1-bromoethyl methyl ketone;2-bromo-3-butanone;3-bromo-2-butanone;3-bromobutanone;a-bromoethyl methyl ketone;" );

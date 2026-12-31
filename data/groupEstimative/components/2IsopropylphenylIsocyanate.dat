@@ -23,7 +23,7 @@ vaporPressure
 }
 groups
 {
-    // UNRESOLVED unifac subgroup(s) not yet in data/standards/unifac/groups.dat: ?109:1
+    unifac ( { group CH3; count 2; } { group ACH; count 4; } { group AC; count 1; } { group ACCH; count 1; } { group NCO; count 1; } );   // NCO is a group of the UNIFAC2 table only
     joback ( { group CH3; count 2; } { group CH; count 1; } { group dCd; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group dO_oth; count 1; } { group Nd; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-isocyanato-2-propan-2-yl-benzene" "1-isocyanato-2-isopropylbenzene" "2-isopropylphenylisocyanate" "1-isocyanato-2-propan-2-ylbenzene" "2-(methylethyl)benzenisocyanate" "o-isopropylphenyl isocyanate" "1-isocyanato-2-isopropyl-benzene" "1-isocyanato-2-(propan-2-yl)benzene" "benzene,1-isocyanato-2-(1-methylethyl)-" "1-isocyanato-2-isopropylbenzene;2-isopropylphenyl isocyanate;o-cumenyl isocyanate;" );

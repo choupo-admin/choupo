@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 7; } { group AC; count 3; } { group CH2O; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 7; } { group AC; count 3; } { group CH2O; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group dCH_ring; count 7; } { group dC_ring; count 3; } { group O; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-naphthalen-1-yloxyethanoic acid" "1-naphthoxyacetic acid" "(1-naphthyloxy)essigs" "1-naphthyloxyacetic acid" "naphthyloxyacetic acid" "2-(naphthalen-1-yloxy)acetic acid" "2-(1-naphthyloxy)acetic acid" "2-naphthalen-1-yloxyacetic acid" "(naphthalen-1-yloxy)acetic acid" "a-naphthoxyacetic acid" "alpha-naphthoxyacetic acid" "(1-naphthoxy)acetic acid" );

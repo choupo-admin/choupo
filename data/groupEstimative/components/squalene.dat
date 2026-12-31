@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 8; } { group CH2; count 10; } { group CH=C; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 8; } { group CH2; count 10; } { group CH=C; count 6; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 8; } { group CH2; count 10; } { group dCH; count 6; } { group dC; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,6,10,15,19,23-hexamethyltetracosa-2,6,10,14,18,22-hexaene" "spinacene" "agn-pc-00ez64" "2,6,10,15,19,23-hexamethyl-2,6,10,14,18,22-tetracosahexene" "2,6,10,15,19,23-hexamethyl-2,6,10,14,18,22-tetracosahexaene" "2,6,10,14,18,22-tetracosahexaene, 2,6,10,15,19,23-hexamethyl-, (2e,6e,10e,14e,18e)-" );

@@ -23,6 +23,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 12; } { group AC; count 12; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 12; } { group AC; count 12; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 12; } { group dC_ring; count 12; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "hexabenzobenzene" "dibenzo(ghi,pqr)perylene" "dibenzo[ghi,pqr]perylene" "superbenzene" "[6]circulene" "ambap191-07-1" "tetracosahydrocoronene;coronene, tetracosahydro-" );

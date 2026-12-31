@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 14; } { group CH2NH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 14; } { group CH2NH; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 15; } { group COOH; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-(tetradecylamino)propanoic acid" "n-tetradecyl-beta-alanine" ".beta.-alanine, n-tetradecyl-" "myristaminopropionic acid" "b-alanine, n-tetradecyl-" "beta-alanine, n-tetradecyl-" "n-tetradecyl-.beta.-alanine" "n-myristyl-beta-aminopropionate" "n-myristyl-beta-aminopropanoic acid" "n-myristyl-beta-aminopropionic acid" "6102-28-9 (hydrochloride salt)" "n-myristyl-.beta.-aminopropanoic acid" );

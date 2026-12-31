@@ -34,6 +34,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 12; } { group AC; count 10; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 12; } { group AC; count 10; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 12; } { group dC_ring; count 10; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,12-benzoperylene" "1,12-benzperylene" "benzo(ghi)perylene" "benzo-1,12-perylene" "benzo(ghi)pyrilene" "benzo[ghi]perylene solution" "benzo(g,h,i)perylene" "benzo[g,h,i]perylene" "benzo(g,h,i)perylene, 1x1ml, ch2cl2, 200 ug/ml" );

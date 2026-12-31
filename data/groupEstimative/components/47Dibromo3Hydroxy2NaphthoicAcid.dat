@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 4; } { group AC; count 5; } { group ACOH; count 1; } { group COOH; count 1; } { group Br; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 5; } { group ACOH; count 1; } { group COOH; count 1; } { group Br; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 4; } { group dC_ring; count 6; } { group Br; count 2; } { group OH_phenol; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4,7-bis(bromanyl)-3-oxidanyl-naphthalene-2-carboxylic acid" "1,6-dibromo-2-hydroxynaphthalene-3-carboxylic acid" "4,7-dibromo-3-hydroxynaphthalene-2-carboxylic acid" "1,6-dibromo-2-naphthol-3-carboxylic acid" "2-naphthalenecarboxylic acid, 4,7-dibromo-3-hydroxy-" "2-naphthoic acid,7-dibromo-3-hydroxy-" "2-naphthalenecarboxylic acid,7-dibromo-3-hydroxy-" "2-naphthoic acid, 4,7-dibromo-3-hydroxy-" "2-naphthalenecarboxylicacid, 4,7-dibromo-3-hydroxy-" );

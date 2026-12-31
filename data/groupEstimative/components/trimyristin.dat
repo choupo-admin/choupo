@@ -76,6 +76,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 35; } { group CH; count 1; } { group CH2COO; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 35; } { group CH; count 1; } { group CH2COO; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 38; } { group CH; count 1; } { group COO; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3-di(tetradecanoyloxy)propyl tetradecanoate" "glycerol trimyristate" "glyceryl trimyristate" "myristin" "myristic acid triglyceride" "propane-1,2,3-triyl tritetradecanoate" "1,2,3-tritetradecanoylglycerol" "tetradecanoic acid, 1,2,3-propanetriyl ester" "1,2,3-tritetradecanoyl-rac-glycerol" "tetradecanoic acid, 1,1',1''-(1,2,3-propanetriyl) ester" "myristin, tri-" "myristin, tri- (8ci)" );

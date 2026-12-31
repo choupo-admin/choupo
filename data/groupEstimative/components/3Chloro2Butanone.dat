@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH3CO; count 1; } { group CHCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH3CO; count 1; } { group CHCl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH; count 1; } { group Cl; count 1; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-chloranylbutan-2-one" "2-butanone, 3-chloro-" "3-chlorobutan-2-one" "3-chlorobutanone" "chloro-mek" "1-chloroethyl methyl ketone" "1-acetyl-1-chloroethane" "3-chloro-butan-2-one" "(?a'a a'a currency)-3-chloro-2-butanone;1-chloroethyl methyl ketone;2-chloro-3-butanone;3-chloro-2-butanone;3-chlorobutanone;" );

@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 3; } { group CH; count 1; } { group CH2COO; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH; count 1; } { group CH2COO; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dimethyl 2-methylbutanedioate" "butanedioic acid, methyl-, dimethyl ester" "dimethyl 2-methylsuccinate" "succinic acid, methyl-, dimethyl ester" "butanedioic acid, 2-methyl-, 1,4-dimethyl ester" "1,4-dimethyl 2-methylbutanedioate" "2-methyl-succinic acid dimethyl ester" "(r)-(+)-dimethyl-2-methyl succinate" "2-methylbutanedioic acid dimethyl ester" "butanedioic acid,2-methyl-, 1,4-dimethyl ester" "butanedioicacid, methyl-, dimethyl ester (9ci);pyrotartaric acid, dimethyl ester (6ci);succinic acid, methyl-, dimethyl ester (7ci,8ci);(methyl)butanedioic aciddimethyl ester;(?a'a a'a currency)-dimethylmethylsuccinate;dimethyl (?a'a a'a currency)-2-methylsuccinate;dimethyl 2-methylsuccinate;dimethyl methylsuccinate;dimethyl a-methylsuccinate;methylsuccinicacid dimethyl ester;" );

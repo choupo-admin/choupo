@@ -71,6 +71,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 1; } { group CH2O; count 1; } { group COOH; count 1; } { group ACCl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 1; } { group CH2O; count 1; } { group COOH; count 1; } { group ACCl; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Cl; count 2; } { group O; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-[2,3-bis(chloranyl)phenoxy]ethanoic acid" "2,3-dichlorophenoxyacetic acid" "(2,3-dichlorophenoxy)acetic acid" "2-(2,3-dichlorophenoxy)acetic acid" "acetic acid,3-dichlorophenoxy)-" "2-(2,3-dichlorophenoxy)ethanoic acid" "acetic acid, (2,3-dichlorophenoxy)-" "acetic acid,2-(2,3-dichlorophenoxy)-" "2-(3-chlorophenyl)-4,6-diphenyl-1,3,5-triazine" "acetic acid, (2,3-dichlorophenoxy)- (8ci)(9ci)" );

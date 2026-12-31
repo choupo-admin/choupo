@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 5; } { group CH; count 1; } { group CH2CN; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2CN; count 1; } { group c-CH2; count 5; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group CH2_ring; count 5; } { group CH_ring; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-cyclohexylethanenitrile" "1-cyclohexyl acetonitrile" "1-cyclohexaneacetonitrile" "cyclohexylacetonitrile" "2-cyclohexyl-acetonitrile" "cyclohexyl-acetonitrile" "acetonitrile,phenyl- (6ci,7ci,8ci);(cyanomethyl)benzene;2-phenylacetonitrile;2-phenylethanenitrile;phenylacetonitrile;" );

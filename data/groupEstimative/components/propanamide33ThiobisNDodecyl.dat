@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 23; } { group CONHCH2; count 2; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 23; } { group CONHCH2; count 2; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 26; } { group CdO; count 2; } { group NH; count 2; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-dodecyl-3-[3-(dodecylamino)-3-oxidanylidene-propyl]sulfanyl-propanamide" "n,n'-dilaurylthiodipropionamide" "propanamide, 3,3'-thiobis(n-dodecyl-" "propanamide,3'-thiobis[n-dodecyl-" "propionamide,3'-thiobis[n-dodecyl-" "3,3'-thiobis(n-dodecylpropionamide)" "3,3'-sulfanediylbis(n-dodecylpropanamide)" "propionamide, 3,3'-thiobis(n-dodecyl- (8ci)" "n-dodecyl-3-[3-(dodecylamino)-3-oxopropyl]sulfanylpropanamide" );

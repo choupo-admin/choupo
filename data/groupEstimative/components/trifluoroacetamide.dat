@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CF3; count 1; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CF3; count 1; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 1; } { group F; count 3; } { group CdO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2,2-tris(fluoranyl)ethanamide" "2,2,2-trifluoroacetamide" "acetamide, 2,2,2-trifluoro-" "2,2,2-trifluoro-acetamide" "n-trifluoroacetamide" "snylgqhjptadtaetp@" "2,2-trifluoroacetamide" "i135" );

@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 9; } { group CH3S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 9; } { group CH3S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 9; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-methylsulfanyldecane" "n-decyl methyl sulfide" "decyl methyl sulphide" "1-(methylsulfanyl)decane" "decane, 1-(methylthio)-" "sulfide,decyl methyl (6ci,7ci,8ci); 1-(methylthio)decane; 2-thiadodecane; decyl methylsulfide; methyl decyl sulfide; n-decyl methyl sulfide" );

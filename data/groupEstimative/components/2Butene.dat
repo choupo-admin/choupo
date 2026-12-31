@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH=CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH=CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group dCH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "but-2-ene" "2-butene, mixture of cis and trans" "1,2-dimethylethylene" "2-butene, (2e)-" "2-butene, (2z)-" ".beta.-butene" "1-propene, methyl-" "pseudobutylene;b-butene; b-butylene" "2-butene, (z)-;high-boiling butene-2;cis-1,2-dimethylethylene;beta-cis-butylene;beta-cis-butylene;" );

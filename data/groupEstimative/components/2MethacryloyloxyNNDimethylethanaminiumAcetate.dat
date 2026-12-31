@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 2; } { group CH2=C; count 1; } { group CH3N; count 1; } { group COOH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 2; } { group CH2=C; count 1; } { group CH3N; count 1; } { group COOH; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 2; } { group dCH2; count 1; } { group dC; count 1; } { group COOH; count 1; } { group COO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(dimethylamino)ethyl 2-methylprop-2-enoate;ethanoic acid" "acetic acid; 2-dimethylaminoethyl 2-methylprop-2-enoate" "2-propenoic acid, 2-methyl-, 2-(dimethylamino)ethyl ester, acetate" "2-propenoic acid, 2-methyl-, 2-(dimethylamino)ethyl ester, acetate (1:1)" "(dimethylamino)ethyl methacrylate homopolymer, acetic acid salt" "(2-(methacryloyloxy)ethyl)dimethylammonium acetate" "2-propenoic acid, 2-methyl-, 2-(dimethylamino)ethyl ester, homopolymer, acetate" "[2-(methacryloyloxy)ethyl]dimethylammonium acetate;2-propenoic acid, 2-methyl-, 2-(dimethylamino)ethyl ester, acetate 2-propenoic acid, 2-methyl-, 2-(dimethylamino)ethylester, acetate 2-propenoic acid,2-methyl-,2-(dimethylamino)ethyl ester,acetate" );

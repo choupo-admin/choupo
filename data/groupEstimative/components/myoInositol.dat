@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH; count 6; } { group OH; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH; count 6; } { group OH_s; count 6; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH_ring; count 6; } { group OH; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "cyclohexane-1,2,3,4,5,6-hexol" "inositol" "meso-inositol" "scyllo-inositol" "muco-inositol" "i-inositol" "myoinositol" "allo-inositol" "epi-inositol" "mesoinositol" "scyllitol" "dambose" );

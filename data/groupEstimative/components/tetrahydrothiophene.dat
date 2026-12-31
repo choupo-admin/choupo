@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 3; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 3; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 4; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "thiolane" "thiophane" "tetramethylene sulfide" "thiophene, tetrahydro-" "thiacyclopentane" "thilane" "tetrahydrothiophen" "tetramethylenesulfide" "thiofan" "thiolan" "tetrahydrothiofen" "tetrahydro-thiophene" );

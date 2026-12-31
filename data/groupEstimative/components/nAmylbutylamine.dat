@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 6; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 6; } { group CH2NH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 7; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-butylpentan-1-amine" "n-amyl-n-butyl amine" "1-pentanamine, n-butyl-" "n-(n-amyl)-n-butylamine" "butylpentylamine" "butyl-pentyl-amine" "n-butylpentylamine" "n-amyl-n-butylamine" "pentylamine,n-butyl- (6ci); amylbutylamine; butylamylamine; n-amyl-n-butylamine;n-butyl-n-amylamine; n-butylamylamine; n-butylpentylamine;n-butyl-n-pentylamine" );

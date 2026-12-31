@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 18; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 18; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 19; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl heneicosanoate" "heneicosanoic acid methyl ester" "heneicosanoic acid, methyl ester" "methyl henicosaneate" "heneicosanoic acid methylester" "heneicosanoic acid,methyl ester" "paragraph signthorne(r)o>>ea(1/4)xo yen" "dd756147-0a3c-49ea-824f-44c57adee745" );

@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group C; count 1; } { group I; count 3; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group C; count 1; } { group I; count 3; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 1; } { group Br; count 1; } { group I; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "bromanyl-tris(iodanyl)methane" );

@@ -75,6 +75,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 12; } { group CH2COO; count 2; } { group CH2O; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 12; } { group CH2COO; count 2; } { group CH2O; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 18; } { group O; count 4; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "bis[2-(2-butoxyethoxy)ethyl] hexanedioate" "dibutoxyethoxyethyl adipate" "wareflex" "plasthall dbeea" "reomol bcd" "plasthall 226s" "thiokol tp 95" "hexanedioic acid, bis[2-(2-butoxyethoxy)ethyl] ester" "tp-95" "adipic acid bis(diethylene glycol monobutyl ether) ester" "bis(2-(2-butoxyethoxy)ethyl) adipate" "bis (diethylene glycol monobutyl ether) adipate" );

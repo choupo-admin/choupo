@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2=C; count 1; } { group I; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2=C; count 1; } { group I; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH2; count 1; } { group dC; count 1; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-iodanylprop-1-ene" "propene, 2-iodo-" "2-iodoprop-1-ene" "2-iodo-prop-1-ene" "1-propene, 2-iodo-" "1-propene, 2-iodo-(9ci)" "propene,2-iodo- (7ci,8ci); 2-iodo-1-propene; 2-iodopropene" );

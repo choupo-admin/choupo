@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 7; } { group AC; count 3; } { group CH3O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 7; } { group AC; count 3; } { group CH3O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 7; } { group dC_ring; count 3; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "naphthalene, 2-methoxy-" "nerolin" "yara yara" "methyl 2-naphthyl ether" "yura yara" "yara-yara" "2-naphthol methyl ether" "2-naphthyl methyl ether" "nerolin (old)" ".beta.-methoxynaphthalene" "2-methoxy naphthalene" "2-methoxy-naphthalene" );

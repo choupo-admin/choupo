@@ -87,6 +87,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 4; } { group CH3COO; count 1; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 4; } { group CH3COO; count 1; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 5; } { group O; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-butoxyethyl ethanoate" "ethylene glycol monobutyl ether acetate" "butyl glycol acetate" "butyl cellosolve acetate" "butoxyethyl acetate" "butylglycol acetate" "ethanol, 2-butoxy-, acetate" "egbea" "ektasolve eb acetate" "butylcellosolve acetate" "n-butoxyethanol acetate" "2-butoxyethanol acetate" );

@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 3; } { group OH; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 3; } { group OH_p; count 1; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 4; } { group OH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "butyl 2-oxidanylethanoate" "butyl hydroxyacetate" "acetic acid, hydroxy-, butyl ester" "acetic acid, 2-hydroxy-, butyl ester" "butyl glycollate" "polysolvan 0" "butyl 2-hydroxyacetate" "aceticacid, hydroxy-, butyl ester (9ci);glycolic acid, butyl ester (6ci,7ci,8ci);butoxycarbonylmethanol;butyl hydroxyacetate;polysolvan o;n-butyl glycolate;" );

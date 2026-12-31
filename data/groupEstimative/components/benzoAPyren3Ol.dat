@@ -34,6 +34,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 11; } { group AC; count 8; } { group ACOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 11; } { group AC; count 8; } { group ACOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 11; } { group dC_ring; count 9; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-hydroxybenzo(a)pyrene" "3-hydroxybenzo[a]pyrene" "benzo(a)pyren-3-ol" "bp-3-hydroxy" "8-hydroxy-3,4-benzpyrene" "benzo(a)pyrene, 3-hydroxy-" "3-hydroxy benzopyrene" "benzo[def]chrysen-3-ol" "3-hydroxy benzo[a]pyrene" "benzo[pqr]tetraphen-3-ol" "3-hydroxy-3,4-benzo[a]pyrene" "3-hydroxy-3,4-benzo[a]pyrene;3-hydroxybenzo[a]pyrene; 3-hydroxybenzopyrene" );

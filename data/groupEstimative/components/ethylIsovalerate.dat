@@ -88,6 +88,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl 3-methylbutanoate" "isovaleric acid, ethyl ester" "ethyl 3-methylbutyrate" "butanoic acid, 3-methyl-, ethyl ester" "ethyl isopentanoate" "ethyl isovalerianate" "ethyl beta-methylbutyrate" "ethyl isovalerate (natural)" "3-methylbutyric acid ethyl ester" "butyric acid, 3-methyl-, ethyl ester" "butyric acid, 3-methyl-, ethyl ester (6ci,7ci,8ci)" "ethyl 3-methyl-butanoate" );

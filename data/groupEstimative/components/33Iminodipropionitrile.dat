@@ -85,6 +85,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group CH2NH; count 1; } { group CH2CN; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH2NH; count 1; } { group CH2CN; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 4; } { group NH; count 1; } { group CN; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-(2-cyanoethylamino)propanenitrile" "bis(2-cyanoethyl)amine" "propanenitrile, 3,3'-iminobis-" "iminodipropanenitrile" "3,3'-iminobispropanenitrile" "bbce" "idpn" "3,3'-iminobispropionitrile" "3,3'-iminodipropanenitrile" "n,n-bis(2-cyanoethyl)amine" "iminodiproprionitrile" "di-(2-cyanoethyl)amine" );

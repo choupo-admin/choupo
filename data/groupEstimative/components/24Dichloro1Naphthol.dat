@@ -79,6 +79,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 5; } { group AC; count 2; } { group ACOH; count 1; } { group ACCl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group AC; count 2; } { group ACOH; count 1; } { group ACCl; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 5; } { group dC_ring; count 5; } { group Cl; count 2; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,4-bis(chloranyl)naphthalen-1-ol" "2,4-dichloronaphthalen-1-ol" "2,4-dichloronaphthol" "1-naphthalenol, 2,4-dichloro-" "1-naphthol,4-dichloro-" "1-naphthalenol,4-dichloro-" "1-naphthol, 2,4-dichloro-" "1-naphthalenol,2,4-dichloro-" "2,4-dichloro-.alpha.-naphthol" "1-naphthol, 2,4-dichloro- (8ci)" );

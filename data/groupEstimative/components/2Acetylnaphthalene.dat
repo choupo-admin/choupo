@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 7; } { group AC; count 3; } { group CH3CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 7; } { group AC; count 3; } { group CH3CO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 7; } { group dC_ring; count 3; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-naphthalen-2-ylethanone" "2'-acetonaphthone" "2-acetonaphthone" "methyl 2-naphthyl ketone" "acetonaphthone" "2-naphthyl methyl ketone" "1-(2-naphthyl)ethanone" "ethanone, 1-(2-naphthalenyl)-" "oranger cyrstals" "methyl beta-naphthyl ketone" "beta-acetonaphthalene" "oranger crystals" );

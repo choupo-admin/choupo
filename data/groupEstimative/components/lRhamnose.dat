@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH; count 4; } { group OH; count 4; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH; count 4; } { group CHO; count 1; } { group OH_s; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH; count 4; } { group OH; count 4; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2r,3r,4s,5s)-2,3,4,5-tetrakis(oxidanyl)hexanal" "6-deoxy-l-mannose" "l-rha" "locaose" "l-mannomethylose" "(2r,3r,4s,5s)-2,3,4,5-tetrahydroxyhexanal" "rhamnose, l-" "isodulcitol" "rns" "l-mannopyranose, 6-deoxy-" "alpha-l-rhamnoside" "rhamnose (van)" );

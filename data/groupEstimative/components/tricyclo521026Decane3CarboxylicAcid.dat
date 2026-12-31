@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 5; } { group CH; count 5; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group COOH; count 1; } { group c-CH2; count 5; } { group c-CH; count 5; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 5; } { group CH_ring; count 5; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4,7-methano-1h-indenecarboxylic acid, octahydro-" "octahydro-4,7-methano-1h-indenecarboxylic acid" "4,7-methano-1h-indenecarboxylicacid, octahydro-" "tricyclo(5.2.1.02,6)decane-3(4)-carboxylic acid" "4,7-methanoindancarboxylicacid, hexahydro- (7ci); 3(or 4)-carboxytricyclo[5.2.1.02,6]decane; tcd acid s" );

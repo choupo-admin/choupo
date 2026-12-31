@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group C; count 1; } { group CH=CH; count 1; } { group OH; count 1; } { group CH_C; count 1; } { group Cl_C=C_; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group C; count 1; } { group CH=CH; count 1; } { group CHtripleC; count 1; } { group Cl_C=C_; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group C; count 1; } { group dCH; count 2; } { group tCH; count 1; } { group tC; count 1; } { group Cl; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(e)-1-chloranyl-3-ethyl-pent-1-en-4-yn-3-ol" "ethchlorovynol" "placidyl" "alvinol" "ethchlorvinol" "etchlorvinolo" "ethchlorvinyl" "ethclorvynol" "ethochlorvynol" "ethychlorvynol" "normonson" "normosan" );

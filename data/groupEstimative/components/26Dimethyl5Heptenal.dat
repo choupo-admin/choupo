@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group CH=C; count 1; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group CH=C; count 1; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group dCH; count 1; } { group dC; count 1; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,6-dimethylhept-5-enal" "melonal" "bergamal" "2,6-dimethyl-5-heptanal" "2,6-dimethyl-5-hepten-1-al" "2,6-dimethylhept-5-en-1-al" "2,6-dimethyl-2-hepten-7-al" "2,6-dimethyl-5-heptenal (natural)" "5-heptenal,6-dimethyl-" "2-formyl-6-methylhept-5-ene" );

@@ -65,6 +65,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 8; } { group AC; count 2; } { group ACNH2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 8; } { group AC; count 2; } { group ACNH2; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 8; } { group dC_ring; count 4; } { group NH2; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-(4-aminophenyl)aniline" "4,4'-diaminobiphenyl" "p-diaminodiphenyl" "biphenyl-4,4'-diamine" "4,4'-bianiline" "p,p'-diaminobiphenyl" "fast corinth base b" "[1,1'-biphenyl]-4,4'-diamine" "4,4'-biphenyldiamine" "4,4'-diaminodiphenyl" "benzidin" "benzidina" );

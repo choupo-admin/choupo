@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 6; } { group CHCl2; count 2; } { group CONHCH2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 6; } { group CHCl2; count 2; } { group CONHCH2; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 8; } { group CH; count 2; } { group Cl; count 4; } { group CdO; count 2; } { group NH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-[8-[2,2-bis(chloranyl)ethanoylamino]octyl]-2,2-bis(chloranyl)ethanamide" "bis-diamine" "bisdiamine" "fertilysine" "fertilysine n" "n,n'-octamethylenebis(dichloroacetamide)" "win 18,446" "n,n'-(octane-1,8-diyl)bis(2,2-dichloroacetamide)" "n,n'-bis(dichloroacetyl)-1,8-octamethylenediamine" "n,n-bis(dichloroacetyl)-1,8-octanediamine" "n,n'-bis(dichloracetyl)-1,8-octanediamine" "n,n'-bis(dichloroacetyl)-1,8-diaminooctane" );

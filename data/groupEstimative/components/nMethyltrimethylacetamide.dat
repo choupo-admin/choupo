@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group C; count 1; } { group CONHCH3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group C; count 1; } { group CONHCH3; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group C; count 1; } { group CdO; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n,2,2-trimethylpropanamide" "n-methylpivalamide" "2,2-dimethyl-n-methylpropanamide" "n-methyl pivalamide" "2,2,n-trimethylpropanamide" "n,2,2-trimethylpropionamide" "propanamide,n,2,2-trimethyl-" "bae" );

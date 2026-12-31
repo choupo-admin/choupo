@@ -78,6 +78,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CCl2; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CCl2; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C_ring; count 3; } { group Cl; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,2,2,3,3-hexakis(chloranyl)cyclopropane" "cyclopropane, hexachloro-" "1,1,2,2,3,3-hexachlorocyclopropane" "cyclopropane,1,1,2,2,3,3-hexachloro-" );

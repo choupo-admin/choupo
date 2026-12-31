@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3CO; count 2; } { group C5H3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group CH3CO; count 2; } { group AC2N; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group dCH_ring; count 3; } { group dC_ring; count 2; } { group CdO; count 2; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-(6-ethanoylpyridin-2-yl)ethanone" "2,6-diacetyl pyridine" "1-(6-acetylpyridin-2-yl)ethanone" "pyridine-2,6-diacetyl" "bezvgihgzplgbl-uhfffaoysa-" "1,1'-pyridine-2,6-diyldiethanone" "1-(6-acetylpyridin-2-yl)ethan-1-one" "p368" "ethanone, 1,1'-(2,6-pyridinediyl)bis-" "pyridine-2,6-diacetyl;1-(6-acetyl-pyridin-2-yl)-ethanone;1-(6-acetylpyridin-2-yl)ethanone;" );

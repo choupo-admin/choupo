@@ -86,3 +86,7 @@ standardThermochemistry
     s_298     878.153;      // J/(mol K) absolute [network, expected within the project tolerance]
     vaporisation { dH_298 113485.2; }
 }
+groups
+{
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 13; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
+}

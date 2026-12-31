@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 11; } { group CH2COO; count 1; } { group C2H5O2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 12; } { group OH_p; count 1; } { group CH2COO; count 1; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 14; } { group OH; count 1; } { group O; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(2-hydroxyethyloxy)ethyl dodecanoate" "diethylene glycol laurate" "diglycol laurate" "dodecanoic acid, 2-(2-hydroxyethoxy)ethyl ester" "lauro-sebum" "diethylene glycol monolaurate" "pegosperse 100l" "diglycol monolaurate" "peg-2 laurate" "emcol rdc-d" "diethylene glycol mono laurate" "diethylene glycol sesquilaurate" );

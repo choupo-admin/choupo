@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 9; } { group CH; count 3; } { group C; count 1; } { group CH3N; count 1; } { group I; count 1; } { group CONHCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 3; } { group CH3N; count 1; } { group I; count 1; } { group c-CH2; count 6; } { group c-CH; count 3; } { group c-C; count 1; } { group CONHCH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 4; } { group CH2_ring; count 6; } { group CH_ring; count 3; } { group C_ring; count 1; } { group I; count 1; } { group CdO; count 1; } { group NH; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(1-adamantyl)-n-[2-(dimethylamino)ethyl]ethanamide;iodanylethane" "1-adamantaneacetamide, n-(2-(dimethylamino)ethyl)-, ethyl iodide" "2-(1-adamantyl)-n-(2-dimethylaminoethyl)acetamide; iodoethane" );

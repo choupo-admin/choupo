@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 2; } { group ACH; count 9; } { group AC; count 2; } { group ACCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group ACH; count 9; } { group AC; count 2; } { group ACCH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 3; } { group dCH_ring; count 9; } { group dC_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-butyl-4-phenyl-benzene" "4-butyl-1,1'-biphenyl" "1-butyl-4-phenylbenzene" "4-butyl biphenyl" "4-n-butylbiphenyl" "4-butyl-1-phenylbenzene" "1-(biphenyl-4-yl)butane" "1,1'-biphenyl, 4-butyl-" "1-p-biphenylylbutane;4-butylbiphenyl;4-n-butylbiphenyl;biphenyl,4-butyl- (6ci,7ci);" );

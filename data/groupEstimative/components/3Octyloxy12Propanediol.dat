@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 8; } { group OH; count 1; } { group C2H4O2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 8; } { group CH; count 1; } { group OH_p; count 1; } { group CH2O; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 9; } { group CH; count 1; } { group OH; count 2; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-octoxypropane-1,2-diol" "1,2-propanediol, 3-(octyloxy)-" "3-octyloxypropane-1,2-diol" "octyl-sepharose" "1,2-propanediol, 3-(octyloxy)-, (r)-" "octylagarose cl-4b" "1-glyceryloctyl ether" "octylsepharose cl-4b" "octyl-sepharose cl-4b" "agn-pc-00qgpm" "sepharose cl 4b, 2-hydroxy-3-(octyloxy)propyl ether" );

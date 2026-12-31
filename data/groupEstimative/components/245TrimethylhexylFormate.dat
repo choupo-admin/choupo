@@ -21,6 +21,7 @@ MW          172.268;      // g/mol [origin=calculated method=formula-sum]
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 3; } { group HCOO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 3; } { group HCOO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,4,5-trimethylhexyl methanoate" "1-hexanol, trimethyl-, formate" "1-hexanol, trimethyl-, 1-formate" "trimethylhexyl formate" );

@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH=C; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH=C; count 1; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group dCH; count 1; } { group dC; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-methylbut-2-en-1-ol" "prenol" "2-buten-1-ol, 3-methyl-" "prenyl alcohol" "3,3-dimethylallyl alcohol" "3-methyl-2-butenol" "butenol methyl" "3-methyl-2-butenyl alcohol" "dimethylallyl alcohol" "3-methylcrotyl alcohol" ".gamma.,.gamma.-dimethylallyl alcohol" "gamma-methylcrotyl alcohol" );

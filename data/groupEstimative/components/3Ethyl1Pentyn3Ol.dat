@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 2; } { group C; count 1; } { group OH; count 1; } { group CH_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group C; count 1; } { group CHtripleC; count 1; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group C; count 1; } { group tCH; count 1; } { group tC; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-ethylpent-1-yn-3-ol" "diethylethynylcarbinol" "1-pentyn-3-ol, 3-ethyl-" "3-pentanol, 3-ethynyl-" "diaethyl-aethenyl-carbinol [german]" "3-aethyl-pentin-(1)-ol-(3) [german]" "diaethyl-aethenyl-carbinol" "3-aethyl-pentin-(1)-ol-(3)" "(1-ethyl-1-hydroxypropyl)acetylene" );

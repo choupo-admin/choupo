@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 8; } { group CH; count 4; } { group C; count 1; } { group CH=CH; count 2; } { group OH; count 3; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 7; } { group C; count 1; } { group CH=CH; count 2; } { group CH2COO; count 1; } { group c-CH2; count 1; } { group c-CH; count 4; } { group OH_s; count 2; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 8; } { group C; count 1; } { group dCH; count 4; } { group CH2_ring; count 1; } { group CH_ring; count 4; } { group OH; count 3; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl (z)-7-[(1r,2r,3r,5s)-2-[(e,3s)-3-methyl-3-oxidanyl-oct-1-enyl]-3,5-bis(oxidanyl)cyclopentyl]hept-5-enoate" "carboprost methyl (usan)" "carboprost methyl [usan]" "methyl carboprost" "15m-pgf2-alpha" "carboprost methyl ester" "15-methyl-pgf2-alpha methyl ester" "15(s)15-methyl-pgf2-alpha methyl ester" "15-methyl-prostaglandin f2-alpha methyl ester" "(15s)-15-methylprostaglandin f2alpha methyl ester" "15(s)15 methyl prostaglandin f2-alpha methyl ester" "15(s)15-methyl-prostaglandin f2-alpha methyl ester" );

@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2CN; count 1; } { group CH2SH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2CN; count 1; } { group CH2SH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group CN; count 1; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-sulfanylpropanenitrile" "3-mercaptopropiononitrile" "3-mercaptopropionitrile" "beta-cyanoethylmercaptan" "ethanethiol, 2-cyano-" "ethane, 1-cyano-2-mercapto-" "3-mercaptopropanenitrile" "3-mercapto-propionitrile" );

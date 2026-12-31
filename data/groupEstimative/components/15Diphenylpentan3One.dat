@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group ACH; count 10; } { group ACCH2; count 2; } { group CH2CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group ACH; count 10; } { group ACCH2; count 2; } { group CH2CO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 4; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "diphenethyl ketone" "1,5-diphenyl-3-pentanone" "dibenzylacetone" "3-pentanone,5-diphenyl-" "1,5-diphenyl-pentan-3-one" "3-pentanone, 1,5-diphenyl-" "3-pentanone, 1,5-diphenyl-;1,5-diphenylpentan-3-one;diphenethyl ketone;dibenzylacetone;" );

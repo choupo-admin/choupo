@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2=CH; count 1; } { group CH2=C; count 1; } { group Cl_C=C_; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 1; } { group CH2=C; count 1; } { group Cl_C=C_; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH2; count 2; } { group dCH; count 1; } { group dC; count 1; } { group Cl; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1-bis(chloranyl)ethene;chloranylethene" "saran" "daran" "velon" "kurehalon a0" "latex svkh" "viniden 60" "winiden 60" "vkhvd 40" "ikhs 1" "svkh 1" "ethene, 1,1-dichloro-, polymer with chloroethene" );

@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group CH3COO; count 1; } { group CH3O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group CH3COO; count 1; } { group CH3O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group O; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-methoxypropan-2-yl ethanoate" "2-acetoxy-1-methoxypropane" "2-propanol, 1-methoxy-, acetate" "propylene glycol monomethyl ether acetate" "pgmea" "propylene glycol methyl ether acetate" "2-methoxy-1-methylethyl acetate" "1-methoxy-2-acetoxypropane" "propyleneglycol monomethyl ether acetate" "1-methoxypropan-2-yl acetate" "acetic acid, 2-methoxy-1-methylethyl ester" "1-methoxy-2-propanol acetate" );

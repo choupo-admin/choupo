@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH2COO; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH2COO; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group COOH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-methoxy-4-oxidanylidene-butanoic acid" "monomethyl succinate" "succinic acid monomethyl ester" "methyl hydrogen succinate" "mono-methyl succinate" "butanedioic acid, monomethyl ester" "mono-methyl hydrogen succinate" "succinic acid, monomethyl ester" "3-carbomethoxypropanoic acid" "butanedioic acid, 1-methyl ester" "butanedioic acid monomethyl ester" "3-(methoxycarbonyl)propanoic acid" );

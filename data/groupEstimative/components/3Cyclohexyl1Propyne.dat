@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 6; } { group CH; count 1; } { group CH_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CHtripleC; count 1; } { group c-CH2; count 5; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group tCH; count 1; } { group tC; count 1; } { group CH2_ring; count 5; } { group CH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "prop-2-ynylcyclohexane" "3-cyclohexylpropyne" "prop-2-yn-1-ylcyclohexane" "2-propynylcyclohexane" "propyne, 3-cyclohexyl-" "1-prop-2-ynylcyclohexane" "cyclohexane, 2-propynyl-" "3-cyclohexylprop-1-yne" "prop-2-ynyl-cyclohexane" "cyclohexane, 2-propynyl- (9ci)" );

@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH2COO; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CH2COO; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 3; } { group Br; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl 3-bromanylpropanoate" "ethyl 3-bromopropanoate" "propanoic acid, 3-bromo-, ethyl ester" "ethyl beta-bromopropionate" "propionic acid, 3-bromo-, ethyl ester" "ethyl-3-bromopropionate" "ethyl .beta.-bromopropionate" "fqtiymrsuoaddk-uhfffaoysa-" "3-bromopropionic acid ethyl ester" "3-bromo-propionic acid ethyl ester" "beta-bromo-propionic acid, ethyl ester" "propionic acid, 3-bromo-, ethyl ester (8ci)" );

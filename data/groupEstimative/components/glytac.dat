@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 2; } { group CCl3; count 2; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CCl3; count 2; } { group COO; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group C; count 2; } { group Cl; count 6; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-[2,2,2-tris(chloranyl)ethanoyloxy]ethyl 2,2,2-tris(chloranyl)ethanoate" "tca-ethadyl" "ethylene glycol bis(trichloroacetate)" "ethylene trichloroacetate" "glycol bis(trichloroacetate)" "tca-ethadyl [iso]" "ethylene bis(trichloroacetate)" "acetic acid, trichloro-, 1,2-ethanediyl ester" "ethylene glycol, bis(trichloroacetate)" "acetic acid, trichloro-, ethylene ester (2:1)" "egt" "2-(2,2,2-trichloroacetyl)oxyethyl 2,2,2-trichloroacetate" );

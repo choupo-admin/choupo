@@ -24,3 +24,7 @@ surfaceTension   // network, screening only: the five networks disagree more tha
     Tmin  200.0;
     Tmax  550.0;
 }
+groups
+{
+    unifacDortmund ( { group CH3; count 6; } { group CH2; count 24; } { group ACH; count 6; } { group AC; count 12; } { group CH2O; count 6; } );   // modified UNIFAC (Dortmund) groups
+}

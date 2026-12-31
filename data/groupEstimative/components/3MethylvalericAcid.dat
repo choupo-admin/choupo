@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-methylpentanoic acid" "3-methyl-pentanoic acid" "pentanoic acid, 3-methyl-" "3-methyl valeric acid" "dl-3-methylvaleric acid" "sec-butylacetic acid" "valeric acid, 3-methyl-" "3-methyl pentanoic acid" "3-methyl-n-valeric acid" "dl-3-methyl valeric acid" "3-methyl-n-pentanoic acid" "(+/-)-3-methylvaleric acid" );

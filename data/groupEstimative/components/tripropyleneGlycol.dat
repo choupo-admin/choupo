@@ -87,6 +87,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 1; } { group C2H4O2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 1; } { group CH; count 3; } { group OH_p; count 1; } { group CH2O; count 2; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 3; } { group CH; count 3; } { group OH; count 2; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-[2-(2-oxidanylpropoxy)propoxy]propan-1-ol" "((methylethylene)bis(oxy))dipropanol" "tripropylene glycolmixture of isomers" "2-(2-(2-hydroxypropoxy)propoxy)-1-propanol" "propanol, ((1-methyl-1,2-ethanediyl)bis(oxy))bis-" "propanol, [(1-methyl-1,2-ethanediyl)bis(oxy)]bis-" "tripropylene glycol  (mixture of isomers)" "2-[2-(2-hydroxypropoxy)propoxy]propan-1-ol" );

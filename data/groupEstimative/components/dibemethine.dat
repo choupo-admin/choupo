@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 10; } { group ACCH2; count 2; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 10; } { group ACCH2; count 2; } { group CH3N; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group dCH_ring; count 10; } { group dC_ring; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-methyl-1-phenyl-n-(phenylmethyl)methanamine" "dibemethin" "revoxyl" "benzenemethanamine, n-methyl-n-(phenylmethyl)-" "methyldibenzylamine" "n-benzyl-n-methyl-1-phenylmethanamine" "dbma" "n-methyldibenzylamine" "n,n-dibenzylmethylamine" "n-methyl-n,n-dibenzylamine" "dibemethinum" "dibemetina" );

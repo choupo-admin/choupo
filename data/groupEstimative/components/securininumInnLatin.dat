@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 4; } { group CH; count 2; } { group C; count 1; } { group CH=CH; count 1; } { group CH=C; count 1; } { group CH2N; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 1; } { group CH=C; count 1; } { group CH2N; count 1; } { group COO; count 1; } { group c-CH2; count 4; } { group c-CH; count 2; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 5; } { group CH_ring; count 2; } { group C_ring; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 1; } { group COO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "securinine" "securinin" "securinine, (-)-" "securinan-11-one" "2-oxo-2,6,9,10,11,11a-hexahydro-8h-6,11b-methanofuro(2,3-c)pyrido(1,2-a)azepin" "securinina" "securininum" "(6s,11ar,11bs)-9,10,11,11a-tetrahydro-8h-6,11b-methanofuro(2,3-c)pyrido(1,2-a)azepin-2(6h)-one" "securinine [inn]" "securinan-11-one (9ci)" "7104-26-9 (nitrate)" );

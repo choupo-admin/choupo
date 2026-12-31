@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 13; } { group CH=CH; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 13; } { group CH=CH; count 1; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 13; } { group dCH; count 2; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "hexadec-11-en-1-ol" "agn-pc-00st3g" "11-hexadecen-1-ol,(11e)-" "11-hexadecen-1-ol,(11z)-" "11-hexadecen-1-ol,(e)-;(e)-11-hexadecen-1-ol;(e)-11-hexadecenol;trans-11-hexadecen-1-ol;" "11-hexadecen-1-ol,(z)-; (z)-11-hexadecen-1-ol; (z)-11-hexadecenol; cis-11-hexadecen-1-ol" );

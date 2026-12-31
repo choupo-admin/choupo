@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 5; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 5; } { group CH3N; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 5; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n,n-dimethylhexan-1-amine" "1-dimethylaminohexane" "n,n-dimethyl-n-hexylamine" "hexyldimethylamine" "hexyl-dimethyl-amine" "1-hexanamine, n,n-dimethyl-" "hexylamine,n,n-dimethyl- (6ci,7ci,8ci);1-(dimethylamino)hexane;hexyldimethylamine;n,n-dimethyl-1-hexanamine;n,n-dimethyl-n-hexylamine;n,n-dimethylhexylamine;n-hexyldimethylamine;" );

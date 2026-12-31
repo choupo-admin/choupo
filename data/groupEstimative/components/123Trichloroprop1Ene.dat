@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH=C; count 1; } { group CH2Cl; count 1; } { group Cl_C=C_; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=C; count 1; } { group CH2Cl; count 1; } { group Cl_C=C_; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group dCH; count 1; } { group dC; count 1; } { group Cl; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2,3-tris(chloranyl)prop-1-ene" "1,2,3-trichloropropyl" "1,2,3-trichloropropene" "(z)-1,2,3-trichloroprop-1-ene" "(1e)-1,2,3-trichloro-1-propene" "1-propene,1,2,3-trichloro-, (e)- (9ci)" "propene,1,2,3-trichloro-, (e)- (8ci); (e)-1,2,3-trichloro-1-propene;(e)-1,2,3-trichloropropene; trans-1,2,3-trichloro-1-propene;trans-1,2,3-trichloropropene" );

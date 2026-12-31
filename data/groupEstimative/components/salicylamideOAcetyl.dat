@@ -66,6 +66,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 4; } { group AC; count 2; } { group CH3COO; count 1; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 4; } { group AC; count 2; } { group CH3COO; count 1; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group CdO; count 1; } { group COO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2-aminocarbonylphenyl) ethanoate" "influina" "2-(aminocarbonyl)phenyl acetate" "2-carbamoylphenyl acetate" "acetylsalicylamide" "benzamide, 2-(acetyloxy)-" "o-acetyl salicylamide" "benzamide,2-(acetyloxy)-" "(2-carbamoylphenyl) acetate" "salicylamide, acetate (ester)" "benzamide, 2-(acetyloxy)- (9ci)" "salicylamide, acetate (ester) (8ci)" );

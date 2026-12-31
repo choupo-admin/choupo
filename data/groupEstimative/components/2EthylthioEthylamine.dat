@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH2NH2; count 1; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH2NH2; count 1; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 3; } { group NH2; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-ethylsulfanylethanamine" "2-[ethylthio]ethylamonium" "2-aminoethylethyl sulfide" "2-ethylthioethylamine" "2-(ethylthio)ethanamine" "2-(ethylsulfanyl)ethanamine" "2-aminoethyl ethyl sulphide" "ethanamine,2-(ethylthio)-" "2-(ethylsulphanyl)ethylamine" "ethanamine, 2-(ethylthio)-" "2-(ethylsulfanyl)ethan-1-amine" "2-(ethylsulfanyl)ethan-1-amine hydrochloride" );

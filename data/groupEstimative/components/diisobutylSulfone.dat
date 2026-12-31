@@ -70,6 +70,7 @@ surfaceTension   // network, expected within the project tolerance
 groups
 {
     unifac ( { group CH3; count 4; } { group CH; count 2; } { group CH2SuCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH; count 2; } { group _CH2_2SU; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 2; } { group CH; count 2; } { group dO_oth; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-methyl-1-(2-methylpropylsulfonyl)propane" "propane, 1,1'-sulfonylbis[2-methyl-" "isobutyl sulfone" "propane,1'-sulfonylbis[2-methyl-" "2-methyl-1-(2-methylpropanesulfonyl)propane" "propane,1,1'-sulfonylbis[2-methyl- (9ci)" );

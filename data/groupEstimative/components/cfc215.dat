@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CCl3; count 1; } { group CF3; count 1; } { group CF2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CCl3; count 1; } { group CF3; count 1; } { group CF2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 3; } { group F; count 5; } { group Cl; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,1-tris(chloranyl)-2,2,3,3,3-pentakis(fluoranyl)propane" "pentafluorotrichloropropane" "1,1,1-trichloro-2,2,3,3,3-pentafluoropropane" "propane, 1,1,1-trichloro-2,2,3,3,3-pentafluoro-" "2,2,3,3,3-pentafluoro-1,1,1-trichloropropane" "propane, 1,1,1-trichloropentafluoro- (7ci,8ci)" "propane, 2,2,3,3,3-pentafluoro-1,1,1-trichloro-" "trichloropentafluoropropane" "propane, trichloropentafluoro-" "propane,1,1,1-trichloro-2,2,3,3,3-pentafluoro-" "2,2,3,3,3-pentafluoro-1,1,1-trichloropropane;1,1,1-trichloro-2,2,3,3,3-pentafluoropropane;" );

@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 3; } { group CH2COO; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 3; } { group CH2COO; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 4; } { group Br; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl 5-bromanylpentanoate" "methyl 5-bromopentanoate" "5-bromovaleric acid methyl ester" "pentanoic acid, 5-bromo-, methyl ester" "methyl omega-bromopentanoate" "methy 5-bromovalerate" "methyl .omega.-bromopentanoate" "ravvjkcszxaiqp-uhfffaoysa-" "5-bromo-pentanoic acid methyl ester" "valeric acid, 5-bromo-, methyl ester" "q077" "valeric acid, 5-bromo-, methyl ester (8ci)" );

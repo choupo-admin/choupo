@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group CH2O; count 1; } { group C2H4O2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 2; } { group CH2O; count 2; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 4; } { group CH; count 2; } { group OH; count 1; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-(1-propoxypropan-2-yloxy)propan-2-ol" "2-Propanol, 1-(1-methyl-2-propoxyethoxy)-" "arcosolv dpnp" "celtol dpnp" "dipropylene glycol mono-n-propyl ether" "dipropylene glycol, monopropyl ether" "dipropylene glycol, propyl ether" "dowanol dpnp" "butyl dipropasol solvent" "1-(1-Methyl-2-propoxyethoxy)2-propanol" "1-(1-Methyl-2-propoxyethoxy)propan-2-ol" "1-[(1-PROPOXYPROPAN-2-YL)OXY]PROPAN-2-OL" );

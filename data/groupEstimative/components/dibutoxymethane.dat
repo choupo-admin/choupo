@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 5; } { group CH2O; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 5; } { group CH2O; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 7; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-(butoxymethoxy)butane" "dibutyl formal" "methane, dibutoxy-" "butylal" "formaldehyde dibutyl acetal" "di-n-butoxymethane" "di-n-butyl formal" "butane, 1,1'-[methylenebis(oxy)]bis-" "butane, 1,1'-(methylenebis(oxy))bis-" "di-n-butylformal" "5,7-dioxahendecane" "1-(butoxy-methoxy)-butane" );

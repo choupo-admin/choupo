@@ -85,6 +85,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 5; } { group CH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group c-CH2; count 4; } { group c-CH; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-ethylbicyclo[2.2.1]heptane" "bicyclo[2.2.1]heptane, 2-ethyl-" "2-ethylbicyclo[2.2.1]heptane" "bicyclo(2.2.1)heptane, 2-ethyl-" "5-ethylnorbornane" "agn-pc-00c60i" "2-ethyl bicyclo(2.2.1)heptane" "bicyclo[2.2.1]heptane,2-ethyl-" );

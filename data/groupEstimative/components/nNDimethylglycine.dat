@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH3N; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH3N; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group COOH; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(dimethylamino)ethanoic acid" "dimethylglycine" "glycine, n,n-dimethyl-" "(dimethylamino)acetic acid" "n,n-dimethylaminoacetic acid" "n-methylsarcosine" "2-(dimethylamino)acetic acid" "n,n-dimethyl glycine" "2-(dimethylamino)acetate" "dmg" "(dimethylamino)acetate" "n,n-dimethylaminoacetate" );

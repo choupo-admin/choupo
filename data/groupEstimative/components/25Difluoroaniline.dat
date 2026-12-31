@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 3; } { group ACNH2; count 1; } { group ACF; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group ACNH2; count 1; } { group ACF; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group F; count 2; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,5-bis(fluoranyl)aniline" "benzenamine, 2,5-difluoro-" "2,5-difluorobenzenamine" "aniline, 2,5-difluoro-" "zr bf ef" "aniline,5-difluoro-" "2,5-difluorophenylamine" "benzenamine,5-difluoro-" "2,5-difluoro-phenylamine" );

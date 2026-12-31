@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 12; } { group AC; count 8; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 12; } { group AC; count 8; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 12; } { group dC_ring; count 8; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2-benzfluoranthene" "benzo(a)fluoranthene" "benzo[a]fluoranthene" "benz(a)aceanthrylene" "dibenzo(c,lm)fluorene" "1,2-benzfluoranthrene" "1,2-benzofluoranthene" "benzo[a]aceanthrylene" "1,2-benzfluoranthene;1,2-benzofluoranthene; benzo[a]aceanthrylene; benzo[a]fluoranthene;dibenzo[c,lm]fluorene" );

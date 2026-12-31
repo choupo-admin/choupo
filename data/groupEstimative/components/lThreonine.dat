@@ -47,6 +47,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH; count 1; } { group OH; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH; count 2; } { group OH; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2s,3r)-2-azanyl-3-oxidanyl-butanoic acid" "threonine" "threonin" "(s)-threonine" "l-(-)-threonine" "2-amino-3-hydroxybutyric acid" "threonine, l-" "threonine (van)" "threoninum [latin]" "l-threonin" "(2s,3r)-2-amino-3-hydroxybutanoic acid" "l-thr" );

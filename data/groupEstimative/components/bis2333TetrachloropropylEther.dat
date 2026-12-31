@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group CH2O; count 1; } { group CHCl; count 2; } { group CCl3; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH2O; count 1; } { group CHCl; count 2; } { group CCl3; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group CH; count 2; } { group C; count 2; } { group Cl; count 8; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,1,2-tetrakis(chloranyl)-3-[2,3,3,3-tetrakis(chloranyl)propoxy]propane" "octachlorodipropylether" "ether, bis(2,3,3,3-tetrachloropropyl)" "ent 25,456" "1,1'-oxybis(2,3,3,3-tetrachloropropane)" "propane, 1,1'-oxybis(2,3,3,3-tetrachloro-" "propane, 1,1'-oxybis[2,3,3,3-tetrachloro-" "1,1,1,2-tetrachloro-3-(2,3,3,3-tetrachloropropoxy)propane" "bis(2,3,3,3-tetrachloropropyl)ether" "bis-(2,3,3,3-tetrachloropropyl)ether" "i942" );

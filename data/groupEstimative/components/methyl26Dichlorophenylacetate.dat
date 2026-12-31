@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group ACH; count 3; } { group AC; count 1; } { group CH2COO; count 1; } { group ACCl; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 3; } { group AC; count 1; } { group CH2COO; count 1; } { group ACCl; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Cl; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl 2-[2,6-bis(chloranyl)phenyl]ethanoate" "2,6-dichlorophenylacetic acid methyl ester" "methyl 2-(2,6-dichlorophenyl)acetate" "methyl (2,6-dichlorophenyl)acetate" "2,6-dichloro-benzeneacetic acid methyl ester" "benzeneacetic acid,2,6-dichloro-, methyl ester" "2,6-dichlorophenylaceticacid methyl ester; methyl (2,6-dichlorophenyl)acetate" );

@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CF3; count 2; } { group CF2; count 2; } { group CF; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CF3; count 2; } { group CF2; count 2; } { group CF; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 2; } { group C_ring; count 4; } { group F; count 12; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,2,2,3,4-hexakis(fluoranyl)-3,4-bis(trifluoromethyl)cyclobutane" "1,1,2,2,3,4-hexafluoro-3,4-bis(trifluoromethyl)cyclobutane" "cyclobutane, 1,1,2,2,3,4-hexafluoro-3,4-bis(trifluoromethyl)-" "agn-pc-03zzf8" "perfluoro-1,2-dimethylcyclobutane" "cyclobutane,hexafluorobis(trifluoromethyl)-" "hexafluoro-1,2-bis(trifluoromethyl)cyclobutane" "(3s,4s)-1,1,2,2,3,4-hexafluoro-3,4-bis(trifluoromethyl)cyclobutane" "bis(trifluoromethyl)hexafluorocyclobutane;fc-c 51-12; perfluorodimethylcyclobutane" );

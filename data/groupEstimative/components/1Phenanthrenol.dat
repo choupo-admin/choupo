@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 9; } { group AC; count 4; } { group ACOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 9; } { group AC; count 4; } { group ACOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 9; } { group dC_ring; count 5; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "phenanthren-1-ol" "1-phenanthrol" "1-hydroxyphenanthrene" "phenanthrenol" "1-hydroxy-phenanthrene" "1-phenanthrol (8ci)" "1-phenanthrenol (9ci)" "gtbxzwadmkozqj-uhfffaoysa-" );

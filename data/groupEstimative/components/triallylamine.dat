@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 2; } { group CH2=CH; count 3; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH2=CH; count 3; } { group CH2N; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 3; } { group dCH2; count 3; } { group dCH; count 3; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n,n-bis(prop-2-enyl)prop-2-en-1-amine" "n,n-diallylprop-2-en-1-amine" "2-propen-1-amine, n,n-di-2-propenyl-" "tris(2-propenyl)amine" "n,n-di-2-propenyl-2-propen-1-amine" "2-propen-1-amine, n,n-di-2-propen-1-yl-" "triallyl amine" "ls-83" "2-propen-1-amine,n-di-2-propenyl-" "i780" "n,n-bis(prop-2-enyl)-2-propen-1-amine" );

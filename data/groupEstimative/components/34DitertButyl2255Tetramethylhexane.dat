@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 12; } { group CH; count 2; } { group C; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 12; } { group CH; count 2; } { group C; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 12; } { group CH; count 2; } { group C; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3,4-ditert-butyl-2,2,5,5-tetramethyl-hexane" "hexane, 3,4-bis(1,1-dimethylethyl)-2,2,5,5-tetramethyl-" "1,1,2,2-tetra-t-butylethane" );

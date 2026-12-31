@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 9; } { group AC; count 2; } { group ACNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 9; } { group AC; count 2; } { group ACNH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 9; } { group dC_ring; count 3; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-phenylaniline" "m-aminobiphenyl" "3-biphenylamine" "biphenyl-3-ylamine" "[1,1'-biphenyl]-3-amine" "m-phenylaniline" "biphenyl-3-amine" "3-phenylphenylamine" "(1,1'-biphenyl)-3-amine" "3-aminodiphenyl" "aminobiphenyl(3-)" "(1,1'-biphenyl)amine" );

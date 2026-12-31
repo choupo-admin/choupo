@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group AC; count 2; } { group COOH; count 1; } { group ACCl; count 4; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group AC; count 2; } { group COOH; count 1; } { group ACCl; count 4; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dC_ring; count 6; } { group Cl; count 4; } { group COOH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3,5,6-tetrakis(chloranyl)-4-methoxycarbonyl-benzoic acid" "chlorthal-monomethyl" "monomethyl 2,3,5,6-tetrachloroterephthalate" "1,4-benzenedicarboxylic acid, 2,3,5,6-tetrachloro-, monomethyl ester" "monomethyl tetrachloroterephthalate" "dacthal monoacid" "chlorthal-monomethyl [iso]" "methyl 2,3,5,6-tetrachloroterephthalate" "tetrachloroterephthalic acid monomethyl ester" "2,3,5,6-tetrachloro-4-methoxycarbonylbenzoic acid" "2,3,5,6-tetrachloro-4-(methoxycarbonyl)benzoic acid" "2,3,5,6-tetrachloro-1,4-benzenedicarboxylic acid 4-methyl ester" );

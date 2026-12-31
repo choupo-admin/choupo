@@ -78,6 +78,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH; count 2; } { group Br; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH; count 2; } { group Br; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH; count 2; } { group Br; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3-bis(bromanyl)butane" "butane, 2,3-dibromo-" "dl-2,3-dibromobutane" "erythro-2,3-dibromobutane" "(+/-)-2,3-dibromobutane" "(2r,3s)-2,3-dibromobutane" "butane,3-dibromo-" "beta-butylene bromide" "butane,3-dibromo-, meso-" "(+/-)-2 3-dibromobutane" "(.+-.)-2,3-dibromobutane" "butane,3-dibromo-, (.+-.)-" );

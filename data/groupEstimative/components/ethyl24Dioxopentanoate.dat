@@ -85,6 +85,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH3CO; count 1; } { group CH2CO; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH3CO; count 1; } { group CH2CO; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group CdO; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl 2,4-bis(oxidanylidene)pentanoate" "ethyl 2,4-dioxovalerate" "ethyl acetopyruvate" "2,4-dioxo-pentanoicacid ethylester" "pentanoic acid, 2,4-dioxo-, ethyl ester" "ethyl acetonoxalate" "ethyl2,4-dioxovalerate" "2,4-dioxo-pentanoic acid ethyl ester" );

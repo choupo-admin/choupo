@@ -21,6 +21,7 @@ MW          98.159;      // g/mol [origin=calculated method=formula-sum]
 groups
 {
     unifac ( { group ACH; count 5; } { group ACNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group ACNH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 5; } { group dC_ring; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3,4,5,6-pentadeuterioaniline" "aniline-d5" "aniline-2,3,4,5,6-d5" "phenyl-d5-amine" "(2h5)aniline" "(2,3,4,5,6-2h5)aniline" );

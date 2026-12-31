@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 10; } { group CH; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 10; } { group c-CH; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 10; } { group CH_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2,3,4,4a,4b,5,6,7,8,8a,9,10,10a-tetradecahydrophenanthrene" "tetradecahydrophenanthrene" "perhydrophenanthrene" "cis,syn,cis-perhydrophenanthrene" "perhydrophenanthrene, (4a.alpha., 4b.alpha., 8a.alpha., 10a.beta.)-" "perhydrophenanthrene, (4a.alpha., 4b.alpha., 8a.beta., 10a.beta)-" "perhydrophenanthrene, (4a.alpha., 4b.beta., 8a.alpha., 10a.alpha)-" "perhydrophenanthrene, (4a.alpha., 4b.beta., 8a.alpha., 10a.beta.)-" "perhydrophenanthrene, (4a.alpha., 4b.beta., 8a.beta., 10a.alpha.)-" "trans,anti,trans-perhydrophenanthrene" );

@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 18; } { group CH3N; count 1; } { group CONHCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 18; } { group CH3N; count 1; } { group CONHCH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 19; } { group CdO; count 1; } { group NH; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-[3-(dimethylamino)propyl]octadecanamide" "stearamidopropyldimethylamine" "tegamine s 13" "stearamidopropyl dimethylamine" "octadecanamide, n-[3-(dimethylamino)propyl]-" "stearic 3-dimethylaminopropylamide" "octadecanoylamidopropyldimethylamine" "n-(3-dimethylamidopropyl)stearamide" "n-(3-dimethylaminopropyl)octadecamide" "n-[3-(dimethylamino)propyl]stearamide" "n-(3-dimethylaminopropyl)octadecanamide" "stearic acid, 3-dimethylaminopropylamide" );

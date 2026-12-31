@@ -79,6 +79,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2=CH; count 2; } { group CH=CH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 2; } { group CH=CH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH2; count 2; } { group dCH; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "octa-1,3,5,7-tetraene" "(e,e)-1,3,5,7-octatetraene" "1,3,5,7-octatetraene, (e,z)-" "1,3,5,7-octatetraene, (z,z)-" );

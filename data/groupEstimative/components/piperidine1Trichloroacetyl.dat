@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 3; } { group CCl3; count 1; } { group CON_CH2_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CCl3; count 1; } { group c-CH2; count 3; } { group AM_CH2_2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 1; } { group CH2_ring; count 5; } { group Cl; count 3; } { group CdO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2,2-tris(chloranyl)-1-piperidin-1-yl-ethanone" "piperidine, 1-trichloroacetyl-," "1-(trichloroacetyl)piperidine" "2,2,2-trichloro-1-piperidinoethan-1-one" "2,2,2-trichloro-1-piperidin-1-ylethanone" );

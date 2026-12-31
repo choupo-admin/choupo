@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 2; } { group OH; count 1; } { group CH_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group OH_p; count 1; } { group CHtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group tCH; count 1; } { group tC; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "but-3-yn-1-ol" "1-butyn-4-ol" "3-butynol" "3-butynyl alcohol" "3-butyne-1-ol" "4-hydroxy-1-butyne" "2-hydroxyethylacetylene" "4-hydroxy-butyne" "(2-hydroxyethyl)acetylene" "homopropargyl alcohol" "4-butyne-1-ol" "4-hydroxy-but-1-yne" );

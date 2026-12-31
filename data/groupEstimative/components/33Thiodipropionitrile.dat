@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 1; } { group CH2CN; count 2; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH2CN; count 2; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 4; } { group CN; count 2; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-(2-cyanoethylsulfanyl)propanenitrile" "propanenitrile, 3,3'-thiobis-" "dicyanoethyl sulfide" "2-cyanoethyl sulfide" "di(2-cyanoethyl)sulfide" "bis(2-cyanoethyl) sulfide" "usaf ha-5" "sulfide, bis(2-cyanoethyl)" "propionitrile, 3,3'-thiodi-" "3,3'-thiodipropiononitrile" "beta,beta'-thiodipropionitrile" "beta,beta'-dicyanodiethyl sulfide" );

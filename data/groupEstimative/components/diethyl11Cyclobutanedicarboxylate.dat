@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 5; } { group C; count 1; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group COO; count 2; } { group c-CH2; count 3; } { group c-C; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group CH2_ring; count 3; } { group C_ring; count 1; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "diethyl cyclobutane-1,1-dicarboxylate" "1,1-cyclobutanedicarboxylic acid, diethyl ester" "cyclobutane-1,1-dicarboxylic acid diethyl ester" "1,1-diethyl cyclobutane-1,1-dicarboxylate" "1,1-cyclobutanedicarboxylic acid, 1,1-diethyl ester" "ethyl 1-(ethoxycarbonyl)cyclobutanecarboxylate" "o990" "1,1-cyclobutanedicarboxylic acid diethyl ester" );

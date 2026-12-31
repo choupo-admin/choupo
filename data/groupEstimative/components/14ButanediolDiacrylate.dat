@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 4; } { group CH2=CH; count 2; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 4; } { group CH2=CH; count 2; } { group COO; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 4; } { group dCH2; count 2; } { group dCH; count 2; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-prop-2-enoyloxybutyl prop-2-enoate" "butylene diacrylate" "1,4-butanediyl bisacrylate" "butanediol diacrylate" "tetramethylene diacrylate" "tetramethylene glycol diacrylate" "1,4-butylene glycol diacrylate" "2-propenoic acid, 1,4-butanediyl ester" "tetramethylene acrylate" "1,4-butylene diacrylate" "1,4-butanediyl diacrylate" "acrylic acid, tetramethylene ester" );

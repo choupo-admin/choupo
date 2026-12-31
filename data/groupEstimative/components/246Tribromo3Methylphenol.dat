@@ -65,6 +65,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 1; } { group AC; count 3; } { group ACCH3; count 1; } { group ACOH; count 1; } { group Br; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 1; } { group AC; count 3; } { group ACCH3; count 1; } { group ACOH; count 1; } { group Br; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 1; } { group dC_ring; count 5; } { group Br; count 3; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,4,6-tris(bromanyl)-3-methyl-phenol" "micatex" "triphysan" "triphysol" "2,4,6-tribromo-m-cresol" "m-cresol, 2,4,6-tribromo-" "2,6-tribromo-m-cresol" "m-cresol,4,6-tribromo-" "2,6-tribromo-3-methylphenol" "phenol,4,6-tribromo-3-methyl-" "phenol,2,4,6-tribromo-3-methyl-" "phenol, 2,4,6-tribromo-3-methyl-" );

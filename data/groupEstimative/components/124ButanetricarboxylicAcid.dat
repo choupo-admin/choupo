@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 3; } { group CH; count 1; } { group COOH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group CH; count 1; } { group COOH; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 3; } { group CH; count 1; } { group COOH; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "butane-1,2,4-tricarboxylic acid" "1,4-butanetricarboxylic acid" "carboxylate, 42" "1,2,4-tricarboxybutane" "3-carboxyhexanedioic acid" "3-carboxy-hexanedioic acid" "1,2,4-butanetricarboxylicacid" );

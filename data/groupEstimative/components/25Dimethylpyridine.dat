@@ -71,6 +71,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group C5H3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 2; } { group ACCH3; count 1; } { group AC2HN; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group dCH_ring; count 3; } { group dC_ring; count 2; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,5-lutidine" "pyridine, 2,5-dimethyl-" "2,5-dimethyl-pyridine" "5-methyl-2-methylpyridine" "NSC5089" "2,5lutidine" "pyridine, 2,5dimethyl" "2,5-lutidine, 95%" "wln: t6nj b1 e1" "ls-13280" "DB-053300" "l0065" );

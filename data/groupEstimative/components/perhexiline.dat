@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 14; } { group CH; count 4; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH; count 1; } { group CH2NH; count 1; } { group c-CH2; count 13; } { group c-CH; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group CH; count 1; } { group CH2_ring; count 14; } { group CH_ring; count 3; } { group NH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(2,2-dicyclohexylethyl)piperidine" "perhexilene" "perhexilina" "perhexilinum" "perhexilinum [inn-latin]" "piperidine, 2-(2,2-dicyclohexylethyl)-" "perhexilline" "perhexiline [inn:ban]" "perhexiline (inn)" "(-)-2-(2,2-dicyclohexylethyl)piperidine" "(+)-2-(2,2-dicyclohexylethyl)piperidine" "(1)-2-(2,2-dicyclohexylethyl)piperidine" );

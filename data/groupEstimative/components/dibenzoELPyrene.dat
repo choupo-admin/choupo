@@ -34,6 +34,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 14; } { group AC; count 10; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 14; } { group AC; count 10; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 14; } { group dC_ring; count 10; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dibenzo[fg,op]naphthacene" "dibenzo(e,l)pyrene" "1,2:6,7-dibenzpyrene (van)" "1,7-dibenzpyrene" "dibenzo(fg,op)naphthacene (8ci)" "dibenzo(fg,op)naphthacene (8ci)(9ci)" );

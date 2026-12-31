@@ -72,6 +72,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2SH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2SH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group SH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethane-1,2-dithiol" "dithioglycol" "1,2-dimercaptoethane" "ethylene mercaptan" "s-ethylene dimercaptan" "ethylenedithiol" "ethylenedimercaptan" "1,2-ethanethiol" "dithioethyleneglycol" "ethylene dithioglycol" "ethylene glycol, dithio-" "ethylene dimercaptan" );

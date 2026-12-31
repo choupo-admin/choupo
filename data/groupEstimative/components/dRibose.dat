@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group CH; count 3; } { group OH; count 4; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH; count 3; } { group OH_p; count 1; } { group CHO; count 1; } { group OH_s; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group CH; count 3; } { group OH; count 4; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3,4,5-tetrakis(oxidanyl)pentanal" "pentose" "l-arabinose" "dl-arabinose" "lyxose, d-" "l-xylose" "dl-xylose" "l-(+)-arabinose" "d-ribofuranose" "arabinose, l-" "l-(-)-xylose" "ribose, d-" );

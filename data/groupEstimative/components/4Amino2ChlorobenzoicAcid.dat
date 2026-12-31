@@ -52,6 +52,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 1; } { group ACNH2; count 1; } { group COOH; count 1; } { group ACCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 1; } { group ACNH2; count 1; } { group COOH; count 1; } { group ACCl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group Cl; count 1; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-azanyl-2-chloranyl-benzoic acid" "2-chloro-4-aminobenzoic acid" "o-chloro-p-aminobenzoic acid" "benzoic acid, 4-amino-2-chloro-" "2-chloro-p-aminobenzoic acid" "usaf nb-1" "4-amino-2-chlorobenzoicacid" "4-amino-2-chloro-benzoic acid" "4-carboxy-3-chloroaniline" "4-amino-2-chloro benzoic acid" "5-amino-2-carboxy-1-chlorobenzene" "l619" );

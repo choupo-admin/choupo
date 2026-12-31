@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CF3; count 1; } { group CF2; count 6; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CF3; count 1; } { group CF2; count 6; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group C; count 7; } { group F; count 15; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl 2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecakis(fluoranyl)octanoate" "ethyl perfluorocaprylate" "ethyl 2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecafluorooctanoate" "octanoic acid, 2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecafluoro-, ethyl ester" "ethyl perfluorooctanonate" "octanoic acid, pentadecafluoro-, ethyl ester" "2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecafluoro-octanoic acid ethyl ester" "octanoic acid,2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecafluoro-, ethyl ester" "octanoicacid, pentadecafluoro-, ethyl ester (6ci,7ci,8ci,9ci);ethyl pentadecafluorooctanoate;ethyl perfluorooctanoate;" );

@@ -87,6 +87,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CF3; count 1; } { group CF2; count 5; } { group CF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CF3; count 1; } { group CF2; count 5; } { group CF; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 1; } { group C_ring; count 6; } { group F; count 14; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,2,2,3,3,4,4,5,5,6-undecakis(fluoranyl)-6-(trifluoromethyl)cyclohexane" "perfluoromethylcyclohexane" "flutec pp2" "undecafluoro(trifluoromethyl)cyclohexane" "tetradecafluoromethylcyclohexane" "cyclohexane, undecafluoro(trifluoromethyl)-" "(trifluoromethyl)undecafluorocyclohexane" "1,1,2,2,3,3,4,4,5,5,6-undecafluoro-6-(trifluoromethyl)cyclohexane" "cyclohexane, 1,1,2,2,3,3,4,4,5,5,6-undecafluoro-6-(trifluoromethyl)-" "cyclohexane, 1-trifluoromethyl-1,2,2,3,3,4,4,5,5,6,6-undecafluoro-" "perfluoro(methylcyclohexane), (pmch)" "s061" );

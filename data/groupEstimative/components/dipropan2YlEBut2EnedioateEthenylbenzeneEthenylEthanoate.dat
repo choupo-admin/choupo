@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH; count 2; } { group CH2=CH; count 2; } { group CH=CH; count 1; } { group ACH; count 5; } { group AC; count 1; } { group CH3COO; count 1; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH; count 2; } { group CH2=CH; count 2; } { group CH=CH; count 1; } { group ACH; count 5; } { group AC; count 1; } { group CH3COO; count 1; } { group COO; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 5; } { group CH; count 2; } { group dCH2; count 2; } { group dCH; count 4; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group COO; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-butenedioic acid (2e)-, 1,4-bis(1-methylethyl) ester, polymer with ethenyl acetate and ethenylbenzene" "2-butenedioic acid (2e)-, bis(1-methylethyl) ester, polymer with ethenyl acetate and ethenylbenzene" );

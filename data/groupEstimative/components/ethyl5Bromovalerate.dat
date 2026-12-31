@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 4; } { group CH2COO; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 4; } { group CH2COO; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 5; } { group Br; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl 5-bromanylpentanoate" "ethyl 5-bromopentanoate" "ethyl omega-bromovalerate" "pentanoic acid, 5-bromo-, ethyl ester" "5-bromovaleric acid ethyl ester" "5-bromopentanoic acid ethyl ester" "afrwbgjrwrhqov-uhfffaoysa-" "q078" "valericacid, 5-bromo-, ethyl ester (6ci,7ci,8ci);5-bromopentanoate ethyl ester;5-bromopentanoic acid ethyl ester;5-bromovaleric acid ethyl ester;ethyl5-bromopentanoate;ethyl d-bromovalerate;" );

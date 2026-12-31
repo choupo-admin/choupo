@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group CH2Cl; count 1; } { group I; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH2Cl; count 1; } { group I; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group Cl; count 1; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-chloranyl-2-iodanyl-ethane" "1,2-chloroiodoethane" "2-chloroethyl iodide" "2-iodoethyl chloride" "jtwwwqgsftwwdl-uhfffaoysa-" "1-chloro-2-iodoethane;2-chloro-1-iodoethane;2-chloroethyl iodide;ethylene iodochloride;" );

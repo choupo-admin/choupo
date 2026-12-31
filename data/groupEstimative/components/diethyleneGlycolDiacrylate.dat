@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 3; } { group CH2=CH; count 2; } { group CH2O; count 1; } { group COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group CH2=CH; count 2; } { group CH2O; count 1; } { group COO; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 4; } { group dCH2; count 2; } { group dCH; count 2; } { group O; count 1; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(2-prop-2-enoyloxyethoxy)ethyl prop-2-enoate" "oxydiethylene acrylate" "acrylic acid, oxydiethylene ester" "oxydiethylene diacrylate" "2-propenoic acid, oxydi-2,1-ethanediyl ester" "diacrylate diethylene glycol" "tga 2" "di(ethylene glycol) diacrylate" "acrylic acid, 2-ethoxyethanol diester" "2-propenoic acid, 1,1'-(oxydi-2,1-ethanediyl) ester" "oxydiethane-2,1-diyl bisacrylate" "acrylic acid, oxydiethylene ester (8ci)" );

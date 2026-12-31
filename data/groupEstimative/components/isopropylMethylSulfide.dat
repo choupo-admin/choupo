@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH; count 1; } { group CH3S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH; count 1; } { group CH3S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-methylsulfanylpropane" "propane, 2-(methylthio)-" "methyl isopropyl sulfide" "sulfide, isopropyl methyl" "2-(methylthio)propane" "sulfide,isopropyl methyl (6ci,7ci,8ci);2-(methylthio)propane;3-methyl-2-thiabutane;isopropyl methyl sulfide;methyl isopropyl sulfide;" );

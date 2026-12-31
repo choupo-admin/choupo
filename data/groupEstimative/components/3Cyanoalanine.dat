@@ -44,6 +44,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CHNH2; count 1; } { group CH2CN; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHNH2; count 1; } { group CH2CN; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group CH; count 1; } { group COOH; count 1; } { group NH2; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-azanyl-3-cyano-propanoic acid" "alanine, 3-cyano-" "beta-cyanoalanine" "beta-cyanolalanine" "bcna" "2-amino-3-cyanopropanoic acid" "beta-cyano-l-alanine" ".beta.-cyanoalanine" ".beta.-cyanolalanine" );

@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2=CH; count 1; } { group ACH; count 4; } { group AC; count 1; } { group CH2O; count 1; } { group ACCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 1; } { group ACH; count 4; } { group AC; count 1; } { group CH2O; count 1; } { group ACCl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group dCH_ring; count 4; } { group dC_ring; count 2; } { group Cl; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-chloranyl-4-prop-2-enoxy-benzene" "1-allyloxy-4-chlorobenzene" "allyl p-chlorophenyl ether" "benzene, 1-chloro-4-(2-propenyloxy)-" "1-chloro-4-(prop-2-en-1-yloxy)benzene" "ether, allyl p-chlorophenyl" "allyl (4-chlorophenyl) ether" "1-(allyloxy)-4-chlorobenzene" "1-chloro-4-prop-2-enoxybenzene" "benzene, 1-(allyloxy)-4-chloro-" "1-allyloxy-4-chloro benzene" "(4-chlorophenyl) (2-propenyl) ether" );

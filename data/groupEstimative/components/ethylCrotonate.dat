@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH=CH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH=CH; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group dCH; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl but-2-enoate" "2-butenoic acid, ethyl ester, (z)-" "(e)-ethyl but-2-enoate" "2-butenoicacid, ethyl ester, (e)-;crotonic acid, ethyl ester, (e)- (8ci);(e)-2-butenoicacid ethyl ester;(e)-ethyl but-2-enoate;ethyl (e)-2-butenoate;ethyl trans-2-butenoate;ethyl trans-crotonate;trans-2-butenoicacid ethyl ester;" );

@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH; count 2; } { group Br; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH; count 2; } { group Br; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH; count 2; } { group Br; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,2,2-tetrakis(bromanyl)ethane" "acetylene tetrabromide" "muthmann's liquid" "ethane, 1,1,2,2-tetrabromo-" "tetrabromoacetylene" "sym-tetrabromoethane" "s-tetrabromoethane" "muthmanns liquid" "tbe" "1,1,2,2-tetrabromaethan [german]" "1,1,2,2-tetrabroomethaan [dutch]" "acetylene tetrabomide" );

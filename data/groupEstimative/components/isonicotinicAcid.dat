@@ -57,6 +57,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group C5H4N; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 2; } { group AC; count 1; } { group AC2H2N; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 4; } { group dC_ring; count 1; } { group COOH; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "pyridine-4-carboxylic acid" "4-pyridinecarboxylic acid" "4-picolinic acid" "4-carboxypyridine" "p-pyridinecarboxylic acid" "gamma-picolinic acid" "gamma-pyridinecarboxylic acid" "g-picolinic acid" "1,4-dihydroisonicotinic acid" "acide iso-nicotinique [french]" "ina" "isonicotonic acid" );

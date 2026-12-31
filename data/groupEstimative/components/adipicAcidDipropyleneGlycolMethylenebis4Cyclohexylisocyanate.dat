@@ -15,7 +15,7 @@ MW          542.67;      // g/mol [origin=calculated method=formula-sum]
 
 groups
 {
-    // UNRESOLVED unifac subgroup(s) not yet in data/standards/unifac/groups.dat: ?109:2
+    unifac ( { group CH2; count 18; } { group CH; count 4; } { group OH; count 2; } { group CH2O; count 1; } { group COOH; count 2; } { group NCO; count 2; } );   // NCO is a group of the UNIFAC2 table only
     joback ( { group CH2; count 11; } { group dCd; count 2; } { group CH2_ring; count 8; } { group CH_ring; count 4; } { group OH; count 2; } { group O; count 1; } { group COOH; count 2; } { group dO_oth; count 2; } { group Nd; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "hexanedioic acid;1-isocyanato-4-[(4-isocyanatocyclohexyl)methyl]cyclohexane;3-(3-oxidanylpropoxy)propan-1-ol" "hexanedioic acid, polymer with 1,1'-methylenebis(4-isocyanatocyclohexane) and oxybis(propanol)" "hexanedioic acid; 3-(3-hydroxypropoxy)propan-1-ol; 1-isocyanato-4-[(4-isocyanatocyclohexyl)methyl]cyclohexane" );

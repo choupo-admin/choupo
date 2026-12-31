@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH3N; count 1; } { group Cl_C=C_; count 1; } { group C=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH3N; count 1; } { group Cl_C=C_; count 1; } { group C=C; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group dC; count 2; } { group Cl; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-chloranyl-n,n,2-trimethyl-prop-1-en-1-amine" "1-chloro-n,n,2-trimethylprop-1-en-1-amine" "1-chloro-n,n,2-trimethyl-1-propenylamine" "ghosez inverted exclamation markas reagent" "1-chloro-n,n,2-trimethyl-1-propen-1-amine" "1-propen-1-amine, 1-chloro-n,n,2-trimethyl-" );

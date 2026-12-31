@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 5; } { group CH2NH2; count 1; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH2NH2; count 1; } { group CH2N; count 1; } { group c-CH2; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group CH2_ring; count 5; } { group NH2; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-piperidin-1-ylethanamine" "1-(2-aminoethyl)piperidine" "1-piperidineethanamine" "2-(piperidin-1-yl)ethanamine" "n-aminoethylpiperidine" "2-piperidinoethylamine" "2-(1-piperidinyl)ethanamine" "2-piperidylethylamine" "2-(1-piperidino)ethylamine" "2-piperidin-1-yl-ethylamine" "cjnrgshemcmuoe-uhfffaoysa-" );

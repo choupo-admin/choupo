@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group C=C; count 1; } { group CF3; count 5; } { group CF2; count 1; } { group CF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group C=C; count 1; } { group CF3; count 5; } { group CF2; count 1; } { group CF; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 7; } { group dC; count 2; } { group F; count 18; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,1,4,4,5,5,5-octakis(fluoranyl)-3-[1,1,1,2,3,3,3-heptakis(fluoranyl)propan-2-yl]-2-(trifluoromethyl)pent-2-ene" "1,1,1,4,5,5,5-heptafluoro-3-(pentafluoroethyl)-2,4-bis(trifluoromethyl)pent-2-ene" "1,1,1,4,4,5,5,5-octafluoro-3-(1,1,1,2,3,3,3-heptafluoropropan-2-yl)-2-(trifluoromethyl)pent-2-ene" "2-pentene,1,1,1,4,5,5,5-heptafluoro-3-(1,1,2,2,2-pentafluoroethyl)-2,4-bis(trifluoromethyl)-" "2-pentene,1,1,1,4,5,5,5-heptafluoro-3-(pentafluoroethyl)-2,4-bis(trifluoromethyl)-(8ci,9ci);1,1,1,4,5,5,5-heptafluoro-3-(pentafluoroethyl)-2,4-bis(trifluoromethyl)pent-2-ene;hexafluoropropylene trimer; perfluoro(2,4-dimethyl-3-ethyl-2-pentene);perfluoro(2-methyl-3-isopropyl-2-pentene); perfluoro(3-isopropyl-2-methyl-2-pentene);perfluoro-3-ethyl-2,4-dimethyl-2-pentene" );

@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 5; } { group CH; count 2; } { group C; count 2; } { group ACH; count 3; } { group ACCH2; count 1; } { group ACCH; count 1; } { group OH; count 1; } { group ACOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group ACH; count 3; } { group AC; count 2; } { group ACOH; count 1; } { group c-CH2; count 6; } { group c-CH; count 3; } { group c-C; count 2; } { group OH_t; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2_ring; count 6; } { group CH_ring; count 3; } { group C_ring; count 2; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH; count 1; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(8r,9s,13s,14s,17s)-13,17-dimethyl-7,8,9,11,12,14,15,16-octahydro-6h-cyclopenta[a]phenanthrene-3,17-diol" "17-methylestradiol" "17alpha-methylestradiol" "17.alpha.-methylestradiol" "17-alpha-methyloestradiol-17-beta" "estra-1,5(10)-triene-3,17.beta.-diol, 17-methyl-" "estra-1,3,5(10)-triene-3,17beta-diol, 17-methyl- (8ci)" "estra-1,5(10)-triene-3,17-diol, 17-methyl-, (17.beta.)-" "estra-1,3,5(10)-triene-3,17-diol, 17-methyl-, (17beta)- (9ci)" );

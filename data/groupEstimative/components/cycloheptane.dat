@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 7; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group c-CH2; count 7; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 7; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "heptamethylene" "suberane" "cycloheptan" "UN2241" "cycloheptane, 98%" "heptamethylene [HSDB]" "CHEMBL453194" "NSC5164" "DB-047533" "cycloheptane [UN2241]  [flammable liquid]" "NS00042145" "D89252" );

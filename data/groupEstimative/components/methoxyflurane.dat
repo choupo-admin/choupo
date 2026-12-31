@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3O; count 1; } { group CHCl2; count 1; } { group CF2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3O; count 1; } { group CHCl2; count 1; } { group CF2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH; count 1; } { group C; count 1; } { group F; count 2; } { group Cl; count 2; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2-bis(chloranyl)-1,1-bis(fluoranyl)-1-methoxy-ethane" "penthrane" "anecotan" "pentrane" "methoflurane" "methoxyfluran" "metoxfluran" "metoxifluran" "analgizer" "inhalan" "methofane" "methoxane" );

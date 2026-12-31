@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH2=C; count 1; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CH2=C; count 1; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group dCH2; count 1; } { group dC; count 1; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-methylidenepentanal" "2-propylacrolein" "alpha-propylacrolein" "2-methylenevaleraldehyde" "pentanal, 2-methylene-" "valeraldehyde, 2-methylene-" "pentanal, 2-methylene- (9ci)" "valeraldehyde,2-methylene- (6ci,7ci,8ci); 2-methylenepentanal; 2-propylacrolein; a-propylacrolein" );

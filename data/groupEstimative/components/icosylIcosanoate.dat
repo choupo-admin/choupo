@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 36; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 36; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 37; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "eicosyl eicosanoate" "eicosanyl eicosanoate" "eicosanoic acid, eicosyl ester" "eicosanyl icosanoate" "arachidyl arachidate" "eicosanoic acid,eicosyl ester" "we(20:0/20:0)" "1-eicosanol,eicosanoate (8ci); arachidyl arachidate; eicosanyl eicosanoate; eicosyleicosanoate; n-eicosyl n-eicosanoate" );

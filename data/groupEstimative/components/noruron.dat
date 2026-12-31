@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 5; } { group CH; count 4; } { group CHNH; count 1; } { group CON_CH3_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHNH; count 1; } { group c-CH2; count 5; } { group c-CH; count 4; } { group AM_CH3_2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2_ring; count 5; } { group CH_ring; count 5; } { group CdO; count 1; } { group NH; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "norea" "herban" "narea" "nores" "asepta herban" "noruron [iso]" "norea [ansi]" "3-(hexahydro-4,7-methanoindan-5-yl)-1,1-dimethylurea" "urea, n,n-dimethyl-n'-(octahydro-4,7-methano-1h-inden-5-yl)-" "1,1-dimethyl-3-tetrahydrodicyclopentadienylurea" "n,n-dimethyl-n'-tetrahydrodicyclopentadienylurea" "1-(tetrahydrodicyclopentadienyl)-3,3-dimethylurea" );

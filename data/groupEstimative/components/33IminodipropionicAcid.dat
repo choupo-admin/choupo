@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 3; } { group CH2NH; count 1; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group CH2NH; count 1; } { group COOH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 4; } { group COOH; count 2; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-(3-hydroxy-3-oxopropylamino)propanoic acid" "3,3-bis(n,n-dipropanoic acid)" "3,3'-azanediyldipropanoic acid" "n-(2-carboxyethyl)-beta-alanine" "3-(2-carboxyethylamino)propanoic acid" "3-(2-carboxy-ethylamino)-propionic acid" );

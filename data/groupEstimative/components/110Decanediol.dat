@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 10; } { group OH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 10; } { group OH_p; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 10; } { group OH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "decane-1,10-diol" "1,10-decamethylene glycol" "1,10-decamethylenediol" "1,10-decyleneglycol" "1,10-dihydroxydecane" "d 0014" "decamethylene glycol" "decamethylenediol" "speziol c 10/2" "α,ω-decanediol" "1,10-decamethylene diol" "1,6-Bis(2-hydroxyethyl)hexane" );

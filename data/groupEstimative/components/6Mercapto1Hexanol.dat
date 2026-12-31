@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 5; } { group OH; count 1; } { group CH2SH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 5; } { group OH_p; count 1; } { group CH2SH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 6; } { group OH; count 1; } { group SH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "6-sulfanylhexan-1-ol" "6-sulfanyl-1-hexanol" "6-mercaptohexan-1-ol" "1-hexanol, 6-mercapto-" "6-mercaptohexanol" "6-hydroxy-1-hexanethiol" "6-mch" "6-hydroxy-1-hexanethiol;6-mercapto-1-hexanol;6-mercaptohexanol;mercaptohexanol;" );

@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 9; } { group C; count 3; } { group CH=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 9; } { group C; count 3; } { group CH=C; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 9; } { group C; count 3; } { group dCH; count 1; } { group dC; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-tert-butyl-2,2,5,5-tetramethyl-hex-3-ene" "((ch3)3c)2c=chc(ch3)3" "3-tert-butyl-2,2,5,5-tetramethylhex-3-ene" );

@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 2; } { group CH; count 1; } { group COOH; count 4; } { group CHS; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH; count 1; } { group COOH; count 4; } { group CHS; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group CH; count 2; } { group COOH; count 4; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-[1,4-bis(oxidanyl)-1,4-bis(oxidanylidene)butan-2-yl]sulfanylbutanedioic acid" "2,2'-thiodisuccinic acid" "2,2'-sulfanediyldisuccinic acid" "butanedioic acid, 2,2'-thiobis-" "2,2-thiodisuccinic acid" "succinic acid, 2,2'-thiodi-" "butanedioic acid,2,2'-thiobis-" "sasyrhxvhlpmqd-uhfffaoysa-" "2,2'-sulfanediyldibutanedioic acid" "2-(1,2-dicarboxyethylthio)butanedioic acid" "2-(1,2-dicarboxyethylsulfanyl)butanedioic acid" "2-[(1,2-dicarboxyethyl)sulfanyl]butanedioic acid" );

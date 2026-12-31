@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH=CH; count 2; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CH=CH; count 2; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 3; } { group dCH; count 4; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "hexa-2,4-dienyl butanoate" "2,4-hexadienyl butyrate" "2,4-hexadienol butanoate" "hexa-2,4-dienyl butyrate" "2,4-hexadienol monobutyrate" "butanoic acid, 2,4-hexadienyl ester" "butanoic acid, 2,4-hexadien-1-yl ester" "butyric acid, 2,4-hexadienyl ester" "butanoic acid,2,4-hexadien-1-yl ester" "butanoic acid 2,4-hexadienyl ester" "butyric acid, 2,4-hexadienyl ester (8ci)" "butanoicacid, 2,4-hexadienyl ester (9ci); butyric acid, 2,4-hexadienyl ester (8ci);2,4-hexadien-1-ol, butyrate (8ci); 2,4-hexadienol monobutyrate; 2,4-hexadienylbutyrate" );

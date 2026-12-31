@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 9; } { group CH2N; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2N; count 2; } { group c-CH2; count 9; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group CH2_ring; count 10; } { group N; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-(piperidin-1-ylmethyl)piperidine" "piperidine, 1,1'-methylenebis-" "bis(piperidino)methane" "1,1'-methylenedipiperidine" "methylenedipiperidine" "methylenebispiperidine" "piperidine, 1,1'-methylenedi-" "1,1'-methylenediperidine" "(piperidylmethyl)piperidine" "piperidine,1'-methylenedi-" "piperidine,1'-methylenebis-" "piperidine, 1,1'-methylenedi- (8ci)" );

@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 11; } { group OH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 11; } { group OH_p; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 11; } { group OH; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "12-oxidanyldodecanoic acid" "12-hydroxylauric acid" "omega-hydroxydodecanoic acid" "12-hydroxy-dodecanoic acid" "dodecanoic acid, 12-hydroxy-" "12-hydroxydodecanoate" "omega-hydroxydodecanoate" "12h" "12-hydroxylaurate" "omega-oh lauric acid" "12-hydroxy lauric acid" "omega hydroxy dodecanoate" );

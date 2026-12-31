@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 3; } { group CH=C; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH=C; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group dCH; count 1; } { group dC; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl 3-methylbut-2-enoate" "methyl 3-methyl-2-butenoate" "2-butenoic acid, 3-methyl-, methyl ester" "3,3-dimethylacrylic acid methyl ester" "crotonic acid, 3-methyl-, methyl ester" "methyl-3,3dimethyl acrylate" "ghl.pd_mitscher_leg0.193" "3-methyl-but-2-enoic acid methyl ester" "k687" );

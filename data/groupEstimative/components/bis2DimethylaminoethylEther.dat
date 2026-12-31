@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 3; } { group CH2O; count 1; } { group CH3N; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 3; } { group CH2O; count 1; } { group CH3N; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 4; } { group O; count 1; } { group N; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-[2-(dimethylamino)ethoxy]-n,n-dimethyl-ethanamine" "niax catalyst al" "kalpur pc" "niax a 1" "toyocat ets" "texacat zf 20" "dabco bl 19i" "bis(2-dimethylaminoethyl)ether" "dabco bl 11" "dabco bl 19" "niax a 4" "niax a 99" );

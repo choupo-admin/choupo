@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 2; } { group CH; count 1; } { group CH3O; count 2; } { group CH2NH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH; count 1; } { group CH3O; count 2; } { group CH2NH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 3; } { group CH; count 1; } { group O; count 2; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4,4-dimethoxybutan-1-amine" "4,4-dimethoxybutylamine" "1-amino-4,4-dimethoxybutane" "tyvaxmoicmbsmt-uhfffaoysa-" "4-aminobutyraldehyde dimethylacetal" "butyraldehyde,4-amino-, dimethyl acetal (6ci,7ci,8ci); butylamine, 4,4-dimethoxy- (8ci);4,4-bis(methyloxy)butylamine; 4,4-dimethoxy-1-butanamine;4,4-dimethoxybutylamine; 4-aminobutanal dimethyl acetal; 4-aminobutyraldehydedimethyl acetal; g-aminobutyraldehydedimethyl acetal" );

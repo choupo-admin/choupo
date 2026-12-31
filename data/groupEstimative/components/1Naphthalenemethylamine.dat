@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 7; } { group AC; count 3; } { group CH2NH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 7; } { group AC; count 3; } { group CH2NH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group dCH_ring; count 7; } { group dC_ring; count 3; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "naphthalen-1-ylmethanamine" "1-naphthalenemethanamine" "1-naphthalenemethyl amine" "1-(aminomethyl)naphthalene" "naphthylmethylamine" "1-naphthylmethylamine" "naphthalene-1-methylamine" "(naphth-1-yl)methylamine" "naphthalen-1-yl-methyl-amine" "c-naphthalen-1-yl-methylamine" "1-aminomethylnaphthalene" "nvsyanrbxpurrq-uhfffaoysa-" );

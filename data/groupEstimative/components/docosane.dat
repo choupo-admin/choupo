@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 20; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 20; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 20; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "parafol 22-95" "n-docosane" "dokosan" "CH3-[CH2]20-ch3" "docosane, analytical standard" "heneicosane, methyl-" "CH3-(CH2)20-CH3" "normal-docosane" "docosane, n-" "HY-N9929" "NSC77139" "docosane; nsc 77139; n-docosane" );

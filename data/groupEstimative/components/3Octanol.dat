@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 5; } { group CH; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 5; } { group CH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 5; } { group CH; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "octan-3-ol" "amyl ethyl carbinol" "ethyl-n-amylcarbinol" "amylethylcarbinol" "ethylamylcarbinol" "1-ethylhexanol" "d-n-octanol" "octanol-3" "dl-3-octanol" "ethyl amyl carbinol" "n-octan-3-ol" "3-octanol (natural)" );

@@ -87,6 +87,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 4; } { group CH3CO; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 4; } { group CH3CO; count 1; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 5; } { group CdO; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "butyl 4-oxidanylidenepentanoate" "butyl 4-oxopentanoate" "levulinic acid, butyl ester" "pentanoic acid, 4-oxo-, butyl ester" "n-butyl levulinate" "butyl laevulinate" "n-butyl laevulinate" "butyl 4-ketovalerate" "butyl acetylpropionate" "4-ketopentanoic acid butyl ester" "n-butyl 4-oxopentanoate" "butyl 4-oxovalerate" );

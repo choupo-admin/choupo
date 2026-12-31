@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 19; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 19; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 19; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "henicosane" "n-heneicosane" "ai3-36479" "CH3-[CH2]19-ch3" "eicosane, methyl-" "CH3-(CH2)19-CH3" "heneicosane; n-heneicosane; henicosane;" "henicosan" "henicosane #" "heneicosane, 98%" "heneicosane, analytical standard" "HY-W089845" );

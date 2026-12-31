@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2Cl; count 2; } { group CHCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2Cl; count 2; } { group CHCl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group CH; count 1; } { group Cl; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2,3-tris(chloranyl)propane" "trichlorohydrin" "allyl trichloride" "glycerol trichlorohydrin" "propane, 1,2,3-trichloro-" "glyceryl trichlorohydrin" "glyceroltrichlorohydrin" "1,3-trichloropropane" "glycerin trichlorohydrin" "propane,2,3-trichloro-" "1,2,3-trichloro-propane" "trichloropropane, 1,2,3-" );

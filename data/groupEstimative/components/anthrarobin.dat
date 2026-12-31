@@ -47,6 +47,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 7; } { group AC; count 4; } { group ACOH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 7; } { group AC; count 4; } { group ACOH; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 7; } { group dC_ring; count 7; } { group OH_phenol; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "anthracene-1,2,10-triol" "desoxyalizarin" "1,2,10-trihydroxyanthracene" "leucoalizarin" "leukoalizarin" "3,4-dihydroxyanthranol" "1,2,10-anthratriol" "3,4,9-trihydroxyanthracene" "1,2,10-anthracenetriol" "1,10-anthratriol" "1,10-anthracenetriol" "3,9,-trihydroxyanthracene" );

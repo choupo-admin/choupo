@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 3; } { group CH2O; count 3; } { group CH2CN; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group CH2O; count 3; } { group CH2CN; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 8; } { group O; count 3; } { group CN; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-[2-[2-(2-cyanoethoxy)ethoxy]ethoxy]propanenitrile" "3,3'-((oxybis(ethane-2,1-diyl))bis(oxy))dipropanenitrile" "3-{2-[2-(2-cyanoethoxy)ethoxy]ethoxy}propanenitrile" "propanenitrile, 3,3'-(oxybis(2,1-ethanediyloxy))bis-" "propanenitrile, 3,3'-[oxybis(2,1-ethanediyloxy)]bis-" );

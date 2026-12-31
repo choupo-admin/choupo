@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 17; } { group CH3COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 17; } { group CH3COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 17; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "octadecyl ethanoate" "stearyl acetate" "acetic acid, octadecyl ester" "acetic acid stearyl ester" "n-octadecyl ethanoate" "1-octadecanol acetate" "acetic acid octadecyl ester" "acetic acid, c18-22-alkyl esters" "acetic acid, octadecylester" "(c18-c32)alkyl acetate" );

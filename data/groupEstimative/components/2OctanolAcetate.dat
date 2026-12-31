@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 5; } { group CH; count 1; } { group CH3COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 5; } { group CH; count 1; } { group CH3COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 5; } { group CH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "octan-2-yl ethanoate" "2-acetoxyoctane" "1-methylheptyl acetate" "sec-octyl acetate" "acetic acid, sec-octyl ester" "2-octyl acetate" "octan-2-yl acetate" "2-octanol, 2-acetate" "sec-octylacetate" "acetic acid, sec-octylester" "agn-pc-00h11d" );

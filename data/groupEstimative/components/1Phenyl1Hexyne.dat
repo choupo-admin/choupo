@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 3; } { group ACH; count 5; } { group AC; count 1; } { group C_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 3; } { group ACH; count 5; } { group AC; count 1; } { group CtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 3; } { group tC; count 2; } { group dCH_ring; count 5; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "hex-1-ynylbenzene" "benzene, 1-hexynyl-" "1-hexyne, 1-phenyl-" "1-hexynylbenzene" "hex-1-ynyl-benzene" "hex-1-yn-1-ylbenzene" "1-butyl-2-phenylacetylene" "benzene, 1-hexyn-1-yl-" "1-hexyne,1-phenyl- (6ci,7ci,8ci); benzene, 1-hexynyl- (9ci); (1-hexyn-1-yl)benzene;1-butyl-2-phenylacetylene; 1-phenyl-1-hexyne; butylphenylacetylene" );

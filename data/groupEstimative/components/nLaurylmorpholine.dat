@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 13; } { group FCH2O; count 1; } { group CH2N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 10; } { group c-CH2OCH2; count 1; } { group CH2N; count 1; } { group c-CH2; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 11; } { group CH2_ring; count 4; } { group O_ring; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-dodecylmorpholine" "morpholine, 4-dodecyl-" "n-dodecylmorpholine" "dodecyl morpholine" "4-dodecyl-morpholine" "4-(n-dodecyl)morpholine;4-dodecylmorpholine; 4-laurylmorpholine; busan 2180; busperse 2180; ddm;n-dodecylmorpholine; n-laurylmorpholine" );

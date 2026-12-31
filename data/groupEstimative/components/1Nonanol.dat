@@ -98,6 +98,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 8; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 8; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 8; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "nonan-1-ol" "nonanol" "nonyl alcohol" "n-nonyl alcohol" "pelargonic alcohol" "nonalol" "octyl carbinol" "1-hydroxynonane" "alcohol c-9" "n-nonan-1-ol" "n-nonanol" "c9 alcohol" );

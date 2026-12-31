@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 1; } { group CH2=CH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group CH2=CH; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "but-3-enoic acid" "vinylacetic acid" "vinyl acetic acid" ".beta.-butenoic acid" "beta-butenoic acid" "acetic acid, ethenyl-" "allylic acid" "vinylessigsaeure" "ethenylacetic acid" "3-buten-1-oic acid" "2-propenylcarboxylic acid" "c4:1n-1" );

@@ -34,6 +34,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH=CH; count 6; } { group C=C; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 6; } { group C=C; count 5; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 12; } { group dC_ring; count 10; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2:5,6-dibenzopyracylene" "indeno(1,2,3-cd)fluoranthene" );

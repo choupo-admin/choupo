@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH; count 2; } { group CH2=CH; count 2; } { group OH; count 2; } { group CONHCH2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH; count 2; } { group CH2=CH; count 2; } { group OH_s; count 2; } { group CONHCH2; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group CH; count 2; } { group dCH2; count 2; } { group dCH; count 2; } { group OH; count 2; } { group CdO; count 2; } { group NH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3-bis(oxidanyl)-n,n'-bis(prop-2-enyl)butanediamide" "n,n'-diallyltartardiamide" "datd" "butanediamide, 2,3-dihydroxy-n,n'-di-2-propenyl-" "n,n'-diallyl-2,3-dihydroxysuccinamide" "2,3-dihydroxy-n-prop-2-enyl-n'-prop-2-enylbutane-1,4-diamide" "(+)-n,n'-diallyl-l-tartardiamide" "n,n'-diallyl tartardiamide" "butanediamide, 2,3-dihydroxy-n,n'-di-2-propenyl-, (2r,3r)-" "butanediamide, 2,3-dihydroxy-n1,n4-di-2-propen-1-yl-, (2r,3r)-" "(+)-n,n'-diallyltartardiamide" "zrkleahgbndkhm-uhfffaoysa-" );

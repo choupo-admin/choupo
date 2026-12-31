@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 4; } { group C; count 1; } { group CH2=C; count 3; } { group COO; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 4; } { group C; count 1; } { group CH2=C; count 3; } { group COO; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 4; } { group C; count 1; } { group dCH2; count 3; } { group dC; count 3; } { group COO; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2-bis(2-methylprop-2-enoyloxymethyl)butyl 2-methylprop-2-enoate" "acryester tmp" "chemlink 30" "ptma" "blemmer ptt" "light ester tmp" "hi-cross m" "nk ester tmpt" "tmptma" "nk ester m tmpt" "trimethylolpropane trimethancrylate" "perkalink 400-50d" );

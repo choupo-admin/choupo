@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 4; } { group CH; count 2; } { group CH2Cl; count 1; } { group CON_CH2_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2Cl; count 1; } { group c-CH2; count 4; } { group c-CH; count 2; } { group AM_CH2_2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group CH2_ring; count 6; } { group CH_ring; count 2; } { group Cl; count 1; } { group CdO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-(3-azabicyclo[3.2.2]nonan-3-yl)-2-chloranyl-ethanone" "ketone, 3-azabicyclo(3.2.2)nonyl chloromethyl" "ketone, 3-azabicyclo[3.2.2]nonyl chloromethyl" "3-azabicyclo(3.2.2)nonane, 3-(chloroacetyl)-" "n-(chloroacetyl)-3-azabicyclo[3.2.1]nonane" "3-azabicyclo[3.2.2]nonane, 3-(chloroacetyl)-" "1-(3-azabicyclo[3.2.2]nonan-3-yl)-2-chloroethanone" );

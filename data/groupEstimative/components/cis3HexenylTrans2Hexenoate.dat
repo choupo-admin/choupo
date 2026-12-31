@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 5; } { group CH=CH; count 2; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 5; } { group CH=CH; count 2; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 5; } { group dCH; count 4; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "[(z)-hex-3-enyl] (e)-hex-2-enoate" "2-hexenoic acid, 3-hexenyl ester, (e,z)-" "3-hexenyl 2-hexenoate, (3z,2e)-" "(z)-3-hexenyl (e)-2-hexenoate [fifh]" "(2e)-2-hexenoic acid (3z)-3-hexenyl ester" "2-hexenoic acid, (3z)-3-hexenyl ester, (2e)-" "2-hexenoic acid, (3z)-3-hexen-1-yl ester, (2e)-" );

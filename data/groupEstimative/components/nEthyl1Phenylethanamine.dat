@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group ACH; count 5; } { group ACCH; count 1; } { group CH2NH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group ACH; count 5; } { group ACCH; count 1; } { group CH2NH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-ethyl-1-phenyl-ethanamine" "n-ethyl-alpha-methylbenzylamine" "benzylamine, n-ethyl-alpha-methyl-" "(1r)-n-ethyl-1-phenylethanamine" "(1s)-n-ethyl-1-phenylethanamine" "ethyl(phenylethyl)amine" "benzylamine, n-ethyl-" "a-methyl-" "benzenemethanamine,n-ethyl-a-methyl-" "benzylamine,n-ethyl-a-methyl- (6ci,7ci,8ci);(rs)-n-ethyl-n-(1-phenylethyl)amine; (?a'a a'a currency)-n-ethyl-a-methylbenzenemethanamine; (?a'a a'a currency)-n-ethyl-a-methylbenzylamine;1-ethylamino-1-phenylethane; n-ethyl-a-methylbenzenemethanamine; n-ethyl-a-methylbenzylamine" );

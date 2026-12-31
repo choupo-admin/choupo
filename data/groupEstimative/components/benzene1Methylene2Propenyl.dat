@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2=CH; count 1; } { group CH2=C; count 1; } { group ACH; count 5; } { group AC; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2=CH; count 1; } { group CH2=C; count 1; } { group ACH; count 5; } { group AC; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH2; count 2; } { group dCH; count 1; } { group dC; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "buta-1,3-dien-2-ylbenzene" "1,3-butadiene, 2-phenyl-" "agn-pc-0cqftj" "(1-methylene-2-propenyl)benzene" "benzene,(1-methylene-2-propen-1-yl)-" "1,3-butadiene,2-phenyl- (6ci,7ci,8ci); benzene, (1-methylene-2-propenyl)- (9ci);(1-methyleneprop-2-enyl)benzene; 2-phenyl-1,3-butadiene; 2-phenylbutadiene;phenoprene" );

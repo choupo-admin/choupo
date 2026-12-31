@@ -72,6 +72,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 1; } { group ACCH3; count 1; } { group ACNH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 1; } { group ACCH3; count 1; } { group ACNH2; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-azanyl-4-methyl-benzoic acid" "4-methylanthranilic acid" "p-toluic acid, 2-amino-" "benzoic acid, 2-amino-4-methyl-" "3-amino-4-carboxytoluene" "2-carboxy-5-methylaniline" "benzoicacid, 2-amino-4-methyl-" "wt039" "p383" "2305-36-4 2-amino-4-methylbenzoic acid" "benzoic acid, 2-amino-4-methyl- (9ci);2-amino-p-toluic acid" "4m0" );

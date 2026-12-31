@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group COOH; count 2; } { group CF2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group COOH; count 2; } { group CF2; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 2; } { group F; count 4; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2,3,3-tetrakis(fluoranyl)butanedioic acid" "perfluorosuccinic acid" "butanedioic acid, tetrafluoro-" "succinic acid, perfluoro-" "succinic acid, tetrafluoro-" "2,2,3,3-tetrafluorobutanedioic acid" "butanedioic acid, 2,2,3,3-tetrafluoro-" "perfluorosuccinate" "perfluoro succinic acid" "perfluoro-1,4-butanedioic acid" "tetrafluoro-1,4-butanedioic acid" "2,2,3,3-tetrafluoro-succinic acid" );

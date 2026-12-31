@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 18; } { group C; count 6; } { group ACH; count 6; } { group AC; count 9; } { group ACCH3; count 3; } { group ACCH2; count 3; } { group ACOH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 18; } { group C; count 6; } { group ACH; count 6; } { group AC; count 9; } { group ACCH3; count 3; } { group ACCH2; count 3; } { group ACOH; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 21; } { group CH2; count 3; } { group C; count 6; } { group dCH_ring; count 6; } { group dC_ring; count 18; } { group OH_phenol; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-[[3,5-bis[(3,5-ditert-butyl-4-oxidanyl-phenyl)methyl]-2,4,6-trimethyl-phenyl]methyl]-2,6-ditert-butyl-phenol" "agidol 40" "1,3,5-trimethyl-2,4,6-tris(3,5-di-tert-butyl-4-hydroxybenzyl)benzene" "ao-40" "santoquin emulsion" "ahydol [russian]" "santoquin mixture 6" "methylene bis ethyl butyl phenol" "ao 40" "1,3,5-trimethyl-2,4,6-tris(3,5-di-tert-butyl-4-hydroxybenzyl)-benzene" "2,4,6-tris(3',5'-di-tert-butyl-4'-hydroxybenzyl)mesitylene" "phenol, 4,4',4''-[(2,4,6-trimethyl-1,3,5-benzenetriyl)tris(methylene)]tris[2,6-bis(1,1-dimethylethyl)-" );

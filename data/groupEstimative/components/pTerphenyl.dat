@@ -80,6 +80,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 14; } { group AC; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 14; } { group AC; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 14; } { group dC_ring; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,4-diphenylbenzene" "1,1':4',1''-terphenyl" "p-diphenylbenzene" "p-triphenyl" "santowax p" "4-phenylbiphenyl" "4-phenyldiphenyl" "pyrogallol tannin" "terphenyl" "biphenyl, 4-phenyl-" "tannin from pyrogallol" "1,1'-biphenyl, 4-phenyl-" );

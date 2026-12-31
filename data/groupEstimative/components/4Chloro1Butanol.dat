@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 3; } { group OH; count 1; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group OH_p; count 1; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 4; } { group Cl; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-chloranylbutan-1-ol" "tetramethylene chlorohydrin" "4-chlorobutan-1-ol" "1-butanol, 4-chloro-" "4-chlorobutanol" "4-chloro-1-butane-ol" "4-chlorbutan-1-ol [german]" "butenechlorohydrin;" "4-chlorbutan-1-ol" "4-chloro-butan-1-ol" "butylene chlorohydrin" "4-chlorobutanol-1, 75%" );

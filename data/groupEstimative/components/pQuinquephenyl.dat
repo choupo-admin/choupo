@@ -34,6 +34,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 22; } { group AC; count 8; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 22; } { group AC; count 8; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 22; } { group dC_ring; count 8; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,4-bis(4-phenylphenyl)benzene" "1,1':4',1'':4'',1''':4''',1''''-quinquephenyl" "p-pentaphenyl" "1-phenyl-4-[4-(4-phenylphenyl)phenyl]benzene" "1,1'':4'',1''':4''',1''''-quinquephenyl" );

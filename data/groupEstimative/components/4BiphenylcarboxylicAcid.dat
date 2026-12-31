@@ -66,6 +66,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 9; } { group AC; count 3; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 9; } { group AC; count 3; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 9; } { group dC_ring; count 3; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-phenylbenzoic acid" "biphenyl-4-carboxylic acid" "4-carboxybiphenyl" "p-phenylbenzoic acid" "[1,1'-biphenyl]-4-carboxylic acid" "para phenyl benzoic acid" "4-diphenylcarboxylic acid" "4-carboxy-(1,1'-biphenyl)" "(1,1'-biphenyl)-4-carboxylic acid" "4-phenyl-menzoic acid" "4-carboxydiphenyl" "diphenyl-4-carboxylic acid" );

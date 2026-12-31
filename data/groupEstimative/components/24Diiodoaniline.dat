@@ -60,6 +60,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 2; } { group ACNH2; count 1; } { group I; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 2; } { group ACNH2; count 1; } { group I; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group I; count 2; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,4-bis(iodanyl)aniline" "benzenamine, 2,4-diiodo-" "aniline,4-diiodo-" "2,4-diiodophenylamine" "benzenamine,4-diiodo-" "benzenamine,2,4-diiodo-" "2,4-diiodoaniline [mi]" );

@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 11; } { group AC; count 7; } { group CH2CN; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 11; } { group AC; count 7; } { group CH2CN; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group dCH_ring; count 11; } { group dC_ring; count 7; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-benzo[a]anthracen-7-ylethanenitrile" "benz(a)anthracen-7-acetonitrile" "benz[a]anthracene-7-acetonitrile" "2-benzo[a]anthracen-7-ylacetonitrile" );

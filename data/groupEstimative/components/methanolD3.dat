@@ -21,6 +21,7 @@ MW          35.06;      // g/mol [origin=calculated method=formula-sum]
 groups
 {
     unifac ( { group CH3OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3OH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "trideuteriomethanol" "methan-d3-ol" "methyl-d3 alcohol" "1,1,1-trideuteromethanol" "methan-d3-ol-d" "(2h3)methanol" "de305" "methanol-d3 >99.5 atom % d" );

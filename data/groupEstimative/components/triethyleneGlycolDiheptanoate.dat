@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 12; } { group CH2COO; count 2; } { group CH2O; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 12; } { group CH2COO; count 2; } { group CH2O; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 16; } { group O; count 2; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-[2-(2-heptanoyloxyethoxy)ethoxy]ethyl heptanoate" "1,2-ethanediylbis(oxy-2,1-ethanediyl) diheptanoate" "ethane-1,2-diylbis(oxyethane-2,1-diyl) bisheptanoate" "heptanoic acid, 1,1'-(1,2-ethanediylbis(oxy-2,1-ethanediyl)) ester" "heptanoic acid, 1,1'-[1,2-ethanediylbis(oxy-2,1-ethanediyl)] ester" "heptanoic acid, triethylene glycol diester" "ethane-1,2-diylbis(oxyethane-2,1-diyl) diheptanoate" "heptanoic acid, 1,2-ethanediylbis(oxy-2,1-ethanediyl) ester" "heptanoic acid,1,1'-[1,2-ethanediylbis(oxy-2,1-ethanediyl)] ester" "heptanoicacid, 1,2-ethanediylbis(oxy-2,1-ethanediyl) ester (9ci); heptanoic acid,diester with triethylene glycol (6ci,7ci,8ci); triethylene glycol, diheptanoate(6ci,8ci); nycoflex 7030; triethylene glycol bis(heptanoate)" );

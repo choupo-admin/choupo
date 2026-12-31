@@ -73,6 +73,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 26; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 26; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 27; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dodecyl octadecanoate" "dodecyl stearate" "octadecanoic acid, dodecyl ester" "c12-14-alkyl stearates" "dodecanyl octadecanoate" "octadecanoic acid, c12-14-alkyl esters" "stearic acid lauryl ester" "stearic acid dodecyl ester" "stearic acid, dodecyl ester" "octadecanoic acid,dodecyl ester" "we(12:0/18:0)" "stearicacid, dodecyl ester (7ci,8ci); dodecyl octadecanoate; dodecyl stearate; laurylstearate" );

@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group CH; count 4; } { group COOH; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group COOH; count 4; } { group c-CH2; count 1; } { group c-CH; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 1; } { group CH_ring; count 4; } { group COOH; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "cyclopentane-1,2,3,4-tetracarboxylic acid" "1,2,3,4-tetracarboxycyclopentane" "agn-pc-00hrd4" "1,2,3,4-tetracarboxycyclopentane;" "1,2,3,4-cyclopentanetetracarboxylicacid" "r-1,c-2,c-3,c-4-cyclopentanetetracarboxylic acid" "1,2,3,4-cyclopentanetetracarboxylic acid, (1alpha,2alpha,3alpha,4alpha)-" );

@@ -71,6 +71,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 5; } { group ACCH2; count 1; } { group C5H4N; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 7; } { group AC; count 1; } { group ACCH2; count 1; } { group AC2H2N; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group dCH_ring; count 9; } { group dC_ring; count 2; } { group COO; count 1; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(phenylmethyl) pyridine-3-carboxylate" "nicotinic acid benzyl ester" "benzyl pyridine-3-carboxylate" "pycaril" "pykaryl" "rubriment" "benzylis nicotinas" "3-pyridinecarboxylic acid, phenylmethyl ester" "niacin benzyl ester" "nicotinsaeurebenzylester" "pyridin-3-carbonsaeurebenzylester" "phenylmethyl 3-pyridinecarboxylate" );

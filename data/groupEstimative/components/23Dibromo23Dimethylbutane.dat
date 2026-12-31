@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group C; count 2; } { group Br; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group C; count 2; } { group Br; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group C; count 2; } { group Br; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3-bis(bromanyl)-2,3-dimethyl-butane" "butane, 2,3-dibromo-2,3-dimethyl-" "pinacol dibromide" "sym-dibromotetramethylethane" "2,3-dibromo-2,3-dimethylbutane;sym-dibromotetramethylethane;pinacol dibromide;butane, 2,3-dibromo-2,3-dimethyl-;dibromodimethylbutane" );

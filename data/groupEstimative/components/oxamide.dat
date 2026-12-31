@@ -37,6 +37,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CONH2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CONH2; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CdO; count 2; } { group NH2; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethanediamide" "oxalamide" "oxalic acid diamide" "oxamimidic acid" "diaminoglyoxal" "oxamid" "formimidic acid, 1-carbamoyl-" "amid kyseliny stavelove" "1-carbamoylformimidic acid" "p554" );

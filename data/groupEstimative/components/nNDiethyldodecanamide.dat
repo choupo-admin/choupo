@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 10; } { group CON_CH2_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 10; } { group AM_CH2_2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 12; } { group CdO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "diethyllauramide" "dodecanamide, n,n-diethyl-" "n,n-diethyllauramide" "n,n-diethyllaurylamide" "nopcogen 14-l" "dodecanamide,n-diethyl-" "n-lauroyldiethylamine" "n-dodecanoyldiethylamine" "dedoa n,n-diethyldodecanamide" );

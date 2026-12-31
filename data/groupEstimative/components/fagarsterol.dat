@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 7; } { group CH2; count 10; } { group CH; count 6; } { group C; count 5; } { group CH2=C; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 7; } { group CH2=C; count 1; } { group c-CH2; count 10; } { group c-CH; count 6; } { group c-C; count 5; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 7; } { group dCH2; count 1; } { group dC; count 1; } { group CH2_ring; count 10; } { group CH_ring; count 6; } { group C_ring; count 5; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(1r,3ar,5br,7ar,9s,11ar,11br,13ar,13br)-3a,5a,5b,8,8,11a-hexamethyl-1-prop-1-en-2-yl-1,2,3,4,5,6,7,7a,9,10,11,11b,12,13,13a,13b-hexadecahydrocyclopenta[a]chrysen-9-ol" "lupeol" "beta-viscol" "triterpene lupeol" "lupenol" "fagarasterol" "(3-beta)-lup-20(29)-en-3-ol" "lup-20(29)-en-3-ol, (3beta)-" "lup-20(29)-en-3-ol, (3-beta)-" "(3" "a,14xi)-lup-20(29)-en-3-ol" "lup-20(29)-en-3-ol" "lup-20(29)-en-3beta-ol" );

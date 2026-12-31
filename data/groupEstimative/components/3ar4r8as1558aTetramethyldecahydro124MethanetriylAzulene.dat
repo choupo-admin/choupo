@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 4; } { group CH; count 4; } { group C; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group c-CH2; count 4; } { group c-CH; count 4; } { group c-C; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2_ring; count 4; } { group CH_ring; count 4; } { group C_ring; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2,4-methenoazulene, decahydro-1,5,5,8a-tetramethyl-, (1s,2r,3ar,4r,8ar,9s)-" "(1s-(1alpha,2alpha,3abeta,4alpha,8abeta,9r*))-decahydro-1,5,5,8a-tetramethyl-1,2,4-methenoazulene" );

@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACCH3; count 4; } { group ACNH2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACCH3; count 4; } { group ACNH2; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group dC_ring; count 6; } { group NH2; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3,5,6-tetramethylbenzene-1,4-diamine" "3,6-diaminodurene" "2,3,5,6-tetramethyl-1,4-phenylenediamine" "2,3,5,6-tetramethyl-p-phenylenediamine" "4-amino-2,3,5,6-tetramethylaniline" "2,3,5,6-tetramethyl-para-phenylenediamine" "tetramethylbenzene-1,4-diamine" "2,3,5,6-tetramethyl-1,4-benzenediamine" "3,6-diamino-1,2,4,5-tetramethylbenzene" "(2,3,5,6-tetramethyl-1,4-benzenediamine" "1,4-benzenediamine,2,3,5,6-tetramethyl-" );

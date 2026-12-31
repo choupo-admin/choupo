@@ -78,6 +78,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 2; } { group CH2CO; count 1; } { group FCH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2CO; count 1; } { group c-CH2OCH2; count 1; } { group c-CH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 4; } { group O_ring; count 1; } { group CdO_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "oxan-4-one" "4-oxotetrahydropyran" "tetrahydropyran-4-one" "4h-pyran-4-one, tetrahydro-" "4-thp" "4-oxotetrahydopyran" "tetrahydro-pyran-4-one" "tetrahydro-.gamma.-pyrone" "tetrahydro-4h-pyran-4-on" "tetrahydro-2h-pyran-4-one" "2h-3,5,6-trihydropyran-4-one" "tetrahydro-gamma-pyrone" );

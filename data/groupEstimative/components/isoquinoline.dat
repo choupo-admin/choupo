@@ -72,6 +72,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 4; } { group C5H3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group AC; count 2; } { group AC2H2N; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 7; } { group dC_ring; count 2; } { group Nd_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-azanaphthalene" "2-benzazine" "benzo[c]pyridine" ".beta.-quinoline" "isochinolin" "beta-quinoline" "benzo(c)pyridine" "2-benzanine" "3,4-benzopyridine" "isq" "agn-pc-03g819" "21364-46-5 (hydrochloride)" );

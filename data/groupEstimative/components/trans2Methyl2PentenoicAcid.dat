@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH=C; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH=C; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group dCH; count 1; } { group dC; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(e)-2-methylpent-2-enoic acid" "2-methyl-2-pentenoic acid" "2-pentenoic acid, 2-methyl-, (e)-" "(s)-2-methylpentenoic acid" "2-pentenoic acid, 2-methyl-" "2-pentenoic acid, 2-methyl-, (2e)-" "2 methyl 2 pentenoic acid" "2-methyl-2-penten-oic acid" "2-methylpent-2-en-1-oic acid" "(e)-2-methyl-2-pentenoic acid" "jjywrqllqaknad-snawjcmrsa-" "(2e)-2-methylpent-2-enoic acid" );

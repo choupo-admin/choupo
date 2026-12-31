@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group CH2CO; count 1; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2CO; count 1; } { group c-CH2; count 1; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 3; } { group CdO_ring; count 1; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "thiolan-3-one" "3-thiophanone" "dihydrothiophen-3(2h)-one" "3-oxotetrahydrothiophene" "3-thiacyclopentanone" "dihydro-3(2h)-thiophenone" "3(2h)-thiophenone, dihydro-" "3-tetrahydrothiophenone" "4,5-dihydro-3(2h)-thiophenone" "tetrahydrothiophene-3-one" "dihydro-3-(2h)-thiophenone" "4,5-dihydro-3(2h)thiophenone" );

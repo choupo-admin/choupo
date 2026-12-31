@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 6; } { group AC; count 2; } { group ACCH2; count 1; } { group ACCH; count 1; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 6; } { group AC; count 4; } { group c-CH2; count 1; } { group c-CH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 1; } { group CH_ring; count 1; } { group dCH_ring; count 6; } { group dC_ring; count 4; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2-dihydroacenaphthylen-1-ol" "acenaphthenol" "acenaphthenol-1" "1-hydroxyacenaphthene" "7-acenaphthenol" "acenaphthen-1-ol" "acenaphthene-1-ol" "1-acenaphthalenol" "1-acenaphthylenol,2-dihydro-" "1,2-dihydro-1-acenaphthylenol" "mxuciehyjyrtlt-uhfffaoysa-" "1-acenaphthylenol, 1,2-dihydro- (9ci)" );

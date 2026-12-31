@@ -21,6 +21,7 @@ MW          44.071;      // g/mol [origin=calculated method=formula-sum]
 groups
 {
     unifac ( { group CH3CN; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3CN; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,2,2-trideuterioethanenitrile" "methyl-d3 cyanide" "(2h3)acetonitrile" "trideuteroacetonitrile" "cd3cn" "acetonitrile-d3-" "2,2,2-trideuterioacetonitrile" "de15" "u787" ""acetonitrile-d3 ""100%"" >99.95 atom % d"" );

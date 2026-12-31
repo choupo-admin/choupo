@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 18; } { group CH2COO; count 1; } { group CH2O; count 7; } { group C2H5O2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 19; } { group OH_p; count 1; } { group CH2COO; count 1; } { group CH2O; count 8; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 28; } { group OH; count 1; } { group O; count 8; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-[2-[2-[2-[2-[2-[2-[2-(2-hydroxyethyloxy)ethoxy]ethoxy]ethoxy]ethoxy]ethoxy]ethoxy]ethoxy]ethyl dodecanoate" "lipal 4ml" "ngml" "nonaethylene glycol monolaurate" "lauric acid, ester with nonaethylene glycol" "dodecanoic acid, 26-hydroxy-3,6,9,12,15,18,21,24-octaoxahexacos-1-yl ester" "peg-9 laurate" "polyoxyethylene (9) monolaurate" "polyethylene glycol 450 monolaurate" "oxy)ethoxy)ethoxy)ethoxy)ethoxy)ethoxy)ethyl ester" "26-hydroxy-3,6,9,12,15,18,21,24-octaoxahexacos-1-yl laurate" "dodecanoic acid,6,9,12,15,18,21,24-octaoxahexacos-1-yl ester" );

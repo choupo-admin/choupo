@@ -91,6 +91,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group OH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group COO; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group OH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl (2s)-2-oxidanylpropanoate" "ethyl (2s)-2-hydroxypropanoate" "ethyl (s)-2-hydroxypropionate" "propanoic acid, 2-hydroxy-, ethyl ester, (2s)-" "l-ethyl lactate" "(-)-ethyl (s)-2-hydroxypropionate" "2-hydroxy-(2s)-propanoic acid ethyl ester" "l-lactic acid ethyl ester" "(-)-ethyl l-lactate" "2-hydroxy-propionic acid ethyl ester" "(s)-(-)-2-hydroxypropionic acid ethyl ester" "ethyl l-(-)-lactate" );

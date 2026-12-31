@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group ACH; count 5; } { group ACCH2; count 1; } { group OH; count 1; } { group C2H4O2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group CH; count 1; } { group ACH; count 5; } { group AC; count 1; } { group OH_p; count 1; } { group CH2O; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 3; } { group CH; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group OH; count 2; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2r)-3-phenylmethoxypropane-1,2-diol" "3-benzyl-sn-glycerol" "3-o-benzyl-sn-glycerol" "(r)-glycerol 1-benzyl ether" "(r)-3-(benzyloxy)propane-1,2-diol" "l-alpha-o-benzylglycerol" "(r)-3-benzyloxy-1,2-propanediol" "(r)-(+)-glycerol alpha-benzyl ether" );

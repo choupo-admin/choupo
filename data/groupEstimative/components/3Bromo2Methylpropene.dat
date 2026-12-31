@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH2=C; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH2=C; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group dCH2; count 1; } { group dC; count 1; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-bromanyl-2-methyl-prop-1-ene" "3-bromo-2-methylprop-1-ene" "methylallyl bromide" "3-bromo-2-methyl-1-propene" "methallyl bromide" "2-methylallyl bromide" "2-methyl-2-propenyl bromide" "3-bromo-2-methyl-1-propene, stabilized with 0.1% hydroquinone" );

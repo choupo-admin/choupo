@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group OH; count 1; } { group CH2COO; count 1; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH; count 1; } { group CH2COO; count 1; } { group CH2Cl; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 3; } { group CH; count 1; } { group Cl; count 1; } { group OH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl (3s)-4-chloranyl-3-oxidanyl-butanoate" "ethyl s-4-chloro-3-hydroxybutyrate" "ethyl (s)-(-)-4-chloro-3-hydroxybutyrate" "ethyl (s)-4-chloro-3-hydroxybutyrate" "(s)-4-chloro-3-hydroxybutyric acid ethyl ester" "(s)-4-chloro-3-hydroxy-n-butyric acid ethyl ester" "methyl3s-4-chloro-3-hydroxybutanoate" "ethyl-(-)-4-chloro-3-hydroxybutyrate" "(s)-ethyl 4-chloro-3-hydroxybutanoate" "ethyl (3s)-4-chloro-3-hydroxybutanoate" "n132" );

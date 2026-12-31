@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 2; } { group C; count 1; } { group CH2=CH; count 2; } { group ACH; count 5; } { group AC; count 1; } { group CONH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group C; count 1; } { group CH2=CH; count 2; } { group ACH; count 5; } { group AC; count 1; } { group CONH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group C; count 1; } { group dCH2; count 2; } { group dCH; count 2; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group CdO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-phenyl-2-prop-2-enyl-pent-4-enamide" "phenyldiallylacetamide [french]" "4-pentenamide, 2-allyl-2-phenyl-" "amid kwasu fenylo-dwuallilo-octowego [polish]" "phenyldiallylacetamide" "amid kwasu fenylo-dwuallilo-octowego" "2-phenyl-2-prop-2-enylpent-4-enamide" "benzeneacetamide, alpha,alpha-di-2-propenyl-" "benzeneacetamide, alpha,alpha-di-2-propenyl- (9ci)" );

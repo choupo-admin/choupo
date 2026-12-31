@@ -21,6 +21,7 @@ MW          318.375;      // g/mol [origin=calculated method=formula-sum]
 groups
 {
     unifac ( { group ACH; count 10; } { group AC; count 11; } { group ACCH3; count 1; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 10; } { group AC; count 11; } { group ACCH3; count 1; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 10; } { group dC_ring; count 12; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "6-methyldibenzo(def,mno)chrysene-12-carboxaldehyde" "dibenzo(def,mno)chrysene-12-carboxaldehyde, 6-methyl-" );

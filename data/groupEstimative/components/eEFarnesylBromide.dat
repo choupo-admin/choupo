@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 5; } { group CH=C; count 3; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group CH2; count 5; } { group CH=C; count 3; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 5; } { group dCH; count 3; } { group dC; count 3; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-bromanyl-3,7,11-trimethyl-dodeca-2,6,10-triene" "1-bromo-3,7,11-trimethyldodeca-2,6,10-triene" "2,6,10-dodecatriene, 1-bromo-3,7,11-trimethyl-" "2,6,10-dodecatriene,1-bromo-3,7,11-trimethyl-, (e,e)- (8ci);(2e,6e)-1-bromo-3,7,11-trimethyl-2,6,10-dodecatriene;(2e,6e)-3,7,11-trimethyldodeca-2,6,10-trienyl bromide; (2e,6e)-farnesylbromide; (e,e)-farnesyl bromide; all-trans-farnesyl bromide;trans,trans-farnesyl bromide" );

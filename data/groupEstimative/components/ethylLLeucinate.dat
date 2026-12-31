@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group CHNH2; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 1; } { group CHNH2; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 2; } { group CH; count 2; } { group COO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl (2s)-2-azanyl-4-methyl-pentanoate" "(s)-ethyl 2-amino-4-methylpentanoate" "l-leucine, ethyl ester" "(s)-ethyl-2-amino-4-methylpentanoate" "ethyl (2s)-2-amino-4-methylpentanoate" "leucine,ethyl ester, l- (8ci); (+)-l-leucine ethyl ester; ethyl l-leucinate; ethylleucinate; leucine ethyl ester; o-ethyl-l-leucine" );

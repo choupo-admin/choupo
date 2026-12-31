@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 1; } { group ACH; count 5; } { group AC; count 1; } { group CH3COO; count 1; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group ACH; count 5; } { group AC; count 1; } { group CH3COO; count 1; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group O; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-phenoxyethyl ethanoate" "2-phenoxyethanol acetate" "acetic acid 2-phenoxyethyl ester" "ethanol, 2-phenoxy-, acetate" "phenoxyethyl acetate" "beta-phenoxyethyl acetate" "ethylene glycol phenyl ether acetate" "ethylene glycol monophenyl ether acetate" "agn-pc-0d0luz" "ethanol, 2-phenoxy-,1-acetate" "2-(4-tritiophenoxy)ethyl acetate" "2-phenoxyethylester kyseliny octove" );

@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 2; } { group COOH; count 1; } { group I; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 2; } { group COOH; count 1; } { group I; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group I; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-iodanylpropanoic acid" "propanoic acid, 3-iodo-" "3-iodopropanoic acid" "propionic acid, 3-iodo-" "beta-iodopropionic acid" "iodopropanoic acid" "b-iodopropionic acid" "3-iodo-propionic acid" ".beta.-iodopropionic acid" );

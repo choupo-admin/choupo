@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 16; } { group CH2NH; count 1; } { group CON_CH2_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 16; } { group CH2NH; count 1; } { group AM_CH2_2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 17; } { group CH2_ring; count 2; } { group CdO; count 1; } { group NH; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-octadecylaziridine-1-carboxamide" "primenit ld" "octadecylethyleneurea" "n-octadecylethyleneurea" "1-aziridinecarboxamide, n-octadecyl-" "n-octadecyl-n'-ethyleneurea" "3-octadecyl-1,1-ethyleneurea" "n-stearyl-n',n'-ethyleneurea" "1-(octadecylcarbamoyl)aziridine" "octadecyl-1-aziridinecarboxamide" "n-octadecyl-n',n'-ethyleneurea" "n-stearyl-1-aziridinecarboxamide" );

@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 11; } { group CH2COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 11; } { group CH2COO; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 13; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "azelaic acid, dibutyl ester" "dibutyl azelate" "nonanedioic acid, dibutyl ester" "1,9-di-n-butyl nonanedioate" "nonanedioic acid, 1,9-dibutyl ester" "dibutyl azelaate" "ergoplast azdb" "nonanedioic acid,1,9-dibutyl ester" "azelaic acid, dibutyl ester (8ci)" );

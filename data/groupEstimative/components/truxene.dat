@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 12; } { group AC; count 9; } { group ACCH2; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 12; } { group AC; count 12; } { group c-CH2; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 3; } { group dCH_ring; count 12; } { group dC_ring; count 12; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( ".alpha.-truxene" "5h-tribenzo[a,f,k]trindene, 10,15-dihydro-" "truxen" "tribenzylenebenzene" "benzene, tribenzylene-" "10,15-dihydro-5h-tribenzo(a,f,k)triindene" "10,15-dihydro-5h-tribenzo[a,f,k]trindene" "5h-tribenzo[a,f,k]trindene,10,15-dihydro-" "5h-diindeno[1,2'-c]fluorene, 10,15-dihydro-" "heptacyclo[18.7.0.0^{2,10}.0^{3,8}.0^{11,19}.0^{12,17}.0^{21,26}]heptacosa-1(20),2(10),3,5,7,11(19),12,14,16,21,23,25-dodecaene" );

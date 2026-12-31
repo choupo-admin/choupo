@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2Cl; count 1; } { group CH_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2Cl; count 1; } { group CHtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group tCH; count 1; } { group tC; count 1; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-chloranylprop-1-yne" "3-chloropropyne" "3-chloro-1-propyne" "1-propyne, 3-chloro-" "2-propynyl chloride" "propyne, 3-chloro-" "3-chloroprop-1-yne" "gamma-chloroallylene" "1-chloro-2-propyne" "propargyl chloride solution" "3-chloropropyne-1" "propyne, 3-chloro- (8ci)" );

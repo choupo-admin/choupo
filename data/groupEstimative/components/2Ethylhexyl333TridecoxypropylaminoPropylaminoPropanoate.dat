@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 21; } { group CH; count 1; } { group CH2COO; count 1; } { group CH2O; count 1; } { group CH2NH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 21; } { group CH; count 1; } { group CH2COO; count 1; } { group CH2O; count 1; } { group CH2NH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 25; } { group CH; count 1; } { group O; count 1; } { group COO; count 1; } { group NH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "beta-alanine, n-(3-((3-(tridecyloxy)propyl)amino)propyl)-, 2-ethylhexyl ester" ".beta.-alanine, n-[3-[[3-(tridecyloxy)propyl]amino]propyl]-, 2-ethylhexyl ester" "3-((3-(3-tridecyloxypropyl)amino)propylamino)propionic acid, 2-ethylhexyl ester" );

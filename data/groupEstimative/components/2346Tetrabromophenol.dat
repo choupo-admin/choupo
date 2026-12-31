@@ -59,6 +59,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 1; } { group AC; count 4; } { group ACOH; count 1; } { group Br; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 1; } { group AC; count 4; } { group ACOH; count 1; } { group Br; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 1; } { group dC_ring; count 5; } { group Br; count 4; } { group OH_phenol; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3,4,6-tetrakis(bromanyl)phenol" "phenol,2,3,4,6-tetrabromo-" "phenol, 2,3,4,6-tetrabromo-" );

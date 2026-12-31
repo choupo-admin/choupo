@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 3; } { group CH2CN; count 1; } { group CON_CH2_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2CN; count 1; } { group c-CH2; count 3; } { group AM_CH2_2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group CH2_ring; count 5; } { group CdO; count 1; } { group N; count 1; } { group CN; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-oxidanylidene-3-piperidin-1-yl-propanenitrile" "piperidine, 1-(cyanoacetyl)-" "1-(cyanoacetyl)piperidine" "3-oxo-3-piperidin-1-ylpropanenitrile" "3-oxo-3-(piperidin-1-yl)propanenitrile" "3-oxo-3-piperidylpropanenitrile" "n-(2-cyanoacetyl)piperidine" "1-piperidinepropanenitrile," "a-oxo-" );

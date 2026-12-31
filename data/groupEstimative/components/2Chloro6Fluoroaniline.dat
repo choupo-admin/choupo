@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 3; } { group ACNH2; count 1; } { group ACCl; count 1; } { group ACF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group ACNH2; count 1; } { group ACCl; count 1; } { group ACF; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group F; count 1; } { group Cl; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-chloranyl-6-fluoranyl-aniline" "6-chloro-2-fluorophenylamine" "2-amino-3-fluorochlorobenzene" "2-chloro-6-fluoro-phenylamine" "2-chloro-6-fluoroaniline 97%" "benzenamine, 2-chloro-6-fluoro-" "benzenamine, 2-chloro-6-fluoro-;2-chloro-6-fluoroaniline;2-chloro-6-fluoroani" "aniline,2-chloro-6-fluoro- (8ci);2-chloro-6-fluorophenylamine;2-fluoro-6-chloroaniline;2-chloro-6-fluoroaniline;2-chloro-6-fluoro-phenylamine;" );

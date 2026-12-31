@@ -23,7 +23,7 @@ vaporPressure
 }
 groups
 {
-    // UNRESOLVED unifac subgroup(s) not yet in data/standards/unifac/groups.dat: ?109:1
+    unifac ( { group CH3; count 1; } { group ACH; count 7; } { group AC; count 2; } { group ACCH; count 1; } { group NCO; count 1; } );   // NCO is a group of the UNIFAC2 table only
     joback ( { group CH3; count 1; } { group CH; count 1; } { group dCd; count 1; } { group dCH_ring; count 7; } { group dC_ring; count 3; } { group dO_oth; count 1; } { group Nd; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-[(1s)-1-isocyanatoethyl]naphthalene" "(s)-nei" "isocyanic acid (s)-(+)-1-(1-naphthyl)ethyl ester" "(s)-()-1-(1-naphthyl)ethyl isocyanate" "(s) 1-(1-napthyl)ethylisocyanate" "naphthalene,1-[(1s)-1-isocyanatoethyl]-" "(s)(+)-alpha-(1-naphthyl)ethyl isocyanate" "isocyanic acid (s)-(+)-1-(naphthalen-1-yl)ethyl ester" );

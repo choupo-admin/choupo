@@ -21,6 +21,7 @@ MW          125.207;      // g/mol [origin=calculated method=formula-sum]
 groups
 {
     unifac ( { group ACH; count 5; } { group ACCH2; count 1; } { group CH2NH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group ACCH2; count 1; } { group CH2NH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,2,2-tetradeuterio-2-phenyl-ethanamine" "2-phenyl(2h4)ethanamine" "phenethyl-1,1,2,2-d4-amine" "1,1,2,2-tetradeuterio-2-phenylethanamine" );

@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group I; count 1; } { group CF3; count 2; } { group CF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group I; count 1; } { group CF3; count 2; } { group CF; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 3; } { group F; count 7; } { group I; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,1,2,3,3,3-heptakis(fluoranyl)-2-iodanyl-propane" "perfluoroisopropyl iodide" "heptafluoro-2-iodopropane" "2-iodoheptafluoropropane" "2-iodoperfluoropropane" "1,1,1,2,3,3,3-heptafluoro-2-iodopropane" "propane, 1,1,1,2,3,3,3-heptafluoro-2-iodo-" "2-heptafluoroisopropyliodide" "propane, heptafluoro-2-iodo-" "perfluoro-2-iodopropane" "2-iodoheptafluoropropane;2-iodoperfluoropropane;bis(trifluoromethyl)fluoroiodomethane;fluoro(iodo)bis(trifluoromethyl)methane;heptafluoro-2-iodopropane;propane,1,1,1,2,3,3,3-heptafluoro-2-iodo-;isoheptafluoropropyliodide;perfluoro-2-iodopropane;perfluoroisopropyl iodide;propane,heptafluoro-2-iodo- (6ci,7ci,8ci);1,1,1,2,3,3,3-heptafluoro-2-iodopropane;" );

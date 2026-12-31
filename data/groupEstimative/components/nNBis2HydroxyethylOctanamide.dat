@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 8; } { group OH; count 2; } { group CON_CH2_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 8; } { group OH_p; count 2; } { group AM_CH2_2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 10; } { group OH; count 2; } { group CdO; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "caprylic diethanolamide" "caprylic acid, diethanolamide" "amides, c8-18 and c18-unsatd., n,n-bis(hydroxyethyl)" "octanamide, n,n-bis(2-hydroxyethyl)-" "(c8-c18) and c18 unsaturated alkylcarboxylic acid amide diethanol" "amides, c8-18 and c18-unsatd, n,n-bis(hydroxyethyl)" "(c8-c18) and c18 unsaturated alkylcarboxylic acid amide" "(c8-c18 and c18)unsaturated alkyl carboxylic acid diethanolamide" "(c8-c18) and c18 unsatured alkylcarboxylic acid amide diethanol" "(c8-c18) and (c18)unsaturated alkylcarboxylic acid, diethanolamide" "(c8-c18) and c18 unsaturated alkyl carboxylic acid amide diethanol" "(c8-c18) and c18 unsaturated alkylcarboxylic acid, diethanolamide" );

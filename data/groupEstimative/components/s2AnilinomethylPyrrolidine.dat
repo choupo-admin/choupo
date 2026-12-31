@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 2; } { group CH; count 1; } { group ACH; count 5; } { group AC; count 1; } { group CH2NH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group AC; count 1; } { group CH2NH; count 2; } { group c-CH2; count 2; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group CH2_ring; count 3; } { group CH_ring; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group NH; count 1; } { group NH_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-[[(2s)-pyrrolidin-2-yl]methyl]aniline" "(s)-2-(anilinomethyl)pyrrolidine" "(s)-(+)-n-(2-pyrrolidinomethyl)aniline" "(s)-n-(pyrrolidin-2-ylmethyl)aniline" "(s)-phenyl-pyrrolidin-2-ylmethyl-amine" "2-pyrrolidinemethanamine,n-phenyl-, (2s)-" );

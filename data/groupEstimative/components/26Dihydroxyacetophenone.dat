@@ -71,6 +71,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 1; } { group ACOH; count 2; } { group CH3CO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 1; } { group ACOH; count 2; } { group CH3CO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH_phenol; count 2; } { group CdO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-[2,6-bis(oxidanyl)phenyl]ethanone" "2-acetylresorcinol" "2,6-dihydroxyacetophenone" "1-(2,6-dihydroxyphenyl)ethanone" "resorcinol, 2-acetyl-" "2,6-dihydroxy acetophenone" "1-(2,6-dihydroxyphenyl)ethan-1-one" "1-acetyl-2,6-dihydroxybenzene" "2-acetyl-1,3-dihydroxybenzene" "gamma-resacetophenone" ".gamma.-resacetophenone" "2-acetylbenzene-1,3-diol" );

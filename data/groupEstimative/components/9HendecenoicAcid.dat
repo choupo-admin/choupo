@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 7; } { group CH=CH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 7; } { group CH=CH; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 7; } { group dCH; count 2; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(e)-undec-9-enoic acid" "9-undecenoic acid, (e)-" "9-undecenoic acid" "undec-9-enoic acid" "9-undecensaeure" "c11:1n-2" "undec-9-ensaeure" "undecen-9-saeure" "undec-9t-ensaeure" "9-undecenoic acids" "acido 9-undecenoico" "acide 9-undecenoique" );

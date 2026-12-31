@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 6; } { group I; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 6; } { group I; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 6; } { group I; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,6-bis(iodanyl)hexane" "hexamethylene diiodide" "hexane, 1,6-diiodo-" "hexamethyleneiodide" "qlimaarbrdaygq-uhfffaoysa-" "1,6-diiodohexane;hexamethylene diiodide; a,w-diiodohexane" );

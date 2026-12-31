@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2CN; count 1; } { group C4H3S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 1; } { group AC; count 1; } { group CH2CN; count 1; } { group AC2H2S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group dCH_ring; count 3; } { group dC_ring; count 1; } { group CN; count 1; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-thiophen-3-ylethanenitrile" "thiophene-3-acetonitrile" "3-thienylacetonitrile" "3-thiophene acetonitrile" "3-cyanomethylthiophene" "2-(thiophen-3-yl)acetonitrile" "2-(3-thienyl)ethanenitrile" "thien-3-ylacetonitrile" "3-(cyanomethyl)thiophene" "2-thiophen-3-ylacetonitrile" "thiophen-3-acetonitrile" "(thien-3-yl)acetonitrile" );

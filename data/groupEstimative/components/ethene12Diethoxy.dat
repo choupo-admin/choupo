@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH=CH; count 1; } { group CH2O; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH=CH; count 1; } { group CH2O; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group dCH; count 2; } { group O; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(e)-1,2-diethoxyethene" "1,2-diethoxyethene" "1,2-diethoxyethylene" "ethylene, 1,2-diethoxy-" "1,2-diaethoxy-aethen [german]" "1,2-diaethoxy-aethen" "[(e)-2-ethoxy-ethenoxy]-ethane" "ethene, 1,2-diethoxy- (9ci)" );

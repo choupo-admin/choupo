@@ -85,6 +85,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 6; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2COO; count 1; } { group c-CH2; count 6; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 7; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "oxonan-2-one" ".eta.-caprylolactone" "octanoicacid, 8-hydroxy-, lactone (6ci); octanoic acid, 8-hydroxy-, h-lactone (7ci); 8-octanolactone;8-octanolide; oxacyclononan-2-one; h-caprylolactone; w-hydroxyoctanoic acid lactone" );

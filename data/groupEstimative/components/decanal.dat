@@ -87,6 +87,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 8; } { group CHO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 8; } { group CHO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 8; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "decyl aldehyde" "capraldehyde" "caprinaldehyde" "decanaldehyde" "n-decyl aldehyde" "capric aldehyde" "n-decaldehyde" "1-decanal" "n-decanal" "1-decyl aldehyde" "decylic aldehyde" "caprinic aldehyde" );

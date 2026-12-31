@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 11; } { group CH=CH; count 1; } { group CH3COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 11; } { group CH=CH; count 1; } { group CH3COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 11; } { group dCH; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tetradec-7-enyl ethanoate" "(e)-tetradec-7-enyl acetate" "7-tetradecen-1-ol, 1-acetate, (7z)-" "(z)-7-tetradecen-1-yl acetate" "7-tetradecen-1-ol,1-acetate, (7e)-" "7-tetradecen-1-ol,1-acetate, (7z)-" "7-tetradecen-1-ol,acetate, (7e)- (9ci); 7-tetradecen-1-ol, acetate, (e)- (8ci);(e)-7-tetradecen-1-ol acetate; (e)-7-tetradecenyl acetate;trans-7-tetradecen-1-ol acetate; trans-7-tetradecen-1-yl acetate;trans-7-tetradecenyl acetate" "7-tetradecen-1-ol,acetate, (7z)- (9ci);7-tetradecen-1-ol, acetate, (z)- (8ci);(z)-7-tetradecen-1-ol acetate;(z)-7-tetradecenyl acetate;cis-7-tetradecen-1-ol acetate;cis-7-tetradecen-1-yl acetate;cis-7-tetradecenyl acetate;(7z)-tetradec-7-en-1-yl acetate;" );

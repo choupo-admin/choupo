@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 9; } { group CH; count 1; } { group OH; count 1; } { group CH2NH; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 9; } { group CH; count 1; } { group OH_p; count 1; } { group CH2NH; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 10; } { group CH; count 1; } { group OH; count 1; } { group COOH; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "decanoic acid;2-(propan-2-ylamino)ethanol" "decanoic acid, compound with 2-(isopropylamino)ethanol (1:1)" "decanoic acid; 2-(propan-2-ylamino)ethanol" "decanoic acid - 2-(propan-2-ylamino)ethanol (1:1)" "decanoic acid compd. with 2-[(1-methylethyl)amino]ethanol (1:1)" );

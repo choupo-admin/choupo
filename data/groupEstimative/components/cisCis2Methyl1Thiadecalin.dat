@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 6; } { group CH; count 2; } { group CHS; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group c-CH2; count 6; } { group c-CH; count 2; } { group CHS; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2_ring; count 6; } { group CH_ring; count 3; } { group S_ring; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-methyl-3,4,4a,5,6,7,8,8a-octahydro-2h-thiochromene" "2-methyloctahydro-2h-thiochromene" "cis,trans-2-methyl-1-thiadecalin" "trans, cis-2-methyl-1-thiadecalin" "2h-1-benzothiopyran, octahydro-2-methyl-" "cis-3-methyl-trans-2-thiabicyclo[4.4.0]decane" "trans,cis-2-methyl-1-thiadecalin" );

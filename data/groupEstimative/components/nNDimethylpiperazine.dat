@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 4; } { group CH3N; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3N; count 2; } { group c-CH2; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2_ring; count 4; } { group N; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,4-dimethylpiperazine" "lupetazine" "piperazine, 1,4-dimethyl-" "1,4-dimethylpiperazin" "texacat dmp" "1,4-dimethylpyrazine" "piperazine,4-dimethyl-" "1,4-dimethyl-piperazin" "1,4-dimethyl-piperazine" "trans-1,4-dimethylpiperazine" "agn-pc-03ix31" );

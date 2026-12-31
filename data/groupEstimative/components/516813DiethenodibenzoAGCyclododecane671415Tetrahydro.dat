@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 12; } { group AC; count 4; } { group ACCH2; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 12; } { group AC; count 8; } { group c-CH2; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 4; } { group dCH_ring; count 12; } { group dC_ring; count 8; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "anti-(5,16:8,13)-diethenodibenzo[a,g] cyclododecene 6,7,14,15-tetrahydro-" "ghl.pd_mitscher_leg0.113" "5,16:8,13-diethenodibenzo[a,g]cyclododecene,6,7,14,15-tetrahydro-" "anti-(5,16:8,13)-dthenodibenzo(a,g)cyclododecene, 6,7,14,15-tetrahydro-" "syn-(5,16:8,13)-diethenodibenzo[a,g]cyclododecene 6,7,14,15-tetrahydro-" "6,7,14,15-tetrahydro-5,16:8,13-di(ethanediylidene)dibenzo[a,g][12]annulene" "syn-(5,16:8,13)-diethenodibenzo(a,g)cyclododecene, 6,7,14,15-tetrahydro-" );

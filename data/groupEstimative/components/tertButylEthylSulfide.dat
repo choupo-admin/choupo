@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 4; } { group C; count 1; } { group CH2S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 4; } { group C; count 1; } { group CH2S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 1; } { group C; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-ethylsulfanyl-2-methyl-propane" "sulfide, tert-butyl ethyl" "propane, 2-(ethylthio)-2-methyl-" "ethyl tert-butyl sulfide" "1-(tert-butylthio)ethane" "2,2-dimethyl-3-thiapentane" "2-ethylsulfanyl-2-methylpropane" "propane,2-(ethylthio)-2-methyl-" "2-(ethylsulfanyl)-2-methylpropane" );

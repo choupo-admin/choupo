@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH=CH; count 1; } { group CH3O; count 1; } { group CH_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 1; } { group CH3O; count 1; } { group CHtripleC; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group dCH; count 2; } { group tCH; count 1; } { group tC; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-methoxybut-1-en-3-yne" "1-methoxy-1-buten-3-yne" "agn-pc-00pzdh" "1-buten-3-yne,1-methoxy-" "1-buten-3-yne, 1-methoxy-, (e)-" "(z)-1-methoxy-1-buten-3-yne" );

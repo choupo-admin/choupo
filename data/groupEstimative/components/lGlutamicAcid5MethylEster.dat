@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH2COO; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH2COO; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group COOH; count 1; } { group COO; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2s)-2-azanyl-5-methoxy-5-oxidanylidene-pentanoic acid" "h-glu(ome)-oh" "(2s)-2-amino-5-methoxy-5-oxopentanoic acid" "l-glutamic acid, 5-methyl ester" "polymethylglutamate" "(2s)-2-amino-4-(methoxycarbonyl)butanoic acid" "5-methyl l-glutamate" "beta-methyl-l-glutamate" "(5)-methyl l-glutamate" "l-glutamic acid, 5-methyl ester, homopolymer" "poly-gamma-methyl glutamate" "l-glutamate-5-methyl ester" );

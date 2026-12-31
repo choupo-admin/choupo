@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CHO; count 1; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHO; count 1; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group Cl; count 1; } { group OdCH_al; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-chloranylethanal" "2-chloroacetaldehyde" "chloroethanal" "2-chloroethanal" "acetaldehyde, chloro-" "chloroaldehyde" "monochloroacetaldehyde" "2-chloro-1-ethanal" "acetaldehyde, 2-chloro-" "chloroacetaldehyde monomer" "clach" "chloroacetaldehyde solution" );

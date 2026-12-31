@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 9; } { group AC; count 1; } { group CH2COO; count 1; } { group ACCl; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 9; } { group AC; count 1; } { group CH2COO; count 1; } { group ACCl; count 5; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 10; } { group dC_ring; count 6; } { group Cl; count 5; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "[2,3,4,5,6-pentakis(chloranyl)phenyl] dodecanoate" "pentachlorophenyl laurate" "mystox lpl" "mystox lsd" "mystox lsl" "pentachlorophenyl dodecanoate" "dodecanoic acid, pentachlorophenyl ester" "lauryl pentachlorophenate" "pentachlorophenol laurate" "lauroyl pentachlorophenate" "dodecanoic acid, 2,3,4,5,6-pentachlorophenyl ester" "lauric acid, pentachlorophenyl ester (6ci,7ci,8ci)" );

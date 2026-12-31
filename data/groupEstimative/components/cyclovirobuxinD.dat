@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 5; } { group CH2; count 8; } { group CH; count 6; } { group C; count 5; } { group OH; count 1; } { group CH3NH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 5; } { group CH; count 1; } { group CH3NH; count 2; } { group c-CH2; count 8; } { group c-CH; count 5; } { group c-C; count 5; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 7; } { group CH; count 1; } { group CH2_ring; count 8; } { group CH_ring; count 5; } { group C_ring; count 5; } { group OH; count 1; } { group NH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "bebuxine" "cyclovirobuxine d" "cyclovirobuxine" "cvb-d" "9,19-cyclopregnan-16-ol, 4,4,14-trimethyl-3,20-bis(methylamino)-, (3beta,5alpha,16alpha,20s)-" "9,19-cyclo-5-alpha,9-beta-pregnan-16-alpha-ol, 4,4,14-trimethyl-3-beta,20-alpha-bis(methylamino)-" );

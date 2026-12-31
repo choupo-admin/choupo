@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 5; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 5; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 5; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "hexan-1-ol" "hexyl alcohol" "hexanol" "n-hexanol" "amylcarbinol" "caproyl alcohol" "1-hydroxyhexane" "n-hexyl alcohol" "1-hexyl alcohol" "pentylcarbinol" "c6 alcohol" "n-hexan-1-ol" );

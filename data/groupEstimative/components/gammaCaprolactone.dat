@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH2COO; count 1; } { group c-CH2; count 1; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group CH2_ring; count 2; } { group CH_ring; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "5-ethyloxolan-2-one" "gamma-hexalactone" "gamma-hexanolactone" "6-caprolactone" "4-hexanolide" "tonkalide" "toukalide" "2(3h)-furanone, 5-ethyldihydro-" "hexanolide-1,4" ".gamma.-caprolactone" "4-hydroxyhexanoic acid lactone" "4-ethyl-4-butanolide" );

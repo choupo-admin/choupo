@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 3; } { group CH3COO; count 1; } { group CH3S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 3; } { group CH3COO; count 1; } { group CH3S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 3; } { group COO; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-methylsulfanylpropyl ethanoate" "1-propanol, 3-(methylthio)-, acetate" "3-(methylsulfanyl)propyl acetate" "3-methylthiopropyl acetate" "3-methylsulfanylpropyl acetate" "3-(methylthio)-1-propanol acetate" "r583" "1-propanol,3-(methylthio)-, acetate (8ci,9ci);3-acetoxypropyl methyl sulfide;acetic acid 3-(methylthio)propyl ester;methionyl acetate;3-(methylthio)-propyl acetate;" );

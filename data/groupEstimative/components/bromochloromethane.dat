@@ -87,6 +87,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2Cl; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2Cl; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 1; } { group Cl; count 1; } { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "bromanyl(chloranyl)methane" "methane, bromochloro-" "methylene chlorobromide" "chlorobromomethane" "bromo(chloro)methane" "chloromethyl bromide" "monochloromonobromomethane" "methylene bromochloride" "mono-chloro-mono-bromo-methane" "borothene" "qmacdxaih@" "bromo-chloro-methane" );

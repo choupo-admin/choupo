@@ -71,6 +71,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 4; } { group CH; count 1; } { group OH; count 1; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3N; count 1; } { group c-CH2; count 4; } { group c-CH; count 1; } { group OH_s; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2_ring; count 4; } { group CH_ring; count 1; } { group OH; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-methylpiperidin-4-ol" "4-hydroxy-n-methylpiperidine" "4-hydroxy-1-methylpiperidine" "n-methyl-4-piperidinol" "1-methyl-4-hydroxypiperidine" "n-methyl-4-hydroxypiperidine" "4-piperidinol, 1-methyl-" "n-methylpiperidol" "n-methyl-4-hydroxy piperidine" "1-methyl-4-hydroxy piperidine" "4-hydroxy-1-methyl piperidine" "4-hydroxy-1-methyl-piperidine" );

@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group CHNH2; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 2; } { group COOH; count 1; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "(2r,3r)-2-azanyl-3-methyl-pentanoic acid" "(2r,3r)-2-amino-3-methylpentanoic acid" "isoleucine" "dl-2-amino-3-methylpentanoic acid" "dl-isoleucine" "h-d-lle-oh" "d-iso-leucine" "(2r,3r)-2-amino-3-methylvaleric acid" "6b147f4f-bd4e-4fc3-9b73-d1ec1622e02d" "isoleucine,d- (8ci);(r)-isoleucine;(2r,3r)-2-amino-3-methylpentanoic acid;" );

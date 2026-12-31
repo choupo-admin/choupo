@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 10; } { group CH=CH; count 3; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 10; } { group CH=CH; count 3; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 10; } { group dCH; count 6; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "9z,11e,13e-octadecatrienoic acid" "9,11,13-octadecatrienoicacid" "9,11,13-octadecatrienoicacid, (9e,11e,13e)-" "9,11,13-octadecatrienoicacid, (9z,11e,13e)-" "9,11,13-octadecatrienoicacid, (9z,11z,13e)-" "9,11,13-octadecatrienoicacid, (e,z,z)- (8ci)" "9,11,13-octadecatrienoicacid, (e,e,e)- (8ci); 9-trans,11-trans,13-trans-octadecatrienoic acid; b-eleostearic acid; y-eleostearic acid" "9,11,13-octadecatrienoicacid, (e,z,e)- (8ci); cis,trans,trans-9,11,13-octadecatrienoic acid;cis-eleostearic acid; a-eleostearic acid" );

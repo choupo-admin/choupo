@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 4; } { group OH; count 1; } { group CH3O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 4; } { group OH_p; count 1; } { group CH3O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 4; } { group OH; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-methoxy-1-butanol" "1-butanol, 4-methoxy-" "dowanol bmat" "dowanol bm" "butylene glycol methyl ether" "dowanal bmat" "butylene glycol monomethyl ether" "4-methoxybutyl alcohol" "4-methoxybutanol-1" "tetramethylene glycol monomethyl ether" );

@@ -73,6 +73,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 28; } { group CH2COO; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 28; } { group CH2COO; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 30; } { group COO; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "didodecyl decanedioate" "decanedioic acid, didodecyl ester" "di-n-dodecyl sebacate" "decanedioic acid,1,10-didodecyl ester" "decanedioicacid, didodecyl ester (9ci); sebacic acid, didodecyl ester (6ci,7ci,8ci);di-n-dodecyl sebacate; didodecyl sebacate; dilauryl sebacate" );

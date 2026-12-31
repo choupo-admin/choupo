@@ -79,6 +79,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH=CH; count 1; } { group ACH; count 9; } { group AC; count 2; } { group ACNH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH=CH; count 1; } { group ACH; count 9; } { group AC; count 2; } { group ACNH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH; count 2; } { group dCH_ring; count 9; } { group dC_ring; count 3; } { group NH2; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-(2-phenylethenyl)aniline" "benzenamine,4-[(1e)-2-phenylethenyl]-" "4-stilbenamine,(e)- (8ci); benzenamine, 4-(2-phenylethenyl)-, (e)-; (e)-4-aminostilbene;4-amino-trans-stilbene; trans-4-aminostilbene; trans-p-aminostilbene" );

@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 14; } { group OH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 14; } { group OH_p; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 14; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "pentadecan-1-ol" "pentadecyl alcohol" "n-pentadecanol" "pentadecanol" "n-1-pentadecanol" "n-ppentadecanol" "neodol 5" "pentadecanol-(1)" "(c12-c18)-alkyl alcohol" "1-pentadecanol (acd/name 4.0)" "1991da79-7140-48b0-9f03-1e3d88ac4f28" );

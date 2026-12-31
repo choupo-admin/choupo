@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 1; } { group CHCl; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 1; } { group CHCl; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group Cl; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl 2-chloranylpropanoate" "ethyl 2-chloropropanoate" "2-chloropropionic acid ethyl ester" "propanoic acid, 2-chloro-, ethyl ester" "ethyl-2-chloropropionate" "2-chloropropionic acid, ethyl ester" "propionic acid, 2-chloro-, ethyl ester" "ethyl .alpha.-chloropropionate" "ethyl alpha-chloropropionate" "ethyl (s)-2-chloro propionate" "alpha -chloropropionic acid, ethyl ester" "s744" );

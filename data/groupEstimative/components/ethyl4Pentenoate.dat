@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH2=CH; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CH2=CH; count 1; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 3; } { group dCH2; count 1; } { group dCH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl pent-4-enoate" "4-pentenoic acid ethyl ester" "4-pentenoic acid, ethyl ester" "ethyl allylacetate" "agn-pc-0cqdi5" "ethyl pent-4-en-1-oate" "pent-4-enoic acid ethyl ester" "ptvsrinjxwdikp-uhfffaoysa-" "4-ethoxycarbonylbut-1-ene;ethyl 4-pentenoate;ethyl pent-4-enoate;" );

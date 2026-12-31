@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 1; } { group C; count 1; } { group CH3O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 3; } { group CH2; count 1; } { group C; count 1; } { group CH3O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 1; } { group C; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-methoxy-2-methyl-butane" "butane, 2-methoxy-2-methyl-" "methyl tert-pentyl ether" "2-methoxy-2-methylbutane" "ether, methyl tert-pentyl" "1,1-dimethylpropyl methyl ether" "t-amyl methyl ether" "tert-pentyl methyl ether" "tertiary-amyl methyl ether" "methyl tert-amyl ether" "tame (ether)" "tertiary amyl methyl ether (tame)" );

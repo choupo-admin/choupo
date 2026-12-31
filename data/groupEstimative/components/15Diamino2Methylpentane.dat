@@ -86,6 +86,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group CH2NH2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 2; } { group CH; count 1; } { group CH2NH2; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 4; } { group CH; count 1; } { group NH2; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-methylpentane-1,5-diamine" "2-methyl-1,5-pentanediamine" "1,5-pentanediamine, 2-methyl-" "dytek a" "2-methylpentamethylenediamine" "2-methylpentanediamine" "2-methyl-1,5-diaminopentane" "2-methylpentamethylene diamine" "1,5-pentanediamine,2-methyl-" "1,5-diamino-2-methylpentane;2-methyl-1,5-diaminopentane; 2-methyl-1,5-pentamethylenediamine;2-methyl-1,5-pentanediamine; 2-methylpentamethylenediamine;2-methylpentanediamine; dytek a" );

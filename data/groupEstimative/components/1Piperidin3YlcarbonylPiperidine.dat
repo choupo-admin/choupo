@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 6; } { group CH; count 1; } { group CH2NH; count 1; } { group CON_CH2_2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2NH; count 1; } { group c-CH2; count 6; } { group c-CH; count 1; } { group AM_CH2_2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2_ring; count 9; } { group CH_ring; count 1; } { group CdO; count 1; } { group NH_ring; count 1; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "piperidin-1-yl(piperidin-3-yl)methanone" "piperidino 3-piperidyl ketone" "1,3'-carbonyldi(piperidine)" "ketone, piperidino 3-piperidyl" "3-(piperidinocarbonyl)piperidine" "piperidine, 1-(3-piperidyl)carbonyl-" "piperidin-3-yl-piperidin-1-yl-methanone" "3-piperidyl piperidyl ketone" "1-(piperidine-3-carbonyl)piperidine" "3-(piperidine-1-carbonyl)piperidine" "1-(3-piperidinylcarbonyl)-piperidine" "piperidin-1-yl-piperidin-3-yl-methanone" );

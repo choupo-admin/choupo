@@ -61,6 +61,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 1; } { group AC; count 2; } { group ACCl; count 7; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 1; } { group AC; count 2; } { group ACCl; count 7; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 1; } { group dC_ring; count 9; } { group Cl; count 7; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,2,3,4,5,6,7-heptakis(chloranyl)naphthalene" "naphthalene, 1,2,3,4,5,6,7-heptachloro" "1h-heptachloronaphthalene" "naphthalene,heptachloro-" "naphthalene, 1,2,3,4,5,6,7-heptachloro-" );

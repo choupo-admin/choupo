@@ -71,6 +71,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 2; } { group C; count 1; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group C; count 1; } { group COOH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group C; count 1; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3,3-dimethylpentanedioic acid" "3,3-dimethylglutarate" ".beta.,.beta.-dimethylglutaric acid" "3,3-dimethylpentaneodioic acid" "3,3-dimethyl-pentanedioic acid" "pentanedioic acid, 3,3-dimethyl-" "glutaric acid,3-dimethyl-" "pentanedioic acid,3-dimethyl-" "b,b-dimethylglutarate" "b,b-dimethylglutaric acid" "3,3-dimethyl-glutaric acid" "a," "a-dimethylglutaric acid" );

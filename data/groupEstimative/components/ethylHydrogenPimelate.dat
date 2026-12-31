@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 5; } { group CH2COO; count 1; } { group COOH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 5; } { group CH2COO; count 1; } { group COOH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 1; } { group CH2; count 6; } { group COOH; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "7-ethoxy-7-oxidanylidene-heptanoic acid" "pimelic acid monoethyl ester" "7-ethoxy-7-oxoheptanoic acid" "monoethyl pimelate" "ethyl hydrogen heptane-1,7-dioate" "heptandioic acid monoethyl ester" "heptanedioic acid monoethyl ester" "heptanedioic acid, 1-ethyl ester" );

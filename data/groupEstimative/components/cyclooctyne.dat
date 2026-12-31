@@ -82,6 +82,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 6; } { group C_C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CtripleC; count 1; } { group c-CH2; count 6; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group tC; count 2; } { group CH2_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-cyclooctyne" "hydrazinecarboximidamide,2-(1-[1,1'-biphenyl]-4-ylethylidene)-, hydrochloride (1:1)" "guanidine,[(a-methyl-p-phenylbenzylidene)amino]-, monohydrochloride (8ci);hydrazinecarboximidamide, 2-(1-[1,1'-biphenyl]-4-ylethylidene)-,monohydrochloride (9ci)" );

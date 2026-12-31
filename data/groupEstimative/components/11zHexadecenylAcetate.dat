@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 13; } { group CH=CH; count 1; } { group CH3COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 13; } { group CH=CH; count 1; } { group CH3COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 13; } { group dCH; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "[(z)-hexadec-11-enyl] ethanoate" "11-hexadecen-1-ol, acetate, (z)-" "(z)-11-hexadecen-1-yl acetate" "z-11-hexadecen-1-yl acetate" "(z)-11-hexadecenyl acetate" "(z)-11-hexadecen-1-ol acetate" "11-hexadecen-1-ol, 1-acetate, (11z)-" "(z)-hexadec-11-enyl acetate" "z-11-hda" "[(z)-hexadec-11-enyl] acetate" "(z)-hexadec-11-en-1-yl acetate" "(11z)-hexadec-11-en-1-yl acetate" );

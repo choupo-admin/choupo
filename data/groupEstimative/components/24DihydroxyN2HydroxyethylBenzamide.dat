@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH2; count 1; } { group ACH; count 3; } { group AC; count 1; } { group OH; count 1; } { group ACOH; count 2; } { group CONHCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 1; } { group ACH; count 3; } { group AC; count 1; } { group OH_p; count 1; } { group ACOH; count 2; } { group CONHCH2; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group dCH_ring; count 3; } { group dC_ring; count 3; } { group OH; count 1; } { group OH_phenol; count 2; } { group CdO; count 1; } { group NH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-(2-hydroxyethyl)-2,4-bis(oxidanyl)benzamide" "2,4-dihydroxybenzoic ethanolamide" "benzamide, 2,4-dihydroxy-n-(2-hydroxyethyl)-" "(2,4-dihydroxyphenyl)-n-(2-hydroxyethyl)carboxamide" "n-(2-hydroxyethyl)-.beta.-resorcylamide" "s340" "benzamide,2,4-dihydroxy-n-(2-hydroxyethyl)-" );

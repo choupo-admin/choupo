@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CCl3; count 1; } { group CF3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CCl3; count 1; } { group CF3; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 2; } { group F; count 3; } { group Cl; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,1-tris(chloranyl)-2,2,2-tris(fluoranyl)ethane" "1,1,1-trichloro-2,2,2-trifluoroethane" "freon ft" "ethane, 1,1,1-trichloro-2,2,2-trifluoro-" "trichlorotrifluoroethane" "precision cleaning agent" "cfc 113a" "cfc-113a" "fc 113a" "1,1,1-trifluorotrichloroethane" "f 113a" "t-wd602" );

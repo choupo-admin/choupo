@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group ACH; count 2; } { group AC; count 3; } { group ACCH2; count 1; } { group CH3O; count 2; } { group CHNH2; count 1; } { group CH3S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group ACH; count 2; } { group AC; count 3; } { group ACCH2; count 1; } { group CH3O; count 2; } { group CHNH2; count 1; } { group CH3S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 4; } { group CH2; count 1; } { group CH; count 1; } { group dCH_ring; count 2; } { group dC_ring; count 4; } { group O; count 2; } { group NH2; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-(2,5-dimethoxy-4-methylsulfanyl-phenyl)propan-2-amine" "4-methylthio-2-5-dimethoxyamphetamine" "benzeneethanamine,2,5-dimethoxy-4-methylthio-.alpha.-methyl-" "aleph (psychedelic)" "benzeneethanamine, 2,5-dimethoxy-4-methylthio-alpha-methyl-" "2,5-dimethoxy-4-methylthioamphetamine" "1-(4-methylthio-2,5-dimethoxyphenyl)-2-aminopropane" "1-(2,5-dimethoxy-4-methylsulfanylphenyl)propan-2-amine" "benzeneethanamine, 2,5-dimethoxy-alpha-methyl-4-(methylthio)-, (+-)-" "benzeneethanamine,2,5-dimethoxy-.alpha.-methyl-4-(methylthio)-(.+/-.)-" );

@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group ACH; count 5; } { group ACCH; count 1; } { group COOH; count 1; } { group Br; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 5; } { group ACCH; count 1; } { group COOH; count 1; } { group Br; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group Br; count 1; } { group COOH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-bromanyl-2-phenyl-ethanoic acid" "2-bromo-2-phenylacetic acid" "bromo(phenyl)acetic acid" ".alpha.-bromophenylacetic acid" "dl-.alpha.-bromophenylacetic acid" "qvyer" "bromophenylacetic acid" "a-bromophenylacetic acid" "bromo-phenyl-acetic acid" "a-(bromo)phenylacetic acid" "agn-pc-00snr3" "bromo-phenylacetic acid" );

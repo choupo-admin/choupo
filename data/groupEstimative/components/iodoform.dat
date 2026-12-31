@@ -59,6 +59,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH; count 1; } { group I; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH; count 1; } { group I; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH; count 1; } { group I; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tris(iodanyl)methane" "triiodomethane" "methane, triiodo-" "carbon triiodide" "jodoform" "dezinfekt v" "trijodmethane" "iodoform (tn)" "iodoform [jan]" "iodoform (jp16/usp)" "k290" );

@@ -25,6 +25,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH; count 1; } { group C; count 1; } { group CH=CH; count 2; } { group ACH; count 25; } { group AC; count 5; } { group C=C; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group C; count 1; } { group CH=CH; count 2; } { group ACH; count 25; } { group AC; count 5; } { group C=C; count 1; } { group c-CH; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 1; } { group dC; count 1; } { group CH_ring; count 1; } { group dCH_ring; count 29; } { group dC_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-(diphenylmethylidene)-6-(triphenylmethyl)cyclohexa-1,4-diene" "3-benzhydrylidene-6-tritylcyclohexa-1,4-diene" );

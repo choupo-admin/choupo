@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH3CO; count 1; } { group CH2COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH3CO; count 1; } { group CH2COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group CdO; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl 4-oxidanylidenepentanoate" "methyl 4-oxopentanoate" "levulinic acid, methyl ester" "methyl 4-oxovalerate" "pentanoic acid, 4-oxo-, methyl ester" "levulinic acid methyl ester" "4-oxovaleric acid methyl ester" "uagjvsrufnsihr-uhfffaoysa-" "4-oxo-pentanoic acid methyl ester" "levulinic acid, methyl ester (8ci)" "o315" );

@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 5; } { group OH; count 1; } { group CH2Cl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 5; } { group OH_p; count 1; } { group CH2Cl; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 6; } { group Cl; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "6-chloranylhexan-1-ol" "6-chlorohexan-1-ol" "6-chloro-1-hexanol" "1-hexanol, 6-chloro-" "1-chloro-6-hydroxyhexane" "hexamethylene chlorohydrin" "1-chloro-6-hexanol" "omega-chlorohexanol" "6-chloro-hexanol" "6-chloro-hexan-1-ol" "agn-pc-0cri4w" "6-chlorohexyl cyanide" );

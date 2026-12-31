@@ -22,6 +22,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 26; } { group CH3N; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 26; } { group CH3N; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group CH2; count 26; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "n-methyl-n-tetradecyl-tetradecan-1-amine" "n-methyl-n-tetradecyl-1-tetradecanamine" "1-tetradecanamine, n-methyl-n-tetradecyl-" "methyldimyristylamine" "dimyristylmethylamine" "methylditetradecylamine" "di(tetradecyl)methylamine" "amines, di-c8-20-alkylmethyl" "n-methyl-n-tetradecyltetradecan-1-amine" );

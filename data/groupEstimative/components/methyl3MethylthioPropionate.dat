@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 1; } { group CH2COO; count 1; } { group CH3S; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 1; } { group CH2COO; count 1; } { group CH3S; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group COO; count 1; } { group S; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl 3-methylsulfanylpropanoate" "propanoic acid, 3-(methylthio)-, methyl ester" "methyl 3-methylthiopropionate" "3-(methylthio)propanoic acid methyl ester" "methyl-3-(methylthio)propionate" "propionic acid, 3-(methylthio)-, methyl ester" "methyl 3-(methylmercapto)propionate" "agn-pc-03dbyi" "methyl beta-methiopropionate" "methyl 3-methylthiopropanoate" "methyl beta-methylthiopropionate" "methyl 3-(methylthio)propanoate" );

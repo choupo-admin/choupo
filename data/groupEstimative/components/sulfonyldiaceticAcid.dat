@@ -38,6 +38,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group COOH; count 2; } { group CH2SuCH2; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group COOH; count 2; } { group _CH2_2SU; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 2; } { group COOH; count 2; } { group dO_oth; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-(2-hydroxy-2-oxoethylsulfonyl)ethanoic acid" "carboxymethanesulfonyl-acetic acid" "acetic acid, sulfonyldi-" "bis(carboxymethyl) sulfone" "2,2'-sulfonyldiacetic acid" "sulfonediacetic acid" "sulfonyldiacetic acid [mi]" "acetic acid,2'-sulfonylbis-" "acetic acid,2,2'-sulfonylbis-" "acetic acid, 2,2'-sulfonylbis-" "2-(carboxymethylsulfonyl)acetic acid" "2-[(carboxymethyl)sulfonyl]acetic acid" );

@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH3; count 2; } { group CH; count 1; } { group CH2=CH; count 1; } { group CH2O; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH; count 1; } { group CH2=CH; count 1; } { group CH2O; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group dCH2; count 1; } { group dCH; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-ethenoxy-2-methyl-propane" "vinyl isobutyl ether" "ether, isobutyl vinyl" "propane, 1-(ethenyloxy)-2-methyl-" "isobutanol vinyl ether" "isobutoxyethene" "vinoflex mo 400*" "2-methyl-1-vinyloxypropane" "1-ethenoxy-2-methylpropane" "1-(2-methylpropoxy)ethene" "ive" "2-methyl-1-(vinyloxy)propane" );

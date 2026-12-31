@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 5; } { group COOH; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 5; } { group COOH; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 5; } { group COOH; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "heptanedioic acid" "pimelate" "pileric acid" "heptandioic acid" "1,5-pentanedicarboxylic acid" "6-carboxyhexanoate" "heptane-1,7-dioic acid" "6-carboxyhexanoic acid" "1,7-heptanedioic acid" "pml" "pimelic acids" "heptandioate" );

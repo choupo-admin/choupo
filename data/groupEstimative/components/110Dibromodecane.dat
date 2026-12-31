@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 10; } { group Br; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 10; } { group Br; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 10; } { group Br; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,10-bis(bromanyl)decane" "decamethylene dibromide" "decane, 1,10-dibromo-" "1,10-dibromo-decan" "1,10-decamethylene bromide" "1,10-dibromodecan" "decane,10-dibromo-" "1,10-dibromo-decane" "1,10-decamethylene dibromide" "i610" );

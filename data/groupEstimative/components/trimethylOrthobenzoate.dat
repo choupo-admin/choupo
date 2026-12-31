@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group C; count 1; } { group ACH; count 5; } { group AC; count 1; } { group CH3O; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group C; count 1; } { group ACH; count 5; } { group AC; count 1; } { group CH3O; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group C; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group O; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "trimethoxymethylbenzene" "benzene, (trimethoxymethyl)-" "(trimethoxymethyl)benzene" "methyl orthobenzoate" "orthobenzoic acid, trimethyl ester" "trimethoxyphenylmethane" "ieckavqturbpon-uhfffaoysa-" "orthobenzoic acid trimethyl ester" "alpha,alpha,alpha-trimethoxytoluene" "orthobenzoic acid, trimethyl ester (8ci)" );

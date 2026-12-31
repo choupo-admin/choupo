@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 2; } { group CH=CH; count 1; } { group COO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH3; count 2; } { group CH2; count 2; } { group CH=CH; count 1; } { group COO; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group CH2; count 2; } { group dCH; count 2; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "ethyl pent-2-enoate" "ethyl 2-pentenoate" "ethyl trans-pent-2-enoate" "ethyl pent-2-en-1-oate" "ethyl trans-pent-2-enoate 99%" "2-pentenoic acid, ethylester, (2e)-" "2-pentenoicacid, ethyl ester, (e)- (8ci); ethyl (e)-2-pentenoate; ethyltrans-2-pentenoate; trans-2-pentenoic acid ethyl ester" );

@@ -85,6 +85,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 3; } { group AC; count 2; } { group Br; count 2; } { group ACF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 3; } { group AC; count 2; } { group Br; count 2; } { group ACF; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 3; } { group dC_ring; count 3; } { group F; count 1; } { group Br; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,4-bis(bromanyl)-2-fluoranyl-benzene" "2,5-dibromofluorobenzene" "4-bromo-2-fluorobromobenzene" "2-fluoro-4-bromobromobenzene" "2,5-dibromo-fluorobenzene" "benzene, 1,4-dibromo-2-fluoro-" "2,5-dibromo-1-fluorobenzene" );

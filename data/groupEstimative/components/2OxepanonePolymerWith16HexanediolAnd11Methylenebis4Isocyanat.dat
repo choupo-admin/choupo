@@ -15,7 +15,7 @@ MW          494.673;      // g/mol [origin=calculated method=formula-sum]
 
 groups
 {
-    // UNRESOLVED unifac subgroup(s) not yet in data/standards/unifac/groups.dat: ?109:2
+    unifac ( { group CH2; count 19; } { group CH; count 4; } { group OH; count 2; } { group CH2COO; count 1; } { group NCO; count 2; } );   // NCO is a group of the UNIFAC2 table only
     joback ( { group CH2; count 7; } { group dCd; count 2; } { group CH2_ring; count 13; } { group CH_ring; count 4; } { group OH; count 2; } { group COO; count 1; } { group dO_oth; count 2; } { group Nd; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "hexane-1,6-diol;1-isocyanato-4-[(4-isocyanatocyclohexyl)methyl]cyclohexane;oxepan-2-one" );

@@ -52,6 +52,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 1; } { group ACOH; count 2; } { group ACCl; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 1; } { group ACOH; count 2; } { group ACCl; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 1; } { group dC_ring; count 5; } { group Cl; count 3; } { group OH_phenol; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3,5-tris(chloranyl)benzene-1,4-diol" "2,3,5-trichlorobenzene-1,4-diol" "2,3,6-trichlorohydroquinone" "2,3,5-trichloro-1,4-benzenediol" "1,4-benzenediol, 2,3,5-trichloro-" "trch" "hydroquinone, trichloro-" "2,3,6-trichlorohydroquinone (trch)" );

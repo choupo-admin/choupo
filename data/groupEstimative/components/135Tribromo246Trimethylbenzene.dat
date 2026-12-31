@@ -30,6 +30,7 @@ idealGasHeatCapacity
 groups
 {
     unifac ( { group AC; count 3; } { group ACCH3; count 3; } { group Br; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group AC; count 3; } { group ACCH3; count 3; } { group Br; count 3; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 3; } { group dC_ring; count 6; } { group Br; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,3,5-tris(bromanyl)-2,4,6-trimethyl-benzene" "benzene,1,3,5-tribromo-2,4,6-trimethyl-" );

@@ -67,6 +67,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CH2; count 8; } { group ACH; count 14; } { group AC; count 4; } { group ACCH2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CH2; count 8; } { group ACH; count 14; } { group AC; count 4; } { group ACCH2; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH2; count 10; } { group dCH_ring; count 14; } { group dC_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-(10-naphthalen-1-yldecyl)naphthalene" "1,10-di(.alpha.-naphthyl)decane" "naphthalene, 1,1'-(1,10-decanediyl)bis-" "1,1'-(1,10-decanediyl)bisnaphthalene" "naphthalene,1'-(1,10-decanediyl)bis-" );

@@ -40,6 +40,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group ACH; count 6; } { group AC; count 4; } { group ACOH; count 4; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group ACH; count 6; } { group AC; count 4; } { group ACOH; count 4; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group dCH_ring; count 6; } { group dC_ring; count 8; } { group OH_phenol; count 4; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "anthracene-1,4,9,10-tetrol" "anthracene-1,4,9,10-tetraol" "1,4,9,10-tetrahydroxyanthracene" "1,4,9,10-anthracenetetraol" "1,4-dihydroxy-9,10-anthraquinol" "leuco-quinizarin" "1,9,10-anthracenetetrol" "1,4-dihydroxyanthrahydroquinone" "1,9,10-tetrahydroxyanthracene" "2,3-dihydro-9,10-dihydroxy-1,4-anthraquinone" );

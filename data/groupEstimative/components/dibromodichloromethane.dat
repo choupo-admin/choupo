@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CCl2; count 1; } { group Br; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CCl2; count 1; } { group Br; count 2; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group C; count 1; } { group Cl; count 2; } { group Br; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "bis(bromanyl)-bis(chloranyl)methane" "methane, dibromodichloro-" "dibromo(dichloro)methane" "methane, dibromodichloro- (8ci)" "methane, dibromodichloro- (8ci)(9ci)" "methane,dibromodichloro- (6ci,8ci,9ci)" );

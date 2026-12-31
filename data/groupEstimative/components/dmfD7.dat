@@ -21,6 +21,7 @@ MW          80.137;      // g/mol [origin=calculated method=formula-sum]
 groups
 {
     unifac ( { group DMF-1; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group DMF; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH3; count 2; } { group N; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-deuterio-n,n-bis(trideuteriomethyl)methanamide" "n,n-dimethylformamide-d7" "dimethyl formamide-d7" "heptadeutero-n,n-dimethylformamide" "deuterated dmf" "de57" "n,n-di(2h3)methyl(2h)formamide" "formamide-1-d, n,n-di(methyl-d(sub 3))-" "n,n-dimethylformamide-d7 >99.50 atom % d" "1-deuterio-n,n-bis(trideuteriomethyl)formamide" );

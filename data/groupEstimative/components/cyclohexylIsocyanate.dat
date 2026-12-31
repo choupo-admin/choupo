@@ -77,7 +77,7 @@ idealGasHeatCapacity
 }
 groups
 {
-    // UNRESOLVED unifac subgroup(s) not yet in data/standards/unifac/groups.dat: ?109:1
+    unifac ( { group CH2; count 5; } { group CH; count 1; } { group NCO; count 1; } );   // NCO is a group of the UNIFAC2 table only
     joback ( { group dCd; count 1; } { group CH2_ring; count 5; } { group CH_ring; count 1; } { group dO_oth; count 1; } { group Nd; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "isocyanatocyclohexane" "cyclohexane, isocyanato-" "cyclohexylisocyanate" "isocyanato-cyclohexane" "isocyanic acid, cyclohexyl ester" "isocyanic acid cyclohexyl ester" "cyclohexanisocyanate" "chi" );

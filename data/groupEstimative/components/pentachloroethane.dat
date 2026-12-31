@@ -84,6 +84,7 @@ standardThermochemistry
 groups
 {
     unifac ( { group CHCl2; count 1; } { group CCl3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
+    unifacDortmund ( { group CHCl2; count 1; } { group CCl3; count 1; } );   // modified UNIFAC (Dortmund) groups
     joback ( { group CH; count 1; } { group C; count 1; } { group Cl; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,1,2,2-pentakis(chloranyl)ethane" "1,1,1,2,2-pentachloroethane" "ethane, pentachloro-" "pentalin" "ethane pentachloride" "1,1,1,2,2-pentachloro-ethane" "ethane, 1,1,1,2,2-pentachloro-" "pentachloorethaan [dutch]" "pentachloraethan [german]" "pentachlorethane [french]" "pentacloroetano" "pentachloraethan" );
