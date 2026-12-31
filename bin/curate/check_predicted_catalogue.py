@@ -17,15 +17,25 @@ and on every record of the catalogue:
       850 K (the range in which the predictions were found usable, not a limit
       of physics) and below Tc; Pc is between 1 and 250 bar;
   (g) a record marked `jobackIncomplete true;` (its groups do not cover the
-      whole molecule) holds no Joback value.
+      whole molecule) holds no Joback value;
+  (h) an absolute entropy is not below the molecule's own minimum, the column
+      Smin298_JmolK of compounds.csv: translation (298.15 K, 1 bar) plus the
+      rigid rotor with its three moments of inertia and symmetry number;
+      vibration only adds to it.  A molecule with no such number is held to
+      translation plus 40 J/(mol K), an empirical floor: over the 30 505
+      molecules computed the least rotation was 56;
+  (i) the atoms of the `unifac` groups add up to the formula.
 
 WHAT IT DOES NOT CHECK: how good any prediction is; the rank of data/local/.
 
     reads: tutorials/steady/flash/flash01_benzene_toluene
     reads: data/groupEstimative/components
+    reads: data/groupEstimative/compounds.csv
     reads: src/thermo/Database.cpp src/thermo/Database.H src/thermo/ThermoPackageBuilder.cpp
 """
+import csv
 import json
+import math
 import re
 import shutil
 import sys
@@ -44,6 +54,51 @@ HOME = "data/groupEstimative/components"
 PROBE = "2Methoxypyridine"
 HEAVY = "124Triphenylbenzene"
 failures = []
+
+#  Atoms of each UNIFAC subgroup whose name is not itself its formula.
+ATOMS = {
+    "AC": "C", "ACH": "CH", "ACCH": "C2H", "ACCH2": "C2H2", "ACCH3": "C2H3", "ACCl": "CCl", "ACF": "CF",
+    "ACNH2": "CNH2", "ACNO2": "CNO2", "ACOH": "COH", "ACRY": "C3H3N", "C=C": "C2", "CH2=C": "C2H2",
+    "CH2=CH": "C2H3", "CH=C": "C2H", "CH=CH": "C2H2", "CH-O": "CHO", "CH_C": "C2H", "C_C": "C2",
+    "Cl_C=C_": "Cl", "CH2SuCH": "C2H3SO2", "CH2SuCH2": "C2H4SO2", "CON_CH2_2": "C3H4NO",
+    "CON_CH3_2": "C3H6NO", "DMF-1": "C3H7NO", "DMF-2": "C3H5NO", "FCH2O": "CH2O", "Furfural": "C5H4O2",
+    "Me2SO": "C2H6OS", "Morpholine": "C4H9NO", "NMP": "C5H9NO", "_CH2OH_2": "C2H6O2",
+}
+
+
+def strip(text):
+    return re.sub(r"//[^\n]*", "", re.sub(r"/\*.*?\*/", "", text, flags=re.S))
+
+
+def atoms(formula):
+    n = {}
+    for e, k in re.findall(r"([A-Z][a-z]?)(\d*)", formula):
+        e = "H" if e == "D" else e
+        n[e] = n.get(e, 0) + int(k or 1)
+    return n
+
+
+def entropy_below_minimum(t, own=None):
+    """(value, minimum) in J/(mol K) when a stripped record breaks (h), else None."""
+    s = re.search(r"(?m)^\s*s_298\s+([-+.\deE]+)\s*;", t)
+    mw = re.search(r"(?m)^MW\s+([-+.\deE]+)\s*;", t)
+    if not s or not mw:
+        return None
+    least = own or 108.86 + 12.4717 * math.log(float(mw[1])) + 40.0
+    return (float(s[1]), least) if float(s[1]) < least else None
+
+
+def groups_miss_atoms(t):
+    """(sum of the groups, formula) when a stripped record breaks (i), else None."""
+    u = re.search(r"\bunifac\s*\((.*?)\)\s*;", t, re.S)
+    f = re.search(r"(?m)^formula\s+(\S+?)\s*;", t)
+    if not u or not f:
+        return None
+    total = {}
+    for g, k in re.findall(r"group\s+(\S+?);\s*count\s+(\d+)", u[1]):
+        for e, n in atoms(ATOMS.get(g, g)).items():
+            total[e] = total.get(e, 0) + n * int(k)
+    return (total, f[1]) if total != atoms(f[1]) else None
 
 
 def solve(component, declared, own=False):
@@ -71,10 +126,20 @@ def solve(component, declared, own=False):
 
 def records():
     n = 0
+    with open(gatekit.repo / "data/groupEstimative/compounds.csv", newline="", encoding="utf-8") as f:
+        own = {r["InChIKey"]: float(r["Smin298_JmolK"]) for r in csv.DictReader(f) if r["Smin298_JmolK"]}
+    if len(own) < 1000:
+        failures.append(f"(h) only {len(own)} molecules with their own minimum entropy")
     for p in sorted((gatekit.repo / HOME).glob("*.dat")):
         n += 1
         raw = re.sub(r"/\*.*?\*/", "", p.read_text(errors="replace"), flags=re.S)
-        t = re.sub(r"//[^\n]*", "", raw)
+        t = strip(raw)
+        key = re.search(r"(?m)^InChIKey\s+(\S+?)\s*;", t)
+        low, miss = entropy_below_minimum(t, own.get(key[1]) if key else None), groups_miss_atoms(t)
+        if low:
+            failures.append(f"(h) {p.name}: s_298 {low[0]} J/(mol K), below the physical minimum {low[1]:.1f}")
+        if miss:
+            failures.append(f"(i) {p.name}: the unifac groups add up to {miss[0]}, the formula is {miss[1]}")
         if re.search(r"(?i)(?<![\w.])[-+]?(nan|inf)(?![\w.])", t):
             failures.append(f"(f) {p.name}: a value is not a number")
         v = {k: float(x) for k, x in re.findall(r"(?m)^(Tb|Tc|Pc)\s+([-+.\deE]+)\s*;", t)}

@@ -69,7 +69,8 @@ COLUMNS (all derived; nothing hand-authored)
               models_supported, unifac_vocab_ok
   groups:     unifac, modfac, psrk  ("subgroupId:count ..."; DDBST numbering)
   estimates:  MW, Tb, Tc, Pc, Vc, omega, Tm, dHf/dGf(ig), Hvap(Tb), Hfus,
-              Cpig_{a,b,c,d}, anchor_method, omega_method
+              Cpig_{a,b,c,d}, anchor_method, omega_method, Smin298_JmolK
+              (the least entropy possible for the molecule; see SOURCES.md)
 
   unifac_vocab_ok = yes when every subgroup maps to a name present in
   data/standards/unifac/groups.dat (~21k of 28.8k).  The remainder need a
@@ -77,7 +78,7 @@ COLUMNS (all derived; nothing hand-authored)
 
 CURRENT CONTENTS (this build)
   28823 compounds | stability: 28661 stable, 162 reactiveIntermediate
-  thermo_class: 28661 molecular, 162 radical | unifac_vocab_ok(yes): 20996
+  thermo_class: 28661 molecular, 162 radical | unifac_vocab_ok(yes): 21113
   (The DDBST harvest is all neutral molecules with groups; ions/light gases
    are absent here -- they arrive from other sources with their own models.)
 

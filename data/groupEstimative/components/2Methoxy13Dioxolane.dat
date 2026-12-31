@@ -75,12 +75,6 @@ idealGasHeatCapacity
     coefficients  (12.272746 0.3500049 -0.00018736146 3.2391607e-08);
     Trange        (298.15  1000);
 }
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -461630.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     170.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-257890.0
-}
 groups
 {
     unifac ( { group CH; count 1; } { group CH3O; count 1; } { group FCH2O; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)

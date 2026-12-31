@@ -20,7 +20,6 @@ MW          169.171;      // g/mol [origin=calculated method=formula-sum]
 
 groups
 {
-    unifac ( { group CH3; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
     // UNRESOLVED unifac subgroup(s) not yet in data/standards/unifac/groups.dat: ?109:3
     joback ( { group CH3; count 1; } { group dCd; count 3; } { group dO_oth; count 3; } { group Nd; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }

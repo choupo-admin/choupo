@@ -83,8 +83,7 @@ standardThermochemistry
 }
 groups
 {
-    unifac ( { group CH2; count 6; } { group CH; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    // UNRESOLVED unifac subgroup(s) not yet in data/standards/unifac/groups.dat: ?46:1
+    unifac ( { group CH2; count 6; } { group CH; count 3; } { group CCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
     joback ( { group CH2_ring; count 6; } { group CH_ring; count 3; } { group C_ring; count 1; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1-chloranyladamantane" "1-adamantyl chloride" "adamantyl chloride" "adamantane, 1-chloro-" "3-chloroadamantane" "tricyclo[3.3.1.13,7]decane, 1-chloro-" "tricyclo(3.3.1.13,7)decane, 1-chloro-" "chloroadamantane" "1-chloro-adamantane" "adamantane,1-chloro" "ambap935-56-8" "adamantane, 1-chloro- (8ci)" );

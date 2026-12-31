@@ -21,8 +21,7 @@ idealGasHeatCapacity
 }
 groups
 {
-    unifac ( { group CCl2; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    // UNRESOLVED unifac subgroup(s) not yet in data/standards/unifac/groups.dat: ?46:8
+    unifac ( { group CCl2; count 2; } { group CCl; count 8; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
     joback ( { group C_ring; count 10; } { group Cl; count 12; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dechlorane" "perchloropentacyclodecane" "paramex" "perchlorodihomocubane" "bichlorendo" "dodecaclor" "ferriamicide" "perchlordecone" "mirex solution" "dodecachloropentacyclodecane" "fire ant bait" "hrs l276" );

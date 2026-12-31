@@ -84,8 +84,7 @@ standardThermochemistry
 }
 groups
 {
-    unifac ( { group CH3; count 4; } { group CH; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    // UNRESOLVED unifac subgroup(s) not yet in data/standards/unifac/groups.dat: ?46:1
+    unifac ( { group CH3; count 4; } { group CH; count 1; } { group CCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
     joback ( { group CH3; count 4; } { group CH; count 1; } { group C; count 1; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-chloranyl-2,3-dimethyl-butane" "butane, 2-chloro-2,3-dimethyl-" "2-chloro-2,3-dimethyl butane" "butane,2-chloro-2,3-dimethyl-" "hemqralqjlcvbr-uhfffaoysa-" "2,3-dimethyl-2-butylchloride; 2,3-dimethyl-2-chlorobutane; 2-chloro-2,3-dimethylbutane" );

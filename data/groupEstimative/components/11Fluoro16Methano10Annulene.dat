@@ -29,7 +29,6 @@ idealGasHeatCapacity
 }
 groups
 {
-    unifac ( { group ACH; count 8; } { group AC; count 2; } { group ACF; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
     joback ( { group CH_ring; count 1; } { group dCH_ring; count 8; } { group dC_ring; count 2; } { group F; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "11-fluoranylbicyclo[4.4.1]undeca-1,3,5,7,9-pentaene" "11-fluorobicyclo[4.4.1]undeca-1,3,5,7,9-pentaene" "11-fluoro-1,6-methano(10)annulene" );

@@ -29,8 +29,7 @@ idealGasHeatCapacity
 }
 groups
 {
-    unifac ( { group CH3; count 3; } { group CH2; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    // UNRESOLVED unifac subgroup(s) not yet in data/standards/unifac/groups.dat: ?46:1
+    unifac ( { group CH3; count 3; } { group CH2; count 6; } { group CCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
     joback ( { group CH3; count 3; } { group CH2; count 6; } { group C; count 1; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "5-chloranyl-5-methyl-nonane" );

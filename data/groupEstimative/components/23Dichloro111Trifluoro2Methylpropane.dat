@@ -29,8 +29,7 @@ idealGasHeatCapacity
 }
 groups
 {
-    unifac ( { group CH3; count 1; } { group CH2Cl; count 1; } { group CF3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    // UNRESOLVED unifac subgroup(s) not yet in data/standards/unifac/groups.dat: ?46:1
+    unifac ( { group CH3; count 1; } { group CH2Cl; count 1; } { group CF3; count 1; } { group CCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group C; count 2; } { group F; count 3; } { group Cl; count 2; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2,3-bis(chloranyl)-1,1,1-tris(fluoranyl)-2-methyl-propane" "2,3-dichloro-1,1,1-trifluoro-2-methyl-propane" );

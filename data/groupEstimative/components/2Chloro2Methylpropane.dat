@@ -88,8 +88,7 @@ standardThermochemistry
 }
 groups
 {
-    unifac ( { group CH3; count 3; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    // UNRESOLVED unifac subgroup(s) not yet in data/standards/unifac/groups.dat: ?46:1
+    unifac ( { group CH3; count 3; } { group CCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
     joback ( { group CH3; count 3; } { group C; count 1; } { group Cl; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-chloranyl-2-methyl-propane" "tert-butyl chloride" "propane, 2-chloro-2-methyl-" "chlorotrimethylmethane" "trimethylchloromethane" "2-chloroisobutane" "tert-butylchloride" "t-butyl chloride" "t-butylchloride" "2-methyl-2-chloropropane" "2-methyl-2-propyl chloride" "2-chloro-2-methyl-propane" );

@@ -29,8 +29,7 @@ idealGasHeatCapacity
 }
 groups
 {
-    unifac ( { group CH3; count 1; } { group CH2Cl; count 1; } { group CCl3; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
-    // UNRESOLVED unifac subgroup(s) not yet in data/standards/unifac/groups.dat: ?46:1
+    unifac ( { group CH3; count 1; } { group CH2Cl; count 1; } { group CCl3; count 1; } { group CCl; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
     joback ( { group CH3; count 1; } { group CH2; count 1; } { group C; count 2; } { group Cl; count 5; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,1,2,3-pentakis(chloranyl)-2-methyl-propane" "propane,1,1,1,2,3-pentachloro-2-methyl-" "1,1,1,2,3-pentachloro-2-methyl-propane" );

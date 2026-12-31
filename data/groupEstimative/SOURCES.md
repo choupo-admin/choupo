@@ -103,6 +103,19 @@ network's Tb, Joback's Pc, Lee-Kesler omega; median error 1-2 % (Tc) and 3-7 %
 (Pc) against measured values. A record whose Joback groups do not cover the
 whole molecule (`jobackIncomplete true;`) holds no Joback value.
 
+Withheld because physics contradicts them. The column `Smin298_JmolK` of
+compounds.csv is the least absolute entropy a molecule can have: translation
+plus the rigid rotor, from its own moments of inertia and symmetry number
+(MMFF geometry); vibration only adds to it. All 392 measured ideal-gas
+entropies compared lie above it. Joback's entropy fell below it for 700
+compounds, mostly cages and small strained rings, and those records carry no
+`standardThermochemistry`: tested apart on the 32 with a reference value,
+Joback's enthalpy of formation is off by 68 kJ/mol (median) there, against
+9 kJ/mol on 1031 others. Nine network records lose the entropy only. A record whose
+UNIFAC groups do not add up to its formula carries no `unifac` groups (304
+compounds, most of them isocyanates, whose group is not in the table). The gate
+`check_predicted_catalogue` holds both rules.
+
 Wider screening (2026-12-31). A block is normally withheld when the five
 networks disagree more than they do for 95 % of the calibration compounds. For
 thermal conductivity the limit is twice that, and for surface tension 1.5 times,
