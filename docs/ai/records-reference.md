@@ -171,7 +171,7 @@ A pure-component record: identity, constants, property laws, formation data. Rea
 | `S_298` |  | number | J/mol/K | Entropy at the top level; not read. | nothing | dead; same as `standardThermochemistry.s_298` |  |
 | `elementalComposition` |  | object (open) |  | Elements by `basis` (atomCounts or massFractions). | nothing | read | src/thermo/Component.cpp:937 |
 | `groups` |  | object (open) |  | Group counts by method: `<method> ( { group <g>; count <n>; } )`. Note: count absent -> 1; a malformed block is skipped without a message. | nothing | read | src/thermo/Component.cpp:1143 |
-| `unifacDortmund` |  | object (open) |  | Dortmund groups at the top level. | nothing | read; same as `groups` | src/thermo/activityCoefficient/UNIFAC.cpp:497 |
+| `unifacDortmund` |  | object (open) |  | Dortmund groups at the top level. | nothing | read; same as `groups` | src/thermo/activityCoefficient/UNIFAC.cpp:516 |
 | `uniquac` |  | object |  | UNIQUAC volume r and area q. | nothing | read | src/thermo/Component.cpp:1166 |
 | `uniquac.r` |  | number |  | Volume parameter. | assumed `0.0` | read | src/thermo/Component.cpp:1169 |
 | `uniquac.q` |  | number |  | Area parameter. | assumed `0.0` | read | src/thermo/Component.cpp:1170 |

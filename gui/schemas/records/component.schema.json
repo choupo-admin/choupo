@@ -754,7 +754,7 @@
     "unifacDortmund": {
       "type": "object",
       "description": "Dortmund groups at the top level.",
-      "x-reader": "src/thermo/activityCoefficient/UNIFAC.cpp:497",
+      "x-reader": "src/thermo/activityCoefficient/UNIFAC.cpp:516",
       "x-whenMissing": "ignore",
       "x-duplicateOf": "groups",
       "x-open": true
