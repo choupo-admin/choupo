@@ -572,10 +572,13 @@ def reach(root: Path, base: str, files, git=None, curate_module=None,
         lits = path_literals(raw) if (path_only or case_only) else ""
         #  Whole-token matches only: `integrate` must not reach a gate that
         #  says "integrates" (measured on this slice's own branch).
+        #  `t in src` first: the pattern holds `t` literally, so it cannot
+        #  match where `t` is absent, and a diff of 41 000 records spent two
+        #  hours here (2026-12-31).
         hit = [f for f, ts in tokens.items()
-               if any((lpats[t].search(lits)
+               if any((t in lits and lpats[t].search(lits)
                        if t in path_only.get(f, ()) or t in case_only.get(f, ())
-                       else pats[t].search(src)) for t in ts)]
+                       else t in src and pats[t].search(src)) for t in ts)]
         rel = g.relative_to(root).as_posix()
         if g.stem in rt_gates and "bin/runTests" not in hit:
             hit.append("bin/runTests (its own block)")
