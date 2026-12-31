@@ -10,29 +10,29 @@ reviewStatus interim;
 InChIKey    TXCDCPKCNAJMEE-UHFFFAOYSA-N;
 MW          168.195;      // g/mol [origin=calculated method=formula-sum]
 Tc          824.00;      // K   [origin=measured]
-Pc          37.454;      // bar [origin=predictive method=joback]
-omega       0.4241;      // -   [origin=derived method=lee-kesler]
+Pc          36.400;      // bar [origin=measured]
+omega       0.4130;      // -   [origin=derived method=lee-kesler]
 Tb          560.72;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      53190.2;      // J/mol [origin=derived method=Clapeyron]
-Tm          355.27;      // K   [origin=measured]
+Tm          355.36;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
     coefficients  (4.2241187  2013.7697  -83.3449);
-    Trange        (355.3  580.7);
+    Trange        (355.4  580.7);
 }
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1433.5664 -0.95353063 0.00024998093);
-    Trange        (355.3  560.7);
+    coefficients  (1433.5647 -0.95352351 0.00024997352);
+    Trange        (355.4  560.7);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
     coefficients  (0  0  5.1711711  0.00123318  0);
-    Trange        (355.3  560.7);
+    Trange        (355.4  560.7);
 }
 liquidViscosity
 {
@@ -43,7 +43,7 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  355.3;
+        Tmin  355.4;
         Tmax  560.7;
     }
 }
@@ -56,17 +56,17 @@ liquidThermalConductivity
         C     -2.1100506;
         D     0.00031943;
         E     0;
-        Tmin  355.3;
+        Tmin  355.4;
         Tmax  560.7;
     }
 }
 surfaceTension   // network, screening only
 {
-    A     0.052029879;
+    A     0.052026794;
     B     0;
     Tc    824.00;
-    n     0.619754;
-    Tmin  355.3;
+    n     0.619691;
+    Tmin  355.4;
     Tmax  560.7;
 }
 idealGasHeatCapacity

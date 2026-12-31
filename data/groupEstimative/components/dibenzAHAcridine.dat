@@ -9,7 +9,7 @@ formula     C21H13N;
 reviewStatus interim;
 InChIKey    JNCSIWAONQTVCF-UHFFFAOYSA-N;
 MW          279.342;      // g/mol [origin=calculated method=formula-sum]
-Tm          499.73;      // K   [origin=measured]
+Tm          499.70;      // K   [origin=measured]
 liquidViscosity
 {
     chemsepEq101   // network, screening only
@@ -25,10 +25,10 @@ liquidViscosity
 }
 surfaceTension   // network, screening only
 {
-    A     0.068565748;
+    A     0.068567266;
     B     0;
     Tc    1153.85;
-    n     1.83231;
+    n     1.83235;
     Tmin  499.7;
     Tmax  550.0;
 }

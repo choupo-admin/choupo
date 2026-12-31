@@ -9,18 +9,24 @@ formula     C52H104;
 reviewStatus interim;
 InChIKey    VOKZNQGTPUQQIK-UHFFFAOYSA-N;
 MW          729.404;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (1094.0443 -1.1672104 0.00046321846);
+    Trange        (200.0  550.0);
+}
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
-    coefficients  (0  0  7.1387371  0.00100757  0);
+    coefficients  (0  0  7.1387403  0.00100756  0);
     Trange        (200.0  550.0);
 }
 liquidViscosity
 {
     chemsepEq101   // network, screening only
     {
-        A     -11.681161;
-        B     2567.1436;
+        A     -11.681157;
+        B     2567.1423;
         C     0;
         D     0;
         E     1;

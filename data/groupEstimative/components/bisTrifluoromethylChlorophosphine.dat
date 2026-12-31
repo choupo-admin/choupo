@@ -56,3 +56,12 @@ liquidThermalConductivity
         Tmax  297.0;
     }
 }
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.33434682;
+    B     0;
+    Tc    456.93;
+    n     3.25073;
+    Tmin  200.0;
+    Tmax  297.0;
+}

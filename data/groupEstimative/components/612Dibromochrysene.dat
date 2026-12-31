@@ -10,6 +10,28 @@ reviewStatus interim;
 InChIKey    RULVBMDEPWAFIN-UHFFFAOYSA-N;
 MW          386.086;      // g/mol [origin=calculated method=formula-sum]
 Tm          543.20;      // K   [origin=measured]
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.3735048;
+        D     0.00050159;
+        E     0;
+        Tmin  543.2;
+        Tmax  573.2;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.069650771;
+    B     0;
+    Tc    1153.85;
+    n     1.80507;
+    Tmin  543.2;
+    Tmax  573.2;
+}
 idealGasHeatCapacity
 {
     model         polynomial;   // network, screening only at 298.15 K; group-contribution shape

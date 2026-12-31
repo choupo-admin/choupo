@@ -14,30 +14,36 @@ Pc          34.521;      // bar [origin=predictive method=joback]
 omega       0.5008;      // -   [origin=derived method=lee-kesler]
 Tb          626.11;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      58887.9;      // J/mol [origin=derived method=Clapeyron]
-Tm          401.80;      // K   [origin=measured]
+Tm          402.25;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
     coefficients  (4.1848485  2225.8273  -93.5005);
-    Trange        (401.8  646.1);
+    Trange        (402.2  646.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (1481.1945 -1.0533135 0.00028469679);
+    Trange        (402.2  626.1);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
-    coefficients  (0  0  5.2560092  0.00126989  0);
-    Trange        (401.8  626.1);
+    coefficients  (0  0  5.2560102  0.00126989  0);
+    Trange        (402.2  626.1);
 }
 liquidViscosity
 {
     chemsepEq101   // network, expected within the project tolerance
     {
-        A     -12.153736;
-        B     2218.1765;
+        A     -12.153728;
+        B     2218.1733;
         C     0;
         D     0;
         E     1;
-        Tmin  401.8;
+        Tmin  402.2;
         Tmax  626.1;
     }
 }
@@ -47,19 +53,19 @@ liquidThermalConductivity
     {
         A     0;
         B     0;
-        C     -2.1140294;
+        C     -2.1140284;
         D     0.00014392;
         E     0;
-        Tmin  401.8;
+        Tmin  402.2;
         Tmax  626.1;
     }
 }
 surfaceTension   // network, screening only
 {
-    A     0.054444917;
+    A     0.054425065;
     B     0;
     Tc    963.24;
-    n     0.93283;
-    Tmin  401.8;
+    n     0.932411;
+    Tmin  402.2;
     Tmax  626.1;
 }

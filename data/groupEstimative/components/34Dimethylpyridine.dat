@@ -11,29 +11,29 @@ CAS         583-58-4;
 InChIKey    NURQLCJSMXZBPC-UHFFFAOYSA-N;
 MW          107.156;      // g/mol [origin=calculated method=formula-sum]
 Tc          683.71;      // K   [origin=measured]
-Pc          40.415;      // bar [origin=predictive method=joback]
-omega       0.3193;      // -   [origin=derived method=lee-kesler]
+Pc          42.000;      // bar [origin=measured]
+omega       0.3326;      // -   [origin=derived method=lee-kesler]
 Tb          451.05;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      44539.9;      // J/mol [origin=derived method=Clapeyron]
-Tm          261.92;      // K   [origin=measured]
+Tm          262.70;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
     coefficients  (4.531763  1791.4126  -55.2531);
-    Trange        (261.9  471.1);
+    Trange        (262.7  471.1);
 }
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1310.4358 -1.284941 0.00048325237);
-    Trange        (261.9  451.1);
+    coefficients  (1310.4085 -1.2847937 0.00048305702);
+    Trange        (262.7  451.1);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
     coefficients  (0  0  4.8357578  0.00144473  0);
-    Trange        (261.9  451.1);
+    Trange        (262.7  451.1);
 }
 liquidViscosity
 {
@@ -44,17 +44,17 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  261.9;
+        Tmin  262.7;
         Tmax  451.1;
     }
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.059169459;
+    A     0.05911847;
     B     0;
     Tc    683.71;
-    n     0.956665;
-    Tmin  261.9;
+    n     0.955676;
+    Tmin  262.7;
     Tmax  451.1;
 }
 standardThermochemistry

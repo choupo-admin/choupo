@@ -10,11 +10,11 @@ reviewStatus interim;
 InChIKey    JJPSZKIOGBRMHK-UHFFFAOYSA-N;
 MW          157.216;      // g/mol [origin=calculated method=formula-sum]
 Tc          786.00;      // K   [origin=measured]
-Pc          33.529;      // bar [origin=predictive method=joback]
-omega       0.4366;      // -   [origin=derived method=lee-kesler]
+Pc          34.800;      // bar [origin=measured]
+omega       0.4517;      // -   [origin=derived method=lee-kesler]
 Tb          541.28;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      53204.0;      // J/mol [origin=derived method=Clapeyron]
-Tm          330.84;      // K   [origin=measured]
+Tm          330.82;      // K   [origin=measured]
 
 vaporPressure
 {
@@ -25,7 +25,7 @@ vaporPressure
 liquidDensity
 {
     model         polynomial;   // measured-fit
-    coefficients  (1181.586 -0.33811488 -0.00056857539);
+    coefficients  (1181.5811 -0.3380932 -0.00056859902);
     Trange        (330.8  541.3);
 }
 liquidHeatCapacity
@@ -49,10 +49,10 @@ liquidViscosity
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.0531372;
+    A     0.053138391;
     B     0;
     Tc    786.00;
-    n     0.883116;
+    n     0.88314;
     Tmin  330.8;
     Tmax  541.3;
 }

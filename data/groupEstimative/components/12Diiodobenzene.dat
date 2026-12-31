@@ -15,7 +15,7 @@ Pc          43.169;      // bar [origin=predictive method=joback]
 omega       0.2891;      // -   [origin=derived method=lee-kesler]
 Tb          547.24;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      50990.1;      // J/mol [origin=derived method=Clapeyron]
-Tm          296.58;      // K   [origin=measured]
+Tm          296.60;      // K   [origin=measured]
 
 vaporPressure
 {
@@ -26,7 +26,7 @@ vaporPressure
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (3105.7826 -2.2906135 0.00066297446);
+    coefficients  (3105.7813 -2.2906077 0.00066296802);
     Trange        (296.6  547.2);
 }
 liquidHeatCapacity
@@ -50,10 +50,10 @@ liquidViscosity
 }
 surfaceTension   // network, screening only
 {
-    A     0.088471769;
+    A     0.088468979;
     B     0;
     Tc    841.91;
-    n     1.45819;
+    n     1.45815;
     Tmin  296.6;
     Tmax  547.2;
 }

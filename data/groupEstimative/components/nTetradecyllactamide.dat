@@ -37,8 +37,8 @@ liquidViscosity
 {
     chemsepEq101   // network, screening only
     {
-        A     -16.886818;
-        B     4479.6895;
+        A     -16.886841;
+        B     4479.6968;
         C     0;
         D     0;
         E     1;
@@ -52,8 +52,8 @@ liquidThermalConductivity
     {
         A     0;
         B     0;
-        C     -1.2574028;
-        D     -0.00146926;
+        C     -1.2574006;
+        D     -0.00146927;
         E     0;
         Tmin  200.0;
         Tmax  662.8;

@@ -38,13 +38,35 @@ liquidViscosity
     chemsepEq101   // network, screening only
     {
         A     -11.195553;
-        B     825.3678;
+        B     825.36792;
         C     0;
         D     0;
         E     1;
         Tmin  200.0;
         Tmax  241.3;
     }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.4251778;
+        D     -0.00430911;
+        E     0;
+        Tmin  200.0;
+        Tmax  241.3;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.55576545;
+    B     0;
+    Tc    371.39;
+    n     3.03248;
+    Tmin  200.0;
+    Tmax  241.3;
 }
 idealGasHeatCapacity
 {

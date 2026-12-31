@@ -10,6 +10,12 @@ reviewStatus interim;
 CAS         303-53-7;
 InChIKey    JURKNVYFZMSNLP-UHFFFAOYSA-N;
 MW          275.395;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (1321.0418 -0.90838634 0.00025339598);
+    Trange        (200.0  550.0);
+}
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
@@ -25,6 +31,19 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.0724368;
+        D     0.00031109;
+        E     0;
         Tmin  200.0;
         Tmax  550.0;
     }

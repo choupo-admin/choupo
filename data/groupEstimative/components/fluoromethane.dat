@@ -9,9 +9,9 @@ formula     CH3F;
 reviewStatus interim;
 InChIKey    NBVXSUQYWXRMNV-UHFFFAOYSA-N;
 MW          34.033;      // g/mol [origin=calculated method=formula-sum]
-Tc          317.42;      // K   [origin=measured]
-Pc          54.145;      // bar [origin=predictive method=joback]
-omega       0.2079;      // -   [origin=derived method=lee-kesler]
+Tc          317.41;      // K   [origin=measured]
+Pc          58.861;      // bar [origin=measured]
+omega       0.2317;      // -   [origin=derived method=lee-kesler]
 Tb          197.64;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      17686.7;      // J/mol [origin=derived method=Clapeyron]
 

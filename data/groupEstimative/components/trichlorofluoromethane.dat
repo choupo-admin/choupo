@@ -9,9 +9,9 @@ formula     CCl3F;
 reviewStatus interim;
 InChIKey    CYRMSUTZVYGINF-UHFFFAOYSA-N;
 MW          137.359;      // g/mol [origin=calculated method=formula-sum]
-Tc          471.20;      // K   [origin=measured]
-Pc          47.497;      // bar [origin=predictive method=joback]
-omega       0.2107;      // -   [origin=derived method=lee-kesler]
+Tc          471.10;      // K   [origin=measured]
+Pc          44.445;      // bar [origin=measured]
+omega       0.1918;      // -   [origin=derived method=lee-kesler]
 Tb          297.19;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      26368.4;      // J/mol [origin=derived method=Clapeyron]
 Tm          162.70;      // K   [origin=measured]
@@ -62,10 +62,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only
 {
-    A     0.14170485;
+    A     0.14167333;
     B     0;
-    Tc    471.20;
-    n     2.10643;
+    Tc    471.10;
+    n     2.10546;
     Tmin  200.0;
     Tmax  297.2;
 }

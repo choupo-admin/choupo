@@ -11,8 +11,8 @@ CAS         627-35-0;
 InChIKey    GVWISOJSERXQBM-UHFFFAOYSA-N;
 MW          73.139;      // g/mol [origin=calculated method=formula-sum]
 Tc          550.10;      // K   [origin=measured]
-Pc          39.605;      // bar [origin=predictive method=joback]
-omega       0.0363;      // -   [origin=derived method=lee-kesler]
+Pc          30.700;      // bar [origin=measured]
+omega       -0.0285;      // -   [origin=derived method=lee-kesler]
 Tb          331.71;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      31381.4;      // J/mol [origin=derived method=Clapeyron]
 

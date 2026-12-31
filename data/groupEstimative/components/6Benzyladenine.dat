@@ -9,10 +9,10 @@ formula     C12H11N5;
 reviewStatus interim;
 InChIKey    NWBJYWHLCVSVIJ-UHFFFAOYSA-N;
 MW          225.255;      // g/mol [origin=calculated method=formula-sum]
-Tm          504.55;      // K   [origin=measured]
+Tm          503.15;      // K   [origin=measured]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  5.8019222  0.00097608  0);
-    Trange        (504.5  550.0);
+    Trange        (503.1  550.0);
 }

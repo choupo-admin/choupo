@@ -9,12 +9,12 @@ formula     C4H10S2;
 reviewStatus interim;
 InChIKey    CETBSQOFQKLHHZ-UHFFFAOYSA-N;
 MW          122.244;      // g/mol [origin=calculated method=formula-sum]
-Tc          642.05;      // K   [origin=measured]
+Tc          642.00;      // K   [origin=measured]
 Pc          40.673;      // bar [origin=predictive method=joback]
-omega       0.3496;      // -   [origin=derived method=lee-kesler]
+omega       0.3499;      // -   [origin=derived method=lee-kesler]
 Tb          426.53;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      39959.4;      // J/mol [origin=derived method=Clapeyron]
-Tm          171.62;      // K   [origin=measured]
+Tm          171.60;      // K   [origin=measured]
 
 vaporPressure
 {
@@ -62,10 +62,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.064921728;
+    A     0.064919319;
     B     0;
-    Tc    642.05;
-    n     1.16415;
+    Tc    642.00;
+    n     1.16396;
     Tmin  200.0;
     Tmax  426.5;
 }

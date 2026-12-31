@@ -11,8 +11,8 @@ CAS         22410-44-2;
 InChIKey    GCDWNCOAODIANN-UHFFFAOYSA-N;
 MW          150.046;      // g/mol [origin=calculated method=formula-sum]
 Tc          406.82;      // K   [origin=measured]
-Pc          34.199;      // bar [origin=predictive method=joback]
-omega       0.4242;      // -   [origin=derived method=lee-kesler]
+Pc          28.850;      // bar [origin=measured]
+omega       0.3561;      // -   [origin=derived method=lee-kesler]
 Tb          278.97;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      25762.4;      // J/mol [origin=derived method=Clapeyron]
 

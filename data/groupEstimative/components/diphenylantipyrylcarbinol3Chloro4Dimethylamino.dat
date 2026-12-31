@@ -9,6 +9,12 @@ formula     C26H26ClN3O2;
 reviewStatus interim;
 InChIKey    MYGGQMXMOYSUPJ-UHFFFAOYSA-N;
 MW          447.963;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (1715.6588 -1.9301354 0.00079806354);
+    Trange        (200.0  550.0);
+}
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only

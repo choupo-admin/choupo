@@ -9,4 +9,13 @@ formula     C9H10N4O2S2;
 reviewStatus interim;
 InChIKey    VACCAVUAMIDAGB-UHFFFAOYSA-N;
 MW          270.325;      // g/mol [origin=calculated method=formula-sum]
-Tm          482.20;      // K   [origin=measured]
+Tm          481.50;      // K   [origin=measured]
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.14289835;
+    B     0;
+    Tc    1153.85;
+    n     3.37426;
+    Tmin  481.5;
+    Tmax  550.0;
+}

@@ -9,12 +9,12 @@ formula     C3H6;
 reviewStatus interim;
 InChIKey    QQONPFPTGQHPMA-UHFFFAOYSA-N;
 MW          42.081;      // g/mol [origin=calculated method=formula-sum]
-Tc          365.00;      // K   [origin=measured]
-Pc          46.657;      // bar [origin=predictive method=joback]
-omega       0.1447;      // -   [origin=derived method=lee-kesler]
+Tc          364.83;      // K   [origin=measured]
+Pc          46.000;      // bar [origin=measured]
+omega       0.1422;      // -   [origin=derived method=lee-kesler]
 Tb          225.64;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      19685.1;      // J/mol [origin=derived method=Clapeyron]
-Tm          87.95;      // K   [origin=measured]
+Tm          88.05;      // K   [origin=measured]
 
 vaporPressure
 {

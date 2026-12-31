@@ -9,6 +9,12 @@ formula     C30H32N2O2;
 reviewStatus interim;
 InChIKey    HYPPXZBJBPSRLK-UHFFFAOYSA-N;
 MW          452.598;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (1376.4804 -1.1235146 0.00034664269);
+    Trange        (370.0  550.0);
+}
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only

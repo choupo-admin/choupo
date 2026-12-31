@@ -11,29 +11,29 @@ CAS         108-44-1;
 InChIKey    JJYPMNFTHPTTDI-UHFFFAOYSA-N;
 MW          107.156;      // g/mol [origin=calculated method=formula-sum]
 Tc          709.00;      // K   [origin=measured]
-Pc          43.454;      // bar [origin=predictive method=joback]
-omega       0.4286;      // -   [origin=derived method=lee-kesler]
+Pc          42.000;      // bar [origin=measured]
+omega       0.4159;      // -   [origin=derived method=lee-kesler]
 Tb          477.02;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      48319.3;      // J/mol [origin=derived method=Clapeyron]
-Tm          242.25;      // K   [origin=measured]
+Tm          241.70;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
     coefficients  (4.5896909  1894.5003  -63.7366);
-    Trange        (242.2  497.0);
+    Trange        (241.7  497.0);
 }
 liquidDensity
 {
     model         polynomial;   // measured-fit
-    coefficients  (1339.8454 -1.3300939 0.00050404917);
-    Trange        (242.2  477.0);
+    coefficients  (1339.8667 -1.3302073 0.00050419641);
+    Trange        (241.7  477.0);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit
     coefficients  (0  0  4.8617226  0.00173379  0);
-    Trange        (242.2  477.0);
+    Trange        (241.7  477.0);
 }
 liquidViscosity
 {
@@ -44,7 +44,7 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  242.2;
+        Tmin  241.7;
         Tmax  477.0;
     }
 }
@@ -57,17 +57,17 @@ liquidThermalConductivity
         C     -1.605396;
         D     -0.0007124;
         E     0;
-        Tmin  242.2;
+        Tmin  241.7;
         Tmax  477.0;
     }
 }
 surfaceTension   // network, screening only
 {
-    A     0.059380658;
+    A     0.059407552;
     B     0;
     Tc    709.00;
-    n     0.770053;
-    Tmin  242.2;
+    n     0.770573;
+    Tmin  241.7;
     Tmax  477.0;
 }
 idealGasHeatCapacity

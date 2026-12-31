@@ -40,6 +40,15 @@ liquidViscosity
         Tmax  626.6;
     }
 }
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.060081607;
+    B     0;
+    Tc    963.98;
+    n     1.03607;
+    Tmin  490.0;
+    Tmax  626.6;
+}
 idealGasHeatCapacity
 {
     model         polynomial;   // network, screening only at 298.15 K; group-contribution shape

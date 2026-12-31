@@ -9,24 +9,30 @@ formula     CHN;
 reviewStatus interim;
 InChIKey    LELOWRISYMNNSU-UHFFFAOYSA-N;
 MW          27.026;      // g/mol [origin=calculated method=formula-sum]
-Tc          456.70;      // K   [origin=measured]
-Pc          59.629;      // bar [origin=predictive method=joback]
-omega       0.4226;      // -   [origin=derived method=lee-kesler]
+Tc          456.85;      // K   [origin=measured]
+Pc          53.950;      // bar [origin=measured]
+omega       0.3875;      // -   [origin=derived method=lee-kesler]
 Tb          299.13;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      26873.1;      // J/mol [origin=derived method=Clapeyron]
-Tm          259.52;      // K   [origin=measured]
+Tm          259.90;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
     coefficients  (4.2319373  1138.5242  -29.7297);
-    Trange        (259.5  319.1);
+    Trange        (259.9  319.1);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (1101.1837 -1.4623628 0.0007361473);
+    Trange        (259.9  299.1);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  4.1763931  0.00015125  0);
-    Trange        (259.5  299.1);
+    Trange        (259.9  299.1);
 }
 liquidViscosity
 {
@@ -37,17 +43,30 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  259.5;
+        Tmin  259.9;
+        Tmax  299.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -0.8082148;
+        D     -0.00253376;
+        E     0;
+        Tmin  259.9;
         Tmax  299.1;
     }
 }
 surfaceTension   // network, screening only
 {
-    A     0.060443275;
+    A     0.060401729;
     B     0;
-    Tc    456.70;
-    n     0.982262;
-    Tmin  259.5;
+    Tc    456.85;
+    n     0.98212;
+    Tmin  259.9;
     Tmax  299.1;
 }
 idealGasHeatCapacity

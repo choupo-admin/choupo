@@ -11,8 +11,8 @@ CAS         124-12-9;
 InChIKey    YSIMAPNUZAVQER-UHFFFAOYSA-N;
 MW          125.215;      // g/mol [origin=calculated method=formula-sum]
 Tc          674.40;      // K   [origin=measured]
-Pc          24.727;      // bar [origin=predictive method=joback]
-omega       0.4189;      // -   [origin=derived method=lee-kesler]
+Pc          28.500;      // bar [origin=measured]
+omega       0.4822;      // -   [origin=derived method=lee-kesler]
 Tb          475.10;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      47602.7;      // J/mol [origin=derived method=Clapeyron]
 

@@ -10,8 +10,8 @@ reviewStatus interim;
 InChIKey    CFSHSCBNZAKMAT-UHFFFAOYSA-N;
 MW          202.044;      // g/mol [origin=calculated method=formula-sum]
 Tc          421.85;      // K   [origin=measured]
-Pc          27.469;      // bar [origin=predictive method=joback]
-omega       0.5034;      // -   [origin=derived method=lee-kesler]
+Pc          24.850;      // bar [origin=measured]
+omega       0.4574;      // -   [origin=derived method=lee-kesler]
 Tb          299.28;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      27723.7;      // J/mol [origin=derived method=Clapeyron]
 
@@ -45,6 +45,28 @@ liquidViscosity
         Tmin  210.0;
         Tmax  299.3;
     }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.7095612;
+        D     -0.00348569;
+        E     0;
+        Tmin  210.0;
+        Tmax  299.3;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.25234091;
+    B     0;
+    Tc    421.85;
+    n     2.61576;
+    Tmin  210.0;
+    Tmax  299.3;
 }
 idealGasHeatCapacity
 {

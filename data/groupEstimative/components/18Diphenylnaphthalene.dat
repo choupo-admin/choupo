@@ -9,6 +9,12 @@ formula     C22H16;
 reviewStatus interim;
 InChIKey    UILAXRLAMSAWSG-UHFFFAOYSA-N;
 MW          280.370;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (1395.3204 -0.93568635 0.00025563282);
+    Trange        (200.0  550.0);
+}
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
@@ -24,6 +30,19 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.3104858;
+        D     0.00094479;
+        E     0;
         Tmin  200.0;
         Tmax  550.0;
     }

@@ -9,7 +9,7 @@ formula     C12H27O3P;
 reviewStatus interim;
 InChIKey    JPGXOMADPRULAC-UHFFFAOYSA-N;
 MW          250.319;      // g/mol [origin=calculated method=formula-sum]
-Tb          566.07;      // K   [origin=derived method=vapour-pressure law]
+Tb          566.07;      // K   [origin=measured]
 HvapTb      60207.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure

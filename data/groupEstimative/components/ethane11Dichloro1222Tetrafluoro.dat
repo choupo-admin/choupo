@@ -11,8 +11,8 @@ CAS         374-07-2;
 InChIKey    BAMUEXIPKSRTBS-UHFFFAOYSA-N;
 MW          170.914;      // g/mol [origin=calculated method=formula-sum]
 Tc          418.70;      // K   [origin=measured]
-Pc          37.823;      // bar [origin=predictive method=joback]
-omega       0.2847;      // -   [origin=derived method=lee-kesler]
+Pc          33.000;      // bar [origin=measured]
+omega       0.2379;      // -   [origin=derived method=lee-kesler]
 Tb          275.38;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      24412.1;      // J/mol [origin=derived method=Clapeyron]
 

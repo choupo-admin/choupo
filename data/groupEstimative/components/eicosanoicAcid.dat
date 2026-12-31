@@ -11,8 +11,8 @@ CAS         506-30-9;
 InChIKey    VKOBVWXKNCXXDE-UHFFFAOYSA-N;
 MW          312.538;      // g/mol [origin=calculated method=formula-sum]
 Tc          820.00;      // K   [origin=measured]
-Pc          10.757;      // bar [origin=predictive method=joback]
-omega       1.0391;      // -   [origin=derived method=lee-kesler]
+Pc          12.000;      // bar [origin=measured]
+omega       1.1389;      // -   [origin=derived method=lee-kesler]
 Tb          670.02;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      73366.7;      // J/mol [origin=derived method=Clapeyron]
 Tm          348.20;      // K   [origin=measured]
@@ -26,7 +26,7 @@ vaporPressure
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1152.6367 -0.99910146 0.00031553101);
+    coefficients  (1152.6369 -0.99910228 0.00031553176);
     Trange        (348.2  670.0);
 }
 liquidHeatCapacity

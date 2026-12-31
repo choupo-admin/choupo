@@ -9,9 +9,24 @@ formula     C18H21NO3;
 reviewStatus interim;
 InChIKey    OROGSEYTTFOCAN-DNJOTXNNSA-N;
 MW          299.370;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (1503.7995 -1.0888093 0.00030162495);
+    Trange        (430.0  550.0);
+}
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  6.2345918  0.00023161  0);
     Trange        (430.0  550.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.06982027;
+    B     0;
+    Tc    1153.85;
+    n     1.98742;
+    Tmin  430.0;
+    Tmax  550.0;
 }

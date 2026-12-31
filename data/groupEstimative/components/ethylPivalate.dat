@@ -11,8 +11,8 @@ CAS         3938-95-2;
 InChIKey    HHEIMYAXCOIQCJ-UHFFFAOYSA-N;
 MW          130.187;      // g/mol [origin=calculated method=formula-sum]
 Tc          566.00;      // K   [origin=measured]
-Pc          28.719;      // bar [origin=predictive method=joback]
-omega       0.3889;      // -   [origin=derived method=lee-kesler]
+Pc          29.500;      // bar [origin=measured]
+omega       0.4000;      // -   [origin=derived method=lee-kesler]
 Tb          391.08;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      36950.6;      // J/mol [origin=derived method=Clapeyron]
 

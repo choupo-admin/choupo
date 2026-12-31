@@ -9,7 +9,7 @@ formula     C11H25O3P;
 reviewStatus interim;
 InChIKey    XCUMIEFHVASVMQ-UHFFFAOYSA-N;
 MW          236.292;      // g/mol [origin=calculated method=formula-sum]
-Tb          552.27;      // K   [origin=derived method=vapour-pressure law]
+Tb          552.27;      // K   [origin=measured]
 HvapTb      59095.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure

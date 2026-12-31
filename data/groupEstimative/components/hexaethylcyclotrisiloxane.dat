@@ -16,6 +16,7 @@ CAS         2031-79-0;
 InChIKey    KMPBCFZCRNKXSA-UHFFFAOYSA-N;
 jobackIncomplete   true;   // group atoms do not close the formula
 MW          306.624;      // g/mol [origin=calculated method=formula-sum]
+Tm          283.00;      // K   [origin=measured]
 // no Joback value: the groups below do not cover the whole molecule
 
 groups

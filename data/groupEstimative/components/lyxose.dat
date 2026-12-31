@@ -17,7 +17,7 @@ liquidDensity
 }
 surfaceTension   // network, screening only
 {
-    A     0.15219005;
+    A     0.1521902;
     B     0;
     Tc    1153.85;
     n     2.61253;

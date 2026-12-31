@@ -11,29 +11,29 @@ CAS         571-58-4;
 InChIKey    APQSQLNWAIULLK-UHFFFAOYSA-N;
 MW          156.228;      // g/mol [origin=calculated method=formula-sum]
 Tc          778.00;      // K   [origin=measured]
-Pc          30.057;      // bar [origin=predictive method=joback]
-omega       0.4068;      // -   [origin=derived method=lee-kesler]
-Tb          537.45;      // K   [origin=derived method=vapour-pressure law]
-HvapTb      51907.0;      // J/mol [origin=derived method=Clapeyron]
-Tm          279.55;      // K   [origin=measured]
+Pc          27.900;      // bar [origin=measured]
+omega       0.3761;      // -   [origin=derived method=lee-kesler]
+Tb          538.30;      // K   [origin=measured]
+HvapTb      51880.2;      // J/mol [origin=derived method=Clapeyron]
+Tm          279.15;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
     coefficients  (4.340511  2001.8741  -75.6348);
-    Trange        (279.5  557.5);
+    Trange        (279.1  558.3);
 }
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1285.7957 -0.94523265 0.0002745091);
-    Trange        (279.5  537.5);
+    coefficients  (1285.7913 -0.94520309 0.00027446403);
+    Trange        (279.1  538.3);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
     coefficients  (0  0  5.1360556  0.00138223  0);
-    Trange        (279.5  537.5);
+    Trange        (279.1  538.3);
 }
 liquidViscosity
 {
@@ -44,8 +44,8 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  279.5;
-        Tmax  537.5;
+        Tmin  279.1;
+        Tmax  538.3;
     }
 }
 liquidThermalConductivity
@@ -57,18 +57,18 @@ liquidThermalConductivity
         C     -1.9372006;
         D     -0.00032547;
         E     0;
-        Tmin  279.5;
-        Tmax  537.5;
+        Tmin  279.1;
+        Tmax  538.3;
     }
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.049511981;
+    A     0.049492697;
     B     0;
     Tc    778.00;
-    n     0.699479;
-    Tmin  279.5;
-    Tmax  537.5;
+    n     0.698754;
+    Tmin  279.1;
+    Tmax  538.3;
 }
 idealGasHeatCapacity
 {

@@ -9,6 +9,15 @@ formula     C6H8IN3O2;
 reviewStatus interim;
 InChIKey    QYRJIYLZOYRECO-BYPYZUCNSA-N;
 MW          281.053;      // g/mol [origin=calculated method=formula-sum]
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.14370328;
+    B     0;
+    Tc    1153.85;
+    n     3.07055;
+    Tmin  200.0;
+    Tmax  550.0;
+}
 standardThermochemistry
 {
     origin    predictive;

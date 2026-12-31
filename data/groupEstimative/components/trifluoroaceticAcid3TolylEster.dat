@@ -61,7 +61,7 @@ liquidThermalConductivity
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.07585642;
+    A     0.075856593;
     B     0;
     Tc    684.33;
     n     1.6712;

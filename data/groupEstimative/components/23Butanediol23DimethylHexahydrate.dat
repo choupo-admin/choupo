@@ -16,6 +16,7 @@ CAS         6091-58-3;
 InChIKey    LEQNJUZEJVNIIP-UHFFFAOYSA-N;
 jobackIncomplete   true;   // group atoms do not close the formula
 MW          226.266;      // g/mol [origin=calculated method=formula-sum]
+Tm          318.65;      // K   [origin=measured]
 // no Joback value: the groups below do not cover the whole molecule
 
 groups

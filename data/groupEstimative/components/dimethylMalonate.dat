@@ -10,8 +10,8 @@ reviewStatus interim;
 CAS         108-59-8;
 InChIKey    BEPAFCGSDWSTEL-UHFFFAOYSA-N;
 MW          132.115;      // g/mol [origin=calculated method=formula-sum]
-Tc          647.00;      // K   [origin=measured]
-Pc          35.096;      // bar [origin=predictive method=joback]
+Tc          647.50;      // K   [origin=measured]
+Pc          35.450;      // bar [origin=measured]
 omega       0.5747;      // -   [origin=derived method=lee-kesler]
 Tb          455.77;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      47297.7;      // J/mol [origin=derived method=Clapeyron]
@@ -62,10 +62,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only
 {
-    A     0.06160398;
+    A     0.061626201;
     B     0;
-    Tc    647.00;
-    n     0.86221;
+    Tc    647.50;
+    n     0.863738;
     Tmin  220.0;
     Tmax  455.8;
 }

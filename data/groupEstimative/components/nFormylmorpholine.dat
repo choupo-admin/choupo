@@ -9,9 +9,9 @@ formula     C5H9NO2;
 reviewStatus interim;
 InChIKey    LCEDQNDDFOCWGG-UHFFFAOYSA-N;
 MW          115.132;      // g/mol [origin=calculated method=formula-sum]
-Tc          779.15;      // K   [origin=measured]
-Pc          49.454;      // bar [origin=predictive method=joback]
-omega       0.3722;      // -   [origin=derived method=lee-kesler]
+Tc          779.30;      // K   [origin=measured]
+Pc          50.800;      // bar [origin=measured]
+omega       0.3806;      // -   [origin=derived method=lee-kesler]
 Tb          511.92;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      51160.4;      // J/mol [origin=derived method=Clapeyron]
 
@@ -46,12 +46,25 @@ liquidViscosity
         Tmax  511.9;
     }
 }
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.4189228;
+        D     -0.00102481;
+        E     0;
+        Tmin  300.0;
+        Tmax  511.9;
+    }
+}
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.062258443;
+    A     0.062262561;
     B     0;
-    Tc    779.15;
-    n     0.695401;
+    Tc    779.30;
+    n     0.695694;
     Tmin  300.0;
     Tmax  511.9;
 }

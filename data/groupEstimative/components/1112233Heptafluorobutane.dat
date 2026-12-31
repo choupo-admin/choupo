@@ -10,8 +10,8 @@ reviewStatus interim;
 InChIKey    DUAKCVSNUIDZMC-UHFFFAOYSA-N;
 MW          184.054;      // g/mol [origin=calculated method=formula-sum]
 Tc          417.20;      // K   [origin=measured]
-Pc          28.905;      // bar [origin=predictive method=joback]
-omega       0.4083;      // -   [origin=derived method=lee-kesler]
+Pc          25.850;      // bar [origin=measured]
+omega       0.3615;      // -   [origin=derived method=lee-kesler]
 Tb          289.28;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      26630.9;      // J/mol [origin=derived method=Clapeyron]
 
@@ -24,21 +24,21 @@ vaporPressure
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (2927.1447 -6.9860997 0.0056754638);
+    coefficients  (2927.1506 -6.9861137 0.0056754752);
     Trange        (200.0  289.3);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
-    coefficients  (0  0  4.7309419  0.00226995  0);
+    coefficients  (0  0  4.7309271  0.00226999  0);
     Trange        (200.0  289.3);
 }
 liquidViscosity
 {
     chemsepEq101   // network, expected within the project tolerance
     {
-        A     -11.196782;
-        B     970.2738;
+        A     -11.196792;
+        B     970.2771;
         C     0;
         D     0;
         E     1;
@@ -52,12 +52,21 @@ liquidThermalConductivity
     {
         A     0;
         B     0;
-        C     -1.6980098;
-        D     -0.00368526;
+        C     -1.6980022;
+        D     -0.00368529;
         E     0;
         Tmin  200.0;
         Tmax  289.3;
     }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.31423535;
+    B     0;
+    Tc    417.20;
+    n     2.90087;
+    Tmin  200.0;
+    Tmax  289.3;
 }
 idealGasHeatCapacity
 {

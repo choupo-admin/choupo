@@ -9,6 +9,12 @@ formula     C33H52O3;
 reviewStatus interim;
 InChIKey    TVUQHSHWYHSXOI-HKHSPHMOSA-N;
 MW          496.776;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (1394.8831 -1.1902049 0.00037339615);
+    Trange        (450.0  550.0);
+}
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance

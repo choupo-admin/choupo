@@ -9,12 +9,12 @@ formula     C3H6O;
 reviewStatus interim;
 InChIKey    GOOHAUXETOMSMM-UHFFFAOYSA-N;
 MW          58.080;      // g/mol [origin=calculated method=formula-sum]
-Tc          483.65;      // K   [origin=measured]
-Pc          52.132;      // bar [origin=predictive method=joback]
-omega       0.2646;      // -   [origin=derived method=lee-kesler]
+Tc          485.00;      // K   [origin=measured]
+Pc          52.000;      // bar [origin=measured]
+omega       0.2543;      // -   [origin=derived method=lee-kesler]
 Tb          307.43;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      29568.2;      // J/mol [origin=derived method=Clapeyron]
-Tm          161.25;      // K   [origin=measured]
+Tm          161.30;      // K   [origin=measured]
 
 vaporPressure
 {
@@ -62,10 +62,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only
 {
-    A     0.11371535;
+    A     0.11399092;
     B     0;
-    Tc    483.65;
-    n     1.7733;
+    Tc    485.00;
+    n     1.78405;
     Tmin  200.0;
     Tmax  307.4;
 }

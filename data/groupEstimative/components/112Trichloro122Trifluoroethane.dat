@@ -9,12 +9,12 @@ formula     C2Cl3F3;
 reviewStatus interim;
 InChIKey    AJDIZQLSFPQPEY-UHFFFAOYSA-N;
 MW          187.366;      // g/mol [origin=calculated method=formula-sum]
-Tc          487.30;      // K   [origin=measured]
-Pc          38.198;      // bar [origin=predictive method=joback]
-omega       0.2740;      // -   [origin=derived method=lee-kesler]
+Tc          487.20;      // K   [origin=measured]
+Pc          34.130;      // bar [origin=measured]
+omega       0.2367;      // -   [origin=derived method=lee-kesler]
 Tb          319.31;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      28407.4;      // J/mol [origin=derived method=Clapeyron]
-Tm          236.95;      // K   [origin=measured]
+Tm          236.90;      // K   [origin=measured]
 
 vaporPressure
 {
@@ -25,7 +25,7 @@ vaporPressure
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (2648.0564 -4.2077896 0.0024381598);
+    coefficients  (2648.065 -4.2078501 0.0024382652);
     Trange        (236.9  319.3);
 }
 liquidHeatCapacity
@@ -62,10 +62,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only
 {
-    A     0.14766816;
+    A     0.14765588;
     B     0;
-    Tc    487.30;
-    n     2.26579;
+    Tc    487.20;
+    n     2.26493;
     Tmin  236.9;
     Tmax  319.3;
 }

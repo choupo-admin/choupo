@@ -27,6 +27,15 @@ liquidDensity
     coefficients  (1902.5231 -1.7838287 0.00056600071);
     Trange        (530.0  744.1);
 }
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.06160396;
+    B     0;
+    Tc    1144.70;
+    n     1.84608;
+    Tmin  530.0;
+    Tmax  744.1;
+}
 standardThermochemistry
 {
     origin    predictive;

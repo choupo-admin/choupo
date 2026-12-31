@@ -9,18 +9,24 @@ formula     C30H32Cl3NO;
 reviewStatus interim;
 InChIKey    DYLGFOYVTXJFJP-MYYYXRDXSA-N;
 MW          528.942;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (1529.4636 -1.4285208 0.00048840876);
+    Trange        (380.0  550.0);
+}
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
-    coefficients  (0  0  6.7728547  0.00028369  0);
+    coefficients  (0  0  6.7728653  0.00028366  0);
     Trange        (380.0  550.0);
 }
 surfaceTension   // network, screening only
 {
-    A     0.088071441;
+    A     0.088070542;
     B     0;
     Tc    1153.85;
-    n     3.28063;
+    n     3.28062;
     Tmin  380.0;
     Tmax  550.0;
 }

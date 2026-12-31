@@ -11,10 +11,10 @@ CAS         575-41-7;
 InChIKey    QHJMFSMPSZREIF-UHFFFAOYSA-N;
 MW          156.228;      // g/mol [origin=calculated method=formula-sum]
 Tc          772.00;      // K   [origin=measured]
-Pc          30.057;      // bar [origin=predictive method=joback]
-omega       0.4512;      // -   [origin=derived method=lee-kesler]
-Tb          538.17;      // K   [origin=derived method=vapour-pressure law]
-HvapTb      51717.9;      // J/mol [origin=derived method=Clapeyron]
+Pc          27.400;      // bar [origin=measured]
+omega       0.4117;      // -   [origin=derived method=lee-kesler]
+Tb          538.20;      // K   [origin=measured]
+HvapTb      51717.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
@@ -25,21 +25,21 @@ vaporPressure
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1299.8772 -1.0374725 0.00032263895);
+    coefficients  (1299.8768 -1.03747 0.00032263565);
     Trange        (270.0  538.2);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
-    coefficients  (0  0  5.1272886  0.00141318  0);
+    coefficients  (0  0  5.1272876  0.00141318  0);
     Trange        (270.0  538.2);
 }
 liquidViscosity
 {
     chemsepEq101   // network, expected within the project tolerance
     {
-        A     -11.733658;
-        B     1804.3749;
+        A     -11.733652;
+        B     1804.3745;
         C     0;
         D     0;
         E     1;
@@ -53,8 +53,8 @@ liquidThermalConductivity
     {
         A     0;
         B     0;
-        C     -1.8720144;
-        D     -0.00050928;
+        C     -1.8720176;
+        D     -0.00050927;
         E     0;
         Tmin  270.0;
         Tmax  538.2;
@@ -62,10 +62,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.051821936;
+    A     0.051820651;
     B     0;
     Tc    772.00;
-    n     0.78703;
+    n     0.786991;
     Tmin  270.0;
     Tmax  538.2;
 }

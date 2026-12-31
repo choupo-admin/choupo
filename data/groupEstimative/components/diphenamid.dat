@@ -15,30 +15,36 @@ Pc          24.435;      // bar [origin=predictive method=joback]
 omega       0.7327;      // -   [origin=derived method=lee-kesler]
 Tb          648.85;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      69394.4;      // J/mol [origin=derived method=Clapeyron]
-Tm          406.15;      // K   [origin=measured]
+Tm          404.55;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
     coefficients  (4.4888859  2334.4647  -128.135);
-    Trange        (406.1  668.9);
+    Trange        (404.6  668.9);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (1398.8503 -1.0896962 0.00031466831);
+    Trange        (404.6  648.9);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
-    coefficients  (0  0  5.6281671  0.00119179  0);
-    Trange        (406.1  648.9);
+    coefficients  (0  0  5.6281657  0.00119181  0);
+    Trange        (404.6  648.9);
 }
 liquidViscosity
 {
     chemsepEq101   // network, screening only
     {
-        A     -14.606238;
+        A     -14.606229;
         B     3374.9736;
         C     0;
         D     0;
         E     1;
-        Tmin  406.1;
+        Tmin  404.6;
         Tmax  648.9;
     }
 }
@@ -48,20 +54,20 @@ liquidThermalConductivity
     {
         A     0;
         B     0;
-        C     -1.9641904;
-        D     5.457e-05;
+        C     -1.9641832;
+        D     5.456e-05;
         E     0;
-        Tmin  406.1;
+        Tmin  404.6;
         Tmax  648.9;
     }
 }
 surfaceTension   // network, screening only
 {
-    A     0.053425233;
+    A     0.05350354;
     B     0;
     Tc    998.23;
-    n     1.12252;
-    Tmin  406.1;
+    n     1.12422;
+    Tmin  404.6;
     Tmax  648.9;
 }
 idealGasHeatCapacity

@@ -9,9 +9,9 @@ formula     CO2;
 reviewStatus interim;
 InChIKey    CURLTUGMZLYLDI-UHFFFAOYSA-N;
 MW          44.009;      // g/mol [origin=calculated method=formula-sum]
-Tc          304.30;      // K   [origin=measured]
-Pc          100.805;      // bar [origin=predictive method=joback]
-omega       0.3796;      // -   [origin=derived method=lee-kesler]
+Tc          304.50;      // K   [origin=measured]
+Pc          73.799;      // bar [origin=measured]
+omega       0.2894;      // -   [origin=derived method=lee-kesler]
 Tb          189.26;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      18396.9;      // J/mol [origin=derived method=Clapeyron]
 Tm          216.56;      // K   [origin=measured]
@@ -30,10 +30,10 @@ liquidDensity
 }
 surfaceTension   // network, screening only
 {
-    A     0.039994129;
+    A     0.040052107;
     B     0;
-    Tc    304.30;
-    n     1.21095;
+    Tc    304.50;
+    n     1.21371;
     Tmin  200.0;
     Tmax  230.0;
 }

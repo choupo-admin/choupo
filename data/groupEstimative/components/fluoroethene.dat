@@ -9,9 +9,9 @@ formula     C2H3F;
 reviewStatus interim;
 InChIKey    XUCNUKMRBVNAPB-UHFFFAOYSA-N;
 MW          46.044;      // g/mol [origin=calculated method=formula-sum]
-Tc          327.80;      // K   [origin=measured]
-Pc          50.086;      // bar [origin=predictive method=joback]
-omega       0.1609;      // -   [origin=derived method=lee-kesler]
+Tc          328.50;      // K   [origin=measured]
+Pc          52.000;      // bar [origin=measured]
+omega       0.1649;      // -   [origin=derived method=lee-kesler]
 Tb          202.40;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      17935.9;      // J/mol [origin=derived method=Clapeyron]
 

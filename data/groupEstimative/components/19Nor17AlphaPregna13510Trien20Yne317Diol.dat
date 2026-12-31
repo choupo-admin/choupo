@@ -9,20 +9,20 @@ formula     C20H24O2;
 reviewStatus interim;
 InChIKey    BFPYWIDHMRZLRN-SLHNCBLASA-N;
 MW          296.410;      // g/mol [origin=calculated method=formula-sum]
-Tm          457.67;      // K   [origin=measured]
+Tm          456.20;      // K   [origin=measured]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  6.3967248  -0.00011627  0);
-    Trange        (457.7  550.0);
+    Trange        (456.2  550.0);
 }
 surfaceTension   // network, screening only
 {
-    A     0.061599258;
+    A     0.061674466;
     B     0;
     Tc    1153.85;
-    n     1.8616;
-    Tmin  457.7;
+    n     1.86363;
+    Tmin  456.2;
     Tmax  550.0;
 }
 standardThermochemistry

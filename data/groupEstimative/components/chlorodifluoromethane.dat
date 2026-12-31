@@ -9,9 +9,9 @@ formula     CHClF2;
 reviewStatus interim;
 InChIKey    VOPWNXZWBYDODV-UHFFFAOYSA-N;
 MW          86.465;      // g/mol [origin=calculated method=formula-sum]
-Tc          369.28;      // K   [origin=measured]
-Pc          48.698;      // bar [origin=predictive method=joback]
-omega       0.2092;      // -   [origin=derived method=lee-kesler]
+Tc          369.24;      // K   [origin=measured]
+Pc          49.828;      // bar [origin=measured]
+omega       0.2163;      // -   [origin=derived method=lee-kesler]
 Tb          232.26;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      20758.1;      // J/mol [origin=derived method=Clapeyron]
 Tm          115.70;      // K   [origin=measured]
@@ -49,10 +49,10 @@ liquidViscosity
 }
 surfaceTension   // network, screening only
 {
-    A     0.26233016;
+    A     0.2622739;
     B     0;
-    Tc    369.28;
-    n     2.4446;
+    Tc    369.24;
+    n     2.44387;
     Tmin  200.0;
     Tmax  232.3;
 }

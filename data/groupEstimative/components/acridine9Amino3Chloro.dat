@@ -9,3 +9,12 @@ formula     C13H9ClN2;
 reviewStatus interim;
 InChIKey    IRSNBSGPKPZUDV-UHFFFAOYSA-N;
 MW          228.679;      // g/mol [origin=calculated method=formula-sum]
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.095401789;
+    B     0;
+    Tc    1153.85;
+    n     2.31027;
+    Tmin  200.0;
+    Tmax  550.0;
+}

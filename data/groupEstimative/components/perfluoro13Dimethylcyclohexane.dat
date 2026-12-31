@@ -11,8 +11,8 @@ CAS         335-27-3;
 InChIKey    LOQGSOTUHASIHI-UHFFFAOYSA-N;
 MW          400.056;      // g/mol [origin=calculated method=formula-sum]
 Tc          512.00;      // K   [origin=measured]
-Pc          17.985;      // bar [origin=predictive method=joback]
-omega       0.4098;      // -   [origin=derived method=lee-kesler]
+Pc          18.700;      // bar [origin=measured]
+omega       0.4292;      // -   [origin=derived method=lee-kesler]
 Tb          370.58;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      34622.9;      // J/mol [origin=derived method=Clapeyron]
 
@@ -21,6 +21,12 @@ vaporPressure
     model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
     coefficients  (3.9010423  1152.2423  -74.7815);
     Trange        (290.0  390.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (2837.4005 -3.8417296 0.0018917935);
+    Trange        (290.0  370.6);
 }
 liquidHeatCapacity
 {

@@ -11,18 +11,18 @@ CAS         538-24-9;
 InChIKey    VMPHSYLJUKZBJJ-UHFFFAOYSA-N;
 MW          639.015;      // g/mol [origin=calculated method=formula-sum]
 Tc          899.00;      // K   [origin=measured]
-Tm          319.69;      // K   [origin=measured]
+Tm          319.84;      // K   [origin=measured]
 liquidDensity
 {
     model         polynomial;   // measured-fit
-    coefficients  (1142.5252 -0.85544535 0.00024919356);
-    Trange        (319.7  550.0);
+    coefficients  (1142.522 -0.8554313 0.00024917827);
+    Trange        (319.8  550.0);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit
     coefficients  (0  0  6.1711551  0.004360372  -3.9698e-06);
-    Trange        (319.7  550.0);
+    Trange        (319.8  550.0);
 }
 liquidViscosity
 {
@@ -33,7 +33,7 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  319.7;
+        Tmin  319.8;
         Tmax  550.0;
     }
 }
@@ -46,17 +46,17 @@ liquidThermalConductivity
         C     -2.2494331;
         D     0.003099738;
         E     -5.3892e-06;
-        Tmin  319.7;
+        Tmin  319.8;
         Tmax  550.0;
     }
 }
 surfaceTension   // network, screening only
 {
-    A     0.07021576;
+    A     0.070199626;
     B     0;
     Tc    899.00;
-    n     2.0096;
-    Tmin  319.7;
+    n     2.0093;
+    Tmin  319.8;
     Tmax  550.0;
 }
 idealGasHeatCapacity

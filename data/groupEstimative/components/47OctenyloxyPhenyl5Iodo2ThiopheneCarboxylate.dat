@@ -13,21 +13,34 @@ Tm          324.90;      // K   [origin=measured]
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1714.6525 -1.5579572 0.00052836273);
+    coefficients  (1714.6575 -1.5579764 0.00052837308);
     Trange        (324.9  550.0);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
-    coefficients  (0  0  6.1806377  0.00125009  0);
+    coefficients  (0  0  6.1806335  0.0012501  0);
     Trange        (324.9  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.0097866;
+        D     2.323e-05;
+        E     0;
+        Tmin  324.9;
+        Tmax  550.0;
+    }
 }
 surfaceTension   // network, screening only
 {
-    A     0.08397016;
+    A     0.083970349;
     B     0;
     Tc    1153.85;
-    n     2.50474;
+    n     2.50475;
     Tmin  324.9;
     Tmax  550.0;
 }

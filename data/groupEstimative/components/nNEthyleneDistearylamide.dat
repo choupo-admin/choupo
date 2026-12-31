@@ -9,9 +9,28 @@ formula     C38H76N2O2;
 reviewStatus interim;
 InChIKey    CTTQYAPJABFVMD-UHFFFAOYSA-N;
 MW          593.038;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (1235.3123 -1.2167122 0.00042806796);
+    Trange        (430.0  550.0);
+}
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  7.0526864  0.00058519  0);
     Trange        (430.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.06554;
+        D     -0.00171945;
+        E     0;
+        Tmin  430.0;
+        Tmax  550.0;
+    }
 }

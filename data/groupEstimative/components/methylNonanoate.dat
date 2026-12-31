@@ -11,8 +11,8 @@ CAS         1731-84-6;
 InChIKey    IJXHLVMUNBOGRR-UHFFFAOYSA-N;
 MW          172.268;      // g/mol [origin=calculated method=formula-sum]
 Tc          665.00;      // K   [origin=measured]
-Pc          21.178;      // bar [origin=predictive method=joback]
-omega       0.5313;      // -   [origin=derived method=lee-kesler]
+Pc          20.600;      // bar [origin=measured]
+omega       0.5170;      // -   [origin=derived method=lee-kesler]
 Tb          484.61;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      49163.5;      // J/mol [origin=derived method=Clapeyron]
 Tm          238.72;      // K   [origin=measured]
@@ -63,7 +63,7 @@ liquidThermalConductivity
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.054259863;
+    A     0.054259816;
     B     0;
     Tc    665.00;
     n     1.15722;

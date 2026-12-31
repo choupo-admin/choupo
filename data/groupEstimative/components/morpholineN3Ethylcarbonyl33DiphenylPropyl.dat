@@ -9,21 +9,40 @@ formula     C22H27NO2;
 reviewStatus interim;
 InChIKey    SXKOCXTXIUNMEN-UHFFFAOYSA-N;
 MW          337.463;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (1378.5675 -1.1023771 0.00034800786);
+    Trange        (200.0  550.0);
+}
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
-    coefficients  (0  0  6.1063546  0.0008906  0);
+    coefficients  (0  0  6.1063516  0.0008906  0);
     Trange        (200.0  550.0);
 }
 liquidViscosity
 {
     chemsepEq101   // network, screening only
     {
-        A     -16.649738;
-        B     4248.7871;
+        A     -16.649704;
+        B     4248.7744;
         C     0;
         D     0;
         E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9544804;
+        D     3.382e-05;
+        E     0;
         Tmin  200.0;
         Tmax  550.0;
     }

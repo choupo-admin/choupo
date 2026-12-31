@@ -10,9 +10,37 @@ reviewStatus interim;
 InChIKey    CBNSBRVOBGWOBM-UHFFFAOYSA-N;
 MW          368.817;      // g/mol [origin=calculated method=formula-sum]
 Tm          468.15;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (1564.9403 -1.3057781 0.00040101215);
+    Trange        (468.1  550.0);
+}
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  6.1794935  0.00084019  0);
     Trange        (468.1  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9490476;
+        D     0.00013138;
+        E     0;
+        Tmin  468.1;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.079485658;
+    B     0;
+    Tc    1153.85;
+    n     2.53915;
+    Tmin  468.1;
+    Tmax  550.0;
 }

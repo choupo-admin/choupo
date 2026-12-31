@@ -35,6 +35,28 @@ liquidHeatCapacity
     coefficients  (0  0  5.3404021  0.00152267  0);
     Trange        (390.0  624.5);
 }
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.6114604;
+        D     -0.00024743;
+        E     0;
+        Tmin  390.0;
+        Tmax  624.5;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.070469184;
+    B     0;
+    Tc    960.79;
+    n     1.03914;
+    Tmin  390.0;
+    Tmax  624.5;
+}
 groups
 {
     unifac ( { group ACH; count 2; } { group AC; count 3; } { group ACOH; count 1; } { group CHO; count 1; } { group CH3O; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)

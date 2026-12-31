@@ -11,29 +11,29 @@ CAS         629-41-4;
 InChIKey    OEIJHBUUFURJLI-UHFFFAOYSA-N;
 MW          146.230;      // g/mol [origin=calculated method=formula-sum]
 Tc          752.00;      // K   [origin=measured]
-Pc          30.796;      // bar [origin=predictive method=joback]
-omega       0.7110;      // -   [origin=derived method=lee-kesler]
+Pc          27.000;      // bar [origin=measured]
+omega       0.6440;      // -   [origin=derived method=lee-kesler]
 Tb          547.00;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      65845.6;      // J/mol [origin=derived method=Clapeyron]
-Tm          332.75;      // K   [origin=measured]
+Tm          333.05;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
     coefficients  (4.6419109  1869.913  -143.671);
-    Trange        (332.8  567.0);
+    Trange        (333.1  567.0);
 }
 liquidDensity
 {
     model         polynomial;   // network, expected within the project tolerance
-    coefficients  (1243.3111 -1.0550701 0.00033877398);
-    Trange        (332.8  547.0);
+    coefficients  (1243.3013 -1.0550273 0.00033872782);
+    Trange        (333.1  547.0);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit
     coefficients  (0  0  4.8103774  0.0033178  0);
-    Trange        (332.8  547.0);
+    Trange        (333.1  547.0);
 }
 liquidViscosity
 {
@@ -44,17 +44,30 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  332.8;
+        Tmin  333.1;
+        Tmax  547.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.1733946;
+        D     -0.00149772;
+        E     0;
+        Tmin  333.1;
         Tmax  547.0;
     }
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.053753228;
+    A     0.053732764;
     B     0;
     Tc    752.00;
-    n     0.883765;
-    Tmin  332.8;
+    n     0.883401;
+    Tmin  333.1;
     Tmax  547.0;
 }
 idealGasHeatCapacity

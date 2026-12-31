@@ -48,7 +48,7 @@ liquidViscosity
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.058147643;
+    A     0.058147585;
     B     0;
     Tc    818.79;
     n     0.875877;

@@ -10,3 +10,12 @@ reviewStatus interim;
 InChIKey    SKYPICGUAIZFFW-UHFFFAOYSA-N;
 MW          356.385;      // g/mol [origin=calculated method=formula-sum]
 Tm          534.30;      // K   [origin=measured]
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.095142849;
+    B     0;
+    Tc    1153.85;
+    n     2.97301;
+    Tmin  534.3;
+    Tmax  564.3;
+}

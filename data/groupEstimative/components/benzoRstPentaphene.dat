@@ -10,13 +10,13 @@ reviewStatus interim;
 CAS         189-55-9;
 InChIKey    TUGYIJVAYAHHHM-UHFFFAOYSA-N;
 MW          302.376;      // g/mol [origin=calculated method=formula-sum]
-Tm          556.77;      // K   [origin=measured]
+Tm          556.80;      // K   [origin=measured]
 surfaceTension   // network, screening only
 {
-    A     0.064342483;
+    A     0.064339089;
     B     0;
     Tc    1153.85;
-    n     1.79396;
+    n     1.79388;
     Tmin  556.8;
     Tmax  586.8;
 }

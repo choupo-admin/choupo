@@ -11,6 +11,12 @@ CAS         298-57-7;
 InChIKey    DERZBLKQOCDDDZ-JLHYYAGUSA-N;
 MW          368.524;      // g/mol [origin=calculated method=formula-sum]
 Tm          394.54;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (1393.5138 -1.159485 0.00036117495);
+    Trange        (394.5  550.0);
+}
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit
@@ -26,6 +32,19 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
+        Tmin  394.5;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9890316;
+        D     0.00017933;
+        E     0;
         Tmin  394.5;
         Tmax  550.0;
     }

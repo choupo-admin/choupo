@@ -11,11 +11,11 @@ CAS         144-19-4;
 InChIKey    JCTXKRPTIMZBJT-UHFFFAOYSA-N;
 MW          146.230;      // g/mol [origin=calculated method=formula-sum]
 Tc          708.20;      // K   [origin=measured]
-Pc          32.028;      // bar [origin=predictive method=joback]
-omega       0.5448;      // -   [origin=derived method=lee-kesler]
+Pc          31.100;      // bar [origin=measured]
+omega       0.5316;      // -   [origin=derived method=lee-kesler]
 Tb          499.86;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      55974.2;      // J/mol [origin=derived method=Clapeyron]
-Tm          328.32;      // K   [origin=measured]
+Tm          328.30;      // K   [origin=measured]
 
 vaporPressure
 {
@@ -26,7 +26,7 @@ vaporPressure
 liquidDensity
 {
     model         polynomial;   // network, expected within the project tolerance
-    coefficients  (1317.1585 -1.2486788 0.00044316953);
+    coefficients  (1317.1596 -1.2486837 0.00044317517);
     Trange        (328.3  499.9);
 }
 liquidHeatCapacity
@@ -50,10 +50,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.047004028;
+    A     0.047005481;
     B     0;
     Tc    708.20;
-    n     0.821876;
+    n     0.821907;
     Tmin  328.3;
     Tmax  499.9;
 }

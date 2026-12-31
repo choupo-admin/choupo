@@ -9,8 +9,8 @@ formula     C12H20O2Si;
 reviewStatus interim;
 InChIKey    KCYXGTXDSAGGMT-UHFFFAOYSA-N;
 MW          224.375;      // g/mol [origin=calculated method=formula-sum]
-Tb          512.65;      // K   [origin=derived method=vapour-pressure law]
-HvapTb      51882.5;      // J/mol [origin=derived method=Clapeyron]
+Tb          512.72;      // K   [origin=measured]
+HvapTb      51880.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
@@ -21,7 +21,7 @@ vaporPressure
 liquidDensity
 {
     model         polynomial;   // network, expected within the project tolerance
-    coefficients  (1275.8232 -1.2451727 0.00046601804);
+    coefficients  (1275.8218 -1.2451629 0.00046600284);
     Trange        (200.0  512.7);
 }
 liquidHeatCapacity
@@ -58,10 +58,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.063654254;
+    A     0.063653143;
     B     0;
-    Tc    788.70;
-    n     1.74669;
+    Tc    788.80;
+    n     1.74696;
     Tmin  200.0;
     Tmax  512.7;
 }

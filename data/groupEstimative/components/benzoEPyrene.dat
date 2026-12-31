@@ -10,14 +10,14 @@ reviewStatus interim;
 CAS         192-97-2;
 InChIKey    TXVHTIQJNYSSKO-UHFFFAOYSA-N;
 MW          252.316;      // g/mol [origin=calculated method=formula-sum]
-Tm          453.15;      // K   [origin=measured]
+Tm          452.85;      // K   [origin=measured]
 surfaceTension   // network, screening only
 {
-    A     0.063415305;
+    A     0.063427737;
     B     0;
     Tc    1153.85;
-    n     1.48224;
-    Tmin  453.1;
+    n     1.48257;
+    Tmin  452.9;
     Tmax  550.0;
 }
 standardThermochemistry

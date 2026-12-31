@@ -13,25 +13,25 @@ MW          222.462;      // g/mol [origin=calculated method=formula-sum]
 // no Joback value: the groups below do not cover the whole molecule
 Tb          408.56;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      35821.9;      // J/mol [origin=derived method=Clapeyron]
-Tm          336.85;      // K   [origin=measured]
+Tm          338.20;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
     coefficients  (4.0390137  1451.2166  -48.7503);
-    Trange        (336.8  428.6);
+    Trange        (338.2  428.6);
 }
 liquidDensity
 {
     model         polynomial;   // measured-fit
-    coefficients  (1455.6215 -2.042125 0.0010035877);
-    Trange        (336.8  408.6);
+    coefficients  (1455.4683 -2.0413185 0.0010025285);
+    Trange        (338.2  408.6);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit
     coefficients  (0  0  5.5505561  0.001561166  -6.809e-07);
-    Trange        (336.8  408.6);
+    Trange        (338.2  408.6);
 }
 liquidViscosity
 {
@@ -42,7 +42,7 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  336.8;
+        Tmin  338.2;
         Tmax  408.6;
     }
 }
@@ -55,17 +55,17 @@ liquidThermalConductivity
         C     -1.4376856;
         D     -0.00244567;
         E     0;
-        Tmin  336.8;
+        Tmin  338.2;
         Tmax  408.6;
     }
 }
 surfaceTension   // measured-fit
 {
-    A     0.038060205;
+    A     0.037943834;
     B     0;
     Tc    628.55;
-    n     1.3044;
-    Tmin  336.8;
+    n     1.3012;
+    Tmin  338.2;
     Tmax  408.6;
 }
 groups

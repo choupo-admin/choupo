@@ -11,8 +11,8 @@ CAS         105-08-8;
 InChIKey    YIMQCDZDWXUDCA-UHFFFAOYSA-N;
 MW          144.214;      // g/mol [origin=calculated method=formula-sum]
 Tc          800.30;      // K   [origin=measured]
-Pc          37.638;      // bar [origin=predictive method=joback]
-omega       0.4870;      // -   [origin=derived method=lee-kesler]
+Pc          40.000;      // bar [origin=measured]
+omega       0.5118;      // -   [origin=derived method=lee-kesler]
 Tb          551.50;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      63526.0;      // J/mol [origin=derived method=Clapeyron]
 
@@ -33,6 +33,19 @@ liquidHeatCapacity
     model         chemsepCp16;   // network, expected within the project tolerance
     coefficients  (0  0  5.3053306  0.00150522  0);
     Trange        (320.0  551.5);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.4468208;
+        D     -0.00088836;
+        E     0;
+        Tmin  320.0;
+        Tmax  551.5;
+    }
 }
 surfaceTension   // network, screening only
 {

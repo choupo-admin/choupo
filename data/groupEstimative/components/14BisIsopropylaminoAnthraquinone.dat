@@ -9,9 +9,24 @@ formula     C20H22N2O2;
 reviewStatus interim;
 InChIKey    BLFZMXOCPASACY-UHFFFAOYSA-N;
 MW          322.408;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (1463.3057 -1.1306135 0.00032971503);
+    Trange        (430.0  550.0);
+}
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  6.2475395  0.00036285  0);
     Trange        (430.0  550.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.07184882;
+    B     0;
+    Tc    1153.85;
+    n     2.25983;
+    Tmin  430.0;
+    Tmax  550.0;
 }

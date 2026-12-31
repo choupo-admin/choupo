@@ -14,46 +14,59 @@ Pc          27.701;      // bar [origin=predictive method=joback]
 omega       0.7228;      // -   [origin=derived method=lee-kesler]
 Tb          653.63;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      36336.9;      // J/mol [origin=derived method=Clapeyron]
-Tm          429.02;      // K   [origin=measured]
+Tm          428.40;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
     coefficients  (2.4561954  1351.6449  -102.042);
-    Trange        (429.0  673.6);
+    Trange        (428.4  673.6);
 }
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1560.3429 -1.2980418 0.00039192484);
-    Trange        (429.0  653.6);
+    coefficients  (1560.3754 -1.298153 0.00039202899);
+    Trange        (428.4  653.6);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
-    coefficients  (0  0  5.7617836  0.00110168  0);
-    Trange        (429.0  653.6);
+    coefficients  (0  0  5.7617878  0.00110167  0);
+    Trange        (428.4  653.6);
 }
 liquidViscosity
 {
     chemsepEq101   // network, screening only
     {
         A     -17.369373;
-        B     4751.6226;
+        B     4751.624;
         C     0;
         D     0;
         E     1;
-        Tmin  429.0;
+        Tmin  428.4;
+        Tmax  653.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.6964044;
+        D     -0.00052283;
+        E     0;
+        Tmin  428.4;
         Tmax  653.6;
     }
 }
 surfaceTension   // network, screening only
 {
-    A     0.055092715;
+    A     0.055131844;
     B     0;
     Tc    1005.58;
-    n     1.34904;
-    Tmin  429.0;
+    n     1.34983;
+    Tmin  428.4;
     Tmax  653.6;
 }
 idealGasHeatCapacity

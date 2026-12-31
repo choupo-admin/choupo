@@ -40,6 +40,15 @@ liquidViscosity
         Tmax  565.6;
     }
 }
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.052250065;
+    B     0;
+    Tc    870.16;
+    n     0.631839;
+    Tmin  500.0;
+    Tmax  565.6;
+}
 standardThermochemistry
 {
     origin    predictive;

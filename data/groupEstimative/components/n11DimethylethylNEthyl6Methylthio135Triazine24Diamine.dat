@@ -9,25 +9,38 @@ formula     C10H19N5S;
 reviewStatus interim;
 InChIKey    IROINLKCQGIITA-UHFFFAOYSA-N;
 MW          241.357;      // g/mol [origin=calculated method=formula-sum]
-Tm          376.00;      // K   [origin=measured]
+Tm          375.90;      // K   [origin=measured]
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1491.1977 -1.4935461 0.00053926914);
-    Trange        (376.0  550.0);
+    coefficients  (1491.2045 -1.4935747 0.00053929882);
+    Trange        (375.9  550.0);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
     coefficients  (0  0  5.8394643  0.00114703  0);
-    Trange        (376.0  550.0);
+    Trange        (375.9  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5430172;
+        D     -0.00072509;
+        E     0;
+        Tmin  375.9;
+        Tmax  550.0;
+    }
 }
 surfaceTension   // network, screening only
 {
-    A     0.075016631;
+    A     0.075023638;
     B     0;
     Tc    1153.85;
-    n     2.44706;
-    Tmin  376.0;
+    n     2.44722;
+    Tmin  375.9;
     Tmax  550.0;
 }

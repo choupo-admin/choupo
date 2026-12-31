@@ -37,14 +37,23 @@ liquidViscosity
 {
     chemsepEq101   // network, screening only
     {
-        A     -14.19655;
-        B     3088.219;
+        A     -14.196552;
+        B     3088.2195;
         C     0;
         D     0;
         E     1;
         Tmin  200.0;
         Tmax  608.8;
     }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.092899399;
+    B     0;
+    Tc    936.56;
+    n     1.74035;
+    Tmin  200.0;
+    Tmax  608.8;
 }
 idealGasHeatCapacity
 {

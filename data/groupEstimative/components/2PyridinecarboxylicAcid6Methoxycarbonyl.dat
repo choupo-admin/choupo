@@ -33,6 +33,19 @@ liquidHeatCapacity
     coefficients  (0  0  5.2821016  0.00154195  0);
     Trange        (200.0  652.2);
 }
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.507716;
+        D     -0.000706;
+        E     0;
+        Tmin  200.0;
+        Tmax  652.2;
+    }
+}
 surfaceTension   // network, screening only
 {
     A     0.088018295;

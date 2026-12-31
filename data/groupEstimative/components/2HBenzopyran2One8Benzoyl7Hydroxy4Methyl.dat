@@ -9,11 +9,39 @@ formula     C17H12O4;
 reviewStatus interim;
 InChIKey    RKARRKKWKBCKLN-UHFFFAOYSA-N;
 MW          280.279;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (1659.4304 -1.4660595 0.00050148678);
+    Trange        (200.0  550.0);
+}
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
-    coefficients  (0  0  5.8869891  0.00090511  0);
+    coefficients  (0  0  5.8869965  0.00090509  0);
     Trange        (200.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.8703654;
+        D     0.00016212;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.093763911;
+    B     0;
+    Tc    1153.85;
+    n     2.34911;
+    Tmin  200.0;
+    Tmax  550.0;
 }
 idealGasHeatCapacity
 {

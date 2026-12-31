@@ -9,12 +9,12 @@ formula     C4H5N;
 reviewStatus interim;
 InChIKey    KAESVJOAVNADME-UHFFFAOYSA-N;
 MW          67.091;      // g/mol [origin=calculated method=formula-sum]
-Tc          639.70;      // K   [origin=measured]
+Tc          639.10;      // K   [origin=measured]
 Pc          59.907;      // bar [origin=predictive method=joback]
-omega       0.2766;      // -   [origin=derived method=lee-kesler]
+omega       0.2798;      // -   [origin=derived method=lee-kesler]
 Tb          403.14;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      39292.0;      // J/mol [origin=derived method=Clapeyron]
-Tm          249.70;      // K   [origin=measured]
+Tm          249.67;      // K   [origin=measured]
 
 vaporPressure
 {
@@ -25,7 +25,7 @@ vaporPressure
 liquidDensity
 {
     model         polynomial;   // measured-fit
-    coefficients  (1120.9452 -0.21027727 -0.0010405405);
+    coefficients  (1120.9398 -0.21024568 -0.0010405866);
     Trange        (249.7  403.1);
 }
 liquidHeatCapacity
@@ -49,10 +49,10 @@ liquidViscosity
 }
 surfaceTension   // network, screening only
 {
-    A     0.069235096;
+    A     0.06920891;
     B     0;
-    Tc    639.70;
-    n     0.970442;
+    Tc    639.10;
+    n     0.968551;
     Tmin  249.7;
     Tmax  403.1;
 }

@@ -11,12 +11,12 @@ CAS         100-52-7;
 InChIKey    HUMNYLRZRPPJDN-UHFFFAOYSA-N;
 MW          106.124;      // g/mol [origin=calculated method=formula-sum]
 // no Joback value: the groups below do not cover the whole molecule
-Tc          692.50;      // K   [origin=measured]
+Tc          692.00;      // K   [origin=measured]
 Pc          45.347;      // bar [origin=predictive method=joback]
-omega       0.3160;      // -   [origin=derived method=lee-kesler]
+omega       0.3188;      // -   [origin=derived method=lee-kesler]
 Tb          451.90;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      43335.7;      // J/mol [origin=derived method=Clapeyron]
-Tm          216.02;      // K   [origin=measured]
+Tm          216.01;      // K   [origin=measured]
 
 vaporPressure
 {
@@ -27,7 +27,7 @@ vaporPressure
 liquidDensity
 {
     model         polynomial;   // measured-fit
-    coefficients  (1288.5856 -0.72879212 -0.00032137105);
+    coefficients  (1288.5845 -0.72878589 -0.00032137973);
     Trange        (216.0  451.9);
 }
 liquidHeatCapacity
@@ -64,10 +64,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only
 {
-    A     0.067272316;
+    A     0.067255288;
     B     0;
-    Tc    692.50;
-    n     0.936432;
+    Tc    692.00;
+    n     0.935048;
     Tmin  216.0;
     Tmax  451.9;
 }

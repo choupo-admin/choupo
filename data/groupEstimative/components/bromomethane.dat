@@ -15,7 +15,7 @@ Pc          64.515;      // bar [origin=predictive method=joback]
 omega       0.1921;      // -   [origin=derived method=lee-kesler]
 Tb          275.46;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      24835.9;      // J/mol [origin=derived method=Clapeyron]
-Tm          179.47;      // K   [origin=measured]
+Tm          179.50;      // K   [origin=measured]
 
 vaporPressure
 {
@@ -38,6 +38,19 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
+        Tmin  200.0;
+        Tmax  275.5;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5291928;
+        D     -0.00257426;
+        E     0;
         Tmin  200.0;
         Tmax  275.5;
     }

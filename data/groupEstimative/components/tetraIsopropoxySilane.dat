@@ -16,6 +16,8 @@ CAS         1992-48-9;
 InChIKey    ZUEKXCXHTXJYAR-UHFFFAOYSA-N;
 jobackIncomplete   true;   // group atoms do not close the formula
 MW          264.437;      // g/mol [origin=calculated method=formula-sum]
+Tc          587.00;      // K   [origin=measured]
+Pc          13.100;      // bar [origin=measured]
 // no Joback value: the groups below do not cover the whole molecule
 
 groups

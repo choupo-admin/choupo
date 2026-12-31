@@ -10,6 +10,19 @@ reviewStatus interim;
 CAS         21248-00-0;
 InChIKey    MJSYSGSEEADMTK-UHFFFAOYSA-N;
 MW          331.212;      // g/mol [origin=calculated method=formula-sum]
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.3360104;
+        D     0.00072462;
+        E     0;
+        Tmin  500.0;
+        Tmax  550.0;
+    }
+}
 surfaceTension   // network, screening only
 {
     A     0.071141873;

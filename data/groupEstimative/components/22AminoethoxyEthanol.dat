@@ -11,8 +11,8 @@ CAS         929-06-6;
 InChIKey    GIAFURWZWWWBQT-UHFFFAOYSA-N;
 MW          105.137;      // g/mol [origin=calculated method=formula-sum]
 Tc          721.20;      // K   [origin=measured]
-Pc          46.277;      // bar [origin=predictive method=joback]
-omega       0.5533;      // -   [origin=derived method=lee-kesler]
+Pc          48.000;      // bar [origin=measured]
+omega       0.5680;      // -   [origin=derived method=lee-kesler]
 Tb          495.30;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      54042.2;      // J/mol [origin=derived method=Clapeyron]
 

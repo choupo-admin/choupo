@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         307-45-9;
 InChIKey    BPHQIXJDBIHMLT-UHFFFAOYSA-N;
 MW          538.066;      // g/mol [origin=calculated method=formula-sum]
-Tc          542.40;      // K   [origin=measured]
-Pc          11.276;      // bar [origin=predictive method=joback]
-omega       0.4745;      // -   [origin=derived method=lee-kesler]
+Tc          542.00;      // K   [origin=measured]
+Pc          14.500;      // bar [origin=measured]
+omega       0.6409;      // -   [origin=derived method=lee-kesler]
 Tb          414.66;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      39196.9;      // J/mol [origin=derived method=Clapeyron]
 
@@ -21,6 +21,12 @@ vaporPressure
     model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
     coefficients  (3.8724023  1255.613  -89.9323);
     Trange        (320.0  434.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (2342.6461 -2.0430151 0.00069572976);
+    Trange        (320.0  414.7);
 }
 liquidHeatCapacity
 {
@@ -56,10 +62,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only
 {
-    A     0.033641561;
+    A     0.03360667;
     B     0;
-    Tc    542.40;
-    n     0.924434;
+    Tc    542.00;
+    n     0.922227;
     Tmin  320.0;
     Tmax  414.7;
 }

@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         1120-72-5;
 InChIKey    ZIXLDMFVRPABBX-UHFFFAOYSA-N;
 MW          98.145;      // g/mol [origin=calculated method=formula-sum]
-Tc          631.00;      // K   [origin=measured]
+Tc          630.90;      // K   [origin=measured]
 Pc          40.108;      // bar [origin=predictive method=joback]
-omega       0.3697;      // -   [origin=derived method=lee-kesler]
+omega       0.3704;      // -   [origin=derived method=lee-kesler]
 Tb          421.71;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      38961.5;      // J/mol [origin=derived method=Clapeyron]
 
@@ -25,21 +25,21 @@ vaporPressure
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1208.5954 -1.0699481 0.00038013605);
+    coefficients  (1208.5917 -1.0699337 0.00038012767);
     Trange        (200.0  421.7);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
-    coefficients  (0  0  4.6824581  0.00167383  0);
+    coefficients  (0  0  4.6824613  0.00167382  0);
     Trange        (200.0  421.7);
 }
 liquidViscosity
 {
     chemsepEq101   // network, expected within the project tolerance
     {
-        A     -11.049028;
-        B     1245.3873;
+        A     -11.04903;
+        B     1245.3878;
         C     0;
         D     0;
         E     1;
@@ -62,10 +62,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.064299698;
+    A     0.06429491;
     B     0;
-    Tc    631.00;
-    n     1.10746;
+    Tc    630.90;
+    n     1.10709;
     Tmin  200.0;
     Tmax  421.7;
 }

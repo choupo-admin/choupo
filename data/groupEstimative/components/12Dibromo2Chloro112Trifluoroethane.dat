@@ -9,9 +9,9 @@ formula     C2Br2ClF3;
 reviewStatus interim;
 InChIKey    OVZATIUQXBLIQT-UHFFFAOYSA-N;
 MW          276.274;      // g/mol [origin=calculated method=formula-sum]
-Tc          560.70;      // K   [origin=measured]
-Pc          50.586;      // bar [origin=predictive method=joback]
-omega       0.3237;      // -   [origin=derived method=lee-kesler]
+Tc          560.85;      // K   [origin=measured]
+Pc          35.300;      // bar [origin=measured]
+omega       0.2061;      // -   [origin=derived method=lee-kesler]
 Tb          363.20;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      32079.9;      // J/mol [origin=derived method=Clapeyron]
 
@@ -46,12 +46,25 @@ liquidViscosity
         Tmax  363.2;
     }
 }
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.833403;
+        D     -0.00287325;
+        E     0;
+        Tmin  330.0;
+        Tmax  363.2;
+    }
+}
 surfaceTension   // network, screening only
 {
-    A     0.10678708;
+    A     0.1068406;
     B     0;
-    Tc    560.70;
-    n     2.06277;
+    Tc    560.85;
+    n     2.06422;
     Tmin  330.0;
     Tmax  363.2;
 }

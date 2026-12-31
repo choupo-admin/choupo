@@ -11,8 +11,8 @@ CAS         3648-21-3;
 InChIKey    JQCXWCOOWVGKMT-UHFFFAOYSA-N;
 MW          362.510;      // g/mol [origin=calculated method=formula-sum]
 Tc          830.00;      // K   [origin=measured]
-Pc          11.082;      // bar [origin=predictive method=joback]
-omega       1.6765;      // -   [origin=derived method=lee-kesler]
+Pc          12.400;      // bar [origin=measured]
+omega       1.8090;      // -   [origin=derived method=lee-kesler]
 Tb          705.73;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      68257.7;      // J/mol [origin=derived method=Clapeyron]
 

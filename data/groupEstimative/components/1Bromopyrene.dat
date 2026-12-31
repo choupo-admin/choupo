@@ -10,11 +10,17 @@ reviewStatus interim;
 CAS         1714-29-0;
 InChIKey    HYGLETVERPVXOS-UHFFFAOYSA-N;
 MW          281.152;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (1769.8398 -1.1327925 0.00028319183);
+    Trange        (450.0  550.0);
+}
 liquidViscosity
 {
     chemsepEq101   // network, screening only
     {
-        A     -12.18757;
+        A     -12.187571;
         B     2575.0293;
         C     0;
         D     0;
@@ -29,8 +35,8 @@ liquidThermalConductivity
     {
         A     0;
         B     0;
-        C     -2.3221804;
-        D     0.00047032;
+        C     -2.3221762;
+        D     0.00047031;
         E     0;
         Tmin  450.0;
         Tmax  550.0;
@@ -38,10 +44,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only
 {
-    A     0.070142623;
+    A     0.070142425;
     B     0;
     Tc    1153.85;
-    n     1.59693;
+    n     1.59692;
     Tmin  450.0;
     Tmax  550.0;
 }

@@ -13,12 +13,12 @@ Tm          403.40;      // K   [origin=measured]
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1794.4027 -2.0014582 0.00077851184);
+    coefficients  (1794.3893 -2.001416 0.00077848753);
     Trange        (403.4  550.0);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
-    coefficients  (0  0  6.4396649  0.00042269  0);
+    coefficients  (0  0  6.4396743  0.00042267  0);
     Trange        (403.4  550.0);
 }

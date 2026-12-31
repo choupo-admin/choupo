@@ -11,10 +11,10 @@ CAS         84-74-2;
 InChIKey    DOIRQSBPFJWKBE-UHFFFAOYSA-N;
 MW          278.348;      // g/mol [origin=calculated method=formula-sum]
 Tc          797.00;      // K   [origin=measured]
-Pc          16.963;      // bar [origin=predictive method=joback]
-omega       0.7879;      // -   [origin=derived method=lee-kesler]
-Tb          613.20;      // K   [origin=derived method=vapour-pressure law]
-HvapTb      61672.0;      // J/mol [origin=derived method=Clapeyron]
+Pc          16.600;      // bar [origin=measured]
+omega       0.7736;      // -   [origin=derived method=lee-kesler]
+Tb          613.25;      // K   [origin=measured]
+HvapTb      61670.0;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
@@ -25,7 +25,7 @@ vaporPressure
 liquidDensity
 {
     model         polynomial;   // measured-fit
-    coefficients  (1344.1286 -1.118035 0.00035513525);
+    coefficients  (1344.1276 -1.1180291 0.0003551277);
     Trange        (240.0  613.2);
 }
 liquidHeatCapacity

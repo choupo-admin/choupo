@@ -11,8 +11,8 @@ CAS         5878-19-3;
 InChIKey    CUZLJOLBIRPEFB-UHFFFAOYSA-N;
 MW          88.106;      // g/mol [origin=calculated method=formula-sum]
 Tc          584.00;      // K   [origin=measured]
-Pc          41.303;      // bar [origin=predictive method=joback]
-omega       0.2535;      // -   [origin=derived method=lee-kesler]
+Pc          42.100;      // bar [origin=measured]
+omega       0.2596;      // -   [origin=derived method=lee-kesler]
 Tb          377.82;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      35839.1;      // J/mol [origin=derived method=Clapeyron]
 

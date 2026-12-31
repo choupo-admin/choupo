@@ -9,4 +9,10 @@ formula     C21H20O6;
 reviewStatus interim;
 InChIKey    VFLDPWHFBUODDF-FCXRPNKRSA-N;
 MW          368.385;      // g/mol [origin=calculated method=formula-sum]
-Tm          456.15;      // K   [origin=measured]
+Tm          455.35;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (2177.3961 -2.8781435 0.0012518332);
+    Trange        (455.4  550.0);
+}

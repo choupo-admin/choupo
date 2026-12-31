@@ -12,27 +12,27 @@ MW          154.253;      // g/mol [origin=calculated method=formula-sum]
 Tc          660.81;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          30.190;      // bar [origin=predictive method=joback]
 omega       0.3376;      // -   [origin=derived method=lee-kesler]
-Tb          449.39;      // K   [origin=derived method=vapour-pressure law]
-HvapTb      40033.2;      // J/mol [origin=derived method=Clapeyron]
+Tb          449.20;      // K   [origin=measured]
+HvapTb      40039.2;      // J/mol [origin=derived method=Clapeyron]
 Tm          274.25;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
     coefficients  (3.9550229  1506.3227  -67.9755);
-    Trange        (274.2  469.4);
+    Trange        (274.2  469.2);
 }
 liquidDensity
 {
     model         polynomial;   // measured-fit
-    coefficients  (1215.6651 -1.1067867 0.00039117963);
-    Trange        (274.2  449.4);
+    coefficients  (1215.6691 -1.1068106 0.00039121449);
+    Trange        (274.2  449.2);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit
     coefficients  (0  0  5.1410798  0.001052924  1.6164e-06);
-    Trange        (274.2  449.4);
+    Trange        (274.2  449.2);
 }
 liquidViscosity
 {
@@ -44,15 +44,28 @@ liquidViscosity
         D     0;
         E     1;
         Tmin  274.2;
-        Tmax  449.4;
+        Tmax  449.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.7983894;
+        D     -0.00137918;
+        E     0;
+        Tmin  274.2;
+        Tmax  449.2;
     }
 }
 surfaceTension   // network, screening only
 {
-    A     0.052772964;
+    A     0.052774299;
     B     0;
-    Tc    691.37;
-    n     1.16558;
+    Tc    691.08;
+    n     1.16491;
     Tmin  274.2;
-    Tmax  449.4;
+    Tmax  449.2;
 }

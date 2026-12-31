@@ -10,8 +10,8 @@ reviewStatus interim;
 InChIKey    ROXLYQQDLJJEBE-UHFFFAOYSA-N;
 MW          246.438;      // g/mol [origin=calculated method=formula-sum]
 Tc          703.00;      // K   [origin=measured]
-Pc          14.479;      // bar [origin=predictive method=joback]
-omega       0.6484;      // -   [origin=derived method=lee-kesler]
+Pc          16.000;      // bar [origin=measured]
+omega       0.7129;      // -   [origin=derived method=lee-kesler]
 Tb          538.44;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      56255.7;      // J/mol [origin=derived method=Clapeyron]
 Tm          393.00;      // K   [origin=measured]
@@ -43,6 +43,19 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
+        Tmin  393.0;
+        Tmax  538.4;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9357806;
+        D     -0.00044762;
+        E     0;
         Tmin  393.0;
         Tmax  538.4;
     }

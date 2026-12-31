@@ -10,11 +10,26 @@ reviewStatus interim;
 CAS         483-18-1;
 InChIKey    AUVVAXYIELKVAI-CKBKHPSWSA-N;
 MW          480.649;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (1605.9806 -1.5578189 0.00055237884);
+    Trange        (350.0  550.0);
+}
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
     coefficients  (0  0  6.9257054  -0.00031292  0);
     Trange        (350.0  550.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.11032753;
+    B     0;
+    Tc    1153.85;
+    n     3.6801;
+    Tmin  350.0;
+    Tmax  550.0;
 }
 idealGasHeatCapacity
 {

@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         507-55-1;
 InChIKey    UJIGKESMIPTWJH-UHFFFAOYSA-N;
 MW          202.931;      // g/mol [origin=calculated method=formula-sum]
-Tc          484.88;      // K   [origin=measured]
+Tc          484.90;      // K   [origin=measured]
 Pc          32.320;      // bar [origin=predictive method=joback]
-omega       0.3313;      // -   [origin=derived method=lee-kesler]
+omega       0.3310;      // -   [origin=derived method=lee-kesler]
 Tb          327.24;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      29661.4;      // J/mol [origin=derived method=Clapeyron]
 
@@ -62,10 +62,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only
 {
-    A     0.16136536;
+    A     0.16137851;
     B     0;
-    Tc    484.88;
-    n     2.39705;
+    Tc    484.90;
+    n     2.39734;
     Tmin  220.0;
     Tmax  327.2;
 }

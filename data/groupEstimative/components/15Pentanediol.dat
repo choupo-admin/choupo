@@ -11,29 +11,29 @@ CAS         111-29-5;
 InChIKey    ALQSHHUCVQOPAS-UHFFFAOYSA-N;
 MW          104.149;      // g/mol [origin=calculated method=formula-sum]
 Tc          731.00;      // K   [origin=measured]
-Pc          43.626;      // bar [origin=predictive method=joback]
-omega       0.6909;      // -   [origin=derived method=lee-kesler]
+Pc          40.000;      // bar [origin=measured]
+omega       0.6517;      // -   [origin=derived method=lee-kesler]
 Tb          516.57;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      62047.6;      // J/mol [origin=derived method=Clapeyron]
-Tm          253.15;      // K   [origin=measured]
+Tm          251.20;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
     coefficients  (4.7690602  1868.108  -124.383);
-    Trange        (253.1  536.6);
+    Trange        (251.2  536.6);
 }
 liquidDensity
 {
     model         polynomial;   // measured-fit
-    coefficients  (1185.7152 -0.72997031 0.00018500135);
-    Trange        (253.1  516.6);
+    coefficients  (1185.7343 -0.73006537 0.00018511645);
+    Trange        (251.2  516.6);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit
     coefficients  (0  0  4.5121361  0.00313941  0);
-    Trange        (253.1  516.6);
+    Trange        (251.2  516.6);
 }
 liquidViscosity
 {
@@ -44,7 +44,7 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  253.1;
+        Tmin  251.2;
         Tmax  516.6;
     }
 }
@@ -57,17 +57,17 @@ liquidThermalConductivity
         C     -1.2484606;
         D     -0.00114087;
         E     0;
-        Tmin  253.1;
+        Tmin  251.2;
         Tmax  516.6;
     }
 }
 surfaceTension   // network, screening only
 {
-    A     0.060280175;
+    A     0.060393023;
     B     0;
     Tc    731.00;
-    n     0.836378;
-    Tmin  253.1;
+    n     0.83837;
+    Tmin  251.2;
     Tmax  516.6;
 }
 idealGasHeatCapacity

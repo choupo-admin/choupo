@@ -10,30 +10,30 @@ reviewStatus interim;
 CAS         110-89-4;
 InChIKey    NQRYJNQNLNOLGT-UHFFFAOYSA-N;
 MW          85.150;      // g/mol [origin=calculated method=formula-sum]
-Tc          594.10;      // K   [origin=measured]
-Pc          48.562;      // bar [origin=predictive method=joback]
-omega       0.2392;      // -   [origin=derived method=lee-kesler]
+Tc          594.22;      // K   [origin=measured]
+Pc          45.600;      // bar [origin=measured]
+omega       0.2195;      // -   [origin=derived method=lee-kesler]
 Tb          377.20;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      35620.7;      // J/mol [origin=derived method=Clapeyron]
-Tm          263.12;      // K   [origin=measured]
+Tm          262.10;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
     coefficients  (3.9356021  1180.9934  -76.6828);
-    Trange        (263.1  397.2);
+    Trange        (262.1  397.2);
 }
 liquidDensity
 {
     model         polynomial;   // measured-fit
-    coefficients  (995.44519 -0.030321144 -0.0014493036);
-    Trange        (263.1  377.2);
+    coefficients  (995.10116 -0.028234257 -0.0014524436);
+    Trange        (262.1  377.2);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit
     coefficients  (0  0  4.6524317  0.00181032  0);
-    Trange        (263.1  377.2);
+    Trange        (262.1  377.2);
 }
 liquidViscosity
 {
@@ -44,17 +44,30 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  263.1;
+        Tmin  262.1;
+        Tmax  377.2;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5923498;
+        D     -0.00141331;
+        E     0;
+        Tmin  262.1;
         Tmax  377.2;
     }
 }
 surfaceTension   // measured-fit
 {
-    A     0.061228675;
+    A     0.061328285;
     B     0;
-    Tc    594.10;
-    n     1.03636;
-    Tmin  263.1;
+    Tc    594.22;
+    n     1.03859;
+    Tmin  262.1;
     Tmax  377.2;
 }
 standardThermochemistry

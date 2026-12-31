@@ -13,14 +13,23 @@ MW          552.887;      // g/mol [origin=calculated method=formula-sum]
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1455.2287 -1.6032007 0.00061062814);
+    coefficients  (1455.2175 -1.6031776 0.00061061626);
     Trange        (450.0  550.0);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
-    coefficients  (0  0  6.9095744  0.00022595  0);
+    coefficients  (0  0  6.9095816  0.00022594  0);
     Trange        (450.0  550.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.084419429;
+    B     0;
+    Tc    1153.85;
+    n     3.25648;
+    Tmin  450.0;
+    Tmax  550.0;
 }
 idealGasHeatCapacity
 {

@@ -9,6 +9,19 @@ formula     C14H4Cl4O2;
 reviewStatus interim;
 InChIKey    FEXPLBGUHRVUIU-UHFFFAOYSA-N;
 MW          345.984;      // g/mol [origin=calculated method=formula-sum]
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.0812892;
+        D     -9.119e-05;
+        E     0;
+        Tmin  470.0;
+        Tmax  550.0;
+    }
+}
 surfaceTension   // network, screening only
 {
     A     0.085737722;

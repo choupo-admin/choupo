@@ -11,8 +11,8 @@ CAS         110-40-7;
 InChIKey    ONKUXPIBXRRIDU-UHFFFAOYSA-N;
 MW          258.358;      // g/mol [origin=calculated method=formula-sum]
 Tc          740.00;      // K   [origin=measured]
-Pc          15.355;      // bar [origin=predictive method=joback]
-omega       0.8252;      // -   [origin=derived method=lee-kesler]
+Pc          13.700;      // bar [origin=measured]
+omega       0.7453;      // -   [origin=derived method=lee-kesler]
 Tb          576.29;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      63582.4;      // J/mol [origin=derived method=Clapeyron]
 
@@ -31,15 +31,15 @@ liquidDensity
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
-    coefficients  (0  0  5.8207823  0.00126158  0);
+    coefficients  (0  0  5.8207781  0.00126159  0);
     Trange        (280.0  576.3);
 }
 liquidViscosity
 {
     chemsepEq101   // network, screening only
     {
-        A     -12.560209;
-        B     2183.1157;
+        A     -12.560204;
+        B     2183.1152;
         C     0;
         D     0;
         E     1;
@@ -62,7 +62,7 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only
 {
-    A     0.047239282;
+    A     0.047239235;
     B     0;
     Tc    740.00;
     n     0.966114;

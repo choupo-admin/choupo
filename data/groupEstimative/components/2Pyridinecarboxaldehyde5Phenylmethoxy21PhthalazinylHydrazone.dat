@@ -22,3 +22,12 @@ liquidHeatCapacity
     coefficients  (0  0  6.2526245  0.00080195  0);
     Trange        (433.2  550.0);
 }
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.10503004;
+    B     0;
+    Tc    1153.85;
+    n     3.06562;
+    Tmin  433.2;
+    Tmax  550.0;
+}

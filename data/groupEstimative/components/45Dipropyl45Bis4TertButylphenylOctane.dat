@@ -11,6 +11,12 @@ CAS         85668-72-0;
 InChIKey    JHALHDOCRWHJSQ-UHFFFAOYSA-N;
 MW          462.806;      // g/mol [origin=calculated method=formula-sum]
 Tm          419.00;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (1130.444 -0.78532977 0.00021097278);
+    Trange        (419.0  550.0);
+}
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
@@ -26,6 +32,19 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
+        Tmin  419.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9266874;
+        D     -0.00011108;
+        E     0;
         Tmin  419.0;
         Tmax  550.0;
     }

@@ -16,6 +16,7 @@ CAS         2037-26-5;
 InChIKey    YXFVVABEGXRONW-JGUCLWPXSA-N;
 jobackIncomplete   true;   // group atoms do not close the formula
 MW          100.189;      // g/mol [origin=calculated method=formula-sum]
+Tm          178.00;      // K   [origin=measured]
 // no Joback value: the groups below do not cover the whole molecule
 
 groups

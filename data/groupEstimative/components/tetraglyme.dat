@@ -11,8 +11,8 @@ CAS         143-24-8;
 InChIKey    ZUHZGEOKBKGPSW-UHFFFAOYSA-N;
 MW          222.281;      // g/mol [origin=calculated method=formula-sum]
 Tc          726.60;      // K   [origin=measured]
-Pc          19.527;      // bar [origin=predictive method=joback]
-omega       0.8000;      // -   [origin=derived method=lee-kesler]
+Pc          19.800;      // bar [origin=measured]
+omega       0.8088;      // -   [origin=derived method=lee-kesler]
 Tb          553.76;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      60064.6;      // J/mol [origin=derived method=Clapeyron]
 

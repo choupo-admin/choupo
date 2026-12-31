@@ -10,28 +10,28 @@ reviewStatus interim;
 CAS         630-76-2;
 InChIKey    PEQHIRFAKIASBK-UHFFFAOYSA-N;
 MW          320.435;      // g/mol [origin=calculated method=formula-sum]
-Tm          554.38;      // K   [origin=measured]
+Tm          554.20;      // K   [origin=measured]
 liquidViscosity
 {
     chemsepEq101   // network, screening only
     {
-        A     -13.992944;
-        B     3287.4631;
+        A     -13.992963;
+        B     3287.4807;
         C     0;
         D     0;
         E     1;
-        Tmin  554.4;
-        Tmax  584.4;
+        Tmin  554.2;
+        Tmax  584.2;
     }
 }
 surfaceTension   // network, screening only
 {
-    A     0.053728451;
+    A     0.053743777;
     B     0;
     Tc    1153.85;
-    n     1.43143;
-    Tmin  554.4;
-    Tmax  584.4;
+    n     1.43181;
+    Tmin  554.2;
+    Tmax  584.2;
 }
 idealGasHeatCapacity
 {

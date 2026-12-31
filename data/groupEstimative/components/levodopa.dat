@@ -29,6 +29,15 @@ liquidDensity
     coefficients  (1990.9866 -2.3026954 0.00086013031);
     Trange        (550.1  679.1);
 }
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.067482174;
+    B     0;
+    Tc    1044.71;
+    n     1.33491;
+    Tmin  550.1;
+    Tmax  679.1;
+}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]

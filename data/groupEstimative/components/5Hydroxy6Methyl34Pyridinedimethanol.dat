@@ -9,7 +9,22 @@ formula     C8H11NO3;
 reviewStatus interim;
 InChIKey    LXNHXLLTXMVWPM-UHFFFAOYSA-N;
 MW          169.180;      // g/mol [origin=calculated method=formula-sum]
-Tm          433.16;      // K   [origin=measured]
+Tm          433.18;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (1823.0465 -2.138708 0.00085718392);
+    Trange        (433.2  550.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.10781964;
+    B     0;
+    Tc    1153.85;
+    n     2.65328;
+    Tmin  433.2;
+    Tmax  550.0;
+}
 idealGasHeatCapacity
 {
     model         polynomial;   // network, screening only at 298.15 K; group-contribution shape

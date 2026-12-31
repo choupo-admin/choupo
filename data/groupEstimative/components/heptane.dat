@@ -9,12 +9,12 @@ formula     C7H16;
 reviewStatus interim;
 InChIKey    IMNFDUFMRHMDMM-UHFFFAOYSA-N;
 MW          100.205;      // g/mol [origin=calculated method=formula-sum]
-Tc          540.13;      // K   [origin=measured]
-Pc          27.995;      // bar [origin=predictive method=joback]
-omega       0.3247;      // -   [origin=derived method=lee-kesler]
+Tc          540.14;      // K   [origin=measured]
+Pc          27.400;      // bar [origin=measured]
+omega       0.3162;      // -   [origin=derived method=lee-kesler]
 Tb          368.74;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      32853.8;      // J/mol [origin=derived method=Clapeyron]
-Tm          182.60;      // K   [origin=measured]
+Tm          182.57;      // K   [origin=measured]
 
 vaporPressure
 {
@@ -62,10 +62,10 @@ liquidThermalConductivity
 }
 surfaceTension   // measured-fit
 {
-    A     0.049010092;
+    A     0.049010357;
     B     0;
-    Tc    540.13;
-    n     1.14761;
+    Tc    540.14;
+    n     1.14763;
     Tmin  200.0;
     Tmax  368.7;
 }

@@ -11,8 +11,8 @@ CAS         2456-28-2;
 InChIKey    LTSWUFKUZPPYEG-UHFFFAOYSA-N;
 MW          298.555;      // g/mol [origin=calculated method=formula-sum]
 Tc          768.00;      // K   [origin=measured]
-Pc          10.046;      // bar [origin=predictive method=joback]
-omega       1.0986;      // -   [origin=derived method=lee-kesler]
+Pc          10.300;      // bar [origin=measured]
+omega       1.1227;      // -   [origin=derived method=lee-kesler]
 Tb          633.76;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      61675.2;      // J/mol [origin=derived method=Clapeyron]
 

@@ -9,6 +9,12 @@ formula     C24H34N4O5;
 reviewStatus interim;
 InChIKey    GEEYRGKURBFCRN-UHFFFAOYSA-N;
 MW          458.559;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (1541.038 -1.480114 0.00054102613);
+    Trange        (200.0  550.0);
+}
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance

@@ -37,11 +37,24 @@ liquidViscosity
 {
     chemsepEq101   // network, expected within the project tolerance
     {
-        A     -13.760006;
-        B     2522.9849;
+        A     -13.760003;
+        B     2522.9836;
         C     0;
         D     0;
         E     1;
+        Tmin  200.0;
+        Tmax  440.7;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.0282916;
+        D     -0.00119262;
+        E     0;
         Tmin  200.0;
         Tmax  440.7;
     }

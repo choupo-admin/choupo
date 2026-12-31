@@ -12,6 +12,12 @@ InChIKey    RCYFOPUXRMOLQM-UHFFFAOYSA-N;
 MW          230.266;      // g/mol [origin=calculated method=formula-sum]
 // no Joback value: the groups below do not cover the whole molecule
 Tm          399.90;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (1524.0265 -1.0124522 0.0002633911);
+    Trange        (399.9  550.0);
+}
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
@@ -30,6 +36,28 @@ liquidViscosity
         Tmin  399.9;
         Tmax  550.0;
     }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.161556;
+        D     0.00061505;
+        E     0;
+        Tmin  399.9;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.072720139;
+    B     0;
+    Tc    1153.85;
+    n     1.56291;
+    Tmin  399.9;
+    Tmax  550.0;
 }
 groups
 {

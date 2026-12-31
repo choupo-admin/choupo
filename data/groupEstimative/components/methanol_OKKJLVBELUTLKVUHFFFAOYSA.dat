@@ -9,12 +9,12 @@ formula     CH4O;
 reviewStatus interim;
 InChIKey    OKKJLVBELUTLKV-UHFFFAOYSA-N;
 MW          32.042;      // g/mol [origin=calculated method=formula-sum]
-Tc          512.73;      // K   [origin=measured]
-Pc          66.966;      // bar [origin=predictive method=joback]
-omega       0.4864;      // -   [origin=derived method=lee-kesler]
-Tb          337.68;      // K   [origin=derived method=vapour-pressure law]
-HvapTb      37122.1;      // J/mol [origin=derived method=Clapeyron]
-Tm          175.43;      // K   [origin=measured]
+Tc          512.60;      // K   [origin=measured]
+Pc          81.200;      // bar [origin=measured]
+omega       0.5539;      // -   [origin=derived method=lee-kesler]
+Tb          337.69;      // K   [origin=measured]
+HvapTb      37121.5;      // J/mol [origin=derived method=Clapeyron]
+Tm          175.32;      // K   [origin=measured]
 
 vaporPressure
 {
@@ -25,7 +25,7 @@ vaporPressure
 liquidDensity
 {
     model         polynomial;   // measured-fit
-    coefficients  (-142.64452 6.9682866 -0.012909371);
+    coefficients  (-142.63979 6.9682488 -0.012909297);
     Trange        (200.0  337.7);
 }
 liquidHeatCapacity
@@ -62,10 +62,10 @@ liquidThermalConductivity
 }
 surfaceTension   // measured-fit
 {
-    A     0.04607707;
+    A     0.046072385;
     B     0;
-    Tc    512.73;
-    n     0.83776;
+    Tc    512.60;
+    n     0.837311;
     Tmin  200.0;
     Tmax  337.7;
 }

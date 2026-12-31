@@ -9,6 +9,12 @@ formula     C19H13NO;
 reviewStatus interim;
 InChIKey    WWVFJJKBBZXWFV-UHFFFAOYSA-N;
 MW          271.319;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (1515.6944 -1.1655248 0.00035641996);
+    Trange        (200.0  550.0);
+}
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only

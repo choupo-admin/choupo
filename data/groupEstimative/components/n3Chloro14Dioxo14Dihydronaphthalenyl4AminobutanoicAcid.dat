@@ -34,6 +34,15 @@ liquidHeatCapacity
     coefficients  (0  0  6.0351352  0.00072843  0);
     Trange        (437.2  736.6);
 }
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.072623465;
+    B     0;
+    Tc    1133.28;
+    n     2.12118;
+    Tmin  437.2;
+    Tmax  736.6;
+}
 idealGasHeatCapacity
 {
     model         polynomial;   // network, screening only at 298.15 K; group-contribution shape

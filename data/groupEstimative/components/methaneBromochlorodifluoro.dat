@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         353-59-3;
 InChIKey    MEXUFEQDCXZEON-UHFFFAOYSA-N;
 MW          165.361;      // g/mol [origin=calculated method=formula-sum]
-Tc          426.90;      // K   [origin=measured]
-Pc          54.627;      // bar [origin=predictive method=joback]
-omega       0.2542;      // -   [origin=derived method=lee-kesler]
+Tc          426.87;      // K   [origin=measured]
+Pc          42.520;      // bar [origin=measured]
+omega       0.1803;      // -   [origin=derived method=lee-kesler]
 Tb          269.42;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      23628.9;      // J/mol [origin=derived method=Clapeyron]
 
@@ -46,6 +46,28 @@ liquidViscosity
         Tmin  200.0;
         Tmax  269.4;
     }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5707078;
+        D     -0.00362276;
+        E     0;
+        Tmin  200.0;
+        Tmax  269.4;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.32427444;
+    B     0;
+    Tc    426.87;
+    n     2.8923;
+    Tmin  200.0;
+    Tmax  269.4;
 }
 idealGasHeatCapacity
 {

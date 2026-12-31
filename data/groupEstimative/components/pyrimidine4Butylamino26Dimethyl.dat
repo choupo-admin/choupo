@@ -48,7 +48,7 @@ liquidViscosity
 }
 surfaceTension   // network, screening only
 {
-    A     0.063246463;
+    A     0.0632466;
     B     0;
     Tc    927.92;
     n     1.5326;

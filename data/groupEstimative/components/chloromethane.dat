@@ -9,12 +9,12 @@ formula     CH3Cl;
 reviewStatus interim;
 InChIKey    NEHMKBQYUWJMIP-UHFFFAOYSA-N;
 MW          50.485;      // g/mol [origin=calculated method=formula-sum]
-Tc          416.25;      // K   [origin=measured]
-Pc          54.788;      // bar [origin=predictive method=joback]
-omega       0.0965;      // -   [origin=derived method=lee-kesler]
+Tc          416.23;      // K   [origin=measured]
+Pc          66.850;      // bar [origin=measured]
+omega       0.1459;      // -   [origin=derived method=lee-kesler]
 Tb          248.83;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      22506.3;      // J/mol [origin=derived method=Clapeyron]
-Tm          175.50;      // K   [origin=measured]
+Tm          174.50;      // K   [origin=measured]
 
 vaporPressure
 {

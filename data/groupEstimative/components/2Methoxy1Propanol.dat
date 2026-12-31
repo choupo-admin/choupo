@@ -11,8 +11,8 @@ CAS         1589-47-5;
 InChIKey    YTTFFPATQICAQN-UHFFFAOYSA-N;
 MW          90.122;      // g/mol [origin=calculated method=formula-sum]
 Tc          596.60;      // K   [origin=measured]
-Pc          43.340;      // bar [origin=predictive method=joback]
-omega       0.4419;      // -   [origin=derived method=lee-kesler]
+Pc          43.100;      // bar [origin=measured]
+omega       0.4398;      // -   [origin=derived method=lee-kesler]
 Tb          402.66;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      43127.5;      // J/mol [origin=derived method=Clapeyron]
 

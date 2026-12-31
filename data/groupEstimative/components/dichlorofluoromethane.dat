@@ -9,9 +9,9 @@ formula     CHCl2F;
 reviewStatus interim;
 InChIKey    UMNKXPULIDJLSU-UHFFFAOYSA-N;
 MW          102.917;      // g/mol [origin=calculated method=formula-sum]
-Tc          451.60;      // K   [origin=measured]
-Pc          49.246;      // bar [origin=predictive method=joback]
-omega       0.1854;      // -   [origin=derived method=lee-kesler]
+Tc          451.61;      // K   [origin=measured]
+Pc          51.790;      // bar [origin=measured]
+omega       0.1997;      // -   [origin=derived method=lee-kesler]
 Tb          281.59;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      25249.2;      // J/mol [origin=derived method=Clapeyron]
 
@@ -61,10 +61,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only
 {
-    A     0.1268971;
+    A     0.12689849;
     B     0;
-    Tc    451.60;
-    n     1.93196;
+    Tc    451.61;
+    n     1.93201;
     Tmin  200.0;
     Tmax  281.6;
 }

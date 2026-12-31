@@ -61,10 +61,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only
 {
-    A     0.06276757;
+    A     0.062767431;
     B     0;
     Tc    850.99;
-    n     1.15175;
+    n     1.15174;
     Tmin  200.0;
     Tmax  553.1;
 }

@@ -10,12 +10,12 @@ reviewStatus interim;
 CAS         111-96-6;
 InChIKey    SBZXBUIDTXKZTM-UHFFFAOYSA-N;
 MW          134.175;      // g/mol [origin=calculated method=formula-sum]
-Tc          617.00;      // K   [origin=measured]
-Pc          29.377;      // bar [origin=predictive method=joback]
-omega       0.5484;      // -   [origin=derived method=lee-kesler]
+Tc          618.35;      // K   [origin=measured]
+Pc          28.300;      // bar [origin=measured]
+omega       0.5189;      // -   [origin=derived method=lee-kesler]
 Tb          438.83;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      43474.9;      // J/mol [origin=derived method=Clapeyron]
-Tm          209.15;      // K   [origin=measured]
+Tm          209.10;      // K   [origin=measured]
 
 vaporPressure
 {
@@ -26,7 +26,7 @@ vaporPressure
 liquidDensity
 {
     model         polynomial;   // measured-fit
-    coefficients  (1183.8199 -0.66312134 -0.00052988338);
+    coefficients  (1183.8111 -0.6630693 -0.00052995797);
     Trange        (209.1  438.8);
 }
 liquidHeatCapacity

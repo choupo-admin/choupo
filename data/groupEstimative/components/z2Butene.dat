@@ -9,12 +9,12 @@ formula     C4H8;
 reviewStatus interim;
 InChIKey    IAQRGUVFOMOMEM-ARJAWSKDSA-N;
 MW          56.108;      // g/mol [origin=calculated method=formula-sum]
-Tc          435.50;      // K   [origin=measured]
-Pc          41.623;      // bar [origin=predictive method=joback]
-omega       0.1637;      // -   [origin=derived method=lee-kesler]
+Tc          435.70;      // K   [origin=measured]
+Pc          42.203;      // bar [origin=measured]
+omega       0.1664;      // -   [origin=derived method=lee-kesler]
 Tb          273.96;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      24029.9;      // J/mol [origin=derived method=Clapeyron]
-Tm          134.40;      // K   [origin=measured]
+Tm          134.50;      // K   [origin=measured]
 
 vaporPressure
 {
@@ -47,12 +47,25 @@ liquidViscosity
         Tmax  274.0;
     }
 }
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.1581614;
+        D     -0.00339018;
+        E     0;
+        Tmin  200.0;
+        Tmax  274.0;
+    }
+}
 surfaceTension   // network, screening only
 {
-    A     0.13200191;
+    A     0.13207254;
     B     0;
-    Tc    435.50;
-    n     2.11467;
+    Tc    435.70;
+    n     2.11685;
     Tmin  200.0;
     Tmax  274.0;
 }

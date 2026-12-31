@@ -1,9 +1,10 @@
 # data/groupEstimative/ — provenance & licence manifest
 
-All records here are MACHINE-ESTIMATED, not measured. Cite the PRIMARY method
-per value; do not treat this tier as reference data.
+Most values here are MACHINE-ESTIMATED. A value marked `[origin=measured]` or a
+block marked `measured-fit` rests on published measurements. Cite the PRIMARY
+method per value; do not treat this tier as reference data.
 
-## compounds.csv (28823 rows)
+## compounds.csv (42078 rows)
 
 ### Identity
 - Source: the `chemicals` library (Caleb Bell) identifiers database —
@@ -46,7 +47,7 @@ per value; do not treat this tier as reference data.
   Excluded regardless: NonCommercial and no-grant sources.
 
 ## What is NOT here
-- No Tc/Pc/etc. copied from any experimental databank.
+- No value that exists only in a commercial handbook.
 - No ions, salts, or electrolyte species (the DDBST harvest is neutral
   molecules); those arrive from other sources with their own (eNRTL/Pitzer)
   models.
@@ -60,8 +61,7 @@ laws the engine already reads. The training and the fits use measurements
 published in the scientific literature, from the NIST archive and from
 articles. Each block says which it is: `measured-fit`, `network, expected
 within the project tolerance` or `network, screening only`. A property the
-prediction is not trusted for has no block. Tc without a measurement is
-Tb/0.65; Pc and omega follow from the vapour-pressure law; the shape of the
+prediction is not trusted for has no block. The shape of the
 ideal-gas heat capacity follows from the composition (median 3.7 % against
 Joback on 5571 records held out). Formation data carry `origin predictive;`
 unless both the enthalpy and the entropy are measured.
@@ -83,7 +83,24 @@ The records with Joback values only run higher still: 43 K (median) at
 600-650 K, 87 K at 700-750 K, 218 K above 850 K. From 600 K they are marked
 indicative; from 700 K they have no vapour pressure, Tb, Tc, Pc or omega.
 
-Critical properties of the network records: Joback's Tb/Tc ratio with the
+Critical properties of the network records. Measured where a scientific article
+gives the value: Pc in 437 records, Tc wherever one was found. Two sources that
+disagree by more than 10 % (Pc) or 2 % (Tc) are not used. Otherwise: Joback's Tb/Tc ratio with the
 network's Tb, Joback's Pc, Lee-Kesler omega; median error 1-2 % (Tc) and 3-7 %
 (Pc) against measured values. A record whose Joback groups do not cover the
 whole molecule (`jobackIncomplete true;`) holds no Joback value.
+
+Wider screening (2026-12-31). A block is normally withheld when the five
+networks disagree more than they do for 95 % of the calibration compounds. For
+three properties the limit was widened after a check on molecules kept out of
+the training, and the block says on how many:
+
+| property | limit | molecules | median error | largest | within the tolerance | within twice |
+|---|---|---|---|---|---|---|
+| thermal conductivity | 2 x | 24 | 9.4 % | 45 % | 23 | 24 |
+| density | 1.5 x | 11 | 2.2 % | 4.9 % | 6 | 11 |
+| surface tension | 1.5 x | 10 | 19 % | 47 % | 7 | 10 |
+
+Tolerances: 30 %, 3 % and 30 %. These samples are small: the values serve
+screening, not design. Viscosity (10 of 15 within twice) and liquid heat
+capacity (3 molecules only) keep the usual limit.

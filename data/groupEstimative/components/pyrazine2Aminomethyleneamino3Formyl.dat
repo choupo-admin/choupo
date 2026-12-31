@@ -12,6 +12,6 @@ MW          150.141;      // g/mol [origin=calculated method=formula-sum]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
-    coefficients  (0  0  5.2279046  0.0015604  0);
+    coefficients  (0  0  5.2279056  0.0015604  0);
     Trange        (200.0  550.0);
 }

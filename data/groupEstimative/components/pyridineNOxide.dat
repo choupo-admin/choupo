@@ -11,13 +11,13 @@ InChIKey    ILVXOBCQQYKLDS-UHFFFAOYSA-N;
 MW          95.101;      // g/mol [origin=calculated method=formula-sum]
 Tb          553.61;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      53731.8;      // J/mol [origin=derived method=Clapeyron]
-Tm          336.98;      // K   [origin=measured]
+Tm          336.95;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
     coefficients  (4.352041  2062.8617  -78.9877);
-    Trange        (337.0  573.6);
+    Trange        (336.9  573.6);
 }
 liquidViscosity
 {
@@ -28,16 +28,16 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  337.0;
+        Tmin  336.9;
         Tmax  553.6;
     }
 }
 surfaceTension   // network, screening only
 {
-    A     0.056121388;
+    A     0.056122055;
     B     0;
     Tc    851.71;
-    n     0.509421;
-    Tmin  337.0;
+    n     0.509435;
+    Tmin  336.9;
     Tmax  553.6;
 }

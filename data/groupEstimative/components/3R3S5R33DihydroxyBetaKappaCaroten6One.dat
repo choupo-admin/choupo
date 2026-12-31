@@ -9,3 +9,18 @@ formula     C40H56O3;
 reviewStatus interim;
 InChIKey    VYIRVAXUEZSDNC-RDJLEWNRSA-N;
 MW          584.885;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (1806.1961 -2.4370727 0.0010774822);
+    Trange        (450.0  550.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.12244189;
+    B     0;
+    Tc    1153.85;
+    n     4.34074;
+    Tmin  450.0;
+    Tmax  550.0;
+}

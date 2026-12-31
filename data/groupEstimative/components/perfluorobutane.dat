@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         355-25-9;
 InChIKey    KAVGMUDTWQVPDF-UHFFFAOYSA-N;
 MW          238.024;      // g/mol [origin=calculated method=formula-sum]
-Tc          386.40;      // K   [origin=measured]
-Pc          25.611;      // bar [origin=predictive method=joback]
-omega       0.4148;      // -   [origin=derived method=lee-kesler]
+Tc          386.19;      // K   [origin=measured]
+Pc          23.027;      // bar [origin=measured]
+omega       0.3707;      // -   [origin=derived method=lee-kesler]
 Tb          271.14;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      24449.2;      // J/mol [origin=derived method=Clapeyron]
 

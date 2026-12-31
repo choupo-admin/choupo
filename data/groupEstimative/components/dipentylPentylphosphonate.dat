@@ -9,7 +9,7 @@ formula     C15H33O3P;
 reviewStatus interim;
 InChIKey    QMOMLBXAJYQNCP-UHFFFAOYSA-N;
 MW          292.400;      // g/mol [origin=calculated method=formula-sum]
-Tb          605.79;      // K   [origin=derived method=vapour-pressure law]
+Tb          605.79;      // K   [origin=measured]
 HvapTb      63470.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
@@ -34,8 +34,8 @@ liquidViscosity
 {
     chemsepEq101   // network, screening only
     {
-        A     -12.377851;
-        B     2138.7024;
+        A     -12.377853;
+        B     2138.7039;
         C     0;
         D     0;
         E     1;

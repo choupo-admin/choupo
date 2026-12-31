@@ -9,6 +9,21 @@ formula     C14H17N3O2S;
 reviewStatus interim;
 InChIKey    XJUZHMCXRJRKAZ-UHFFFAOYSA-N;
 MW          291.369;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (2038.1709 -2.6396387 0.0012149208);
+    Trange        (200.0  550.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.16934278;
+    B     0;
+    Tc    1153.85;
+    n     3.60715;
+    Tmin  200.0;
+    Tmax  550.0;
+}
 standardThermochemistry
 {
     origin    predictive;

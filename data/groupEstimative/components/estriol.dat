@@ -11,6 +11,15 @@ CAS         50-27-1;
 InChIKey    PROQIPRRNZUXQM-ZXXIGWHRSA-N;
 MW          288.387;      // g/mol [origin=calculated method=formula-sum]
 Tm          553.20;      // K   [origin=measured]
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.069992441;
+    B     0;
+    Tc    1153.85;
+    n     2.12626;
+    Tmin  553.2;
+    Tmax  583.2;
+}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]

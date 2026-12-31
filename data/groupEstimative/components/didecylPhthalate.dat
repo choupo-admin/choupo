@@ -11,18 +11,18 @@ CAS         84-77-5;
 InChIKey    PGIBJVOPLXHHGS-UHFFFAOYSA-N;
 MW          446.672;      // g/mol [origin=calculated method=formula-sum]
 Tc          870.00;      // K   [origin=measured]
-Tm          276.67;      // K   [origin=measured]
+Tm          277.70;      // K   [origin=measured]
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1225.6047 -1.0000121 0.00031511732);
-    Trange        (276.7  550.0);
+    coefficients  (1225.5779 -0.99988794 0.00031497719);
+    Trange        (277.7  550.0);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
     coefficients  (0  0  6.4808531  0.00092951  0);
-    Trange        (276.7  550.0);
+    Trange        (277.7  550.0);
 }
 liquidViscosity
 {
@@ -33,7 +33,7 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  276.7;
+        Tmin  277.7;
         Tmax  550.0;
     }
 }
@@ -46,17 +46,17 @@ liquidThermalConductivity
         C     -1.734428;
         D     -0.00050985;
         E     0;
-        Tmin  276.7;
+        Tmin  277.7;
         Tmax  550.0;
     }
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.061472458;
+    A     0.061397532;
     B     0;
     Tc    870.00;
-    n     1.59112;
-    Tmin  276.7;
+    n     1.58957;
+    Tmin  277.7;
     Tmax  550.0;
 }
 standardThermochemistry

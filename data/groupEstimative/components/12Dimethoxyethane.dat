@@ -10,30 +10,30 @@ reviewStatus interim;
 CAS         110-71-4;
 InChIKey    XTHFKEDIFFGKHM-UHFFFAOYSA-N;
 MW          90.122;      // g/mol [origin=calculated method=formula-sum]
-Tc          536.15;      // K   [origin=measured]
-Pc          37.362;      // bar [origin=predictive method=joback]
-omega       0.3434;      // -   [origin=derived method=lee-kesler]
+Tc          536.16;      // K   [origin=measured]
+Pc          38.535;      // bar [origin=measured]
+omega       0.3546;      // -   [origin=derived method=lee-kesler]
 Tb          358.28;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      33391.4;      // J/mol [origin=derived method=Clapeyron]
-Tm          204.15;      // K   [origin=measured]
+Tm          203.41;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
     coefficients  (4.1599118  1270.0679  -52.5456);
-    Trange        (204.2  378.3);
+    Trange        (203.4  378.3);
 }
 liquidDensity
 {
     model         polynomial;   // measured-fit
-    coefficients  (1059.8463 -0.23936105 -0.0014236319);
-    Trange        (204.2  358.3);
+    coefficients  (1059.6405 -0.23795359 -0.0014259954);
+    Trange        (203.4  358.3);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit
     coefficients  (0  0  4.8714752  0.00127429  0);
-    Trange        (204.2  358.3);
+    Trange        (203.4  358.3);
 }
 liquidViscosity
 {
@@ -44,7 +44,7 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  204.2;
+        Tmin  203.4;
         Tmax  358.3;
     }
 }
@@ -57,17 +57,17 @@ liquidThermalConductivity
         C     -2.037697;
         D     0.002843384;
         E     -7.8591e-06;
-        Tmin  204.2;
+        Tmin  203.4;
         Tmax  358.3;
     }
 }
 surfaceTension   // measured-fit
 {
-    A     0.052149153;
+    A     0.0520344;
     B     0;
-    Tc    536.15;
-    n     0.979996;
-    Tmin  204.2;
+    Tc    536.16;
+    n     0.977532;
+    Tmin  203.4;
     Tmax  358.3;
 }
 idealGasHeatCapacity

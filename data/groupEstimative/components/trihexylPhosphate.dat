@@ -9,7 +9,7 @@ formula     C18H39O4P;
 reviewStatus interim;
 InChIKey    SFENPMLASUEABX-UHFFFAOYSA-N;
 MW          350.480;      // g/mol [origin=calculated method=formula-sum]
-Tb          638.72;      // K   [origin=derived method=vapour-pressure law]
+Tb          638.72;      // K   [origin=measured]
 HvapTb      60582.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
@@ -34,8 +34,8 @@ liquidViscosity
 {
     chemsepEq101   // network, screening only
     {
-        A     -12.249151;
-        B     2190.4199;
+        A     -12.249154;
+        B     2190.4202;
         C     0;
         D     0;
         E     1;
@@ -49,7 +49,7 @@ liquidThermalConductivity
     {
         A     0;
         B     0;
-        C     -1.640875;
+        C     -1.640874;
         D     -0.0009745;
         E     0;
         Tmin  200.0;

@@ -9,18 +9,18 @@ formula     C28H41NO2;
 reviewStatus interim;
 InChIKey    UWGNJFRQXZVVER-UHFFFAOYSA-N;
 MW          423.641;      // g/mol [origin=calculated method=formula-sum]
-Tm          388.55;      // K   [origin=measured]
+Tm          383.75;      // K   [origin=measured]
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1265.4916 -1.0158174 0.00030804164);
-    Trange        (388.6  550.0);
+    coefficients  (1265.6401 -1.0164336 0.00030867585);
+    Trange        (383.8  550.0);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
     coefficients  (0  0  6.4459549  0.00082701  0);
-    Trange        (388.6  550.0);
+    Trange        (383.8  550.0);
 }
 liquidViscosity
 {
@@ -31,7 +31,7 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  388.6;
+        Tmin  383.8;
         Tmax  550.0;
     }
 }
@@ -44,17 +44,17 @@ liquidThermalConductivity
         C     -1.7980528;
         D     -0.00027001;
         E     0;
-        Tmin  388.6;
+        Tmin  383.8;
         Tmax  550.0;
     }
 }
 surfaceTension   // network, screening only
 {
-    A     0.070690923;
+    A     0.071024898;
     B     0;
     Tc    1153.85;
-    n     2.52111;
-    Tmin  388.6;
+    n     2.5294;
+    Tmin  383.8;
     Tmax  550.0;
 }
 idealGasHeatCapacity

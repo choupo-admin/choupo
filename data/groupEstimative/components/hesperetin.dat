@@ -11,6 +11,12 @@ CAS         520-33-2;
 InChIKey    AIONOLUJZLIMTK-AWEZNQCLSA-N;
 MW          302.282;      // g/mol [origin=calculated method=formula-sum]
 Tm          499.22;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (2207.7172 -2.7393012 0.0011248673);
+    Trange        (499.2  550.0);
+}
 surfaceTension   // network, screening only
 {
     A     0.13121241;

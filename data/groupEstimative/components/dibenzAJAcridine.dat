@@ -9,13 +9,13 @@ formula     C21H13N;
 reviewStatus interim;
 InChIKey    ANUCHZVCBDOPOX-UHFFFAOYSA-N;
 MW          279.342;      // g/mol [origin=calculated method=formula-sum]
-Tm          492.73;      // K   [origin=measured]
+Tm          492.70;      // K   [origin=measured]
 surfaceTension   // network, screening only
 {
-    A     0.068189227;
+    A     0.068190691;
     B     0;
     Tc    1153.85;
-    n     1.80184;
+    n     1.80187;
     Tmin  492.7;
     Tmax  550.0;
 }

@@ -9,6 +9,12 @@ formula     C24H32ClN3O;
 reviewStatus interim;
 InChIKey    AKMRCRSBVXSYQI-UHFFFAOYSA-N;
 MW          413.990;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (1422.0046 -1.2716769 0.00043924061);
+    Trange        (200.0  550.0);
+}
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
@@ -24,6 +30,19 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.8448566;
+        D     -0.00014127;
+        E     0;
         Tmin  200.0;
         Tmax  550.0;
     }

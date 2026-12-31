@@ -9,8 +9,8 @@ formula     C3H9O4P;
 reviewStatus interim;
 InChIKey    WVLBCYQITXONBZ-UHFFFAOYSA-N;
 MW          140.075;      // g/mol [origin=calculated method=formula-sum]
-Tb          468.21;      // K   [origin=derived method=vapour-pressure law]
-HvapTb      48831.3;      // J/mol [origin=derived method=Clapeyron]
+Tb          468.16;      // K   [origin=measured]
+HvapTb      48832.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
@@ -21,7 +21,7 @@ vaporPressure
 liquidDensity
 {
     model         polynomial;   // measured-fit
-    coefficients  (1556.434 -1.277591 0.00041784269);
+    coefficients  (1556.4348 -1.2775961 0.00041785054);
     Trange        (230.0  468.2);
 }
 liquidHeatCapacity
@@ -43,12 +43,25 @@ liquidViscosity
         Tmax  468.2;
     }
 }
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.4333156;
+        D     -0.00170012;
+        E     0;
+        Tmin  230.0;
+        Tmax  468.2;
+    }
+}
 surfaceTension   // network, screening only
 {
-    A     0.06498298;
+    A     0.064986802;
     B     0;
     Tc    720.32;
-    n     1.32652;
+    n     1.32662;
     Tmin  230.0;
     Tmax  468.2;
 }

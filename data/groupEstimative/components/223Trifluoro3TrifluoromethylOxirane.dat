@@ -10,8 +10,8 @@ reviewStatus interim;
 InChIKey    PGFXOWRDDHCDTE-UHFFFAOYSA-N;
 MW          166.020;      // g/mol [origin=calculated method=formula-sum]
 Tc          359.48;      // K   [origin=measured]
-Pc          40.108;      // bar [origin=predictive method=joback]
-omega       0.4511;      // -   [origin=derived method=lee-kesler]
+Pc          29.300;      // bar [origin=measured]
+omega       0.3290;      // -   [origin=derived method=lee-kesler]
 Tb          244.64;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      22898.7;      // J/mol [origin=derived method=Clapeyron]
 
@@ -20,6 +20,12 @@ vaporPressure
     model         Antoine;   // network anchored to measurements
     coefficients  (4.2465848  899.9063  -32.4395);
     Trange        (200.0  264.6);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (3639.4128 -10.584973 0.010204728);
+    Trange        (200.0  244.6);
 }
 liquidHeatCapacity
 {
@@ -39,6 +45,28 @@ liquidViscosity
         Tmin  200.0;
         Tmax  244.6;
     }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.4356296;
+        D     -0.00446102;
+        E     0;
+        Tmin  200.0;
+        Tmax  244.6;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.54767018;
+    B     0;
+    Tc    359.48;
+    n     2.89301;
+    Tmin  200.0;
+    Tmax  244.6;
 }
 idealGasHeatCapacity
 {

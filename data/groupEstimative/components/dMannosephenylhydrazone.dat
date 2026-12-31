@@ -9,3 +9,9 @@ formula     C12H18N2O5;
 reviewStatus interim;
 InChIKey    MAKRUZFBMOBWLJ-DDHJBXDOSA-N;
 MW          270.285;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (2753.2686 -4.9737956 0.0029225349);
+    Trange        (200.0  550.0);
+}

@@ -9,9 +9,9 @@ formula     C8H16;
 reviewStatus interim;
 InChIKey    QRMPKOFEUHIBNM-ZKCHVHJHSA-N;
 MW          112.216;      // g/mol [origin=calculated method=formula-sum]
-Tc          587.00;      // K   [origin=measured]
-Pc          30.390;      // bar [origin=predictive method=joback]
-omega       0.2716;      // -   [origin=derived method=lee-kesler]
+Tc          586.60;      // K   [origin=measured]
+Pc          30.590;      // bar [origin=measured]
+omega       0.2767;      // -   [origin=derived method=lee-kesler]
 Tb          392.57;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      34474.6;      // J/mol [origin=derived method=Clapeyron]
 
@@ -61,10 +61,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.069285793;
+    A     0.069245026;
     B     0;
-    Tc    587.00;
-    n     1.52188;
+    Tc    586.60;
+    n     1.51949;
     Tmin  240.0;
     Tmax  392.6;
 }

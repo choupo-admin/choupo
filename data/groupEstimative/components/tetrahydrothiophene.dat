@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         110-01-0;
 InChIKey    RAOIDOHSFRTOEL-UHFFFAOYSA-N;
 MW          88.168;      // g/mol [origin=calculated method=formula-sum]
-Tc          632.00;      // K   [origin=measured]
-Pc          51.387;      // bar [origin=predictive method=joback]
-omega       0.1977;      // -   [origin=derived method=lee-kesler]
+Tc          633.30;      // K   [origin=measured]
+Pc          54.150;      // bar [origin=measured]
+omega       0.2062;      // -   [origin=derived method=lee-kesler]
 Tb          394.10;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      35781.0;      // J/mol [origin=derived method=Clapeyron]
 Tm          177.00;      // K   [origin=measured]
@@ -63,10 +63,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only
 {
-    A     0.067472132;
+    A     0.067522902;
     B     0;
-    Tc    632.00;
-    n     1.06673;
+    Tc    633.30;
+    n     1.07109;
     Tmin  200.0;
     Tmax  394.1;
 }

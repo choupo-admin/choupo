@@ -10,11 +10,26 @@ reviewStatus interim;
 CAS         58-00-4;
 InChIKey    VMWNQDUVQKEIOC-CYBMUJFWSA-N;
 MW          267.328;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (1564.7347 -1.3278188 0.00041480236);
+    Trange        (450.0  550.0);
+}
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  6.0719177  0.00035002  0);
     Trange        (450.0  550.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.071901013;
+    B     0;
+    Tc    1153.85;
+    n     2.05941;
+    Tmin  450.0;
+    Tmax  550.0;
 }
 idealGasHeatCapacity
 {

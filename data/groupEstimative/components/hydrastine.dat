@@ -9,9 +9,15 @@ formula     C21H21NO6;
 reviewStatus interim;
 InChIKey    JZUTXVTYJDCMDU-MOPGFXCFSA-N;
 MW          383.400;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (1716.4284 -1.5804281 0.00053064721);
+    Trange        (410.0  550.0);
+}
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
-    coefficients  (0  0  6.4121272  0.00043437  0);
+    coefficients  (0  0  6.4121304  0.00043436  0);
     Trange        (410.0  550.0);
 }

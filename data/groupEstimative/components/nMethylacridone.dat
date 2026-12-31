@@ -25,8 +25,17 @@ vaporPressure
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
-    coefficients  (0  0  5.3902499  0.0012356  0);
+    coefficients  (0  0  5.3902509  0.0012356  0);
     Trange        (479.0  704.6);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.054380659;
+    B     0;
+    Tc    1084.02;
+    n     1.13692;
+    Tmin  479.0;
+    Tmax  704.6;
 }
 idealGasHeatCapacity
 {

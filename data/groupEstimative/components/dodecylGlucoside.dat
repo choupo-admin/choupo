@@ -10,12 +10,18 @@ reviewStatus interim;
 CAS         59122-55-3;
 InChIKey    PYIDGJJWBIBVIA-UYTYNIKBSA-N;
 MW          348.480;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (1590.5163 -1.7430789 0.00070630067);
+    Trange        (200.0  550.0);
+}
 surfaceTension   // network, screening only
 {
-    A     0.11877039;
+    A     0.11876966;
     B     0;
     Tc    1153.85;
-    n     3.23604;
+    n     3.23603;
     Tmin  200.0;
     Tmax  550.0;
 }

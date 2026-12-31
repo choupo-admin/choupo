@@ -11,11 +11,11 @@ CAS         76-14-2;
 InChIKey    DDMOUSALMHHKOS-UHFFFAOYSA-N;
 MW          170.914;      // g/mol [origin=calculated method=formula-sum]
 Tc          418.87;      // K   [origin=measured]
-Pc          37.823;      // bar [origin=predictive method=joback]
-omega       0.2915;      // -   [origin=derived method=lee-kesler]
+Pc          32.613;      // bar [origin=measured]
+omega       0.2404;      // -   [origin=derived method=lee-kesler]
 Tb          275.99;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      24312.5;      // J/mol [origin=derived method=Clapeyron]
-Tm          179.88;      // K   [origin=measured]
+Tm          180.60;      // K   [origin=measured]
 
 vaporPressure
 {

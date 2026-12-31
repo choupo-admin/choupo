@@ -9,6 +9,12 @@ formula     C26H30Cl2F3NO;
 reviewStatus interim;
 InChIKey    FOHHNHSLJDZUGQ-UHFFFAOYSA-N;
 MW          500.426;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (1482.3361 -1.3044613 0.00044480931);
+    Trange        (200.0  550.0);
+}
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance

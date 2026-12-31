@@ -9,4 +9,4 @@ formula     C12H22O11;
 reviewStatus interim;
 InChIKey    GUBGYTABKSRVRQ-XLOQQCSPSA-N;
 MW          342.297;      // g/mol [origin=calculated method=formula-sum]
-Tm          496.07;      // K   [origin=measured]
+Tm          496.20;      // K   [origin=measured]

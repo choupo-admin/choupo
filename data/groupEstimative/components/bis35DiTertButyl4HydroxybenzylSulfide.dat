@@ -11,6 +11,12 @@ CAS         1620-93-5;
 InChIKey    UDFARPRXWMDFQU-UHFFFAOYSA-N;
 MW          470.756;      // g/mol [origin=calculated method=formula-sum]
 Tm          417.20;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (1310.648 -1.0537704 0.00031794124);
+    Trange        (417.2  550.0);
+}
 surfaceTension   // network, screening only
 {
     A     0.060018102;

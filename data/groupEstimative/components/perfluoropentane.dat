@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         678-26-2;
 InChIKey    NJCBUSHGCBERSK-UHFFFAOYSA-N;
 MW          288.031;      // g/mol [origin=calculated method=formula-sum]
-Tc          421.10;      // K   [origin=measured]
-Pc          21.775;      // bar [origin=predictive method=joback]
-omega       0.4415;      // -   [origin=derived method=lee-kesler]
+Tc          420.90;      // K   [origin=measured]
+Pc          20.425;      // bar [origin=measured]
+omega       0.4136;      // -   [origin=derived method=lee-kesler]
 Tb          301.33;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      27775.0;      // J/mol [origin=derived method=Clapeyron]
 Tm          205.47;      // K   [origin=measured]
@@ -44,6 +44,19 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
+        Tmin  205.5;
+        Tmax  301.3;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.8365078;
+        D     -0.00342296;
+        E     0;
         Tmin  205.5;
         Tmax  301.3;
     }

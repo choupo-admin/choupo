@@ -11,7 +11,7 @@ InChIKey    DMGGLIWGZFZLIY-UHFFFAOYSA-N;
 MW          109.128;      // g/mol [origin=calculated method=formula-sum]
 Tb          549.22;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      54238.0;      // J/mol [origin=derived method=Clapeyron]
-Tm          310.30;      // K   [origin=measured]
+Tm          310.27;      // K   [origin=measured]
 
 vaporPressure
 {
@@ -34,10 +34,10 @@ liquidViscosity
 }
 surfaceTension   // network, screening only
 {
-    A     0.054787865;
+    A     0.054788646;
     B     0;
     Tc    844.95;
-    n     0.642542;
+    n     0.642559;
     Tmin  310.3;
     Tmax  549.2;
 }

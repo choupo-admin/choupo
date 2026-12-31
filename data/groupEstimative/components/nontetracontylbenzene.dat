@@ -9,11 +9,30 @@ formula     C55H104;
 reviewStatus interim;
 InChIKey    JAHXQVPCRNUMDY-UHFFFAOYSA-N;
 MW          765.437;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (1126.4725 -1.2265643 0.00049452729);
+    Trange        (200.0  550.0);
+}
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  7.2077866  0.00088635  0);
     Trange        (200.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.2447536;
+        D     -0.00138767;
+        E     0;
+        Tmin  200.0;
+        Tmax  550.0;
+    }
 }
 idealGasHeatCapacity
 {

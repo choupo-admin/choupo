@@ -9,9 +9,9 @@ formula     C6H12;
 reviewStatus interim;
 InChIKey    XDTMQSROBMDMFD-UHFFFAOYSA-N;
 MW          84.162;      // g/mol [origin=calculated method=formula-sum]
-Tc          553.50;      // K   [origin=measured]
-Pc          41.303;      // bar [origin=predictive method=joback]
-omega       0.1953;      // -   [origin=derived method=lee-kesler]
+Tc          553.61;      // K   [origin=measured]
+Pc          40.803;      // bar [origin=measured]
+omega       0.1910;      // -   [origin=derived method=lee-kesler]
 Tb          351.98;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      30988.5;      // J/mol [origin=derived method=Clapeyron]
 Tm          279.80;      // K   [origin=measured]
@@ -62,10 +62,10 @@ liquidThermalConductivity
 }
 surfaceTension   // measured-fit
 {
-    A     0.060663829;
+    A     0.060672694;
     B     0;
-    Tc    553.50;
-    n     1.17219;
+    Tc    553.61;
+    n     1.17272;
     Tmin  279.8;
     Tmax  352.0;
 }

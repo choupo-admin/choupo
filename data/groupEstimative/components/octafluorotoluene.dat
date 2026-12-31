@@ -11,8 +11,8 @@ CAS         434-64-0;
 InChIKey    USPWUOFNOTUBAD-UHFFFAOYSA-N;
 MW          236.061;      // g/mol [origin=calculated method=formula-sum]
 Tc          534.41;      // K   [origin=measured]
-Pc          25.637;      // bar [origin=predictive method=joback]
-omega       0.4341;      // -   [origin=derived method=lee-kesler]
+Pc          27.025;      // bar [origin=measured]
+omega       0.4576;      // -   [origin=derived method=lee-kesler]
 Tb          376.41;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      36568.9;      // J/mol [origin=derived method=Clapeyron]
 Tm          207.65;      // K   [origin=measured]
@@ -34,6 +34,19 @@ liquidHeatCapacity
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  5.0966724  0.00153718  0);
     Trange        (207.6  376.4);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9509706;
+        D     -0.00186022;
+        E     0;
+        Tmin  207.6;
+        Tmax  376.4;
+    }
 }
 surfaceTension   // measured-fit
 {

@@ -10,15 +10,15 @@ reviewStatus interim;
 CAS         135-70-6;
 InChIKey    GPRIERYVMZVKTC-UHFFFAOYSA-N;
 MW          306.408;      // g/mol [origin=calculated method=formula-sum]
-Tm          587.20;      // K   [origin=measured]
+Tm          590.67;      // K   [origin=measured]
 surfaceTension   // network, screening only
 {
-    A     0.055795259;
+    A     0.055427831;
     B     0;
     Tc    1153.85;
-    n     1.4145;
-    Tmin  587.2;
-    Tmax  617.2;
+    n     1.40559;
+    Tmin  590.7;
+    Tmax  620.7;
 }
 idealGasHeatCapacity
 {

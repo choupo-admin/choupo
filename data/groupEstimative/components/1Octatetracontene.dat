@@ -9,6 +9,12 @@ formula     C48H96;
 reviewStatus interim;
 InChIKey    HOVZPGCRDNUUTQ-UHFFFAOYSA-N;
 MW          673.296;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (1088.3331 -1.1051353 0.00042201576);
+    Trange        (200.0  550.0);
+}
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
@@ -40,6 +46,15 @@ liquidThermalConductivity
         Tmin  200.0;
         Tmax  550.0;
     }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.15000707;
+    B     0;
+    Tc    1153.85;
+    n     4.9857;
+    Tmin  200.0;
+    Tmax  550.0;
 }
 idealGasHeatCapacity
 {

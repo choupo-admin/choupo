@@ -16,6 +16,8 @@ CAS         2117-28-4;
 InChIKey    GYIODRUWWNNGPI-UHFFFAOYSA-N;
 jobackIncomplete   true;   // group atoms do not close the formula
 MW          160.407;      // g/mol [origin=calculated method=formula-sum]
+Tc          573.90;      // K   [origin=measured]
+Pc          19.900;      // bar [origin=measured]
 // no Joback value: the groups below do not cover the whole molecule
 
 groups

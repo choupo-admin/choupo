@@ -10,11 +10,11 @@ reviewStatus interim;
 CAS         55320-06-4;
 InChIKey    BCWYKEQUGMQGAP-UHFFFAOYSA-N;
 MW          436.853;      // g/mol [origin=calculated method=formula-sum]
-Tm          282.32;      // K   [origin=measured]
+Tm          282.30;      // K   [origin=measured]
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1075.2206 -0.98148426 0.00033755391);
+    coefficients  (1075.2214 -0.98148795 0.00033755806);
     Trange        (282.3  550.0);
 }
 liquidHeatCapacity
@@ -51,10 +51,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.072909438;
+    A     0.07291123;
     B     0;
     Tc    1153.85;
-    n     3.03463;
+    n     3.03468;
     Tmin  282.3;
     Tmax  550.0;
 }

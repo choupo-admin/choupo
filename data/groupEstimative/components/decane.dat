@@ -9,9 +9,9 @@ formula     C10H22;
 reviewStatus interim;
 InChIKey    DIOQZVSQGTUSAI-UHFFFAOYSA-N;
 MW          142.286;      // g/mol [origin=calculated method=formula-sum]
-Tc          617.72;      // K   [origin=measured]
-Pc          21.081;      // bar [origin=predictive method=joback]
-omega       0.4482;      // -   [origin=derived method=lee-kesler]
+Tc          617.73;      // K   [origin=measured]
+Pc          21.082;      // bar [origin=measured]
+omega       0.4481;      // -   [origin=derived method=lee-kesler]
 Tb          443.84;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      40766.1;      // J/mol [origin=derived method=Clapeyron]
 Tm          243.45;      // K   [origin=measured]
@@ -62,10 +62,10 @@ liquidThermalConductivity
 }
 surfaceTension   // measured-fit
 {
-    A     0.052440396;
+    A     0.05244142;
     B     0;
-    Tc    617.72;
-    n     1.26148;
+    Tc    617.73;
+    n     1.26156;
     Tmin  243.4;
     Tmax  443.8;
 }

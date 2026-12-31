@@ -10,6 +10,12 @@ reviewStatus interim;
 InChIKey    QYKWQHSDHPZOAS-UHFFFAOYSA-N;
 MW          355.437;      // g/mol [origin=calculated method=formula-sum]
 Tm          462.00;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (1401.2201 -0.99731708 0.00027077135);
+    Trange        (462.0  550.0);
+}
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only

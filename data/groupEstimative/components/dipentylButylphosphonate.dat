@@ -9,7 +9,7 @@ formula     C14H31O3P;
 reviewStatus interim;
 InChIKey    BJGCGASRXGHPPK-UHFFFAOYSA-N;
 MW          278.373;      // g/mol [origin=calculated method=formula-sum]
-Tb          592.99;      // K   [origin=derived method=vapour-pressure law]
+Tb          592.99;      // K   [origin=measured]
 HvapTb      62627.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure

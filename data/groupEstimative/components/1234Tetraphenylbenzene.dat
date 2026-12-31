@@ -13,15 +13,15 @@ Tm          429.40;      // K   [origin=measured]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
-    coefficients  (0  0  6.2883589  0.00050061  0);
+    coefficients  (0  0  6.2883621  0.0005006  0);
     Trange        (429.4  550.0);
 }
 surfaceTension   // network, screening only
 {
-    A     0.077586681;
+    A     0.077587981;
     B     0;
     Tc    1153.85;
-    n     2.3972;
+    n     2.39725;
     Tmin  429.4;
     Tmax  550.0;
 }

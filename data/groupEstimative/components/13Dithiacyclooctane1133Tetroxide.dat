@@ -9,3 +9,12 @@ formula     C6H12O4S2;
 reviewStatus interim;
 InChIKey    YRKSOVBCKSGLFM-UHFFFAOYSA-N;
 MW          212.278;      // g/mol [origin=calculated method=formula-sum]
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.13695123;
+    B     0;
+    Tc    1153.85;
+    n     2.44369;
+    Tmin  200.0;
+    Tmax  550.0;
+}

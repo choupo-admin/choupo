@@ -9,27 +9,27 @@ formula     CH3Cl3Si;
 reviewStatus interim;
 InChIKey    JLUFWMXJHAVVNN-UHFFFAOYSA-N;
 MW          149.470;      // g/mol [origin=calculated method=formula-sum]
-Tb          339.15;      // K   [origin=derived method=vapour-pressure law]
-HvapTb      26270.9;      // J/mol [origin=derived method=Clapeyron]
+Tb          339.50;      // K   [origin=measured]
+HvapTb      26264.9;      // J/mol [origin=derived method=Clapeyron]
 Tm          197.40;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
     coefficients  (3.6461826  1110.894  -33.9984);
-    Trange        (200.0  359.1);
+    Trange        (200.0  359.5);
 }
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1728.9576 -1.7020543 0.00067702421);
-    Trange        (200.0  339.1);
+    coefficients  (1728.9501 -1.7019939 0.00067690552);
+    Trange        (200.0  339.5);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit
     coefficients  (0  0  4.8756438  0.00072608  0);
-    Trange        (200.0  339.1);
+    Trange        (200.0  339.5);
 }
 liquidViscosity
 {
@@ -41,7 +41,7 @@ liquidViscosity
         D     0;
         E     1;
         Tmin  200.0;
-        Tmax  339.1;
+        Tmax  339.5;
     }
 }
 liquidThermalConductivity
@@ -54,15 +54,15 @@ liquidThermalConductivity
         D     -0.00237592;
         E     0;
         Tmin  200.0;
-        Tmax  339.1;
+        Tmax  339.5;
     }
 }
 surfaceTension   // network, screening only
 {
-    A     0.083220859;
+    A     0.083213144;
     B     0;
-    Tc    521.77;
-    n     1.62228;
+    Tc    522.31;
+    n     1.62454;
     Tmin  200.0;
-    Tmax  339.1;
+    Tmax  339.5;
 }

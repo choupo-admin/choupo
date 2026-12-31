@@ -11,8 +11,8 @@ CAS         110-96-3;
 InChIKey    NJBCRXCAPCODGX-UHFFFAOYSA-N;
 MW          129.247;      // g/mol [origin=calculated method=formula-sum]
 Tc          584.40;      // K   [origin=measured]
-Pc          26.111;      // bar [origin=predictive method=joback]
-omega       0.3971;      // -   [origin=derived method=lee-kesler]
+Pc          32.000;      // bar [origin=measured]
+omega       0.4844;      // -   [origin=derived method=lee-kesler]
 Tb          407.91;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      38012.5;      // J/mol [origin=derived method=Clapeyron]
 

@@ -19,7 +19,7 @@ vaporPressure
 {
     model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
     coefficients  (4.2374946  2323.007  -149.07);
-    Trange        (617.6  718.0);
+    Trange        (619.0  718.0);
 }
 idealGasHeatCapacity
 {

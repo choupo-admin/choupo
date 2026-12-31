@@ -9,7 +9,7 @@ formula     C6H10N6;
 reviewStatus interim;
 InChIKey    LVQDKIWDGQRHTE-UHFFFAOYSA-N;
 MW          166.188;      // g/mol [origin=calculated method=formula-sum]
-Tm          492.42;      // K   [origin=measured]
+Tm          491.70;      // K   [origin=measured]
 standardThermochemistry
 {
     origin    predictive;

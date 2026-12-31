@@ -9,10 +9,10 @@ formula     CS2;
 reviewStatus interim;
 InChIKey    QGJOPFRUJISHPQ-UHFFFAOYSA-N;
 MW          76.131;      // g/mol [origin=calculated method=formula-sum]
-Tc          552.08;      // K   [origin=measured]
+Tc          552.50;      // K   [origin=measured]
 Tb          319.28;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      27527.0;      // J/mol [origin=derived method=Clapeyron]
-Tm          161.45;      // K   [origin=measured]
+Tm          161.10;      // K   [origin=measured]
 
 vaporPressure
 {
@@ -60,10 +60,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only
 {
-    A     0.077950765;
+    A     0.077973507;
     B     0;
-    Tc    552.08;
-    n     1.15961;
+    Tc    552.50;
+    n     1.16133;
     Tmin  200.0;
     Tmax  319.3;
 }

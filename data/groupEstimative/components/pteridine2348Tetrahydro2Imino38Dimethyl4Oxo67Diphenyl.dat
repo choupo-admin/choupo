@@ -9,3 +9,12 @@ formula     C20H17N5O;
 reviewStatus interim;
 InChIKey    BSFPFBIYGKFKGB-UHFFFAOYSA-N;
 MW          343.390;      // g/mol [origin=calculated method=formula-sum]
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.16313569;
+    B     0;
+    Tc    1153.85;
+    n     4.05254;
+    Tmin  200.0;
+    Tmax  550.0;
+}

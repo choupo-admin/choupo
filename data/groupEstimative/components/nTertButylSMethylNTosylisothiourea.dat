@@ -13,6 +13,6 @@ Tm          394.20;      // K   [origin=measured]
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1622.4923 -1.4651241 0.00048640396);
+    coefficients  (1622.486 -1.465105 0.00048639415);
     Trange        (394.2  550.0);
 }

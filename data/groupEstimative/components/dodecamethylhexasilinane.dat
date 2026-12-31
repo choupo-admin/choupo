@@ -16,6 +16,7 @@ CAS         4098-30-0;
 InChIKey    RTCLHEHPUHREBC-UHFFFAOYSA-N;
 jobackIncomplete   true;   // group atoms do not close the formula
 MW          348.93;      // g/mol [origin=calculated method=formula-sum]
+Tm          528.80;      // K   [origin=measured]
 // no Joback value: the groups below do not cover the whole molecule
 
 groups

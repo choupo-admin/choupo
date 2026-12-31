@@ -9,9 +9,9 @@ formula     CH2F2;
 reviewStatus interim;
 InChIKey    RWRIWBAIICGTTQ-UHFFFAOYSA-N;
 MW          52.023;      // g/mol [origin=calculated method=formula-sum]
-Tc          351.26;      // K   [origin=measured]
-Pc          50.730;      // bar [origin=predictive method=joback]
-omega       0.1876;      // -   [origin=derived method=lee-kesler]
+Tc          351.25;      // K   [origin=measured]
+Pc          57.830;      // bar [origin=measured]
+omega       0.2246;      // -   [origin=derived method=lee-kesler]
 Tb          218.58;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      19759.2;      // J/mol [origin=derived method=Clapeyron]
 Tm          136.40;      // K   [origin=measured]
@@ -43,6 +43,19 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
+        Tmin  200.0;
+        Tmax  230.0;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.0359808;
+        D     -0.00419271;
+        E     0;
         Tmin  200.0;
         Tmax  230.0;
     }

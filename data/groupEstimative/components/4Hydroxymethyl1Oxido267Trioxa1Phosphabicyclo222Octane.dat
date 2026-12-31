@@ -19,3 +19,12 @@ vaporPressure
     coefficients  (3.8869004  2301.6577  -113.188);
     Trange        (485.3  726.2);
 }
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.067404013;
+    B     0;
+    Tc    1086.49;
+    n     1.18507;
+    Tmin  485.3;
+    Tmax  706.2;
+}

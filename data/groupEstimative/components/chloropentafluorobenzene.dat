@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         344-07-0;
 InChIKey    KGCDGLXSBHJAHZ-UHFFFAOYSA-N;
 MW          202.506;      // g/mol [origin=calculated method=formula-sum]
-Tc          570.80;      // K   [origin=measured]
-Pc          30.864;      // bar [origin=predictive method=joback]
-omega       0.3856;      // -   [origin=derived method=lee-kesler]
+Tc          570.78;      // K   [origin=measured]
+Pc          32.250;      // bar [origin=measured]
+omega       0.4034;      // -   [origin=derived method=lee-kesler]
 Tb          391.63;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      36921.9;      // J/mol [origin=derived method=Clapeyron]
 Tm          257.50;      // K   [origin=measured]
@@ -35,12 +35,25 @@ liquidHeatCapacity
     coefficients  (0  0  5.0551344  0.00115684  0);
     Trange        (257.5  391.6);
 }
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9133126;
+        D     -0.00148407;
+        E     0;
+        Tmin  257.5;
+        Tmax  391.6;
+    }
+}
 surfaceTension   // network, screening only
 {
-    A     0.076058511;
+    A     0.076056698;
     B     0;
-    Tc    570.80;
-    n     1.31906;
+    Tc    570.78;
+    n     1.31898;
     Tmin  257.5;
     Tmax  391.6;
 }

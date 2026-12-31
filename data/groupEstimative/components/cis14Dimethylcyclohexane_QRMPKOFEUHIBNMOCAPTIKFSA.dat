@@ -10,8 +10,8 @@ reviewStatus interim;
 InChIKey    QRMPKOFEUHIBNM-OCAPTIKFSA-N;
 MW          112.216;      // g/mol [origin=calculated method=formula-sum]
 Tc          603.20;      // K   [origin=measured]
-Pc          30.390;      // bar [origin=predictive method=joback]
-omega       0.1738;      // -   [origin=derived method=lee-kesler]
+Pc          31.585;      // bar [origin=measured]
+omega       0.1865;      // -   [origin=derived method=lee-kesler]
 Tb          392.57;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      34474.6;      // J/mol [origin=derived method=Clapeyron]
 Tm          185.75;      // K   [origin=measured]
@@ -62,10 +62,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.076978753;
+    A     0.076978306;
     B     0;
     Tc    603.20;
-    n     1.71522;
+    n     1.71519;
     Tmin  200.0;
     Tmax  392.6;
 }

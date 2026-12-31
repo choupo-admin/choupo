@@ -9,9 +9,9 @@ formula     C2F4;
 reviewStatus interim;
 InChIKey    BFKJFAAPBSQJPD-UHFFFAOYSA-N;
 MW          100.014;      // g/mol [origin=calculated method=formula-sum]
-Tc          307.00;      // K   [origin=measured]
-Pc          42.831;      // bar [origin=predictive method=joback]
-omega       0.2673;      // -   [origin=derived method=lee-kesler]
+Tc          307.20;      // K   [origin=measured]
+Pc          39.400;      // bar [origin=measured]
+omega       0.2380;      // -   [origin=derived method=lee-kesler]
 Tb          198.73;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      17585.6;      // J/mol [origin=derived method=Clapeyron]
 Tm          142.00;      // K   [origin=measured]

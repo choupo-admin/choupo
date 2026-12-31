@@ -11,6 +11,7 @@ formula     C24F50;
 CAS         1766-41-2;
 InChIKey    AXFFGMPNSZVEDX-UHFFFAOYSA-N;
 MW          1238.164;      // g/mol [origin=calculated method=formula-sum]
+Tm          461.40;      // K   [origin=measured]
 Tc          832.53;      // K   [origin=predictive method=joback]
 Pc          3.539;      // bar [origin=predictive method=joback]
 omega       -0.2752;      // -   [origin=predictive method=lee-kesler]

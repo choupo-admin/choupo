@@ -9,19 +9,19 @@ formula     C18H15O3P;
 reviewStatus interim;
 InChIKey    LLOXZCFOAUCDAE-UHFFFAOYSA-N;
 MW          310.289;      // g/mol [origin=calculated method=formula-sum]
-Tm          487.77;      // K   [origin=measured]
+Tm          487.75;      // K   [origin=measured]
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1895.3732 -2.2009534 0.00086343842);
+    coefficients  (1895.3771 -2.2009685 0.00086345279);
     Trange        (487.8  550.0);
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.098395344;
+    A     0.098398475;
     B     0;
     Tc    1153.85;
-    n     2.69776;
+    n     2.69781;
     Tmin  487.8;
     Tmax  550.0;
 }

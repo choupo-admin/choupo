@@ -11,8 +11,8 @@ CAS         2050-23-9;
 InChIKey    PEUGOJXLBSIJQS-UHFFFAOYSA-N;
 MW          230.304;      // g/mol [origin=calculated method=formula-sum]
 Tc          723.00;      // K   [origin=measured]
-Pc          17.955;      // bar [origin=predictive method=joback]
-omega       0.7113;      // -   [origin=derived method=lee-kesler]
+Pc          15.700;      // bar [origin=measured]
+omega       0.6285;      // -   [origin=derived method=lee-kesler]
 Tb          548.49;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      60335.0;      // J/mol [origin=derived method=Clapeyron]
 

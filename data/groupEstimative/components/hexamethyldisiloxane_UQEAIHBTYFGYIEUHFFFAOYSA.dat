@@ -11,7 +11,7 @@ InChIKey    UQEAIHBTYFGYIE-UHFFFAOYSA-N;
 MW          162.379;      // g/mol [origin=calculated method=formula-sum]
 Tb          373.43;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      30890.3;      // J/mol [origin=derived method=Clapeyron]
-Tm          205.53;      // K   [origin=measured]
+Tm          205.50;      // K   [origin=measured]
 
 vaporPressure
 {
@@ -22,7 +22,7 @@ vaporPressure
 liquidDensity
 {
     model         polynomial;   // measured-fit
-    coefficients  (1158.9655 -1.5838772 0.00080857149);
+    coefficients  (1158.9668 -1.5838864 0.00080858642);
     Trange        (205.5  373.4);
 }
 liquidHeatCapacity
@@ -44,12 +44,25 @@ liquidViscosity
         Tmax  373.4;
     }
 }
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5257536;
+        D     -0.00242972;
+        E     0;
+        Tmin  205.5;
+        Tmax  373.4;
+    }
+}
 surfaceTension   // network, screening only
 {
-    A     0.077588191;
+    A     0.077593379;
     B     0;
     Tc    574.51;
-    n     2.08718;
+    n     2.08726;
     Tmin  205.5;
     Tmax  373.4;
 }

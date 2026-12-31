@@ -10,6 +10,15 @@ reviewStatus interim;
 CAS         18631-82-8;
 InChIKey    JULFJTZPJNNMQK-UHFFFAOYSA-N;
 MW          458.604;      // g/mol [origin=calculated method=formula-sum]
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.12634077;
+    B     0;
+    Tc    1153.85;
+    n     3.67913;
+    Tmin  200.0;
+    Tmax  550.0;
+}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]

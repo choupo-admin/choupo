@@ -45,6 +45,19 @@ liquidViscosity
         Tmax  567.1;
     }
 }
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.7090192;
+        D     -0.00131564;
+        E     0;
+        Tmin  200.0;
+        Tmax  567.1;
+    }
+}
 groups
 {
     unifac ( { group CH3; count 16; } { group Si; count 1; } { group SiO; count 6; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)

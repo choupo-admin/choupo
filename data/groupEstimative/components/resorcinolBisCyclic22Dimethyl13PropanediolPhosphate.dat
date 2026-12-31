@@ -10,6 +10,12 @@ reviewStatus interim;
 InChIKey    HYLOAGAAKOBFIC-UHFFFAOYSA-N;
 MW          406.308;      // g/mol [origin=calculated method=formula-sum]
 Tm          438.51;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (1725.5377 -1.7557901 0.00063183899);
+    Trange        (438.5  550.0);
+}
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only

@@ -9,12 +9,21 @@ formula     C7H10O5;
 reviewStatus interim;
 InChIKey    JXOHGGNKMLTUBP-HSUXUTPPSA-N;
 MW          174.152;      // g/mol [origin=calculated method=formula-sum]
-Tm          458.65;      // K   [origin=measured]
+Tm          460.15;      // K   [origin=measured]
 liquidDensity
 {
     model         polynomial;   // network, expected within the project tolerance
-    coefficients  (2113.9773 -2.4699263 0.000980542);
-    Trange        (458.6  550.0);
+    coefficients  (2113.7178 -2.4689154 0.00097955953);
+    Trange        (460.1  550.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.11012196;
+    B     0;
+    Tc    1153.85;
+    n     2.21754;
+    Tmin  460.1;
+    Tmax  550.0;
 }
 idealGasHeatCapacity
 {

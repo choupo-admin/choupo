@@ -11,11 +11,11 @@ CAS         628-32-0;
 InChIKey    NVJUHMXYKCUMQA-UHFFFAOYSA-N;
 MW          88.150;      // g/mol [origin=calculated method=formula-sum]
 Tc          500.60;      // K   [origin=measured]
-Pc          33.999;      // bar [origin=predictive method=joback]
-omega       0.3273;      // -   [origin=derived method=lee-kesler]
+Pc          33.100;      // bar [origin=measured]
+omega       0.3174;      // -   [origin=derived method=lee-kesler]
 Tb          336.01;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      30192.8;      // J/mol [origin=derived method=Clapeyron]
-Tm          145.67;      // K   [origin=measured]
+Tm          145.70;      // K   [origin=measured]
 
 vaporPressure
 {

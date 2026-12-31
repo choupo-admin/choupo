@@ -10,3 +10,16 @@ reviewStatus interim;
 InChIKey    RHIROFAGUQOFLU-UHFFFAOYSA-N;
 MW          443.731;      // g/mol [origin=calculated method=formula-sum]
 Tm          526.30;      // K   [origin=measured]
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.0684542;
+        D     -0.00051329;
+        E     0;
+        Tmin  526.3;
+        Tmax  556.3;
+    }
+}

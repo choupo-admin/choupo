@@ -9,3 +9,9 @@ formula     C14H8O7S;
 reviewStatus interim;
 InChIKey    CCQSBGJULPBARL-UHFFFAOYSA-N;
 MW          320.271;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (2662.3006 -3.8748183 0.0019456819);
+    Trange        (200.0  550.0);
+}

@@ -11,6 +11,7 @@ formula     C32H14;
 CAS         190-26-1;
 InChIKey    LSQODMMMSXHVCN-UHFFFAOYSA-N;
 MW          398.464;      // g/mol [origin=calculated method=formula-sum]
+Tm          770.10;      // K   [origin=measured]
 // Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
 idealGasHeatCapacity

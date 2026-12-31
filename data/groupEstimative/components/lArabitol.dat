@@ -9,18 +9,18 @@ formula     C5H12O5;
 reviewStatus interim;
 InChIKey    HEBKCHPVOIAQTA-IMJSIDKUSA-N;
 MW          152.146;      // g/mol [origin=calculated method=formula-sum]
-Tm          372.75;      // K   [origin=measured]
+Tm          369.85;      // K   [origin=measured]
 liquidDensity
 {
     model         polynomial;   // measured-fit
-    coefficients  (1954.7268 -2.780996 0.0029457494);
-    Trange        (372.8  550.0);
+    coefficients  (1955.0576 -2.7823889 0.0029472025);
+    Trange        (369.9  550.0);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit
     coefficients  (0  0  5.7232971  0.00093316  0);
-    Trange        (372.8  550.0);
+    Trange        (369.9  550.0);
 }
 liquidViscosity
 {
@@ -31,7 +31,7 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  372.8;
+        Tmin  369.9;
         Tmax  550.0;
     }
 }
@@ -44,17 +44,17 @@ liquidThermalConductivity
         C     -0.4694246;
         D     -0.00122707;
         E     0;
-        Tmin  372.8;
+        Tmin  369.9;
         Tmax  550.0;
     }
 }
 surfaceTension   // network, screening only
 {
-    A     0.17502277;
+    A     0.17560272;
     B     0;
     Tc    1153.85;
-    n     3.01077;
-    Tmin  372.8;
+    n     3.01666;
+    Tmin  369.9;
     Tmax  550.0;
 }
 idealGasHeatCapacity

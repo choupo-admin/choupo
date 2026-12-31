@@ -11,6 +11,7 @@ formula     C20F42;
 CAS         37589-57-4;
 InChIKey    WSXNCJNDCDTRSA-UHFFFAOYSA-N;
 MW          1038.136;      // g/mol [origin=calculated method=formula-sum]
+Tm          436.67;      // K   [origin=measured]
 Tc          699.84;      // K   [origin=predictive method=joback]
 Pc          4.629;      // bar [origin=predictive method=joback]
 omega       0.1501;      // -   [origin=predictive method=lee-kesler]

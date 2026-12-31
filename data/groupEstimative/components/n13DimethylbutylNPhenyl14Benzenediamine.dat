@@ -46,6 +46,19 @@ liquidViscosity
         Tmax  672.4;
     }
 }
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.8176242;
+        D     -0.00010874;
+        E     0;
+        Tmin  320.0;
+        Tmax  672.4;
+    }
+}
 surfaceTension   // network, expected within the project tolerance
 {
     A     0.054718154;

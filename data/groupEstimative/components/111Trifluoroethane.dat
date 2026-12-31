@@ -10,17 +10,23 @@ reviewStatus interim;
 InChIKey    UJPMYEOUBPIPHQ-UHFFFAOYSA-N;
 MW          84.040;      // g/mol [origin=calculated method=formula-sum]
 Tc          345.88;      // K   [origin=measured]
-Pc          42.943;      // bar [origin=predictive method=joback]
-omega       0.2984;      // -   [origin=derived method=lee-kesler]
+Pc          37.735;      // bar [origin=measured]
+omega       0.2554;      // -   [origin=derived method=lee-kesler]
 Tb          225.74;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      20316.2;      // J/mol [origin=derived method=Clapeyron]
-Tm          161.62;      // K   [origin=measured]
+Tm          161.90;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
     coefficients  (4.2913023  881.98519  -19.9417);
     Trange        (200.0  245.7);
+}
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (2656.2994 -7.8856462 0.007788123);
+    Trange        (200.0  230.0);
 }
 liquidHeatCapacity
 {

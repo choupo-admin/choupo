@@ -9,6 +9,12 @@ formula     C28H36O3;
 reviewStatus interim;
 InChIKey    HHSXYDOROIURIP-FEZCWRLCSA-N;
 MW          420.593;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (1364.8361 -1.0298171 0.00031008425);
+    Trange        (200.0  550.0);
+}
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance

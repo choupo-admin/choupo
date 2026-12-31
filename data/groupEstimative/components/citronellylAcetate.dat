@@ -13,7 +13,7 @@ MW          198.306;      // g/mol [origin=calculated method=formula-sum]
 Tc          682.32;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          18.904;      // bar [origin=predictive method=joback]
 omega       0.6432;      // -   [origin=derived method=lee-kesler]
-Tb          510.70;      // K   [origin=derived method=vapour-pressure law]
+Tb          510.70;      // K   [origin=measured]
 HvapTb      53490.3;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure

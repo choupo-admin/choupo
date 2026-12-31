@@ -9,11 +9,26 @@ formula     C8H8N2OS;
 reviewStatus interim;
 InChIKey    KZHGPDSVHSDCMX-UHFFFAOYSA-N;
 MW          180.225;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (1930.0864 -2.2935422 0.00092638182);
+    Trange        (440.0  550.0);
+}
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  5.4084256  0.00134246  0);
     Trange        (440.0  550.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.10653089;
+    B     0;
+    Tc    1153.85;
+    n     2.41126;
+    Tmin  440.0;
+    Tmax  550.0;
 }
 standardThermochemistry
 {

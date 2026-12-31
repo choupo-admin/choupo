@@ -15,36 +15,36 @@ Pc          31.210;      // bar [origin=predictive method=joback]
 omega       0.5018;      // -   [origin=derived method=lee-kesler]
 Tb          532.06;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      55042.3;      // J/mol [origin=derived method=Clapeyron]
-Tm          309.32;      // K   [origin=measured]
+Tm          309.00;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
     coefficients  (4.5467287  2030.3594  -84.9398);
-    Trange        (309.3  552.1);
+    Trange        (309.0  552.1);
 }
 liquidDensity
 {
     model         polynomial;   // network, expected within the project tolerance
-    coefficients  (1433.2097 -1.1876537 0.00037768905);
-    Trange        (309.3  532.1);
+    coefficients  (1433.2217 -1.1877031 0.00037774354);
+    Trange        (309.0  532.1);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit
     coefficients  (0  0  5.2102313  0.00134933  0);
-    Trange        (309.3  532.1);
+    Trange        (309.0  532.1);
 }
 liquidViscosity
 {
     chemsepEq101   // network, expected within the project tolerance
     {
-        A     -12.383098;
-        B     2099.9873;
+        A     -12.38306;
+        B     2099.9731;
         C     0;
         D     0;
         E     1;
-        Tmin  309.3;
+        Tmin  309.0;
         Tmax  532.1;
     }
 }
@@ -54,20 +54,20 @@ liquidThermalConductivity
     {
         A     0;
         B     0;
-        C     -1.7545908;
-        D     -0.00051626;
+        C     -1.754591;
+        D     -0.00051625;
         E     0;
-        Tmin  309.3;
+        Tmin  309.0;
         Tmax  532.1;
     }
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.058407492;
+    A     0.058423897;
     B     0;
     Tc    818.55;
-    n     0.906786;
-    Tmin  309.3;
+    n     0.907111;
+    Tmin  309.0;
     Tmax  532.1;
 }
 idealGasHeatCapacity

@@ -9,9 +9,24 @@ formula     C54H84O6;
 reviewStatus interim;
 InChIKey    SQYCPYUKCAKHRN-UHFFFAOYSA-N;
 MW          829.260;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (1480.5905 -1.8322613 0.00081482876);
+    Trange        (200.0  550.0);
+}
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit
     coefficients  (0  0  6.9914721  0.00140032  0);
     Trange        (200.0  550.0);
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.20951672;
+    B     0;
+    Tc    1153.85;
+    n     6.04527;
+    Tmin  200.0;
+    Tmax  550.0;
 }

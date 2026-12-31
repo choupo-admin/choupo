@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         75-72-9;
 InChIKey    AFYPFACVUDMOHA-UHFFFAOYSA-N;
 MW          104.455;      // g/mol [origin=calculated method=formula-sum]
-Tc          301.94;      // K   [origin=measured]
-Pc          46.466;      // bar [origin=predictive method=joback]
-omega       0.3595;      // -   [origin=derived method=lee-kesler]
+Tc          301.93;      // K   [origin=measured]
+Pc          38.795;      // bar [origin=measured]
+omega       0.2976;      // -   [origin=derived method=lee-kesler]
 Tb          198.80;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      17492.9;      // J/mol [origin=derived method=Clapeyron]
 

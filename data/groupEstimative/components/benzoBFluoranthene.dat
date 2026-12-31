@@ -10,14 +10,14 @@ reviewStatus interim;
 CAS         205-99-2;
 InChIKey    FTOVXSOBNPWTSH-UHFFFAOYSA-N;
 MW          252.316;      // g/mol [origin=calculated method=formula-sum]
-Tm          441.50;      // K   [origin=measured]
+Tm          441.32;      // K   [origin=measured]
 surfaceTension   // network, screening only
 {
-    A     0.062634701;
+    A     0.062641552;
     B     0;
     Tc    1153.85;
-    n     1.44977;
-    Tmin  441.5;
+    n     1.44995;
+    Tmin  441.3;
     Tmax  550.0;
 }
 idealGasHeatCapacity

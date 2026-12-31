@@ -9,10 +9,16 @@ formula     C16H11NO2;
 reviewStatus interim;
 InChIKey    YTRMTPPVNRALON-UHFFFAOYSA-N;
 MW          249.269;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (1601.4036 -1.3798733 0.00046265545);
+    Trange        (200.0  550.0);
+}
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
-    coefficients  (0  0  5.6439284  0.0011315  0);
+    coefficients  (0  0  5.6439356  0.00113149  0);
     Trange        (200.0  550.0);
 }
 liquidThermalConductivity
@@ -21,10 +27,19 @@ liquidThermalConductivity
     {
         A     0;
         B     0;
-        C     -1.9545636;
-        D     0.00014308;
+        C     -1.9545648;
+        D     0.00014309;
         E     0;
         Tmin  200.0;
         Tmax  550.0;
     }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.087125577;
+    B     0;
+    Tc    1153.85;
+    n     2.23994;
+    Tmin  200.0;
+    Tmax  550.0;
 }

@@ -13,6 +13,6 @@ Tm          484.65;      // K   [origin=measured]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
-    coefficients  (0  0  5.8810322  0.0008561  0);
+    coefficients  (0  0  5.8810248  0.00085612  0);
     Trange        (484.6  550.0);
 }

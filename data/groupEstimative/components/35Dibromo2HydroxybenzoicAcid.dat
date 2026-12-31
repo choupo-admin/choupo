@@ -22,6 +22,15 @@ vaporPressure
     coefficients  (4.5435588  2379.1184  -130.234);
     Trange        (510.0  674.5);
 }
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.065376639;
+    B     0;
+    Tc    1006.95;
+    n     1.25171;
+    Tmin  510.0;
+    Tmax  654.5;
+}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]

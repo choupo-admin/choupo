@@ -11,10 +11,12 @@ CAS         75-76-3;
 InChIKey    CZDYPVPMEAXLPK-UHFFFAOYSA-N;
 MW          88.225;      // g/mol [origin=calculated method=formula-sum]
 // no Joback value: the groups below do not cover the whole molecule
-Tc          448.60;      // K   [origin=measured]
+Tc          450.40;      // K   [origin=measured]
+Pc          28.175;      // bar [origin=measured]
+omega       0.3456;      // -   [origin=derived method=lee-kesler]
 Tb          308.78;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      23356.2;      // J/mol [origin=derived method=Clapeyron]
-Tm          174.00;      // K   [origin=measured]
+Tm          172.50;      // K   [origin=measured]
 
 vaporPressure
 {
@@ -49,10 +51,10 @@ liquidViscosity
 }
 surfaceTension   // network, screening only
 {
-    A     0.05321045;
+    A     0.053415984;
     B     0;
-    Tc    448.60;
-    n     1.41407;
+    Tc    450.40;
+    n     1.4278;
     Tmin  200.0;
     Tmax  308.8;
 }

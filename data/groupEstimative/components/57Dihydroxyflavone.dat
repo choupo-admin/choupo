@@ -9,4 +9,13 @@ formula     C15H10O4;
 reviewStatus interim;
 InChIKey    RTIXKCRFFJGDFG-UHFFFAOYSA-N;
 MW          254.241;      // g/mol [origin=calculated method=formula-sum]
-Tm          558.15;      // K   [origin=measured]
+Tm          558.72;      // K   [origin=measured]
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.08599381;
+    B     0;
+    Tc    1153.85;
+    n     2.02314;
+    Tmin  558.7;
+    Tmax  588.7;
+}

@@ -9,7 +9,13 @@ formula     C12H16O7;
 reviewStatus interim;
 InChIKey    BJRNKVDFDLYUGJ-RMPHRYRLSA-N;
 MW          272.253;      // g/mol [origin=calculated method=formula-sum]
-Tm          473.95;      // K   [origin=measured]
+Tm          475.25;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (2473.6198 -3.5268882 0.001611823);
+    Trange        (475.2  550.0);
+}
 idealGasHeatCapacity
 {
     model         polynomial;   // network, screening only at 298.15 K; group-contribution shape

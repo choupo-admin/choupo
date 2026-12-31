@@ -9,3 +9,9 @@ formula     C27H32O14;
 reviewStatus interim;
 InChIKey    DFPMSGMNTNDNHN-ZPHOTFPESA-N;
 MW          580.539;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (4862.5548 -11.406799 0.0080556231);
+    Trange        (200.0  550.0);
+}

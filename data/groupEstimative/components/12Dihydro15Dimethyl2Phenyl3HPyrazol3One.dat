@@ -35,10 +35,10 @@ liquidHeatCapacity
 }
 surfaceTension   // network, screening only
 {
-    A     0.060648784;
+    A     0.060648875;
     B     0;
     Tc    1013.87;
-    n     1.30382;
+    n     1.30383;
     Tmin  390.0;
     Tmax  659.0;
 }

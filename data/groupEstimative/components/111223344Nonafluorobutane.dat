@@ -9,9 +9,9 @@ formula     C4HF9;
 reviewStatus interim;
 InChIKey    ZQTIKDIHRRLSRV-UHFFFAOYSA-N;
 MW          220.034;      // g/mol [origin=calculated method=formula-sum]
-Tc          413.20;      // K   [origin=measured]
-Pc          26.516;      // bar [origin=predictive method=joback]
-omega       0.4061;      // -   [origin=derived method=lee-kesler]
+Tc          413.00;      // K   [origin=measured]
+Pc          24.000;      // bar [origin=measured]
+omega       0.3655;      // -   [origin=derived method=lee-kesler]
 Tb          288.55;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      26468.3;      // J/mol [origin=derived method=Clapeyron]
 
@@ -58,6 +58,15 @@ liquidThermalConductivity
         Tmin  210.0;
         Tmax  288.6;
     }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.27599683;
+    B     0;
+    Tc    413.00;
+    n     2.69023;
+    Tmin  210.0;
+    Tmax  288.6;
 }
 idealGasHeatCapacity
 {

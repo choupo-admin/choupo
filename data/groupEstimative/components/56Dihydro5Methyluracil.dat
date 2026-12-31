@@ -27,3 +27,12 @@ liquidDensity
     coefficients  (1762.7375 -1.7984291 0.00062144824);
     Trange        (470.0  696.1);
 }
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.071553386;
+    B     0;
+    Tc    1070.93;
+    n     1.39766;
+    Tmin  470.0;
+    Tmax  696.1;
+}

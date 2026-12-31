@@ -11,8 +11,8 @@ CAS         865-71-4;
 InChIKey    GXSFAIDPYIEIEF-UHFFFAOYSA-N;
 MW          338.038;      // g/mol [origin=calculated method=formula-sum]
 Tc          450.00;      // K   [origin=measured]
-Pc          18.740;      // bar [origin=predictive method=joback]
-omega       0.4632;      // -   [origin=derived method=lee-kesler]
+Pc          16.900;      // bar [origin=measured]
+omega       0.4104;      // -   [origin=derived method=lee-kesler]
 Tb          327.63;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      30608.7;      // J/mol [origin=derived method=Clapeyron]
 
@@ -43,6 +43,19 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
+        Tmin  200.0;
+        Tmax  327.6;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.9735366;
+        D     -0.00289632;
+        E     0;
         Tmin  200.0;
         Tmax  327.6;
     }

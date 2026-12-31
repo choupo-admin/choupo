@@ -12,9 +12,11 @@ InChIKey    BOTDANWDWHJENH-UHFFFAOYSA-N;
 MW          208.329;      // g/mol [origin=calculated method=formula-sum]
 // no Joback value: the groups below do not cover the whole molecule
 Tc          587.00;      // K   [origin=measured]
+Pc          20.400;      // bar [origin=measured]
+omega       0.7302;      // -   [origin=derived method=lee-kesler]
 Tb          441.92;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      40934.3;      // J/mol [origin=derived method=Clapeyron]
-Tm          190.97;      // K   [origin=measured]
+Tm          191.00;      // K   [origin=measured]
 
 vaporPressure
 {

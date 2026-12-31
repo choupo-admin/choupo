@@ -27,6 +27,19 @@ liquidDensity
     coefficients  (1499.1262 -1.33888 0.00041360951);
     Trange        (590.0  642.0);
 }
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.3277812;
+        D     -0.00123604;
+        E     0;
+        Tmin  590.0;
+        Tmax  642.0;
+    }
+}
 idealGasHeatCapacity
 {
     model         polynomial;   // network, screening only at 298.15 K; group-contribution shape

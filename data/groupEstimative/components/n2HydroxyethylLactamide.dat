@@ -28,6 +28,19 @@ liquidDensity
     coefficients  (1719.8112 -1.7678459 0.00063486822);
     Trange        (380.0  643.6);
 }
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -0.9651558;
+        D     -0.00134736;
+        E     0;
+        Tmin  380.0;
+        Tmax  643.6;
+    }
+}
 surfaceTension   // network, expected within the project tolerance
 {
     A     0.079694248;

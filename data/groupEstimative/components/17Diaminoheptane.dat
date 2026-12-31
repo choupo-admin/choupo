@@ -15,36 +15,36 @@ Pc          31.704;      // bar [origin=predictive method=joback]
 omega       0.7114;      // -   [origin=derived method=lee-kesler]
 Tb          496.06;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      50921.0;      // J/mol [origin=derived method=Clapeyron]
-Tm          298.50;      // K   [origin=measured]
+Tm          300.00;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
     coefficients  (4.4862267  1857.2934  -81.5353);
-    Trange        (298.5  516.1);
+    Trange        (300.0  516.1);
 }
 liquidDensity
 {
     model         polynomial;   // network, expected within the project tolerance
-    coefficients  (1192.6767 -1.2139804 0.00045948517);
-    Trange        (298.5  496.1);
+    coefficients  (1192.6181 -1.2137001 0.00045912901);
+    Trange        (300.0  496.1);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit
     coefficients  (0  0  5.648532  0.00052066  0);
-    Trange        (298.5  496.1);
+    Trange        (300.0  496.1);
 }
 liquidViscosity
 {
     chemsepEq101   // network, expected within the project tolerance
     {
-        A     -13.095695;
-        B     2295.7375;
+        A     -13.095705;
+        B     2295.7444;
         C     0;
         D     0;
         E     1;
-        Tmin  298.5;
+        Tmin  300.0;
         Tmax  496.1;
     }
 }
@@ -54,20 +54,20 @@ liquidThermalConductivity
     {
         A     0;
         B     0;
-        C     -1.4298928;
-        D     -0.00093476;
+        C     -1.4298826;
+        D     -0.00093477;
         E     0;
-        Tmin  298.5;
+        Tmin  300.0;
         Tmax  496.1;
     }
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.053398083;
+    A     0.053322738;
     B     0;
     Tc    763.17;
-    n     0.915932;
-    Tmin  298.5;
+    n     0.914291;
+    Tmin  300.0;
     Tmax  496.1;
 }
 idealGasHeatCapacity

@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         110-45-2;
 InChIKey    XKYICAQFSCFURC-UHFFFAOYSA-N;
 MW          116.160;      // g/mol [origin=calculated method=formula-sum]
-Tc          577.80;      // K   [origin=measured]
+Tc          577.90;      // K   [origin=measured]
 Pc          33.144;      // bar [origin=predictive method=joback]
-omega       0.4357;      // -   [origin=derived method=lee-kesler]
+omega       0.4349;      // -   [origin=derived method=lee-kesler]
 Tb          398.22;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      38226.1;      // J/mol [origin=derived method=Clapeyron]
 
@@ -62,10 +62,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.069661722;
+    A     0.069670106;
     B     0;
-    Tc    577.80;
-    n     1.35952;
+    Tc    577.90;
+    n     1.36004;
     Tmin  200.0;
     Tmax  398.2;
 }

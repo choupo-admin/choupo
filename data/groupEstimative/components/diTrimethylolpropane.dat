@@ -10,6 +10,12 @@ reviewStatus interim;
 CAS         23235-61-2;
 InChIKey    WMYINDVYGQKYMI-UHFFFAOYSA-N;
 MW          250.335;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (1686.1845 -1.8427964 0.00070119722);
+    Trange        (430.0  550.0);
+}
 surfaceTension   // network, screening only
 {
     A     0.10719968;

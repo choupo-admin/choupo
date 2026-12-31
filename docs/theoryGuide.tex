@@ -4626,6 +4626,23 @@ Above 650\,K the error is systematic, towards high values.  A record between
 650 and 750\,K is marked indicative; above 750\,K, with no measurement, it has
 no vapour pressure, $T_b$, $P_c$ or $\omega$.
 
+A liquid property is withheld when the five networks disagree more than they do
+for 95\,\% of the calibration compounds.  For three properties the limit is
+wider, after a check on molecules kept out of the training; the record then says
+so, with the number of molecules:
+\begin{center}
+\begin{tabular}{lrrrr}
+\hline
+property & limit & molecules & median error & largest error \\
+\hline
+thermal conductivity & $2\times$   & 24 & 9.4\,\% & 45\,\% \\
+density              & $1.5\times$ & 11 & 2.2\,\% & 4.9\,\% \\
+surface tension      & $1.5\times$ & 10 & 19\,\%  & 47\,\% \\
+\hline
+\end{tabular}
+\end{center}
+These samples are small: the values serve screening, not design.
+
 The records that rest on the Joback groups alone are worse for heavy compounds:
 median error 11 to 19\,K up to 600\,K, 43\,K at 600--650\,K, 60\,K at
 650--700\,K, 87\,K at 700--750\,K and 218\,K above 850\,K, again towards high
@@ -4633,7 +4650,9 @@ values (3548 compounds).  They are marked indicative from 600\,K and have no
 value from 700\,K.  These limits state where the prediction stops being
 reliable; a compound may well boil above them.
 
-The critical temperature is Joback's ratio $T_b/T_c$ applied to the boiling
+Where a scientific article gives a measured critical temperature or pressure, the
+record carries it, marked \code{origin=measured}.  Otherwise the critical
+temperature is Joback's ratio $T_b/T_c$ applied to the boiling
 point of the record, and the critical pressure is Joback's group sum, which
 does not contain $T_b$; $\omega$ follows from Lee and Kesler.  Against measured
 values the median error is 1 to 2\,\% for $T_c$ (1127 compounds) and 3 to 7\,\%

@@ -9,9 +9,9 @@ formula     C3H2F4;
 reviewStatus interim;
 InChIKey    CDOOAUSHHFGWSA-OWOJBTEDSA-N;
 MW          114.041;      // g/mol [origin=calculated method=formula-sum]
-Tc          382.40;      // K   [origin=measured]
-Pc          38.340;      // bar [origin=predictive method=joback]
-omega       0.3256;      // -   [origin=derived method=lee-kesler]
+Tc          382.45;      // K   [origin=measured]
+Pc          36.400;      // bar [origin=measured]
+omega       0.3067;      // -   [origin=derived method=lee-kesler]
 Tb          253.85;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      20697.7;      // J/mol [origin=derived method=Clapeyron]
 Tm          168.80;      // K   [origin=measured]
@@ -31,7 +31,7 @@ liquidDensity
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit
-    coefficients  (0  0  4.4282358  0.0021688  0);
+    coefficients  (0  0  4.4282336  0.00216881  0);
     Trange        (200.0  253.8);
 }
 liquidViscosity

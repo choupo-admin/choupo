@@ -9,26 +9,26 @@ formula     C12H27O4P;
 reviewStatus interim;
 InChIKey    HRKAMJBPFPHCSD-UHFFFAOYSA-N;
 MW          266.318;      // g/mol [origin=calculated method=formula-sum]
-Tb          537.82;      // K   [origin=derived method=vapour-pressure law]
-HvapTb      55635.2;      // J/mol [origin=derived method=Clapeyron]
+Tb          538.34;      // K   [origin=measured]
+HvapTb      55617.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
     coefficients  (4.6382537  2136.0507  -76.7226);
-    Trange        (200.0  557.8);
+    Trange        (200.0  558.3);
 }
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1252.1258 -1.0809778 0.00036419565);
-    Trange        (200.0  537.8);
+    coefficients  (1252.1174 -1.0809232 0.00036411347);
+    Trange        (200.0  538.3);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  5.9082122  0.00087843  0);
-    Trange        (200.0  537.8);
+    Trange        (200.0  538.3);
 }
 liquidThermalConductivity
 {
@@ -40,17 +40,17 @@ liquidThermalConductivity
         D     -0.00118138;
         E     0;
         Tmin  200.0;
-        Tmax  537.8;
+        Tmax  538.3;
     }
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.05077261;
+    A     0.050766882;
     B     0;
-    Tc    827.42;
-    n     1.48671;
+    Tc    828.21;
+    n     1.4884;
     Tmin  200.0;
-    Tmax  537.8;
+    Tmax  538.3;
 }
 idealGasHeatCapacity
 {

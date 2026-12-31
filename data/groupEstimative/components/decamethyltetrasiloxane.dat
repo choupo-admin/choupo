@@ -13,7 +13,7 @@ MW          310.687;      // g/mol [origin=calculated method=formula-sum]
 // no Joback value: the groups below do not cover the whole molecule
 Tb          468.86;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      43801.6;      // J/mol [origin=derived method=Clapeyron]
-Tm          197.15;      // K   [origin=measured]
+Tm          197.00;      // K   [origin=measured]
 
 vaporPressure
 {
@@ -42,6 +42,19 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
+        Tmin  200.0;
+        Tmax  468.9;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5917454;
+        D     -0.00196583;
+        E     0;
         Tmin  200.0;
         Tmax  468.9;
     }

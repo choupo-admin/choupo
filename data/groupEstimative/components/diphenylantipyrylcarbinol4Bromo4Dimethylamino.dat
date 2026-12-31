@@ -9,12 +9,18 @@ formula     C26H26BrN3O2;
 reviewStatus interim;
 InChIKey    KKLQZAWYBKOGPP-UHFFFAOYSA-N;
 MW          492.417;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (1830.8286 -2.1127933 0.00089083692);
+    Trange        (200.0  550.0);
+}
 surfaceTension   // network, screening only
 {
-    A     0.16743059;
+    A     0.16743078;
     B     0;
     Tc    1153.85;
-    n     4.3984;
+    n     4.39843;
     Tmin  200.0;
     Tmax  550.0;
 }

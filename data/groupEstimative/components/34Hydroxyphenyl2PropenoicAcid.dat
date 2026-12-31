@@ -14,32 +14,32 @@ Pc          46.849;      // bar [origin=predictive method=joback]
 omega       0.9682;      // -   [origin=derived method=lee-kesler]
 Tb          630.95;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      76265.7;      // J/mol [origin=derived method=Clapeyron]
-Tm          492.35;      // K   [origin=measured]
+Tm          493.33;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
     coefficients  (4.8187222  2314.994  -149.968);
-    Trange        (492.4  651.0);
+    Trange        (493.3  651.0);
 }
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1817.235 -1.720701 0.00056825642);
-    Trange        (492.4  631.0);
+    coefficients  (1817.1375 -1.7203617 0.00056796232);
+    Trange        (493.3  631.0);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  5.2491609  0.00134717  0);
-    Trange        (492.4  631.0);
+    Trange        (493.3  631.0);
 }
 surfaceTension   // network, screening only
 {
-    A     0.062579961;
+    A     0.062528741;
     B     0;
     Tc    970.70;
-    n     0.800767;
-    Tmin  492.4;
+    n     0.799892;
+    Tmin  493.3;
     Tmax  631.0;
 }

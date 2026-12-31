@@ -10,7 +10,13 @@ reviewStatus interim;
 CAS         3697-24-3;
 InChIKey    GOHBXWHNJHENRX-UHFFFAOYSA-N;
 MW          242.321;      // g/mol [origin=calculated method=formula-sum]
-Tm          390.67;      // K   [origin=measured]
+Tm          390.70;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (1386.2671 -0.85410185 0.00020937767);
+    Trange        (390.7  550.0);
+}
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
@@ -30,12 +36,25 @@ liquidViscosity
         Tmax  550.0;
     }
 }
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.2374142;
+        D     0.00072201;
+        E     0;
+        Tmin  390.7;
+        Tmax  550.0;
+    }
+}
 surfaceTension   // network, screening only
 {
-    A     0.060566187;
+    A     0.060565359;
     B     0;
     Tc    1153.85;
-    n     1.39521;
+    n     1.39519;
     Tmin  390.7;
     Tmax  550.0;
 }

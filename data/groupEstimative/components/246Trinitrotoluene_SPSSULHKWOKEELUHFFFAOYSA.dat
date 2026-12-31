@@ -9,4 +9,4 @@ formula     C7H5N3O6;
 reviewStatus interim;
 InChIKey    SPSSULHKWOKEEL-UHFFFAOYSA-N;
 MW          227.132;      // g/mol [origin=calculated method=formula-sum]
-Tm          353.77;      // K   [origin=measured]
+Tm          353.75;      // K   [origin=measured]

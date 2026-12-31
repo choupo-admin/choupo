@@ -10,12 +10,18 @@ reviewStatus interim;
 CAS         50-70-4;
 InChIKey    FBPFZTCFMRRESA-JGWLITMVSA-N;
 MW          182.172;      // g/mol [origin=calculated method=formula-sum]
-Tm          378.00;      // K   [origin=measured]
+Tm          372.85;      // K   [origin=measured]
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (2442.922 -3.5908097 0.0017255427);
+    Trange        (372.9  550.0);
+}
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit
     coefficients  (0  0  6.2507116  -3.073e-05  0);
-    Trange        (378.0  550.0);
+    Trange        (372.9  550.0);
 }
 idealGasHeatCapacity
 {

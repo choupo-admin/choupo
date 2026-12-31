@@ -40,3 +40,12 @@ liquidViscosity
         Tmax  570.7;
     }
 }
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.056958112;
+    B     0;
+    Tc    878.07;
+    n     0.675431;
+    Tmin  530.0;
+    Tmax  570.7;
+}

@@ -14,46 +14,59 @@ Pc          30.762;      // bar [origin=predictive method=joback]
 omega       0.7627;      // -   [origin=derived method=lee-kesler]
 Tb          607.14;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      70678.2;      // J/mol [origin=derived method=Clapeyron]
-Tm          408.15;      // K   [origin=measured]
+Tm          407.30;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
     coefficients  (4.8475749  2340.7921  -123.689);
-    Trange        (408.1  627.1);
+    Trange        (407.3  627.1);
 }
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1472.772 -1.2609988 0.00039512413);
-    Trange        (408.1  607.1);
+    coefficients  (1472.8041 -1.2611305 0.0003952642);
+    Trange        (407.3  607.1);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
-    coefficients  (0  0  5.3455642  0.00154815  0);
-    Trange        (408.1  607.1);
+    coefficients  (0  0  5.3455694  0.00154814  0);
+    Trange        (407.3  607.1);
 }
 liquidViscosity
 {
     chemsepEq101   // network, screening only
     {
-        A     -14.634388;
-        B     3446.064;
+        A     -14.634411;
+        B     3446.0713;
         C     0;
         D     0;
         E     1;
-        Tmin  408.1;
+        Tmin  407.3;
+        Tmax  607.1;
+    }
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.6439262;
+        D     -0.00043384;
+        E     0;
+        Tmin  407.3;
         Tmax  607.1;
     }
 }
 surfaceTension   // network, screening only
 {
-    A     0.056607583;
+    A     0.056650619;
     B     0;
     Tc    934.06;
-    n     0.972909;
-    Tmin  408.1;
+    n     0.973745;
+    Tmin  407.3;
     Tmax  607.1;
 }
 idealGasHeatCapacity

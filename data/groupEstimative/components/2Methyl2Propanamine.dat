@@ -9,9 +9,9 @@ formula     C4H11N;
 reviewStatus interim;
 InChIKey    YBRBMKDOPFTVDT-UHFFFAOYSA-N;
 MW          73.139;      // g/mol [origin=calculated method=formula-sum]
-Tc          483.80;      // K   [origin=measured]
-Pc          42.943;      // bar [origin=predictive method=joback]
-omega       0.3212;      // -   [origin=derived method=lee-kesler]
+Tc          483.70;      // K   [origin=measured]
+Pc          38.500;      // bar [origin=measured]
+omega       0.2848;      // -   [origin=derived method=lee-kesler]
 Tb          317.64;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      30212.6;      // J/mol [origin=derived method=Clapeyron]
 
@@ -46,12 +46,25 @@ liquidViscosity
         Tmax  317.6;
     }
 }
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.5577128;
+        D     -0.00175096;
+        E     0;
+        Tmin  210.0;
+        Tmax  317.6;
+    }
+}
 surfaceTension   // network, screening only
 {
-    A     0.061280341;
+    A     0.061271496;
     B     0;
-    Tc    483.80;
-    n     1.21929;
+    Tc    483.70;
+    n     1.21872;
     Tmin  210.0;
     Tmax  317.6;
 }

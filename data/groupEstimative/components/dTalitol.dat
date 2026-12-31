@@ -9,6 +9,12 @@ formula     C6H14O6;
 reviewStatus interim;
 InChIKey    FBPFZTCFMRRESA-KAZBKCHUSA-N;
 MW          182.172;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (2447.3889 -3.6096815 0.0017452822);
+    Trange        (360.0  550.0);
+}
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit

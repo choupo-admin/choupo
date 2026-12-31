@@ -15,36 +15,36 @@ Pc          9.639;      // bar [origin=predictive method=joback]
 omega       0.8619;      // -   [origin=derived method=lee-kesler]
 Tb          644.08;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      65929.4;      // J/mol [origin=derived method=Clapeyron]
-Tm          296.27;      // K   [origin=measured]
+Tm          295.30;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
     coefficients  (4.2212641  2140.7329  -136.264);
-    Trange        (296.3  664.1);
+    Trange        (295.3  664.1);
 }
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1116.071 -0.96266976 0.00030826429);
-    Trange        (296.3  644.1);
+    coefficients  (1116.1063 -0.96281313 0.00030840553);
+    Trange        (295.3  644.1);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
     coefficients  (0  0  6.1520033  0.00119492  0);
-    Trange        (296.3  644.1);
+    Trange        (295.3  644.1);
 }
 liquidViscosity
 {
     chemsepEq101   // network, expected within the project tolerance
     {
-        A     -12.565124;
-        B     2321.5918;
+        A     -12.565129;
+        B     2321.5935;
         C     0;
         D     0;
         E     1;
-        Tmin  296.3;
+        Tmin  295.3;
         Tmax  644.1;
     }
 }
@@ -54,20 +54,20 @@ liquidThermalConductivity
     {
         A     0;
         B     0;
-        C     -1.558679;
-        D     -0.00112955;
+        C     -1.5586822;
+        D     -0.00112954;
         E     0;
-        Tmin  296.3;
+        Tmin  295.3;
         Tmax  644.1;
     }
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.051056933;
+    A     0.051114234;
     B     0;
     Tc    990.90;
-    n     1.73636;
-    Tmin  296.3;
+    n     1.73775;
+    Tmin  295.3;
     Tmax  644.1;
 }
 idealGasHeatCapacity

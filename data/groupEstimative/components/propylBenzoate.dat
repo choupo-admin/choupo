@@ -11,8 +11,8 @@ CAS         2315-68-6;
 InChIKey    UDEWPOVQBGFNGE-UHFFFAOYSA-N;
 MW          164.204;      // g/mol [origin=calculated method=formula-sum]
 Tc          710.00;      // K   [origin=measured]
-Pc          29.473;      // bar [origin=predictive method=joback]
-omega       0.5492;      // -   [origin=derived method=lee-kesler]
+Pc          26.000;      // bar [origin=measured]
+omega       0.4911;      // -   [origin=derived method=lee-kesler]
 Tb          504.90;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      50485.6;      // J/mol [origin=derived method=Clapeyron]
 

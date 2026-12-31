@@ -11,8 +11,8 @@ CAS         355-68-0;
 InChIKey    RKIMETXDACNTIE-UHFFFAOYSA-N;
 MW          300.042;      // g/mol [origin=calculated method=formula-sum]
 Tc          457.20;      // K   [origin=measured]
-Pc          24.411;      // bar [origin=predictive method=joback]
-omega       0.4543;      // -   [origin=derived method=lee-kesler]
+Pc          22.420;      // bar [origin=measured]
+omega       0.4152;      // -   [origin=derived method=lee-kesler]
 Tb          324.67;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      29685.0;      // J/mol [origin=derived method=Clapeyron]
 
@@ -59,6 +59,15 @@ liquidThermalConductivity
         Tmin  200.0;
         Tmax  324.7;
     }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.18748215;
+    B     0;
+    Tc    457.20;
+    n     2.47736;
+    Tmin  200.0;
+    Tmax  324.7;
 }
 idealGasHeatCapacity
 {

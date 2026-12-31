@@ -11,29 +11,29 @@ CAS         112-85-6;
 InChIKey    UKMSUNONTOPOIO-UHFFFAOYSA-N;
 MW          340.592;      // g/mol [origin=calculated method=formula-sum]
 Tc          837.00;      // K   [origin=measured]
-Pc          9.520;      // bar [origin=predictive method=joback]
-omega       1.1697;      // -   [origin=derived method=lee-kesler]
+Pc          11.100;      // bar [origin=measured]
+omega       1.3272;      // -   [origin=derived method=lee-kesler]
 Tb          697.12;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      72398.4;      // J/mol [origin=derived method=Clapeyron]
-Tm          352.30;      // K   [origin=measured]
+Tm          349.07;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
     coefficients  (4.1649739  2223.1195  -162.617);
-    Trange        (352.3  717.1);
+    Trange        (349.1  717.1);
 }
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1149.5978 -0.99173846 0.00030982993);
-    Trange        (352.3  697.1);
+    coefficients  (1149.7442 -0.99227358 0.00031030662);
+    Trange        (349.1  697.1);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
     coefficients  (0  0  6.1993644  0.00134608  0);
-    Trange        (352.3  697.1);
+    Trange        (349.1  697.1);
 }
 liquidViscosity
 {
@@ -44,7 +44,7 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  352.3;
+        Tmin  349.1;
         Tmax  697.1;
     }
 }
@@ -57,7 +57,7 @@ liquidThermalConductivity
         C     -1.3155894;
         D     -0.00147678;
         E     0;
-        Tmin  352.3;
+        Tmin  349.1;
         Tmax  697.1;
     }
 }

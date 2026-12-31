@@ -10,3 +10,12 @@ reviewStatus interim;
 InChIKey    PAZPNGYXNBABCM-UHFFFAOYSA-N;
 MW          326.352;      // g/mol [origin=calculated method=formula-sum]
 Tm          521.20;      // K   [origin=measured]
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.16812376;
+    B     0;
+    Tc    1153.85;
+    n     4.13198;
+    Tmin  521.2;
+    Tmax  551.2;
+}

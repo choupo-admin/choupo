@@ -10,7 +10,7 @@ reviewStatus interim;
 CAS         638-68-6;
 InChIKey    JXTPJDDICSTXJX-UHFFFAOYSA-N;
 MW          422.826;      // g/mol [origin=calculated method=formula-sum]
-Tc          846.50;      // K   [origin=measured]
+Tc          848.25;      // K   [origin=measured]
 Tm          339.17;      // K   [origin=measured]
 liquidDensity
 {
@@ -52,10 +52,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.059037068;
+    A     0.059137578;
     B     0;
-    Tc    846.50;
-    n     1.64503;
+    Tc    848.25;
+    n     1.65249;
     Tmin  339.2;
     Tmax  550.0;
 }

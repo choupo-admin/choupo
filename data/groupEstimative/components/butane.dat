@@ -9,12 +9,12 @@ formula     C4H10;
 reviewStatus interim;
 InChIKey    IJDNQMDRQITEOD-UHFFFAOYSA-N;
 MW          58.124;      // g/mol [origin=calculated method=formula-sum]
-Tc          425.13;      // K   [origin=measured]
-Pc          38.965;      // bar [origin=predictive method=joback]
-omega       0.2059;      // -   [origin=derived method=lee-kesler]
+Tc          425.08;      // K   [origin=measured]
+Pc          37.885;      // bar [origin=measured]
+omega       0.1975;      // -   [origin=derived method=lee-kesler]
 Tb          272.72;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      24168.7;      // J/mol [origin=derived method=Clapeyron]
-Tm          134.85;      // K   [origin=measured]
+Tm          134.50;      // K   [origin=measured]
 
 vaporPressure
 {

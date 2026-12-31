@@ -11,23 +11,23 @@ CAS         110-15-6;
 InChIKey    KDYFGRWQOYBRFD-UHFFFAOYSA-N;
 MW          118.088;      // g/mol [origin=calculated method=formula-sum]
 Tc          851.00;      // K   [origin=measured]
-Pc          49.315;      // bar [origin=predictive method=joback]
-omega       0.4804;      // -   [origin=derived method=lee-kesler]
+Pc          65.900;      // bar [origin=measured]
+omega       0.5888;      // -   [origin=derived method=lee-kesler]
 Tb          573.13;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      72868.4;      // J/mol [origin=derived method=Clapeyron]
-Tm          458.15;      // K   [origin=measured]
+Tm          458.32;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
     coefficients  (5.1949141  2323.9348  -125.294);
-    Trange        (458.1  593.1);
+    Trange        (458.3  593.1);
 }
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1716.4303 -1.5841232 0.00052401887);
-    Trange        (458.1  573.1);
+    coefficients  (1716.4174 -1.5840742 0.00052397242);
+    Trange        (458.3  573.1);
 }
 liquidViscosity
 {
@@ -38,17 +38,17 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  458.1;
+        Tmin  458.3;
         Tmax  573.1;
     }
 }
 surfaceTension   // network, screening only
 {
-    A     0.05049749;
+    A     0.050491228;
     B     0;
     Tc    851.00;
-    n     0.517181;
-    Tmin  458.1;
+    n     0.517057;
+    Tmin  458.3;
     Tmax  573.1;
 }
 idealGasHeatCapacity

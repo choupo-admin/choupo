@@ -9,6 +9,12 @@ formula     C6H13NO5;
 reviewStatus interim;
 InChIKey    WCWOEQFAYSXBRK-VFUOTHLCSA-N;
 MW          179.172;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (2264.4531 -3.0893076 0.0014784484);
+    Trange        (200.0  550.0);
+}
 idealGasHeatCapacity
 {
     model         polynomial;   // network, screening only at 298.15 K; group-contribution shape

@@ -9,3 +9,31 @@ formula     C15H10Cl2N2O2;
 reviewStatus interim;
 InChIKey    DIWRORZWFLOCLC-UHFFFAOYSA-N;
 MW          321.157;      // g/mol [origin=calculated method=formula-sum]
+liquidDensity
+{
+    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
+    coefficients  (1752.5467 -1.4311096 0.00043110548);
+    Trange        (480.0  550.0);
+}
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -2.0146534;
+        D     7.102e-05;
+        E     0;
+        Tmin  480.0;
+        Tmax  550.0;
+    }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.085661853;
+    B     0;
+    Tc    1153.85;
+    n     2.37716;
+    Tmin  480.0;
+    Tmax  550.0;
+}

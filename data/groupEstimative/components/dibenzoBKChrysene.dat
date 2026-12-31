@@ -10,6 +10,15 @@ reviewStatus interim;
 CAS         217-54-9;
 InChIKey    DHCSBRKYHMINPB-UHFFFAOYSA-N;
 MW          328.414;      // g/mol [origin=calculated method=formula-sum]
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.048442446;
+    B     0;
+    Tc    1153.85;
+    n     1.58109;
+    Tmin  680.0;
+    Tmax  710.0;
+}
 idealGasHeatCapacity
 {
     model         polynomial;   // network, screening only at 298.15 K; group-contribution shape

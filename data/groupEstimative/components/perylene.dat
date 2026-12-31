@@ -10,15 +10,15 @@ reviewStatus interim;
 CAS         198-55-0;
 InChIKey    CSHWQDPOILHKBI-UHFFFAOYSA-N;
 MW          252.316;      // g/mol [origin=calculated method=formula-sum]
-Tm          550.90;      // K   [origin=measured]
+Tm          551.30;      // K   [origin=measured]
 surfaceTension   // network, screening only
 {
-    A     0.058100882;
+    A     0.058065171;
     B     0;
     Tc    1153.85;
-    n     1.33908;
-    Tmin  550.9;
-    Tmax  580.9;
+    n     1.33817;
+    Tmin  551.3;
+    Tmax  581.3;
 }
 standardThermochemistry
 {

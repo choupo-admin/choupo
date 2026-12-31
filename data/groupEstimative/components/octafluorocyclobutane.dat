@@ -9,9 +9,9 @@ formula     C4F8;
 reviewStatus interim;
 InChIKey    BCCOBQSFUDVTJQ-UHFFFAOYSA-N;
 MW          200.028;      // g/mol [origin=calculated method=formula-sum]
-Tc          388.43;      // K   [origin=measured]
-Pc          33.567;      // bar [origin=predictive method=joback]
-omega       0.4500;      // -   [origin=derived method=lee-kesler]
+Tc          388.45;      // K   [origin=measured]
+Pc          27.800;      // bar [origin=measured]
+omega       0.3722;      // -   [origin=derived method=lee-kesler]
 Tb          268.21;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      24441.6;      // J/mol [origin=derived method=Clapeyron]
 Tm          233.00;      // K   [origin=measured]
@@ -25,7 +25,7 @@ vaporPressure
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (3678.9867 -9.7717931 0.0085372986);
+    coefficients  (3678.9824 -9.7717591 0.0085372316);
     Trange        (233.0  268.2);
 }
 liquidHeatCapacity
@@ -59,4 +59,13 @@ liquidThermalConductivity
         Tmin  233.0;
         Tmax  268.2;
     }
+}
+surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
+{
+    A     0.337284;
+    B     0;
+    Tc    388.45;
+    n     2.68369;
+    Tmin  233.0;
+    Tmax  268.2;
 }

@@ -9,9 +9,9 @@ formula     C5H5F5O;
 reviewStatus interim;
 InChIKey    GODCHPKYUKOQKA-UHFFFAOYSA-N;
 MW          176.084;      // g/mol [origin=calculated method=formula-sum]
-Tc          475.52;      // K   [origin=measured]
-Pc          30.123;      // bar [origin=predictive method=joback]
-omega       0.4891;      // -   [origin=derived method=lee-kesler]
+Tc          475.54;      // K   [origin=measured]
+Pc          26.420;      // bar [origin=measured]
+omega       0.4312;      // -   [origin=derived method=lee-kesler]
 Tb          333.88;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      31580.9;      // J/mol [origin=derived method=Clapeyron]
 
@@ -46,12 +46,25 @@ liquidViscosity
         Tmax  333.9;
     }
 }
+liquidThermalConductivity
+{
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    {
+        A     0;
+        B     0;
+        C     -1.6739258;
+        D     -0.00290136;
+        E     0;
+        Tmin  220.0;
+        Tmax  333.9;
+    }
+}
 surfaceTension   // network, screening only
 {
-    A     0.1496995;
+    A     0.1497107;
     B     0;
-    Tc    475.52;
-    n     2.32362;
+    Tc    475.54;
+    n     2.32386;
     Tmin  220.0;
     Tmax  333.9;
 }

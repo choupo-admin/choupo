@@ -9,12 +9,12 @@ formula     C2H4F2;
 reviewStatus interim;
 InChIKey    NPNPZTNLOVBDOC-UHFFFAOYSA-N;
 MW          66.050;      // g/mol [origin=calculated method=formula-sum]
-Tc          386.43;      // K   [origin=measured]
-Pc          44.922;      // bar [origin=predictive method=joback]
-omega       0.2724;      // -   [origin=derived method=lee-kesler]
+Tc          386.47;      // K   [origin=measured]
+Pc          45.176;      // bar [origin=measured]
+omega       0.2739;      // -   [origin=derived method=lee-kesler]
 Tb          249.44;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      22791.3;      // J/mol [origin=derived method=Clapeyron]
-Tm          154.57;      // K   [origin=measured]
+Tm          154.45;      // K   [origin=measured]
 
 vaporPressure
 {
@@ -49,10 +49,10 @@ liquidViscosity
 }
 surfaceTension   // measured-fit
 {
-    A     0.34862611;
+    A     0.34868607;
     B     0;
-    Tc    386.43;
-    n     2.6733;
+    Tc    386.47;
+    n     2.67388;
     Tmin  200.0;
     Tmax  249.4;
 }

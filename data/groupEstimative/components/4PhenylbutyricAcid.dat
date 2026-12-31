@@ -11,11 +11,11 @@ CAS         1821-12-1;
 InChIKey    OBKXEAXTFZPCHS-UHFFFAOYSA-N;
 MW          164.204;      // g/mol [origin=calculated method=formula-sum]
 Tc          783.00;      // K   [origin=measured]
-Pc          32.357;      // bar [origin=predictive method=joback]
-omega       0.6340;      // -   [origin=derived method=lee-kesler]
+Pc          32.100;      // bar [origin=measured]
+omega       0.6302;      // -   [origin=derived method=lee-kesler]
 Tb          560.67;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      67803.9;      // J/mol [origin=derived method=Clapeyron]
-Tm          324.17;      // K   [origin=measured]
+Tm          324.20;      // K   [origin=measured]
 
 vaporPressure
 {
@@ -26,7 +26,7 @@ vaporPressure
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1403.3942 -1.2207953 0.00039914209);
+    coefficients  (1403.3932 -1.2207909 0.00039913742);
     Trange        (324.2  560.7);
 }
 liquidHeatCapacity
@@ -63,10 +63,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.051560505;
+    A     0.051559263;
     B     0;
     Tc    783.00;
-    n     0.766042;
+    n     0.766018;
     Tmin  324.2;
     Tmax  560.7;
 }

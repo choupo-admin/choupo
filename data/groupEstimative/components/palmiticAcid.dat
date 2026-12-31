@@ -11,29 +11,29 @@ CAS         57-10-3;
 InChIKey    IPCSVZSSVZVIGE-UHFFFAOYSA-N;
 MW          256.430;      // g/mol [origin=calculated method=formula-sum]
 Tc          785.00;      // K   [origin=measured]
-Pc          14.080;      // bar [origin=predictive method=joback]
-omega       0.9080;      // -   [origin=derived method=lee-kesler]
+Pc          14.900;      // bar [origin=measured]
+omega       0.9510;      // -   [origin=derived method=lee-kesler]
 Tb          620.90;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      73603.3;      // J/mol [origin=derived method=Clapeyron]
-Tm          335.80;      // K   [origin=measured]
+Tm          336.06;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
     coefficients  (4.6946668  2204.6858  -150.712);
-    Trange        (335.8  640.9);
+    Trange        (336.1  640.9);
 }
 liquidDensity
 {
     model         polynomial;   // network, expected within the project tolerance
-    coefficients  (1160.0827 -1.0154225 0.00032781605);
-    Trange        (335.8  620.9);
+    coefficients  (1160.0721 -1.0153803 0.00032777462);
+    Trange        (336.1  620.9);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit
     coefficients  (0  0  4.9607064  0.0040474  0);
-    Trange        (335.8  620.9);
+    Trange        (336.1  620.9);
 }
 liquidViscosity
 {
@@ -44,7 +44,7 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  335.8;
+        Tmin  336.1;
         Tmax  620.9;
     }
 }
@@ -57,17 +57,17 @@ liquidThermalConductivity
         C     -1.3770402;
         D     -0.00149624;
         E     0;
-        Tmin  335.8;
+        Tmin  336.1;
         Tmax  620.9;
     }
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.042664975;
+    A     0.042648504;
     B     0;
     Tc    785.00;
-    n     0.905823;
-    Tmin  335.8;
+    n     0.9055;
+    Tmin  336.1;
     Tmax  620.9;
 }
 idealGasHeatCapacity
