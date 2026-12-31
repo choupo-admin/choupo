@@ -8,6 +8,8 @@ import { join, resolve } from "node:path";
 import vm from "node:vm";
 import { expect, it } from "vitest";
 import { SHARDS, fnv1a, pack } from "../scripts/predictedCatalogue.mjs";
+import { caseComponents } from "../src/case/catalogue.js";
+import { searchPredicted, type PredictedRow } from "../src/case/predictedCatalogue.js";
 
 const root = resolve(__dirname, "../..");
 function worker(fetch: unknown) {
@@ -51,4 +53,31 @@ it("asks only when the case declares the predicted catalogue, and only for names
   expect(w.predictedNames(dict(""), std)).toEqual([]);
   expect(w.predictedNames(dict("// speciesTables ( predicted );"), std)).toEqual([]);
   expect([...w.predictedNames(dict("speciesTables ( predicted );"), std)]).toEqual(["limonene"]);
+});
+
+it("searches by title, formula and CAS, exact first, and never offers a name a better record has", () => {
+  const rows: PredictedRow[] = [
+    ["limoneneOxide", "C10H16O", "1195-92-2", "limonene oxide", ""],
+    ["limonene", "C10H16", "138-86-3", "", ""], ["toluene", "C7H8", "108-88-3", "", ""],
+  ];
+  expect(searchPredicted(rows, "limonene", new Set()).hits.map((r) => r[0])).toEqual(["limonene", "limoneneOxide"]);
+  expect(searchPredicted(rows, "138-86-3", new Set()).hits.map((r) => r[0])).toEqual(["limonene"]);
+  expect(searchPredicted(rows, "toluene", new Set(["toluene"])).total).toBe(0);
+  expect(searchPredicted(rows, "li", new Set()).total).toBe(0);
+  expect(searchPredicted(rows, "limonene", new Set(), 1)).toMatchObject({ total: 2, hits: [rows[1]] });
+});
+
+it("a copy of a predicted record inside a case keeps saying it is predicted", () => {
+  const all = join(root, "data/groupEstimative/components");
+  for (const f of ["110Diiododecane.dat", "limonene.dat"].filter((x) => readdirSync(all).includes(x))) {
+    const got = caseComponents({ [`constant/components/${f}`]: readFileSync(join(all, f), "utf8") });
+    expect(got.map((m) => m.origin)).toEqual(["predicted"]);
+  }
+});
+
+it("names the reviewed record of the same compound when it exists under another name", () => {
+  const target = mkdtempSync(join(tmpdir(), "pred-rev-")), source = mkdtempSync(join(tmpdir(), "pred-one-"));
+  writeFileSync(join(source, "pentacosane.dat"), readFileSync(join(root, "data/groupEstimative/components/pentacosane.dat")));
+  pack(source, target, join(root, "data/standards/components"));
+  expect(JSON.parse(readFileSync(join(target, "index.json"), "utf8")).rows[0][4]).toBe("nPentacosane");
 });
