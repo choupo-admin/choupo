@@ -9,9 +9,9 @@ formula     C6H7NO;
 reviewStatus interim;
 InChIKey    JEAVIRYCMBDJIU-UHFFFAOYSA-N;
 MW          109.128;      // g/mol [origin=calculated method=formula-sum]
-Tc          738.43;      // K   [origin=predictive method=Tb/0.65]
-Pc          68.303;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.4375;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          716.01;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          58.006;      // bar [origin=predictive method=joback]
+omega       0.5182;      // -   [origin=derived method=lee-kesler]
 Tb          479.98;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      50953.7;      // J/mol [origin=derived method=Clapeyron]
 

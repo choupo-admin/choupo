@@ -9,9 +9,9 @@ formula     C28H56;
 reviewStatus interim;
 InChIKey    NWNPVUYOZGIYLE-UHFFFAOYSA-N;
 MW          392.756;      // g/mol [origin=calculated method=formula-sum]
-Tc          993.68;      // K   [origin=predictive method=Tb/0.65]
-Pc          49.056;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3153;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          795.28;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          7.043;      // bar [origin=predictive method=joback]
+omega       0.5953;      // -   [origin=derived method=lee-kesler]
 Tb          645.89;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      65260.6;      // J/mol [origin=derived method=Clapeyron]
 

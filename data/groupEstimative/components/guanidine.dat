@@ -9,9 +9,6 @@ formula     CH5N3;
 reviewStatus interim;
 InChIKey    ZRALSGWEFCBTJO-UHFFFAOYSA-N;
 MW          59.072;      // g/mol [origin=calculated method=formula-sum]
-Tc          809.93;      // K   [origin=predictive method=Tb/0.65]
-Pc          90.715;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.5340;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          526.46;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      59734.9;      // J/mol [origin=derived method=Clapeyron]
 Tm          368.65;      // K   [origin=measured]

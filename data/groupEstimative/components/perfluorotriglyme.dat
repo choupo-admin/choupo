@@ -9,9 +9,9 @@ formula     C8F18O4;
 reviewStatus interim;
 InChIKey    AVSJNFOUJLIQJM-UHFFFAOYSA-N;
 MW          502.048;      // g/mol [origin=calculated method=formula-sum]
-Tc          586.01;      // K   [origin=predictive method=Tb/0.65]
-Pc          45.044;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2889;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          481.79;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          13.596;      // bar [origin=predictive method=joback]
+omega       0.8770;      // -   [origin=derived method=lee-kesler]
 Tb          380.90;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      37305.5;      // J/mol [origin=derived method=Clapeyron]
 

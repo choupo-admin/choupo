@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         473-73-4;
 InChIKey    LEVONNIFUFSRKZ-UHFFFAOYSA-N;
 MW          186.207;      // g/mol [origin=calculated method=formula-sum]
-Tc          948.12;      // K   [origin=predictive method=Tb/0.65]
-Pc          102.213;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.5623;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          811.02;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          31.919;      // bar [origin=predictive method=joback]
+omega       1.0814;      // -   [origin=derived method=lee-kesler]
 Tb          616.28;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      74450.9;      // J/mol [origin=derived method=Clapeyron]
 

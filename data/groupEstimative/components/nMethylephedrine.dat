@@ -9,9 +9,9 @@ formula     C11H17NO;
 reviewStatus interim;
 InChIKey    FMCGSUUBYTWNDP-MWLCHTKSSA-N;
 MW          179.263;      // g/mol [origin=calculated method=formula-sum]
-Tc          835.75;      // K   [origin=predictive method=Tb/0.65]
-Pc          70.235;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.4445;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          725.64;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          29.633;      // bar [origin=predictive method=joback]
+omega       0.9051;      // -   [origin=derived method=lee-kesler]
 Tb          543.24;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      58539.1;      // J/mol [origin=derived method=Clapeyron]
 Tm          359.75;      // K   [origin=measured]

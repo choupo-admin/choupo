@@ -9,9 +9,9 @@ formula     C18H37NO;
 reviewStatus interim;
 InChIKey    PTNKBMIGCUULJJ-UHFFFAOYSA-N;
 MW          283.500;      // g/mol [origin=calculated method=formula-sum]
-Tc          977.62;      // K   [origin=predictive method=Tb/0.65]
-Pc          57.250;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3675;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          792.10;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          12.015;      // bar [origin=predictive method=joback]
+omega       0.9275;      // -   [origin=derived method=lee-kesler]
 Tb          635.45;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      66793.3;      // J/mol [origin=derived method=Clapeyron]
 

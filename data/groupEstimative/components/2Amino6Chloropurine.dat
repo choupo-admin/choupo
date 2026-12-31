@@ -9,9 +9,6 @@ formula     C5H4ClN5;
 reviewStatus interim;
 InChIKey    RYYIULNRIVUMTQ-UHFFFAOYSA-N;
 MW          169.572;      // g/mol [origin=calculated method=formula-sum]
-Tc          1141.58;      // K   [origin=predictive method=Tb/0.65]
-Pc          13.440;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       -0.1000;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          742.03;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      47772.8;      // J/mol [origin=derived method=Clapeyron]
 

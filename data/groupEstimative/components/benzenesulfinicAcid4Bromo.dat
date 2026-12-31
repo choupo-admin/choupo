@@ -9,9 +9,6 @@ formula     C6H5BrO2S;
 reviewStatus interim;
 InChIKey    QBLQHDHWTVMHRH-UHFFFAOYSA-N;
 MW          221.068;      // g/mol [origin=calculated method=formula-sum]
-Tc          882.57;      // K   [origin=predictive method=Tb/0.65]
-Pc          67.442;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.4312;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          573.67;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      61107.4;      // J/mol [origin=derived method=Clapeyron]
 

@@ -9,9 +9,9 @@ formula     C4H5ClO3;
 reviewStatus interim;
 InChIKey    LFEAJBLOEPTINE-UHFFFAOYSA-N;
 MW          136.531;      // g/mol [origin=calculated method=formula-sum]
-Tc          857.61;      // K   [origin=predictive method=Tb/0.65]
-Pc          55.429;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3685;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          822.58;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          43.684;      // bar [origin=predictive method=joback]
+omega       0.4640;      // -   [origin=derived method=lee-kesler]
 Tb          557.45;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      55803.1;      // J/mol [origin=derived method=Clapeyron]
 

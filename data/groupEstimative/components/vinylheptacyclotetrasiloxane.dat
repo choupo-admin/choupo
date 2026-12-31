@@ -17,22 +17,10 @@ CAS         3763-39-1;
 InChIKey    WCSQUCVZIFJMGD-UHFFFAOYSA-N;
 jobackIncomplete   true;   // group atoms do not close the formula
 MW          1261.398;      // g/mol [origin=calculated method=formula-sum]
-// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+// no Joback value: the groups below do not cover the whole molecule
 
-idealGasHeatCapacity
-{
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (319.27 -0.0759 0.0013731 -9.422e-07);
-    Trange        (200 1000);
-}
 groups
 {
     joback ( { group dCH2; count 1; } { group dCH; count 1; } { group O_ring; count 28; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "2-ethenyl-1,3,5,7,2$l^{3},4$l^{2},6$l^{2},8$l^{2}-tetraoxatetrasilocane;1,3,5,7,2$l^{2},4$l^{2},6$l^{2},8$l^{2}-tetraoxatetrasilocane" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -3771850.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     -176.75;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-2643980.0
-}

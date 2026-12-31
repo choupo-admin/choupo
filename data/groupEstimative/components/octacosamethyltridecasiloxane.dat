@@ -9,9 +9,6 @@ formula     C28H84O12Si13;
 reviewStatus interim;
 InChIKey    XULNCTUGIFTRQN-UHFFFAOYSA-N;
 MW          978.073;      // g/mol [origin=calculated method=formula-sum]
-Tc          1093.07;      // K   [origin=predictive method=Tb/0.65]
-Pc          68.808;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.4454;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          710.50;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      74240.5;      // J/mol [origin=derived method=Clapeyron]
 

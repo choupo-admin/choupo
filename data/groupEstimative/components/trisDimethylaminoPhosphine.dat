@@ -9,9 +9,6 @@ formula     C6H18N3P;
 reviewStatus interim;
 InChIKey    XVDBWWRIXBMVJV-UHFFFAOYSA-N;
 MW          163.205;      // g/mol [origin=calculated method=formula-sum]
-Tc          793.38;      // K   [origin=predictive method=Tb/0.65]
-Pc          50.434;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3374;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          515.70;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      50195.3;      // J/mol [origin=derived method=Clapeyron]
 

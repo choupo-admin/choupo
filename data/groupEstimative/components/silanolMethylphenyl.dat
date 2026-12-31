@@ -17,26 +17,10 @@ CAS         7110-06-7;
 InChIKey    PQPVPZTVJLXQAS-UHFFFAOYSA-N;
 jobackIncomplete   true;   // group atoms do not close the formula
 MW          137.233;      // g/mol [origin=calculated method=formula-sum]
-Tc          682.90;      // K   [origin=predictive method=joback]
-Pc          42.002;      // bar [origin=predictive method=joback]
-omega       0.6332;      // -   [origin=predictive method=lee-kesler]
-Tb          479.32;      // K   [origin=predictive method=joback]
-HvapTb      50278.0;      // J/mol [origin=predictive method=joback]
+// no Joback value: the groups below do not cover the whole molecule
 
-idealGasHeatCapacity
-{
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-11.68 0.52082 -0.0002112 -1.2e-09);
-    Trange        (200 1000);
-}
 groups
 {
     joback ( { group CH3; count 1; } { group dCH_ring; count 5; } { group dC_ring; count 1; } { group OH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "methyl-oxidanyl-phenyl-silicon" "methyl(hydroxy)phenylsilane" "hydroxy-methyl-phenylsilicon" "agn-pc-00kbp6" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -159320.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     445.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-68730.0
-}

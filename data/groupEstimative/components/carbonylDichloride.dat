@@ -9,9 +9,9 @@ formula     CCl2O;
 reviewStatus interim;
 InChIKey    YGYAWVDWMABLBF-UHFFFAOYSA-N;
 MW          98.910;      // g/mol [origin=calculated method=formula-sum]
-Tc          430.12;      // K   [origin=predictive method=Tb/0.65]
-Pc          36.500;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2286;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          438.59;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          56.960;      // bar [origin=predictive method=joback]
+omega       0.3016;      // -   [origin=derived method=lee-kesler]
 Tb          279.58;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      24783.2;      // J/mol [origin=derived method=Clapeyron]
 Tm          145.30;      // K   [origin=measured]
@@ -62,10 +62,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only
 {
-    A     0.070200164;
+    A     0.071024499;
     B     0;
-    Tc    430.12;
-    n     0.995732;
+    Tc    438.59;
+    n     1.04115;
     Tmin  200.0;
     Tmax  279.6;
 }

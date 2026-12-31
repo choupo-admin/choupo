@@ -9,9 +9,9 @@ formula     CH3F2N;
 reviewStatus interim;
 InChIKey    KTNJOGGUCNTDHY-UHFFFAOYSA-N;
 MW          67.038;      // g/mol [origin=calculated method=formula-sum]
-Tc          366.52;      // K   [origin=predictive method=Tb/0.65]
-Pc          40.446;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2655;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          376.65;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          50.586;      // bar [origin=predictive method=joback]
+omega       0.2388;      // -   [origin=derived method=lee-kesler]
 Tb          238.24;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      21584.7;      // J/mol [origin=derived method=Clapeyron]
 

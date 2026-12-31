@@ -9,9 +9,9 @@ formula     C7H11N3O2;
 reviewStatus interim;
 InChIKey    BRMWTNUJHUMWMS-LURJTMIESA-N;
 MW          169.184;      // g/mol [origin=calculated method=formula-sum]
-Tc          1039.84;      // K   [origin=predictive method=Tb/0.65]
-Pc          39.417;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2455;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          910.97;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          44.922;      // bar [origin=predictive method=joback]
+omega       1.0650;      // -   [origin=derived method=lee-kesler]
 Tb          675.89;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      63409.4;      // J/mol [origin=derived method=Clapeyron]
 

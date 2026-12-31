@@ -11,8 +11,8 @@ CAS         112-85-6;
 InChIKey    UKMSUNONTOPOIO-UHFFFAOYSA-N;
 MW          340.592;      // g/mol [origin=calculated method=formula-sum]
 Tc          837.00;      // K   [origin=measured]
-Pc          7.387;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.9556;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Pc          9.520;      // bar [origin=predictive method=joback]
+omega       1.1697;      // -   [origin=derived method=lee-kesler]
 Tb          697.12;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      72398.4;      // J/mol [origin=derived method=Clapeyron]
 Tm          352.30;      // K   [origin=measured]

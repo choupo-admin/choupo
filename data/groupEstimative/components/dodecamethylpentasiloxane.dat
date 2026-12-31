@@ -9,9 +9,6 @@ formula     C12H36O4Si5;
 reviewStatus interim;
 InChIKey    FBZANXDWQAVSTQ-UHFFFAOYSA-N;
 MW          384.841;      // g/mol [origin=calculated method=formula-sum]
-Tc          800.18;      // K   [origin=predictive method=Tb/0.65]
-Pc          53.860;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3580;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          520.12;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      51823.8;      // J/mol [origin=derived method=Clapeyron]
 

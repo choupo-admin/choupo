@@ -9,9 +9,6 @@ formula     C4H12ClN2P;
 reviewStatus interim;
 InChIKey    MAJFLEHNBOUSIY-UHFFFAOYSA-N;
 MW          154.578;      // g/mol [origin=calculated method=formula-sum]
-Tc          761.59;      // K   [origin=predictive method=Tb/0.65]
-Pc          50.758;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3409;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          495.03;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      48045.6;      // J/mol [origin=derived method=Clapeyron]
 

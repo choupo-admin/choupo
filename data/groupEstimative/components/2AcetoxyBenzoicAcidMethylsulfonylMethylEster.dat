@@ -9,9 +9,6 @@ formula     C11H12O6S;
 reviewStatus interim;
 InChIKey    PTLSEGBRIAKFIJ-UHFFFAOYSA-N;
 MW          272.271;      // g/mol [origin=calculated method=formula-sum]
-Tc          1053.60;      // K   [origin=predictive method=Tb/0.65]
-Pc          23.809;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.0772;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          684.84;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      54644.0;      // J/mol [origin=derived method=Clapeyron]
 

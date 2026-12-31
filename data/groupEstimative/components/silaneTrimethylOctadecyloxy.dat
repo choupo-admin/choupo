@@ -16,23 +16,11 @@ CAS         18748-98-6;
 InChIKey    GVPDNFYOFKBFEN-UHFFFAOYSA-N;
 jobackIncomplete   true;   // group atoms do not close the formula
 MW          342.683;      // g/mol [origin=calculated method=formula-sum]
-// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+// no Joback value: the groups below do not cover the whole molecule
 
-idealGasHeatCapacity
-{
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (50.117 1.72948 -0.0005928 -3.33e-08);
-    Trange        (200 1000);
-}
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 16; } { group CH2O; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
     joback ( { group CH3; count 4; } { group CH2; count 17; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "trimethyl(octadecoxy)silane" "trimethyl(octadecyloxy)silane" "1-trimethylsilyloxyoctadecane" "silane,trimethyl(octadecyloxy)-" "1-(trimethylsilyloxy)octadecane;1-octadecyl trimethylsilyl ether; silcare 1m71; stearyloxytrimethylsilane;trimethyl(stearyloxy)silane" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -720610.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1111.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-83820.0
-}

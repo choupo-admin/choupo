@@ -9,9 +9,9 @@ formula     C17H36O2S;
 reviewStatus interim;
 InChIKey    GSHFQSBOMXBURY-UHFFFAOYSA-N;
 MW          304.533;      // g/mol [origin=calculated method=formula-sum]
-Tc          1065.60;      // K   [origin=predictive method=Tb/0.65]
-Pc          35.732;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2103;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          848.06;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          14.337;      // bar [origin=predictive method=joback]
+omega       1.2951;      // -   [origin=derived method=lee-kesler]
 Tb          692.64;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      63666.0;      // J/mol [origin=derived method=Clapeyron]
 Tm          336.40;      // K   [origin=measured]

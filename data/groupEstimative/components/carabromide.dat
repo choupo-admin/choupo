@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         511-70-6;
 InChIKey    ACEYAMOAGUDVAQ-UHFFFAOYSA-N;
 MW          194.072;      // g/mol [origin=calculated method=formula-sum]
-Tc          829.74;      // K   [origin=predictive method=Tb/0.65]
-Pc          74.241;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.4659;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          764.89;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          39.755;      // bar [origin=predictive method=joback]
+omega       0.6359;      // -   [origin=derived method=lee-kesler]
 Tb          539.33;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      58401.8;      // J/mol [origin=derived method=Clapeyron]
 

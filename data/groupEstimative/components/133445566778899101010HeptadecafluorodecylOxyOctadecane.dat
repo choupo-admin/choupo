@@ -9,9 +9,6 @@ formula     C28H41F17O;
 reviewStatus interim;
 InChIKey    DSSBSLCGEDYTRZ-UHFFFAOYSA-N;
 MW          716.601;      // g/mol [origin=calculated method=formula-sum]
-Tc          1050.90;      // K   [origin=predictive method=Tb/0.65]
-Pc          43.203;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2728;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          683.09;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      66615.5;      // J/mol [origin=derived method=Clapeyron]
 Tm          312.90;      // K   [origin=measured]

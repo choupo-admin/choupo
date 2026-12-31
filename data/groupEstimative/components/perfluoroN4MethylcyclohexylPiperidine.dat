@@ -9,9 +9,9 @@ formula     C12F23N;
 reviewStatus interim;
 InChIKey    WDWGWHKCNGASHA-UHFFFAOYSA-N;
 MW          595.093;      // g/mol [origin=calculated method=formula-sum]
-Tc          712.99;      // K   [origin=predictive method=Tb/0.65]
-Pc          37.821;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2290;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          585.13;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          12.710;      // bar [origin=predictive method=joback]
+omega       0.8431;      // -   [origin=derived method=lee-kesler]
 Tb          463.44;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      43375.9;      // J/mol [origin=derived method=Clapeyron]
 Tm          293.50;      // K   [origin=measured]

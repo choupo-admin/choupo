@@ -9,9 +9,6 @@ formula     C10H9Cl4O4P;
 reviewStatus interim;
 InChIKey    UBCKGWBNUIFUST-UHFFFAOYSA-N;
 MW          365.952;      // g/mol [origin=calculated method=formula-sum]
-Tc          1015.09;      // K   [origin=predictive method=Tb/0.65]
-Pc          63.814;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.4087;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          659.81;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      70196.7;      // J/mol [origin=derived method=Clapeyron]
 

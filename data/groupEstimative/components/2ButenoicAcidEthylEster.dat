@@ -11,8 +11,8 @@ CAS         10544-63-5;
 InChIKey    ZFDIRQKJPRINOQ-HWKANZROSA-N;
 MW          114.144;      // g/mol [origin=calculated method=formula-sum]
 Tc          599.00;      // K   [origin=measured]
-Pc          30.371;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.4028;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Pc          33.144;      // bar [origin=predictive method=joback]
+omega       0.4384;      // -   [origin=derived method=lee-kesler]
 Tb          413.06;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      39341.4;      // J/mol [origin=derived method=Clapeyron]
 

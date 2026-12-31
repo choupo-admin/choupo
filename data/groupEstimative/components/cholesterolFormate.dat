@@ -10,6 +10,7 @@ reviewStatus interim;
 CAS         4351-55-7;
 InChIKey    YEYCQJVCAMFWCO-PXBBAZSNSA-N;
 MW          414.674;      // g/mol [origin=calculated method=formula-sum]
+// no Joback value: the groups below do not cover the whole molecule
 Tm          370.00;      // K   [origin=measured]
 liquidDensity
 {
@@ -50,12 +51,6 @@ idealGasHeatCapacity
     model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
     coefficients  (-106.93796 2.7585088 -0.0017827188 4.6414698e-07);
     Trange        (298.15  1000);
-}
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -279190.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1118.04;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=392680.0
 }
 groups
 {

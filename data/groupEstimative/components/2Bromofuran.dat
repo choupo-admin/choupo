@@ -9,9 +9,9 @@ formula     C4H3BrO;
 reviewStatus interim;
 InChIKey    OYMCMWPHMPODNK-UHFFFAOYSA-N;
 MW          146.971;      // g/mol [origin=calculated method=formula-sum]
-Tc          594.77;      // K   [origin=predictive method=Tb/0.65]
-Pc          40.392;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2612;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          604.07;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          61.805;      // bar [origin=predictive method=joback]
+omega       0.3415;      // -   [origin=derived method=lee-kesler]
 Tb          386.60;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      35525.2;      // J/mol [origin=derived method=Clapeyron]
 
@@ -61,10 +61,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.089245459;
+    A     0.090006528;
     B     0;
-    Tc    594.77;
-    n     1.34558;
+    Tc    604.07;
+    n     1.38957;
     Tmin  200.0;
     Tmax  386.6;
 }

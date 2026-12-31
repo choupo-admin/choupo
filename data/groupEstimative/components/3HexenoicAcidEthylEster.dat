@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         2396-83-0;
 InChIKey    VTSFIPHRNAESED-AATRIKPKSA-N;
 MW          142.198;      // g/mol [origin=calculated method=formula-sum]
-Tc          691.01;      // K   [origin=predictive method=Tb/0.65]
-Pc          54.338;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3596;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          630.82;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          26.874;      // bar [origin=predictive method=joback]
+omega       0.5134;      // -   [origin=derived method=lee-kesler]
 Tb          449.16;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      45068.3;      // J/mol [origin=derived method=Clapeyron]
 

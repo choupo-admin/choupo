@@ -9,9 +9,9 @@ formula     CH2ClNO;
 reviewStatus interim;
 InChIKey    CKDWPUIZGOQOOM-UHFFFAOYSA-N;
 MW          79.483;      // g/mol [origin=calculated method=formula-sum]
-Tc          736.80;      // K   [origin=predictive method=Tb/0.65]
-Pc          66.121;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.4310;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          737.99;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          65.991;      // bar [origin=predictive method=joback]
+omega       0.4174;      // -   [origin=derived method=lee-kesler]
 Tb          478.92;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      49700.0;      // J/mol [origin=derived method=Clapeyron]
 
@@ -48,10 +48,10 @@ liquidViscosity
 }
 surfaceTension   // network, screening only
 {
-    A     0.053125713;
+    A     0.053140594;
     B     0;
-    Tc    736.80;
-    n     0.299332;
+    Tc    737.99;
+    n     0.300436;
     Tmin  330.0;
     Tmax  478.9;
 }

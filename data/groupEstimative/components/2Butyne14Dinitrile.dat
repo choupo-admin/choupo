@@ -9,9 +9,6 @@ formula     C4N2;
 reviewStatus interim;
 InChIKey    ZEHZNAXXOOYTJM-UHFFFAOYSA-N;
 MW          76.058;      // g/mol [origin=calculated method=formula-sum]
-Tc          494.50;      // K   [origin=predictive method=Tb/0.65]
-Pc          36.721;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2294;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          321.42;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      28675.5;      // J/mol [origin=derived method=Clapeyron]
 

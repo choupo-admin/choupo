@@ -9,9 +9,9 @@ formula     C2H3ClO2;
 reviewStatus interim;
 InChIKey    XMJHPCRAQCTCFT-UHFFFAOYSA-N;
 MW          94.494;      // g/mol [origin=calculated method=formula-sum]
-Tc          532.10;      // K   [origin=predictive method=Tb/0.65]
-Pc          47.609;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3149;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          533.03;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          48.092;      // bar [origin=predictive method=joback]
+omega       0.3137;      // -   [origin=derived method=lee-kesler]
 Tb          345.87;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      33501.1;      // J/mol [origin=derived method=Clapeyron]
 
@@ -61,10 +61,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.073742358;
+    A     0.07381194;
     B     0;
-    Tc    532.10;
-    n     1.16635;
+    Tc    533.03;
+    n     1.17073;
     Tmin  200.0;
     Tmax  345.9;
 }

@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         142-83-6;
 InChIKey    BATOPAZDIZEVQF-MQQKCMAXSA-N;
 MW          96.129;      // g/mol [origin=calculated method=formula-sum]
-Tc          675.27;      // K   [origin=predictive method=Tb/0.65]
-Pc          54.953;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3675;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          651.96;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          38.293;      // bar [origin=predictive method=joback]
+omega       0.3843;      // -   [origin=derived method=lee-kesler]
 Tb          438.93;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      43556.3;      // J/mol [origin=derived method=Clapeyron]
 

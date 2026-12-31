@@ -9,9 +9,9 @@ formula     CH3NO2;
 reviewStatus interim;
 InChIKey    BLLFVUPNHCTMSV-UHFFFAOYSA-N;
 MW          61.040;      // g/mol [origin=calculated method=formula-sum]
-Tc          401.02;      // K   [origin=predictive method=Tb/0.65]
-Pc          39.985;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2608;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          402.73;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          54.951;      // bar [origin=predictive method=joback]
+omega       0.3473;      // -   [origin=derived method=lee-kesler]
 Tb          260.66;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      23611.4;      // J/mol [origin=derived method=Clapeyron]
 
@@ -61,10 +61,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only
 {
-    A     0.092957222;
+    A     0.093267343;
     B     0;
-    Tc    401.02;
-    n     1.14805;
+    Tc    402.73;
+    n     1.15982;
     Tmin  200.0;
     Tmax  260.7;
 }

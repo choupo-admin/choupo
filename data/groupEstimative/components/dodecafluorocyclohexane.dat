@@ -11,8 +11,8 @@ CAS         355-68-0;
 InChIKey    RKIMETXDACNTIE-UHFFFAOYSA-N;
 MW          300.042;      // g/mol [origin=calculated method=formula-sum]
 Tc          457.20;      // K   [origin=measured]
-Pc          20.384;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3729;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Pc          24.411;      // bar [origin=predictive method=joback]
+omega       0.4543;      // -   [origin=derived method=lee-kesler]
 Tb          324.67;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      29685.0;      // J/mol [origin=derived method=Clapeyron]
 

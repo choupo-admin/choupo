@@ -9,9 +9,6 @@ formula     C15H33O4P;
 reviewStatus interim;
 InChIKey    MVHXVVAQXIBWBU-UHFFFAOYSA-N;
 MW          308.399;      // g/mol [origin=calculated method=formula-sum]
-Tc          880.15;      // K   [origin=predictive method=Tb/0.65]
-Pc          55.873;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3681;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          572.10;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      58000.3;      // J/mol [origin=derived method=Clapeyron]
 

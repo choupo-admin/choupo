@@ -11,8 +11,8 @@ CAS         148462-57-1;
 InChIKey    DOVZUKKPYKRVIK-UHFFFAOYSA-N;
 MW          146.186;      // g/mol [origin=calculated method=formula-sum]
 Tc          611.70;      // K   [origin=measured]
-Pc          29.186;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.4948;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Pc          27.877;      // bar [origin=predictive method=joback]
+omega       0.4743;      // -   [origin=derived method=lee-kesler]
 Tb          431.08;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      43051.6;      // J/mol [origin=derived method=Clapeyron]
 

@@ -9,9 +9,9 @@ formula     C14H30S;
 reviewStatus interim;
 InChIKey    YESAYZVWGLMPDY-UHFFFAOYSA-N;
 MW          230.454;      // g/mol [origin=calculated method=formula-sum]
-Tc          876.30;      // K   [origin=predictive method=Tb/0.65]
-Pc          49.752;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3249;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          744.25;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          16.129;      // bar [origin=predictive method=joback]
+omega       0.7120;      // -   [origin=derived method=lee-kesler]
 Tb          569.59;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      56799.2;      // J/mol [origin=derived method=Clapeyron]
 

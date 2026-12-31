@@ -9,9 +9,9 @@ formula     C2H2O;
 reviewStatus interim;
 InChIKey    CCGKOQOJPYTBIH-UHFFFAOYSA-N;
 MW          42.037;      // g/mol [origin=calculated method=formula-sum]
-Tc          376.49;      // K   [origin=predictive method=Tb/0.65]
-Pc          48.629;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3246;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          400.91;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          70.735;      // bar [origin=predictive method=joback]
+omega       0.2199;      // -   [origin=derived method=lee-kesler]
 Tb          244.72;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      23630.6;      // J/mol [origin=derived method=Clapeyron]
 

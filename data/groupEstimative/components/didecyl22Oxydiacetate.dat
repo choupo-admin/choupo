@@ -9,9 +9,9 @@ formula     C24H46O5;
 reviewStatus interim;
 InChIKey    JWVJVTNTVPCUHT-UHFFFAOYSA-N;
 MW          414.627;      // g/mol [origin=calculated method=formula-sum]
-Tc          1129.33;      // K   [origin=predictive method=Tb/0.65]
-Pc          40.385;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2508;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          900.18;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          8.030;      // bar [origin=predictive method=joback]
+omega       0.7515;      // -   [origin=derived method=lee-kesler]
 Tb          734.06;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      70063.6;      // J/mol [origin=derived method=Clapeyron]
 

@@ -9,9 +9,6 @@ formula     C9H17N;
 reviewStatus interim;
 InChIKey    JEOUTNIKBRNBRL-UHFFFAOYSA-N;
 MW          139.242;      // g/mol [origin=calculated method=formula-sum]
-Tc          651.25;      // K   [origin=predictive method=Tb/0.65]
-Pc          40.177;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2565;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          423.32;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      39258.8;      // J/mol [origin=derived method=Clapeyron]
 

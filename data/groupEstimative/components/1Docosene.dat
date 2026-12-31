@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         1599-67-3;
 InChIKey    SPURMHFLEKVAAS-UHFFFAOYSA-N;
 MW          308.594;      // g/mol [origin=calculated method=formula-sum]
-Tc          1003.19;      // K   [origin=predictive method=Tb/0.65]
-Pc          43.960;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2750;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          805.46;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          9.250;      // bar [origin=predictive method=joback]
+omega       0.8019;      // -   [origin=derived method=lee-kesler]
 Tb          652.07;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      64719.8;      // J/mol [origin=derived method=Clapeyron]
 

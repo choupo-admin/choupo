@@ -10,7 +10,7 @@ reviewStatus interim;
 CAS         84-76-4;
 InChIKey    DROMNWUQASBTFM-UHFFFAOYSA-N;
 MW          418.618;      // g/mol [origin=calculated method=formula-sum]
-Tc          862.50;      // K   [origin=measured]
+Tc          858.00;      // K   [origin=measured]
 liquidDensity
 {
     model         polynomial;   // network, expected within the project tolerance
@@ -51,10 +51,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.057779046;
+    A     0.057599098;
     B     0;
-    Tc    862.50;
-    n     1.46821;
+    Tc    858.00;
+    n     1.45234;
     Tmin  300.0;
     Tmax  550.0;
 }

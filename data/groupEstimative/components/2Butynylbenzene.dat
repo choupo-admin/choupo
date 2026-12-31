@@ -10,9 +10,6 @@ reviewStatus interim;
 CAS         33598-22-0;
 InChIKey    PXKSPZIOORAWIT-UHFFFAOYSA-N;
 MW          130.190;      // g/mol [origin=calculated method=formula-sum]
-Tc          721.89;      // K   [origin=predictive method=Tb/0.65]
-Pc          59.153;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3890;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          469.23;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      48012.5;      // J/mol [origin=derived method=Clapeyron]
 

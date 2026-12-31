@@ -9,9 +9,9 @@ formula     C9H5F15O;
 reviewStatus interim;
 InChIKey    HHBBIOLEJRWIGU-UHFFFAOYSA-N;
 MW          414.108;      // g/mol [origin=calculated method=formula-sum]
-Tc          617.15;      // K   [origin=predictive method=Tb/0.65]
-Pc          42.716;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2701;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          521.84;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          14.337;      // bar [origin=predictive method=joback]
+omega       0.6701;      // -   [origin=derived method=lee-kesler]
 Tb          401.15;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      38838.3;      // J/mol [origin=derived method=Clapeyron]
 
@@ -61,10 +61,10 @@ liquidThermalConductivity
 }
 surfaceTension   // measured-fit
 {
-    A     0.044739894;
+    A     0.037649736;
     B     0;
-    Tc    617.15;
-    n     1.648;
+    Tc    521.84;
+    n     1.07832;
     Tmin  260.0;
     Tmax  401.1;
 }

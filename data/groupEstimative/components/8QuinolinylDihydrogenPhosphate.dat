@@ -9,9 +9,6 @@ formula     C9H8NO4P;
 reviewStatus interim;
 InChIKey    ZECSTTAOTMSGAM-UHFFFAOYSA-N;
 MW          225.140;      // g/mol [origin=calculated method=formula-sum]
-Tc          1102.11;      // K   [origin=predictive method=Tb/0.65]
-Pc          45.435;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2911;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          716.37;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      70497.7;      // J/mol [origin=derived method=Clapeyron]
 

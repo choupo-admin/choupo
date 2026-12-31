@@ -9,9 +9,9 @@ formula     C13H8F2;
 reviewStatus interim;
 InChIKey    BNDBYDSPAZGULI-UHFFFAOYSA-N;
 MW          202.203;      // g/mol [origin=calculated method=formula-sum]
-Tc          888.92;      // K   [origin=predictive method=Tb/0.65]
-Pc          40.040;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2554;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          805.42;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          29.505;      // bar [origin=predictive method=joback]
+omega       0.6012;      // -   [origin=derived method=lee-kesler]
 Tb          577.80;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      53525.5;      // J/mol [origin=derived method=Clapeyron]
 Tm          356.40;      // K   [origin=measured]

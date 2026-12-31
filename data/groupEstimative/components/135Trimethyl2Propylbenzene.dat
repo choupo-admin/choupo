@@ -9,9 +9,9 @@ formula     C12H18;
 reviewStatus interim;
 InChIKey    CDDRKPHVEQMWKP-UHFFFAOYSA-N;
 MW          162.276;      // g/mol [origin=calculated method=formula-sum]
-Tc          757.37;      // K   [origin=predictive method=Tb/0.65]
-Pc          51.852;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3459;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          685.86;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          23.025;      // bar [origin=predictive method=joback]
+omega       0.4850;      // -   [origin=derived method=lee-kesler]
 Tb          492.29;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      48426.6;      // J/mol [origin=derived method=Clapeyron]
 

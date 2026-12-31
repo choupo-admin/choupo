@@ -9,9 +9,9 @@ formula     C21H21N;
 reviewStatus interim;
 InChIKey    YXYUIABODWXVIK-UHFFFAOYSA-N;
 MW          287.406;      // g/mol [origin=calculated method=formula-sum]
-Tc          1039.74;      // K   [origin=predictive method=Tb/0.65]
-Pc          31.480;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.1727;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          889.68;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          19.102;      // bar [origin=predictive method=joback]
+omega       0.7599;      // -   [origin=derived method=lee-kesler]
 Tb          675.83;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      58630.8;      // J/mol [origin=derived method=Clapeyron]
 Tm          388.44;      // K   [origin=measured]

@@ -9,9 +9,6 @@ formula     C8F18O2S;
 reviewStatus interim;
 InChIKey    BHFJBHMTEDLICO-UHFFFAOYSA-N;
 MW          502.110;      // g/mol [origin=calculated method=formula-sum]
-Tc          668.23;      // K   [origin=predictive method=Tb/0.65]
-Pc          41.626;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2597;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          434.35;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      42014.1;      // J/mol [origin=derived method=Clapeyron]
 

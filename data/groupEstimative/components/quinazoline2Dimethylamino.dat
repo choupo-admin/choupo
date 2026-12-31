@@ -9,9 +9,9 @@ formula     C10H11N3;
 reviewStatus interim;
 InChIKey    BJILMFOQIKLOAR-UHFFFAOYSA-N;
 MW          173.219;      // g/mol [origin=calculated method=formula-sum]
-Tc          867.46;      // K   [origin=predictive method=Tb/0.65]
-Pc          50.690;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3364;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          801.40;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          38.245;      // bar [origin=predictive method=joback]
+omega       0.6058;      // -   [origin=derived method=lee-kesler]
 Tb          563.85;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      55481.3;      // J/mol [origin=derived method=Clapeyron]
 

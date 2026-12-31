@@ -9,9 +9,9 @@ formula     CN4O8;
 reviewStatus interim;
 InChIKey    NYTOUQBROMCLBJ-UHFFFAOYSA-N;
 MW          196.031;      // g/mol [origin=calculated method=formula-sum]
-Tc          835.68;      // K   [origin=predictive method=Tb/0.65]
-Pc          6.352;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       -0.1000;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          747.98;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          64.308;      // bar [origin=predictive method=joback]
+omega       1.0726;      // -   [origin=derived method=lee-kesler]
 Tb          543.19;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      24122.3;      // J/mol [origin=derived method=Clapeyron]
 

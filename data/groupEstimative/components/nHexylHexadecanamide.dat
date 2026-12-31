@@ -9,9 +9,9 @@ formula     C22H45NO;
 reviewStatus interim;
 InChIKey    YKVOIZLPESAEKK-UHFFFAOYSA-N;
 MW          339.608;      // g/mol [origin=calculated method=formula-sum]
-Tc          1109.05;      // K   [origin=predictive method=Tb/0.65]
-Pc          38.885;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2339;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          883.40;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          9.444;      // bar [origin=predictive method=joback]
+omega       0.9057;      // -   [origin=derived method=lee-kesler]
 Tb          720.89;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      69133.8;      // J/mol [origin=derived method=Clapeyron]
 Tm          343.10;      // K   [origin=measured]

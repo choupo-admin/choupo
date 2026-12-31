@@ -9,9 +9,9 @@ formula     C7H4Cl2O;
 reviewStatus interim;
 InChIKey    RKIDDEGICSMIJA-UHFFFAOYSA-N;
 MW          175.008;      // g/mol [origin=calculated method=formula-sum]
-Tc          772.53;      // K   [origin=predictive method=Tb/0.65]
-Pc          50.872;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3411;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          732.32;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          39.805;      // bar [origin=predictive method=joback]
+omega       0.4847;      // -   [origin=derived method=lee-kesler]
 Tb          502.14;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      48855.4;      // J/mol [origin=derived method=Clapeyron]
 

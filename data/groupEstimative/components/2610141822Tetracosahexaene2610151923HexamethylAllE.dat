@@ -9,9 +9,9 @@ formula     C30H50;
 reviewStatus interim;
 InChIKey    YYGNTYWPHWGJRM-AAJYLUCBSA-N;
 MW          410.730;      // g/mol [origin=calculated method=formula-sum]
-Tc          1090.92;      // K   [origin=predictive method=Tb/0.65]
-Pc          51.462;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3236;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          869.30;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          7.088;      // bar [origin=predictive method=joback]
+omega       0.6421;      // -   [origin=derived method=lee-kesler]
 Tb          709.10;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      74497.1;      // J/mol [origin=derived method=Clapeyron]
 

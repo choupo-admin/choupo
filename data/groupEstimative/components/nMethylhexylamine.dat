@@ -11,8 +11,8 @@ CAS         35161-70-7;
 InChIKey    XJINZNWPEQMMBV-UHFFFAOYSA-N;
 MW          115.220;      // g/mol [origin=calculated method=formula-sum]
 Tc          592.00;      // K   [origin=measured]
-Pc          24.605;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3819;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Pc          28.384;      // bar [origin=predictive method=joback]
+omega       0.4439;      // -   [origin=derived method=lee-kesler]
 Tb          414.12;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      39055.6;      // J/mol [origin=derived method=Clapeyron]
 

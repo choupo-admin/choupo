@@ -9,9 +9,6 @@ formula     C12H27O3P;
 reviewStatus interim;
 InChIKey    XTTGYFREQJCEML-UHFFFAOYSA-N;
 MW          250.319;      // g/mol [origin=calculated method=formula-sum]
-Tc          822.89;      // K   [origin=predictive method=Tb/0.65]
-Pc          44.165;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2852;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          534.88;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      51542.3;      // J/mol [origin=derived method=Clapeyron]
 

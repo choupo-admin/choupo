@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         100-69-6;
 InChIKey    KGIGUEBEKRSTEW-UHFFFAOYSA-N;
 MW          105.140;      // g/mol [origin=calculated method=formula-sum]
-Tc          676.22;      // K   [origin=predictive method=Tb/0.65]
-Pc          43.150;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2831;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          671.42;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          43.511;      // bar [origin=predictive method=joback]
+omega       0.3143;      // -   [origin=derived method=lee-kesler]
 Tb          439.54;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      41222.4;      // J/mol [origin=derived method=Clapeyron]
 

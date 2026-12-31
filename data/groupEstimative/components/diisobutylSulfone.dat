@@ -10,9 +10,7 @@ reviewStatus interim;
 CAS         10495-45-1;
 InChIKey    ULSLZZKKTPQNNJ-UHFFFAOYSA-N;
 MW          178.290;      // g/mol [origin=calculated method=formula-sum]
-Tc          822.85;      // K   [origin=predictive method=Tb/0.65]
-Pc          56.410;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3730;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+// no Joback value: the groups below do not cover the whole molecule
 Tb          534.85;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      54062.9;      // J/mol [origin=derived method=Clapeyron]
 
@@ -75,12 +73,6 @@ standardThermochemistry
     dHf_298   -535150.0;      // J/mol ideal gas [measured]
     s_298     525.025;      // J/(mol K) absolute [network, screening only]
     vaporisation { dH_298 71995.0; }
-}
-idealGasHeatCapacity
-{
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (5.892 0.81488 -0.0003924 4.74e-08);
-    Trange        (200 1000);
 }
 groups
 {

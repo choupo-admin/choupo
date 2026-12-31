@@ -11,8 +11,8 @@ CAS         422-02-6;
 InChIKey    XTRPJEPJFXGYCI-UHFFFAOYSA-N;
 MW          168.489;      // g/mol [origin=calculated method=formula-sum]
 Tc          443.75;      // K   [origin=measured]
-Pc          31.976;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3202;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Pc          33.412;      // bar [origin=predictive method=joback]
+omega       0.3379;      // -   [origin=derived method=lee-kesler]
 Tb          299.07;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      27717.6;      // J/mol [origin=derived method=Clapeyron]
 

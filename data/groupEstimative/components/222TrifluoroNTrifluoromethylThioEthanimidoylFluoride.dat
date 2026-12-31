@@ -9,9 +9,9 @@ formula     C3F7NS;
 reviewStatus interim;
 InChIKey    LUIQMYHCJNBOAO-UHFFFAOYSA-N;
 MW          215.086;      // g/mol [origin=calculated method=formula-sum]
-Tc          466.45;      // K   [origin=predictive method=Tb/0.65]
-Pc          27.886;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.1326;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          433.36;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          28.719;      // bar [origin=predictive method=joback]
+omega       0.4498;      // -   [origin=derived method=lee-kesler]
 Tb          303.19;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      25241.1;      // J/mol [origin=derived method=Clapeyron]
 

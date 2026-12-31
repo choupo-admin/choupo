@@ -9,9 +9,9 @@ formula     C2H2BrCl;
 reviewStatus interim;
 InChIKey    LYFQYPSHMWBHFG-UPHRSURJSA-N;
 MW          141.392;      // g/mol [origin=calculated method=formula-sum]
-Tc          558.69;      // K   [origin=predictive method=Tb/0.65]
-Pc          38.696;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2474;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          576.97;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          56.874;      // bar [origin=predictive method=joback]
+omega       0.2570;      // -   [origin=derived method=lee-kesler]
 Tb          363.15;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      32873.0;      // J/mol [origin=derived method=Clapeyron]
 
@@ -61,10 +61,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.087226553;
+    A     0.088738889;
     B     0;
-    Tc    558.69;
-    n     1.24829;
+    Tc    576.97;
+    n     1.33492;
     Tmin  200.0;
     Tmax  363.1;
 }

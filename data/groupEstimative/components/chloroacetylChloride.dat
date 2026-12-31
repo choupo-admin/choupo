@@ -9,9 +9,9 @@ formula     C2H2Cl2O;
 reviewStatus interim;
 InChIKey    VGCXGMAHQTYDJK-UHFFFAOYSA-N;
 MW          112.937;      // g/mol [origin=calculated method=formula-sum]
-Tc          580.36;      // K   [origin=predictive method=Tb/0.65]
-Pc          39.614;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2553;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          577.60;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          49.524;      // bar [origin=predictive method=joback]
+omega       0.3486;      // -   [origin=derived method=lee-kesler]
 Tb          377.24;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      34380.2;      // J/mol [origin=derived method=Clapeyron]
 

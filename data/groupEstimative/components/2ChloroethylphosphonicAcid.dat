@@ -9,9 +9,6 @@ formula     C2H6ClO3P;
 reviewStatus interim;
 InChIKey    UDPGUMQDCGORJQ-UHFFFAOYSA-N;
 MW          144.491;      // g/mol [origin=calculated method=formula-sum]
-Tc          975.50;      // K   [origin=predictive method=Tb/0.65]
-Pc          66.367;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.4200;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          634.08;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      68549.3;      // J/mol [origin=derived method=Clapeyron]
 Tm          348.88;      // K   [origin=measured]

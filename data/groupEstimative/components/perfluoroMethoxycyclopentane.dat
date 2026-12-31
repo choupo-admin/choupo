@@ -9,9 +9,9 @@ formula     C6F12O;
 reviewStatus interim;
 InChIKey    OALQPCQBLVEAHW-UHFFFAOYSA-N;
 MW          316.041;      // g/mol [origin=calculated method=formula-sum]
-Tc          507.25;      // K   [origin=predictive method=Tb/0.65]
-Pc          39.676;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2476;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          455.47;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          23.588;      // bar [origin=predictive method=joback]
+omega       0.5459;      // -   [origin=derived method=lee-kesler]
 Tb          329.72;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      31001.4;      // J/mol [origin=derived method=Clapeyron]
 

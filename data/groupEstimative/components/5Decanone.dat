@@ -11,8 +11,8 @@ CAS         820-29-1;
 InChIKey    JDPQWHLMBJZURR-UHFFFAOYSA-N;
 MW          156.269;      // g/mol [origin=calculated method=formula-sum]
 Tc          661.00;      // K   [origin=measured]
-Pc          22.385;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.5516;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Pc          22.355;      // bar [origin=predictive method=joback]
+omega       0.5523;      // -   [origin=derived method=lee-kesler]
 Tb          481.17;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      47551.2;      // J/mol [origin=derived method=Clapeyron]
 

@@ -9,9 +9,6 @@ formula     CHF3O3S;
 reviewStatus interim;
 InChIKey    ITMCEJHCFYSIIV-UHFFFAOYSA-N;
 MW          150.070;      // g/mol [origin=calculated method=formula-sum]
-Tc          669.78;      // K   [origin=predictive method=Tb/0.65]
-Pc          65.587;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.4233;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          435.36;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      45828.0;      // J/mol [origin=derived method=Clapeyron]
 

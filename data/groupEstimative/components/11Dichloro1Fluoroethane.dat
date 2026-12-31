@@ -11,8 +11,8 @@ CAS         1717-00-6;
 InChIKey    FRCHKSNAZZFGCA-UHFFFAOYSA-N;
 MW          116.944;      // g/mol [origin=calculated method=formula-sum]
 Tc          477.50;      // K   [origin=measured]
-Pc          41.575;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2035;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Pc          43.858;      // bar [origin=predictive method=joback]
+omega       0.2250;      // -   [origin=derived method=lee-kesler]
 Tb          304.70;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      27383.1;      // J/mol [origin=derived method=Clapeyron]
 

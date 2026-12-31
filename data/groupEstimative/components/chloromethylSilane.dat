@@ -9,9 +9,6 @@ formula     CH5ClSi;
 reviewStatus interim;
 InChIKey    AZFVLHQDIIJLJG-UHFFFAOYSA-N;
 MW          80.586;      // g/mol [origin=calculated method=formula-sum]
-Tc          480.77;      // K   [origin=predictive method=Tb/0.65]
-Pc          18.920;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.0043;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          312.50;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      22525.0;      // J/mol [origin=derived method=Clapeyron]
 

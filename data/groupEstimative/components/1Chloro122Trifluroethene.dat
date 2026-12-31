@@ -10,8 +10,8 @@ reviewStatus interim;
 InChIKey    UUAGAQFQZIEFAH-UHFFFAOYSA-N;
 MW          116.466;      // g/mol [origin=calculated method=formula-sum]
 Tc          380.10;      // K   [origin=measured]
-Pc          37.692;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2060;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Pc          43.283;      // bar [origin=predictive method=joback]
+omega       0.2537;      // -   [origin=derived method=lee-kesler]
 Tb          244.88;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      21693.1;      // J/mol [origin=derived method=Clapeyron]
 Tm          115.00;      // K   [origin=measured]

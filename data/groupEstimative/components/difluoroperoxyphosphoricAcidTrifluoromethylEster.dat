@@ -9,9 +9,6 @@ formula     CF5O3P;
 reviewStatus interim;
 InChIKey    OOODDSPKVVMWFR-UHFFFAOYSA-N;
 MW          185.972;      // g/mol [origin=calculated method=formula-sum]
-Tc          452.60;      // K   [origin=predictive method=Tb/0.65]
-Pc          39.074;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2503;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          294.19;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      26738.5;      // J/mol [origin=derived method=Clapeyron]
 

@@ -9,9 +9,9 @@ formula     CBr2ClF;
 reviewStatus interim;
 InChIKey    HEDKQVNHJZBFQR-UHFFFAOYSA-N;
 MW          226.267;      // g/mol [origin=calculated method=formula-sum]
-Tc          537.97;      // K   [origin=predictive method=Tb/0.65]
-Pc          35.175;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2143;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          551.58;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          65.141;      // bar [origin=predictive method=joback]
+omega       0.3225;      // -   [origin=derived method=lee-kesler]
 Tb          349.68;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      30868.5;      // J/mol [origin=derived method=Clapeyron]
 
@@ -48,10 +48,10 @@ liquidViscosity
 }
 surfaceTension   // network, screening only
 {
-    A     0.14315516;
+    A     0.14641558;
     B     0;
-    Tc    537.97;
-    n     2.0075;
+    Tc    551.58;
+    n     2.11636;
     Tmin  200.0;
     Tmax  349.7;
 }

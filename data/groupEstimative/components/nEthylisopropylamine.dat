@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         19961-27-4;
 InChIKey    RIVIDPPYRINTTH-UHFFFAOYSA-N;
 MW          87.166;      // g/mol [origin=calculated method=formula-sum]
-Tc          527.43;      // K   [origin=predictive method=Tb/0.65]
-Pc          39.475;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2446;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          507.23;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          35.558;      // bar [origin=predictive method=joback]
+omega       0.3736;      // -   [origin=derived method=lee-kesler]
 Tb          342.83;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      32337.6;      // J/mol [origin=derived method=Clapeyron]
 

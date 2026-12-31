@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         2623-95-2;
 InChIKey    KNLOTZNPRIFUAR-UHFFFAOYSA-N;
 MW          251.164;      // g/mol [origin=calculated method=formula-sum]
-Tc          894.59;      // K   [origin=predictive method=Tb/0.65]
-Pc          91.416;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.5299;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          759.97;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          24.703;      // bar [origin=predictive method=joback]
+omega       0.9839;      // -   [origin=derived method=lee-kesler]
 Tb          581.49;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      67450.1;      // J/mol [origin=derived method=Clapeyron]
 

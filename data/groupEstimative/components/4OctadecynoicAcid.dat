@@ -9,9 +9,6 @@ formula     C18H32O2;
 reviewStatus interim;
 InChIKey    POMXMOPYYSXRGD-UHFFFAOYSA-N;
 MW          280.452;      // g/mol [origin=calculated method=formula-sum]
-Tc          983.00;      // K   [origin=predictive method=Tb/0.65]
-Pc          102.687;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.5589;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          638.95;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      78386.5;      // J/mol [origin=derived method=Clapeyron]
 Tm          348.00;      // K   [origin=measured]

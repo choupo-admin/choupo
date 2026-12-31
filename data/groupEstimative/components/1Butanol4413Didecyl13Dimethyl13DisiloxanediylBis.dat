@@ -16,23 +16,11 @@ CAS         79771-33-8;
 InChIKey    KSWGMKYLGVSWIF-UHFFFAOYSA-N;
 jobackIncomplete   true;   // group atoms do not close the formula
 MW          531.025;      // g/mol [origin=calculated method=formula-sum]
-// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+// no Joback value: the groups below do not cover the whole molecule
 
-idealGasHeatCapacity
-{
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (93.336 2.44628 -0.0007284 -1.238e-07);
-    Trange        (200 1000);
-}
 groups
 {
     unifac ( { group CH3; count 4; } { group CH2; count 26; } { group OH; count 2; } { group Si; count 1; } { group SiO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
     joback ( { group CH3; count 4; } { group CH2; count 26; } { group OH; count 2; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "4-[decyl-[decyl-methyl-(4-oxidanylbutyl)silyl]oxy-methyl-silyl]butan-1-ol" "agn-pc-02oz40" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -1322450.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1690.58;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-386440.0
-}

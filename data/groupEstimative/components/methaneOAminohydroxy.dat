@@ -9,9 +9,9 @@ formula     CH5NO;
 reviewStatus interim;
 InChIKey    GMPKIPWJBDOURN-UHFFFAOYSA-N;
 MW          47.057;      // g/mol [origin=calculated method=formula-sum]
-Tc          490.49;      // K   [origin=predictive method=Tb/0.65]
-Pc          52.988;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3514;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          502.69;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          61.611;      // bar [origin=predictive method=joback]
+omega       0.3072;      // -   [origin=derived method=lee-kesler]
 Tb          318.82;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      31745.9;      // J/mol [origin=derived method=Clapeyron]
 

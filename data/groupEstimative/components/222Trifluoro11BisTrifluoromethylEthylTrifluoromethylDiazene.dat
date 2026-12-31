@@ -9,9 +9,9 @@ formula     C5F12N2;
 reviewStatus interim;
 InChIKey    YTKARCYTTOVCRC-UHFFFAOYSA-N;
 MW          316.045;      // g/mol [origin=calculated method=formula-sum]
-Tc          487.55;      // K   [origin=predictive method=Tb/0.65]
-Pc          20.355;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.0235;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          424.42;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          17.289;      // bar [origin=predictive method=joback]
+omega       0.5754;      // -   [origin=derived method=lee-kesler]
 Tb          316.91;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      24050.6;      // J/mol [origin=derived method=Clapeyron]
 

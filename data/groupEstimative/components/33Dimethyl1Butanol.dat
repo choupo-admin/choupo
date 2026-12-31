@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         624-95-3;
 InChIKey    DUXCSEISVMREAX-UHFFFAOYSA-N;
 MW          102.177;      // g/mol [origin=calculated method=formula-sum]
-Tc          642.16;      // K   [origin=predictive method=Tb/0.65]
-Pc          66.068;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.4192;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          585.11;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          35.305;      // bar [origin=predictive method=joback]
+omega       0.6521;      // -   [origin=derived method=lee-kesler]
 Tb          417.41;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      44971.4;      // J/mol [origin=derived method=Clapeyron]
 Tm          224.42;      // K   [origin=measured]

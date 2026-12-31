@@ -9,9 +9,9 @@ formula     C21H42O3;
 reviewStatus interim;
 InChIKey    ZEBJPYUECLCDRQ-UHFFFAOYSA-N;
 MW          342.564;      // g/mol [origin=calculated method=formula-sum]
-Tc          1047.13;      // K   [origin=predictive method=Tb/0.65]
-Pc          31.430;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.1670;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          835.76;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          9.491;      // bar [origin=predictive method=joback]
+omega       0.8876;      // -   [origin=derived method=lee-kesler]
 Tb          680.63;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      60246.7;      // J/mol [origin=derived method=Clapeyron]
 Tm          269.73;      // K   [origin=measured]

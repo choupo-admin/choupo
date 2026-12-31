@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         499-75-2;
 InChIKey    RECUKUPTGUEGMW-UHFFFAOYSA-N;
 MW          150.221;      // g/mol [origin=calculated method=formula-sum]
-Tc          780.95;      // K   [origin=predictive method=Tb/0.65]
-Pc          73.717;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.4630;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          718.61;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          34.399;      // bar [origin=predictive method=joback]
+omega       0.5814;      // -   [origin=derived method=lee-kesler]
 Tb          507.62;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      54966.8;      // J/mol [origin=derived method=Clapeyron]
 

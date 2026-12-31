@@ -9,9 +9,9 @@ formula     C11H14O4;
 reviewStatus interim;
 InChIKey    CBDBLXUJRXZQMK-UHFFFAOYSA-N;
 MW          210.229;      // g/mol [origin=calculated method=formula-sum]
-Tc          987.30;      // K   [origin=predictive method=Tb/0.65]
-Pc          60.248;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3874;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          849.71;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          37.180;      // bar [origin=predictive method=joback]
+omega       1.1170;      // -   [origin=derived method=lee-kesler]
 Tb          641.75;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      67724.3;      // J/mol [origin=derived method=Clapeyron]
 

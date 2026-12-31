@@ -9,9 +9,6 @@ formula     C16H19NO;
 reviewStatus interim;
 InChIKey    XPDQLOYNVQUCEC-UHFFFAOYSA-N;
 MW          241.334;      // g/mol [origin=calculated method=formula-sum]
-Tc          836.19;      // K   [origin=predictive method=Tb/0.65]
-Pc          7.301;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       -0.1000;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          543.53;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      26347.9;      // J/mol [origin=derived method=Clapeyron]
 

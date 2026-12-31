@@ -10,9 +10,6 @@ reviewStatus interim;
 CAS         598-03-8;
 InChIKey    JEXYCADTAFPULN-UHFFFAOYSA-N;
 MW          150.236;      // g/mol [origin=calculated method=formula-sum]
-Tc          806.36;      // K   [origin=predictive method=Tb/0.65]
-Pc          58.873;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3894;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          524.14;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      53203.6;      // J/mol [origin=derived method=Clapeyron]
 

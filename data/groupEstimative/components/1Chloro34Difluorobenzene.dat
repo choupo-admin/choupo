@@ -11,8 +11,8 @@ CAS         696-02-6;
 InChIKey    OPQMRQYYRSTBME-UHFFFAOYSA-N;
 MW          148.536;      // g/mol [origin=calculated method=formula-sum]
 Tc          609.20;      // K   [origin=measured]
-Pc          33.815;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2966;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Pc          38.104;      // bar [origin=predictive method=joback]
+omega       0.3408;      // -   [origin=derived method=lee-kesler]
 Tb          406.13;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      37284.7;      // J/mol [origin=derived method=Clapeyron]
 

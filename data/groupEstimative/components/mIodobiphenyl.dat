@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         20442-79-9;
 InChIKey    KAQUBIATNWQNRE-UHFFFAOYSA-N;
 MW          280.108;      // g/mol [origin=calculated method=formula-sum]
-Tc          959.90;      // K   [origin=predictive method=Tb/0.65]
-Pc          38.614;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2429;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          906.98;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          32.840;      // bar [origin=predictive method=joback]
+omega       0.4231;      // -   [origin=derived method=lee-kesler]
 Tb          623.94;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      57243.0;      // J/mol [origin=derived method=Clapeyron]
 

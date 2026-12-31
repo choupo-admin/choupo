@@ -9,9 +9,6 @@ formula     C10H11N7O;
 reviewStatus interim;
 InChIKey    WLPFOIAQFOYRPG-UHFFFAOYSA-N;
 MW          245.246;      // g/mol [origin=calculated method=formula-sum]
-Tc          655.63;      // K   [origin=predictive method=Tb/0.65]
-Pc          7.130;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       -0.1000;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          426.16;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      20187.8;      // J/mol [origin=derived method=Clapeyron]
 

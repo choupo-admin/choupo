@@ -9,9 +9,9 @@ formula     C24H51NO2;
 reviewStatus interim;
 InChIKey    CXISVQJZXGIVPX-UHFFFAOYSA-N;
 MW          385.677;      // g/mol [origin=calculated method=formula-sum]
-Tc          1127.23;      // K   [origin=predictive method=Tb/0.65]
-Pc          17.981;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       -0.0211;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          912.27;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          9.051;      // bar [origin=predictive method=joback]
+omega       0.7057;      // -   [origin=derived method=lee-kesler]
 Tb          732.70;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      53901.4;      // J/mol [origin=derived method=Clapeyron]
 

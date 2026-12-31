@@ -11,8 +11,8 @@ CAS         1636-39-1;
 InChIKey    MAWOHFOSAIXURX-UHFFFAOYSA-N;
 MW          138.254;      // g/mol [origin=calculated method=formula-sum]
 Tc          690.00;      // K   [origin=measured]
-Pc          27.321;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2449;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Pc          30.256;      // bar [origin=predictive method=joback]
+omega       0.2875;      // -   [origin=derived method=lee-kesler]
 Tb          463.51;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      41219.2;      // J/mol [origin=derived method=Clapeyron]
 Tm          237.81;      // K   [origin=measured]

@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         59291-65-5;
 InChIKey    PITHIPNORFGJPI-UHFFFAOYSA-N;
 MW          360.864;      // g/mol [origin=calculated method=formula-sum]
-Tc          1093.46;      // K   [origin=predictive method=Tb/0.65]
-Pc          26.522;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.1136;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          957.03;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          24.507;      // bar [origin=predictive method=joback]
+omega       0.7349;      // -   [origin=derived method=lee-kesler]
 Tb          710.75;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      58742.1;      // J/mol [origin=derived method=Clapeyron]
 

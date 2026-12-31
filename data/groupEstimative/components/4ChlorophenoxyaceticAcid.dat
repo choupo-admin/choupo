@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         122-88-3;
 InChIKey    SODPIMGUZLOIPE-UHFFFAOYSA-N;
 MW          186.591;      // g/mol [origin=calculated method=formula-sum]
-Tc          907.74;      // K   [origin=predictive method=Tb/0.65]
-Pc          82.752;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.4969;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          809.03;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          37.408;      // bar [origin=predictive method=joback]
+omega       0.8292;      // -   [origin=derived method=lee-kesler]
 Tb          590.03;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      66758.5;      // J/mol [origin=derived method=Clapeyron]
 Tm          429.60;      // K   [origin=measured]

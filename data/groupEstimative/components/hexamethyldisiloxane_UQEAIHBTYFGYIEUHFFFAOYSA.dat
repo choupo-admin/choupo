@@ -9,9 +9,6 @@ formula     C6H18OSi2;
 reviewStatus interim;
 InChIKey    UQEAIHBTYFGYIE-UHFFFAOYSA-N;
 MW          162.379;      // g/mol [origin=calculated method=formula-sum]
-Tc          574.51;      // K   [origin=predictive method=Tb/0.65]
-Pc          28.236;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.1394;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          373.43;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      30890.3;      // J/mol [origin=derived method=Clapeyron]
 Tm          205.53;      // K   [origin=measured]

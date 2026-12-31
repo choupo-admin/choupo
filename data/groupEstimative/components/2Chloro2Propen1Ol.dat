@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         5976-47-6;
 InChIKey    OSCXYTRISGREIM-UHFFFAOYSA-N;
 MW          92.522;      // g/mol [origin=calculated method=formula-sum]
-Tc          616.67;      // K   [origin=predictive method=Tb/0.65]
-Pc          63.401;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.4105;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          580.86;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          50.730;      // bar [origin=predictive method=joback]
+omega       0.6165;      // -   [origin=derived method=lee-kesler]
 Tb          400.84;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      42019.8;      // J/mol [origin=derived method=Clapeyron]
 

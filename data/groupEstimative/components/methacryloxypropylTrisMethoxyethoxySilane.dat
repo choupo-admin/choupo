@@ -16,23 +16,11 @@ CAS         57069-48-4;
 InChIKey    DMZPTAFGSRVFIA-UHFFFAOYSA-N;
 jobackIncomplete   true;   // group atoms do not close the formula
 MW          380.509;      // g/mol [origin=calculated method=formula-sum]
-// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+// no Joback value: the groups below do not cover the whole molecule
 
-idealGasHeatCapacity
-{
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (204.889 0.86358 0.0003036 -4.047e-07);
-    Trange        (200 1000);
-}
 groups
 {
     unifac ( { group CH3; count 1; } { group CH2; count 6; } { group CH2=C; count 1; } { group CH3O; count 3; } { group CH2O; count 3; } { group COO; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
     joback ( { group CH3; count 4; } { group CH2; count 9; } { group dCH2; count 1; } { group dC; count 1; } { group O; count 6; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "3-[tris(2-methoxyethoxy)silyl]propyl 2-methylprop-2-enoate" "3-(tris(2-methoxyethoxy)silyl)propyl methacrylate" "2-propenoic acid, 2-methyl-, 3-[tris(2-methoxyethoxy)silyl]propyl ester" "3-(tris(methoxyethoxy)silyl)propyl methacrylate" "3-[tris[methoxyethoxy]silyl]propyl methacrylate" "2-propenoic acid, 2-methyl-, 3-(tris(2-methoxyethoxy)silyl)propyl ester" "(3-methacryloxypropyl)tris(2-methoxyethoxy)silane" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -1480150.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1015.89;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-882000.0
-}

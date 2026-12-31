@@ -9,9 +9,9 @@ formula     C27H54O2;
 reviewStatus interim;
 InChIKey    GUSSAYCIHLEYMW-UHFFFAOYSA-N;
 MW          410.727;      // g/mol [origin=calculated method=formula-sum]
-Tc          1128.19;      // K   [origin=predictive method=Tb/0.65]
-Pc          39.306;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2383;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          900.27;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          6.907;      // bar [origin=predictive method=joback]
+omega       0.6053;      // -   [origin=derived method=lee-kesler]
 Tb          733.33;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      70332.5;      // J/mol [origin=derived method=Clapeyron]
 Tm          313.20;      // K   [origin=measured]

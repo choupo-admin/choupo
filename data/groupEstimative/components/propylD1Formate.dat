@@ -16,31 +16,11 @@ CAS         60703-00-6;
 InChIKey    RMOUBSOVHSONPZ-WFVSFCRTSA-N;
 jobackIncomplete   true;   // group atoms do not close the formula
 MW          89.112;      // g/mol [origin=calculated method=formula-sum]
-Tc          427.33;      // K   [origin=predictive method=joback]
-Pc          39.956;      // bar [origin=predictive method=joback]
-omega       0.1329;      // -   [origin=predictive method=lee-kesler]
-Tb          267.10;      // K   [origin=predictive method=joback]
-HvapTb      21737.0;      // J/mol [origin=predictive method=joback]
+// no Joback value: the groups below do not cover the whole molecule
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
-idealGasHeatCapacity
-{
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-21.93 0.39784 -0.00035 1.326e-07);
-    Trange        (200 1000);
-}
 groups
 {
     unifac ( { group CH3; count 2; } { group CH; count 1; } { group HCOO; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
     joback ( { group CH3; count 2; } { group CH; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "propan-2-yl deuteriomethanoate" "propan-2-yl (2h)formate" "propan-2-yl deuterioformate" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -54720.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     485.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=24320.0
-}

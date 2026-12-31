@@ -9,9 +9,9 @@ formula     C2H3N3;
 reviewStatus interim;
 InChIKey    QWENRTYMTSOGBR-UHFFFAOYSA-N;
 MW          69.067;      // g/mol [origin=calculated method=formula-sum]
-Tc          911.12;      // K   [origin=predictive method=Tb/0.65]
-Pc          57.864;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3802;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          945.11;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          82.946;      // bar [origin=predictive method=joback]
+omega       0.3514;      // -   [origin=derived method=lee-kesler]
 Tb          592.23;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      60545.8;      // J/mol [origin=derived method=Clapeyron]
 
@@ -48,10 +48,10 @@ liquidViscosity
 }
 surfaceTension   // network, screening only
 {
-    A     0.085545705;
+    A     0.086620909;
     B     0;
-    Tc    911.12;
-    n     1.2332;
+    Tc    945.11;
+    n     1.32205;
     Tmin  200.0;
     Tmax  592.2;
 }

@@ -9,9 +9,9 @@ formula     CFIO;
 reviewStatus interim;
 InChIKey    KZDYXKDPUGQGPZ-UHFFFAOYSA-N;
 MW          173.912;      // g/mol [origin=calculated method=formula-sum]
-Tc          440.95;      // K   [origin=predictive method=Tb/0.65]
-Pc          35.735;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2206;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          451.49;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          57.566;      // bar [origin=predictive method=joback]
+omega       0.2901;      // -   [origin=derived method=lee-kesler]
 Tb          286.62;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      25327.6;      // J/mol [origin=derived method=Clapeyron]
 
@@ -48,10 +48,10 @@ liquidViscosity
 }
 surfaceTension   // network, screening only
 {
-    A     0.16236932;
+    A     0.16653617;
     B     0;
-    Tc    440.95;
-    n     1.85402;
+    Tc    451.49;
+    n     1.95571;
     Tmin  200.0;
     Tmax  286.6;
 }

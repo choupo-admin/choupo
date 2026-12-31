@@ -11,8 +11,8 @@ CAS         3524-73-0;
 InChIKey    JIUFYGIESXPUPL-UHFFFAOYSA-N;
 MW          98.189;      // g/mol [origin=calculated method=formula-sum]
 Tc          528.70;      // K   [origin=measured]
-Pc          27.192;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2730;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Pc          29.537;      // bar [origin=predictive method=joback]
+omega       0.3086;      // -   [origin=derived method=lee-kesler]
 Tb          357.80;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      32336.9;      // J/mol [origin=derived method=Clapeyron]
 

@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         595-46-0;
 InChIKey    OREAFAJWWJHCOT-UHFFFAOYSA-N;
 MW          132.115;      // g/mol [origin=calculated method=formula-sum]
-Tc          820.72;      // K   [origin=predictive method=Tb/0.65]
-Pc          134.590;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.6608;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          727.73;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          44.385;      // bar [origin=predictive method=joback]
+omega       0.9576;      // -   [origin=derived method=lee-kesler]
 Tb          533.47;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      67288.6;      // J/mol [origin=derived method=Clapeyron]
 

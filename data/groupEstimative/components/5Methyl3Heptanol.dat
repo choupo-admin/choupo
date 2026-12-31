@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         18720-65-5;
 InChIKey    SECKOSOTZOBWEI-UHFFFAOYSA-N;
 MW          130.231;      // g/mol [origin=calculated method=formula-sum]
-Tc          673.68;      // K   [origin=predictive method=Tb/0.65]
-Pc          68.385;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.4271;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          591.51;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          28.354;      // bar [origin=predictive method=joback]
+omega       0.7923;      // -   [origin=derived method=lee-kesler]
 Tb          437.89;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      48155.4;      // J/mol [origin=derived method=Clapeyron]
 

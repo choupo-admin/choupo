@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         636-30-6;
 InChIKey    GUMCAKKKNKYFEB-UHFFFAOYSA-N;
 MW          196.455;      // g/mol [origin=calculated method=formula-sum]
-Tc          866.49;      // K   [origin=predictive method=Tb/0.65]
-Pc          43.281;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2846;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          813.75;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          40.986;      // bar [origin=predictive method=joback]
+omega       0.5446;      // -   [origin=derived method=lee-kesler]
 Tb          563.22;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      52762.0;      // J/mol [origin=derived method=Clapeyron]
 

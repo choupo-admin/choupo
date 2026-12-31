@@ -9,9 +9,9 @@ formula     C15H18F3NO4;
 reviewStatus interim;
 InChIKey    TUAXCHGULMWHIO-SECBINFHSA-N;
 MW          333.306;      // g/mol [origin=calculated method=formula-sum]
-Tc          945.26;      // K   [origin=predictive method=Tb/0.65]
-Pc          11.173;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       -0.1000;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          764.75;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          17.758;      // bar [origin=predictive method=joback]
+omega       1.2666;      // -   [origin=derived method=lee-kesler]
 Tb          614.42;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      38285.1;      // J/mol [origin=derived method=Clapeyron]
 

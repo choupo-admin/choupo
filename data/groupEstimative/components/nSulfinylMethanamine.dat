@@ -9,9 +9,9 @@ formula     CH3NOS;
 reviewStatus interim;
 InChIKey    BLQMATAQOCZTSN-UHFFFAOYSA-N;
 MW          77.101;      // g/mol [origin=calculated method=formula-sum]
-Tc          511.23;      // K   [origin=predictive method=Tb/0.65]
-Pc          39.005;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2524;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          516.66;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          57.829;      // bar [origin=predictive method=joback]
+omega       0.3394;      // -   [origin=derived method=lee-kesler]
 Tb          332.30;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      29879.1;      // J/mol [origin=derived method=Clapeyron]
 
@@ -42,10 +42,10 @@ liquidViscosity
 }
 surfaceTension   // network, screening only
 {
-    A     0.07228707;
+    A     0.072591972;
     B     0;
-    Tc    511.23;
-    n     0.824522;
+    Tc    516.66;
+    n     0.8436;
     Tmin  200.0;
     Tmax  332.3;
 }

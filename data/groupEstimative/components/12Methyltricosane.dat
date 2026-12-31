@@ -9,9 +9,9 @@ formula     C24H50;
 reviewStatus interim;
 InChIKey    RDTOGNLPXWGYBE-UHFFFAOYSA-N;
 MW          338.664;      // g/mol [origin=calculated method=formula-sum]
-Tc          1026.52;      // K   [origin=predictive method=Tb/0.65]
-Pc          42.870;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2667;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          818.99;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          8.098;      // bar [origin=predictive method=joback]
+omega       0.7497;      // -   [origin=derived method=lee-kesler]
 Tb          667.24;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      65745.4;      // J/mol [origin=derived method=Clapeyron]
 

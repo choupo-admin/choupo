@@ -9,9 +9,6 @@ formula     C8H11NO2;
 reviewStatus interim;
 InChIKey    BJFBOTPLASYWPD-UHFFFAOYSA-N;
 MW          153.181;      // g/mol [origin=calculated method=formula-sum]
-Tc          863.11;      // K   [origin=predictive method=Tb/0.65]
-Pc          107.176;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.5828;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          561.02;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      67597.6;      // J/mol [origin=derived method=Clapeyron]
 

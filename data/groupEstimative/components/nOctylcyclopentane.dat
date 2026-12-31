@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         1795-20-6;
 InChIKey    HARXDULSBROLME-UHFFFAOYSA-N;
 MW          182.351;      // g/mol [origin=calculated method=formula-sum]
-Tc          801.16;      // K   [origin=predictive method=Tb/0.65]
-Pc          39.245;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2447;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          707.34;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          19.136;      // bar [origin=predictive method=joback]
+omega       0.5405;      // -   [origin=derived method=lee-kesler]
 Tb          520.75;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      48671.6;      // J/mol [origin=derived method=Clapeyron]
 

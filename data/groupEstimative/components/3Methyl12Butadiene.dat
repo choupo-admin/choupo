@@ -9,9 +9,9 @@ formula     C5H8;
 reviewStatus interim;
 InChIKey    PAKGDPSCXSUALC-UHFFFAOYSA-N;
 MW          68.119;      // g/mol [origin=calculated method=formula-sum]
-Tc          477.96;      // K   [origin=predictive method=Tb/0.65]
-Pc          42.419;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2720;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          490.78;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          41.144;      // bar [origin=predictive method=joback]
+omega       0.1797;      // -   [origin=derived method=lee-kesler]
 Tb          310.67;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      29563.0;      // J/mol [origin=derived method=Clapeyron]
 Tm          159.50;      // K   [origin=measured]
@@ -62,10 +62,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.11423614;
+    A     0.11734011;
     B     0;
-    Tc    477.96;
-    n     1.95755;
+    Tc    490.78;
+    n     2.07437;
     Tmin  200.0;
     Tmax  310.7;
 }

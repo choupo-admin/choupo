@@ -10,6 +10,7 @@ reviewStatus interim;
 CAS         3029-19-4;
 InChIKey    RCYFOPUXRMOLQM-UHFFFAOYSA-N;
 MW          230.266;      // g/mol [origin=calculated method=formula-sum]
+// no Joback value: the groups below do not cover the whole molecule
 Tm          399.90;      // K   [origin=measured]
 liquidHeatCapacity
 {
@@ -29,18 +30,6 @@ liquidViscosity
         Tmin  399.9;
         Tmax  550.0;
     }
-}
-idealGasHeatCapacity
-{
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-114.94 1.4336 -0.00139976 5.375e-07);
-    Trange        (200 1000);
-}
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   412110.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     444.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=533930.0
 }
 groups
 {

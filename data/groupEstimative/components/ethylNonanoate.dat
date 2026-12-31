@@ -11,8 +11,8 @@ CAS         123-29-5;
 InChIKey    BYEVBITUADOIGY-UHFFFAOYSA-N;
 MW          186.295;      // g/mol [origin=calculated method=formula-sum]
 Tc          664.00;      // K   [origin=measured]
-Pc          18.601;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.6336;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Pc          19.424;      // bar [origin=predictive method=joback]
+omega       0.6568;      // -   [origin=derived method=lee-kesler]
 Tb          496.84;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      50288.6;      // J/mol [origin=derived method=Clapeyron]
 

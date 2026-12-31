@@ -9,9 +9,9 @@ formula     C8H14N2O3;
 reviewStatus interim;
 InChIKey    WPWUFUBLGADILS-RITPCOANSA-N;
 MW          186.211;      // g/mol [origin=calculated method=formula-sum]
-Tc          1007.18;      // K   [origin=predictive method=Tb/0.65]
-Pc          45.044;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2904;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          868.77;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          38.293;      // bar [origin=predictive method=joback]
+omega       1.1135;      // -   [origin=derived method=lee-kesler]
 Tb          654.66;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      63761.3;      // J/mol [origin=derived method=Clapeyron]
 

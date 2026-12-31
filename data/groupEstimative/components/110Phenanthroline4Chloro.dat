@@ -9,9 +9,9 @@ formula     C12H7ClN2;
 reviewStatus interim;
 InChIKey    BAEVILLEIGDCDN-UHFFFAOYSA-N;
 MW          214.652;      // g/mol [origin=calculated method=formula-sum]
-Tc          1002.68;      // K   [origin=predictive method=Tb/0.65]
-Pc          45.550;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2982;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          917.35;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          38.388;      // bar [origin=predictive method=joback]
+omega       0.6657;      // -   [origin=derived method=lee-kesler]
 Tb          651.74;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      62774.0;      // J/mol [origin=derived method=Clapeyron]
 

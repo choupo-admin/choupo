@@ -9,9 +9,9 @@ formula     CHFO;
 reviewStatus interim;
 InChIKey    NHGVZTMBVDFPHJ-UHFFFAOYSA-N;
 MW          48.016;      // g/mol [origin=calculated method=formula-sum]
-Tc          348.85;      // K   [origin=predictive method=Tb/0.65]
-Pc          41.693;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2770;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          360.56;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          60.561;      // bar [origin=predictive method=joback]
+omega       0.2726;      // -   [origin=derived method=lee-kesler]
 Tb          226.75;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      20626.8;      // J/mol [origin=derived method=Clapeyron]
 
@@ -61,10 +61,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only
 {
-    A     0.11768455;
+    A     0.12261209;
     B     0;
-    Tc    348.85;
-    n     1.42;
+    Tc    360.56;
+    n     1.54514;
     Tmin  200.0;
     Tmax  230.0;
 }

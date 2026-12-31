@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         7764-50-3;
 InChIKey    AZOCECCLWFDTAP-UHFFFAOYSA-N;
 MW          152.237;      // g/mol [origin=calculated method=formula-sum]
-Tc          758.22;      // K   [origin=predictive method=Tb/0.65]
-Pc          51.372;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3434;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          708.77;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          27.014;      // bar [origin=predictive method=joback]
+omega       0.3934;      // -   [origin=derived method=lee-kesler]
 Tb          492.84;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      48260.5;      // J/mol [origin=derived method=Clapeyron]
 

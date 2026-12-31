@@ -9,9 +9,6 @@ formula     C24H44O2;
 reviewStatus interim;
 InChIKey    JFBRKLUCEMPETI-UHFFFAOYSA-N;
 MW          364.614;      // g/mol [origin=calculated method=formula-sum]
-Tc          1043.81;      // K   [origin=predictive method=Tb/0.65]
-Pc          69.444;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.4298;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          678.48;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      75466.6;      // J/mol [origin=derived method=Clapeyron]
 

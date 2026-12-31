@@ -9,9 +9,9 @@ formula     C7F17N;
 reviewStatus interim;
 InChIKey    DMCQAUFFUCJXEL-UHFFFAOYSA-N;
 MW          421.050;      // g/mol [origin=calculated method=formula-sum]
-Tc          560.51;      // K   [origin=predictive method=Tb/0.65]
-Pc          36.162;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2134;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          476.93;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          15.697;      // bar [origin=predictive method=joback]
+omega       0.6802;      // -   [origin=derived method=lee-kesler]
 Tb          364.33;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      33727.0;      // J/mol [origin=derived method=Clapeyron]
 

@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         609-15-4;
 InChIKey    RDULEYWUGKOCMR-UHFFFAOYSA-N;
 MW          164.585;      // g/mol [origin=calculated method=formula-sum]
-Tc          728.81;      // K   [origin=predictive method=Tb/0.65]
-Pc          61.637;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.4049;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          664.54;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          32.467;      // bar [origin=predictive method=joback]
+omega       0.6084;      // -   [origin=derived method=lee-kesler]
 Tb          473.73;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      48668.6;      // J/mol [origin=derived method=Clapeyron]
 

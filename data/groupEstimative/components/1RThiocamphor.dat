@@ -9,9 +9,6 @@ formula     C10H16S;
 reviewStatus interim;
 InChIKey    AAADKYXUTOBAGS-MHPPCMCBSA-N;
 MW          168.298;      // g/mol [origin=calculated method=formula-sum]
-Tc          862.39;      // K   [origin=predictive method=Tb/0.65]
-Pc          43.717;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2869;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          560.55;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      52868.5;      // J/mol [origin=derived method=Clapeyron]
 

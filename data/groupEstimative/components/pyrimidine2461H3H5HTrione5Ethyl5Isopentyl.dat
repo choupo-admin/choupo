@@ -9,9 +9,9 @@ formula     C11H18N2O3;
 reviewStatus interim;
 InChIKey    VIROVYVQCGLCII-UHFFFAOYSA-N;
 MW          226.276;      // g/mol [origin=calculated method=formula-sum]
-Tc          1020.02;      // K   [origin=predictive method=Tb/0.65]
-Pc          72.355;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.4465;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          879.96;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          28.874;      // bar [origin=predictive method=joback]
+omega       0.9438;      // -   [origin=derived method=lee-kesler]
 Tb          663.01;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      73814.8;      // J/mol [origin=derived method=Clapeyron]
 

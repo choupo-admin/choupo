@@ -11,8 +11,8 @@ CAS         434-64-0;
 InChIKey    USPWUOFNOTUBAD-UHFFFAOYSA-N;
 MW          236.061;      // g/mol [origin=calculated method=formula-sum]
 Tc          534.41;      // K   [origin=measured]
-Pc          25.266;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.4284;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Pc          25.637;      // bar [origin=predictive method=joback]
+omega       0.4341;      // -   [origin=derived method=lee-kesler]
 Tb          376.41;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      36568.9;      // J/mol [origin=derived method=Clapeyron]
 Tm          207.65;      // K   [origin=measured]

@@ -9,9 +9,9 @@ formula     C6H6N2O2;
 reviewStatus interim;
 InChIKey    TYMLOMAKGOJONV-UHFFFAOYSA-N;
 MW          138.126;      // g/mol [origin=calculated method=formula-sum]
-Tc          893.29;      // K   [origin=predictive method=Tb/0.65]
-Pc          30.318;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.1673;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          838.92;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          50.371;      // bar [origin=predictive method=joback]
+omega       0.6302;      // -   [origin=derived method=lee-kesler]
 Tb          580.64;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      48343.0;      // J/mol [origin=derived method=Clapeyron]
 Tm          420.45;      // K   [origin=measured]

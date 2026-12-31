@@ -9,9 +9,9 @@ formula     C12H11NO2;
 reviewStatus interim;
 InChIKey    ITAMEXWVHLBNFG-UHFFFAOYSA-N;
 MW          201.225;      // g/mol [origin=calculated method=formula-sum]
-Tc          1022.70;      // K   [origin=predictive method=Tb/0.65]
-Pc          46.281;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3008;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          906.98;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          32.210;      // bar [origin=predictive method=joback]
+omega       0.7875;      // -   [origin=derived method=lee-kesler]
 Tb          664.76;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      64942.1;      // J/mol [origin=derived method=Clapeyron]
 

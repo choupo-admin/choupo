@@ -11,8 +11,8 @@ CAS         592-43-8;
 InChIKey    RYPKRALMXUUNKS-HWKANZROSA-N;
 MW          84.162;      // g/mol [origin=calculated method=formula-sum]
 Tc          509.00;      // K   [origin=measured]
-Pc          27.475;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2495;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Pc          32.954;      // bar [origin=predictive method=joback]
+omega       0.3221;      // -   [origin=derived method=lee-kesler]
 Tb          342.17;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      30617.4;      // J/mol [origin=derived method=Clapeyron]
 

@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         4200-95-7;
 InChIKey    KAJZYANLDWUIES-UHFFFAOYSA-N;
 MW          255.490;      // g/mol [origin=calculated method=formula-sum]
-Tc          952.97;      // K   [origin=predictive method=Tb/0.65]
-Pc          40.139;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2481;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          777.47;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          12.819;      // bar [origin=predictive method=joback]
+omega       0.9083;      // -   [origin=derived method=lee-kesler]
 Tb          619.43;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      59164.1;      // J/mol [origin=derived method=Clapeyron]
 

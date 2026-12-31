@@ -9,9 +9,9 @@ formula     C5H8O;
 reviewStatus interim;
 InChIKey    GJEZBVHHZQAEDB-UHFFFAOYSA-N;
 MW          84.118;      // g/mol [origin=calculated method=formula-sum]
-Tc          576.28;      // K   [origin=predictive method=Tb/0.65]
-Pc          40.348;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2572;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          583.62;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          47.760;      // bar [origin=predictive method=joback]
+omega       0.2715;      // -   [origin=derived method=lee-kesler]
 Tb          374.58;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      34873.5;      // J/mol [origin=derived method=Clapeyron]
 
@@ -48,10 +48,10 @@ liquidViscosity
 }
 surfaceTension   // network, screening only
 {
-    A     0.090003216;
+    A     0.090728506;
     B     0;
-    Tc    576.28;
-    n     1.50656;
+    Tc    583.62;
+    n     1.54694;
     Tmin  200.0;
     Tmax  374.6;
 }

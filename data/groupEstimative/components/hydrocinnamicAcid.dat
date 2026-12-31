@@ -11,8 +11,8 @@ CAS         501-52-0;
 InChIKey    XMIIGOLPHOKFCH-UHFFFAOYSA-N;
 MW          150.177;      // g/mol [origin=calculated method=formula-sum]
 Tc          776.00;      // K   [origin=measured]
-Pc          48.420;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.7629;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Pc          36.202;      // bar [origin=predictive method=joback]
+omega       0.6299;      // -   [origin=derived method=lee-kesler]
 Tb          550.52;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      65219.0;      // J/mol [origin=derived method=Clapeyron]
 

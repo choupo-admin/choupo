@@ -9,9 +9,9 @@ formula     C7H4BrClO;
 reviewStatus interim;
 InChIKey    PBOOZQFGWNZNQE-UHFFFAOYSA-N;
 MW          219.462;      // g/mol [origin=calculated method=formula-sum]
-Tc          813.49;      // K   [origin=predictive method=Tb/0.65]
-Pc          52.110;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3482;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          768.89;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          45.716;      // bar [origin=predictive method=joback]
+omega       0.5555;      // -   [origin=derived method=lee-kesler]
 Tb          528.77;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      51972.2;      // J/mol [origin=derived method=Clapeyron]
 

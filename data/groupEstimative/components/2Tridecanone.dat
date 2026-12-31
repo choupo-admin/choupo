@@ -11,8 +11,8 @@ CAS         593-08-8;
 InChIKey    CYIFVRUOHKNECG-UHFFFAOYSA-N;
 MW          198.350;      // g/mol [origin=calculated method=formula-sum]
 Tc          717.00;      // K   [origin=measured]
-Pc          18.489;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.6698;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Pc          17.318;      // bar [origin=predictive method=joback]
+omega       0.6301;      // -   [origin=derived method=lee-kesler]
 Tb          539.58;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      55358.2;      // J/mol [origin=derived method=Clapeyron]
 Tm          301.45;      // K   [origin=measured]

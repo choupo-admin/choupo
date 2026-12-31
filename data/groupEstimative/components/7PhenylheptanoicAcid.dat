@@ -11,8 +11,8 @@ CAS         40228-90-8;
 InChIKey    ZVSXKFNTWOIGJI-UHFFFAOYSA-N;
 MW          206.285;      // g/mol [origin=calculated method=formula-sum]
 Tc          798.00;      // K   [origin=measured]
-Pc          34.645;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.9466;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Pc          23.888;      // bar [origin=predictive method=joback]
+omega       0.7338;      // -   [origin=derived method=lee-kesler]
 Tb          593.72;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      73231.6;      // J/mol [origin=derived method=Clapeyron]
 

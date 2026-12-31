@@ -9,9 +9,6 @@ formula     C6H4ClIO2S;
 reviewStatus interim;
 InChIKey    POXFXTSTVWDWIR-UHFFFAOYSA-N;
 MW          302.510;      // g/mol [origin=calculated method=formula-sum]
-Tc          901.64;      // K   [origin=predictive method=Tb/0.65]
-Pc          47.294;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3130;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          586.07;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      56586.9;      // J/mol [origin=derived method=Clapeyron]
 

@@ -9,9 +9,9 @@ formula     C8H16N2O2;
 reviewStatus interim;
 InChIKey    CERMWOUCIZTOBO-ZETCQYMHSA-N;
 MW          172.228;      // g/mol [origin=calculated method=formula-sum]
-Tc          980.60;      // K   [origin=predictive method=Tb/0.65]
-Pc          31.360;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.1668;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          849.76;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          30.256;      // bar [origin=predictive method=joback]
+omega       0.9334;      // -   [origin=derived method=lee-kesler]
 Tb          637.39;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      56259.9;      // J/mol [origin=derived method=Clapeyron]
 Tm          531.33;      // K   [origin=measured]

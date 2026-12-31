@@ -16,31 +16,11 @@ CAS         75217-22-0;
 InChIKey    NGAHYNFGNNHRHK-UHFFFAOYSA-N;
 jobackIncomplete   true;   // group atoms do not close the formula
 MW          431.045;      // g/mol [origin=calculated method=formula-sum]
-Tc          835.23;      // K   [origin=predictive method=joback]
-Pc          7.506;      // bar [origin=predictive method=joback]
-omega       0.4544;      // -   [origin=predictive method=lee-kesler]
-Tb          662.80;      // K   [origin=predictive method=joback]  indicative only: Joback runs 40-60 K high here
-HvapTb      61290.0;      // J/mol [origin=predictive method=joback]
+// no Joback value: the groups below do not cover the whole molecule
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
-idealGasHeatCapacity
-{
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (147.98 1.0792 0.000595 -6.42e-07);
-    Trange        (200 1000);
-}
 groups
 {
     unifac ( { group CH3; count 10; } { group CH2; count 10; } { group Si; count 5; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
     joback ( { group CH3; count 10; } { group CH2; count 10; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,1,2,2,3,3,4,4,5,5-decaethyl-1,2,3,4,5-pentasilolane" "cyclopentasilane, decaethyl-" "decaethylcyclopentasilane" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -902610.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1459.78;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-301520.0
-}

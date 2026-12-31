@@ -9,9 +9,9 @@ formula     C7H13N3O3S;
 reviewStatus interim;
 InChIKey    KZAUOCCYDRDERY-UHFFFAOYSA-N;
 MW          219.259;      // g/mol [origin=calculated method=formula-sum]
-Tc          840.13;      // K   [origin=predictive method=Tb/0.65]
-Pc          16.088;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       -0.0549;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          721.35;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          27.877;      // bar [origin=predictive method=joback]
+omega       0.9637;      // -   [origin=derived method=lee-kesler]
 Tb          546.08;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      37839.1;      // J/mol [origin=derived method=Clapeyron]
 Tm          372.62;      // K   [origin=measured]

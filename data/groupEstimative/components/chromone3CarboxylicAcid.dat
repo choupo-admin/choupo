@@ -9,9 +9,9 @@ formula     C10H6O4;
 reviewStatus interim;
 InChIKey    PCIITXGDSHXTSN-UHFFFAOYSA-N;
 MW          190.154;      // g/mol [origin=calculated method=formula-sum]
-Tc          986.67;      // K   [origin=predictive method=Tb/0.65]
-Pc          60.077;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3870;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          869.40;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          42.275;      // bar [origin=predictive method=joback]
+omega       0.9826;      // -   [origin=derived method=lee-kesler]
 Tb          641.34;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      67497.5;      // J/mol [origin=derived method=Clapeyron]
 Tm          474.30;      // K   [origin=measured]

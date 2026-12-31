@@ -9,9 +9,6 @@ formula     C14H24NO4PS3;
 reviewStatus interim;
 InChIKey    RRNIZKPFKNDSRS-UHFFFAOYSA-N;
 MW          397.503;      // g/mol [origin=calculated method=formula-sum]
-Tc          1047.51;      // K   [origin=predictive method=Tb/0.65]
-Pc          15.467;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       -0.0689;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          680.88;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      46632.7;      // J/mol [origin=derived method=Clapeyron]
 

@@ -11,8 +11,8 @@ CAS         1534-26-5;
 InChIKey    ZDIXOWNDGFVYNK-UHFFFAOYSA-N;
 MW          198.350;      // g/mol [origin=calculated method=formula-sum]
 Tc          716.00;      // K   [origin=measured]
-Pc          18.655;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.6631;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Pc          17.318;      // bar [origin=predictive method=joback]
+omega       0.6187;      // -   [origin=derived method=lee-kesler]
 Tb          537.95;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      55065.1;      // J/mol [origin=derived method=Clapeyron]
 

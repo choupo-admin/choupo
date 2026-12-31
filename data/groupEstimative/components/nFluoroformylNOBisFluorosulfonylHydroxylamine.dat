@@ -9,9 +9,6 @@ formula     CF3NO6S2;
 reviewStatus interim;
 InChIKey    ZOZGXXGCFBMENH-UHFFFAOYSA-N;
 MW          243.126;      // g/mol [origin=calculated method=formula-sum]
-Tc          604.15;      // K   [origin=predictive method=Tb/0.65]
-Pc          36.553;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2257;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          392.70;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      35284.2;      // J/mol [origin=derived method=Clapeyron]
 

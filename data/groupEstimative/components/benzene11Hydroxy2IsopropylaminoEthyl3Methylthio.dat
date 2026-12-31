@@ -9,9 +9,9 @@ formula     C12H19NOS;
 reviewStatus interim;
 InChIKey    GFYKOMWLMUYLRS-UHFFFAOYSA-N;
 MW          225.350;      // g/mol [origin=calculated method=formula-sum]
-Tc          983.91;      // K   [origin=predictive method=Tb/0.65]
-Pc          54.756;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3573;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          828.39;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          27.240;      // bar [origin=predictive method=joback]
+omega       1.1350;      // -   [origin=derived method=lee-kesler]
 Tb          639.54;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      65390.4;      // J/mol [origin=derived method=Clapeyron]
 

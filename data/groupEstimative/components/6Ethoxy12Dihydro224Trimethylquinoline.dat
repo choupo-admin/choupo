@@ -9,9 +9,9 @@ formula     C14H19NO;
 reviewStatus interim;
 InChIKey    DECIPOUIJURFOJ-UHFFFAOYSA-N;
 MW          217.312;      // g/mol [origin=calculated method=formula-sum]
-Tc          920.70;      // K   [origin=predictive method=Tb/0.65]
-Pc          53.991;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3556;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          812.45;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          24.219;      // bar [origin=predictive method=joback]
+omega       0.6707;      // -   [origin=derived method=lee-kesler]
 Tb          598.45;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      60318.9;      // J/mol [origin=derived method=Clapeyron]
 

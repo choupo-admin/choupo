@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         4613-11-0;
 InChIKey    NGCFVIRRWORSML-UHFFFAOYSA-N;
 MW          210.320;      // g/mol [origin=calculated method=formula-sum]
-Tc          858.73;      // K   [origin=predictive method=Tb/0.65]
-Pc          54.635;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3588;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          775.09;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          23.203;      // bar [origin=predictive method=joback]
+omega       0.5074;      // -   [origin=derived method=lee-kesler]
 Tb          558.18;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      56590.0;      // J/mol [origin=derived method=Clapeyron]
 

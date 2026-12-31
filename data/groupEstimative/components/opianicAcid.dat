@@ -10,9 +10,10 @@ reviewStatus interim;
 CAS         519-05-1;
 InChIKey    HVXXOIGTXJOVON-UHFFFAOYSA-N;
 MW          210.185;      // g/mol [origin=calculated method=formula-sum]
-Tc          997.03;      // K   [origin=predictive method=Tb/0.65]
-Pc          68.862;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.4318;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+// no Joback value: the groups below do not cover the whole molecule
+Tc          848.41;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          32.173;      // bar [origin=predictive method=joback]
+omega       1.1369;      // -   [origin=derived method=lee-kesler]
 Tb          648.07;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      70845.3;      // J/mol [origin=derived method=Clapeyron]
 
@@ -27,18 +28,6 @@ liquidHeatCapacity
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  5.4187146  0.00151561  0);
     Trange        (430.0  648.1);
-}
-idealGasHeatCapacity
-{
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (38.89 0.62894 -0.00035388 7.37e-08);
-    Trange        (200 1000);
-}
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -585870.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     577.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-393110.0
 }
 groups
 {

@@ -9,9 +9,9 @@ formula     C13H17N;
 reviewStatus interim;
 InChIKey    MEZLKOACVSPNER-GFCCVEGCSA-N;
 MW          187.286;      // g/mol [origin=calculated method=formula-sum]
-Tc          802.50;      // K   [origin=predictive method=Tb/0.65]
-Pc          58.653;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3866;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          732.26;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          25.482;      // bar [origin=predictive method=joback]
+omega       0.4911;      // -   [origin=derived method=lee-kesler]
 Tb          521.62;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      53175.8;      // J/mol [origin=derived method=Clapeyron]
 

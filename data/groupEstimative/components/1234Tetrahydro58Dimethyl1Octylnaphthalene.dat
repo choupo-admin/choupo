@@ -9,9 +9,9 @@ formula     C20H32;
 reviewStatus interim;
 InChIKey    YGXXXFDZLBVJPP-UHFFFAOYSA-N;
 MW          272.476;      // g/mol [origin=calculated method=formula-sum]
-Tc          994.51;      // K   [origin=predictive method=Tb/0.65]
-Pc          45.244;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2941;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          828.86;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          13.748;      // bar [origin=predictive method=joback]
+omega       0.7602;      // -   [origin=derived method=lee-kesler]
 Tb          646.43;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      62551.2;      // J/mol [origin=derived method=Clapeyron]
 

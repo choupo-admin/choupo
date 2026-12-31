@@ -9,9 +9,9 @@ formula     CHF2I;
 reviewStatus interim;
 InChIKey    YSLFMGDEEXOKHF-UHFFFAOYSA-N;
 MW          177.919;      // g/mol [origin=calculated method=formula-sum]
-Tc          457.49;      // K   [origin=predictive method=Tb/0.65]
-Pc          37.231;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2345;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          475.22;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          49.733;      // bar [origin=predictive method=joback]
+omega       0.1991;      // -   [origin=derived method=lee-kesler]
 Tb          297.37;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      26595.7;      // J/mol [origin=derived method=Clapeyron]
 
@@ -36,10 +36,10 @@ liquidViscosity
 }
 surfaceTension   // network, screening only
 {
-    A     0.26217969;
+    A     0.2767148;
     B     0;
-    Tc    457.49;
-    n     2.61606;
+    Tc    475.22;
+    n     2.84517;
     Tmin  200.0;
     Tmax  297.4;
 }

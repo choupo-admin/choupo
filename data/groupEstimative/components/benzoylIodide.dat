@@ -9,9 +9,9 @@ formula     C7H5IO;
 reviewStatus interim;
 InChIKey    WPCXDBCEDWUSOU-UHFFFAOYSA-N;
 MW          232.020;      // g/mol [origin=calculated method=formula-sum]
-Tc          809.29;      // K   [origin=predictive method=Tb/0.65]
-Pc          48.643;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3253;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          784.46;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          43.397;      // bar [origin=predictive method=joback]
+omega       0.4131;      // -   [origin=derived method=lee-kesler]
 Tb          526.04;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      50688.9;      // J/mol [origin=derived method=Clapeyron]
 

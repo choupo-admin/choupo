@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         1664-40-0;
 InChIKey    OCIDXARMXNJACB-UHFFFAOYSA-N;
 MW          136.198;      // g/mol [origin=calculated method=formula-sum]
-Tc          810.72;      // K   [origin=predictive method=Tb/0.65]
-Pc          66.235;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.4241;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          748.34;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          39.805;      // bar [origin=predictive method=joback]
+omega       0.6286;      // -   [origin=derived method=lee-kesler]
 Tb          526.97;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      56078.9;      // J/mol [origin=derived method=Clapeyron]
 

@@ -9,9 +9,9 @@ formula     C12H24N4O4;
 reviewStatus interim;
 InChIKey    QUIGLPSHIFPEOV-CIUDSAMLSA-N;
 MW          288.348;      // g/mol [origin=calculated method=formula-sum]
-Tc          1001.06;      // K   [origin=predictive method=Tb/0.65]
-Pc          19.663;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.0096;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          801.00;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          25.227;      // bar [origin=predictive method=joback]
+omega       1.7220;      // -   [origin=derived method=lee-kesler]
 Tb          650.69;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      49296.7;      // J/mol [origin=derived method=Clapeyron]
 

@@ -9,9 +9,9 @@ formula     C8Cl4N2;
 reviewStatus interim;
 InChIKey    CRQQGFGUEAVUIL-UHFFFAOYSA-N;
 MW          265.902;      // g/mol [origin=calculated method=formula-sum]
-Tc          992.73;      // K   [origin=predictive method=Tb/0.65]
-Pc          28.462;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.1372;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          858.62;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          26.902;      // bar [origin=predictive method=joback]
+omega       0.8803;      // -   [origin=derived method=lee-kesler]
 Tb          645.27;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      54586.3;      // J/mol [origin=derived method=Clapeyron]
 Tm          526.20;      // K   [origin=measured]

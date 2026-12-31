@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         694-55-3;
 InChIKey    AUFIRGPROMANKW-UHFFFAOYSA-N;
 MW          97.161;      // g/mol [origin=calculated method=formula-sum]
-Tc          580.19;      // K   [origin=predictive method=Tb/0.65]
-Pc          32.828;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.1862;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          577.79;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          41.785;      // bar [origin=predictive method=joback]
+omega       0.2895;      // -   [origin=derived method=lee-kesler]
 Tb          377.12;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      33224.1;      // J/mol [origin=derived method=Clapeyron]
 

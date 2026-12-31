@@ -9,9 +9,9 @@ formula     C5H3NS;
 reviewStatus interim;
 InChIKey    CUPOOAWTRIURFT-UHFFFAOYSA-N;
 MW          109.146;      // g/mol [origin=calculated method=formula-sum]
-Tc          729.39;      // K   [origin=predictive method=Tb/0.65]
-Pc          49.257;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3306;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          715.02;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          46.977;      // bar [origin=predictive method=joback]
+omega       0.3927;      // -   [origin=derived method=lee-kesler]
 Tb          474.11;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      45667.4;      // J/mol [origin=derived method=Clapeyron]
 

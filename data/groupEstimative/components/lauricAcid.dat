@@ -11,8 +11,8 @@ CAS         143-07-7;
 InChIKey    POULHZVOKOAJMA-UHFFFAOYSA-N;
 MW          200.322;      // g/mol [origin=calculated method=formula-sum]
 Tc          743.00;      // K   [origin=measured]
-Pc          25.368;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.9743;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Pc          19.220;      // bar [origin=predictive method=joback]
+omega       0.7939;      // -   [origin=derived method=lee-kesler]
 Tb          566.52;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      68183.2;      // J/mol [origin=derived method=Clapeyron]
 Tm          317.40;      // K   [origin=measured]

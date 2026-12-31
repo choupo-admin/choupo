@@ -11,8 +11,8 @@ CAS         540-42-1;
 InChIKey    FZXRXKLUIMKDEL-UHFFFAOYSA-N;
 MW          130.187;      // g/mol [origin=calculated method=formula-sum]
 Tc          591.80;      // K   [origin=measured]
-Pc          28.403;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3721;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Pc          28.384;      // bar [origin=predictive method=joback]
+omega       0.3733;      // -   [origin=derived method=lee-kesler]
 Tb          407.95;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      38887.9;      // J/mol [origin=derived method=Clapeyron]
 

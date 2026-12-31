@@ -16,31 +16,11 @@ CAS         55133-95-4;
 InChIKey    JQUWWJZPEOMMSB-UHFFFAOYSA-N;
 jobackIncomplete   true;   // group atoms do not close the formula
 MW          248.469;      // g/mol [origin=calculated method=formula-sum]
-Tc          691.24;      // K   [origin=predictive method=joback]
-Pc          16.935;      // bar [origin=predictive method=joback]
-omega       0.5099;      // -   [origin=predictive method=lee-kesler]
-Tb          511.84;      // K   [origin=predictive method=joback]
-HvapTb      48259.0;      // J/mol [origin=predictive method=joback]
+// no Joback value: the groups below do not cover the whole molecule
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
-idealGasHeatCapacity
-{
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (126.343 0.42352 0.000515 -4.385e-07);
-    Trange        (200 1000);
-}
 groups
 {
     unifac ( { group CH3; count 6; } { group CH2; count 1; } { group CH2COO; count 1; } { group CH2O; count 1; } { group Si; count 2; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
     joback ( { group CH3; count 6; } { group CH2; count 3; } { group O; count 1; } { group COO; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "trimethylsilyl 4-trimethylsilyloxybutanoate" "butyric acid, 4-(trimethylsiloxy)-, trimethylsilyl ester" "butanoic acid,4-trimethylsiloxy,trimethylsilyl ester" "trimethylsilyl 4-[(trimethylsilyl)oxy]butanoate" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -922470.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     861.05;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-591570.0
-}

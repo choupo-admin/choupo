@@ -9,9 +9,9 @@ formula     C5H4FN;
 reviewStatus interim;
 InChIKey    CELKOWQJPVJKIL-UHFFFAOYSA-N;
 MW          97.092;      // g/mol [origin=calculated method=formula-sum]
-Tc          573.16;      // K   [origin=predictive method=Tb/0.65]
-Pc          39.734;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2536;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          578.58;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          50.228;      // bar [origin=predictive method=joback]
+omega       0.2991;      // -   [origin=derived method=lee-kesler]
 Tb          372.55;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      34332.2;      // J/mol [origin=derived method=Clapeyron]
 
@@ -48,10 +48,10 @@ liquidViscosity
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.09585457;
+    A     0.096421859;
     B     0;
-    Tc    573.16;
-    n     1.47653;
+    Tc    578.58;
+    n     1.50595;
     Tmin  200.0;
     Tmax  372.6;
 }

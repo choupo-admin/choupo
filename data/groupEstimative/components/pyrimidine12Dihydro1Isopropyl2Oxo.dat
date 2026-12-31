@@ -9,9 +9,9 @@ formula     C7H10N2O;
 reviewStatus interim;
 InChIKey    LIRSRODJYLUFOX-UHFFFAOYSA-N;
 MW          138.170;      // g/mol [origin=calculated method=formula-sum]
-Tc          818.89;      // K   [origin=predictive method=Tb/0.65]
-Pc          67.116;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.4332;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          774.15;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          40.934;      // bar [origin=predictive method=joback]
+omega       0.5097;      // -   [origin=derived method=lee-kesler]
 Tb          532.28;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      55966.4;      // J/mol [origin=derived method=Clapeyron]
 

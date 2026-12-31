@@ -9,9 +9,6 @@ formula     C7H4BrNS;
 reviewStatus interim;
 InChIKey    XQACWEBGSZBLRG-UHFFFAOYSA-N;
 MW          214.080;      // g/mol [origin=calculated method=formula-sum]
-Tc          862.83;      // K   [origin=predictive method=Tb/0.65]
-Pc          46.745;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3095;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          560.84;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      53898.6;      // J/mol [origin=derived method=Clapeyron]
 

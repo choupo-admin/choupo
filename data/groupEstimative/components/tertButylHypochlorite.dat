@@ -9,9 +9,9 @@ formula     C4H9ClO;
 reviewStatus interim;
 InChIKey    IXZDIALLLMRYOU-UHFFFAOYSA-N;
 MW          108.565;      // g/mol [origin=calculated method=formula-sum]
-Tc          538.45;      // K   [origin=predictive method=Tb/0.65]
-Pc          38.968;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2471;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          536.96;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          37.317;      // bar [origin=predictive method=joback]
+omega       0.2469;      // -   [origin=derived method=lee-kesler]
 Tb          349.99;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      32060.4;      // J/mol [origin=derived method=Clapeyron]
 

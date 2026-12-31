@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         1466-76-8;
 InChIKey    MBIZFBDREVRUHY-UHFFFAOYSA-N;
 MW          182.175;      // g/mol [origin=calculated method=formula-sum]
-Tc          928.20;      // K   [origin=predictive method=Tb/0.65]
-Pc          92.488;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.5311;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          813.47;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          33.567;      // bar [origin=predictive method=joback]
+omega       0.9000;      // -   [origin=derived method=lee-kesler]
 Tb          603.33;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      70750.3;      // J/mol [origin=derived method=Clapeyron]
 

@@ -9,9 +9,9 @@ formula     C5H9N;
 reviewStatus interim;
 InChIKey    RCEJCSULJQNRQQ-UHFFFAOYSA-N;
 MW          83.134;      // g/mol [origin=calculated method=formula-sum]
-Tc          611.62;      // K   [origin=predictive method=Tb/0.65]
-Pc          44.373;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2933;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          584.34;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          33.999;      // bar [origin=predictive method=joback]
+omega       0.3856;      // -   [origin=derived method=lee-kesler]
 Tb          397.55;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      37469.4;      // J/mol [origin=derived method=Clapeyron]
 

@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         538-23-8;
 InChIKey    VLPFTAMPNXLGLX-UHFFFAOYSA-N;
 MW          470.691;      // g/mol [origin=calculated method=formula-sum]
-Tc          842.37;      // K   [origin=measured]
-Pc          5.000;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       1.0724;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          836.00;      // K   [origin=measured]
+Pc          6.973;      // bar [origin=predictive method=joback]
+omega       1.6973;      // -   [origin=derived method=lee-kesler]
 Tb          732.50;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      74391.7;      // J/mol [origin=derived method=Clapeyron]
 Tm          282.75;      // K   [origin=measured]
@@ -26,14 +26,14 @@ vaporPressure
 liquidDensity
 {
     model         polynomial;   // measured-fit
-    coefficients  (1200.1138 -0.9218034 0.00026593655);
-    Trange        (282.8  716.0);
+    coefficients  (1200.2228 -0.92231716 0.00026650562);
+    Trange        (282.8  710.6);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit
     coefficients  (0  0  6.1910423  0.002449478  -1.4532e-06);
-    Trange        (282.8  716.0);
+    Trange        (282.8  710.6);
 }
 liquidViscosity
 {
@@ -45,7 +45,7 @@ liquidViscosity
         D     0;
         E     1;
         Tmin  282.8;
-        Tmax  716.0;
+        Tmax  710.6;
     }
 }
 liquidThermalConductivity
@@ -58,7 +58,7 @@ liquidThermalConductivity
         D     0.001285054;
         E     -2.6676e-06;
         Tmin  282.8;
-        Tmax  716.0;
+        Tmax  710.6;
     }
 }
 idealGasHeatCapacity

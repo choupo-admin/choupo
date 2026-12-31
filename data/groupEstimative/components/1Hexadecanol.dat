@@ -11,8 +11,8 @@ CAS         36653-82-4;
 InChIKey    BXWNKGSJHAJOGX-UHFFFAOYSA-N;
 MW          242.447;      // g/mol [origin=calculated method=formula-sum]
 Tc          770.00;      // K   [origin=measured]
-Pc          15.618;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.7940;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Pc          14.112;      // bar [origin=predictive method=joback]
+omega       0.7070;      // -   [origin=derived method=lee-kesler]
 Tb          595.45;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      63863.5;      // J/mol [origin=derived method=Clapeyron]
 Tm          322.62;      // K   [origin=measured]

@@ -9,9 +9,6 @@ formula     C2H8NO4P;
 reviewStatus interim;
 InChIKey    SUHOOTKUPISOBE-UHFFFAOYSA-N;
 MW          141.063;      // g/mol [origin=calculated method=formula-sum]
-Tc          954.93;      // K   [origin=predictive method=Tb/0.65]
-Pc          74.434;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.4589;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          620.70;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      68962.1;      // J/mol [origin=derived method=Clapeyron]
 

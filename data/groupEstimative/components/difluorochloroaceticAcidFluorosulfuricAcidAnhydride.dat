@@ -9,9 +9,6 @@ formula     C2ClF3O4S;
 reviewStatus interim;
 InChIKey    YVFHOUSGFXSJGN-UHFFFAOYSA-N;
 MW          212.522;      // g/mol [origin=calculated method=formula-sum]
-Tc          563.53;      // K   [origin=predictive method=Tb/0.65]
-Pc          38.446;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2432;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          366.30;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      33340.0;      // J/mol [origin=derived method=Clapeyron]
 

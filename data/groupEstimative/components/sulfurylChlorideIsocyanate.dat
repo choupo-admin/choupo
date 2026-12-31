@@ -9,9 +9,6 @@ formula     CClNO3S;
 reviewStatus interim;
 InChIKey    WRJWRGBVPUUDLA-UHFFFAOYSA-N;
 MW          141.525;      // g/mol [origin=calculated method=formula-sum]
-Tc          644.96;      // K   [origin=predictive method=Tb/0.65]
-Pc          45.590;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3041;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          419.22;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      39567.5;      // J/mol [origin=derived method=Clapeyron]
 

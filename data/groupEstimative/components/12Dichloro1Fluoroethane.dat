@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         430-57-9;
 InChIKey    NDKGUMMLYBINOC-UHFFFAOYSA-N;
 MW          116.944;      // g/mol [origin=calculated method=formula-sum]
-Tc          531.77;      // K   [origin=predictive method=Tb/0.65]
-Pc          40.376;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2610;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          536.31;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          43.226;      // bar [origin=predictive method=joback]
+omega       0.2546;      // -   [origin=derived method=lee-kesler]
 Tb          345.65;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      31766.2;      // J/mol [origin=derived method=Clapeyron]
 
@@ -62,10 +62,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.082641233;
+    A     0.083119839;
     B     0;
-    Tc    531.77;
-    n     1.31005;
+    Tc    536.31;
+    n     1.33486;
     Tmin  220.0;
     Tmax  345.7;
 }

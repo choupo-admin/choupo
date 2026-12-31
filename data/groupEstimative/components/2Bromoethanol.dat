@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         540-51-2;
 InChIKey    LDLCZOVUSADOIV-UHFFFAOYSA-N;
 MW          124.965;      // g/mol [origin=calculated method=formula-sum]
-Tc          644.32;      // K   [origin=predictive method=Tb/0.65]
-Pc          64.342;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.4167;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          607.72;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          64.103;      // bar [origin=predictive method=joback]
+omega       0.7046;      // -   [origin=derived method=lee-kesler]
 Tb          418.81;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      43886.6;      // J/mol [origin=derived method=Clapeyron]
 

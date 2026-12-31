@@ -9,9 +9,6 @@ formula     C8H7NS;
 reviewStatus interim;
 InChIKey    BDPQUWSFKCFOST-UHFFFAOYSA-N;
 MW          149.211;      // g/mol [origin=calculated method=formula-sum]
-Tc          793.34;      // K   [origin=predictive method=Tb/0.65]
-Pc          50.303;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3358;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          515.67;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      50293.5;      // J/mol [origin=derived method=Clapeyron]
 

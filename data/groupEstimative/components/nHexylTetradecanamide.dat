@@ -9,9 +9,9 @@ formula     C20H41NO;
 reviewStatus interim;
 InChIKey    LDGQLZCIZWLVHU-UHFFFAOYSA-N;
 MW          311.554;      // g/mol [origin=calculated method=formula-sum]
-Tc          1061.87;      // K   [origin=predictive method=Tb/0.65]
-Pc          45.790;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2888;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          849.48;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          10.666;      // bar [origin=predictive method=joback]
+omega       0.9656;      // -   [origin=derived method=lee-kesler]
 Tb          690.22;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      69245.0;      // J/mol [origin=derived method=Clapeyron]
 Tm          334.00;      // K   [origin=measured]

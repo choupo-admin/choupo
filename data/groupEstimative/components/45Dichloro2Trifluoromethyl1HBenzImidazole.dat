@@ -9,9 +9,9 @@ formula     C8H3Cl2F3N2;
 reviewStatus interim;
 InChIKey    KSROTSBULDYPKA-UHFFFAOYSA-N;
 MW          255.020;      // g/mol [origin=calculated method=formula-sum]
-Tc          913.63;      // K   [origin=predictive method=Tb/0.65]
-Pc          48.980;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3243;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          825.50;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          35.431;      // bar [origin=predictive method=joback]
+omega       0.7073;      // -   [origin=derived method=lee-kesler]
 Tb          593.86;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      58000.6;      // J/mol [origin=derived method=Clapeyron]
 

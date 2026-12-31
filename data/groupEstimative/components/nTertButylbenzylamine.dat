@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         3378-72-1;
 InChIKey    DLSOILHAKCBARI-UHFFFAOYSA-N;
 MW          163.264;      // g/mol [origin=calculated method=formula-sum]
-Tc          760.94;      // K   [origin=predictive method=Tb/0.65]
-Pc          50.403;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3360;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          698.56;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          27.383;      // bar [origin=predictive method=joback]
+omega       0.4912;      // -   [origin=derived method=lee-kesler]
 Tb          494.61;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      48338.4;      // J/mol [origin=derived method=Clapeyron]
 

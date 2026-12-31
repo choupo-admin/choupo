@@ -10,9 +10,7 @@ reviewStatus interim;
 CAS         2652-13-3;
 InChIKey    XVNZQBSRKFXKSM-UHFFFAOYSA-N;
 MW          681.457;      // g/mol [origin=calculated method=formula-sum]
-Tc          967.41;      // K   [origin=predictive method=Tb/0.65]
-Pc          69.837;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.4499;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+// no Joback value: the groups below do not cover the whole molecule
 Tb          628.82;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      66075.7;      // J/mol [origin=derived method=Clapeyron]
 
@@ -46,18 +44,6 @@ liquidViscosity
         Tmin  200.0;
         Tmax  628.8;
     }
-}
-idealGasHeatCapacity
-{
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (556.07 -0.4572 0.003557 -2.1664e-06);
-    Trange        (200 1000);
-}
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -2518470.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     2163.57;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1665320.0
 }
 groups
 {

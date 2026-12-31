@@ -9,9 +9,6 @@ formula     C5H5NO;
 reviewStatus interim;
 InChIKey    ILVXOBCQQYKLDS-UHFFFAOYSA-N;
 MW          95.101;      // g/mol [origin=calculated method=formula-sum]
-Tc          851.71;      // K   [origin=predictive method=Tb/0.65]
-Pc          48.131;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3188;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          553.61;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      53731.8;      // J/mol [origin=derived method=Clapeyron]
 Tm          336.98;      // K   [origin=measured]

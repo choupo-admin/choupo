@@ -10,9 +10,7 @@ reviewStatus interim;
 CAS         2471-08-1;
 InChIKey    CJRWALLMSORFIV-UHFFFAOYSA-N;
 MW          903.919;      // g/mol [origin=calculated method=formula-sum]
-Tc          1064.00;      // K   [origin=predictive method=Tb/0.65]
-Pc          70.174;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.4520;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+// no Joback value: the groups below do not cover the whole molecule
 Tb          691.60;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      72641.9;      // J/mol [origin=derived method=Clapeyron]
 
@@ -27,18 +25,6 @@ liquidHeatCapacity
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  7.1372843  0.00079061  0);
     Trange        (200.0  691.6);
-}
-idealGasHeatCapacity
-{
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (749.57 -0.69528 0.004808 -2.911e-06);
-    Trange        (200 1000);
-}
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -3373830.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     2810.55;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-2244080.0
 }
 groups
 {

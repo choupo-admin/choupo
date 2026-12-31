@@ -9,9 +9,6 @@ formula     C4H12BN;
 reviewStatus interim;
 InChIKey    BUAGRGPXYOEKCF-UHFFFAOYSA-N;
 MW          84.957;      // g/mol [origin=calculated method=formula-sum]
-Tc          540.07;      // K   [origin=predictive method=Tb/0.65]
-Pc          27.193;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.1277;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          351.05;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      28566.1;      // J/mol [origin=derived method=Clapeyron]
 

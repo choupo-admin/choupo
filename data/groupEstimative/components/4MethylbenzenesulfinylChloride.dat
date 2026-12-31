@@ -9,9 +9,6 @@ formula     C7H7ClOS;
 reviewStatus interim;
 InChIKey    DYYLCPSSSFWEEA-UHFFFAOYSA-N;
 MW          174.642;      // g/mol [origin=calculated method=formula-sum]
-Tc          792.37;      // K   [origin=predictive method=Tb/0.65]
-Pc          58.387;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3874;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          515.04;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      52025.9;      // J/mol [origin=derived method=Clapeyron]
 

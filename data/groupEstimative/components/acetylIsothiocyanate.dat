@@ -9,9 +9,6 @@ formula     C3H3NOS;
 reviewStatus interim;
 InChIKey    VITFJKNVGRZRKB-UHFFFAOYSA-N;
 MW          101.123;      // g/mol [origin=calculated method=formula-sum]
-Tc          703.09;      // K   [origin=predictive method=Tb/0.65]
-Pc          50.848;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3413;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          457.01;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      44407.8;      // J/mol [origin=derived method=Clapeyron]
 

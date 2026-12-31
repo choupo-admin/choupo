@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         922-28-1;
 InChIKey    MAKRYGRRIKSDES-UHFFFAOYSA-N;
 MW          128.259;      // g/mol [origin=calculated method=formula-sum]
-Tc          630.02;      // K   [origin=predictive method=Tb/0.65]
-Pc          34.109;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.1957;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          582.10;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          23.428;      // bar [origin=predictive method=joback]
+omega       0.3881;      // -   [origin=derived method=lee-kesler]
 Tb          409.51;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      36979.1;      // J/mol [origin=derived method=Clapeyron]
 

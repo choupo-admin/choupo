@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         611-19-8;
 InChIKey    BASMANVIUSSIIM-UHFFFAOYSA-N;
 MW          161.025;      // g/mol [origin=calculated method=formula-sum]
-Tc          752.58;      // K   [origin=predictive method=Tb/0.65]
-Pc          50.188;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3362;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          728.49;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          36.820;      // bar [origin=predictive method=joback]
+omega       0.3585;      // -   [origin=derived method=lee-kesler]
 Tb          489.18;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      47485.7;      // J/mol [origin=derived method=Clapeyron]
 

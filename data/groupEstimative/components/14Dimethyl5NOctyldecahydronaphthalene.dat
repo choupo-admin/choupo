@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         54964-83-9;
 InChIKey    MOLLEMOFURMEID-UHFFFAOYSA-N;
 MW          278.524;      // g/mol [origin=calculated method=formula-sum]
-Tc          965.26;      // K   [origin=predictive method=Tb/0.65]
-Pc          44.592;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2855;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          806.41;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          12.081;      // bar [origin=predictive method=joback]
+omega       0.6495;      // -   [origin=derived method=lee-kesler]
 Tb          627.42;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      61275.7;      // J/mol [origin=derived method=Clapeyron]
 

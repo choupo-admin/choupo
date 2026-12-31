@@ -11,8 +11,8 @@ CAS         14476-37-0;
 InChIKey    NBSLHMOSERBUOV-UHFFFAOYSA-N;
 MW          170.296;      // g/mol [origin=calculated method=formula-sum]
 Tc          681.00;      // K   [origin=measured]
-Pc          22.192;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.5845;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Pc          20.456;      // bar [origin=predictive method=joback]
+omega       0.5431;      // -   [origin=derived method=lee-kesler]
 Tb          498.71;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      50060.6;      // J/mol [origin=derived method=Clapeyron]
 

@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         1423-60-5;
 InChIKey    XRGPFNGLRSIPSA-UHFFFAOYSA-N;
 MW          68.075;      // g/mol [origin=calculated method=formula-sum]
-Tc          560.66;      // K   [origin=predictive method=Tb/0.65]
-Pc          46.749;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3103;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          573.37;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          51.683;      // bar [origin=predictive method=joback]
+omega       0.2617;      // -   [origin=derived method=lee-kesler]
 Tb          364.43;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      34924.5;      // J/mol [origin=derived method=Clapeyron]
 
@@ -62,10 +62,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only
 {
-    A     0.081225194;
+    A     0.082368937;
     B     0;
-    Tc    560.66;
-    n     1.45036;
+    Tc    573.37;
+    n     1.52009;
     Tmin  200.0;
     Tmax  364.4;
 }

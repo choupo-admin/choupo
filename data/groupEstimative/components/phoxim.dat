@@ -9,9 +9,6 @@ formula     C12H15N2O3PS;
 reviewStatus interim;
 InChIKey    ATROHALUCMTWTB-UHFFFAOYSA-N;
 MW          298.297;      // g/mol [origin=calculated method=formula-sum]
-Tc          911.04;      // K   [origin=predictive method=Tb/0.65]
-Pc          21.819;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.0486;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          592.18;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      45697.7;      // J/mol [origin=derived method=Clapeyron]
 

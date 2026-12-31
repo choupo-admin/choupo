@@ -9,9 +9,9 @@ formula     C7H11NO2;
 reviewStatus interim;
 InChIKey    HAPOVYFOVVWLRS-UHFFFAOYSA-N;
 MW          141.170;      // g/mol [origin=calculated method=formula-sum]
-Tc          855.62;      // K   [origin=predictive method=Tb/0.65]
-Pc          77.499;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.4772;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          802.16;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          40.570;      // bar [origin=predictive method=joback]
+omega       0.5496;      // -   [origin=derived method=lee-kesler]
 Tb          556.15;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      61473.9;      // J/mol [origin=derived method=Clapeyron]
 Tm          327.18;      // K   [origin=measured]

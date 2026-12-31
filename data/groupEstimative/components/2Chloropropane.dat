@@ -11,8 +11,8 @@ CAS         75-29-6;
 InChIKey    ULYZAYCEDJDHCC-UHFFFAOYSA-N;
 MW          78.539;      // g/mol [origin=calculated method=formula-sum]
 Tc          484.57;      // K   [origin=measured]
-Pc          45.090;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.1854;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Pc          42.441;      // bar [origin=predictive method=joback]
+omega       0.1753;      // -   [origin=derived method=lee-kesler]
 Tb          305.41;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      27605.9;      // J/mol [origin=derived method=Clapeyron]
 Tm          156.00;      // K   [origin=measured]

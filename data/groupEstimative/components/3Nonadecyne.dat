@@ -9,9 +9,6 @@ formula     C19H36;
 reviewStatus interim;
 InChIKey    ZMDVGXRTSOSABU-UHFFFAOYSA-N;
 MW          264.497;      // g/mol [origin=calculated method=formula-sum]
-Tc          929.40;      // K   [origin=predictive method=Tb/0.65]
-Pc          64.644;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.4070;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          604.11;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      65772.4;      // J/mol [origin=derived method=Clapeyron]
 

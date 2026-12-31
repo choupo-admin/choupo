@@ -9,9 +9,9 @@ formula     CHNO;
 reviewStatus interim;
 InChIKey    XLJMAIOERFSOGZ-UHFFFAOYSA-N;
 MW          43.025;      // g/mol [origin=calculated method=formula-sum]
-Tc          729.86;      // K   [origin=predictive method=Tb/0.65]
-Pc          67.813;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.4360;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          689.48;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          64.308;      // bar [origin=predictive method=joback]
+omega       0.6967;      // -   [origin=derived method=lee-kesler]
 Tb          474.41;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      50128.3;      // J/mol [origin=derived method=Clapeyron]
 

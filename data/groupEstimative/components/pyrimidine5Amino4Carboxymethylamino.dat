@@ -9,9 +9,9 @@ formula     C6H8N4O2;
 reviewStatus interim;
 InChIKey    HDNXMNFEXORIOL-UHFFFAOYSA-N;
 MW          168.156;      // g/mol [origin=calculated method=formula-sum]
-Tc          1119.95;      // K   [origin=predictive method=Tb/0.65]
-Pc          57.469;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3668;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          977.30;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          47.236;      // bar [origin=predictive method=joback]
+omega       1.1284;      // -   [origin=derived method=lee-kesler]
 Tb          727.97;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      77094.1;      // J/mol [origin=derived method=Clapeyron]
 

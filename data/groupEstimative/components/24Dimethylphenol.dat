@@ -11,8 +11,8 @@ CAS         105-67-9;
 InChIKey    KUFFULVDNCHOFZ-UHFFFAOYSA-N;
 MW          122.167;      // g/mol [origin=calculated method=formula-sum]
 Tc          707.60;      // K   [origin=measured]
-Pc          45.598;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.5288;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Pc          43.226;      // bar [origin=predictive method=joback]
+omega       0.5065;      // -   [origin=derived method=lee-kesler]
 Tb          484.12;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      51166.7;      // J/mol [origin=derived method=Clapeyron]
 Tm          298.15;      // K   [origin=measured]

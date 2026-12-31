@@ -9,9 +9,9 @@ formula     C21H21NO;
 reviewStatus interim;
 InChIKey    RINGMELOOTUDIA-UHFFFAOYSA-N;
 MW          303.405;      // g/mol [origin=calculated method=formula-sum]
-Tc          1152.43;      // K   [origin=predictive method=Tb/0.65]
-Pc          35.626;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2101;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          957.01;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          21.694;      // bar [origin=predictive method=joback]
+omega       1.1202;      // -   [origin=derived method=lee-kesler]
 Tb          749.08;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      68588.6;      // J/mol [origin=derived method=Clapeyron]
 

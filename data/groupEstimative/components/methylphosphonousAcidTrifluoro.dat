@@ -9,9 +9,6 @@ formula     CH2F3O2P;
 reviewStatus interim;
 InChIKey    HXKIEQJDGGIINZ-UHFFFAOYSA-N;
 MW          133.993;      // g/mol [origin=calculated method=formula-sum]
-Tc          628.00;      // K   [origin=predictive method=Tb/0.65]
-Pc          78.138;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.4768;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          408.20;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      45658.3;      // J/mol [origin=derived method=Clapeyron]
 

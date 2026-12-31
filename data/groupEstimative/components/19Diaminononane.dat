@@ -11,8 +11,8 @@ CAS         646-24-2;
 InChIKey    SXJVFQLYZSNZBT-UHFFFAOYSA-N;
 MW          158.289;      // g/mol [origin=calculated method=formula-sum]
 Tc          726.00;      // K   [origin=measured]
-Pc          22.465;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.5800;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Pc          25.820;      // bar [origin=predictive method=joback]
+omega       0.6508;      // -   [origin=derived method=lee-kesler]
 Tb          530.51;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      53695.4;      // J/mol [origin=derived method=Clapeyron]
 Tm          309.25;      // K   [origin=measured]

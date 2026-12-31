@@ -9,9 +9,9 @@ formula     C4H4N2S;
 reviewStatus interim;
 InChIKey    ZGUJIOLKLSYOEN-UHFFFAOYSA-N;
 MW          112.150;      // g/mol [origin=calculated method=formula-sum]
-Tc          796.53;      // K   [origin=predictive method=Tb/0.65]
-Pc          48.789;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3267;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          812.21;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          68.869;      // bar [origin=predictive method=joback]
+omega       0.3598;      // -   [origin=derived method=lee-kesler]
 Tb          517.74;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      49848.2;      // J/mol [origin=derived method=Clapeyron]
 
@@ -48,10 +48,10 @@ liquidViscosity
 }
 surfaceTension   // network, screening only
 {
-    A     0.077579682;
+    A     0.078086128;
     B     0;
-    Tc    796.53;
-    n     1.07355;
+    Tc    812.21;
+    n     1.11521;
     Tmin  200.0;
     Tmax  517.7;
 }

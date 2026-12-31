@@ -9,9 +9,6 @@ formula     C4H13NP2;
 reviewStatus interim;
 InChIKey    QFGXGNPYIYCZTP-UHFFFAOYSA-N;
 MW          137.103;      // g/mol [origin=calculated method=formula-sum]
-Tc          672.23;      // K   [origin=predictive method=Tb/0.65]
-Pc          52.373;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3512;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          436.95;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      42810.8;      // J/mol [origin=derived method=Clapeyron]
 

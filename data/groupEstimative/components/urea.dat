@@ -9,9 +9,9 @@ formula     CH4N2O;
 reviewStatus interim;
 InChIKey    XSQUKJJJFZCRTK-UHFFFAOYSA-N;
 MW          60.056;      // g/mol [origin=calculated method=formula-sum]
-Tc          851.53;      // K   [origin=predictive method=Tb/0.65]
-Pc          97.675;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.5565;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          838.54;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          77.353;      // bar [origin=predictive method=joback]
+omega       0.5467;      // -   [origin=derived method=lee-kesler]
 Tb          553.49;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      64345.0;      // J/mol [origin=derived method=Clapeyron]
 Tm          406.20;      // K   [origin=measured]

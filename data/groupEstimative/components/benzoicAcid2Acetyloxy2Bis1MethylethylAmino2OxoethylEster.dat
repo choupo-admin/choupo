@@ -9,9 +9,9 @@ formula     C17H23NO5;
 reviewStatus interim;
 InChIKey    WRGWFXXPBRCSIH-UHFFFAOYSA-N;
 MW          321.373;      // g/mol [origin=calculated method=formula-sum]
-Tc          1089.84;      // K   [origin=predictive method=Tb/0.65]
-Pc          50.348;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3255;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          891.10;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          16.701;      // bar [origin=predictive method=joback]
+omega       1.0925;      // -   [origin=derived method=lee-kesler]
 Tb          708.39;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      71702.8;      // J/mol [origin=derived method=Clapeyron]
 

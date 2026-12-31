@@ -9,9 +9,9 @@ formula     C18H16FNO2;
 reviewStatus interim;
 InChIKey    IBUUMDHMTARCSQ-UHFFFAOYSA-N;
 MW          297.329;      // g/mol [origin=calculated method=formula-sum]
-Tc          1096.17;      // K   [origin=predictive method=Tb/0.65]
-Pc          42.827;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2731;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          905.89;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          17.448;      // bar [origin=predictive method=joback]
+omega       1.0121;      // -   [origin=derived method=lee-kesler]
 Tb          712.51;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      68514.5;      // J/mol [origin=derived method=Clapeyron]
 Tm          288.41;      // K   [origin=measured]

@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         89-50-9;
 InChIKey    SPEGUNZOHLFGCL-UHFFFAOYSA-N;
 MW          165.192;      // g/mol [origin=calculated method=formula-sum]
-Tc          924.36;      // K   [origin=predictive method=Tb/0.65]
-Pc          97.124;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.5446;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          813.39;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          36.115;      // bar [origin=predictive method=joback]
+omega       0.9081;      // -   [origin=derived method=lee-kesler]
 Tb          600.84;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      71867.5;      // J/mol [origin=derived method=Clapeyron]
 

@@ -9,9 +9,9 @@ formula     C8H14;
 reviewStatus interim;
 InChIKey    AEBWATHAIVJLTA-OCAPTIKFSA-N;
 MW          110.200;      // g/mol [origin=calculated method=formula-sum]
-Tc          627.31;      // K   [origin=predictive method=Tb/0.65]
-Pc          33.377;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.1903;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          619.38;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          35.600;      // bar [origin=predictive method=joback]
+omega       0.2674;      // -   [origin=derived method=lee-kesler]
 Tb          407.75;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      36320.9;      // J/mol [origin=derived method=Clapeyron]
 

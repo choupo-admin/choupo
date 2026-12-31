@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         71172-75-3;
 InChIKey    NYIALINCMIXBSP-UHFFFAOYSA-N;
 MW          186.251;      // g/mol [origin=calculated method=formula-sum]
-Tc          796.59;      // K   [origin=predictive method=Tb/0.65]
-Pc          66.683;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.4294;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          692.13;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          22.633;      // bar [origin=predictive method=joback]
+omega       0.7437;      // -   [origin=derived method=lee-kesler]
 Tb          517.79;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      54651.0;      // J/mol [origin=derived method=Clapeyron]
 

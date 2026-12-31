@@ -11,8 +11,8 @@ CAS         506-12-7;
 InChIKey    KEMQGTRYUADPNZ-UHFFFAOYSA-N;
 MW          270.457;      // g/mol [origin=calculated method=formula-sum]
 Tc          792.00;      // K   [origin=measured]
-Pc          14.213;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       1.0615;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Pc          13.118;      // bar [origin=predictive method=joback]
+omega       0.9697;      // -   [origin=derived method=lee-kesler]
 Tb          633.62;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      74063.5;      // J/mol [origin=derived method=Clapeyron]
 Tm          334.23;      // K   [origin=measured]

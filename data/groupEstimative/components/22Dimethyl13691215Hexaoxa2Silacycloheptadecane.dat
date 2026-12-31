@@ -16,23 +16,11 @@ CAS         83890-22-6;
 InChIKey    VYPNMUSYTNBGQH-UHFFFAOYSA-N;
 jobackIncomplete   true;   // group atoms do not close the formula
 MW          294.419;      // g/mol [origin=calculated method=formula-sum]
-// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+// no Joback value: the groups below do not cover the whole molecule
 
-idealGasHeatCapacity
-{
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (13.97 0.97224 0.0001968 -3.99e-07);
-    Trange        (200 1000);
-}
 groups
 {
     unifac ( { group CH3; count 2; } { group CH2; count 4; } { group CH2O; count 2; } { group FCH2O; count 4; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
     joback ( { group CH3; count 2; } { group CH2_ring; count 10; } { group O_ring; count 6; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "1,3,6,9,12,15-hexaoxa-2-silacycloheptadecane, 2,2-dimethyl-" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -1181570.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     653.13;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-660160.0
-}

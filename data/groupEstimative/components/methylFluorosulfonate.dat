@@ -9,9 +9,6 @@ formula     CH3FO3S;
 reviewStatus interim;
 InChIKey    MBXNQZHITVCSLJ-UHFFFAOYSA-N;
 MW          114.090;      // g/mol [origin=calculated method=formula-sum]
-Tc          572.42;      // K   [origin=predictive method=Tb/0.65]
-Pc          43.661;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2903;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          372.08;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      34598.7;      // J/mol [origin=derived method=Clapeyron]
 

@@ -9,9 +9,9 @@ formula     C16H28O2;
 reviewStatus interim;
 InChIKey    VSQURHGSZWBWFZ-UHFFFAOYSA-N;
 MW          252.398;      // g/mol [origin=calculated method=formula-sum]
-Tc          959.98;      // K   [origin=predictive method=Tb/0.65]
-Pc          41.150;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2630;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          848.75;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          20.736;      // bar [origin=predictive method=joback]
+omega       0.5747;      // -   [origin=derived method=lee-kesler]
 Tb          623.98;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      58606.5;      // J/mol [origin=derived method=Clapeyron]
 Tm          351.20;      // K   [origin=measured]

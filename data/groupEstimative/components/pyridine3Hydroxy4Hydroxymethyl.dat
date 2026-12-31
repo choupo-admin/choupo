@@ -9,9 +9,9 @@ formula     C6H7NO2;
 reviewStatus interim;
 InChIKey    LJIALYCUOREABY-UHFFFAOYSA-N;
 MW          125.127;      // g/mol [origin=calculated method=formula-sum]
-Tc          902.97;      // K   [origin=predictive method=Tb/0.65]
-Pc          79.432;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.4828;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          810.10;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          67.076;      // bar [origin=predictive method=joback]
+omega       1.0745;      // -   [origin=derived method=lee-kesler]
 Tb          586.93;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      65823.9;      // J/mol [origin=derived method=Clapeyron]
 

@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         4095-22-1;
 InChIKey    LOXBELRNKUFSRD-UHFFFAOYSA-N;
 MW          126.217;      // g/mol [origin=calculated method=formula-sum]
-Tc          655.36;      // K   [origin=predictive method=Tb/0.65]
-Pc          44.313;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2942;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          646.29;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          38.198;      // bar [origin=predictive method=joback]
+omega       0.2963;      // -   [origin=derived method=lee-kesler]
 Tb          425.98;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      39934.4;      // J/mol [origin=derived method=Clapeyron]
 

@@ -11,8 +11,8 @@ CAS         507-20-0;
 InChIKey    NBRKLOOSMBRFMH-UHFFFAOYSA-N;
 MW          92.566;      // g/mol [origin=calculated method=formula-sum]
 Tc          500.00;      // K   [origin=measured]
-Pc          35.797;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2017;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Pc          38.104;      // bar [origin=predictive method=joback]
+omega       0.2288;      // -   [origin=derived method=lee-kesler]
 Tb          323.61;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      28828.1;      // J/mol [origin=derived method=Clapeyron]
 Tm          247.80;      // K   [origin=measured]

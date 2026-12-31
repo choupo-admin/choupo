@@ -11,8 +11,8 @@ CAS         3404-72-6;
 InChIKey    LIMAEKMEXJTSNI-UHFFFAOYSA-N;
 MW          98.189;      // g/mol [origin=calculated method=formula-sum]
 Tc          533.60;      // K   [origin=measured]
-Pc          28.935;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2621;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Pc          29.698;      // bar [origin=predictive method=joback]
+omega       0.2765;      // -   [origin=derived method=lee-kesler]
 Tb          358.08;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      32367.8;      // J/mol [origin=derived method=Clapeyron]
 

@@ -9,9 +9,9 @@ formula     C16H15NO3;
 reviewStatus interim;
 InChIKey    NPKISZUVEBESJI-AWEZNQCLSA-N;
 MW          269.300;      // g/mol [origin=calculated method=formula-sum]
-Tc          811.30;      // K   [origin=predictive method=Tb/0.65]
-Pc          15.955;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       -0.0605;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          675.48;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          27.155;      // bar [origin=predictive method=joback]
+omega       1.2524;      // -   [origin=derived method=lee-kesler]
 Tb          527.35;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      36940.6;      // J/mol [origin=derived method=Clapeyron]
 

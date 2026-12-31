@@ -17,26 +17,10 @@ CAS         1438-82-0;
 InChIKey    XUKFPAQLGOOCNJ-UHFFFAOYSA-N;
 jobackIncomplete   true;   // group atoms do not close the formula
 MW          147.344;      // g/mol [origin=calculated method=formula-sum]
-Tc          512.43;      // K   [origin=predictive method=joback]
-Pc          27.383;      // bar [origin=predictive method=joback]
-omega       0.1893;      // -   [origin=predictive method=lee-kesler]
-Tb          338.52;      // K   [origin=predictive method=joback]
-HvapTb      29575.0;      // J/mol [origin=predictive method=joback]
+// no Joback value: the groups below do not cover the whole molecule
 
-idealGasHeatCapacity
-{
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (85.07 0.1064 0.000485 -3.323e-07);
-    Trange        (200 1000);
-}
 groups
 {
     joback ( { group CH3; count 5; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "dimethyl(trimethylsilyloxy)silicon" "disiloxane, pentamethyl-" "disiloxane, 1,1,1,3,3-pentamethyl-" "agn-pc-0d6utj" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -446180.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     561.17;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-270920.0
-}

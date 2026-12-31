@@ -9,9 +9,6 @@ formula     C8H11OP;
 reviewStatus interim;
 InChIKey    CHYRLTLTLXDQEN-UHFFFAOYSA-N;
 MW          154.149;      // g/mol [origin=calculated method=formula-sum]
-Tc          812.84;      // K   [origin=predictive method=Tb/0.65]
-Pc          73.742;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.4623;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          528.34;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      57369.2;      // J/mol [origin=derived method=Clapeyron]
 

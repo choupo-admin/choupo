@@ -9,9 +9,6 @@ formula     C6H15P;
 reviewStatus interim;
 InChIKey    RXJKFRMDXUJTEX-UHFFFAOYSA-N;
 MW          118.160;      // g/mol [origin=calculated method=formula-sum]
-Tc          600.36;      // K   [origin=predictive method=Tb/0.65]
-Pc          36.446;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2229;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          390.23;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      35270.9;      // J/mol [origin=derived method=Clapeyron]
 Tm          186.67;      // K   [origin=measured]

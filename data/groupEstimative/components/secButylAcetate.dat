@@ -11,8 +11,8 @@ CAS         105-46-4;
 InChIKey    DCKVNWZUADLDEH-UHFFFAOYSA-N;
 MW          116.160;      // g/mol [origin=calculated method=formula-sum]
 Tc          566.00;      // K   [origin=measured]
-Pc          30.405;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3414;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Pc          31.526;      // bar [origin=predictive method=joback]
+omega       0.3582;      // -   [origin=derived method=lee-kesler]
 Tb          385.25;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      36455.0;      // J/mol [origin=derived method=Clapeyron]
 

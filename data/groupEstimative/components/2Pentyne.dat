@@ -10,9 +10,6 @@ reviewStatus interim;
 CAS         627-21-4;
 InChIKey    NKTDTMONXHODTI-UHFFFAOYSA-N;
 MW          68.119;      // g/mol [origin=calculated method=formula-sum]
-Tc          504.18;      // K   [origin=predictive method=Tb/0.65]
-Pc          43.566;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2806;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          327.72;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      31461.1;      // J/mol [origin=derived method=Clapeyron]
 

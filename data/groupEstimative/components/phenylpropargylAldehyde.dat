@@ -10,9 +10,6 @@ reviewStatus interim;
 CAS         2579-22-8;
 InChIKey    IDASOVSVRKONFS-UHFFFAOYSA-N;
 MW          130.146;      // g/mol [origin=calculated method=formula-sum]
-Tc          783.72;      // K   [origin=predictive method=Tb/0.65]
-Pc          57.896;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3807;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          509.42;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      52027.6;      // J/mol [origin=derived method=Clapeyron]
 

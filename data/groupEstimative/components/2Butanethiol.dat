@@ -9,9 +9,9 @@ formula     C4H10S;
 reviewStatus interim;
 InChIKey    LOCHFZBWPCLPAN-UHFFFAOYSA-N;
 MW          90.184;      // g/mol [origin=calculated method=formula-sum]
-Tc          552.22;      // K   [origin=predictive method=Tb/0.65]
-Pc          42.622;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2756;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          557.50;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          42.719;      // bar [origin=predictive method=joback]
+omega       0.2472;      // -   [origin=derived method=lee-kesler]
 Tb          358.94;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      33959.9;      // J/mol [origin=derived method=Clapeyron]
 Tm          120.57;      // K   [origin=measured]
@@ -62,10 +62,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.067434988;
+    A     0.067809444;
     B     0;
-    Tc    552.22;
-    n     1.31283;
+    Tc    557.50;
+    n     1.33962;
     Tmin  200.0;
     Tmax  358.9;
 }

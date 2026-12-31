@@ -9,9 +9,6 @@ formula     C12H23P;
 reviewStatus interim;
 InChIKey    HDULBKVLSJEMGN-UHFFFAOYSA-N;
 MW          198.290;      // g/mol [origin=calculated method=formula-sum]
-Tc          846.11;      // K   [origin=predictive method=Tb/0.65]
-Pc          41.377;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2660;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          549.97;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      51511.6;      // J/mol [origin=derived method=Clapeyron]
 

@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         353-61-7;
 InChIKey    GSMZLBOYBDRGBN-UHFFFAOYSA-N;
 MW          76.114;      // g/mol [origin=calculated method=formula-sum]
-Tc          437.38;      // K   [origin=predictive method=Tb/0.65]
-Pc          37.485;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2347;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          445.34;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          37.730;      // bar [origin=predictive method=joback]
+omega       0.1800;      // -   [origin=derived method=lee-kesler]
 Tb          284.30;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      25683.8;      // J/mol [origin=derived method=Clapeyron]
 
@@ -49,10 +49,10 @@ liquidViscosity
 }
 surfaceTension   // network, screening only
 {
-    A     0.1442855;
+    A     0.14783379;
     B     0;
-    Tc    437.38;
-    n     2.29128;
+    Tc    445.34;
+    n     2.38724;
     Tmin  200.0;
     Tmax  284.3;
 }

@@ -9,9 +9,9 @@ formula     C10H8Cl10;
 reviewStatus interim;
 InChIKey    DGYUTICLLXPLLK-MOXNOQEZSA-N;
 MW          482.674;      // g/mol [origin=calculated method=formula-sum]
-Tc          1058.58;      // K   [origin=predictive method=Tb/0.65]
-Pc          49.368;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3218;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          928.07;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          20.680;      // bar [origin=predictive method=joback]
+omega       0.6285;      // -   [origin=derived method=lee-kesler]
 Tb          688.07;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      68586.9;      // J/mol [origin=derived method=Clapeyron]
 

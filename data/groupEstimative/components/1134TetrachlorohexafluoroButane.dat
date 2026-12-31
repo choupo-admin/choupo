@@ -9,9 +9,9 @@ formula     C4Cl4F6;
 reviewStatus interim;
 InChIKey    CMVFABYKWZDQMC-UHFFFAOYSA-N;
 MW          303.832;      // g/mol [origin=calculated method=formula-sum]
-Tc          624.72;      // K   [origin=predictive method=Tb/0.65]
-Pc          36.966;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2278;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          583.16;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          26.461;      // bar [origin=predictive method=joback]
+omega       0.3913;      // -   [origin=derived method=lee-kesler]
 Tb          406.07;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      36837.8;      // J/mol [origin=derived method=Clapeyron]
 

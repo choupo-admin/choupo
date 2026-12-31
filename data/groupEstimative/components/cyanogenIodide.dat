@@ -9,9 +9,9 @@ formula     CIN;
 reviewStatus interim;
 InChIKey    WPBXOELOQKLBDF-UHFFFAOYSA-N;
 MW          152.922;      // g/mol [origin=calculated method=formula-sum]
-Tc          616.08;      // K   [origin=predictive method=Tb/0.65]
-Pc          37.585;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2389;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          630.39;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          53.986;      // bar [origin=predictive method=joback]
+omega       0.2730;      // -   [origin=derived method=lee-kesler]
 Tb          400.45;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      35756.1;      // J/mol [origin=derived method=Clapeyron]
 

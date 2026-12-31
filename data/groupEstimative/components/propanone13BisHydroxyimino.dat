@@ -9,9 +9,9 @@ formula     C3H4N2O3;
 reviewStatus interim;
 InChIKey    ISKCMAJAPALGKY-UHFFFAOYSA-N;
 MW          116.076;      // g/mol [origin=calculated method=formula-sum]
-Tc          779.39;      // K   [origin=predictive method=Tb/0.65]
-Pc          112.205;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.6004;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          659.10;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          46.340;      // bar [origin=predictive method=joback]
+omega       1.4395;      // -   [origin=derived method=lee-kesler]
 Tb          506.60;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      61281.4;      // J/mol [origin=derived method=Clapeyron]
 

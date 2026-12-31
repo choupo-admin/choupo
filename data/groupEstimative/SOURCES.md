@@ -82,3 +82,8 @@ atoms) has another network's estimate, marked indicative.
 The records with Joback values only run higher still: 43 K (median) at
 600-650 K, 87 K at 700-750 K, 218 K above 850 K. From 600 K they are marked
 indicative; from 700 K they have no vapour pressure, Tb, Tc, Pc or omega.
+
+Critical properties of the network records: Joback's Tb/Tc ratio with the
+network's Tb, Joback's Pc, Lee-Kesler omega; median error 1-2 % (Tc) and 3-7 %
+(Pc) against measured values. A record whose Joback groups do not cover the
+whole molecule (`jobackIncomplete true;`) holds no Joback value.

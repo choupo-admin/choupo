@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         638-00-6;
 InChIKey    CPULIKNSOUFMPL-UHFFFAOYSA-N;
 MW          112.190;      // g/mol [origin=calculated method=formula-sum]
-Tc          634.03;      // K   [origin=predictive method=Tb/0.65]
-Pc          43.042;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2842;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          633.22;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          41.893;      // bar [origin=predictive method=joback]
+omega       0.2797;      // -   [origin=derived method=lee-kesler]
 Tb          412.12;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      38338.0;      // J/mol [origin=derived method=Clapeyron]
 

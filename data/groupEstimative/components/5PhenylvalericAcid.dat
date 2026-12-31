@@ -11,8 +11,8 @@ CAS         2270-20-4;
 InChIKey    BYHDDXPKOZIZRV-UHFFFAOYSA-N;
 MW          178.231;      // g/mol [origin=calculated method=formula-sum]
 Tc          790.00;      // K   [origin=measured]
-Pc          44.489;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.8600;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Pc          29.092;      // bar [origin=predictive method=joback]
+omega       0.6478;      // -   [origin=derived method=lee-kesler]
 Tb          571.63;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      69982.0;      // J/mol [origin=derived method=Clapeyron]
 Tm          332.07;      // K   [origin=measured]

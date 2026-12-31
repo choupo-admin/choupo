@@ -9,9 +9,9 @@ formula     C18H24O3;
 reviewStatus interim;
 InChIKey    NAFVHCDMTNTVCW-UHFFFAOYSA-N;
 MW          288.387;      // g/mol [origin=calculated method=formula-sum]
-Tc          1060.41;      // K   [origin=predictive method=Tb/0.65]
-Pc          53.430;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3456;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          882.06;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          19.338;      // bar [origin=predictive method=joback]
+omega       1.0206;      // -   [origin=derived method=lee-kesler]
 Tb          689.27;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      70834.6;      // J/mol [origin=derived method=Clapeyron]
 Tm          387.60;      // K   [origin=measured]

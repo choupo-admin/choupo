@@ -9,9 +9,9 @@ formula     C5H12O2;
 reviewStatus interim;
 InChIKey    APFRUMUZEFOCFO-UHFFFAOYSA-N;
 MW          104.149;      // g/mol [origin=calculated method=formula-sum]
-Tc          624.36;      // K   [origin=predictive method=Tb/0.65]
-Pc          67.715;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.4260;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          562.72;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          38.340;      // bar [origin=predictive method=joback]
+omega       0.7626;      // -   [origin=derived method=lee-kesler]
 Tb          405.84;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      44209.5;      // J/mol [origin=derived method=Clapeyron]
 

@@ -9,9 +9,9 @@ formula     CClN;
 reviewStatus interim;
 InChIKey    QPJDMGCKMHUXFD-UHFFFAOYSA-N;
 MW          61.468;      // g/mol [origin=calculated method=formula-sum]
-Tc          440.07;      // K   [origin=predictive method=Tb/0.65]
-Pc          37.831;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2425;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          448.08;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          52.816;      // bar [origin=predictive method=joback]
+omega       0.2837;      // -   [origin=derived method=lee-kesler]
 Tb          286.05;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      25450.9;      // J/mol [origin=derived method=Clapeyron]
 Tm          266.60;      // K   [origin=measured]
@@ -62,10 +62,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only
 {
-    A     0.056232361;
+    A     0.05668689;
     B     0;
-    Tc    440.07;
-    n     0.765907;
+    Tc    448.08;
+    n     0.797901;
     Tmin  200.0;
     Tmax  286.0;
 }

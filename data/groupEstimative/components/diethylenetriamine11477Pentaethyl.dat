@@ -9,9 +9,9 @@ formula     C14H33N3;
 reviewStatus interim;
 InChIKey    LIGIARLVFBHRJF-UHFFFAOYSA-N;
 MW          243.439;      // g/mol [origin=calculated method=formula-sum]
-Tc          844.69;      // K   [origin=predictive method=Tb/0.65]
-Pc          43.650;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2815;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          703.69;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          15.164;      // bar [origin=predictive method=joback]
+omega       0.8334;      // -   [origin=derived method=lee-kesler]
 Tb          549.05;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      52688.9;      // J/mol [origin=derived method=Clapeyron]
 

@@ -9,9 +9,6 @@ formula     C30H44FO2P;
 reviewStatus interim;
 InChIKey    MYMKXVFDVQUQLG-UHFFFAOYSA-N;
 MW          486.652;      // g/mol [origin=calculated method=formula-sum]
-Tc          995.82;      // K   [origin=predictive method=Tb/0.65]
-Pc          41.107;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2644;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          647.28;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      60389.9;      // J/mol [origin=derived method=Clapeyron]
 

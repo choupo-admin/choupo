@@ -9,9 +9,6 @@ formula     CCl4O2S;
 reviewStatus interim;
 InChIKey    ZCPSWAFANXCCOT-UHFFFAOYSA-N;
 MW          217.869;      // g/mol [origin=calculated method=formula-sum]
-Tc          699.72;      // K   [origin=predictive method=Tb/0.65]
-Pc          41.005;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2678;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          454.82;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      41735.4;      // J/mol [origin=derived method=Clapeyron]
 Tm          416.07;      // K   [origin=measured]

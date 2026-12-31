@@ -9,9 +9,9 @@ formula     C6H6OS;
 reviewStatus interim;
 InChIKey    BXAVKNRWVKUTLY-UHFFFAOYSA-N;
 MW          126.173;      // g/mol [origin=calculated method=formula-sum]
-Tc          802.53;      // K   [origin=predictive method=Tb/0.65]
-Pc          65.106;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.4204;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          788.50;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          64.000;      // bar [origin=predictive method=joback]
+omega       0.4913;      // -   [origin=derived method=lee-kesler]
 Tb          521.65;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      54890.1;      // J/mol [origin=derived method=Clapeyron]
 

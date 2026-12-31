@@ -11,8 +11,8 @@ CAS         110-01-0;
 InChIKey    RAOIDOHSFRTOEL-UHFFFAOYSA-N;
 MW          88.168;      // g/mol [origin=calculated method=formula-sum]
 Tc          632.00;      // K   [origin=measured]
-Pc          49.890;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.1827;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Pc          51.387;      // bar [origin=predictive method=joback]
+omega       0.1977;      // -   [origin=derived method=lee-kesler]
 Tb          394.10;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      35781.0;      // J/mol [origin=derived method=Clapeyron]
 Tm          177.00;      // K   [origin=measured]

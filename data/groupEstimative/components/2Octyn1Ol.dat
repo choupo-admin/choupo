@@ -10,9 +10,6 @@ reviewStatus interim;
 CAS         20739-58-6;
 InChIKey    TTWYFVOMGMBZCF-UHFFFAOYSA-N;
 MW          126.199;      // g/mol [origin=calculated method=formula-sum]
-Tc          742.80;      // K   [origin=predictive method=Tb/0.65]
-Pc          87.828;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.5176;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          482.82;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      55278.8;      // J/mol [origin=derived method=Clapeyron]
 

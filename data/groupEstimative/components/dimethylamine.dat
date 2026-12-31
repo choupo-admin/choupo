@@ -11,8 +11,8 @@ CAS         124-40-3;
 InChIKey    ROSDSFDQCJNGOL-UHFFFAOYSA-N;
 MW          45.085;      // g/mol [origin=calculated method=formula-sum]
 Tc          437.55;      // K   [origin=measured]
-Pc          50.956;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2673;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Pc          51.240;      // bar [origin=predictive method=joback]
+omega       0.2737;      // -   [origin=derived method=lee-kesler]
 Tb          279.27;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      26726.2;      // J/mol [origin=derived method=Clapeyron]
 Tm          180.55;      // K   [origin=measured]

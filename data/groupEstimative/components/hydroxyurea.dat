@@ -9,9 +9,9 @@ formula     CH4N2O2;
 reviewStatus interim;
 InChIKey    VSNHCAURESNICA-UHFFFAOYSA-N;
 MW          76.055;      // g/mol [origin=calculated method=formula-sum]
-Tc          897.93;      // K   [origin=predictive method=Tb/0.65]
-Pc          100.571;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.5632;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          814.51;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          84.323;      // bar [origin=predictive method=joback]
+omega       1.0963;      // -   [origin=derived method=lee-kesler]
 Tb          583.66;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      68961.3;      // J/mol [origin=derived method=Clapeyron]
 

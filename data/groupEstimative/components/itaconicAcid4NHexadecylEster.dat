@@ -9,9 +9,9 @@ formula     C21H38O4;
 reviewStatus interim;
 InChIKey    HQIHKTRYOYWSTC-UHFFFAOYSA-N;
 MW          354.531;      // g/mol [origin=calculated method=formula-sum]
-Tc          1099.70;      // K   [origin=predictive method=Tb/0.65]
-Pc          53.346;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3438;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          875.39;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          10.453;      // bar [origin=predictive method=joback]
+omega       1.0051;      // -   [origin=derived method=lee-kesler]
 Tb          714.80;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      73753.4;      // J/mol [origin=derived method=Clapeyron]
 

@@ -9,9 +9,9 @@ formula     C6H10N2O2;
 reviewStatus interim;
 InChIKey    PKDGRAULLDDTRN-UHFFFAOYSA-N;
 MW          142.158;      // g/mol [origin=calculated method=formula-sum]
-Tc          985.22;      // K   [origin=predictive method=Tb/0.65]
-Pc          43.229;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2800;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          916.58;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          42.166;      // bar [origin=predictive method=joback]
+omega       0.6084;      // -   [origin=derived method=lee-kesler]
 Tb          640.40;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      60899.4;      // J/mol [origin=derived method=Clapeyron]
 Tm          418.20;      // K   [origin=measured]

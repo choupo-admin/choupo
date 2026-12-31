@@ -9,9 +9,9 @@ formula     C8F16O;
 reviewStatus interim;
 InChIKey    FYJQJMIEZVMYSD-UHFFFAOYSA-N;
 MW          416.055;      // g/mol [origin=calculated method=formula-sum]
-Tc          574.14;      // K   [origin=predictive method=Tb/0.65]
-Pc          42.564;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2689;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          495.24;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          17.684;      // bar [origin=predictive method=joback]
+omega       0.6521;      // -   [origin=derived method=lee-kesler]
 Tb          373.19;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      36094.3;      // J/mol [origin=derived method=Clapeyron]
 

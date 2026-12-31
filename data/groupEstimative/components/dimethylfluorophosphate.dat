@@ -9,9 +9,6 @@ formula     C2H6FO3P;
 reviewStatus interim;
 InChIKey    XCTATYNREGBPBO-UHFFFAOYSA-N;
 MW          128.039;      // g/mol [origin=calculated method=formula-sum]
-Tc          661.39;      // K   [origin=predictive method=Tb/0.65]
-Pc          54.875;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3680;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          429.90;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      42504.8;      // J/mol [origin=derived method=Clapeyron]
 

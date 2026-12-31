@@ -9,9 +9,9 @@ formula     C12H15NO3;
 reviewStatus interim;
 InChIKey    FUWATACATASMHP-UHFFFAOYSA-N;
 MW          221.256;      // g/mol [origin=calculated method=formula-sum]
-Tc          1016.28;      // K   [origin=predictive method=Tb/0.65]
-Pc          54.585;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3533;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          874.65;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          26.298;      // bar [origin=predictive method=joback]
+omega       0.9081;      // -   [origin=derived method=lee-kesler]
 Tb          660.58;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      68149.9;      // J/mol [origin=derived method=Clapeyron]
 

@@ -9,9 +9,9 @@ formula     CCl3F2N;
 reviewStatus interim;
 InChIKey    ZDUSZTIJGZXSON-UHFFFAOYSA-N;
 MW          170.364;      // g/mol [origin=calculated method=formula-sum]
-Tc          516.55;      // K   [origin=predictive method=Tb/0.65]
-Pc          36.882;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2296;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          514.48;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          44.563;      // bar [origin=predictive method=joback]
+omega       0.3105;      // -   [origin=derived method=lee-kesler]
 Tb          335.76;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      30145.2;      // J/mol [origin=derived method=Clapeyron]
 

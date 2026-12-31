@@ -9,9 +9,9 @@ formula     C4H4OS;
 reviewStatus interim;
 InChIKey    NMSLUAZZTFUUFZ-UHFFFAOYSA-N;
 MW          100.135;      // g/mol [origin=calculated method=formula-sum]
-Tc          706.10;      // K   [origin=predictive method=Tb/0.65]
-Pc          47.171;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3179;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          722.21;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          57.046;      // bar [origin=predictive method=joback]
+omega       0.2911;      // -   [origin=derived method=lee-kesler]
 Tb          458.96;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      43380.9;      // J/mol [origin=derived method=Clapeyron]
 
@@ -61,10 +61,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.065209689;
+    A     0.065695515;
     B     0;
-    Tc    706.10;
-    n     0.677621;
+    Tc    722.21;
+    n     0.711418;
     Tmin  280.0;
     Tmax  459.0;
 }

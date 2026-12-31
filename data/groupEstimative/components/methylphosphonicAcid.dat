@@ -9,9 +9,6 @@ formula     CH5O3P;
 reviewStatus interim;
 InChIKey    YACKEPLHDIMKIO-UHFFFAOYSA-N;
 MW          96.022;      // g/mol [origin=calculated method=formula-sum]
-Tc          901.35;      // K   [origin=predictive method=Tb/0.65]
-Pc          81.514;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.4906;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          585.88;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      66286.4;      // J/mol [origin=derived method=Clapeyron]
 Tm          382.10;      // K   [origin=measured]

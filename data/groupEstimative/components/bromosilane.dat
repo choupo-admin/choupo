@@ -17,26 +17,10 @@ CAS         13465-73-1;
 InChIKey    FTYZKCCJUXJFLT-UHFFFAOYSA-N;
 jobackIncomplete   true;   // group atoms do not close the formula
 MW          107.989;      // g/mol [origin=calculated method=formula-sum]
-Tc          444.24;      // K   [origin=predictive method=joback]
-Pc          77.353;      // bar [origin=predictive method=joback]
-omega       0.1766;      // -   [origin=predictive method=lee-kesler]
-Tb          265.06;      // K   [origin=predictive method=joback]
-HvapTb      21882.0;      // J/mol [origin=predictive method=joback]
+// no Joback value: the groups below do not cover the whole molecule
 
-idealGasHeatCapacity
-{
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (-9.33 0.1451 -0.000255 1.315e-07);
-    Trange        (200 1000);
-}
 groups
 {
     joback ( { group Br; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "bromanylsilicon" "bromosilicon" "silane, bromo-" "bromosilane [forbidden]" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   38810.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     172.02;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=15820.0
-}

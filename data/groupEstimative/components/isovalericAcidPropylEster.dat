@@ -11,8 +11,8 @@ CAS         557-00-6;
 InChIKey    LSJMDWFAADPNAX-UHFFFAOYSA-N;
 MW          144.214;      // g/mol [origin=calculated method=formula-sum]
 Tc          609.00;      // K   [origin=measured]
-Pc          25.245;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.4364;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Pc          25.689;      // bar [origin=predictive method=joback]
+omega       0.4439;      // -   [origin=derived method=lee-kesler]
 Tb          429.69;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      41267.2;      // J/mol [origin=derived method=Clapeyron]
 

@@ -11,8 +11,8 @@ CAS         1534-27-6;
 InChIKey    PERIHWAPLOBAJM-UHFFFAOYSA-N;
 MW          184.323;      // g/mol [origin=calculated method=formula-sum]
 Tc          701.00;      // K   [origin=measured]
-Pc          20.464;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.6279;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Pc          18.789;      // bar [origin=predictive method=joback]
+omega       0.5809;      // -   [origin=derived method=lee-kesler]
 Tb          520.16;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      52892.5;      // J/mol [origin=derived method=Clapeyron]
 

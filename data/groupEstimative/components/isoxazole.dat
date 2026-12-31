@@ -9,9 +9,9 @@ formula     C3H3NO;
 reviewStatus interim;
 InChIKey    CTAPFRYPJLPFDF-UHFFFAOYSA-N;
 MW          69.063;      // g/mol [origin=calculated method=formula-sum]
-Tc          561.23;      // K   [origin=predictive method=Tb/0.65]
-Pc          42.746;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2804;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          585.03;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          66.206;      // bar [origin=predictive method=joback]
+omega       0.2696;      // -   [origin=derived method=lee-kesler]
 Tb          364.80;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      34059.9;      // J/mol [origin=derived method=Clapeyron]
 
@@ -48,10 +48,10 @@ liquidViscosity
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.086155103;
+    A     0.087988249;
     B     0;
-    Tc    561.23;
-    n     1.2016;
+    Tc    585.03;
+    n     1.30948;
     Tmin  200.0;
     Tmax  364.8;
 }

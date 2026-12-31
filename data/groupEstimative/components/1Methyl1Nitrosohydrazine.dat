@@ -9,9 +9,9 @@ formula     CH5N3O;
 reviewStatus interim;
 InChIKey    PCBDWVMWPMTFHX-UHFFFAOYSA-N;
 MW          75.071;      // g/mol [origin=calculated method=formula-sum]
-Tc          693.53;      // K   [origin=predictive method=Tb/0.65]
-Pc          50.101;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3355;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          676.13;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          61.322;      // bar [origin=predictive method=joback]
+omega       0.5125;      // -   [origin=derived method=lee-kesler]
 Tb          450.79;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      43749.8;      // J/mol [origin=derived method=Clapeyron]
 

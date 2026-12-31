@@ -10,9 +10,6 @@ reviewStatus interim;
 CAS         1942-45-6;
 InChIKey    GZTNBKQTTZSQNS-UHFFFAOYSA-N;
 MW          110.200;      // g/mol [origin=calculated method=formula-sum]
-Tc          614.34;      // K   [origin=predictive method=Tb/0.65]
-Pc          43.340;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2781;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          399.32;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      38382.5;      // J/mol [origin=derived method=Clapeyron]
 

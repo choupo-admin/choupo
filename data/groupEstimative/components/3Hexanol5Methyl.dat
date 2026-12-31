@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         623-55-2;
 InChIKey    RGCZULIFYUPTAR-UHFFFAOYSA-N;
 MW          116.204;      // g/mol [origin=calculated method=formula-sum]
-Tc          644.17;      // K   [origin=predictive method=Tb/0.65]
-Pc          67.283;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.4204;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          573.98;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          31.491;      // bar [origin=predictive method=joback]
+omega       0.7422;      // -   [origin=derived method=lee-kesler]
 Tb          418.71;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      46040.1;      // J/mol [origin=derived method=Clapeyron]
 

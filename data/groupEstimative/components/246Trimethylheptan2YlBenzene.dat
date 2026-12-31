@@ -9,9 +9,9 @@ formula     C16H26;
 reviewStatus interim;
 InChIKey    FUGAHIZTKODHLL-UHFFFAOYSA-N;
 MW          218.384;      // g/mol [origin=calculated method=formula-sum]
-Tc          817.79;      // K   [origin=predictive method=Tb/0.65]
-Pc          51.872;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3440;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          719.55;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          17.536;      // bar [origin=predictive method=joback]
+omega       0.5146;      // -   [origin=derived method=lee-kesler]
 Tb          531.56;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      52675.2;      // J/mol [origin=derived method=Clapeyron]
 

@@ -9,9 +9,9 @@ formula     C14H29F;
 reviewStatus interim;
 InChIKey    YRDSYPITPPQNED-UHFFFAOYSA-N;
 MW          216.384;      // g/mol [origin=calculated method=formula-sum]
-Tc          835.54;      // K   [origin=predictive method=Tb/0.65]
-Pc          51.640;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3364;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          703.47;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          14.714;      // bar [origin=predictive method=joback]
+omega       0.7217;      // -   [origin=derived method=lee-kesler]
 Tb          543.10;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      54900.5;      // J/mol [origin=derived method=Clapeyron]
 

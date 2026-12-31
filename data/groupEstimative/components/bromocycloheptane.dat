@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         2404-35-5;
 InChIKey    LOXORFRCPXUORP-UHFFFAOYSA-N;
 MW          177.085;      // g/mol [origin=calculated method=formula-sum]
-Tc          709.60;      // K   [origin=predictive method=Tb/0.65]
-Pc          37.761;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2355;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          699.70;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          39.506;      // bar [origin=predictive method=joback]
+omega       0.3083;      // -   [origin=derived method=lee-kesler]
 Tb          461.24;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      42025.8;      // J/mol [origin=derived method=Clapeyron]
 

@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         77-07-6;
 InChIKey    JAQUASYNZVUNQP-USXIJHARSA-N;
 MW          257.377;      // g/mol [origin=calculated method=formula-sum]
-Tc          1103.77;      // K   [origin=predictive method=Tb/0.65]
-Pc          23.775;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.0763;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          958.54;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          26.930;      // bar [origin=predictive method=joback]
+omega       0.8480;      // -   [origin=derived method=lee-kesler]
 Tb          717.45;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      57322.4;      // J/mol [origin=derived method=Clapeyron]
 

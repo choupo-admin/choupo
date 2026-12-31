@@ -9,9 +9,6 @@ formula     C5H14NO3P;
 reviewStatus interim;
 InChIKey    NOLRDOPZWRKPSO-UHFFFAOYSA-N;
 MW          167.145;      // g/mol [origin=calculated method=formula-sum]
-Tc          953.09;      // K   [origin=predictive method=Tb/0.65]
-Pc          75.915;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.4659;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          619.51;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      69067.4;      // J/mol [origin=derived method=Clapeyron]
 

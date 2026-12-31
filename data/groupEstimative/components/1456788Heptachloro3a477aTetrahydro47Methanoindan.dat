@@ -9,9 +9,9 @@ formula     C10H7Cl7;
 reviewStatus interim;
 InChIKey    DRKYTUDHOKREMS-UHFFFAOYSA-N;
 MW          375.316;      // g/mol [origin=calculated method=formula-sum]
-Tc          1026.01;      // K   [origin=predictive method=Tb/0.65]
-Pc          35.213;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2099;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          926.31;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          25.508;      // bar [origin=predictive method=joback]
+omega       0.5521;      // -   [origin=derived method=lee-kesler]
 Tb          666.91;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      59984.2;      // J/mol [origin=derived method=Clapeyron]
 

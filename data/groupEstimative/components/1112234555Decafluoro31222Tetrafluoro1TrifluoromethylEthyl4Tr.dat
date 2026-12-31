@@ -9,9 +9,9 @@ formula     C9F20;
 reviewStatus interim;
 InChIKey    GEXSLRJJTOFEMA-UHFFFAOYSA-N;
 MW          488.059;      // g/mol [origin=calculated method=formula-sum]
-Tc          611.79;      // K   [origin=predictive method=Tb/0.65]
-Pc          38.824;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2337;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          511.98;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          12.655;      // bar [origin=predictive method=joback]
+omega       0.6682;      // -   [origin=derived method=lee-kesler]
 Tb          397.67;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      38074.1;      // J/mol [origin=derived method=Clapeyron]
 

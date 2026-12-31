@@ -9,9 +9,9 @@ formula     C8H4Cl2N2;
 reviewStatus interim;
 InChIKey    SPSSDDOTEZKOOV-UHFFFAOYSA-N;
 MW          199.034;      // g/mol [origin=calculated method=formula-sum]
-Tc          913.07;      // K   [origin=predictive method=Tb/0.65]
-Pc          40.989;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2638;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          858.72;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          43.742;      // bar [origin=predictive method=joback]
+omega       0.5639;      // -   [origin=derived method=lee-kesler]
 Tb          593.49;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      55242.8;      // J/mol [origin=derived method=Clapeyron]
 Tm          424.38;      // K   [origin=measured]

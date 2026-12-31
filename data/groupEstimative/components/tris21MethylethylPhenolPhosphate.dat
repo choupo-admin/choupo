@@ -9,9 +9,6 @@ formula     C27H33O4P;
 reviewStatus interim;
 InChIKey    LIPMRGQQBZJCTM-UHFFFAOYSA-N;
 MW          452.531;      // g/mol [origin=calculated method=formula-sum]
-Tc          1088.31;      // K   [origin=predictive method=Tb/0.65]
-Pc          46.777;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3030;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          707.40;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      69642.2;      // J/mol [origin=derived method=Clapeyron]
 

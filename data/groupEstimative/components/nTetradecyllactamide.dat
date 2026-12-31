@@ -9,9 +9,9 @@ formula     C17H35NO2;
 reviewStatus interim;
 InChIKey    BPSSWVRROCFULD-UHFFFAOYSA-N;
 MW          285.472;      // g/mol [origin=calculated method=formula-sum]
-Tc          1019.76;      // K   [origin=predictive method=Tb/0.65]
-Pc          51.662;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3316;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          814.06;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          13.985;      // bar [origin=predictive method=joback]
+omega       1.2322;      // -   [origin=derived method=lee-kesler]
 Tb          662.84;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      68154.6;      // J/mol [origin=derived method=Clapeyron]
 

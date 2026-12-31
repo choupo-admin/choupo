@@ -9,9 +9,9 @@ formula     C3H4Br2O;
 reviewStatus interim;
 InChIKey    ILLHORFDXDLILE-UHFFFAOYSA-N;
 MW          215.872;      // g/mol [origin=calculated method=formula-sum]
-Tc          682.84;      // K   [origin=predictive method=Tb/0.65]
-Pc          45.171;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3012;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          665.70;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          59.446;      // bar [origin=predictive method=joback]
+omega       0.5013;      // -   [origin=derived method=lee-kesler]
 Tb          443.84;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      41754.5;      // J/mol [origin=derived method=Clapeyron]
 

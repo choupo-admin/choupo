@@ -9,9 +9,9 @@ formula     C2H4Cl2O;
 reviewStatus interim;
 InChIKey    GRTGGSXWHGKRSB-UHFFFAOYSA-N;
 MW          114.953;      // g/mol [origin=calculated method=formula-sum]
-Tc          558.09;      // K   [origin=predictive method=Tb/0.65]
-Pc          41.523;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2710;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          562.20;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          44.862;      // bar [origin=predictive method=joback]
+omega       0.2706;      // -   [origin=derived method=lee-kesler]
 Tb          362.76;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      33536.4;      // J/mol [origin=derived method=Clapeyron]
 
@@ -61,10 +61,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.076100405;
+    A     0.076406838;
     B     0;
-    Tc    558.09;
-    n     1.2487;
+    Tc    562.20;
+    n     1.26825;
     Tmin  200.0;
     Tmax  362.8;
 }

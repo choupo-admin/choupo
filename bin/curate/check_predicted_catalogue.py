@@ -13,8 +13,11 @@ replaced by 2-methoxypyridine, which only data/groupEstimative/ has:
   (d) the shipped case, all standard, gives the same KPIs with and without it;
   (e) a compound whose record has no vapour pressure is refused by name;
 and on every record of the catalogue:
-  (f) no number is NaN or infinite, and Tb, where present, is between 20 and
-      850 K, below Tc.
+  (f) no number is NaN or infinite; Tb, where present, is between 20 and
+      850 K (the range in which the predictions were found usable, not a limit
+      of physics) and below Tc; Pc is between 1 and 250 bar;
+  (g) a record marked `jobackIncomplete true;` (its groups do not cover the
+      whole molecule) holds no Joback value.
 
 WHAT IT DOES NOT CHECK: how good any prediction is; the rank of data/local/.
 
@@ -66,12 +69,17 @@ def records():
     n = 0
     for p in sorted((gatekit.repo / HOME).glob("*.dat")):
         n += 1
-        t = re.sub(r"//[^\n]*|/\*.*?\*/", "", p.read_text(errors="replace"), flags=re.S)
+        raw = re.sub(r"/\*.*?\*/", "", p.read_text(errors="replace"), flags=re.S)
+        t = re.sub(r"//[^\n]*", "", raw)
         if re.search(r"(?i)(?<![\w.])[-+]?(nan|inf)(?![\w.])", t):
             failures.append(f"(f) {p.name}: a value is not a number")
-        v = {k: float(x) for k, x in re.findall(r"(?m)^(Tb|Tc)\s+([-+.\deE]+)\s*;", t)}
+        v = {k: float(x) for k, x in re.findall(r"(?m)^(Tb|Tc|Pc)\s+([-+.\deE]+)\s*;", t)}
         if "Tb" in v and not (20 <= v["Tb"] <= 850 and v["Tb"] < v.get("Tc", 1e9)):
             failures.append(f"(f) {p.name}: Tb {v['Tb']} K, Tc {v.get('Tc')} K")
+        if not 1 <= v.get("Pc", 50) <= 250:
+            failures.append(f"(f) {p.name}: Pc {v['Pc']} bar")
+        if re.search(r"(?m)^jobackIncomplete\s+true", t) and re.search(r"method=joback[\]+]|joback_gc|AmbroseWalton", raw):
+            failures.append(f"(g) {p.name}: a Joback value from groups that do not cover the molecule")
     return n
 
 
@@ -96,7 +104,7 @@ def main():
     if n < 1000:
         failures.append(f"(f) only {n} records read: the sweep proves nothing")
     return gatekit.verdict(NAME, failures[:20], f"refused undeclared, announced declared, never above another"
-                           f" record; {n} records without a senseless number")
+                           f" record; {n} records within the accepted ranges")
 
 
 if __name__ == "__main__":

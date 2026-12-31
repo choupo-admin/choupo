@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         72-43-5;
 InChIKey    IAKOZHOLGAGEJT-UHFFFAOYSA-N;
 MW          345.644;      // g/mol [origin=calculated method=formula-sum]
-Tc          994.78;      // K   [origin=predictive method=Tb/0.65]
-Pc          70.856;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.4448;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          853.48;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          19.930;      // bar [origin=predictive method=joback]
+omega       0.7650;      // -   [origin=derived method=lee-kesler]
 Tb          646.61;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      70429.0;      // J/mol [origin=derived method=Clapeyron]
 

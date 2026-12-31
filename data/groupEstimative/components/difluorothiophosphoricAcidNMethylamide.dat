@@ -9,9 +9,6 @@ formula     CH4F2NPS;
 reviewStatus interim;
 InChIKey    SHJAAVQZSZDKKS-UHFFFAOYSA-N;
 MW          131.080;      // g/mol [origin=calculated method=formula-sum]
-Tc          627.66;      // K   [origin=predictive method=Tb/0.65]
-Pc          44.420;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2962;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          407.98;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      38103.7;      // J/mol [origin=derived method=Clapeyron]
 

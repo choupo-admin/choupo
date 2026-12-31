@@ -9,9 +9,9 @@ formula     CH3NO3;
 reviewStatus interim;
 InChIKey    LRMHVVPPGGOAJQ-UHFFFAOYSA-N;
 MW          77.039;      // g/mol [origin=calculated method=formula-sum]
-Tc          559.86;      // K   [origin=predictive method=Tb/0.65]
-Pc          15.894;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       -0.0540;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          559.49;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          57.479;      // bar [origin=predictive method=joback]
+omega       0.3815;      // -   [origin=derived method=lee-kesler]
 Tb          363.91;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      24482.5;      // J/mol [origin=derived method=Clapeyron]
 Tm          190.20;      // K   [origin=measured]

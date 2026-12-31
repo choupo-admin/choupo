@@ -9,9 +9,9 @@ formula     C14H22N2O;
 reviewStatus interim;
 InChIKey    HEWLWIRNWGATOR-UHFFFAOYSA-N;
 MW          234.343;      // g/mol [origin=calculated method=formula-sum]
-Tc          1028.16;      // K   [origin=predictive method=Tb/0.65]
-Pc          35.331;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2078;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          869.13;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          21.197;      // bar [origin=predictive method=joback]
+omega       0.9296;      // -   [origin=derived method=lee-kesler]
 Tb          668.30;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      60928.5;      // J/mol [origin=derived method=Clapeyron]
 

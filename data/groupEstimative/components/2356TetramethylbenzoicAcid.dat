@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         2604-45-7;
 InChIKey    STIDRZRESMTQBD-UHFFFAOYSA-N;
 MW          178.231;      // g/mol [origin=calculated method=formula-sum]
-Tc          904.99;      // K   [origin=predictive method=Tb/0.65]
-Pc          62.203;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.4010;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          789.21;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          27.297;      // bar [origin=predictive method=joback]
+omega       0.8229;      // -   [origin=derived method=lee-kesler]
 Tb          588.25;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      62006.5;      // J/mol [origin=derived method=Clapeyron]
 

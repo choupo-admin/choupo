@@ -9,9 +9,9 @@ formula     C13H14N4O;
 reviewStatus interim;
 InChIKey    KSPIHGBHKVISFI-UHFFFAOYSA-N;
 MW          242.282;      // g/mol [origin=calculated method=formula-sum]
-Tc          1117.20;      // K   [origin=predictive method=Tb/0.65]
-Pc          6.060;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       -0.1000;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          942.86;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          35.054;      // bar [origin=predictive method=joback]
+omega       1.2782;      // -   [origin=derived method=lee-kesler]
 Tb          726.18;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      32060.2;      // J/mol [origin=derived method=Clapeyron]
 

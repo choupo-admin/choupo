@@ -9,9 +9,6 @@ formula     C7H8Cl2Si;
 reviewStatus interim;
 InChIKey    QLNWYPZFNHLJGO-UHFFFAOYSA-N;
 MW          191.126;      // g/mol [origin=calculated method=formula-sum]
-Tc          758.79;      // K   [origin=predictive method=Tb/0.65]
-Pc          50.162;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3374;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          493.21;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      47627.7;      // J/mol [origin=derived method=Clapeyron]
 

@@ -9,9 +9,9 @@ formula     C10H13NO2;
 reviewStatus interim;
 InChIKey    SQRTWLGWCOJOTO-UHFFFAOYSA-N;
 MW          179.219;      // g/mol [origin=calculated method=formula-sum]
-Tc          873.09;      // K   [origin=predictive method=Tb/0.65]
-Pc          75.999;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.4704;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          774.35;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          30.762;      // bar [origin=predictive method=joback]
+omega       0.7627;      // -   [origin=derived method=lee-kesler]
 Tb          567.51;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      62479.3;      // J/mol [origin=derived method=Clapeyron]
 

@@ -9,9 +9,6 @@ formula     CH5P;
 reviewStatus interim;
 InChIKey    SAWKFRBJGLMMES-UHFFFAOYSA-N;
 MW          48.025;      // g/mol [origin=calculated method=formula-sum]
-Tc          422.30;      // K   [origin=predictive method=Tb/0.65]
-Pc          40.750;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2664;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          274.50;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      25071.4;      // J/mol [origin=derived method=Clapeyron]
 

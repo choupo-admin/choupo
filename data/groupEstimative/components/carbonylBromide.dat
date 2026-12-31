@@ -9,9 +9,9 @@ formula     CBr2O;
 reviewStatus interim;
 InChIKey    MOIPGXQKZSZOQX-UHFFFAOYSA-N;
 MW          187.818;      // g/mol [origin=calculated method=formula-sum]
-Tc          554.21;      // K   [origin=predictive method=Tb/0.65]
-Pc          35.371;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2175;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          560.97;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          80.725;      // bar [origin=predictive method=joback]
+omega       0.4384;      // -   [origin=derived method=lee-kesler]
 Tb          360.24;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      31696.3;      // J/mol [origin=derived method=Clapeyron]
 
@@ -48,10 +48,10 @@ liquidViscosity
 }
 surfaceTension   // network, screening only
 {
-    A     0.090134755;
+    A     0.09069218;
     B     0;
-    Tc    554.21;
-    n     1.15648;
+    Tc    560.97;
+    n     1.1865;
     Tmin  200.0;
     Tmax  360.2;
 }

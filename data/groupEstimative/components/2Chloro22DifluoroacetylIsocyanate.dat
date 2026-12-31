@@ -9,9 +9,9 @@ formula     C3ClF2NO2;
 reviewStatus interim;
 InChIKey    DBVAUBDZVLXJGU-UHFFFAOYSA-N;
 MW          155.484;      // g/mol [origin=calculated method=formula-sum]
-Tc          536.51;      // K   [origin=predictive method=Tb/0.65]
-Pc          40.351;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2587;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          508.90;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          45.839;      // bar [origin=predictive method=joback]
+omega       0.5379;      // -   [origin=derived method=lee-kesler]
 Tb          348.73;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      32296.6;      // J/mol [origin=derived method=Clapeyron]
 

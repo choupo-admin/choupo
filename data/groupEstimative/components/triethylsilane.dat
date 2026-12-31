@@ -17,26 +17,10 @@ CAS         617-86-7;
 InChIKey    QXTIBZLKQPJVII-UHFFFAOYSA-N;
 jobackIncomplete   true;   // group atoms do not close the formula
 MW          115.271;      // g/mol [origin=calculated method=formula-sum]
-Tc          504.05;      // K   [origin=predictive method=joback]
-Pc          28.597;      // bar [origin=predictive method=joback]
-omega       0.2549;      // -   [origin=predictive method=lee-kesler]
-Tb          337.58;      // K   [origin=predictive method=joback]
-HvapTb      29097.0;      // J/mol [origin=predictive method=joback]
+// no Joback value: the groups below do not cover the whole molecule
 
-idealGasHeatCapacity
-{
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (17.843 0.47076 -9.52e-05 -4.84e-08);
-    Trange        (200 1000);
-}
 groups
 {
     joback ( { group CH3; count 3; } { group CH2; count 3; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "triethylsilicon" "silane, triethyl-" "triethylsilicon hydride" "triethylsilyl" "silane e3h" "silicontriethyl" "aqrlnpvmditeju-uhfffaoysa-" "triethyl-silane" "triethylhydrosilane" "triethylsilyl hydride" "s834" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -222980.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     462.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-52740.0
-}

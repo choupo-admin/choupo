@@ -11,8 +11,8 @@ CAS         141-28-6;
 InChIKey    VIZORQUEIQEFRT-UHFFFAOYSA-N;
 MW          202.250;      // g/mol [origin=calculated method=formula-sum]
 Tc          696.00;      // K   [origin=measured]
-Pc          24.642;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.7574;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Pc          21.276;      // bar [origin=predictive method=joback]
+omega       0.6760;      // -   [origin=derived method=lee-kesler]
 Tb          518.38;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      56817.7;      // J/mol [origin=derived method=Clapeyron]
 

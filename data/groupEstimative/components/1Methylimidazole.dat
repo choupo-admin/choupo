@@ -9,9 +9,9 @@ formula     C4H6N2;
 reviewStatus interim;
 InChIKey    MCTWTZJPVLRJOU-UHFFFAOYSA-N;
 MW          82.106;      // g/mol [origin=calculated method=formula-sum]
-Tc          725.54;      // K   [origin=predictive method=Tb/0.65]
-Pc          43.148;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2870;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          734.87;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          55.443;      // bar [origin=predictive method=joback]
+omega       0.3178;      // -   [origin=derived method=lee-kesler]
 Tb          471.60;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      43579.5;      // J/mol [origin=derived method=Clapeyron]
 Tm          268.60;      // K   [origin=measured]
@@ -62,10 +62,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.067932594;
+    A     0.068296902;
     B     0;
-    Tc    725.54;
-    n     0.925909;
+    Tc    734.87;
+    n     0.95142;
     Tmin  268.6;
     Tmax  471.6;
 }

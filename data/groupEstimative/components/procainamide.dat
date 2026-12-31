@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         51-06-9;
 InChIKey    REQCZEXYDRLIBE-UHFFFAOYSA-N;
 MW          235.331;      // g/mol [origin=calculated method=formula-sum]
-Tc          1111.70;      // K   [origin=predictive method=Tb/0.65]
-Pc          20.720;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.0291;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          934.45;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          24.532;      // bar [origin=predictive method=joback]
+omega       1.0810;      // -   [origin=derived method=lee-kesler]
 Tb          722.61;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      55278.6;      // J/mol [origin=derived method=Clapeyron]
 

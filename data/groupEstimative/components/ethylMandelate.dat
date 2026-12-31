@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         4358-88-7;
 InChIKey    SAXHIDRUJXPDOD-UHFFFAOYSA-N;
 MW          180.203;      // g/mol [origin=calculated method=formula-sum]
-Tc          811.84;      // K   [origin=predictive method=Tb/0.65]
-Pc          67.756;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.4333;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          702.21;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          32.954;      // bar [origin=predictive method=joback]
+omega       0.9994;      // -   [origin=derived method=lee-kesler]
 Tb          527.70;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      56188.3;      // J/mol [origin=derived method=Clapeyron]
 

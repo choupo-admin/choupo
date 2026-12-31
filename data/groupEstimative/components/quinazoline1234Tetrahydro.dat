@@ -9,9 +9,9 @@ formula     C8H10N2;
 reviewStatus interim;
 InChIKey    PKORYTIUMAOPED-UHFFFAOYSA-N;
 MW          134.182;      // g/mol [origin=calculated method=formula-sum]
-Tc          837.51;      // K   [origin=predictive method=Tb/0.65]
-Pc          54.385;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3600;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          805.17;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          48.766;      // bar [origin=predictive method=joback]
+omega       0.4948;      // -   [origin=derived method=lee-kesler]
 Tb          544.38;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      54615.2;      // J/mol [origin=derived method=Clapeyron]
 

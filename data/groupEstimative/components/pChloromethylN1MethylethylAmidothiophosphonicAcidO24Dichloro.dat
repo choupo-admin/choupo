@@ -9,9 +9,6 @@ formula     C10H13Cl3NOPS;
 reviewStatus interim;
 InChIKey    RVCWYKCFJRRIRC-UHFFFAOYSA-N;
 MW          332.604;      // g/mol [origin=calculated method=formula-sum]
-Tc          1094.09;      // K   [origin=predictive method=Tb/0.65]
-Pc          36.392;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2182;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          711.16;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      65281.3;      // J/mol [origin=derived method=Clapeyron]
 

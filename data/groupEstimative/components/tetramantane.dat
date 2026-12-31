@@ -9,9 +9,9 @@ formula     C22H28;
 reviewStatus interim;
 InChIKey    YOKBFUOPNPIXQC-UHFFFAOYSA-N;
 MW          292.466;      // g/mol [origin=calculated method=formula-sum]
-Tc          1064.26;      // K   [origin=predictive method=Tb/0.65]
-Pc          8.879;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       -0.1000;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          915.70;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          17.955;      // bar [origin=predictive method=joback]
+omega       0.6796;      // -   [origin=derived method=lee-kesler]
 Tb          691.77;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      39255.1;      // J/mol [origin=derived method=Clapeyron]
 

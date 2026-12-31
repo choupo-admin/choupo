@@ -9,9 +9,9 @@ formula     C2Cl2F2;
 reviewStatus interim;
 InChIKey    QDGONURINHVBEW-UHFFFAOYSA-N;
 MW          132.918;      // g/mol [origin=calculated method=formula-sum]
-Tc          450.41;      // K   [origin=predictive method=Tb/0.65]
-Pc          36.843;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2272;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          454.73;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          43.742;      // bar [origin=predictive method=joback]
+omega       0.2548;      // -   [origin=derived method=lee-kesler]
 Tb          292.77;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      26478.2;      // J/mol [origin=derived method=Clapeyron]
 
@@ -61,10 +61,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only
 {
-    A     0.1886767;
+    A     0.19108311;
     B     0;
-    Tc    450.41;
-    n     2.33729;
+    Tc    454.73;
+    n     2.38823;
     Tmin  200.0;
     Tmax  292.8;
 }

@@ -9,9 +9,9 @@ formula     C12H7Cl3;
 reviewStatus interim;
 InChIKey    GBUCDGDROYMOAN-UHFFFAOYSA-N;
 MW          257.538;      // g/mol [origin=calculated method=formula-sum]
-Tc          957.24;      // K   [origin=predictive method=Tb/0.65]
-Pc          40.640;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2612;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          872.59;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          28.781;      // bar [origin=predictive method=joback]
+omega       0.5536;      // -   [origin=derived method=lee-kesler]
 Tb          622.20;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      57712.6;      // J/mol [origin=derived method=Clapeyron]
 

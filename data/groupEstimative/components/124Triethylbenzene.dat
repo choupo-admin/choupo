@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         877-44-1;
 InChIKey    WNLWIOJSURYFIB-UHFFFAOYSA-N;
 MW          162.276;      // g/mol [origin=calculated method=formula-sum]
-Tc          752.01;      // K   [origin=predictive method=Tb/0.65]
-Pc          51.861;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3447;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          681.79;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          23.360;      // bar [origin=predictive method=joback]
+omega       0.4856;      // -   [origin=derived method=lee-kesler]
 Tb          488.81;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      48301.8;      // J/mol [origin=derived method=Clapeyron]
 

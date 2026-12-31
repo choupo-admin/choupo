@@ -9,9 +9,9 @@ formula     C19H39Cl;
 reviewStatus interim;
 InChIKey    ZPHKHTAJPZOPHM-UHFFFAOYSA-N;
 MW          302.971;      // g/mol [origin=calculated method=formula-sum]
-Tc          990.02;      // K   [origin=predictive method=Tb/0.65]
-Pc          49.848;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3210;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          801.43;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          10.548;      // bar [origin=predictive method=joback]
+omega       0.8296;      // -   [origin=derived method=lee-kesler]
 Tb          643.51;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      65218.6;      // J/mol [origin=derived method=Clapeyron]
 

@@ -9,9 +9,9 @@ formula     C18H35ClO;
 reviewStatus interim;
 InChIKey    WTBAHSZERDXKKZ-UHFFFAOYSA-N;
 MW          302.927;      // g/mol [origin=calculated method=formula-sum]
-Tc          981.54;      // K   [origin=predictive method=Tb/0.65]
-Pc          53.302;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3461;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          794.52;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          11.728;      // bar [origin=predictive method=joback]
+omega       0.9177;      // -   [origin=derived method=lee-kesler]
 Tb          638.00;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      65237.4;      // J/mol [origin=derived method=Clapeyron]
 

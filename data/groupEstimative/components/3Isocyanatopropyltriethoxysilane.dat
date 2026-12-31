@@ -16,16 +16,8 @@ CAS         24801-88-5;
 InChIKey    FRGPKMWIYVTFIQ-UHFFFAOYSA-N;
 jobackIncomplete   true;   // group atoms do not close the formula
 MW          247.366;      // g/mol [origin=calculated method=formula-sum]
-Tc          739.75;      // K   [origin=predictive method=joback]
-Pc          19.321;      // bar [origin=predictive method=joback]
-omega       0.7925;      // -   [origin=predictive method=lee-kesler]
-Tb          563.73;      // K   [origin=predictive method=joback]
-HvapTb      54910.0;      // J/mol [origin=predictive method=joback]
+// no Joback value: the groups below do not cover the whole molecule
 
-vaporPressure
-{
-    model AmbroseWalton;   // [est: corresponding-states from Tc,Pc,omega]
-}
 groups
 {
     unifac ( { group CH3; count 3; } { group CH2; count 3; } { group CH2O; count 3; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)

@@ -9,9 +9,6 @@ formula     C6H4O2;
 reviewStatus interim;
 InChIKey    AABRUXCBRONHEK-UHFFFAOYSA-N;
 MW          108.096;      // g/mol [origin=calculated method=formula-sum]
-Tc          816.16;      // K   [origin=predictive method=Tb/0.65]
-Pc          77.641;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.4761;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          530.50;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      58977.4;      // J/mol [origin=derived method=Clapeyron]
 

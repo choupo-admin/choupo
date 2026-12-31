@@ -11,8 +11,8 @@ CAS         678-26-2;
 InChIKey    NJCBUSHGCBERSK-UHFFFAOYSA-N;
 MW          288.031;      // g/mol [origin=calculated method=formula-sum]
 Tc          421.10;      // K   [origin=measured]
-Pc          19.726;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3969;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Pc          21.775;      // bar [origin=predictive method=joback]
+omega       0.4415;      // -   [origin=derived method=lee-kesler]
 Tb          301.33;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      27775.0;      // J/mol [origin=derived method=Clapeyron]
 Tm          205.47;      // K   [origin=measured]

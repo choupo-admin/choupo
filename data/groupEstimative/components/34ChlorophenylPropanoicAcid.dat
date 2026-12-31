@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         2019-34-3;
 InChIKey    BBSLOKZINKEUCR-UHFFFAOYSA-N;
 MW          184.619;      // g/mol [origin=calculated method=formula-sum]
-Tc          903.21;      // K   [origin=predictive method=Tb/0.65]
-Pc          97.412;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.5510;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          803.63;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          34.039;      // bar [origin=predictive method=joback]
+omega       0.7927;      // -   [origin=derived method=lee-kesler]
 Tb          587.09;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      69144.6;      // J/mol [origin=derived method=Clapeyron]
 

@@ -9,9 +9,9 @@ formula     C4H8N2O4;
 reviewStatus interim;
 InChIKey    FRIKVISYRMWLOW-SCSAIBSYSA-N;
 MW          148.118;      // g/mol [origin=calculated method=formula-sum]
-Tc          1035.31;      // K   [origin=predictive method=Tb/0.65]
-Pc          96.848;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.5406;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          874.34;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          66.639;      // bar [origin=predictive method=joback]
+omega       1.6955;      // -   [origin=derived method=lee-kesler]
 Tb          672.95;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      81160.7;      // J/mol [origin=derived method=Clapeyron]
 

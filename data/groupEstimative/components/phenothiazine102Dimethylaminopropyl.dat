@@ -9,9 +9,9 @@ formula     C17H20N2S;
 reviewStatus interim;
 InChIKey    PWWVAXIEGOYWEE-UHFFFAOYSA-N;
 MW          284.421;      // g/mol [origin=calculated method=formula-sum]
-Tc          1125.21;      // K   [origin=predictive method=Tb/0.65]
-Pc          27.921;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.1303;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          967.33;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          22.525;      // bar [origin=predictive method=joback]
+omega       0.8236;      // -   [origin=derived method=lee-kesler]
 Tb          731.39;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      61604.9;      // J/mol [origin=derived method=Clapeyron]
 

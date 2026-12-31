@@ -9,9 +9,6 @@ formula     C38H69NO13;
 reviewStatus interim;
 InChIKey    AGOYDEPGAOXOCK-KCBOHYOISA-N;
 MW          747.964;      // g/mol [origin=calculated method=formula-sum]
-Tc          1143.70;      // K   [origin=predictive method=Tb/0.65]
-Pc          5.000;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       -0.1000;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          743.40;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      14313.9;      // J/mol [origin=derived method=Clapeyron]
 Tm          498.85;      // K   [origin=measured]

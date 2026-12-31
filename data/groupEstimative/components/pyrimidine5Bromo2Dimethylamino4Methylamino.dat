@@ -9,9 +9,9 @@ formula     C7H11BrN4;
 reviewStatus interim;
 InChIKey    QJXOPHCQGWRCML-UHFFFAOYSA-N;
 MW          231.097;      // g/mol [origin=calculated method=formula-sum]
-Tc          1029.02;      // K   [origin=predictive method=Tb/0.65]
-Pc          32.588;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.1840;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          929.59;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          36.955;      // bar [origin=predictive method=joback]
+omega       0.7289;      // -   [origin=derived method=lee-kesler]
 Tb          668.87;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      58733.7;      // J/mol [origin=derived method=Clapeyron]
 

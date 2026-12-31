@@ -9,9 +9,9 @@ formula     C18H30O2;
 reviewStatus interim;
 InChIKey    CHZYOZPJYPLOAO-UHFFFAOYSA-N;
 MW          278.436;      // g/mol [origin=calculated method=formula-sum]
-Tc          977.10;      // K   [origin=predictive method=Tb/0.65]
-Pc          65.917;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.4191;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          805.73;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          13.933;      // bar [origin=predictive method=joback]
+omega       0.8667;      // -   [origin=derived method=lee-kesler]
 Tb          635.11;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      68242.4;      // J/mol [origin=derived method=Clapeyron]
 

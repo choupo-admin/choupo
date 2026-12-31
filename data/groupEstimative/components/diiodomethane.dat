@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         75-11-6;
 InChIKey    NZZFYRREKKOMAT-UHFFFAOYSA-N;
 MW          267.835;      // g/mol [origin=calculated method=formula-sum]
-Tc          707.89;      // K   [origin=predictive method=Tb/0.65]
-Pc          38.166;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2438;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          749.02;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          54.225;      // bar [origin=predictive method=joback]
+omega       0.1677;      // -   [origin=derived method=lee-kesler]
 Tb          460.13;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      41313.1;      // J/mol [origin=derived method=Clapeyron]
 Tm          278.95;      // K   [origin=measured]
@@ -63,10 +63,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only
 {
-    A     0.10595678;
+    A     0.10975827;
     B     0;
-    Tc    707.89;
-    n     1.33582;
+    Tc    749.02;
+    n     1.50493;
     Tmin  278.9;
     Tmax  460.1;
 }

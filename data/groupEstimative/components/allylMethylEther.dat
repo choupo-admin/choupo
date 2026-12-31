@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         627-40-7;
 InChIKey    FASUFOTUSHAIHG-UHFFFAOYSA-N;
 MW          72.107;      // g/mol [origin=calculated method=formula-sum]
-Tc          478.57;      // K   [origin=predictive method=Tb/0.65]
-Pc          36.966;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2275;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          478.62;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          40.210;      // bar [origin=predictive method=joback]
+omega       0.2612;      // -   [origin=derived method=lee-kesler]
 Tb          311.07;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      28252.1;      // J/mol [origin=derived method=Clapeyron]
 
@@ -62,10 +62,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only
 {
-    A     0.13133539;
+    A     0.13134958;
     B     0;
-    Tc    478.57;
-    n     2.01084;
+    Tc    478.62;
+    n     2.0113;
     Tmin  200.0;
     Tmax  311.1;
 }

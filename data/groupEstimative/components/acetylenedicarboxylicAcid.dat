@@ -10,9 +10,6 @@ reviewStatus interim;
 CAS         142-45-0;
 InChIKey    YTIVTFGABIZHHX-UHFFFAOYSA-N;
 MW          114.056;      // g/mol [origin=calculated method=formula-sum]
-Tc          849.46;      // K   [origin=predictive method=Tb/0.65]
-Pc          113.342;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.5921;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          552.15;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      69196.2;      // J/mol [origin=derived method=Clapeyron]
 

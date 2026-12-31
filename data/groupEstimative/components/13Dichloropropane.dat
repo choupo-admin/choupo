@@ -11,8 +11,8 @@ CAS         142-28-9;
 InChIKey    YHRUOJUYPBUZOS-UHFFFAOYSA-N;
 MW          112.981;      // g/mol [origin=calculated method=formula-sum]
 Tc          614.60;      // K   [origin=measured]
-Pc          47.424;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2532;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Pc          40.058;      // bar [origin=predictive method=joback]
+omega       0.2035;      // -   [origin=derived method=lee-kesler]
 Tb          392.95;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      36679.5;      // J/mol [origin=derived method=Clapeyron]
 

@@ -11,8 +11,8 @@ CAS         64-18-6;
 InChIKey    BDAGIHXWWSANSR-UHFFFAOYSA-N;
 MW          46.025;      // g/mol [origin=calculated method=formula-sum]
 Tc          584.00;      // K   [origin=measured]
-Pc          69.382;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3806;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Pc          71.697;      // bar [origin=predictive method=joback]
+omega       0.3901;      // -   [origin=derived method=lee-kesler]
 Tb          373.99;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      38809.8;      // J/mol [origin=derived method=Clapeyron]
 Tm          281.45;      // K   [origin=measured]

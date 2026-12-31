@@ -16,23 +16,11 @@ CAS         65598-00-7;
 InChIKey    FLXIDOPWVJYZFM-UHFFFAOYSA-N;
 jobackIncomplete   true;   // group atoms do not close the formula
 MW          384.764;      // g/mol [origin=calculated method=formula-sum]
-// Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
+// no Joback value: the groups below do not cover the whole molecule
 
-idealGasHeatCapacity
-{
-    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
-    coefficients  (22.917 2.14032 -0.0009278 7.43e-08);
-    Trange        (200 1000);
-}
 groups
 {
     unifac ( { group CH3; count 6; } { group CH2; count 16; } { group C; count 1; } { group CH2O; count 1; } { group Si; count 1; } );   // DDBST groups for MIXTURE activity (UNIFAC gamma)
     joback ( { group CH3; count 6; } { group CH2; count 17; } { group C; count 1; } { group O; count 1; } );   // the fragmentation (RDKit, from SMILES) that PRODUCED the estimates above
 }
 aliases     ( "tert-butyl-dimethyl-octadecoxy-silane" "silane, (1,1-dimethylethyl)dimethyl(octadecyloxy)-" "tert-butyl-dimethyl-octadecoxysilane" );
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -791280.0;      // J/mol ideal-gas [origin=predictive method=joback]
-    s_298     1189.74;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-55720.0
-}

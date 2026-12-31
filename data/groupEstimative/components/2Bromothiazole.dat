@@ -9,9 +9,9 @@ formula     C3H2BrNS;
 reviewStatus interim;
 InChIKey    RXNZFHIEDZEUQM-UHFFFAOYSA-N;
 MW          164.020;      // g/mol [origin=calculated method=formula-sum]
-Tc          693.05;      // K   [origin=predictive method=Tb/0.65]
-Pc          42.934;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2853;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          711.06;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          72.802;      // bar [origin=predictive method=joback]
+omega       0.3534;      // -   [origin=derived method=lee-kesler]
 Tb          450.48;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      41578.8;      // J/mol [origin=derived method=Clapeyron]
 
@@ -48,10 +48,10 @@ liquidViscosity
 }
 surfaceTension   // network, screening only
 {
-    A     0.084892659;
+    A     0.085728659;
     B     0;
-    Tc    693.05;
-    n     1.09901;
+    Tc    711.06;
+    n     1.15669;
     Tmin  200.0;
     Tmax  450.5;
 }

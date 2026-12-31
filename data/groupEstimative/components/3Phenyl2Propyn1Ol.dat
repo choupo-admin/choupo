@@ -10,9 +10,6 @@ reviewStatus interim;
 CAS         1504-58-1;
 InChIKey    NITUNGCLDSFVDL-UHFFFAOYSA-N;
 MW          132.162;      // g/mol [origin=calculated method=formula-sum]
-Tc          797.97;      // K   [origin=predictive method=Tb/0.65]
-Pc          73.064;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.4556;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          518.68;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      56835.0;      // J/mol [origin=derived method=Clapeyron]
 

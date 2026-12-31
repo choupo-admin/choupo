@@ -9,9 +9,6 @@ formula     C4H8OS2;
 reviewStatus interim;
 InChIKey    UOJYYXATTMQQNA-UHFFFAOYSA-N;
 MW          136.227;      // g/mol [origin=calculated method=formula-sum]
-Tc          663.40;      // K   [origin=predictive method=Tb/0.65]
-Pc          46.971;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3132;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          431.21;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      41182.4;      // J/mol [origin=derived method=Clapeyron]
 

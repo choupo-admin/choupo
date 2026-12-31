@@ -9,9 +9,9 @@ formula     C8H5ClN2;
 reviewStatus interim;
 InChIKey    KOAOERVORSOTKI-UHFFFAOYSA-N;
 MW          164.592;      // g/mol [origin=calculated method=formula-sum]
-Tc          867.29;      // K   [origin=predictive method=Tb/0.65]
-Pc          43.754;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.2877;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          830.14;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          46.913;      // bar [origin=predictive method=joback]
+omega       0.5015;      // -   [origin=derived method=lee-kesler]
 Tb          563.74;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      53078.6;      // J/mol [origin=derived method=Clapeyron]
 

@@ -9,9 +9,6 @@ formula     C3HBrO2;
 reviewStatus interim;
 InChIKey    ZSHNFLCNZCPFAB-UHFFFAOYSA-N;
 MW          148.943;      // g/mol [origin=calculated method=formula-sum]
-Tc          741.56;      // K   [origin=predictive method=Tb/0.65]
-Pc          91.648;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.5333;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
 Tb          482.02;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      55511.0;      // J/mol [origin=derived method=Clapeyron]
 

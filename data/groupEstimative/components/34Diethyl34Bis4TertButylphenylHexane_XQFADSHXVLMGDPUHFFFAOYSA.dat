@@ -9,9 +9,9 @@ formula     C30H46;
 reviewStatus interim;
 InChIKey    XQFADSHXVLMGDP-UHFFFAOYSA-N;
 MW          406.698;      // g/mol [origin=calculated method=formula-sum]
-Tc          1109.51;      // K   [origin=predictive method=Tb/0.65]
-Pc          29.105;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.1423;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          897.79;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          8.702;      // bar [origin=predictive method=joback]
+omega       0.6746;      // -   [origin=derived method=lee-kesler]
 Tb          721.18;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      62047.2;      // J/mol [origin=derived method=Clapeyron]
 Tm          400.00;      // K   [origin=measured]

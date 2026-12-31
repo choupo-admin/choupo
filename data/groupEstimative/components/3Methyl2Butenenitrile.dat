@@ -9,9 +9,9 @@ formula     C5H7N;
 reviewStatus interim;
 InChIKey    AUGKLUNRHYPDAM-UHFFFAOYSA-N;
 MW          81.118;      // g/mol [origin=calculated method=formula-sum]
-Tc          620.93;      // K   [origin=predictive method=Tb/0.65]
-Pc          48.706;      // bar [origin=derived method=vapour-pressure law at Tc]
-omega       0.3248;      // -   [origin=derived method=vapour-pressure law at 0.7 Tc]
+Tc          600.30;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          36.029;      // bar [origin=predictive method=joback]
+omega       0.3557;      // -   [origin=derived method=lee-kesler]
 Tb          403.60;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      39024.9;      // J/mol [origin=derived method=Clapeyron]
 
