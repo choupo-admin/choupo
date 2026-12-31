@@ -1,0 +1,79 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Component: L-Glutamine (2,5-diamino-5-oxopentanoic acid), crystal (C5H10N2O3).  MW 146.146 g/mol (the engine's atomic weights).
+
+  A NON-VOLATILE crystalline organic solid: never enters the vapour (K = 0), no Antoine block.  Built on the pattern of
+  components/glycine.dat.
+
+  WHAT THIS RECORD CARRIES, AND WHAT IT DELIBERATELY DOES NOT.
+
+    carries   the crystal formation enthalpy dHf = -834.3 +/- 4.6 kJ/mol (Zaitsau et al., J. Chem. Eng. Data 71 (2026)
+              321, doi 10.1021/acs.jced.5c00366, Table 3, p. 327, and Table 7, p. 330 (their ref. 97, Contineanu et
+              al., Thermochim. Acta 497 (2010) 96; the original was not read); read from page images).  Status in that
+              work: the value the authors keep in Table 7 (not bold in Table 3).  The other value printed there is
+              -824.4 +/- 0.9, with a smaller stated uncertainty; the authors keep -834.3 because the sublimation
+              enthalpies from solution calorimetry and from fusion data support it.
+              one crystal heat capacity, 183.9 J/(mol K) at 298.15 K (Zaitsau et al., J. Chem. Eng. Data 71 (2026)
+              321, Table 1, p. 324; their ref. 62, Pokorny et al., Int. J. Thermophys. 42 (2021) 160, not read).  It
+              is written as a constant with Trange 298 to 299 K, so any use at another temperature is announced; the
+              crystals measured over a range rise by about 0.3 % per K.
+              the crystal entropy s_298 = 195.1 J/(mol K), printed as 46.62 cal/(mol K) (Hutchens, in Handbook of
+              Biochemistry, 2nd ed. (Sober, ed.), Chemical Rubber Co., 1970, pp. B60-B61, as reproduced in AAindex
+              9.2, entry HUTJ700102; the handbook itself was not seen, no uncertainty is given there).  The heat
+              capacity of the same table, 184.2 J/(mol K) (entry HUTJ700101), agrees with the one above, so both
+              describe the same solid.
+              the heat of solution of the pair file parameters/solution/glutamine-water.dat.
+    does NOT  a density; a critical temperature, a critical pressure, an acentric factor or a boiling point: this
+              solid decomposes on heating before it boils, no measured value was found in a work read for this record,
+              and no estimated value was put in its place.  The melting that Do et al., RSC Adv. 10 (2020) 44205,
+              Table 1, measured by ultra-fast heating (589 K, 50 kJ/mol) is not entered: at ordinary heating rates the
+              solid decomposes, and the record has no field for such a value.  The solubility in water is data of the
+              pair, not of this record.
+
+    The dissociation ladder in water is NOT built for this compound.
+\*---------------------------------------------------------------------------*/
+
+name        glutamine;
+formula     C5H10N2O3;
+MW          146.146;            // kg/kmol
+
+reviewStatus interim;          // transcribed; not yet read back by a curator
+
+role        nonvolatile;               // crystalline amino acid; never to the vapour (K = 0)
+dissociation 1;                 // molecular (any ions are species/, see the header)
+
+standardThermochemistry
+{
+    dHf_298   -834300;        // J/mol  crystalline [-834.3 +/- 4.6 kJ/mol, Zaitsau et al. 2026, Table 3]
+    s_298     195.1;           // J/(mol K)  crystalline [Hutchens 1970, 46.62 cal/(mol K), as reproduced in AAindex 9.2]
+    referenceState     pureSolid;
+}
+
+solidHeatCapacity
+{
+    model         polynomial;
+    coefficients  ( 183.9 );             // J/(mol K) at 298.15 K, one value
+    Trange        ( 298  299 );        // [Zaitsau et al. 2026, Table 1]
+    check         { T 298.15 K; value 183.9 J/mol/K; tolerance 0.00027; }   // printed there
+}
+
+provenance
+{
+    dHf_298
+    {
+        origin        literature;
+        method        "enthalpy of formation of the crystal from combustion (-834.3 +/- 4.6 kJ/mol)";
+        citation      "Zaitsau et al., J. Chem. Eng. Data 71 (2026) 321, doi 10.1021/acs.jced.5c00366, Table 3, p. 327, and Table 7, p. 330 (their ref. 97, Contineanu et al., Thermochim. Acta 497 (2010) 96; the original was not read); read from page images";
+    }
+    s_298
+    {
+        origin        literature;
+        method        "absolute entropy of the crystal at 298.15 K, 46.62 cal/(mol K) x 4.184";
+        citation      "Hutchens, in Handbook of Biochemistry, 2nd ed. (Sober, ed.), Chemical Rubber Co., 1970, pp. B60-B61, as reproduced in AAindex 9.2, entry HUTJ700102; the handbook was not seen";
+    }
+    solidHeatCapacity
+    {
+        origin        literature;
+        method        "crystal heat capacity at 298.15 K, one value held constant";
+        citation      "Zaitsau et al., J. Chem. Eng. Data 71 (2026) 321, doi 10.1021/acs.jced.5c00366, Table 1, p. 324 (their ref. 62, Pokorny et al., Int. J. Thermophys. 42 (2021) 160; the original was not read); read from a page image";
+    }
+}

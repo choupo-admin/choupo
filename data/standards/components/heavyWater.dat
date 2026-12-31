@@ -25,12 +25,11 @@
           Ref. Data 46, 023104 (2017), doi:10.1063/1.4983120, Table 6.
 
   WHAT IS NOT HERE, AND WHY (a visible gap, not a fabricated value):
-    * standardThermochemistry (dHf_298, s_298).  The grammar requires the
-      PAIR.  The ideal-gas entropy of D2(16O) at 298.15 K is READ: 216.60269
+    * standardThermochemistry (dHf_298, s_298).  The block needs dHf_298;
+      s_298 alone is not a formation datum.  The ideal-gas entropy of D2(16O) at 298.15 K is READ: 216.60269
       (3) J/(mol K) [S17, Table 6] -- but no cleared primary for the
       formation ENTHALPY was read (the NIST-JANAF page is NIST SRD, no
-      grant; the ATcT server refused the request), and a half block would
-      be refused by the loader.  So neither is entered.  Consequence: D2O
+      grant; the ATcT server refused the request).  So neither is entered.  Consequence: D2O
       cannot sit in a reactor or on a formation-datum energy balance; it
       CAN be flashed, heated and cooled (sensible + latent).
     * UNIFAC group decomposition (the previous record mapped D2O to the

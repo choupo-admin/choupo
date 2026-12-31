@@ -674,6 +674,7 @@ void announceThermoDifference(const ThermoPackage& thermo,
             if (idx == thermo.n()) { missing = kv.first + " (not in the run)"; break; }
             const Component& run = thermo.comp(idx);
             if (!run.hasGibbsData()) { missing = kv.first + " (no standardThermochemistry in this run)"; break; }
+            if (!run.hasS298()) { missing = kv.first + " (its record states no `s_298` in this run)"; break; }
             const fs::path base = Database::tableHome(Database::currentRoot(), home);
             fs::path f = base / (kv.first + ".dat");
             if (!fs::exists(f)) f = base / (run.formula() + ".dat");
@@ -736,11 +737,11 @@ void announceReverseConsistency(const ThermoPackage& thermo,
         const LegProbe& l = *r.leg;
         std::string lacking;
         for (std::size_t c : l.comps)
-            if (!thermo.comp(c).hasGibbsData()) { lacking = thermo.comp(c).name(); break; }
+            if (!thermo.comp(c).hasS298()) { lacking = thermo.comp(c).name(); break; }   // no block, or a block without s_298
         if (!lacking.empty())
         {
             os << "    " << r.what << ": k_f/k_r = " << fmt(r.kf / r.kr) << ", not compared with K_c -- "
-               << lacking << " has no standardThermochemistry, so this run has no equilibrium constant\n";
+               << lacking << " has no standardThermochemistry with an `s_298`, so this run has no equilibrium constant\n";
             continue;
         }
         const double Kc = Reaction::equilibriumKc(thermo, l.comps, std::vector<double>(l.nu.begin(), l.nu.end()), T);

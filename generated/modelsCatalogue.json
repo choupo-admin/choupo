@@ -1328,7 +1328,7 @@
         "key": "components",
         "name": "Pure-component property records",
         "source": "data/standards/components/",
-        "count": 675,
+        "count": 690,
         "since": "Choupo-2612"
       },
       {
@@ -1433,7 +1433,7 @@
         "key": "parameters.solution",
         "name": "Solution-property parameter records",
         "source": "data/standards/parameters/solution/",
-        "count": 14,
+        "count": 29,
         "since": "Choupo-2612"
       },
       {

@@ -170,7 +170,7 @@ level up.)
 <!-- AUTO-GENERATED below this line by bin/regen-llm-docs. -->
 <!-- Edit the .dat files in data/standards/components/, then re-run. -->
 
-## Components (675 entries)
+## Components (691 entries)
 
 ### Volatile (curated for VLE)
 
@@ -752,6 +752,8 @@ level up.)
 |---|---:|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|---|
 | `acetaldehyde` | 44.053 | nonvolatile | — | ✓ | — | ✓ | — | — | — | — |   |
 | `alanine` | 89.094 | nonvolatile | — | — | — | ✓ | — | — | — | — |   |
+| `arginine` | 174.204 | nonvolatile | — | — | — | ✓ | — | — | — | — |   |
+| `asparagine` | 132.119 | nonvolatile | — | — | — | ✓ | — | — | — | — |   |
 | `asparticAcid` | 133.103 | nonvolatile | — | — | — | ✓ | — | — | — | — |   |
 | `C4H2` | 50.06 | nonvolatile | — | ✓ | — | ✓ | — | — | — | — |   |
 | `C4H4` | 52.076 | nonvolatile | — | ✓ | — | ✓ | — | — | — | — |   |
@@ -759,21 +761,28 @@ level up.)
 | `CaCl2` | 110.98 | nonvolatile | — | — | — | — | — | — | — | — | ν=3 |
 | `calciumNitrate` | 164.086 | nonvolatile | — | — | — | — | — | — | — | — |   |
 | `CS2` | 76.131 | nonvolatile | — | ✓ | — | ✓ | — | — | — | — |   |
+| `cysteine` | 121.154 | nonvolatile | — | — | — | ✓ | — | — | — | — |   |
 | `disodiumHydrogenPhosphateDodecahydrate` | 358.14 | nonvolatile | — | — | — | — | — | — | — | — |   |
 | `dowthermA` | 165.8 | nonvolatile | — | — | ✓ | — | — | — | — | ✓ |   |
 | `glucose` | 180.16 | nonvolatile | — | — | ✓ | ✓ | — | — | — | ✓ |   |
 | `glutamicAcid` | 147.130 | nonvolatile | — | — | — | ✓ | — | — | — | — |   |
+| `glutamine` | 146.146 | nonvolatile | — | — | — | ✓ | — | — | — | — |   |
 | `glycine` | 75.067 | nonvolatile | — | — | — | ✓ | — | — | — | — |   |
 | `graphite` | 12.011 | nonvolatile | — | — | — | ✓ | — | — | — | — |   |
+| `histidine` | 155.157 | nonvolatile | — | — | — | ✓ | — | — | — | — |   |
 | `hitecSalt` | 87.4 | nonvolatile | — | — | ✓ | — | — | — | — | ✓ |   |
 | `HOCl` | 52.457 | nonvolatile | — | ✓ | — | ✓ | — | — | — | — |   |
 | `HONO` | 47.013 | nonvolatile | — | ✓ | — | ✓ | — | — | — | — |   |
 | `hydrohalite` | 94.47 | nonvolatile | — | — | — | — | — | — | — | — |   |
+| `isoleucine` | 131.175 | nonvolatile | — | — | — | ✓ | — | — | — | — |   |
 | `KBr` | 119.002 | nonvolatile | — | — | — | — | — | — | — | — |   |
 | `KNO3` | 101.102 | nonvolatile | — | — | — | — | — | — | — | — |   |
 | `lacticAcid` | 90.078 | nonvolatile | — | — | — | ✓ | — | — | — | — |   |
+| `leucine` | 131.175 | nonvolatile | — | — | — | ✓ | — | — | — | — |   |
 | `LiBr` | 86.844 | nonvolatile | — | — | — | — | — | — | — | — |   |
 | `LiCl` | 42.394 | nonvolatile | — | — | ✓ | — | — | — | — | — |   |
+| `lysine` | 146.190 | nonvolatile | — | — | — | ✓ | — | — | — | — |   |
+| `methionine` | 149.208 | nonvolatile | — | — | — | ✓ | — | — | — | — |   |
 | `MgCl2` | 95.205 | nonvolatile | — | — | — | — | — | — | — | — |   |
 | `MgSO4` | 120.37 | nonvolatile | — | — | — | — | — | — | — | — |   |
 | `N2H4` | 32.046 | nonvolatile | — | ✓ | — | ✓ | — | — | — | — |   |
@@ -783,15 +792,22 @@ level up.)
 | `NaNO3` | 84.994 | nonvolatile | — | — | — | — | — | — | — | — | μ_L |
 | `NaOH` | 39.997 | nonvolatile | — | — | — | — | — | ✓ | — | — | ν=2 |
 | `PET` | 192.17 | nonvolatile | — | — | — | — | — | — | — | — |   |
+| `phenylalanine` | 165.192 | nonvolatile | — | — | — | ✓ | — | — | — | — |   |
 | `PMMA` | 100.12 | nonvolatile | — | — | — | — | — | — | — | — |   |
 | `polyethylene` | 28.05 | nonvolatile | — | — | — | — | — | — | — | — |   |
 | `polypropylene` | 42.08 | nonvolatile | — | — | — | — | — | — | — | — |   |
 | `polystyrene` | 104.15 | nonvolatile | — | — | — | — | — | — | — | — |   |
+| `proline` | 115.132 | nonvolatile | — | — | — | ✓ | — | — | — | — |   |
 | `propyleneGlycol30` | 36.6 | nonvolatile | — | — | ✓ | — | — | — | — | ✓ |   |
 | `PVC` | 62.5 | nonvolatile | — | — | — | — | — | — | — | — |   |
 | `S2` | 64.12 | nonvolatile | — | ✓ | — | ✓ | — | — | — | — |   |
+| `serine` | 105.093 | nonvolatile | — | — | — | ✓ | — | — | — | — |   |
 | `SO3` | 80.057 | nonvolatile | — | ✓ | — | ✓ | — | — | — | — |   |
 | `sodiumDihydrogenPhosphateDihydrate` | 156.01 | nonvolatile | — | — | — | — | — | — | — | — |   |
+| `threonine` | 119.120 | nonvolatile | — | — | — | ✓ | — | — | — | — |   |
+| `tryptophan` | 204.229 | nonvolatile | — | — | — | ✓ | — | — | — | — |   |
+| `tyrosine` | 181.191 | nonvolatile | — | — | — | ✓ | — | — | — | — |   |
+| `valine` | 117.148 | nonvolatile | — | — | — | ✓ | — | — | — | — |   |
 
 ### Crystallising solute
 

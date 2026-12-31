@@ -1685,6 +1685,14 @@ leg, so sucrose does not need an ideal-gas Cp.  An attempt to send a
 `phase = solid` component into a vapour stream throws a clear error
 rather than fabricating a sublimation enthalpy.
 
+### A record with a formation enthalpy and no `s_298`
+
+It loads.  Enthalpies and energy balances work; whatever needs the entropy
+(entropy of a stream, Gibbs reactor, K_eq from the records, exergy,
+`reactionGibbs`) stops with `` `s_298` is missing from standardThermochemistry ``
+and the component's name.  Zero is never assumed.  The same holds for a
+`pureLiquid {}` / `pureSolid {}` / `idealGas {}` sub-block.
+
 ### The liquid of a gas-datum record: `vaporisation { dH_298; }`
 
 The liquid is DERIVED from the gas datum, never stored beside it.  The

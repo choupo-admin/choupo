@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Component: L-Tyrosine (2-amino-3-(4-hydroxyphenyl)propanoic acid), crystal (C9H11NO3).  MW 181.191 g/mol (the engine's atomic weights).
+
+  A NON-VOLATILE crystalline organic solid: never enters the vapour (K = 0), no Antoine block.  Built on the pattern of
+  components/glycine.dat.
+
+  WHAT THIS RECORD CARRIES, AND WHAT IT DELIBERATELY DOES NOT.
+
+    carries   the crystal formation enthalpy dHf = -693.9 +/- 2.9 kJ/mol (Zaitsau et al., J. Chem. Eng. Data 71 (2026)
+              321, doi 10.1021/acs.jced.5c00366, Table 3, p. 327, and Table 7, p. 330 (their ref. 83, Yang et al.,
+              Thermochim. Acta 329 (1999) 109; the original was not read); read from page images).  Status in that
+              work: the value the authors recommend (bold in Table 3, repeated in Table 7).  The other values printed
+              there are -685.6 and -682.5.
+              the crystal heat capacity from 260 to 430 K, a cubic through the smoothed values of Pokorny et al.,
+              Molecules 26 (2021) 4298, Table S11 (Supplementary Materials; crystal LTYROS11): within 0.02 % of that
+              table, 0.19 % rms and 0.5 % at most from their 44 measured points in that range; the authors state 1 %
+              (260 to 350 K) and 2 % above.
+              the crystal entropy s_298 = 213.8 J/(mol K), same table; the low-temperature part rests on the adiabatic
+              data of Cole, Hutchens & Stout (their ref. 30) from 11 K and of Huffman & Ellis (their ref. 31) from 87
+              K; the part below 11 K is extrapolated; the authors state 1 % at this temperature.
+              the heat of solution of the pair file parameters/solution/tyrosine-water.dat.
+    does NOT  a density; a critical temperature, a critical pressure, an acentric factor or a boiling point: this
+              solid decomposes on heating before it boils, no measured value was found in a work read for this record,
+              and no estimated value was put in its place.  The melting that Do et al., RSC Adv. 10 (2020) 44205,
+              Table 1, measured by ultra-fast heating (678 K, 47 kJ/mol) is not entered: at ordinary heating rates the
+              solid decomposes, and the record has no field for such a value.  The solubility in water is data of the
+              pair, not of this record.
+
+    The dissociation ladder in water is NOT built for this compound.
+\*---------------------------------------------------------------------------*/
+
+name        tyrosine;
+formula     C9H11NO3;
+MW          181.191;            // kg/kmol
+
+reviewStatus interim;          // transcribed; not yet read back by a curator
+
+role        nonvolatile;               // crystalline amino acid; never to the vapour (K = 0)
+dissociation 1;                 // molecular (any ions are species/, see the header)
+
+standardThermochemistry
+{
+    dHf_298   -693900;        // J/mol  crystalline [-693.9 +/- 2.9 kJ/mol, Zaitsau et al. 2026, Table 3]
+    s_298     213.8;           // J/(mol K)  crystalline, third law [Pokorny et al. 2021, Table S11]
+    referenceState     pureSolid;
+}
+
+solidHeatCapacity
+{
+    model         polynomial;
+    coefficients  ( 27.46526  0.5650621  0.0002417159  -7.325936e-08 );   // J/(mol K), T in K; 215.5 at 298.15 K
+    Trange        ( 260  430 );        // [fit to Pokorny et al. 2021, Table S11]
+    check         { T 298.15 K; value 215.5 J/mol/K; tolerance 0.00023; }   // printed there
+}
+
+provenance
+{
+    dHf_298
+    {
+        origin        literature;
+        method        "enthalpy of formation of the crystal from combustion (-693.9 +/- 2.9 kJ/mol)";
+        citation      "Zaitsau et al., J. Chem. Eng. Data 71 (2026) 321, doi 10.1021/acs.jced.5c00366, Table 3, p. 327, and Table 7, p. 330 (their ref. 83, Yang et al., Thermochim. Acta 329 (1999) 109; the original was not read); read from page images";
+    }
+    s_298
+    {
+        origin        literature;
+        method        "third-law entropy at 298.15 K and 0.1 MPa, integral of the measured heat capacity; low-temperature part: the adiabatic data of Cole, Hutchens & Stout (their ref. 30) from 11 K and of Huffman & Ellis (their ref. 31) from 87 K; the part below 11 K is extrapolated";
+        citation      "Pokorny et al., Molecules 26 (2021) 4298, Supplementary Materials, Table S11; read from a page image";
+    }
+    solidHeatCapacity
+    {
+        origin        fitted;
+        method        "cubic least squares on the smoothed heat capacities of the source, 260 to 430 K; largest deviation 0.02 %";
+        citation      "Pokorny et al., Molecules 26 (2021) 4298, Supplementary Materials, Table S11; read from a page image";
+    }
+}

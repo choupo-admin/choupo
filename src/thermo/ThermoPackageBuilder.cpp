@@ -728,6 +728,7 @@ static ThermoPackage buildElectrolyte(const std::vector<std::string>& compNames,
             //  behaviours; the bridge is the salt's own declared fact, so it
             //  travels with it.
             comps.back().readAqueousMapping(rec);
+            comps.back().readDissociation(rec);   // the van 't Hoff factor travels with the bridge
         }
         else
         {

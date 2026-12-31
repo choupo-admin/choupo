@@ -197,6 +197,7 @@ void emitGapReport(const ThermoPackage& thermo, std::ostream& os)
         if (!psat && !nonvol && !c.isGasOnly()) missing.push_back("vaporPressure");   // C458: gas-only asks none
         if (!cpig)                 missing.push_back("cpIdealGas");
         if (!gibbs)                missing.push_back("standardThermochemistry");
+        else if (!c.hasS298())     missing.push_back("standardThermochemistry.s_298");
         if (!missing.empty() || unverified) anyGap = true;
         os << "      { \"name\": \"" << js(c.name()) << "\""
            << ", \"unverified\": " << (unverified ? "true" : "false")
@@ -1435,7 +1436,7 @@ try
                   << ", \"psat\": "        << b(c.hasVaporPressure())
                   << ", \"vliq\": "        << b(c.Vliq() > 0.0)
                   << ", \"cpIdealGas\": "  << b(c.hasCpIdealGas())
-                  << ", \"gibbs\": "       << b(c.hasGibbsData())
+                  << ", \"gibbs\": "       << b(c.hasS298())
                   << ", \"nonvolatile\": " << b(c.isNonvolatile()) << " }";
     }
     std::cout << "\n  ]";

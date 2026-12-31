@@ -710,6 +710,8 @@ void print(std::ostream& os, const std::string& title, const ThermoPackage& pkg,
                   " (origin assumed; valid while conserved, refused where created or consumed)"
                 : c.hasGibbsData()
                     ? c.name() + ": formation datum in its " + c.naturalPhase() + " phase"
+                        + (c.hasS298() ? "" : " (enthalpy only: the record states no s_298, so an entropy"
+                                              " or a Gibbs energy is refused)")
                     : c.name() + ": no formation datum";
             if (pkg.hasPureFluid(i)) r += "; pure-fluid method " + pkg.pureFluidMethod(i) + " when pure (its own datum)";
             d.push_back(r);
@@ -746,7 +748,7 @@ void print(std::ostream& os, const std::string& title, const ThermoPackage& pkg,
             d.push_back(lawText(c, "vaporPressure"));
             if (!otherLaws(c, "vaporPressure").empty()) d.push_back(otherLaws(c, "vaporPressure"));
             vpTypes.insert(c.lawChoice("vaporPressure").type);
-            std::string r = "    " + c.name() + ": record facts injected: Tc, Pc, omega" + std::string(c.Tb() > 0.0 ? ", Tb" : "");
+            std::string r = "    " + c.name() + ": record facts injected: Tc, Pc" + std::string(c.hasOmega() ? ", omega" : "") + std::string(c.Tb() > 0.0 ? ", Tb" : "");
             if (pkg.hasPureFluid(i)) r += "; inside its window the pure-fluid method " + pkg.pureFluidMethod(i) + " answers instead";
             if (pkg.isHenrySolute(i)) r += "; K by its Henry pair (a declared solute)";
             if (pkg.isMixedHenrySolute(i))

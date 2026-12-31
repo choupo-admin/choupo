@@ -79,7 +79,7 @@ double evaluate(const Component& c, const std::string& property,
         DictPtr b = L.body;
         if (!b->found("Tc"))    b->insert("Tc", c.Tc());
         if (!b->found("Pc"))    b->insert("Pc", c.Pc());
-        if (!b->found("omega")) b->insert("omega", c.omega());
+        if (!b->found("omega") && c.hasOmega()) b->insert("omega", c.omega());
         if (!b->found("Tb") && c.Tb() > 0.0) b->insert("Tb", c.Tb());
         return VaporPressureModel::New(b)->Psat_Pa(T);
     }
