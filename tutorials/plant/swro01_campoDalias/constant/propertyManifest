@@ -521,7 +521,9 @@ propertyManifest
         "components/aniline.dat"  "856db33434214348e51f240a711fb87413f71c251d97ac972e5d55fd73092f5f";
         "components/anisole.dat"  "70433294bd0bb26f1552a8f93f0fb55b687c9253f415bde900593d66d9540b82";
         "components/anthophyllite.dat"  "89e06b33588416f86ca50dfdd0cc2724400faf478e4cb0a2f555568e87f1fef9";
+        "components/arginine.dat"  "79efcdc41479d9f9ed436a771a79cc4997f2fd12b86ee726e592cc2de75eb6da";
         "components/artinite.dat"  "7081391146e189189caba17595c1a840396beea3dbdcefc7219186552a14e593";
+        "components/asparagine.dat"  "6c9cc460e7295565a73d080518d3146dc3259b107d2321223c2f88606fd6ad5b";
         "components/asparticAcid.dat"  "f6ab6817018299a3b45ff12c4c935296116ceebf875d4a73509a5fa79c8bfdb0";
         "components/barite.dat"  "0593f13b76d312889cb2da0fe8b76c3d77ee7c34832fc41f800efd5615e78866";
         "components/benzene.dat"  "59710bb156811a2846a5378f0626b3479e6508cb83d3971eeb83823ff89b0e4a";
@@ -571,6 +573,7 @@ propertyManifest
         "components/cyclopentanone.dat"  "1556ea634201c2c8d4e1b3a5ac9dcbc8f32c9f47860a59b5afcbc746ece7e0e2";
         "components/cyclopentylMethylEther.dat"  "d369cc6660c9d9d274b2e0e22a5badbd709d42f0ee8af7965f6b6114974e89a3";
         "components/cyclopropane.dat"  "accf4bb9a38efbc7449872ab5350bcfd048d21d1e4116a2b274cafd3acadc6b8";
+        "components/cysteine.dat"  "2a8c254412b5c5ba4f651067128d0858c363c214851ff4647115df2db542a926";
         "components/diButylCarbonate.dat"  "8ba2ae6d936b7f9c1267e4e1f73c7d7fe596a941c5a64189d9efd1fdf26ece51";
         "components/diEthylCarbonate.dat"  "cef6b5b86036cad63df24b9475992f43eef68d40a3deb9ed656828ca3dfec949";
         "components/diIsobutylEther.dat"  "5a6e81edbb78cd2b766ef7963cc12f39988d82f4027c2dc82679793740430c7a";
@@ -660,6 +663,7 @@ propertyManifest
         "components/glauberite.dat"  "455a50ed291e207aa43d4b4474a01cd2c523550adec2ab1187117436dacec23e";
         "components/glucose.dat"  "db72cbe9d5a7e163c13152cb5e1bb33de8edf242703b689ac814fb5bdc0d432e";
         "components/glutamicAcid.dat"  "32da3f275b53f2fa11417cf998a8d5b8ac4a759b22f60a93f24679a99ccb5b36";
+        "components/glutamine.dat"  "f85929455cbc1bb339b4bf1cb2adce80acbe621fbd2b9362bbac477e02dfdba4";
         "components/glycerol.dat"  "d09e4f3884eeae726ebbe5515dab8c75820157ae72edbbf9e6b7ced66b575e74";
         "components/glycine.dat"  "091c99ecc2e8856abd945686fe3b5d92b4291a3317e7bd210c8deae6cf227446";
         "components/goergeyite.dat"  "eb61c0858ef2bdd43c9dfa43a0ad660f5ded5af4e7b1254a382130ef59dd173a";
@@ -672,6 +676,7 @@ propertyManifest
         "components/hexamethyldisiloxane.dat"  "b93b4f0351c9e671ce38f18a559057b51dfb95fc1ba3ee5cd44164cc75e0a51e";
         "components/hexanal.dat"  "716642f95d598cd69c996d820fd674b6a8bc33a308f165c6b1dc08bc1df5a46b";
         "components/hfe143m.dat"  "1de9c46f8a959654546f4a8ee2ce64737ec34a25363d61bdf36ff987395d5797";
+        "components/histidine.dat"  "0ad5daf2accbcb3ca82241a20eb1f1f5262080299ab770812c3e7d8410b9bea3";
         "components/hitecSalt.dat"  "4a3839b7cb4cead7fcf61590fe153ede3050932457288a697316a14f468d718c";
         "components/huntite.dat"  "cafd0d092b3c204a33fd98cb1dd6d767db04bc7fef9d492f305b2144855463f4";
         "components/hydrogenIodide.dat"  "dad8c12efb18273ae7b5303ad8e9e940fe2113cc573090f1bc94f01983d9101e";
@@ -686,6 +691,7 @@ propertyManifest
         "components/isobutylMercaptan.dat"  "529c723cef1050ccdfafca90807c5c18532b1d4c60dd6fcf416edd9eb23b499e";
         "components/isobutylbenzene.dat"  "9412c407ab414a669bdd22837c68f1dfe2e6247ff6a42173ea4417782adc101a";
         "components/isohexane.dat"  "24d75b1a391b2fc2d605a48398a090055020d2639b43e248a92e1f93db4a2f15";
+        "components/isoleucine.dat"  "63a65232bcacce1d595cfa2e95c4d99fb94e6444c7017e125ded6e7fba89fa81";
         "components/isopentane.dat"  "36377e4287254682d082d4cca4918bbc36d575e4bc7de33ca0ff59683b629706";
         "components/isopentylAcetate.dat"  "80cd5549da386349d194e0b06020e257e4c2de43083138cb57174a3a58f7e4f1";
         "components/isoprene.dat"  "0bb2b7efd9346203a6a3176555437e15974a8698d8f561b77a5743240f91c2b3";
@@ -702,7 +708,9 @@ propertyManifest
         "components/lacticAcid.dat"  "0d4b02ab268c12982b073884369403cd82de99aac3e2a80e4c3a3a5d1a305050";
         "components/leonhardite.dat"  "b4188c1cedb642615d6f2ff17a4249df803841b6ca3f89f68723771b7c0f17b6";
         "components/leonite.dat"  "8544177c0ee958b701567ce157f1f7ce90a462a5e5634b01cfb7b61ad2e3f053";
+        "components/leucine.dat"  "7a1922b59b80bb881e237e8504b73701388d157d59a194485ae9c189b0371efc";
         "components/lithiumChlorideH2O.dat"  "f838ae1ec46ef03e70702b6ac46efe10b37efbce829eb4c557c3c39e295ae0db";
+        "components/lysine.dat"  "450fc7650acc5509d3e29c931958f0c90c5d8d01aca9952f121e71d065105b0a";
         "components/mCresol.dat"  "b8072c8689fae5d4a86507f2c6851680223f366bec281111b99a5780842ed41e";
         "components/mCymene.dat"  "120762ffe3bdd7bb0fe62416831c26791af12f892c5aaa2d77b68fc62ec094e3";
         "components/mDichlorobenzene.dat"  "b85b766ee42456107f6d8af78cd78172f06ff2f2b4c20a29fa9f20b342ceb2c2";
@@ -720,6 +728,7 @@ propertyManifest
         "components/methacrylicAcid.dat"  "59c571eba2909f7a8bd0cad3a517b060b6a9175160736a0efb9d46ba3651f741";
         "components/methacrylonitrile.dat"  "7a01386a077888ee1d9a8dc02544de26181f4205ddfbfb8954f2d535e01a03af";
         "components/methanol.dat"  "a839408190a55d25f799bbf24bbe6f98b7fadbe390570d3223b2771b81b2ef4a";
+        "components/methionine.dat"  "cfae9eb2c9dbc9cfe182602042e30cbbe50ea3911e4766798d70e4641388fa04";
         "components/methylAcetate.dat"  "dcc8c7d515870eaeaa57636c3c264f2e41c6668723e73dc1ec15682986215700";
         "components/methylAcrylate.dat"  "b9885e55145e2f1397265e018c4dfdb3c9faa27446881a3ec8170969fe84d482";
         "components/methylButanoate.dat"  "9df8a3b2d17e81f5ed7da1bac22147b2e0865ed86bf22b0d3e392baa863ecec9";
@@ -854,6 +863,7 @@ propertyManifest
         "components/perfluorooctane.dat"  "da89a0946958f34ce6265566b5a845b3e987ec9e2bb7104d01b2aa77d4781523";
         "components/phenanthrene.dat"  "5b0840319e123aaf3f545b75cae3d23fb90597018c3ea909bbba9dee8add0dc9";
         "components/phenol.dat"  "ed5f4a82c380de0e2e3a4a948dd18decc7bc9e21b898d2eb4beaf66216600ff8";
+        "components/phenylalanine.dat"  "e34015b55f391adcbd3eaf304142e821901fab4cc8130e66dd236a31a16c0837";
         "components/phosgene.dat"  "a77eb596dafcdad1f9cf0399bc8a13e34641383cb11a62c2ca28de054da3b249";
         "components/phthalicAcid.dat"  "95fd9be2a9c5c800adc42dcabcdb6315f4e3df31e9dec1dcb45140dce2a402a1";
         "components/piperazine.dat"  "36664a74be17af28665c1aacb0f35d0996043b42568a58fc19bf8a4b36754159";
@@ -863,6 +873,7 @@ propertyManifest
         "components/polypropylene.dat"  "82360880211b179bc5511c077a1ee15b26e4e912a230a17d4d3234779fed19e3";
         "components/polystyrene.dat"  "49f1bbe9e778db69831acec0a53010e28f438de74a194cd1d8c6d744bfcbac67";
         "components/potassiumBitartrate.dat"  "f9187fd79668cb21ddfea2bda139120fb3fd36c1c9698034f92300e8903b2e50";
+        "components/proline.dat"  "39380eeafb1e376a802028700f33ed547fd6ea39dc8b7a17ee3d8430a0796f06";
         "components/propadiene.dat"  "1ee8c085135e586ef247b3dbdd8bc33ab6226f9e0b558abc8e81c34734f0b86b";
         "components/propanal.dat"  "3db73eb77b21f1984f420899bf0e898233b513148f167674d01917205d3f2d56";
         "components/propane.dat"  "26ffaecf82749edb18ccb34a3f18acb0ca45e55e1b461bf94d871ef0ab81358e";
@@ -884,6 +895,7 @@ propertyManifest
         "components/secButylbenzene.dat"  "fb4b237f0bb749ca81b22e556dc4f99952c739c8d7a0fb3833735aef1dd8ed45";
         "components/sepiolite.dat"  "f1c4718515c9c86a0e39e9c1133bee428c2c061a6b769e8b7d594ce6e63a5f5f";
         "components/sepiolite_d.dat"  "007d74f6eab81f5cdb631d4fc3a307c6735babfe5db93ffdbf77bc5f9c12032e";
+        "components/serine.dat"  "514f88dcd092b9bb5b399fdf2c369c23f7369f10abad0eea630436b5c4d742fe";
         "components/siderite.dat"  "c6ad693ea0361101df9ebe8a4be7f3599f73fee322f67333cd7be3d8645ddb20";
         "components/silica.dat"  "fd56271b9d77d5ab62534d6324355e0571dcc4f74ec6ab1602f7842161fe70b4";
         "components/sodiumDihydrogenPhosphateDihydrate.dat"  "c6dd4a88f21f42781bc9bd9c60601c8fbbab2635b3a9ecc17c32889fe055b82f";
@@ -908,6 +920,7 @@ propertyManifest
         "components/tetrahydrofuran.dat"  "7a8ea11cdefb2673254891f5edd11d7849fcf511eca0c6f934e3b6ab567b680b";
         "components/tetrahydropyran.dat"  "c298811b407a7e13e1e5cf643a92f445ce156b970f022faa5f77e48c30c93ac4";
         "components/thiophene.dat"  "600ba7ffaeac667598d1a0ec5608a88f267f90a1dc871e39d897236dc57c6054";
+        "components/threonine.dat"  "471669243681a98aeb7bfd04b53a4a7e0f2e82c20e848ba4743946c2f891b0ca";
         "components/toluene.dat"  "d71e946de1e565df11842f58b2d8b22dbfc4f48d912b081003d9ff821dbf854a";
         "components/trans12Dimethylcyclohexane.dat"  "8cb9c46c44ff965867182103d165ed55e09b4c8b33f1f9f49aeb8b545705cfcb";
         "components/trans12Dimethylcyclopentane.dat"  "2245b5771db3675d4091742508ddc597753dde70c78f55ae2d380eda86a34993";
@@ -926,6 +939,9 @@ propertyManifest
         "components/triethyleneGlycol.dat"  "b1ca5c479090231daa609fca75c3ff1f79f210e77d6b65eb70c2ced3aa6b99a8";
         "components/trimethylamine.dat"  "92645de219e5ebbfafe3ddfc72b4c8d527437abdd291bca7090b8e8dde01b284";
         "components/trona.dat"  "143606c2cf6146e170b259155010ebc30f289c277d3447e3eccefc37125c2a36";
+        "components/tryptophan.dat"  "fb6c9b2780d7c26d4a72148f78187b809bd28b2980429d53e187e10abaa5b60a";
+        "components/tyrosine.dat"  "edf1ecface8f7aaeb810334c7e61d8e66c117dc80f4f271d779a1b2ca0e28f02";
+        "components/valine.dat"  "c488b3f2927b822872213ecd787c8e2c7f7baac8485dca69f583ec69bc23a1a9";
         "components/vinylAcetate.dat"  "7e2db20756c6380150bf96d08093302bc94e7c604ccdc6d9a61847eaa83c5422";
         "components/vinylChloride.dat"  "a49bb14fc8b14d83f6e13947a3c4db29a5beffa669806c3938924df1e0f181b8";
         "components/vinylPropionate.dat"  "8be86a6cdcaf1c4dd2c194f15d4dd30b1220681e207f52fb5249a8d0d71827c2";
