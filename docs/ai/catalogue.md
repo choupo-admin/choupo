@@ -7,7 +7,7 @@ An INDEX: the names themselves are in one file per family (each under 30 000 byt
 free assistant can read it whole).  Open ONLY the file the question needs and search it.
 The engine finds a record by its name, and you never copy a parameter value.
 
-* A component name that is not in `catalogue-components.md` is not in Choupo: say so and
+* A component name that is not in `catalogue-components.md` is not in the standard catalogue (a predicted record may exist: `speciesTables ( predicted );`, docs/ai/components.md): say so and
   follow the brief's section 6.  Names are case-sensitive.
 * A pair `a-b` is ONE record, listed once, in the file of its model.  Search for BOTH
   component names before saying a pair is missing.  In a case the entry is `a-b { }`.

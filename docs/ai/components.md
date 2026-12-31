@@ -93,6 +93,19 @@ it back and, when `./choupoBatch` is built, runs both and compares the results.
 Tc, Pc, vapour pressure are not in a mechanism and are not written; a gas
 species is written `role gasOnly;` (a radical or atom) or `role gasData;` (a closed-shell molecule), both below, a solid `role nonvolatile;`.
 
+**A compound absent from `data/standards/`: the predicted catalogue.**  About 41 000
+more compounds have a record in `data/groupEstimative/components/`, with constants
+estimated from the structure.  A case reads them only when it says so:
+
+```
+components    ( ethanol 2Methoxypyridine );
+speciesTables ( predicted );
+```
+
+The case, `data/standards/` and `data/local/` come first.  The run prints
+`[predicted]`; tell the user, and use the result for screening only.  A property
+absent from the record is one the prediction is not trusted for: do not invent it.
+
 **A radical is NOT a component (DEV.md 4c C458, 2026-11-21).**  This list holds
 substances a process handles as a pure phase (a liquid, a solid, a stable gas:
 H2, O2, water, CH4, H2O2, O3).  OH, H, O, HO2, CH3, N, NH, S, SO, Cl and the rest of

@@ -1328,7 +1328,7 @@
         "key": "components",
         "name": "Pure-component property records",
         "source": "data/standards/components/",
-        "count": 690,
+        "count": 691,
         "since": "Choupo-2612"
       },
       {
@@ -1433,7 +1433,7 @@
         "key": "parameters.solution",
         "name": "Solution-property parameter records",
         "source": "data/standards/parameters/solution/",
-        "count": 29,
+        "count": 30,
         "since": "Choupo-2612"
       },
       {
@@ -1459,9 +1459,9 @@
       },
       {
         "key": "groupEstimative",
-        "name": "Choupo's own open group-contribution estimates (Joback / Lee-Kesler), flagged as estimates",
+        "name": "Choupo's own open predictions (neural networks and Joback groups), flagged as predictions; read only when the case declares speciesTables ( predicted )",
         "source": "data/groupEstimative/",
-        "count": 28563,
+        "count": 41896,
         "since": "Choupo-2612"
       }
     ]
