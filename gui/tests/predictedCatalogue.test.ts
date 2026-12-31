@@ -81,3 +81,10 @@ it("names the reviewed record of the same compound when it exists under another 
   pack(source, target, join(root, "data/standards/components"));
   expect(JSON.parse(readFileSync(join(target, "index.json"), "utf8")).rows[0][4]).toBe("nPentacosane");
 });
+
+it("an address may name a predicted compound; a name nobody holds is not returned", async () => {
+  const { predictedAmong } = await import("../src/case/predictedCatalogue.js");
+  const real = globalThis.fetch;
+  globalThis.fetch = (async () => new Response(JSON.stringify({ shards: 1, count: 1, rows: [["1Nonanol", "C9H20O", "143-08-8", "nonan-1-ol", ""]] }))) as typeof fetch;
+  try { expect(await predictedAmong(["1Nonanol", "nobodysCompound"])).toEqual(["1Nonanol"]); } finally { globalThis.fetch = real; }
+});

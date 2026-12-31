@@ -86,7 +86,7 @@ import {
   shapeSteamCsv, steamViewKey, steamViews, type SteamMode,
 } from "./plotting/steamViews.js";
 import { CompoundBrowser } from "./explore/CompoundBrowser.js";
-import { predictedRecord } from "../case/predictedCatalogue.js";
+import { predictedAmong, predictedRecord } from "../case/predictedCatalogue.js";
 import {
   EXPLORER_GUIDE_CATALOGUE, componentsInSearch, exploreViewInSearch, lensInSearch, type ExploreView,
 } from "./explore/selectionLink.js";
@@ -253,7 +253,7 @@ export function ExploreWorkspace() {
     return { known, missing: asked.filter((n) => !known.includes(n)) };
   }, []);
   const [selected, setSelected] = useState<string[]>(boot.known);
-  const [linkRefused] = useState<string[]>(boot.missing);
+  const [linkRefused, setLinkRefused] = useState<string[]>(boot.missing);
   //  THE VIEW (2026-10-21, DEV.md 4c C116).  Explore is ONE tab with two
   //  views of this one set: the CATALOGUE (browse the substances, read a
   //  record, estimate a missing one) and the SURFACES (every lens).  They
@@ -473,6 +473,19 @@ export function ExploreWorkspace() {
     const body = await predictedRecord(name);
     setPredictedFiles((f) => ({ ...f, [`constant/components/${name}.dat`]: body }));
   }, []);
+  //  An address may name compounds of the predicted catalogue: their records are
+  //  fetched, and only a name neither catalogue holds stays refused.
+  useEffect(() => {
+    let live = true;
+    void (async () => {
+      const found = await predictedAmong(boot.missing);
+      await Promise.all(found.map(addPredicted));
+      if (!live || found.length === 0) return;
+      setSelected((s) => [...s, ...found.filter((n) => !s.includes(n))]);
+      setLinkRefused((r) => r.filter((n) => !found.includes(n)));
+    })().catch(() => { /* catalogue not served: the names stay refused, and said */ });
+    return () => { live = false; };
+  }, [boot, addPredicted]);
   //  the pH each membrane pass of the OPEN case solved (kpi split_pH): drawn as markers on the Bjerrum plot
   const runKpisForBjerrum = useStore((s) => s.runResult?.kpis);
   // catalogue (merged) = the flat NAME-LOOKUP pool (gating, metaByName);

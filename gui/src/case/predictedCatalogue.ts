@@ -37,6 +37,13 @@ export async function predictedRecord(name: string): Promise<string> {
   return text;
 }
 
+/** Of the names an address asks for, those the predicted catalogue holds. */
+export async function predictedAmong(names: readonly string[]): Promise<string[]> {
+  if (names.length === 0) return [];
+  const have = new Set((await predictedIndex()).rows.map((r) => r[0]));
+  return names.filter((n) => have.has(n));
+}
+
 /** Name, title, formula or CAS; exact first, then those that start with the
  *  text, then the rest, short names first.  `skip`: names a better record has. */
 export function searchPredicted(rows: readonly PredictedRow[], query: string, skip: ReadonlySet<string>,
