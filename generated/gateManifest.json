@@ -2335,6 +2335,16 @@
       "exit": 0,
       "claim": "check_turbine_wet_inlet: OK -- 3 turbine stage(s) fed with wet steam in 2 of 21 turbine case(s) read: the published streams imply the declared isentropic efficiency on the saturation plateau within 1e-05 (worst 6.4e-07, 3 stage(s)), the unit's own entropy made equals the second-law ledger's, and each inlet is at or above the `minInletQuality` its unit declares; the sabotaged witness (inlet entropy on the vapour root) is reproved.  NOT judged on the plateau: 0 wet inlet(s) with a dry outlet; unread (stream names): 0; 0 turbine case(s) not run here.",
       "seconds": 0.2
+    },
+    "check_predicted_catalogue": {
+      "exit": 0,
+      "claim": "check_predicted_catalogue: OK -- refused undeclared, announced declared, never above another record; 41780 records within the accepted ranges",
+      "seconds": 2.9
+    },
+    "check_predicted_formation": {
+      "exit": 0,
+      "claim": "check_predicted_formation: OK -- declared heat kept (-49.8761 kJ), predicted heat warned (-29.2528 kJ), K from a prediction refused",
+      "seconds": 0.5
     }
   }
 }

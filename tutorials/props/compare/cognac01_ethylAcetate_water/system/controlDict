@@ -11,7 +11,7 @@
     activity model (a graph neural network's per-atom modified-UNIFAC
     parameters, written into the case at curation time and evaluated by the
     engine), beside the engine's original UNIFAC (variant `unifac`), against
-    the heteroazeotrope Merriman (1913) measured at 760 mm.  README.md.  */
+    the heteroazeotrope Merriman (1913) measured at 1 atm.   README.md.  */
 
 application   choupoProps;
 description   "ethyl acetate + water with COGNAC (predicted per-atom parameters) beside the original UNIFAC: two liquids, and the heteroazeotrope at 1 atm against Merriman 1913";

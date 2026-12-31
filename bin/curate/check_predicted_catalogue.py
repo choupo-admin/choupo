@@ -34,6 +34,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gatekit  # noqa: E402
 
+#  The glob reads the catalogue; the rglob walks only the gate's own scratch copy.
+SCAN_ROOTS = ("data/groupEstimative/components", "tutorials/steady/flash/flash01_benzene_toluene",
+              "src")
+
 NAME = "check_predicted_catalogue"
 CASE = "tutorials/steady/flash/flash01_benzene_toluene"
 HOME = "data/groupEstimative/components"

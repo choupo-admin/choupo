@@ -159,7 +159,6 @@ def _row(path, s, req, out):
     if s.get("x-caseOnly"):
         what = "(case only) " + what
     reader = s.get("x-reader", "")
-    reader = re.sub(r"^src/", "", reader)
     out.append(f"| `{path}` | {'yes' if req else ''} | {t} | {_cell(s.get('unit', ''))} "
                f"| {_cell(what)} | {_cell(absent)} | {status} | {_cell(reader)} |")
 

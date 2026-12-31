@@ -94,7 +94,7 @@
     "dedicatedFormulation": {
       "type": "object",
       "description": "A named formulation for this pair (`model <name>`).",
-      "x-reader": "src/thermo/solution/DedicatedFormulation.cpp:127",
+      "x-reader": "src/thermo/DedicatedFormulation.cpp:127",
       "x-whenMissing": "ignore",
       "x-open": true
     },

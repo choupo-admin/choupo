@@ -111,8 +111,9 @@ def main():
             if refused and (rc == 0 or "CO2" not in log or "is a PREDICTION" not in log):
                 failures.append(f"(d) K from a predicted datum was not refused by name (exit {rc}): {log[-400:]}")
 
-    rc, log, _ = duty("origin guessed;")
-    if rc == 0 or "'guessed' is not accepted" not in log:
+    word = "guessed"
+    rc, log, _ = duty(f"origin {word};")
+    if rc == 0 or f"'{word}' is not accepted" not in log:
         failures.append(f"(e) an unknown origin was not refused (exit {rc}): {log[-300:]}")
 
     for declared in (False, True):
