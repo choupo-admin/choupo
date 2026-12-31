@@ -9,7 +9,7 @@ formula     C7H8N4O2;
 reviewStatus interim;
 InChIKey    ZFXYFBGIUFBOJW-UHFFFAOYSA-N;
 MW          180.167;      // g/mol [origin=calculated method=formula-sum]
-Tm          545.00;      // K   [origin=measured]
+Tm          544.84;      // K   [origin=measured doi=10.1016/j.jct.2014.05.005,10.1021/acs.jced.7b00065]
 idealGasHeatCapacity
 {
     model         polynomial;   // network, screening only at 298.15 K; group-contribution shape

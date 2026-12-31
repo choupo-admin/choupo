@@ -9,18 +9,17 @@ formula     C14H12BrNOS;
 reviewStatus interim;
 InChIKey    UPBXVJGOYZNEGZ-UHFFFAOYSA-N;
 MW          322.220;      // g/mol [origin=calculated method=formula-sum]
-Tm          374.95;      // K   [origin=measured]
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1936.7761 -1.9832258 0.00072844284);
-    Trange        (374.9  550.0);
+    coefficients  (1936.2975 -1.9812247 0.00072636854);
+    Trange        (380.0  550.0);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  5.7916409  0.00137432  0);
-    Trange        (374.9  550.0);
+    Trange        (380.0  550.0);
 }
 liquidViscosity
 {
@@ -31,7 +30,7 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  374.9;
+        Tmin  380.0;
         Tmax  550.0;
     }
 }
@@ -44,17 +43,17 @@ liquidThermalConductivity
         C     -1.8948496;
         D     6.43e-06;
         E     0;
-        Tmin  374.9;
+        Tmin  380.0;
         Tmax  550.0;
     }
 }
 surfaceTension   // network, screening only
 {
-    A     0.099172761;
+    A     0.098704391;
     B     0;
     Tc    1153.85;
-    n     2.45329;
-    Tmin  374.9;
+    n     2.4449;
+    Tmin  380.0;
     Tmax  550.0;
 }
 idealGasHeatCapacity

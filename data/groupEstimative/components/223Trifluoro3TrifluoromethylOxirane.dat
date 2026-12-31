@@ -9,15 +9,17 @@ formula     C3F6O;
 reviewStatus interim;
 InChIKey    PGFXOWRDDHCDTE-UHFFFAOYSA-N;
 MW          166.020;      // g/mol [origin=calculated method=formula-sum]
-Tc          359.48;      // K   [origin=measured]
-Pc          29.300;      // bar [origin=measured]
-omega       0.3290;      // -   [origin=derived method=lee-kesler]
+Tc          368.47;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          40.108;      // bar [origin=predictive method=joback]
+omega       0.3422;      // -   [origin=derived method=lee-kesler]
 Tb          244.64;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      22898.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.fluid.2016.05.004 doi:10.1021/je400919u doi:10.1021/je401123k doi:10.1021/je5006938
+    //          doi:10.1021/je900400v
     coefficients  (4.2465848  899.9063  -32.4395);
     Trange        (200.0  264.6);
 }
@@ -55,10 +57,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.54767018;
+    A     0.61640271;
     B     0;
-    Tc    359.48;
-    n     2.89301;
+    Tc    376.37;
+    n     3.25442;
     Tmin  200.0;
     Tmax  244.6;
 }

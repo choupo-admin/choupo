@@ -9,9 +9,9 @@ formula     C3H4F4;
 reviewStatus interim;
 InChIKey    XWUSALIIUZARQE-UHFFFAOYSA-N;
 MW          116.057;      // g/mol [origin=calculated method=formula-sum]
-Tc          419.15;      // K   [origin=measured]
-Pc          37.750;      // bar [origin=measured]
-omega       0.4130;      // -   [origin=derived method=lee-kesler]
+Tc          433.41;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          36.333;      // bar [origin=predictive method=joback]
+omega       0.2617;      // -   [origin=derived method=lee-kesler]
 Tb          284.35;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      26088.4;      // J/mol [origin=derived method=Clapeyron]
 
@@ -61,10 +61,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only
 {
-    A     0.2867931;
+    A     0.31148858;
     B     0;
-    Tc    419.15;
-    n     2.80071;
+    Tc    437.46;
+    n     3.09998;
     Tmin  200.0;
     Tmax  284.4;
 }

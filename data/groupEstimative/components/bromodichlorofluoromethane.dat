@@ -71,9 +71,9 @@ surfaceTension   // network, screening only
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
-    coefficients  (55.927259 0.13896494 -0.000227098 1.0820663e-07);
-    Trange        (298.15  1000);
+    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
+    coefficients  (17.57 0.2882 -0.000331 1.303e-07);
+    Trange        (200 1000);
 }
 standardThermochemistry
 {

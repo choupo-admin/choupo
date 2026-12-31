@@ -9,7 +9,7 @@ formula     C17H14ClN5O;
 reviewStatus interim;
 InChIKey    GLUGPCHZDGNJPZ-LSFURLLWSA-N;
 MW          339.783;      // g/mol [origin=calculated method=formula-sum]
-Tm          471.90;      // K   [origin=measured]
+Tm          471.90;      // K   [origin=measured doi=10.1021/je400557z]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only

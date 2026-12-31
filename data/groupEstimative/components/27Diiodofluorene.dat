@@ -9,7 +9,6 @@ formula     C13H8I2;
 reviewStatus interim;
 InChIKey    YCWGCTPMBCOCLT-UHFFFAOYSA-N;
 MW          418.015;      // g/mol [origin=calculated method=formula-sum]
-Tm          490.90;      // K   [origin=measured]
 liquidViscosity
 {
     chemsepEq101   // network, screening only
@@ -19,17 +18,17 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  490.9;
+        Tmin  500.0;
         Tmax  550.0;
     }
 }
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.083966003;
+    A     0.083236754;
     B     0;
     Tc    1153.85;
-    n     2.00766;
-    Tmin  490.9;
+    n     1.99358;
+    Tmin  500.0;
     Tmax  550.0;
 }
 idealGasHeatCapacity

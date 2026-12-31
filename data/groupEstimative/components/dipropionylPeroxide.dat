@@ -74,10 +74,3 @@ idealGasHeatCapacity
     coefficients  (16.594411 0.56016339 -0.00031068034 5.7023052e-08);
     Trange        (298.15  1000);
 }
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -568967.0;      // J/mol ideal gas [measured]
-    s_298     502.388;      // J/(mol K) absolute [network, screening only]
-    vaporisation { dH_298 51133.0; }
-}

@@ -9,4 +9,3 @@ formula     C45H39N3;
 reviewStatus interim;
 InChIKey    HKDGIZZHRDSLHF-UHFFFAOYSA-N;
 MW          621.828;      // g/mol [origin=calculated method=formula-sum]
-Tm          455.80;      // K   [origin=measured]

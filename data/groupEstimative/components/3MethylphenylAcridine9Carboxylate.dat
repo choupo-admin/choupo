@@ -9,12 +9,11 @@ formula     C21H15NO2;
 reviewStatus interim;
 InChIKey    WTZNNXBOVVVNPC-UHFFFAOYSA-N;
 MW          313.356;      // g/mol [origin=calculated method=formula-sum]
-Tm          429.00;      // K   [origin=measured]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  5.9494376  0.00092845  0);
-    Trange        (429.0  550.0);
+    Trange        (430.0  550.0);
 }
 liquidViscosity
 {
@@ -25,16 +24,16 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  429.0;
+        Tmin  430.0;
         Tmax  550.0;
     }
 }
 surfaceTension   // network, screening only
 {
-    A     0.07096785;
+    A     0.07090665;
     B     0;
     Tc    1153.85;
-    n     2.0479;
-    Tmin  429.0;
+    n     2.04643;
+    Tmin  430.0;
     Tmax  550.0;
 }

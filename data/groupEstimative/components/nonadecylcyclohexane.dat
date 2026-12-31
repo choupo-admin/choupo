@@ -15,36 +15,35 @@ Pc          8.585;      // bar [origin=predictive method=joback]
 omega       0.7732;      // -   [origin=derived method=lee-kesler]
 Tb          709.93;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      65839.3;      // J/mol [origin=derived method=Clapeyron]
-Tm          315.70;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
     coefficients  (3.7579661  2063.3785  -160.026);
-    Trange        (315.7  729.9);
+    Trange        (320.0  729.9);
 }
 liquidDensity
 {
     model         polynomial;   // network, expected within the project tolerance
-    coefficients  (1067.3112 -0.88592568 0.00026998207);
-    Trange        (315.7  709.9);
+    coefficients  (1067.1478 -0.88532468 0.00026944757);
+    Trange        (320.0  709.9);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
-    coefficients  (0  0  6.2485814  0.00121971  0);
-    Trange        (315.7  709.9);
+    coefficients  (0  0  6.2485938  0.00121969  0);
+    Trange        (320.0  709.9);
 }
 liquidViscosity
 {
     chemsepEq101   // network, expected within the project tolerance
     {
-        A     -12.911765;
-        B     2620.2183;
+        A     -12.911713;
+        B     2620.1992;
         C     0;
         D     0;
         E     1;
-        Tmin  315.7;
+        Tmin  320.0;
         Tmax  709.9;
     }
 }
@@ -54,20 +53,20 @@ liquidThermalConductivity
     {
         A     0;
         B     0;
-        C     -1.5610706;
-        D     -0.00106987;
+        C     -1.5610994;
+        D     -0.00106978;
         E     0;
-        Tmin  315.7;
+        Tmin  320.0;
         Tmax  709.9;
     }
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.053745637;
+    A     0.053472191;
     B     0;
     Tc    1092.20;
-    n     2.01351;
-    Tmin  315.7;
+    n     2.0072;
+    Tmin  320.0;
     Tmax  709.9;
 }
 idealGasHeatCapacity

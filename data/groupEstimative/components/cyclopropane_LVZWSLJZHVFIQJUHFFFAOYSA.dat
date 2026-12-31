@@ -14,11 +14,11 @@ Pc          55.443;      // bar [origin=predictive method=joback]
 omega       0.1630;      // -   [origin=derived method=lee-kesler]
 Tb          239.90;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      20071.9;      // J/mol [origin=derived method=Clapeyron]
-Tm          145.60;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.fluid.2006.10.023
     coefficients  (4.0924884  916.81601  -15.5626);
     Trange        (200.0  259.9);
 }
@@ -68,16 +68,4 @@ surfaceTension   // network, screening only: the five networks disagree more tha
     n     1.47384;
     Tmin  200.0;
     Tmax  239.9;
-}
-idealGasHeatCapacity
-{
-    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
-    coefficients  (-15.762036 0.29864348 -0.00021489536 6.6567086e-08);
-    Trange        (298.15  1000);
-}
-standardThermochemistry
-{
-    dHf_298   53260.0;      // J/mol ideal gas [measured]
-    s_298     237.440;      // J/(mol K) absolute [measured-fit]
-    vaporisation { dH_298 16975.0; }
 }

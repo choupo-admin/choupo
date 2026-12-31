@@ -9,21 +9,23 @@ formula     C4H2F8;
 reviewStatus interim;
 InChIKey    LKLFXAVIFCLZQS-UHFFFAOYSA-N;
 MW          202.044;      // g/mol [origin=calculated method=formula-sum]
-Tc          459.80;      // K   [origin=measured]
-Pc          28.150;      // bar [origin=measured]
-omega       0.3763;      // -   [origin=derived method=lee-kesler]
+Tc          456.00;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          27.469;      // bar [origin=predictive method=joback]
+omega       0.4053;      // -   [origin=derived method=lee-kesler]
 Tb          317.40;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      29922.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/je0497653
     coefficients  (4.0917688  1076.1285  -54.0306);
     Trange        (210.0  337.4);
 }
 liquidDensity
 {
     model         polynomial;   // measured-fit
+    // sources: doi:10.1021/je0497653
     coefficients  (3016.2041 -6.1886228 0.0044070303);
     Trange        (210.0  317.4);
 }
@@ -61,10 +63,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only
 {
-    A     0.20844781;
+    A     0.23236131;
     B     0;
-    Tc    459.80;
-    n     2.68914;
+    Tc    488.30;
+    n     3.09677;
     Tmin  210.0;
     Tmax  317.4;
 }

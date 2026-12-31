@@ -9,10 +9,9 @@ formula     C27H34O14;
 reviewStatus interim;
 InChIKey    CWBZAESOUBENAP-UEOJRISESA-N;
 MW          582.555;      // g/mol [origin=calculated method=formula-sum]
-Tm          432.30;      // K   [origin=measured]
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (4361.2129 -9.3714794 0.0058005666);
-    Trange        (432.3  550.0);
+    coefficients  (4342.86 -9.2986032 0.005728463);
+    Trange        (440.0  550.0);
 }

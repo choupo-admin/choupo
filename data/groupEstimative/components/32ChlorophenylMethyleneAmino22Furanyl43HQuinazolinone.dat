@@ -9,7 +9,7 @@ formula     C19H12ClN3O2;
 reviewStatus interim;
 InChIKey    IYLGEWUBWFSDJW-CIAFOILYSA-N;
 MW          349.774;      // g/mol [origin=calculated method=formula-sum]
-Tm          203.00;      // K   [origin=measured]
+Tm          203.00;      // K   [origin=measured doi=10.1016/j.tca.2013.09.013]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only

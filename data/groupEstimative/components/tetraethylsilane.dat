@@ -11,10 +11,8 @@ CAS         631-36-7;
 InChIKey    VCZQFJFZMMALHB-UHFFFAOYSA-N;
 MW          144.333;      // g/mol [origin=calculated method=formula-sum]
 // no Joback value: the groups below do not cover the whole molecule
-Tc          604.35;      // K   [origin=measured]
 Tb          421.54;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      38680.1;      // J/mol [origin=derived method=Clapeyron]
-Tm          189.40;      // K   [origin=measured]
 
 vaporPressure
 {
@@ -62,10 +60,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only
 {
-    A     0.053176764;
+    A     0.055503823;
     B     0;
-    Tc    604.35;
-    n     1.28137;
+    Tc    648.53;
+    n     1.49076;
     Tmin  200.0;
     Tmax  421.5;
 }

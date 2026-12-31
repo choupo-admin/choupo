@@ -15,25 +15,24 @@ Pc          48.834;      // bar [origin=predictive method=joback]
 omega       0.3616;      // -   [origin=derived method=lee-kesler]
 Tb          526.89;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      48809.9;      // J/mol [origin=derived method=Clapeyron]
-Tm          273.17;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
     coefficients  (4.282147  1991.2996  -61.2398);
-    Trange        (273.2  546.9);
+    Trange        (280.0  546.9);
 }
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (3015.441 -2.3823492 0.00073633957);
-    Trange        (273.2  526.9);
+    coefficients  (3015.0647 -2.3805535 0.00073424561);
+    Trange        (280.0  526.9);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  4.6561162  0.00158446  0);
-    Trange        (273.2  526.9);
+    Trange        (280.0  526.9);
 }
 liquidViscosity
 {
@@ -44,7 +43,7 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  273.2;
+        Tmin  280.0;
         Tmax  526.9;
     }
 }
@@ -57,17 +56,17 @@ liquidThermalConductivity
         C     -2.10899;
         D     -0.00120235;
         E     0;
-        Tmin  273.2;
+        Tmin  280.0;
         Tmax  526.9;
     }
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.089770196;
+    A     0.088982174;
     B     0;
     Tc    810.59;
-    n     1.47457;
-    Tmin  273.2;
+    n     1.46394;
+    Tmin  280.0;
     Tmax  526.9;
 }
 idealGasHeatCapacity
@@ -81,7 +80,7 @@ standardThermochemistry
     origin    predictive;
     dHf_298   190893.5;      // J/mol ideal gas [network, expected within the project tolerance]
     s_298     357.021;      // J/(mol K) absolute [network, screening only]
-    vaporisation { dH_298 60750.0; }
+    vaporisation { dH_298 60379.4; }
 }
 groups
 {

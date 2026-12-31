@@ -10,30 +10,31 @@ reviewStatus interim;
 CAS         1012-72-2;
 InChIKey    OOWNNCMFKFBNOF-UHFFFAOYSA-N;
 MW          190.330;      // g/mol [origin=calculated method=formula-sum]
-Tc          705.45;      // K   [origin=measured]
-Pc          23.000;      // bar [origin=measured]
-omega       0.5701;      // -   [origin=derived method=lee-kesler]
+Tc          721.20;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          20.512;      // bar [origin=predictive method=joback]
+omega       0.3904;      // -   [origin=derived method=lee-kesler]
 Tb          513.79;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      49060.9;      // J/mol [origin=derived method=Clapeyron]
-Tm          348.45;      // K   [origin=measured]
+Tm          350.75;      // K   [origin=measured doi=10.1016/j.jct.2008.10.008]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.fluid.2008.04.016 doi:10.1016/j.jct.2008.10.008
     coefficients  (4.3504016  1944.4621  -66.2389);
-    Trange        (348.5  533.8);
+    Trange        (350.8  533.8);
 }
 liquidDensity
 {
     model         polynomial;   // network, expected within the project tolerance
-    coefficients  (1080.367 -0.80656731 0.00023487512);
-    Trange        (348.5  513.8);
+    coefficients  (1080.3245 -0.8063765 0.00023466284);
+    Trange        (350.8  513.8);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
     coefficients  (0  0  5.4340447  0.00149027  0);
-    Trange        (348.5  513.8);
+    Trange        (350.8  513.8);
 }
 liquidViscosity
 {
@@ -44,7 +45,7 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  348.5;
+        Tmin  350.8;
         Tmax  513.8;
     }
 }
@@ -57,17 +58,17 @@ liquidThermalConductivity
         C     -1.9696312;
         D     -0.00071589;
         E     0;
-        Tmin  348.5;
+        Tmin  350.8;
         Tmax  513.8;
     }
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.036901171;
+    A     0.039171868;
     B     0;
-    Tc    705.45;
-    n     0.643659;
-    Tmin  348.5;
+    Tc    790.44;
+    n     0.850474;
+    Tmin  350.8;
     Tmax  513.8;
 }
 idealGasHeatCapacity

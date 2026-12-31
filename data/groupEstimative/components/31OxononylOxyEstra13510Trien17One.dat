@@ -9,26 +9,25 @@ formula     C27H38O3;
 reviewStatus interim;
 InChIKey    MSTYOVYSIZGLPP-INADMSBESA-N;
 MW          410.598;      // g/mol [origin=calculated method=formula-sum]
-Tm          337.00;      // K   [origin=measured]
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1329.6006 -1.0155731 0.00029946528);
-    Trange        (337.0  550.0);
+    coefficients  (1329.5224 -1.0152338 0.00029910201);
+    Trange        (340.0  550.0);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
     coefficients  (0  0  6.5014782  0.00043096  0);
-    Trange        (337.0  550.0);
+    Trange        (340.0  550.0);
 }
 surfaceTension   // network, screening only
 {
-    A     0.069461459;
+    A     0.069278766;
     B     0;
     Tc    1153.85;
-    n     2.46137;
-    Tmin  337.0;
+    n     2.45656;
+    Tmin  340.0;
     Tmax  550.0;
 }
 idealGasHeatCapacity

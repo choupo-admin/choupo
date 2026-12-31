@@ -9,7 +9,7 @@ formula     C24H23FN4O3;
 reviewStatus interim;
 InChIKey    FDLYAMZZIXQODN-UHFFFAOYSA-N;
 MW          434.471;      // g/mol [origin=calculated method=formula-sum]
-Tm          471.65;      // K   [origin=measured]
+Tm          471.65;      // K   [origin=measured doi=10.1021/acs.jced.7b00489]
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
     A     0.1460753;

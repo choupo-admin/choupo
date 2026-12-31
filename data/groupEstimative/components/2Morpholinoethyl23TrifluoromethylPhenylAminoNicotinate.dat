@@ -9,10 +9,11 @@ formula     C19H20F3N3O3;
 reviewStatus interim;
 InChIKey    LDXSPUSKBDTEKA-UHFFFAOYSA-N;
 MW          395.381;      // g/mol [origin=calculated method=formula-sum]
-Tm          298.75;      // K   [origin=measured]
+Tm          298.75;      // K   [origin=measured doi=10.1016/j.jct.2017.05.022]
 liquidDensity
 {
     model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.jct.2017.05.022
     coefficients  (1588.8621 -1.1071611 0.0003056865);
     Trange        (298.8  550.0);
 }

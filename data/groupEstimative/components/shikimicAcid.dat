@@ -9,7 +9,7 @@ formula     C7H10O5;
 reviewStatus interim;
 InChIKey    JXOHGGNKMLTUBP-HSUXUTPPSA-N;
 MW          174.152;      // g/mol [origin=calculated method=formula-sum]
-Tm          460.15;      // K   [origin=measured]
+Tm          460.15;      // K   [origin=measured doi=10.1016/j.jct.2015.04.009]
 liquidDensity
 {
     model         polynomial;   // network, expected within the project tolerance

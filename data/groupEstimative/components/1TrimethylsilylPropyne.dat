@@ -16,7 +16,6 @@ CAS         6224-91-5;
 InChIKey    DCGLONGLPGISNX-UHFFFAOYSA-N;
 jobackIncomplete   true;   // group atoms do not close the formula
 MW          112.247;      // g/mol [origin=calculated method=formula-sum]
-Tm          204.50;      // K   [origin=measured]
 // no Joback value: the groups below do not cover the whole molecule
 
 groups

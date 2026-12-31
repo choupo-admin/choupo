@@ -18,6 +18,7 @@ HvapTb      51319.5;      // J/mol [origin=derived method=Clapeyron]
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/je060269j
     coefficients  (4.4951211  1951.8445  -74.7399);
     Trange        (210.0  529.5);
 }
@@ -67,16 +68,4 @@ surfaceTension   // network, expected within the project tolerance
     n     1.44101;
     Tmin  210.0;
     Tmax  509.5;
-}
-idealGasHeatCapacity
-{
-    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
-    coefficients  (-10.410323 0.96569268 -0.00055848029 1.2127711e-07);
-    Trange        (298.15  1000);
-}
-standardThermochemistry
-{
-    dHf_298   -158410.0;      // J/mol ideal gas [measured]
-    s_298     572.830;      // J/(mol K) absolute [measured-fit]
-    vaporisation { dH_298 62300.0; }
 }

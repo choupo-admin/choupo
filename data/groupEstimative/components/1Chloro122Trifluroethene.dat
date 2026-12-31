@@ -9,29 +9,29 @@ formula     C2ClF3;
 reviewStatus interim;
 InChIKey    UUAGAQFQZIEFAH-UHFFFAOYSA-N;
 MW          116.466;      // g/mol [origin=calculated method=formula-sum]
-Tc          379.60;      // K   [origin=measured]
-Pc          39.850;      // bar [origin=measured]
-omega       0.2319;      // -   [origin=derived method=lee-kesler]
+Tc          380.06;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          43.283;      // bar [origin=predictive method=joback]
+omega       0.2541;      // -   [origin=derived method=lee-kesler]
 Tb          244.88;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      21693.1;      // J/mol [origin=derived method=Clapeyron]
-Tm          115.00;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/je7001144
     coefficients  (4.0816879  879.23119  -29.1711);
     Trange        (200.0  264.9);
 }
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (2886.6203 -7.244512 0.0062643555);
+    coefficients  (2886.6204 -7.244491 0.0062643236);
     Trange        (200.0  244.9);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
-    coefficients  (0  0  4.5438331  0.00120915  0);
+    coefficients  (0  0  4.5438131  0.0012092  0);
     Trange        (200.0  244.9);
 }
 liquidViscosity
@@ -39,7 +39,7 @@ liquidViscosity
     chemsepEq101   // network, expected within the project tolerance
     {
         A     -10.820557;
-        B     715.15088;
+        B     715.15051;
         C     0;
         D     0;
         E     1;
@@ -53,8 +53,8 @@ liquidThermalConductivity
     {
         A     0;
         B     0;
-        C     -1.3308712;
-        D     -0.00397464;
+        C     -1.3308794;
+        D     -0.00397463;
         E     0;
         Tmin  200.0;
         Tmax  244.9;
@@ -62,22 +62,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.3882802;
+    A     0.38921836;
     B     0;
-    Tc    379.60;
-    n     2.76036;
+    Tc    380.06;
+    n     2.76844;
     Tmin  200.0;
     Tmax  244.9;
-}
-idealGasHeatCapacity
-{
-    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
-    coefficients  (-1.0086119 0.41004298 -0.00047928031 1.9956415e-07);
-    Trange        (298.15  1000);
-}
-standardThermochemistry
-{
-    dHf_298   -555200.0;      // J/mol ideal gas [measured]
-    s_298     322.110;      // J/(mol K) absolute [measured-fit]
-    vaporisation { dH_298 16208.0; }
 }

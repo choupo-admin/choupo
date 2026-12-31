@@ -9,18 +9,17 @@ formula     C25H48N2O2S;
 reviewStatus interim;
 InChIKey    LILDTIOAYZVBHU-UHFFFAOYSA-N;
 MW          440.731;      // g/mol [origin=calculated method=formula-sum]
-Tm          315.70;      // K   [origin=measured]
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1343.7469 -1.3174352 0.00047504536);
-    Trange        (315.7  550.0);
+    coefficients  (1343.5211 -1.3164344 0.0004739552);
+    Trange        (320.0  550.0);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  6.6365564  0.00072765  0);
-    Trange        (315.7  550.0);
+    Trange        (320.0  550.0);
 }
 liquidThermalConductivity
 {
@@ -31,16 +30,16 @@ liquidThermalConductivity
         C     -1.1164944;
         D     -0.00171758;
         E     0;
-        Tmin  315.7;
+        Tmin  320.0;
         Tmax  550.0;
     }
 }
 surfaceTension   // network, screening only
 {
-    A     0.096516335;
+    A     0.096040978;
     B     0;
     Tc    1153.85;
-    n     3.33915;
-    Tmin  315.7;
+    n     3.32999;
+    Tmin  320.0;
     Tmax  550.0;
 }

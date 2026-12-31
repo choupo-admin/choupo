@@ -9,8 +9,8 @@ formula     C6H3F9O;
 reviewStatus interim;
 InChIKey    LPPFRPMJUNOKRS-UHFFFAOYSA-N;
 MW          262.071;      // g/mol [origin=calculated method=formula-sum]
-Tc          498.97;      // K   [origin=measured]
-Pc          21.980;      // bar [origin=measured]
+Tc          498.97;      // K   [origin=measured doi=10.1021/je020210m]
+Pc          21.980;      // bar [origin=measured doi=10.1021/je020210m]
 omega       0.4757;      // -   [origin=derived method=lee-kesler]
 Tb          359.00;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      34227.0;      // J/mol [origin=derived method=Clapeyron]
@@ -18,13 +18,14 @@ HvapTb      34227.0;      // J/mol [origin=derived method=Clapeyron]
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/je020210m
     coefficients  (3.9918242  1145.4012  -71.6474);
     Trange        (250.0  379.0);
 }
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (2499.1745 -3.937068 0.0022180441);
+    coefficients  (2499.177 -3.9370719 0.0022180464);
     Trange        (250.0  359.0);
 }
 liquidHeatCapacity
@@ -37,8 +38,8 @@ liquidViscosity
 {
     chemsepEq101   // network, expected within the project tolerance
     {
-        A     -11.390234;
-        B     1281.0725;
+        A     -11.390238;
+        B     1281.074;
         C     0;
         D     0;
         E     1;

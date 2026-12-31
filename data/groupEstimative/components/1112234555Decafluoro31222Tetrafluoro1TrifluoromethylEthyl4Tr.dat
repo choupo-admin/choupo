@@ -18,6 +18,7 @@ HvapTb      38074.1;      // J/mol [origin=derived method=Clapeyron]
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.fluid.2014.02.027
     coefficients  (3.8487658  1174.3758  -92.0808);
     Trange        (290.0  417.7);
 }
@@ -46,7 +47,7 @@ liquidThermalConductivity
     {
         A     0;
         B     0;
-        C     -2.2766354;
+        C     -2.2766364;
         D     -0.00167288;
         E     0;
         Tmin  290.0;

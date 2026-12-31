@@ -14,25 +14,24 @@ Pc          24.629;      // bar [origin=predictive method=joback]
 omega       1.3849;      // -   [origin=derived method=lee-kesler]
 Tb          721.50;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      70572.3;      // J/mol [origin=derived method=Clapeyron]
-Tm          429.80;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
     coefficients  (4.1106237  2379.579  -141.813);
-    Trange        (429.8  741.5);
+    Trange        (430.0  741.5);
 }
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1556.7129 -1.2940564 0.00038470741);
-    Trange        (429.8  721.5);
+    coefficients  (1556.7 -1.2940133 0.00038467191);
+    Trange        (430.0  721.5);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  5.8722693  0.00099808  0);
-    Trange        (429.8  721.5);
+    Trange        (430.0  721.5);
 }
 liquidThermalConductivity
 {
@@ -43,17 +42,17 @@ liquidThermalConductivity
         C     -1.690343;
         D     -0.00026935;
         E     0;
-        Tmin  429.8;
+        Tmin  430.0;
         Tmax  721.5;
     }
 }
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.059679657;
+    A     0.059665869;
     B     0;
     Tc    1110.01;
-    n     1.64206;
-    Tmin  429.8;
+    n     1.64179;
+    Tmin  430.0;
     Tmax  721.5;
 }
 idealGasHeatCapacity

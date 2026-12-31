@@ -10,12 +10,11 @@ reviewStatus interim;
 CAS         3351-30-2;
 InChIKey    BLVHWJCLSMYFMT-UHFFFAOYSA-N;
 MW          242.321;      // g/mol [origin=calculated method=formula-sum]
-Tm          424.00;      // K   [origin=measured]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  5.6384818  0.00096966  0);
-    Trange        (424.0  550.0);
+    Trange        (430.0  550.0);
 }
 liquidViscosity
 {
@@ -26,7 +25,7 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  424.0;
+        Tmin  430.0;
         Tmax  550.0;
     }
 }
@@ -39,17 +38,17 @@ liquidThermalConductivity
         C     -2.2412124;
         D     0.00072057;
         E     0;
-        Tmin  424.0;
+        Tmin  430.0;
         Tmax  550.0;
     }
 }
 surfaceTension   // network, screening only
 {
-    A     0.059684721;
+    A     0.059480154;
     B     0;
     Tc    1153.85;
-    n     1.36715;
-    Tmin  424.0;
+    n     1.3613;
+    Tmin  430.0;
     Tmax  550.0;
 }
 idealGasHeatCapacity

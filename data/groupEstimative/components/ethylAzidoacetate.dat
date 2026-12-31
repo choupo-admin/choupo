@@ -15,6 +15,7 @@ HvapTb      41770.9;      // J/mol [origin=derived method=Clapeyron]
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.jct.2011.05.028
     coefficients  (4.3918719  1821.0814  -39.2683);
     Trange        (240.0  474.5);
 }
@@ -76,5 +77,5 @@ standardThermochemistry
     origin    predictive;
     dHf_298   -93732.5;      // J/mol ideal gas [network, indicative only]
     s_298     401.714;      // J/(mol K) absolute [network, screening only]
-    vaporisation { dH_298 56300.0; }
+    vaporisation { dH_298 46243.0; }
 }

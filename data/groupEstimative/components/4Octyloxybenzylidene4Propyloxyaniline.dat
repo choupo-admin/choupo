@@ -9,7 +9,7 @@ formula     C24H33NO2;
 reviewStatus interim;
 InChIKey    SRJXGMANUOSBFH-UHFFFAOYSA-N;
 MW          367.533;      // g/mol [origin=calculated method=formula-sum]
-Tm          380.55;      // K   [origin=measured]
+Tm          380.55;      // K   [origin=measured doi=10.1016/j.tca.2009.03.004]
 liquidDensity
 {
     model         polynomial;   // network, screening only

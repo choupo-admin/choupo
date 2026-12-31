@@ -9,10 +9,9 @@ formula     C14H9NO2;
 reviewStatus interim;
 InChIKey    KHUFHLFHOQVFGB-UHFFFAOYSA-N;
 MW          223.231;      // g/mol [origin=calculated method=formula-sum]
-Tm          524.45;      // K   [origin=measured]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  5.5092018  0.0012293  0);
-    Trange        (524.5  554.5);
+    Trange        (530.0  560.0);
 }

@@ -10,12 +10,12 @@ reviewStatus interim;
 CAS         99-04-7;
 InChIKey    GPSDUZXPYCFOSQ-UHFFFAOYSA-N;
 MW          136.150;      // g/mol [origin=calculated method=formula-sum]
-Tc          771.00;      // K   [origin=measured]
-Pc          38.500;      // bar [origin=measured]
+Tc          771.00;      // K   [origin=measured doi=10.1016/j.fluid.2014.07.038]
+Pc          38.500;      // bar [origin=measured doi=10.1016/j.fluid.2014.07.038]
 omega       0.6014;      // -   [origin=derived method=lee-kesler]
 Tb          541.76;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      62185.7;      // J/mol [origin=derived method=Clapeyron]
-Tm          382.40;      // K   [origin=measured]
+Tm          382.40;      // K   [origin=measured doi=10.1016/j.jct.2018.05.003]
 
 vaporPressure
 {

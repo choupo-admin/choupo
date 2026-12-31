@@ -9,34 +9,41 @@ formula     C4H6O3;
 reviewStatus interim;
 InChIKey    RUOJZAUFBMNUDX-UHFFFAOYSA-N;
 MW          102.089;      // g/mol [origin=calculated method=formula-sum]
-Tc          763.00;      // K   [origin=measured]
-Pc          41.400;      // bar [origin=measured]
-omega       0.4233;      // -   [origin=derived method=lee-kesler]
+Tc          772.95;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          45.902;      // bar [origin=predictive method=joback]
+omega       0.4036;      // -   [origin=derived method=lee-kesler]
 Tb          514.81;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      50731.0;      // J/mol [origin=derived method=Clapeyron]
-Tm          220.30;      // K   [origin=measured]
+Tm          220.30;      // K   [origin=measured doi=10.1021/je034134e]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/acs.jced.5b00064 doi:10.1021/je034173q doi:10.1021/je049950g doi:10.1021/je100803e
     coefficients  (4.5376685  2054.1603  -61.5442);
     Trange        (220.3  534.8);
 }
 liquidDensity
 {
     model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.jct.2005.10.019
     coefficients  (1564.7083 -1.3626041 0.00046282884);
     Trange        (220.3  514.8);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1021/acs.jced.7b00578 doi:10.1021/je034134e doi:10.1021/je034173q doi:10.1021/je050444g
+    //          doi:10.1021/je1005483 doi:10.1021/je900307z
     coefficients  (0  0  4.2008205  0.004151096  -3.6219e-06);
     Trange        (220.3  514.8);
 }
 liquidViscosity
 {
     chemsepEq101   // measured-fit
+    // sources: doi:10.1007/s10765-010-0860-3 doi:10.1016/j.fluid.2006.04.001 doi:10.1016/j.jct.2012.11.020 doi:10.1016/j.jct.2013.08.034
+    //          doi:10.1016/j.jct.2015.08.013 doi:10.1021/je034204h doi:10.1021/je0496903 doi:10.1021/je050183a
+    //          doi:10.1021/je050444g doi:10.1021/je100803e doi:10.1021/je900307z
     {
         A     -11.409861;
         B     1613.8914;
@@ -62,10 +69,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.066946118;
+    A     0.0678491;
     B     0;
-    Tc    763.00;
-    n     0.927951;
+    Tc    792.01;
+    n     1.00192;
     Tmin  220.3;
     Tmax  514.8;
 }

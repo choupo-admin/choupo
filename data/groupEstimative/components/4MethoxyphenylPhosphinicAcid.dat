@@ -11,7 +11,7 @@ InChIKey    VWEAZVFNLFJJSV-UHFFFAOYSA-N;
 MW          172.120;      // g/mol [origin=calculated method=formula-sum]
 Tb          623.59;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      69872.5;      // J/mol [origin=derived method=Clapeyron]
-Tm          387.65;      // K   [origin=measured]
+Tm          387.65;      // K   [origin=measured doi=10.1021/je050377q]
 
 vaporPressure
 {

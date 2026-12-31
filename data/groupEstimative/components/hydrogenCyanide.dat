@@ -9,24 +9,23 @@ formula     CHN;
 reviewStatus interim;
 InChIKey    LELOWRISYMNNSU-UHFFFAOYSA-N;
 MW          27.026;      // g/mol [origin=calculated method=formula-sum]
-Tc          456.85;      // K   [origin=measured]
-Pc          53.950;      // bar [origin=measured]
-omega       0.3875;      // -   [origin=derived method=lee-kesler]
+Tc          475.25;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          59.629;      // bar [origin=predictive method=joback]
+omega       0.2709;      // -   [origin=derived method=lee-kesler]
 Tb          299.13;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      26873.1;      // J/mol [origin=derived method=Clapeyron]
-Tm          259.90;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
     coefficients  (4.2319373  1138.5242  -29.7297);
-    Trange        (259.9  319.1);
+    Trange        (260.0  319.1);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  4.1763931  0.00015125  0);
-    Trange        (259.9  299.1);
+    Trange        (260.0  299.1);
 }
 liquidViscosity
 {
@@ -37,7 +36,7 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  259.9;
+        Tmin  260.0;
         Tmax  299.1;
     }
 }
@@ -50,22 +49,16 @@ liquidThermalConductivity
         C     -0.8082148;
         D     -0.00253376;
         E     0;
-        Tmin  259.9;
+        Tmin  260.0;
         Tmax  299.1;
     }
 }
 surfaceTension   // network, screening only
 {
-    A     0.060401729;
+    A     0.062389912;
     B     0;
-    Tc    456.85;
-    n     0.98212;
-    Tmin  259.9;
+    Tc    475.25;
+    n     1.08446;
+    Tmin  260.0;
     Tmax  299.1;
-}
-idealGasHeatCapacity
-{
-    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
-    coefficients  (-11.625501 0.2082767 -0.00018326845 6.3356044e-08);
-    Trange        (298.15  1000);
 }

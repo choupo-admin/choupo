@@ -9,19 +9,18 @@ formula     C19H18O3;
 reviewStatus interim;
 InChIKey    HYXITZLLTYIPOF-UHFFFAOYSA-N;
 MW          294.350;      // g/mol [origin=calculated method=formula-sum]
-Tm          486.45;      // K   [origin=measured]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  5.8798893  0.0009302  0);
-    Trange        (486.4  550.0);
+    Trange        (490.0  550.0);
 }
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.060311417;
+    A     0.060134666;
     B     0;
     Tc    1153.85;
-    n     1.75298;
-    Tmin  486.4;
+    n     1.74822;
+    Tmin  490.0;
     Tmax  550.0;
 }

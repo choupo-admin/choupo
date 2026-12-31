@@ -11,10 +11,10 @@ InChIKey    ONQTYXMNAYCRAZ-UHFFFAOYSA-N;
 MW          298.346;      // g/mol [origin=calculated method=formula-sum]
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.12619085;
+    A     0.12619117;
     B     0;
     Tc    1153.85;
-    n     3.44938;
+    n     3.44939;
     Tmin  200.0;
     Tmax  550.0;
 }

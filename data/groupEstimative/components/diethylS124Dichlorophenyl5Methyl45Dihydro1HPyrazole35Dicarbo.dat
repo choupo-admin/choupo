@@ -9,7 +9,7 @@ formula     C16H18Cl2N2O4;
 reviewStatus interim;
 InChIKey    OPGCOAPTHCZZIW-INIZCTEOSA-N;
 MW          373.230;      // g/mol [origin=calculated method=formula-sum]
-Tm          303.60;      // K   [origin=measured]
+Tm          303.60;      // K   [origin=measured doi=10.1021/acs.jced.7b00819]
 liquidDensity
 {
     model         polynomial;   // network, screening only

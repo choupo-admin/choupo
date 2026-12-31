@@ -9,23 +9,22 @@ formula     C21H24FNO2;
 reviewStatus interim;
 InChIKey    FEFFZKPQSVTBAY-UHFFFAOYSA-N;
 MW          341.426;      // g/mol [origin=calculated method=formula-sum]
-Tm          398.95;      // K   [origin=measured]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
-    coefficients  (0  0  6.2640661  0.00062128  0);
-    Trange        (398.9  550.0);
+    coefficients  (0  0  6.2640641  0.00062128  0);
+    Trange        (400.0  550.0);
 }
 liquidViscosity
 {
     chemsepEq101   // network, screening only
     {
-        A     -18.282652;
-        B     5095.7031;
+        A     -18.282642;
+        B     5095.6992;
         C     0;
         D     0;
         E     1;
-        Tmin  398.9;
+        Tmin  400.0;
         Tmax  550.0;
     }
 }
@@ -35,20 +34,20 @@ liquidThermalConductivity
     {
         A     0;
         B     0;
-        C     -1.8023848;
-        D     -0.00013826;
+        C     -1.8023836;
+        D     -0.00013827;
         E     0;
-        Tmin  398.9;
+        Tmin  400.0;
         Tmax  550.0;
     }
 }
 surfaceTension   // network, screening only
 {
-    A     0.072598933;
+    A     0.07253089;
     B     0;
     Tc    1153.85;
-    n     2.26161;
-    Tmin  398.9;
+    n     2.25999;
+    Tmin  400.0;
     Tmax  550.0;
 }
 idealGasHeatCapacity

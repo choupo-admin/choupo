@@ -10,20 +10,20 @@ reviewStatus interim;
 CAS         84371-65-3;
 InChIKey    VKHAHZOOUSRJNA-GCNJZUOMSA-N;
 MW          429.604;      // g/mol [origin=calculated method=formula-sum]
-Tm          465.50;      // K   [origin=measured]
+Tm          465.45;      // K   [origin=measured doi=10.1021/acs.jced.8b01062]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
-    coefficients  (0  0  6.853558  -0.00039772  0);
-    Trange        (465.5  550.0);
+    coefficients  (0  0  6.853564  -0.00039772  0);
+    Trange        (465.4  550.0);
 }
 surfaceTension   // network, screening only
 {
-    A     0.084110926;
+    A     0.084117256;
     B     0;
     Tc    1153.85;
-    n     3.00757;
-    Tmin  465.5;
+    n     3.00771;
+    Tmin  465.4;
     Tmax  550.0;
 }
 idealGasHeatCapacity

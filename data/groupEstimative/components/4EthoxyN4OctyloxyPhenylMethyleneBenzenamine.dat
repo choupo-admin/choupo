@@ -9,29 +9,28 @@ formula     C23H31NO2;
 reviewStatus interim;
 InChIKey    SVHCJERRCACGFQ-UHFFFAOYSA-N;
 MW          353.506;      // g/mol [origin=calculated method=formula-sum]
-Tm          395.55;      // K   [origin=measured]
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1316.5797 -1.0584445 0.00032085677);
-    Trange        (395.6  550.0);
+    coefficients  (1316.4321 -1.057843 0.00032024417);
+    Trange        (400.0  550.0);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
-    coefficients  (0  0  6.1878396  0.00095823  0);
-    Trange        (395.6  550.0);
+    coefficients  (0  0  6.1878416  0.00095823  0);
+    Trange        (400.0  550.0);
 }
 liquidViscosity
 {
     chemsepEq101   // network, screening only
     {
-        A     -15.42272;
-        B     3716.3611;
+        A     -15.422731;
+        B     3716.365;
         C     0;
         D     0;
         E     1;
-        Tmin  395.6;
+        Tmin  400.0;
         Tmax  550.0;
     }
 }
@@ -41,20 +40,20 @@ liquidThermalConductivity
     {
         A     0;
         B     0;
-        C     -1.8575912;
-        D     -0.00014894;
+        C     -1.857587;
+        D     -0.00014895;
         E     0;
-        Tmin  395.6;
+        Tmin  400.0;
         Tmax  550.0;
     }
 }
 surfaceTension   // network, screening only
 {
-    A     0.066863656;
+    A     0.066606124;
     B     0;
     Tc    1153.85;
-    n     2.18826;
-    Tmin  395.6;
+    n     2.18153;
+    Tmin  400.0;
     Tmax  550.0;
 }
 idealGasHeatCapacity

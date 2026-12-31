@@ -11,11 +11,10 @@ InChIKey    ZRALSGWEFCBTJO-UHFFFAOYSA-N;
 MW          59.072;      // g/mol [origin=calculated method=formula-sum]
 Tb          526.46;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      59734.9;      // J/mol [origin=derived method=Clapeyron]
-Tm          368.65;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
     coefficients  (5.0319786  2244.067  -79.9874);
-    Trange        (368.6  546.5);
+    Trange        (370.0  546.5);
 }

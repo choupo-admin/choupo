@@ -9,12 +9,11 @@ formula     C32H28N2;
 reviewStatus interim;
 InChIKey    FQNVFRPAQRVHKO-UHFFFAOYSA-N;
 MW          440.590;      // g/mol [origin=calculated method=formula-sum]
-Tm          463.50;      // K   [origin=measured]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  6.2547737  0.00079974  0);
-    Trange        (463.5  550.0);
+    Trange        (470.0  550.0);
 }
 liquidViscosity
 {
@@ -25,16 +24,16 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  463.5;
+        Tmin  470.0;
         Tmax  550.0;
     }
 }
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.077715944;
+    A     0.077112304;
     B     0;
     Tc    1153.85;
-    n     2.65647;
-    Tmin  463.5;
+    n     2.64359;
+    Tmin  470.0;
     Tmax  550.0;
 }

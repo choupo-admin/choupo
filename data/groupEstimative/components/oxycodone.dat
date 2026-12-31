@@ -10,12 +10,11 @@ reviewStatus interim;
 CAS         76-42-6;
 InChIKey    BRUQQQPBMZOVGD-XFKAJCMBSA-N;
 MW          315.369;      // g/mol [origin=calculated method=formula-sum]
-Tm          495.10;      // K   [origin=measured]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  6.2493823  0.00033914  0);
-    Trange        (495.1  550.0);
+    Trange        (500.0  550.0);
 }
 idealGasHeatCapacity
 {

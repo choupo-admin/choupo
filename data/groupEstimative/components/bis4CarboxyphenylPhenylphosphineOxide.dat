@@ -9,4 +9,3 @@ formula     C20H15O5P;
 reviewStatus interim;
 InChIKey    UVTXHAOLTBFLDL-UHFFFAOYSA-N;
 MW          366.309;      // g/mol [origin=calculated method=formula-sum]
-Tm          610.60;      // K   [origin=measured]

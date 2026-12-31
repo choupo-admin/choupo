@@ -14,36 +14,35 @@ Pc          10.027;      // bar [origin=predictive method=joback]
 omega       0.9402;      // -   [origin=derived method=lee-kesler]
 Tb          704.66;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      69282.5;      // J/mol [origin=derived method=Clapeyron]
-Tm          343.00;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
     coefficients  (3.9319232  2115.1132  -165.945);
-    Trange        (343.0  724.7);
+    Trange        (350.0  724.7);
 }
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1144.7679 -1.0003678 0.00031568077);
-    Trange        (343.0  704.7);
+    coefficients  (1144.427 -0.9991354 0.0003145998);
+    Trange        (350.0  704.7);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
-    coefficients  (0  0  6.1736832  0.00130554  0);
-    Trange        (343.0  704.7);
+    coefficients  (0  0  6.1736704  0.00130558  0);
+    Trange        (350.0  704.7);
 }
 liquidViscosity
 {
     chemsepEq101   // network, expected within the project tolerance
     {
-        A     -13.935091;
-        B     3182.9092;
+        A     -13.935109;
+        B     3182.9141;
         C     0;
         D     0;
         E     1;
-        Tmin  343.0;
+        Tmin  350.0;
         Tmax  704.7;
     }
 }
@@ -53,20 +52,20 @@ liquidThermalConductivity
     {
         A     0;
         B     0;
-        C     -1.3574536;
-        D     -0.00136687;
+        C     -1.3574482;
+        D     -0.00136689;
         E     0;
-        Tmin  343.0;
+        Tmin  350.0;
         Tmax  704.7;
     }
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.054264463;
+    A     0.053792138;
     B     0;
     Tc    1084.09;
-    n     1.98367;
-    Tmin  343.0;
+    n     1.97297;
+    Tmin  350.0;
     Tmax  704.7;
 }
 standardThermochemistry

@@ -9,20 +9,19 @@ formula     C5H10O5;
 reviewStatus interim;
 InChIKey    PYMYPHUHKUWMLA-VPENINKCSA-N;
 MW          150.130;      // g/mol [origin=calculated method=formula-sum]
-Tm          389.92;      // K   [origin=measured]
 liquidDensity
 {
     model         polynomial;   // network, expected within the project tolerance
-    coefficients  (2204.1304 -2.8570241 0.001246692);
-    Trange        (389.9  550.0);
+    coefficients  (2204.1138 -2.8569555 0.0012466215);
+    Trange        (390.0  550.0);
 }
 surfaceTension   // network, screening only
 {
-    A     0.15220251;
+    A     0.15219005;
     B     0;
     Tc    1153.85;
-    n     2.61268;
-    Tmin  389.9;
+    n     2.61253;
+    Tmin  390.0;
     Tmax  550.0;
 }
 idealGasHeatCapacity

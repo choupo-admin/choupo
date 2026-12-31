@@ -9,4 +9,4 @@ formula     C33H42O19;
 reviewStatus interim;
 InChIKey    IYVFNTXFRYQLRP-VVSTWUKXSA-N;
 MW          742.680;      // g/mol [origin=calculated method=formula-sum]
-Tm          441.83;      // K   [origin=measured]
+Tm          441.83;      // K   [origin=measured doi=10.1016/j.jct.2016.09.015]

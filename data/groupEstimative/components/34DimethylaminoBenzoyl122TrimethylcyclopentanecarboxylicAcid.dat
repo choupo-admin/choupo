@@ -9,19 +9,18 @@ formula     C18H25NO3;
 reviewStatus interim;
 InChIKey    DDXBYHJLXJRQBO-UHFFFAOYSA-N;
 MW          303.402;      // g/mol [origin=calculated method=formula-sum]
-Tm          445.00;      // K   [origin=measured]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  6.15379  0.00043272  0);
-    Trange        (445.0  550.0);
+    Trange        (450.0  550.0);
 }
 surfaceTension   // network, screening only
 {
-    A     0.058793465;
+    A     0.058557928;
     B     0;
     Tc    1153.85;
-    n     1.8442;
-    Tmin  445.0;
+    n     1.83747;
+    Tmin  450.0;
     Tmax  550.0;
 }

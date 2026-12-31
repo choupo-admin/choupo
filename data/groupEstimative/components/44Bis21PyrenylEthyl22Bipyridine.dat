@@ -9,4 +9,3 @@ formula     C46H32N2;
 reviewStatus interim;
 InChIKey    LVWAEYZPTOUYPX-UHFFFAOYSA-N;
 MW          612.776;      // g/mol [origin=calculated method=formula-sum]
-Tm          506.20;      // K   [origin=measured]

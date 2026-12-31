@@ -9,7 +9,7 @@ formula     C30H45NO2;
 reviewStatus interim;
 InChIKey    AAULUFSAWWGLSU-UHFFFAOYSA-N;
 MW          451.695;      // g/mol [origin=calculated method=formula-sum]
-Tm          385.85;      // K   [origin=measured]
+Tm          385.85;      // K   [origin=measured doi=10.1016/j.tca.2009.03.004]
 liquidDensity
 {
     model         polynomial;   // network, screening only

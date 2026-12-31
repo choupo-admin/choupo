@@ -68,9 +68,3 @@ surfaceTension   // network, screening only
     Tmin  220.0;
     Tmax  362.2;
 }
-idealGasHeatCapacity
-{
-    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
-    coefficients  (45.492518 0.10962749 -0.00014013873 6.3367257e-08);
-    Trange        (298.15  1000);
-}

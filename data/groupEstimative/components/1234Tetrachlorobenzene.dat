@@ -15,25 +15,25 @@ Pc          36.465;      // bar [origin=predictive method=joback]
 omega       0.4253;      // -   [origin=derived method=lee-kesler]
 Tb          534.36;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      48815.8;      // J/mol [origin=derived method=Clapeyron]
-Tm          319.85;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
     coefficients  (4.201132  1971.09  -64.5397);
-    Trange        (319.9  554.4);
+    Trange        (320.0  554.4);
 }
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1880.9794 -1.1058506 0.00026518393);
-    Trange        (319.9  534.4);
+    coefficients  (1880.977 -1.1058397 0.00026517182);
+    Trange        (320.0  534.4);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1021/je600573w
     coefficients  (0  0  5.1770953  0.00073247  0);
-    Trange        (319.9  534.4);
+    Trange        (320.0  534.4);
 }
 liquidViscosity
 {
@@ -44,7 +44,7 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  319.9;
+        Tmin  320.0;
         Tmax  534.4;
     }
 }
@@ -57,17 +57,17 @@ liquidThermalConductivity
         C     -1.9727568;
         D     -0.00087226;
         E     0;
-        Tmin  319.9;
+        Tmin  320.0;
         Tmax  534.4;
     }
 }
 surfaceTension   // network, screening only
 {
-    A     0.05950156;
+    A     0.059493217;
     B     0;
     Tc    822.09;
-    n     0.980293;
-    Tmin  319.9;
+    n     0.980129;
+    Tmin  320.0;
     Tmax  534.4;
 }
 idealGasHeatCapacity
@@ -81,7 +81,7 @@ standardThermochemistry
     origin    predictive;
     dHf_298   -26092.0;      // J/mol ideal gas [network, indicative only]
     s_298     387.128;      // J/(mol K) absolute [network, screening only]
-    vaporisation { dH_298 60100.0; }
+    vaporisation { dH_298 61467.0; }
 }
 groups
 {

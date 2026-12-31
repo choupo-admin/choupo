@@ -19,27 +19,29 @@ HvapTb      49860.7;      // J/mol [origin=derived method=Clapeyron]
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.jct.2018.06.017
     coefficients  (4.2760881  2017.6367  -64.3236);
     Trange        (260.0  556.8);
 }
 liquidDensity
 {
     model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.jct.2018.08.015
     coefficients  (1134.3588 -0.87602124 0.00026598914);
     Trange        (260.0  536.8);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
-    coefficients  (0  0  5.440028  0.00150526  0);
+    coefficients  (0  0  5.4400238  0.00150527  0);
     Trange        (260.0  536.8);
 }
 liquidViscosity
 {
     chemsepEq101   // network, screening only
     {
-        A     -12.721587;
-        B     2240.896;
+        A     -12.721559;
+        B     2240.8853;
         C     0;
         D     0;
         E     1;
@@ -53,8 +55,8 @@ liquidThermalConductivity
     {
         A     0;
         B     0;
-        C     -1.7991462;
-        D     -0.00096469;
+        C     -1.799143;
+        D     -0.0009647;
         E     0;
         Tmin  260.0;
         Tmax  536.8;
@@ -62,7 +64,7 @@ liquidThermalConductivity
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.048894716;
+    A     0.048894914;
     B     0;
     Tc    825.84;
     n     1.16077;

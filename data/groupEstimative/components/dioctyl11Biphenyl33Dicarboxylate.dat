@@ -9,25 +9,25 @@ formula     C30H42O4;
 reviewStatus interim;
 InChIKey    ZNUPLXOKYOKFBJ-UHFFFAOYSA-N;
 MW          466.662;      // g/mol [origin=calculated method=formula-sum]
-Tm          302.15;      // K   [origin=measured]
+Tm          302.15;      // K   [origin=measured doi=10.1016/j.fluid.2005.09.019]
 liquidDensity
 {
     model         polynomial;   // network, expected within the project tolerance
-    coefficients  (1301.5937 -1.075623 0.00034037305);
+    coefficients  (1301.5911 -1.0756095 0.00034036589);
     Trange        (302.1  550.0);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
-    coefficients  (0  0  6.5390671  0.00075989  0);
+    coefficients  (0  0  6.5390607  0.00075991  0);
     Trange        (302.1  550.0);
 }
 liquidViscosity
 {
     chemsepEq101   // network, screening only
     {
-        A     -16.721851;
-        B     4334.6665;
+        A     -16.721815;
+        B     4334.6548;
         C     0;
         D     0;
         E     1;
@@ -41,8 +41,8 @@ liquidThermalConductivity
     {
         A     0;
         B     0;
-        C     -1.802442;
-        D     -0.00028855;
+        C     -1.8024388;
+        D     -0.00028856;
         E     0;
         Tmin  302.1;
         Tmax  550.0;
@@ -50,10 +50,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only
 {
-    A     0.074519545;
+    A     0.07451903;
     B     0;
     Tc    1153.85;
-    n     2.72473;
+    n     2.72471;
     Tmin  302.1;
     Tmax  550.0;
 }

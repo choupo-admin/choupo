@@ -9,4 +9,4 @@ formula     C36H24N2;
 reviewStatus interim;
 InChIKey    VFUDMQLBKNMONU-UHFFFAOYSA-N;
 MW          484.602;      // g/mol [origin=calculated method=formula-sum]
-Tm          554.42;      // K   [origin=measured]
+Tm          555.35;      // K   [origin=measured doi=10.1021/acs.jced.8b00536]

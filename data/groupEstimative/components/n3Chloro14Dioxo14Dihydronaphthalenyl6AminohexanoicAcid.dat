@@ -9,18 +9,17 @@ formula     C16H16ClNO4;
 reviewStatus interim;
 InChIKey    WUGRHAUOXYTNOA-UHFFFAOYSA-N;
 MW          321.757;      // g/mol [origin=calculated method=formula-sum]
-Tm          384.10;      // K   [origin=measured]
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1725.2752 -1.7698337 0.00064946673);
-    Trange        (384.1  550.0);
+    coefficients  (1724.767 -1.7677274 0.00064730025);
+    Trange        (390.0  550.0);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  6.2217515  0.00055419  0);
-    Trange        (384.1  550.0);
+    Trange        (390.0  550.0);
 }
 liquidThermalConductivity
 {
@@ -31,17 +30,17 @@ liquidThermalConductivity
         C     -1.4469068;
         D     -0.00080966;
         E     0;
-        Tmin  384.1;
+        Tmin  390.0;
         Tmax  550.0;
     }
 }
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.09730866;
+    A     0.0966823;
     B     0;
     Tc    1153.85;
-    n     2.81582;
-    Tmin  384.1;
+    n     2.80447;
+    Tmin  390.0;
     Tmax  550.0;
 }
 idealGasHeatCapacity

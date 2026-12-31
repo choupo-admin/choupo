@@ -9,13 +9,12 @@ formula     C28H20S;
 reviewStatus interim;
 InChIKey    WBSMVAWETYTHTA-UHFFFAOYSA-N;
 MW          388.528;      // g/mol [origin=calculated method=formula-sum]
-Tm          595.20;      // K   [origin=measured]
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.064242801;
+    A     0.063351897;
     B     0;
     Tc    1153.85;
-    n     2.08824;
-    Tmin  595.2;
-    Tmax  625.2;
+    n     2.06978;
+    Tmin  600.0;
+    Tmax  630.0;
 }

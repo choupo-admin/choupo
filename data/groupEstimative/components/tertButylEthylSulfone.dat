@@ -34,7 +34,7 @@ liquidViscosity
 {
     chemsepEq101   // network, screening only
     {
-        A     -13.185466;
+        A     -13.185464;
         B     2438.2209;
         C     0;
         D     0;
@@ -58,17 +58,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only
 {
-    A     0.046877084;
+    A     0.046877012;
     B     0;
     Tc    804.26;
-    n     0.875013;
+    n     0.875009;
     Tmin  390.0;
     Tmax  522.8;
-}
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -491400.0;      // J/mol ideal gas [measured]
-    s_298     432.401;      // J/(mol K) absolute [network, screening only]
-    vaporisation { dH_298 66465.0; }
 }

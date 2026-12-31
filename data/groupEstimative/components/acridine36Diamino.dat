@@ -12,6 +12,6 @@ MW          209.252;      // g/mol [origin=calculated method=formula-sum]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
-    coefficients  (0  0  5.6333876  0.00109472  0);
+    coefficients  (0  0  5.6333866  0.00109472  0);
     Trange        (560.0  590.0);
 }

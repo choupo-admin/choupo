@@ -9,4 +9,3 @@ formula     C11H9ClN4O2;
 reviewStatus interim;
 InChIKey    BRICYXSLNPYIHP-UHFFFAOYSA-N;
 MW          264.669;      // g/mol [origin=calculated method=formula-sum]
-Tm          578.20;      // K   [origin=measured]

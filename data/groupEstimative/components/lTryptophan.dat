@@ -19,7 +19,7 @@ vaporPressure
 {
     model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
     coefficients  (4.3078503  2391.5117  -170.192);
-    Trange        (618.4  746.1);
+    Trange        (620.0  746.1);
 }
 standardThermochemistry
 {

@@ -15,36 +15,38 @@ Pc          32.728;      // bar [origin=predictive method=joback]
 omega       0.5895;      // -   [origin=derived method=lee-kesler]
 Tb          553.72;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      56005.2;      // J/mol [origin=derived method=Clapeyron]
-Tm          243.12;      // K   [origin=measured]
+Tm          242.05;      // K   [origin=measured doi=10.1016/j.jct.2007.03.005]
 
 vaporPressure
 {
     model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
     coefficients  (4.5522308  2166.4924  -77.2014);
-    Trange        (243.1  573.7);
+    Trange        (242.1  573.7);
 }
 liquidDensity
 {
     model         polynomial;   // measured-fit
-    coefficients  (1246.2368 -0.97106873 0.00029690728);
-    Trange        (243.1  553.7);
+    // sources: doi:10.1021/acs.jced.6b00718
+    coefficients  (1246.2605 -0.97118237 0.0002970389);
+    Trange        (242.1  553.7);
 }
 liquidHeatCapacity
 {
-    model         chemsepCp16;   // measured-fit
-    coefficients  (0  0  4.7664778  0.00154508  0);
-    Trange        (243.1  553.7);
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7798658  0.00154508  0);
+    Trange        (242.1  553.7);
 }
 liquidViscosity
 {
     chemsepEq101   // measured-fit
+    // sources: doi:10.1021/acs.jced.6b00718
     {
         A     -12.356026;
         B     2163.756;
         C     0;
         D     0;
         E     1;
-        Tmin  243.1;
+        Tmin  242.1;
         Tmax  553.7;
     }
 }
@@ -57,17 +59,17 @@ liquidThermalConductivity
         C     -1.4112336;
         D     -0.00095722;
         E     0;
-        Tmin  243.1;
+        Tmin  242.1;
         Tmax  553.7;
     }
 }
 surfaceTension   // network, screening only
 {
-    A     0.067800702;
+    A     0.067850087;
     B     0;
     Tc    851.87;
-    n     0.899807;
-    Tmin  243.1;
+    n     0.90072;
+    Tmin  242.1;
     Tmax  553.7;
 }
 idealGasHeatCapacity

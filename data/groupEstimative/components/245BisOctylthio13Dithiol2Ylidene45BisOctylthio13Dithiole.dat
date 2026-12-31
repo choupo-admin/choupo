@@ -9,19 +9,18 @@ formula     C38H68S8;
 reviewStatus interim;
 InChIKey    XHPONLZIAMCCOT-UHFFFAOYSA-N;
 MW          781.442;      // g/mol [origin=calculated method=formula-sum]
-Tm          322.50;      // K   [origin=measured]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  7.2431863  0.00068507  0);
-    Trange        (322.5  550.0);
+    Trange        (330.0  550.0);
 }
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.16375355;
+    A     0.16151084;
     B     0;
     Tc    1153.85;
-    n     5.27495;
-    Tmin  322.5;
+    n     5.24951;
+    Tmin  330.0;
     Tmax  550.0;
 }

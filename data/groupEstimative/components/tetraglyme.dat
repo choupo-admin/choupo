@@ -10,8 +10,8 @@ reviewStatus interim;
 CAS         143-24-8;
 InChIKey    ZUHZGEOKBKGPSW-UHFFFAOYSA-N;
 MW          222.281;      // g/mol [origin=calculated method=formula-sum]
-Tc          726.60;      // K   [origin=measured]
-Pc          19.800;      // bar [origin=measured]
+Tc          726.60;      // K   [origin=measured doi=10.1021/acs.jced.8b00298]
+Pc          19.800;      // bar [origin=measured doi=10.1021/acs.jced.8b00298]
 omega       0.8088;      // -   [origin=derived method=lee-kesler]
 Tb          553.76;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      60064.6;      // J/mol [origin=derived method=Clapeyron]
@@ -25,18 +25,24 @@ vaporPressure
 liquidDensity
 {
     model         polynomial;   // measured-fit
+    // sources: doi:10.1007/s10765-013-1469-0 doi:10.1016/j.fluid.2010.08.014 doi:10.1016/j.fluid.2014.04.002 doi:10.1016/j.jct.2007.05.006
+    //          doi:10.1016/j.jct.2010.09.008 doi:10.1016/j.tca.2012.10.024 doi:10.1021/acs.jced.5b00662 doi:10.1021/acs.jced.6b00596
+    //          doi:10.1021/je0302304 doi:10.1021/je034056v doi:10.1021/je049788h doi:10.1021/je049903o
+    //          doi:10.1021/je100757w doi:10.1021/je800503d
     coefficients  (1302.5197 -1.0567489 0.00021775354);
     Trange        (250.0  553.8);
 }
 liquidHeatCapacity
 {
-    model         chemsepCp16;   // measured-fit
-    coefficients  (0  0  5.9018911  0.0007606  0);
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.7904871  0.0009531  0);
     Trange        (250.0  553.8);
 }
 liquidViscosity
 {
     chemsepEq101   // measured-fit
+    // sources: doi:10.1007/s10765-013-1469-0 doi:10.1016/j.fluid.2010.08.014 doi:10.1016/j.fluid.2014.04.002 doi:10.1021/acs.jced.5b00662
+    //          doi:10.1021/je049788h
     {
         A     -12.222942;
         B     1946.9311;
@@ -50,6 +56,7 @@ liquidViscosity
 liquidThermalConductivity
 {
     chemsepEq16   // measured-fit
+    // sources: doi:10.1021/je900641w
     {
         A     0;
         B     0;
@@ -62,6 +69,7 @@ liquidThermalConductivity
 }
 surfaceTension   // measured-fit
 {
+    // sources: doi:10.1021/je100757w
     A     0.050541118;
     B     0;
     Tc    726.60;

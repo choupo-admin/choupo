@@ -13,66 +13,65 @@ MW          370.770;      // g/mol [origin=calculated method=formula-sum]
 // no Joback value: the groups below do not cover the whole molecule
 Tb          479.70;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      45613.1;      // J/mol [origin=derived method=Clapeyron]
-Tm          232.42;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/je050173+ doi:10.1021/je100835n
     coefficients  (4.5146344  1963.5278  -44.2194);
-    Trange        (232.4  499.7);
+    Trange        (240.0  499.7);
 }
 liquidDensity
 {
     model         polynomial;   // measured-fit
-    coefficients  (1273.5861 -1.0602587 -5.045038e-05);
-    Trange        (232.4  479.7);
+    // sources: doi:10.1021/je050173+
+    coefficients  (1274.6177 -1.0657737 -4.3273891e-05);
+    Trange        (240.0  479.7);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1021/je050173+
     coefficients  (0  0  6.2188552  0.000904964  -2.946e-07);
-    Trange        (232.4  479.7);
+    Trange        (240.0  479.7);
 }
 liquidViscosity
 {
     chemsepEq101   // measured-fit
+    // sources: doi:10.1021/je050173+
     {
         A     -11.759115;
         B     1848.5235;
         C     0;
         D     0;
         E     1;
-        Tmin  232.4;
+        Tmin  240.0;
         Tmax  479.7;
     }
 }
 liquidThermalConductivity
 {
     chemsepEq16   // measured-fit
+    // sources: doi:10.1021/je050173+
     {
         A     0;
         B     0;
         C     -1.562996;
         D     -0.00168635;
         E     0;
-        Tmin  232.4;
+        Tmin  240.0;
         Tmax  479.7;
     }
 }
 surfaceTension   // measured-fit
 {
-    A     0.046577826;
+    // sources: doi:10.1021/je050173+
+    A     0.047353991;
     B     0;
     Tc    737.99;
-    n     1.90426;
-    Tmin  232.4;
+    n     1.92456;
+    Tmin  240.0;
     Tmax  479.7;
-}
-idealGasHeatCapacity
-{
-    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
-    coefficients  (281.08974 0.26549438 0.0015424691 -1.0644694e-06);
-    Trange        (298.15  1000);
 }
 groups
 {

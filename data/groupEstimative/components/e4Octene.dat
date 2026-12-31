@@ -9,7 +9,7 @@ formula     C8H16;
 reviewStatus interim;
 InChIKey    IRUCBBFNLDIMIK-BQYQJAHWSA-N;
 MW          112.216;      // g/mol [origin=calculated method=formula-sum]
-Tc          566.30;      // K   [origin=measured]
+Tc          566.30;      // K   [origin=measured doi=10.1021/je0341357]
 Pc          26.735;      // bar [origin=predictive method=joback]
 omega       0.4124;      // -   [origin=derived method=lee-kesler]
 Tb          395.69;      // K   [origin=derived method=vapour-pressure law]
@@ -79,5 +79,5 @@ standardThermochemistry
     origin    predictive;
     dHf_298   -93478.5;      // J/mol ideal gas [network, indicative only]
     s_298     460.911;      // J/(mol K) absolute [network, expected within the project tolerance]
-    vaporisation { dH_298 39700.0; }
+    vaporisation { dH_298 41485.7; }
 }

@@ -10,8 +10,8 @@ reviewStatus interim;
 CAS         355-17-9;
 InChIKey    XJYXROGTQYHLTH-UHFFFAOYSA-N;
 MW          212.064;      // g/mol [origin=calculated method=formula-sum]
-Tc          476.55;      // K   [origin=measured]
-Pc          25.780;      // bar [origin=measured]
+Tc          476.55;      // K   [origin=measured doi=10.1021/je020210m]
+Pc          25.780;      // bar [origin=measured doi=10.1021/je020210m]
 omega       0.4665;      // -   [origin=derived method=lee-kesler]
 Tb          337.59;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      32113.0;      // J/mol [origin=derived method=Clapeyron]
@@ -19,6 +19,7 @@ HvapTb      32113.0;      // J/mol [origin=derived method=Clapeyron]
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/je020210m
     coefficients  (4.0339655  1102.4968  -63.8973);
     Trange        (230.0  357.6);
 }

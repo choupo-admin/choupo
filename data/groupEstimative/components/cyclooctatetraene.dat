@@ -14,25 +14,24 @@ Pc          41.409;      // bar [origin=predictive method=joback]
 omega       0.2329;      // -   [origin=derived method=lee-kesler]
 Tb          414.09;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      37619.5;      // J/mol [origin=derived method=Clapeyron]
-Tm          268.50;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
     coefficients  (4.1029597  1464.9349  -56.5526);
-    Trange        (268.5  434.1);
+    Trange        (270.0  434.1);
 }
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1281.2169 -1.2989523 0.00050628893);
-    Trange        (268.5  414.1);
+    coefficients  (1281.1654 -1.2986607 0.00050588094);
+    Trange        (270.0  414.1);
 }
 liquidHeatCapacity
 {
-    model         chemsepCp16;   // measured-fit
-    coefficients  (0  0  4.7420371  0.00160755  0);
-    Trange        (268.5  414.1);
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7315741  0.00160755  0);
+    Trange        (270.0  414.1);
 }
 liquidViscosity
 {
@@ -43,7 +42,7 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  268.5;
+        Tmin  270.0;
         Tmax  414.1;
     }
 }
@@ -56,28 +55,16 @@ liquidThermalConductivity
         C     -1.6319568;
         D     -0.00080816;
         E     0;
-        Tmin  268.5;
+        Tmin  270.0;
         Tmax  414.1;
     }
 }
 surfaceTension   // network, screening only
 {
-    A     0.064126426;
+    A     0.064008459;
     B     0;
     Tc    644.00;
-    n     0.967907;
-    Tmin  268.5;
+    n     0.965773;
+    Tmin  270.0;
     Tmax  414.1;
-}
-idealGasHeatCapacity
-{
-    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
-    coefficients  (-48.121985 0.72516467 -0.00057468961 1.8904107e-07);
-    Trange        (298.15  1000);
-}
-standardThermochemistry
-{
-    dHf_298   297610.0;      // J/mol ideal gas [measured]
-    s_298     326.770;      // J/(mol K) absolute [measured-fit]
-    vaporisation { dH_298 43100.0; }
 }

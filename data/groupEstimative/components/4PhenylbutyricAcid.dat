@@ -10,30 +10,29 @@ reviewStatus interim;
 CAS         1821-12-1;
 InChIKey    OBKXEAXTFZPCHS-UHFFFAOYSA-N;
 MW          164.204;      // g/mol [origin=calculated method=formula-sum]
-Tc          783.00;      // K   [origin=measured]
-Pc          32.100;      // bar [origin=measured]
+Tc          783.00;      // K   [origin=measured doi=10.1021/je060078g]
+Pc          32.100;      // bar [origin=measured doi=10.1021/je060078g]
 omega       0.6302;      // -   [origin=derived method=lee-kesler]
 Tb          560.67;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      67803.9;      // J/mol [origin=derived method=Clapeyron]
-Tm          324.20;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
     coefficients  (5.0105969  2223.3295  -116.442);
-    Trange        (324.2  580.7);
+    Trange        (330.0  580.7);
 }
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1403.3932 -1.2207909 0.00039913742);
-    Trange        (324.2  560.7);
+    coefficients  (1403.1591 -1.2197762 0.00039805587);
+    Trange        (330.0  560.7);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
     coefficients  (0  0  5.1528405  0.00179994  0);
-    Trange        (324.2  560.7);
+    Trange        (330.0  560.7);
 }
 liquidViscosity
 {
@@ -44,7 +43,7 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  324.2;
+        Tmin  330.0;
         Tmax  560.7;
     }
 }
@@ -57,17 +56,17 @@ liquidThermalConductivity
         C     -1.6452254;
         D     -0.00076383;
         E     0;
-        Tmin  324.2;
+        Tmin  330.0;
         Tmax  560.7;
     }
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.051559263;
+    A     0.051270587;
     B     0;
     Tc    783.00;
-    n     0.766018;
-    Tmin  324.2;
+    n     0.760433;
+    Tmin  330.0;
     Tmax  560.7;
 }
 idealGasHeatCapacity

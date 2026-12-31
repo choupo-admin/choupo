@@ -9,4 +9,4 @@ formula     C7H2Br4N2;
 reviewStatus interim;
 InChIKey    LOEIRDBRYBHAJB-UHFFFAOYSA-N;
 MW          433.723;      // g/mol [origin=calculated method=formula-sum]
-Tm          616.01;      // K   [origin=measured]
+Tm          616.01;      // K   [origin=measured doi=10.1016/j.fluid.2018.09.015]

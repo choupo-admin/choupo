@@ -12,15 +12,15 @@ MW          245.234;      // g/mol [origin=calculated method=formula-sum]
 liquidDensity
 {
     model         polynomial;   // network, expected within the project tolerance
-    coefficients  (2252.4088 -3.0908061 0.001372304);
+    coefficients  (2252.4125 -3.0907969 0.0013722954);
     Trange        (480.0  550.0);
 }
 surfaceTension   // network, screening only
 {
-    A     0.13028632;
+    A     0.13028688;
     B     0;
     Tc    1153.85;
-    n     2.97869;
+    n     2.97871;
     Tmin  480.0;
     Tmax  550.0;
 }

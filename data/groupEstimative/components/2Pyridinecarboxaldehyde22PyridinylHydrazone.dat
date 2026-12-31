@@ -9,7 +9,7 @@ formula     C11H10N4;
 reviewStatus interim;
 InChIKey    KYDLWVBNCQERCD-NTEUORMPSA-N;
 MW          198.229;      // g/mol [origin=calculated method=formula-sum]
-Tm          455.30;      // K   [origin=measured]
+Tm          455.30;      // K   [origin=measured doi=10.1021/je400557z]
 liquidDensity
 {
     model         polynomial;   // network, screening only

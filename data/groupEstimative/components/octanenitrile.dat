@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         124-12-9;
 InChIKey    YSIMAPNUZAVQER-UHFFFAOYSA-N;
 MW          125.215;      // g/mol [origin=calculated method=formula-sum]
-Tc          674.40;      // K   [origin=measured]
-Pc          28.500;      // bar [origin=measured]
-omega       0.4822;      // -   [origin=derived method=lee-kesler]
+Tc          656.63;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          24.727;      // bar [origin=predictive method=joback]
+omega       0.5664;      // -   [origin=derived method=lee-kesler]
 Tb          475.10;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      47602.7;      // J/mol [origin=derived method=Clapeyron]
 
@@ -62,10 +62,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only
 {
-    A     0.058808687;
+    A     0.061742042;
     B     0;
-    Tc    674.40;
-    n     1.2104;
+    Tc    730.92;
+    n     1.44141;
     Tmin  230.0;
     Tmax  475.1;
 }
@@ -78,9 +78,8 @@ idealGasHeatCapacity
 standardThermochemistry
 {
     origin    predictive;
-    dHf_298   -50600.0;      // J/mol ideal gas [measured]
-    s_298     483.290;      // J/(mol K) absolute [network, screening only]
-    vaporisation { dH_298 56250.0; }
+    dHf_298   -43570.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     473.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=149660.0
 }
 groups
 {

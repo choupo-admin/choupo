@@ -9,7 +9,7 @@ formula     C17H19N3O2S;
 reviewStatus interim;
 InChIKey    XURCIPRUUASYLR-UHFFFAOYSA-N;
 MW          329.418;      // g/mol [origin=calculated method=formula-sum]
-Tm          392.15;      // K   [origin=measured]
+Tm          392.15;      // K   [origin=measured doi=10.1016/j.fluid.2015.07.038]
 liquidDensity
 {
     model         polynomial;   // network, screening only

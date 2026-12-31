@@ -16,7 +16,7 @@ CAS         807-28-3;
 InChIKey    RFGGTTPASBFBTB-UHFFFAOYSA-N;
 jobackIncomplete   true;   // group atoms do not close the formula
 MW          410.663;      // g/mol [origin=calculated method=formula-sum]
-Tm          322.43;      // K   [origin=measured]
+Tm          322.85;      // K   [origin=measured doi=10.1016/j.tca.2012.04.033]
 // no Joback value: the groups below do not cover the whole molecule
 
 groups

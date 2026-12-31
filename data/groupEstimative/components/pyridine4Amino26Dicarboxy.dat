@@ -12,7 +12,7 @@ MW          182.135;      // g/mol [origin=calculated method=formula-sum]
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (2743.7185 -4.4805858 0.0024479006);
+    coefficients  (2743.7262 -4.4806178 0.0024479258);
     Trange        (200.0  550.0);
 }
 standardThermochemistry

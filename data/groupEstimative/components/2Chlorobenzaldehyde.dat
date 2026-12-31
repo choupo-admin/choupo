@@ -10,6 +10,7 @@ reviewStatus interim;
 CAS         89-98-5;
 InChIKey    FPYUJUBAXZAQNL-UHFFFAOYSA-N;
 MW          140.566;      // g/mol [origin=calculated method=formula-sum]
+// no Joback value: the groups below do not cover the whole molecule
 Tc          707.34;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          42.330;      // bar [origin=predictive method=joback]
 omega       0.4535;      // -   [origin=derived method=lee-kesler]
@@ -38,8 +39,8 @@ liquidViscosity
 {
     chemsepEq101   // network, expected within the project tolerance
     {
-        A     -10.959305;
-        B     1408.0002;
+        A     -10.959306;
+        B     1408.0007;
         C     0;
         D     0;
         E     1;
@@ -62,7 +63,7 @@ liquidThermalConductivity
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.061886333;
+    A     0.061886395;
     B     0;
     Tc    737.70;
     n     0.83935;
@@ -74,13 +75,6 @@ idealGasHeatCapacity
     model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
     coefficients  (-23.334053 0.64812457 -0.00053236262 1.774194e-07);
     Trange        (298.15  1000);
-}
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -62700.0;      // J/mol ideal gas [measured]
-    s_298     365.583;      // J/(mol K) absolute [network, screening only]
-    vaporisation { dH_298 56789.0; }
 }
 groups
 {

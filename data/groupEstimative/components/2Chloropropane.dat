@@ -10,12 +10,11 @@ reviewStatus interim;
 CAS         75-29-6;
 InChIKey    ULYZAYCEDJDHCC-UHFFFAOYSA-N;
 MW          78.539;      // g/mol [origin=calculated method=formula-sum]
-Tc          483.20;      // K   [origin=measured]
-Pc          42.600;      // bar [origin=measured]
-omega       0.1853;      // -   [origin=derived method=lee-kesler]
+Tc          481.62;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          42.441;      // bar [origin=predictive method=joback]
+omega       0.1945;      // -   [origin=derived method=lee-kesler]
 Tb          305.41;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      27605.9;      // J/mol [origin=derived method=Clapeyron]
-Tm          155.90;      // K   [origin=measured]
 
 vaporPressure
 {
@@ -26,6 +25,7 @@ vaporPressure
 liquidDensity
 {
     model         polynomial;   // measured-fit
+    // sources: doi:10.1021/je3003805
     coefficients  (1338.653 -1.9354089 0.0010637664);
     Trange        (200.0  305.4);
 }
@@ -63,24 +63,24 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only
 {
-    A     0.083211991;
+    A     0.083006267;
     B     0;
-    Tc    483.20;
-    n     1.55973;
+    Tc    481.62;
+    n     1.54872;
     Tmin  200.0;
     Tmax  305.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
-    coefficients  (-5.7190448 0.38177232 -0.00025571666 7.3392187e-08);
-    Trange        (298.15  1000);
+    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
+    coefficients  (11.37 0.30154 -0.000163 3.3e-08);
+    Trange        (200 1000);
 }
 standardThermochemistry
 {
-    dHf_298   -144900.0;      // J/mol ideal gas [measured]
-    s_298     304.180;      // J/(mol K) absolute [measured-fit]
-    vaporisation { dH_298 26900.0; }
+    origin    predictive;
+    dHf_298   -126270.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     296.76;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-39990.0
 }
 groups
 {

@@ -24,6 +24,7 @@ liquidHeatCapacity
 liquidViscosity
 {
     chemsepEq101   // measured-fit
+    // sources: doi:10.1021/je800439e
     {
         A     -29.898779;
         B     9218.2469;

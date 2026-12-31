@@ -13,12 +13,13 @@ MW          196.293;      // g/mol [origin=calculated method=formula-sum]
 Tc          793.84;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          24.925;      // bar [origin=predictive method=joback]
 omega       0.4907;      // -   [origin=derived method=lee-kesler]
-Tb          566.54;      // K   [origin=measured]
+Tb          566.54;      // K   [origin=measured doi=10.1016/j.fluid.2012.08.020]
 HvapTb      56267.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.fluid.2012.08.020
     coefficients  (4.3591695  2069.5419  -91.1362);
     Trange        (310.0  586.5);
 }

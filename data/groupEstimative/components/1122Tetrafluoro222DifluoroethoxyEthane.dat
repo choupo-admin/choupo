@@ -9,8 +9,8 @@ formula     C4H4F6O;
 reviewStatus interim;
 InChIKey    XYUTZEMBPIRNFA-UHFFFAOYSA-N;
 MW          182.063;      // g/mol [origin=calculated method=formula-sum]
-Tc          501.08;      // K   [origin=measured]
-Pc          30.900;      // bar [origin=measured]
+Tc          501.08;      // K   [origin=measured doi=10.1021/je0201976]
+Pc          30.900;      // bar [origin=measured doi=10.1021/je0201976]
 omega       0.4944;      // -   [origin=derived method=lee-kesler]
 Tb          351.43;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      33855.6;      // J/mol [origin=derived method=Clapeyron]
@@ -18,6 +18,7 @@ HvapTb      33855.6;      // J/mol [origin=derived method=Clapeyron]
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/je0201976
     coefficients  (4.2078105  1233.2093  -57.9583);
     Trange        (200.0  371.4);
 }

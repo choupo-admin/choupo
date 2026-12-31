@@ -9,7 +9,7 @@ formula     C7H14;
 reviewStatus interim;
 InChIKey    OTTZHAVKAVGASB-HWKANZROSA-N;
 MW          98.189;      // g/mol [origin=calculated method=formula-sum]
-Tc          542.80;      // K   [origin=measured]
+Tc          542.80;      // K   [origin=measured doi=10.1021/je0341357]
 Pc          29.601;      // bar [origin=predictive method=joback]
 omega       0.3515;      // -   [origin=derived method=lee-kesler]
 Tb          370.97;      // K   [origin=derived method=vapour-pressure law]
@@ -37,8 +37,8 @@ liquidViscosity
 {
     chemsepEq101   // network, expected within the project tolerance
     {
-        A     -10.959949;
-        B     894.94507;
+        A     -10.959947;
+        B     894.94421;
         C     0;
         D     0;
         E     1;
@@ -61,7 +61,7 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only
 {
-    A     0.085346125;
+    A     0.085346317;
     B     0;
     Tc    542.80;
     n     1.72606;
@@ -73,11 +73,4 @@ idealGasHeatCapacity
     model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
     coefficients  (-34.366436 0.76451498 -0.00050310749 1.3814137e-07);
     Trange        (298.15  1000);
-}
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -71340.0;      // J/mol ideal gas [measured]
-    s_298     421.475;      // J/(mol K) absolute [network, expected within the project tolerance]
-    vaporisation { dH_298 36260.0; }
 }

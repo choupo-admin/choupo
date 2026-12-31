@@ -9,26 +9,25 @@ formula     C20H24O3;
 reviewStatus interim;
 InChIKey    KDPQTPZDVJHMET-XSYGEPLQSA-N;
 MW          312.409;      // g/mol [origin=calculated method=formula-sum]
-Tm          332.15;      // K   [origin=measured]
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1417.7868 -0.99865743 0.0002761963);
-    Trange        (332.1  550.0);
+    coefficients  (1417.615 -0.99791002 0.0002753946);
+    Trange        (340.0  550.0);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  6.0604937  0.00072571  0);
-    Trange        (332.1  550.0);
+    Trange        (340.0  550.0);
 }
 surfaceTension   // network, screening only
 {
-    A     0.067646661;
+    A     0.067278266;
     B     0;
     Tc    1153.85;
-    n     1.96185;
-    Tmin  332.1;
+    n     1.95186;
+    Tmin  340.0;
     Tmax  550.0;
 }
 idealGasHeatCapacity

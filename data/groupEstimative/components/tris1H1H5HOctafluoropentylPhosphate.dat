@@ -33,6 +33,7 @@ liquidThermalConductivity
 }
 surfaceTension   // measured-fit
 {
+    // sources: doi:10.1016/j.fluid.2017.06.026
     A     0.035099854;
     B     0;
     Tc    913.76;

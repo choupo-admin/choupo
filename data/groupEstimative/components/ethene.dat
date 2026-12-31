@@ -9,28 +9,15 @@ formula     C2H4;
 reviewStatus interim;
 InChIKey    VGGSQFUCUMXWEO-UHFFFAOYSA-N;
 MW          28.054;      // g/mol [origin=calculated method=formula-sum]
-Tc          282.40;      // K   [origin=measured]
-Pc          50.355;      // bar [origin=measured]
-omega       0.2645;      // -   [origin=derived method=lee-kesler]
+Tc          282.30;      // K   [origin=measured doi=10.1021/je9009199]
+Pc          50.200;      // bar [origin=measured doi=10.1021/je9009199]
+omega       0.2648;      // -   [origin=derived method=lee-kesler]
 Tb          180.05;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      16192.7;      // J/mol [origin=derived method=Clapeyron]
-Tm          103.80;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
     coefficients  (4.4925279  771.6043  -8.07867);
     Trange        (200.0  230.0);
-}
-idealGasHeatCapacity
-{
-    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
-    coefficients  (-14.305414 0.24294524 -0.00018646931 6.2149558e-08);
-    Trange        (298.15  1000);
-}
-standardThermochemistry
-{
-    dHf_298   52300.0;      // J/mol ideal gas [measured]
-    s_298     219.380;      // J/(mol K) absolute [measured-fit]
-    vaporisation { dH_298 9002.0; }
 }

@@ -9,7 +9,7 @@ formula     C20H13ClFN3O;
 reviewStatus interim;
 InChIKey    GRDBGJVPXVPNGD-UHFFFAOYSA-N;
 MW          365.792;      // g/mol [origin=calculated method=formula-sum]
-Tm          420.42;      // K   [origin=measured]
+Tm          420.42;      // K   [origin=measured doi=10.1021/je5003626]
 liquidDensity
 {
     model         polynomial;   // network, screening only

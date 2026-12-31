@@ -9,9 +9,9 @@ formula     C4H2F8;
 reviewStatus interim;
 InChIKey    CFSHSCBNZAKMAT-UHFFFAOYSA-N;
 MW          202.044;      // g/mol [origin=calculated method=formula-sum]
-Tc          421.85;      // K   [origin=measured]
-Pc          24.850;      // bar [origin=measured]
-omega       0.4574;      // -   [origin=derived method=lee-kesler]
+Tc          429.96;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          27.469;      // bar [origin=predictive method=joback]
+omega       0.4053;      // -   [origin=derived method=lee-kesler]
 Tb          299.28;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      27723.7;      // J/mol [origin=derived method=Clapeyron]
 
@@ -61,10 +61,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.25234091;
+    A     0.30345764;
     B     0;
-    Tc    421.85;
-    n     2.61576;
+    Tc    460.43;
+    n     3.24292;
     Tmin  210.0;
     Tmax  299.3;
 }

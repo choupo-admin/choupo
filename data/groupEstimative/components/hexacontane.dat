@@ -9,7 +9,7 @@ formula     C60H122;
 reviewStatus interim;
 InChIKey    OCWUCHKZAHTZAB-UHFFFAOYSA-N;
 MW          843.636;      // g/mol [origin=calculated method=formula-sum]
-Tc          974.00;      // K   [origin=measured]
+Tc          974.00;      // K   [origin=measured doi=10.1016/j.fluid.2014.07.017]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only

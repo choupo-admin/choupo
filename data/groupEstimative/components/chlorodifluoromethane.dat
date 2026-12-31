@@ -9,22 +9,23 @@ formula     CHClF2;
 reviewStatus interim;
 InChIKey    VOPWNXZWBYDODV-UHFFFAOYSA-N;
 MW          86.465;      // g/mol [origin=calculated method=formula-sum]
-Tc          369.24;      // K   [origin=measured]
-Pc          49.828;      // bar [origin=measured]
-omega       0.2163;      // -   [origin=derived method=lee-kesler]
+Tc          369.27;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          48.698;      // bar [origin=predictive method=joback]
+omega       0.2092;      // -   [origin=derived method=lee-kesler]
 Tb          232.26;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      20758.1;      // J/mol [origin=derived method=Clapeyron]
-Tm          115.70;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/je2000827
     coefficients  (4.2650406  902.61174  -20.3478);
     Trange        (200.0  252.3);
 }
 liquidDensity
 {
     model         polynomial;   // measured-fit
+    // sources: doi:10.1021/je2000827
     coefficients  (1420.9378 2.6380135 -0.011592207);
     Trange        (200.0  232.3);
 }
@@ -49,16 +50,10 @@ liquidViscosity
 }
 surfaceTension   // network, screening only
 {
-    A     0.2622736;
+    A     0.26232164;
     B     0;
-    Tc    369.24;
-    n     2.44387;
+    Tc    369.27;
+    n     2.44449;
     Tmin  200.0;
     Tmax  232.3;
-}
-idealGasHeatCapacity
-{
-    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
-    coefficients  (6.8753712 0.22991063 -0.00025074334 1.0286193e-07);
-    Trange        (298.15  1000);
 }

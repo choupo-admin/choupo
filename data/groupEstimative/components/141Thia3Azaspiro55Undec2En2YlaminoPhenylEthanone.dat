@@ -9,7 +9,7 @@ formula     C17H22N2OS;
 reviewStatus interim;
 InChIKey    FWRNNBKICMVCJP-UHFFFAOYSA-N;
 MW          302.436;      // g/mol [origin=calculated method=formula-sum]
-Tm          436.60;      // K   [origin=measured]
+Tm          436.60;      // K   [origin=measured doi=10.1016/j.tca.2013.07.005]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only

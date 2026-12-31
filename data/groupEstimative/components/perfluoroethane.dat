@@ -10,16 +10,16 @@ reviewStatus interim;
 CAS         76-16-4;
 InChIKey    WMIYKQLTONQJES-UHFFFAOYSA-N;
 MW          138.010;      // g/mol [origin=calculated method=formula-sum]
-Tc          293.03;      // K   [origin=measured]
-Pc          30.420;      // bar [origin=measured]
-omega       0.2547;      // -   [origin=derived method=lee-kesler]
+Tc          297.94;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          37.090;      // bar [origin=predictive method=joback]
+omega       0.2615;      // -   [origin=derived method=lee-kesler]
 Tb          195.09;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      17047.1;      // J/mol [origin=derived method=Clapeyron]
-Tm          173.10;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.fluid.2005.12.004 doi:10.1021/je050281w
     coefficients  (4.3160927  794.15395  -10.8485);
     Trange        (200.0  230.0);
 }
@@ -44,24 +44,24 @@ liquidViscosity
 }
 surfaceTension   // network, screening only
 {
-    A     0.55202709;
+    A     0.61887669;
     B     0;
-    Tc    293.03;
-    n     2.13814;
+    Tc    300.14;
+    n     2.3372;
     Tmin  200.0;
     Tmax  230.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
-    coefficients  (-13.533846 0.57473447 -0.00065645762 2.6719148e-07);
-    Trange        (298.15  1000);
+    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
+    coefficients  (-11.33 0.5162 -0.000527 1.9e-07);
+    Trange        (200 1000);
 }
 standardThermochemistry
 {
-    dHf_298   -1343100.0;      // J/mol ideal gas [measured]
-    s_298     327.190;      // J/(mol K) absolute [measured-fit]
-    vaporisation { dH_298 13208.0; }
+    origin    predictive;
+    dHf_298   -1278770.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     346.36;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1197220.0
 }
 groups
 {

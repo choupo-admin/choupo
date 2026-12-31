@@ -11,8 +11,8 @@ CAS         681-84-5;
 InChIKey    LFQCEHFDDXELDD-UHFFFAOYSA-N;
 MW          152.221;      // g/mol [origin=calculated method=formula-sum]
 // no Joback value: the groups below do not cover the whole molecule
-Tc          558.00;      // K   [origin=measured]
-Pc          28.900;      // bar [origin=measured]
+Tc          558.00;      // K   [origin=measured doi=10.1021/je800086s]
+Pc          28.900;      // bar [origin=measured doi=10.1021/je800086s]
 omega       0.4300;      // -   [origin=derived method=lee-kesler]
 Tb          388.64;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      33685.7;      // J/mol [origin=derived method=Clapeyron]
@@ -20,12 +20,14 @@ HvapTb      33685.7;      // J/mol [origin=derived method=Clapeyron]
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/je700443d
     coefficients  (4.0506763  1404.5528  -41.4093);
     Trange        (280.0  408.6);
 }
 liquidDensity
 {
     model         polynomial;   // measured-fit
+    // sources: doi:10.1021/je700443d
     coefficients  (1096.0449 0.630034 -0.0030046632);
     Trange        (280.0  388.6);
 }

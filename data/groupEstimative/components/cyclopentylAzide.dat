@@ -10,18 +10,19 @@ reviewStatus interim;
 InChIKey    SSJIACUDWJVGLB-UHFFFAOYSA-N;
 MW          111.148;      // g/mol [origin=calculated method=formula-sum]
 Tb          424.30;      // K   [origin=derived method=vapour-pressure law]
-HvapTb      34638.7;      // J/mol [origin=derived method=Clapeyron]
+HvapTb      34638.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
-    coefficients  (3.9922897  1581.3688  -27.6257);
+    // sources: doi:10.1016/j.jct.2011.05.028
+    coefficients  (3.9922876  1581.3686  -27.6257);
     Trange        (240.0  444.3);
 }
 liquidDensity
 {
     model         polynomial;   // network, expected within the project tolerance
-    coefficients  (1276.7039 -1.0909103 0.00037216423);
+    coefficients  (1276.7039 -1.0909103 0.00037216421);
     Trange        (240.0  424.3);
 }
 liquidHeatCapacity
@@ -45,7 +46,7 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only
 {
-    A     0.068898554;
+    A     0.068898405;
     B     0;
     Tc    652.77;
     n     1.22352;

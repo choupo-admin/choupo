@@ -11,25 +11,24 @@ InChIKey    XPOQHMRABVBWPR-ZDUSSCGKSA-N;
 MW          315.675;      // g/mol [origin=calculated method=formula-sum]
 Tb          638.76;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      70318.1;      // J/mol [origin=derived method=Clapeyron]
-Tm          410.50;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
     coefficients  (4.5565251  2300.562  -133.231);
-    Trange        (410.5  658.8);
+    Trange        (420.0  658.8);
 }
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1672.7174 -1.3340437 0.0003927016);
-    Trange        (410.5  638.8);
+    coefficients  (1672.2338 -1.3322696 0.00039109216);
+    Trange        (420.0  638.8);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
     coefficients  (0  0  5.7816605  0.00130902  0);
-    Trange        (410.5  638.8);
+    Trange        (420.0  638.8);
 }
 liquidThermalConductivity
 {
@@ -40,16 +39,16 @@ liquidThermalConductivity
         C     -1.963468;
         D     -8.27e-05;
         E     0;
-        Tmin  410.5;
+        Tmin  420.0;
         Tmax  638.8;
     }
 }
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.056031464;
+    A     0.055441674;
     B     0;
     Tc    982.71;
-    n     1.30823;
-    Tmin  410.5;
+    n     1.29618;
+    Tmin  420.0;
     Tmax  638.8;
 }

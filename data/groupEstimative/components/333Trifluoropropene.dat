@@ -10,21 +10,23 @@ reviewStatus interim;
 CAS         677-21-4;
 InChIKey    FDMFUZHCIRHGRG-UHFFFAOYSA-N;
 MW          96.051;      // g/mol [origin=calculated method=formula-sum]
-Tc          377.80;      // K   [origin=measured]
-Pc          36.453;      // bar [origin=measured]
-omega       0.2621;      // -   [origin=derived method=lee-kesler]
+Tc          386.12;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          40.058;      // bar [origin=predictive method=joback]
+omega       0.2163;      // -   [origin=derived method=lee-kesler]
 Tb          247.82;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      22357.8;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.fluid.2012.09.036 doi:10.1016/j.fluid.2019.06.020
     coefficients  (4.2451811  945.19359  -24.8704);
     Trange        (200.0  267.8);
 }
 liquidDensity
 {
     model         polynomial;   // measured-fit
+    // sources: doi:10.1021/acs.jced.8b00452
     coefficients  (1499291 -11462.433 22.23371);
     Trange        (200.0  247.8);
 }
@@ -62,10 +64,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.50153848;
+    A     0.5281323;
     B     0;
-    Tc    377.80;
-    n     3.14409;
+    Tc    386.12;
+    n     3.31635;
     Tmin  200.0;
     Tmax  247.8;
 }
@@ -78,9 +80,8 @@ idealGasHeatCapacity
 standardThermochemistry
 {
     origin    predictive;
-    dHf_298   -614200.0;      // J/mol ideal gas [measured]
-    s_298     310.474;      // J/(mol K) absolute [network, screening only]
-    vaporisation { dH_298 22000.0; }
+    dHf_298   -576900.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     324.48;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-519370.0
 }
 groups
 {

@@ -10,6 +10,7 @@ reviewStatus interim;
 CAS         620-32-6;
 InChIKey    AWHNUHMUCGRKRA-UHFFFAOYSA-N;
 MW          246.324;      // g/mol [origin=calculated method=formula-sum]
+// no Joback value: the groups below do not cover the whole molecule
 Tb          720.61;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      54403.4;      // J/mol [origin=derived method=Clapeyron]
 
@@ -65,13 +66,6 @@ idealGasHeatCapacity
     model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
     coefficients  (-41.608279 1.2061266 -0.00087456781 2.5475695e-07);
     Trange        (298.15  1000);
-}
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -157100.0;      // J/mol ideal gas [measured]
-    s_298     536.046;      // J/(mol K) absolute [network, screening only]
-    vaporisation { dH_298 115720.0; }
 }
 groups
 {

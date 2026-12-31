@@ -10,8 +10,8 @@ reviewStatus interim;
 CAS         3360-41-6;
 InChIKey    LDZLXQFDGRCELX-UHFFFAOYSA-N;
 MW          150.221;      // g/mol [origin=calculated method=formula-sum]
-Tc          746.00;      // K   [origin=measured]
-Pc          30.700;      // bar [origin=measured]
+Tc          746.00;      // K   [origin=measured doi=10.1021/je0604380]
+Pc          30.700;      // bar [origin=measured doi=10.1021/je0604380]
 omega       0.5118;      // -   [origin=derived method=lee-kesler]
 Tb          525.19;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      58663.5;      // J/mol [origin=derived method=Clapeyron]

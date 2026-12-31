@@ -9,19 +9,18 @@ formula     C30H22;
 reviewStatus interim;
 InChIKey    MAGZFRRCWFGSHK-UHFFFAOYSA-N;
 MW          382.506;      // g/mol [origin=calculated method=formula-sum]
-Tm          429.40;      // K   [origin=measured]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  6.2883589  0.00050061  0);
-    Trange        (429.4  550.0);
+    Trange        (430.0  550.0);
 }
 surfaceTension   // network, screening only
 {
-    A     0.077586681;
+    A     0.077539658;
     B     0;
     Tc    1153.85;
-    n     2.3972;
-    Tmin  429.4;
+    n     2.39616;
+    Tmin  430.0;
     Tmax  550.0;
 }

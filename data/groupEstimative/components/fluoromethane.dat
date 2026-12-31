@@ -9,9 +9,9 @@ formula     CH3F;
 reviewStatus interim;
 InChIKey    NBVXSUQYWXRMNV-UHFFFAOYSA-N;
 MW          34.033;      // g/mol [origin=calculated method=formula-sum]
-Tc          317.41;      // K   [origin=measured]
-Pc          58.861;      // bar [origin=measured]
-omega       0.2317;      // -   [origin=derived method=lee-kesler]
+Tc          325.24;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          54.145;      // bar [origin=predictive method=joback]
+omega       0.1367;      // -   [origin=derived method=lee-kesler]
 Tb          197.64;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      17686.7;      // J/mol [origin=derived method=Clapeyron]
 
@@ -26,16 +26,4 @@ liquidDensity
     model         polynomial;   // network, screening only
     coefficients  (1657.2902 -5.1632149 0.0052819969);
     Trange        (200.0  230.0);
-}
-idealGasHeatCapacity
-{
-    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
-    coefficients  (-7.9596248 0.19573601 -0.00016241066 5.7659099e-08);
-    Trange        (298.15  1000);
-}
-standardThermochemistry
-{
-    dHf_298   -247000.0;      // J/mol ideal gas [measured]
-    s_298     222.855;      // J/(mol K) absolute [measured-fit]
-    vaporisation { dH_298 18600.0; }
 }

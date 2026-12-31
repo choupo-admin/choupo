@@ -9,7 +9,7 @@ formula     C12H14Cl2FNO4S;
 reviewStatus interim;
 InChIKey    AYIRNRDRBQJXIF-NXEZZACHSA-N;
 MW          358.205;      // g/mol [origin=calculated method=formula-sum]
-Tm          425.65;      // K   [origin=measured]
+Tm          425.65;      // K   [origin=measured doi=10.1021/acs.jced.8b00043,10.1021/je1008284]
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
     A     0.125108;

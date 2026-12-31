@@ -10,19 +10,19 @@ reviewStatus interim;
 CAS         29122-68-7;
 InChIKey    METKIMKYRPQLGS-UHFFFAOYSA-N;
 MW          266.341;      // g/mol [origin=calculated method=formula-sum]
-Tm          425.90;      // K   [origin=measured]
+Tm          425.90;      // K   [origin=measured doi=10.1016/j.jct.2010.07.001,10.1016/j.jct.2012.05.021,10.1016/j.tca.2013.10.035]
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1722.4702 -1.9569394 0.00076730674);
+    coefficients  (1722.431 -1.9568438 0.00076725435);
     Trange        (425.9  550.0);
 }
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.091485343;
+    A     0.091484343;
     B     0;
     Tc    1153.85;
-    n     2.4935;
+    n     2.49347;
     Tmin  425.9;
     Tmax  550.0;
 }

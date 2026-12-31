@@ -10,7 +10,7 @@ reviewStatus interim;
 CAS         53-16-7;
 InChIKey    DNXHEGUUPJUMQT-CBZIJGRNSA-N;
 MW          270.372;      // g/mol [origin=calculated method=formula-sum]
-Tm          527.35;      // K   [origin=measured]
+Tm          527.35;      // K   [origin=measured doi=10.1016/j.jct.2010.07.001,10.1016/j.jct.2016.02.006]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only

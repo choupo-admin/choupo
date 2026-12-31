@@ -11,8 +11,8 @@ CAS         119-67-5;
 InChIKey    DYNFCHNNOHNJFG-UHFFFAOYSA-N;
 MW          150.133;      // g/mol [origin=calculated method=formula-sum]
 // no Joback value: the groups below do not cover the whole molecule
-Tc          864.00;      // K   [origin=measured]
-Pc          48.000;      // bar [origin=measured]
+Tc          864.00;      // K   [origin=measured doi=10.1016/j.fluid.2014.07.038]
+Pc          48.000;      // bar [origin=measured doi=10.1016/j.fluid.2014.07.038]
 omega       0.2861;      // -   [origin=derived method=lee-kesler]
 Tb          556.56;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      62137.0;      // J/mol [origin=derived method=Clapeyron]

@@ -30,15 +30,15 @@ liquidDensity
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
-    coefficients  (0  0  4.7908225  0.00155444  0);
+    coefficients  (0  0  4.7908215  0.00155444  0);
     Trange        (200.0  332.6);
 }
 liquidViscosity
 {
     chemsepEq101   // network, expected within the project tolerance
     {
-        A     -11.020518;
-        B     908.17511;
+        A     -11.020525;
+        B     908.17651;
         C     0;
         D     0;
         E     1;
@@ -52,7 +52,7 @@ liquidThermalConductivity
     {
         A     0;
         B     0;
-        C     -1.536446;
+        C     -1.536447;
         D     -0.0030112;
         E     0;
         Tmin  200.0;
@@ -61,10 +61,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only
 {
-    A     0.19954691;
+    A     0.19954737;
     B     0;
     Tc    511.62;
-    n     2.83878;
+    n     2.83879;
     Tmin  200.0;
     Tmax  332.6;
 }

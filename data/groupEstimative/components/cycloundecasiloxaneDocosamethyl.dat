@@ -16,7 +16,6 @@ CAS         18766-38-6;
 InChIKey    QKFCLXPIIJGSQB-UHFFFAOYSA-N;
 jobackIncomplete   true;   // group atoms do not close the formula
 MW          815.694;      // g/mol [origin=calculated method=formula-sum]
-Tm          216.20;      // K   [origin=measured]
 // no Joback value: the groups below do not cover the whole molecule
 
 groups

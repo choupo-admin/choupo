@@ -68,15 +68,3 @@ surfaceTension   // network, screening only
     Tmin  200.0;
     Tmax  260.7;
 }
-idealGasHeatCapacity
-{
-    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
-    coefficients  (23.107741 0.15071181 -5.1732067e-05 -8.4451613e-09);
-    Trange        (298.15  1000);
-}
-standardThermochemistry
-{
-    dHf_298   -65400.0;      // J/mol ideal gas [measured]
-    s_298     284.300;      // J/(mol K) absolute [measured-fit]
-    vaporisation { dH_298 24945.0; }
-}

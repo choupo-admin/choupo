@@ -9,9 +9,9 @@ formula     C6F12;
 reviewStatus interim;
 InChIKey    RMHCWMIZBMGHKV-UHFFFAOYSA-N;
 MW          300.042;      // g/mol [origin=calculated method=formula-sum]
-Tc          454.40;      // K   [origin=measured]
+Tc          453.35;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          20.736;      // bar [origin=predictive method=joback]
-omega       0.4956;      // -   [origin=derived method=lee-kesler]
+omega       0.5091;      // -   [origin=derived method=lee-kesler]
 Tb          329.74;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      31352.1;      // J/mol [origin=derived method=Clapeyron]
 

@@ -25,13 +25,14 @@ vaporPressure
 liquidDensity
 {
     model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.fluid.2016.01.050 doi:10.1016/j.jct.2015.07.035
     coefficients  (1337.4917 -1.1044877 0.00034934808);
     Trange        (280.0  570.3);
 }
 liquidHeatCapacity
 {
-    model         chemsepCp16;   // measured-fit
-    coefficients  (0  0  5.4243386  0.00121793  0);
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.434237  0.00123076  0);
     Trange        (280.0  570.3);
 }
 liquidViscosity

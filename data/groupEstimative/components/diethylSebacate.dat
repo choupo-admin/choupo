@@ -10,8 +10,8 @@ reviewStatus interim;
 CAS         110-40-7;
 InChIKey    ONKUXPIBXRRIDU-UHFFFAOYSA-N;
 MW          258.358;      // g/mol [origin=calculated method=formula-sum]
-Tc          740.00;      // K   [origin=measured]
-Pc          13.700;      // bar [origin=measured]
+Tc          740.00;      // K   [origin=measured doi=10.1016/j.jct.2017.09.004]
+Pc          13.700;      // bar [origin=measured doi=10.1016/j.jct.2017.09.004]
 omega       0.7453;      // -   [origin=derived method=lee-kesler]
 Tb          576.29;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      63582.4;      // J/mol [origin=derived method=Clapeyron]
@@ -25,6 +25,7 @@ vaporPressure
 liquidDensity
 {
     model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.fluid.2016.08.041
     coefficients  (1241.1171 -1.0456272 0.00033551382);
     Trange        (280.0  576.3);
 }

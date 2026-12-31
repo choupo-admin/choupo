@@ -9,4 +9,4 @@ formula     C36H26O4P2;
 reviewStatus interim;
 InChIKey    URMOYOFYHUOXFZ-UHFFFAOYSA-N;
 MW          584.548;      // g/mol [origin=calculated method=formula-sum]
-Tm          469.05;      // K   [origin=measured]
+Tm          469.05;      // K   [origin=measured doi=10.1016/j.tca.2016.07.006]

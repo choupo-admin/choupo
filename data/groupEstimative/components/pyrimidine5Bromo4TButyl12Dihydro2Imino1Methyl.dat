@@ -27,7 +27,7 @@ liquidDensity
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
-    coefficients  (0  0  5.4911414  0.00139639  0);
+    coefficients  (0  0  5.4911456  0.00139638  0);
     Trange        (200.0  749.8);
 }
 idealGasHeatCapacity

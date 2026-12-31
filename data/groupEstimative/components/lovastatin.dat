@@ -9,7 +9,7 @@ formula     C24H36O5;
 reviewStatus interim;
 InChIKey    PCZOHLXUXFIOCF-BXMDZJJMSA-N;
 MW          404.547;      // g/mol [origin=calculated method=formula-sum]
-Tm          452.15;      // K   [origin=measured]
+Tm          452.15;      // K   [origin=measured doi=10.1021/je800063d]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only

@@ -10,15 +10,16 @@ reviewStatus interim;
 CAS         1814-88-6;
 InChIKey    FDOPVENYMZRARC-UHFFFAOYSA-N;
 MW          134.047;      // g/mol [origin=calculated method=formula-sum]
-Tc          380.39;      // K   [origin=measured]
-Pc          31.440;      // bar [origin=measured]
-omega       0.3006;      // -   [origin=derived method=lee-kesler]
+Tc          388.71;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          34.889;      // bar [origin=predictive method=joback]
+omega       0.2542;      // -   [origin=derived method=lee-kesler]
 Tb          255.46;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      23058.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.fluid.2016.07.031
     coefficients  (4.189624  948.49851  -28.7612);
     Trange        (200.0  275.5);
 }
@@ -56,10 +57,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.48554955;
+    A     0.52569771;
     B     0;
-    Tc    380.39;
-    n     3.08896;
+    Tc    393.02;
+    n     3.34931;
     Tmin  200.0;
     Tmax  255.5;
 }

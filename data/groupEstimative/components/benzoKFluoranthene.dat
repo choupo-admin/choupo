@@ -10,7 +10,7 @@ reviewStatus interim;
 CAS         207-08-9;
 InChIKey    HAXBIWFMXWRORI-UHFFFAOYSA-N;
 MW          252.316;      // g/mol [origin=calculated method=formula-sum]
-Tm          490.15;      // K   [origin=measured]
+Tm          490.15;      // K   [origin=measured doi=10.1016/j.jct.2011.05.030]
 surfaceTension   // network, screening only
 {
     A     0.062359509;

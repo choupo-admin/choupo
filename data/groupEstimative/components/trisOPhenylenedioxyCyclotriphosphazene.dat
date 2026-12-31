@@ -9,4 +9,4 @@ formula     C18H12N3O6P3;
 reviewStatus interim;
 InChIKey    XGNHEICZCRPVHP-UHFFFAOYSA-N;
 MW          459.231;      // g/mol [origin=calculated method=formula-sum]
-Tm          522.20;      // K   [origin=measured]
+Tm          522.20;      // K   [origin=measured doi=10.1021/je200252c]

@@ -9,4 +9,4 @@ formula     C11H22O8P2;
 reviewStatus interim;
 InChIKey    XSTCQMIXQXXYCY-UHFFFAOYSA-N;
 MW          344.237;      // g/mol [origin=calculated method=formula-sum]
-Tm          485.00;      // K   [origin=measured]
+Tm          485.00;      // K   [origin=measured doi=10.1021/je700050r]

@@ -9,7 +9,7 @@ formula     C16H12N2O2S;
 reviewStatus interim;
 InChIKey    ROAXLGSFGIOFMH-UHFFFAOYSA-N;
 MW          296.344;      // g/mol [origin=calculated method=formula-sum]
-Tm          350.00;      // K   [origin=measured]
+Tm          350.00;      // K   [origin=measured doi=10.1021/je8005419]
 liquidDensity
 {
     model         polynomial;   // network, expected within the project tolerance

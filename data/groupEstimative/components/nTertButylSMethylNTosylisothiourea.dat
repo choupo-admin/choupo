@@ -9,10 +9,9 @@ formula     C13H20N2O2S2;
 reviewStatus interim;
 InChIKey    BNYISGUZVQDMNE-UHFFFAOYSA-N;
 MW          300.435;      // g/mol [origin=calculated method=formula-sum]
-Tm          394.20;      // K   [origin=measured]
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1622.4923 -1.4651241 0.00048640396);
-    Trange        (394.2  550.0);
+    coefficients  (1622.1572 -1.4637543 0.00048501616);
+    Trange        (400.0  550.0);
 }

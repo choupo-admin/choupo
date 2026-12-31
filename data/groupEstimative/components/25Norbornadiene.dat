@@ -50,6 +50,7 @@ liquidViscosity
 liquidThermalConductivity
 {
     chemsepEq16   // measured-fit
+    // sources: doi:10.1021/je034162x
     {
         A     0;
         B     0;
@@ -69,18 +70,17 @@ surfaceTension   // network, screening only
     Tmin  260.0;
     Tmax  365.9;
 }
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   247600.0;      // J/mol ideal gas [measured]
-    s_298     301.989;      // J/(mol K) absolute [network, screening only]
-    vaporisation { dH_298 35836.0; }
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
     coefficients  (-93.52 0.849 -0.00072556 2.492e-07);
     Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   67190.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     193.32;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=177380.0
 }
 groups
 {

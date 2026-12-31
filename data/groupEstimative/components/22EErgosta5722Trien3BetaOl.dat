@@ -9,7 +9,7 @@ formula     C28H44O;
 reviewStatus interim;
 InChIKey    DNVPQKQSNYMLRS-APGDWVJJSA-N;
 MW          396.659;      // g/mol [origin=calculated method=formula-sum]
-Tm          431.00;      // K   [origin=measured]
+Tm          431.00;      // K   [origin=measured doi=10.1021/je800395m]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only

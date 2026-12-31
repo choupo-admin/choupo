@@ -10,12 +10,11 @@ reviewStatus interim;
 CAS         75-31-0;
 InChIKey    JJWLVOIRVHMVIS-UHFFFAOYSA-N;
 MW          59.112;      // g/mol [origin=calculated method=formula-sum]
-Tc          472.35;      // K   [origin=measured]
-Pc          45.500;      // bar [origin=measured]
-omega       0.2624;      // -   [origin=derived method=lee-kesler]
+Tc          472.50;      // K   [origin=measured doi=10.1021/je0341357]
+Pc          48.158;      // bar [origin=predictive method=joback]
+omega       0.2792;      // -   [origin=derived method=lee-kesler]
 Tb          303.70;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      29494.3;      // J/mol [origin=derived method=Clapeyron]
-Tm          178.00;      // K   [origin=measured]
 
 vaporPressure
 {
@@ -26,13 +25,14 @@ vaporPressure
 liquidDensity
 {
     model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.tca.2006.08.006
     coefficients  (1088.1863 -1.6309985 0.00092295893);
     Trange        (200.0  303.7);
 }
 liquidHeatCapacity
 {
-    model         chemsepCp16;   // measured-fit
-    coefficients  (0  0  4.5226127  0.00193305  0);
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.5325987  0.00193305  0);
     Trange        (200.0  303.7);
 }
 liquidViscosity
@@ -63,10 +63,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only
 {
-    A     0.073133641;
+    A     0.073150419;
     B     0;
-    Tc    472.35;
-    n     1.38344;
+    Tc    472.50;
+    n     1.38441;
     Tmin  200.0;
     Tmax  303.7;
 }
@@ -79,9 +79,8 @@ idealGasHeatCapacity
 standardThermochemistry
 {
     origin    predictive;
-    dHf_298   -83700.0;      // J/mol ideal gas [measured]
-    s_298     312.735;      // J/(mol K) absolute [network, screening only]
-    vaporisation { dH_298 28400.0; }
+    dHf_298   -76740.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     314.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=38390.0
 }
 groups
 {

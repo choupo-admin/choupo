@@ -10,21 +10,23 @@ reviewStatus interim;
 CAS         624-41-9;
 InChIKey    XHIUFYZDQBSEMF-UHFFFAOYSA-N;
 MW          130.187;      // g/mol [origin=calculated method=formula-sum]
-Tc          586.03;      // K   [origin=predictive method=joback, from the Tb below]
+Tc          585.49;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          28.384;      // bar [origin=predictive method=joback]
 omega       0.4666;      // -   [origin=derived method=lee-kesler]
-Tb          411.38;      // K   [origin=measured]
-HvapTb      39502.3;      // J/mol [origin=derived method=Clapeyron]
+Tb          411.38;      // K   [origin=measured doi=10.1021/je3012925]
+HvapTb      39413.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
-    coefficients  (4.1877209  1437.6584  -67.9924);
+    // sources: doi:10.1021/je3012925
+    coefficients  (4.1877209  1437.6584  -67.6074);
     Trange        (200.0  431.4);
 }
 liquidDensity
 {
     model         polynomial;   // measured-fit
+    // sources: doi:10.1021/je3012925
     coefficients  (1201.4651 -1.2725226 0.00052470769);
     Trange        (200.0  411.4);
 }

@@ -24,10 +24,10 @@ vaporPressure
 }
 surfaceTension   // network, screening only
 {
-    A     0.053552343;
+    A     0.053552228;
     B     0;
     Tc    915.72;
-    n     0.889415;
+    n     0.889407;
     Tmin  500.0;
     Tmax  595.2;
 }

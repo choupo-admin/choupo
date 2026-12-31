@@ -10,22 +10,23 @@ reviewStatus interim;
 CAS         513-86-0;
 InChIKey    ROWKJAVDOGWPAT-UHFFFAOYSA-N;
 MW          88.106;      // g/mol [origin=calculated method=formula-sum]
-Tc          592.62;      // K   [origin=predictive method=joback, from the Tb below]
+Tc          593.15;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          48.292;      // bar [origin=predictive method=joback]
 omega       0.7735;      // -   [origin=derived method=lee-kesler]
-Tb          421.53;      // K   [origin=measured]
-HvapTb      44190.6;      // J/mol [origin=derived method=Clapeyron]
+Tb          421.53;      // K   [origin=measured doi=10.1016/j.fluid.2011.03.004]
+HvapTb      44285.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
-    coefficients  (4.6135093  1630.9137  -67.2031);
+    // sources: doi:10.1016/j.fluid.2011.03.004 doi:10.1016/j.tca.2005.03.021
+    coefficients  (4.6135093  1630.9137  -67.5831);
     Trange        (290.0  441.5);
 }
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1315.699 -1.1399345 0.00038846432);
+    coefficients  (1315.703 -1.1399498 0.00038847282);
     Trange        (290.0  421.5);
 }
 liquidHeatCapacity
@@ -38,8 +39,8 @@ liquidViscosity
 {
     chemsepEq101   // network, screening only
     {
-        A     -13.60991;
-        B     2338.781;
+        A     -13.609909;
+        B     2338.7808;
         C     0;
         D     0;
         E     1;
@@ -62,10 +63,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.052572442;
+    A     0.052572545;
     B     0;
     Tc    648.51;
-    n     0.80628;
+    n     0.806283;
     Tmin  290.0;
     Tmax  421.5;
 }
@@ -74,7 +75,7 @@ standardThermochemistry
     origin    predictive;
     dHf_298   -407878.0;      // J/mol ideal gas [network, indicative only]
     s_298     378.596;      // J/(mol K) absolute [network, screening only]
-    vaporisation { dH_298 48700.0; }
+    vaporisation { dH_298 52210.4; }
 }
 idealGasHeatCapacity
 {

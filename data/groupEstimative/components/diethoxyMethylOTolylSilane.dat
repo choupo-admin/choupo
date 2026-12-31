@@ -9,12 +9,13 @@ formula     C12H20O2Si;
 reviewStatus interim;
 InChIKey    IOPYEXQLVRWVIR-UHFFFAOYSA-N;
 MW          224.375;      // g/mol [origin=calculated method=formula-sum]
-Tb          512.98;      // K   [origin=measured]
+Tb          512.98;      // K   [origin=measured doi=10.1016/j.fluid.2012.08.009]
 HvapTb      52006.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.fluid.2012.08.009
     coefficients  (4.6153447  2058.379  -66.4409);
     Trange        (200.0  533.0);
 }

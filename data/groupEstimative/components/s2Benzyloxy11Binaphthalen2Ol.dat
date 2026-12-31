@@ -9,7 +9,7 @@ formula     C27H20O2;
 reviewStatus interim;
 InChIKey    WLKLZUQBHZFLMA-UHFFFAOYSA-N;
 MW          376.455;      // g/mol [origin=calculated method=formula-sum]
-Tm          346.10;      // K   [origin=measured]
+Tm          346.10;      // K   [origin=measured doi=10.1016/j.tca.2016.12.008]
 liquidDensity
 {
     model         polynomial;   // network, screening only

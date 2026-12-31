@@ -9,7 +9,7 @@ formula     C21H21O4P;
 reviewStatus interim;
 InChIKey    KSTMQPBYFFFVFI-UHFFFAOYSA-N;
 MW          368.369;      // g/mol [origin=calculated method=formula-sum]
-Tm          417.25;      // K   [origin=measured]
+Tm          417.25;      // K   [origin=measured doi=10.1021/je050377q,10.1021/je100341q]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only

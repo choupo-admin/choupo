@@ -9,19 +9,18 @@ formula     C35H50N2O8;
 reviewStatus interim;
 InChIKey    SUMREKXUCNYWFS-UHFFFAOYSA-N;
 MW          626.791;      // g/mol [origin=calculated method=formula-sum]
-Tm          379.70;      // K   [origin=measured]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  7.0037833  0.00057193  0);
-    Trange        (379.7  550.0);
+    Trange        (380.0  550.0);
 }
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.11865056;
+    A     0.11859701;
     B     0;
     Tc    1153.85;
-    n     3.9145;
-    Tmin  379.7;
+    n     3.9137;
+    Tmin  380.0;
     Tmax  550.0;
 }

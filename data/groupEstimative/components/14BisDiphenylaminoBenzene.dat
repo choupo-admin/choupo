@@ -9,7 +9,6 @@ formula     C30H24N2;
 reviewStatus interim;
 InChIKey    JPDUPGAVXNALOL-UHFFFAOYSA-N;
 MW          412.536;      // g/mol [origin=calculated method=formula-sum]
-Tm          475.40;      // K   [origin=measured]
 liquidViscosity
 {
     chemsepEq101   // network, screening only
@@ -19,16 +18,16 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  475.4;
+        Tmin  480.0;
         Tmax  550.0;
     }
 }
 surfaceTension   // network, screening only
 {
-    A     0.076219752;
+    A     0.075830626;
     B     0;
     Tc    1153.85;
-    n     2.40994;
-    Tmin  475.4;
+    n     2.40156;
+    Tmin  480.0;
     Tmax  550.0;
 }

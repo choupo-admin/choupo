@@ -29,8 +29,8 @@ liquidDensity
 }
 liquidHeatCapacity
 {
-    model         chemsepCp16;   // measured-fit
-    coefficients  (0  0  4.9137308  0.00122693  0);
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7463668  0.00185858  0);
     Trange        (200.0  654.0);
 }
 liquidThermalConductivity

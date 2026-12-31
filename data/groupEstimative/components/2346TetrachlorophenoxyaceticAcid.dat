@@ -33,8 +33,8 @@ liquidThermalConductivity
     {
         A     0;
         B     0;
-        C     -1.8116212;
-        D     -0.00061239;
+        C     -1.8116244;
+        D     -0.00061238;
         E     0;
         Tmin  200.0;
         Tmax  638.4;
@@ -42,10 +42,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.082521092;
+    A     0.082521105;
     B     0;
     Tc    982.09;
-    n     1.75841;
+    n     1.75842;
     Tmin  200.0;
     Tmax  638.4;
 }

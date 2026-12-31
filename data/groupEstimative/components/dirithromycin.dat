@@ -9,4 +9,4 @@ formula     C42H78N2O14;
 reviewStatus interim;
 InChIKey    WLOHNSSYAXHWNR-DWIOZXRMSA-N;
 MW          835.086;      // g/mol [origin=calculated method=formula-sum]
-Tm          467.51;      // K   [origin=measured]
+Tm          467.51;      // K   [origin=measured doi=10.1016/j.jct.2018.12.044]

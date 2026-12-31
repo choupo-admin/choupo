@@ -9,7 +9,7 @@ formula     C19H22FN3O4;
 reviewStatus interim;
 InChIKey    XUBOMFCQGDBHNK-UHFFFAOYSA-N;
 MW          375.400;      // g/mol [origin=calculated method=formula-sum]
-Tm          435.15;      // K   [origin=measured]
+Tm          435.15;      // K   [origin=measured doi=10.1021/acs.jced.7b00601]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only

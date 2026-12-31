@@ -15,25 +15,26 @@ Pc          38.868;      // bar [origin=predictive method=joback]
 omega       0.3672;      // -   [origin=derived method=lee-kesler]
 Tb          487.43;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      43709.5;      // J/mol [origin=derived method=Clapeyron]
-Tm          336.11;      // K   [origin=measured]
+Tm          335.92;      // K   [origin=measured doi=10.1021/je049762q]
 
 vaporPressure
 {
     model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
     coefficients  (4.1769635  1810.6072  -53.3582);
-    Trange        (336.1  507.4);
+    Trange        (335.9  507.4);
 }
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1864.7802 -1.5262558 0.00048286036);
-    Trange        (336.1  487.4);
+    coefficients  (1864.7874 -1.5262897 0.00048290001);
+    Trange        (335.9  487.4);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1021/je049762q
     coefficients  (0  0  4.9147423  0.00110952  0);
-    Trange        (336.1  487.4);
+    Trange        (335.9  487.4);
 }
 liquidViscosity
 {
@@ -44,7 +45,7 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  336.1;
+        Tmin  335.9;
         Tmax  487.4;
     }
 }
@@ -57,17 +58,17 @@ liquidThermalConductivity
         C     -1.8397304;
         D     -0.00121148;
         E     0;
-        Tmin  336.1;
+        Tmin  335.9;
         Tmax  487.4;
     }
 }
 surfaceTension   // network, screening only
 {
-    A     0.062269013;
+    A     0.062284272;
     B     0;
     Tc    749.89;
-    n     1.08851;
-    Tmin  336.1;
+    n     1.08878;
+    Tmin  335.9;
     Tmax  487.4;
 }
 idealGasHeatCapacity
@@ -81,7 +82,7 @@ standardThermochemistry
     origin    predictive;
     dHf_298   5597.0;      // J/mol ideal gas [network, indicative only]
     s_298     368.889;      // J/(mol K) absolute [network, screening only]
-    vaporisation { dH_298 59000.0; }
+    vaporisation { dH_298 51422.1; }
 }
 groups
 {

@@ -9,7 +9,7 @@ formula     C33H34N6O6;
 reviewStatus interim;
 InChIKey    CGANLSCQKWAQBK-UHFFFAOYSA-N;
 MW          610.671;      // g/mol [origin=calculated method=formula-sum]
-Tm          442.00;      // K   [origin=measured]
+Tm          442.00;      // K   [origin=measured doi=10.1016/j.fluid.2012.09.027]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only

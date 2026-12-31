@@ -19,6 +19,7 @@ HvapTb      27758.6;      // J/mol [origin=derived method=Clapeyron]
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/je050473r
     coefficients  (4.1659567  1236.1932  -24.6645);
     Trange        (200.0  341.8);
 }
@@ -31,7 +32,8 @@ liquidDensity
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit
-    coefficients  (0  0  4.6432013  0.0002906  0);
+    // sources: doi:10.1016/j.fluid.2012.09.001
+    coefficients  (0  0  4.6096451  0.00041646  0);
     Trange        (200.0  321.8);
 }
 liquidViscosity
@@ -71,9 +73,9 @@ surfaceTension   // network, screening only
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
-    coefficients  (12.245669 0.23415277 -0.00021561544 8.1856056e-08);
-    Trange        (298.15  1000);
+    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
+    coefficients  (12.67 0.2274 -0.0002096 7.8e-08);
+    Trange        (200 1000);
 }
 standardThermochemistry
 {

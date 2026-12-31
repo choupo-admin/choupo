@@ -9,30 +9,30 @@ formula     C4F8;
 reviewStatus interim;
 InChIKey    BCCOBQSFUDVTJQ-UHFFFAOYSA-N;
 MW          200.028;      // g/mol [origin=calculated method=formula-sum]
-Tc          388.45;      // K   [origin=measured]
-Pc          27.800;      // bar [origin=measured]
-omega       0.3722;      // -   [origin=derived method=lee-kesler]
+Tc          397.49;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          33.567;      // bar [origin=predictive method=joback]
+omega       0.3446;      // -   [origin=derived method=lee-kesler]
 Tb          268.21;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      24441.6;      // J/mol [origin=derived method=Clapeyron]
-Tm          233.00;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/je300217x doi:10.1021/je401123k
     coefficients  (4.0769828  933.94944  -38.8078);
-    Trange        (233.0  288.2);
+    Trange        (240.0  288.2);
 }
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (3678.9824 -9.7717591 0.0085372316);
-    Trange        (233.0  268.2);
+    coefficients  (3671.4257 -9.7124131 0.0084208218);
+    Trange        (240.0  270.0);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
     coefficients  (0  0  4.7173695  0.00219058  0);
-    Trange        (233.0  268.2);
+    Trange        (240.0  270.0);
 }
 liquidViscosity
 {
@@ -43,8 +43,8 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  233.0;
-        Tmax  268.2;
+        Tmin  240.0;
+        Tmax  270.0;
     }
 }
 liquidThermalConductivity
@@ -56,16 +56,16 @@ liquidThermalConductivity
         C     -1.5380398;
         D     -0.00424496;
         E     0;
-        Tmin  233.0;
-        Tmax  268.2;
+        Tmin  240.0;
+        Tmax  270.0;
     }
 }
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.337284;
+    A     0.36907813;
     B     0;
-    Tc    388.45;
-    n     2.68369;
-    Tmin  233.0;
-    Tmax  268.2;
+    Tc    412.63;
+    n     3.07519;
+    Tmin  240.0;
+    Tmax  270.0;
 }

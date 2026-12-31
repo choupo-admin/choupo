@@ -9,8 +9,8 @@ formula     C4H7N;
 reviewStatus interim;
 InChIKey    LRDFRRGEGBBSRN-UHFFFAOYSA-N;
 MW          69.107;      // g/mol [origin=calculated method=formula-sum]
-Tc          560.80;      // K   [origin=measured]
-Pc          36.720;      // bar [origin=measured]
+Tc          560.80;      // K   [origin=measured doi=10.1021/acs.jced.8b00298]
+Pc          36.720;      // bar [origin=measured doi=10.1021/acs.jced.8b00298]
 omega       0.3429;      // -   [origin=derived method=lee-kesler]
 Tb          375.27;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      35042.6;      // J/mol [origin=derived method=Clapeyron]
@@ -29,8 +29,8 @@ liquidDensity
 }
 liquidHeatCapacity
 {
-    model         chemsepCp16;   // measured-fit
-    coefficients  (0  0  4.6216443  0.00143752  0);
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.5479563  0.00143752  0);
     Trange        (210.0  375.3);
 }
 liquidViscosity
@@ -73,11 +73,4 @@ idealGasHeatCapacity
     model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
     coefficients  (-20.940703 0.48233465 -0.00033059735 9.2197212e-08);
     Trange        (298.15  1000);
-}
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   23300.0;      // J/mol ideal gas [measured]
-    s_298     319.275;      // J/(mol K) absolute [network, screening only]
-    vaporisation { dH_298 37100.0; }
 }

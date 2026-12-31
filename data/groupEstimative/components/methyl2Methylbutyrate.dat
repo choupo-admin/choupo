@@ -78,9 +78,8 @@ idealGasHeatCapacity
 standardThermochemistry
 {
     origin    predictive;
-    dHf_298   -492500.0;      // J/mol ideal gas [measured]
-    s_298     443.547;      // J/(mol K) absolute [network, screening only]
-    vaporisation { dH_298 42904.0; }
+    dHf_298   -489730.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     431.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-313170.0
 }
 groups
 {

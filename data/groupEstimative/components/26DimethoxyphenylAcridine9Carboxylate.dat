@@ -9,19 +9,18 @@ formula     C22H17NO4;
 reviewStatus interim;
 InChIKey    UVFSYUZGIPHWIP-UHFFFAOYSA-N;
 MW          359.381;      // g/mol [origin=calculated method=formula-sum]
-Tm          480.00;      // K   [origin=measured]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
-    coefficients  (0  0  6.208047  0.00073304  0);
+    coefficients  (0  0  6.2080568  0.000733  0);
     Trange        (480.0  550.0);
 }
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.075431639;
+    A     0.075431213;
     B     0;
     Tc    1153.85;
-    n     2.26451;
+    n     2.26449;
     Tmin  480.0;
     Tmax  550.0;
 }

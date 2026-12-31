@@ -16,7 +16,7 @@ CAS         53226-35-0;
 InChIKey    IKAHFTWDTODWID-UHFFFAOYSA-N;
 jobackIncomplete   true;   // group atoms do not close the formula
 MW          107.109;      // g/mol [origin=calculated method=formula-sum]
-Tm          189.05;      // K   [origin=measured]
+Tm          189.05;      // K   [origin=measured doi=10.1021/je060479w]
 // no Joback value: the groups below do not cover the whole molecule
 
 groups

@@ -9,7 +9,7 @@ formula     C26H26N2O6P2;
 reviewStatus interim;
 InChIKey    VAEJJWFNYGDFDQ-UHFFFAOYSA-N;
 MW          524.450;      // g/mol [origin=calculated method=formula-sum]
-Tm          412.36;      // K   [origin=measured]
+Tm          412.36;      // K   [origin=measured doi=10.1021/je5010565]
 surfaceTension   // network, screening only
 {
     A     0.12024908;

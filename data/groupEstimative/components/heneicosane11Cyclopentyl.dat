@@ -38,8 +38,8 @@ liquidViscosity
 {
     chemsepEq101   // network, expected within the project tolerance
     {
-        A     -13.928023;
-        B     2987.906;
+        A     -13.928024;
+        B     2987.9062;
         C     0;
         D     0;
         E     1;
@@ -78,9 +78,8 @@ idealGasHeatCapacity
 standardThermochemistry
 {
     origin    predictive;
-    dHf_298   -527656.0;      // J/mol ideal gas [measured]
-    s_298     1106.908;      // J/(mol K) absolute [network, screening only]
-    vaporisation { dH_298 120864.0; }
+    dHf_298   -524770.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     1108.82;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=202150.0
 }
 groups
 {

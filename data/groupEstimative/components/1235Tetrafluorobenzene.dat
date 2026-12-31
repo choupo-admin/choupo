@@ -10,30 +10,30 @@ reviewStatus interim;
 CAS         2367-82-0;
 InChIKey    UHHYOKRQTQBKSB-UHFFFAOYSA-N;
 MW          150.074;      // g/mol [origin=calculated method=formula-sum]
-Tc          535.21;      // K   [origin=measured]
-Pc          37.485;      // bar [origin=measured]
-omega       0.3537;      // -   [origin=derived method=lee-kesler]
+Tc          524.05;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          35.096;      // bar [origin=predictive method=joback]
+omega       0.4223;      // -   [origin=derived method=lee-kesler]
 Tb          358.42;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      33656.6;      // J/mol [origin=derived method=Clapeyron]
-Tm          226.90;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
     coefficients  (4.0738181  1209.3388  -61.1466);
-    Trange        (226.9  378.4);
+    Trange        (230.0  378.4);
 }
 liquidDensity
 {
     model         polynomial;   // measured-fit
-    coefficients  (2249.5369 -3.3807643 0.0018540115);
-    Trange        (226.9  358.4);
+    // sources: doi:10.1021/je8006474
+    coefficients  (2249.0966 -3.3778663 0.001849299);
+    Trange        (230.0  358.4);
 }
 liquidHeatCapacity
 {
-    model         chemsepCp16;   // measured-fit
-    coefficients  (0  0  4.8110914  0.00146724  0);
-    Trange        (226.9  358.4);
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.7679194  0.00146724  0);
+    Trange        (230.0  358.4);
 }
 liquidViscosity
 {
@@ -44,7 +44,7 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  226.9;
+        Tmin  230.0;
         Tmax  358.4;
     }
 }
@@ -57,17 +57,17 @@ liquidThermalConductivity
         C     -1.6749632;
         D     -0.00209659;
         E     0;
-        Tmin  226.9;
+        Tmin  230.0;
         Tmax  358.4;
     }
 }
 surfaceTension   // network, screening only
 {
-    A     0.11967133;
+    A     0.12252654;
     B     0;
-    Tc    535.21;
-    n     1.94826;
-    Tmin  226.9;
+    Tc    551.42;
+    n     2.07308;
+    Tmin  230.0;
     Tmax  358.4;
 }
 idealGasHeatCapacity

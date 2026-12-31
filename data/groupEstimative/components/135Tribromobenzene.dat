@@ -15,7 +15,7 @@ Pc          60.467;      // bar [origin=predictive method=joback]
 omega       0.5764;      // -   [origin=derived method=lee-kesler]
 Tb          561.84;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      51834.6;      // J/mol [origin=derived method=Clapeyron]
-Tm          394.96;      // K   [origin=measured]
+Tm          394.96;      // K   [origin=measured doi=10.1021/je049762q]
 
 vaporPressure
 {
@@ -26,6 +26,7 @@ vaporPressure
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1021/je049762q
     coefficients  (0  0  4.872108  0.00133018  0);
     Trange        (395.0  561.8);
 }

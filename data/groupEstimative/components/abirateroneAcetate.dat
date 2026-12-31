@@ -9,19 +9,19 @@ formula     C26H33NO2;
 reviewStatus interim;
 InChIKey    UVIQSJCZCSLXRZ-UBUQANBQSA-N;
 MW          391.555;      // g/mol [origin=calculated method=formula-sum]
-Tm          419.30;      // K   [origin=measured]
+Tm          419.30;      // K   [origin=measured doi=10.1021/acs.jced.8b00566]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
-    coefficients  (0  0  6.4150675  0.00036551  0);
+    coefficients  (0  0  6.4150643  0.00036552  0);
     Trange        (419.3  550.0);
 }
 surfaceTension   // network, screening only
 {
-    A     0.064895024;
+    A     0.064895219;
     B     0;
     Tc    1153.85;
-    n     2.20667;
+    n     2.20668;
     Tmin  419.3;
     Tmax  550.0;
 }

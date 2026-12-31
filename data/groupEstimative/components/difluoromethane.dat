@@ -9,12 +9,11 @@ formula     CH2F2;
 reviewStatus interim;
 InChIKey    RWRIWBAIICGTTQ-UHFFFAOYSA-N;
 MW          52.023;      // g/mol [origin=calculated method=formula-sum]
-Tc          351.25;      // K   [origin=measured]
-Pc          57.830;      // bar [origin=measured]
-omega       0.2246;      // -   [origin=derived method=lee-kesler]
+Tc          351.42;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          50.730;      // bar [origin=predictive method=joback]
+omega       0.1861;      // -   [origin=derived method=lee-kesler]
 Tb          218.58;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      19759.2;      // J/mol [origin=derived method=Clapeyron]
-Tm          136.40;      // K   [origin=measured]
 
 vaporPressure
 {
@@ -25,6 +24,7 @@ vaporPressure
 liquidDensity
 {
     model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.jct.2014.06.023
     coefficients  (2116.4346 -4.9941291 0.0041594345);
     Trange        (200.0  230.0);
 }
@@ -59,10 +59,4 @@ liquidThermalConductivity
         Tmin  200.0;
         Tmax  230.0;
     }
-}
-idealGasHeatCapacity
-{
-    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
-    coefficients  (-8.0862697 0.2286334 -0.0002183188 8.3623751e-08);
-    Trange        (298.15  1000);
 }

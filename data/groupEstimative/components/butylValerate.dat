@@ -25,7 +25,7 @@ vaporPressure
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1192.1709 -1.2379263 0.00049223957);
+    coefficients  (1192.1697 -1.237925 0.00049223907);
     Trange        (220.0  456.8);
 }
 liquidHeatCapacity
@@ -38,8 +38,8 @@ liquidViscosity
 {
     chemsepEq101   // network, expected within the project tolerance
     {
-        A     -11.390696;
-        B     1369.0095;
+        A     -11.390701;
+        B     1369.0117;
         C     0;
         D     0;
         E     1;
@@ -53,8 +53,8 @@ liquidThermalConductivity
     {
         A     0;
         B     0;
-        C     -1.4576336;
-        D     -0.00183272;
+        C     -1.4576368;
+        D     -0.00183271;
         E     0;
         Tmin  220.0;
         Tmax  456.8;
@@ -78,9 +78,8 @@ idealGasHeatCapacity
 standardThermochemistry
 {
     origin    predictive;
-    dHf_298   -557559.0;      // J/mol ideal gas [measured]
-    s_298     564.179;      // J/(mol K) absolute [network, expected within the project tolerance]
-    vaporisation { dH_298 55741.0; }
+    dHf_298   -546370.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     557.86;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-285470.0
 }
 groups
 {

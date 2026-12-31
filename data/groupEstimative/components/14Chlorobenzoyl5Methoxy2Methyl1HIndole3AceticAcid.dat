@@ -9,7 +9,7 @@ formula     C19H16ClNO4;
 reviewStatus interim;
 InChIKey    CGIGDMFJXJATDK-UHFFFAOYSA-N;
 MW          357.790;      // g/mol [origin=calculated method=formula-sum]
-Tm          433.35;      // K   [origin=measured]
+Tm          433.35;      // K   [origin=measured doi=10.1016/j.fluid.2015.02.018,10.1016/j.jct.2015.01.015]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only

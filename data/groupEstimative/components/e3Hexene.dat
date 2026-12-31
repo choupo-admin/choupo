@@ -9,7 +9,7 @@ formula     C6H12;
 reviewStatus interim;
 InChIKey    ZQDPJFUHLCOCRG-AATRIKPKSA-N;
 MW          84.162;      // g/mol [origin=calculated method=formula-sum]
-Tc          507.40;      // K   [origin=measured]
+Tc          507.40;      // K   [origin=measured doi=10.1021/je0341357]
 Pc          32.954;      // bar [origin=predictive method=joback]
 omega       0.2764;      // -   [origin=derived method=lee-kesler]
 Tb          337.22;      // K   [origin=derived method=vapour-pressure law]
@@ -67,16 +67,4 @@ surfaceTension   // network, screening only
     n     1.85629;
     Tmin  200.0;
     Tmax  337.2;
-}
-idealGasHeatCapacity
-{
-    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
-    coefficients  (-29.801669 0.64806676 -0.00043173879 1.2071214e-07);
-    Trange        (298.15  1000);
-}
-standardThermochemistry
-{
-    dHf_298   -51020.0;      // J/mol ideal gas [measured]
-    s_298     377.225;      // J/(mol K) absolute [measured-fit]
-    vaporisation { dH_298 31500.0; }
 }

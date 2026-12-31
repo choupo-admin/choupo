@@ -54,18 +54,17 @@ liquidThermalConductivity
         Tmax  429.7;
     }
 }
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -186300.0;      // J/mol ideal gas [measured]
-    s_298     341.129;      // J/(mol K) absolute [network, screening only]
-    vaporisation { dH_298 55475.0; }
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
     coefficients  (10.81 0.215 6.5e-05 -9.2e-08);
     Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -314310.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     126.25;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-206020.0
 }
 groups
 {

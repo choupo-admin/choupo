@@ -9,7 +9,7 @@ formula     C46H82N4O4;
 reviewStatus interim;
 InChIKey    AVZYGYKOARTYKS-UHFFFAOYSA-N;
 MW          755.186;      // g/mol [origin=calculated method=formula-sum]
-Tm          326.65;      // K   [origin=measured]
+Tm          326.65;      // K   [origin=measured doi=10.1016/j.jct.2018.10.021]
 liquidDensity
 {
     model         polynomial;   // network, screening only

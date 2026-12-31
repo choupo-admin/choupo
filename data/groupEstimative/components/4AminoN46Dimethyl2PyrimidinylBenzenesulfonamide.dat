@@ -9,7 +9,7 @@ formula     C12H14N4O2S;
 reviewStatus interim;
 InChIKey    ASWVTGNCAZCNNR-UHFFFAOYSA-N;
 MW          278.330;      // g/mol [origin=calculated method=formula-sum]
-Tm          469.20;      // K   [origin=measured]
+Tm          469.20;      // K   [origin=measured doi=10.1016/j.jct.2016.02.002]
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
     A     0.11477624;

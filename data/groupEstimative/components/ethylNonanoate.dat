@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         123-29-5;
 InChIKey    BYEVBITUADOIGY-UHFFFAOYSA-N;
 MW          186.295;      // g/mol [origin=calculated method=formula-sum]
-Tc          664.00;      // K   [origin=measured]
+Tc          660.88;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          19.424;      // bar [origin=predictive method=joback]
-omega       0.6568;      // -   [origin=derived method=lee-kesler]
+omega       0.6907;      // -   [origin=derived method=lee-kesler]
 Tb          496.84;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      50288.6;      // J/mol [origin=derived method=Clapeyron]
 
@@ -25,12 +25,14 @@ vaporPressure
 liquidDensity
 {
     model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.fluid.2014.10.043 doi:10.1021/acs.jced.9b00420
     coefficients  (1159.524 -1.1228641 0.00041619889);
     Trange        (230.0  496.8);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1016/j.fluid.2018.09.017
     coefficients  (0  0  4.9240613  0.004445404  -3.8831e-06);
     Trange        (230.0  496.8);
 }
@@ -39,7 +41,7 @@ liquidViscosity
     chemsepEq101   // network, expected within the project tolerance
     {
         A     -11.613605;
-        B     1565.9326;
+        B     1565.9324;
         C     0;
         D     0;
         E     1;
@@ -62,10 +64,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.051973622;
+    A     0.057036072;
     B     0;
-    Tc    664.00;
-    n     1.11487;
+    Tc    764.37;
+    n     1.53016;
     Tmin  230.0;
     Tmax  496.8;
 }

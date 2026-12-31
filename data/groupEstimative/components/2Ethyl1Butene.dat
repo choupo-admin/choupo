@@ -25,21 +25,21 @@ vaporPressure
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1093.3269 -1.6381169 0.00091344104);
+    coefficients  (1093.328 -1.6381185 0.00091344195);
     Trange        (200.0  337.6);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
-    coefficients  (0  0  4.7313418  0.00164387  0);
+    coefficients  (0  0  4.7313386  0.00164388  0);
     Trange        (200.0  337.6);
 }
 liquidViscosity
 {
     chemsepEq101   // network, expected within the project tolerance
     {
-        A     -10.770041;
-        B     757.69794;
+        A     -10.770046;
+        B     757.6994;
         C     0;
         D     0;
         E     1;
@@ -53,8 +53,8 @@ liquidThermalConductivity
     {
         A     0;
         B     0;
-        C     -1.3151586;
-        D     -0.00269592;
+        C     -1.3151554;
+        D     -0.00269593;
         E     0;
         Tmin  200.0;
         Tmax  337.6;
@@ -62,24 +62,24 @@ liquidThermalConductivity
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.093925397;
+    A     0.09392571;
     B     0;
     Tc    519.38;
-    n     1.87528;
+    n     1.87529;
     Tmin  200.0;
     Tmax  337.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
-    coefficients  (-31.035659 0.67490109 -0.00044961569 1.2571044e-07);
-    Trange        (298.15  1000);
+    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
+    coefficients  (-5.248 0.55374 -0.0003278 7.94e-08);
+    Trange        (200 1000);
 }
 standardThermochemistry
 {
-    dHf_298   -56020.0;      // J/mol ideal gas [measured]
-    s_298     376.600;      // J/(mol K) absolute [measured-fit]
-    vaporisation { dH_298 31065.0; }
+    origin    predictive;
+    dHf_298   -51530.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     380.96;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=78930.0
 }
 groups
 {

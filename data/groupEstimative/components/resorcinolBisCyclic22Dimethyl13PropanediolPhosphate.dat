@@ -9,10 +9,10 @@ formula     C16H24O8P2;
 reviewStatus interim;
 InChIKey    HYLOAGAAKOBFIC-UHFFFAOYSA-N;
 MW          406.308;      // g/mol [origin=calculated method=formula-sum]
-Tm          438.51;      // K   [origin=measured]
+Tm          438.53;      // K   [origin=measured doi=10.1021/acs.jced.7b00695]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
-    coefficients  (0  0  6.404226  0.00080566  0);
+    coefficients  (0  0  6.4042558  0.00080557  0);
     Trange        (438.5  550.0);
 }

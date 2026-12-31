@@ -61,7 +61,7 @@ liquidThermalConductivity
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.055619461;
+    A     0.055619363;
     B     0;
     Tc    923.94;
     n     1.0431;
@@ -73,11 +73,4 @@ idealGasHeatCapacity
     model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
     coefficients  (-76.537318 1.341522 -0.0010292519 3.2366383e-07);
     Trange        (298.15  1000);
-}
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   26246.0;      // J/mol ideal gas [measured]
-    s_298     524.098;      // J/(mol K) absolute [network, screening only]
-    vaporisation { dH_298 90546.0; }
 }

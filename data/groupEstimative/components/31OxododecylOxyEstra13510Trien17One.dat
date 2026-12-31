@@ -9,26 +9,25 @@ formula     C30H44O3;
 reviewStatus interim;
 InChIKey    NFJJOWKLCBOLGT-KWWFCQITSA-N;
 MW          452.679;      // g/mol [origin=calculated method=formula-sum]
-Tm          342.00;      // K   [origin=measured]
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1311.9162 -1.0303214 0.00031027954);
-    Trange        (342.0  550.0);
+    coefficients  (1311.6906 -1.0293496 0.00030924573);
+    Trange        (350.0  550.0);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
     coefficients  (0  0  6.6479886  0.00035822  0);
-    Trange        (342.0  550.0);
+    Trange        (350.0  550.0);
 }
 surfaceTension   // network, screening only
 {
-    A     0.073193209;
+    A     0.072624078;
     B     0;
     Tc    1153.85;
-    n     2.70427;
-    Tmin  342.0;
+    n     2.69009;
+    Tmin  350.0;
     Tmax  550.0;
 }
 idealGasHeatCapacity

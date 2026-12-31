@@ -10,30 +10,31 @@ reviewStatus interim;
 CAS         1636-39-1;
 InChIKey    MAWOHFOSAIXURX-UHFFFAOYSA-N;
 MW          138.254;      // g/mol [origin=calculated method=formula-sum]
-Tc          690.00;      // K   [origin=measured]
-Pc          33.000;      // bar [origin=measured]
-omega       0.3196;      // -   [origin=derived method=lee-kesler]
+Tc          690.00;      // K   [origin=measured doi=10.1016/j.jct.2004.04.003]
+Pc          30.256;      // bar [origin=predictive method=joback]
+omega       0.2875;      // -   [origin=derived method=lee-kesler]
 Tb          463.51;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      41219.2;      // J/mol [origin=derived method=Clapeyron]
-Tm          237.81;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.jct.2004.04.003
     coefficients  (3.8767361  1495.2948  -77.235);
-    Trange        (237.8  483.5);
+    Trange        (240.0  483.5);
 }
 liquidDensity
 {
     model         polynomial;   // measured-fit
-    coefficients  (686.94078 -0.65781214 0.00024350087);
-    Trange        (237.8  463.5);
+    // sources: doi:10.1016/j.jct.2004.04.003
+    coefficients  (686.90345 -0.6576085 0.00024322969);
+    Trange        (240.0  463.5);
 }
 liquidHeatCapacity
 {
-    model         chemsepCp16;   // measured-fit
-    coefficients  (0  0  4.9214061  0.00186041  0);
-    Trange        (237.8  463.5);
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8955271  0.00186041  0);
+    Trange        (240.0  463.5);
 }
 liquidViscosity
 {
@@ -44,7 +45,7 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  237.8;
+        Tmin  240.0;
         Tmax  463.5;
     }
 }
@@ -57,17 +58,17 @@ liquidThermalConductivity
         C     -1.6651716;
         D     -0.00164027;
         E     0;
-        Tmin  237.8;
+        Tmin  240.0;
         Tmax  463.5;
     }
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.061778124;
+    A     0.061590069;
     B     0;
     Tc    690.00;
-    n     1.26092;
-    Tmin  237.8;
+    n     1.25742;
+    Tmin  240.0;
     Tmax  463.5;
 }
 idealGasHeatCapacity

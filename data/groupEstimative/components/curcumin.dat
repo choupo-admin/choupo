@@ -9,4 +9,3 @@ formula     C21H20O6;
 reviewStatus interim;
 InChIKey    VFLDPWHFBUODDF-FCXRPNKRSA-N;
 MW          368.385;      // g/mol [origin=calculated method=formula-sum]
-Tm          455.35;      // K   [origin=measured]

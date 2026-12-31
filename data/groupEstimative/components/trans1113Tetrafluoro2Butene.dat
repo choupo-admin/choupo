@@ -9,7 +9,7 @@ formula     C4H4F4;
 reviewStatus interim;
 InChIKey    VSPVOSOCAZPIJQ-NSCUHMNNSA-N;
 MW          128.068;      // g/mol [origin=calculated method=formula-sum]
-Tc          424.73;      // K   [origin=measured]
+Tc          424.73;      // K   [origin=measured doi=10.1007/s10765-017-2256-0]
 Pc          34.359;      // bar [origin=predictive method=joback]
 omega       0.5418;      // -   [origin=derived method=lee-kesler]
 Tb          297.94;      // K   [origin=derived method=vapour-pressure law]
@@ -24,6 +24,7 @@ vaporPressure
 liquidDensity
 {
     model         polynomial;   // measured-fit
+    // sources: doi:10.1021/acs.jced.6b00980
     coefficients  (2479.7844 -5.8740128 0.004723199);
     Trange        (200.0  297.9);
 }

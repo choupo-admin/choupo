@@ -13,7 +13,7 @@ MW          136.165;      // g/mol [origin=calculated method=formula-sum]
 // no Joback value: the groups below do not cover the whole molecule
 Tb          591.61;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      56748.1;      // J/mol [origin=derived method=Clapeyron]
-Tm          403.30;      // K   [origin=measured]
+Tm          403.30;      // K   [origin=measured doi=10.1016/j.tca.2005.11.024]
 
 vaporPressure
 {

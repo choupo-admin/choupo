@@ -30,8 +30,8 @@ liquidDensity
 }
 liquidHeatCapacity
 {
-    model         chemsepCp16;   // measured-fit
-    coefficients  (0  0  4.7136807  0.00216958  0);
+    model         chemsepCp16;   // network, expected within the project tolerance
+    coefficients  (0  0  4.7127847  0.00216958  0);
     Trange        (200.0  393.9);
 }
 liquidViscosity
@@ -71,9 +71,9 @@ surfaceTension   // network, expected within the project tolerance
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
-    coefficients  (-34.617566 0.78381117 -0.00051096361 1.3830475e-07);
-    Trange        (298.15  1000);
+    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
+    coefficients  (-64.05 0.85944 -0.000437 6.54e-08);
+    Trange        (200 1000);
 }
 standardThermochemistry
 {

@@ -10,8 +10,8 @@ reviewStatus interim;
 CAS         106-58-1;
 InChIKey    RXYPXQSKLGGKOL-UHFFFAOYSA-N;
 MW          114.192;      // g/mol [origin=calculated method=formula-sum]
-Tc          606.00;      // K   [origin=measured]
-Pc          37.300;      // bar [origin=measured]
+Tc          606.00;      // K   [origin=measured doi=10.1016/j.fluid.2018.05.029]
+Pc          37.300;      // bar [origin=measured doi=10.1016/j.fluid.2018.05.029]
 omega       0.3585;      // -   [origin=derived method=lee-kesler]
 Tb          406.46;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      35939.4;      // J/mol [origin=derived method=Clapeyron]
@@ -19,6 +19,7 @@ HvapTb      35939.4;      // J/mol [origin=derived method=Clapeyron]
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.jct.2009.09.003 doi:10.1021/acs.jced.6b00576
     coefficients  (3.8739037  1316.8537  -66.0322);
     Trange        (280.0  426.5);
 }
@@ -31,6 +32,7 @@ liquidDensity
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1021/je400178k
     coefficients  (0  0  5.0272746  0.00120747  0);
     Trange        (280.0  406.5);
 }

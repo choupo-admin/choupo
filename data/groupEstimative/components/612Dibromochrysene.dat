@@ -9,7 +9,6 @@ formula     C18H10Br2;
 reviewStatus interim;
 InChIKey    RULVBMDEPWAFIN-UHFFFAOYSA-N;
 MW          386.086;      // g/mol [origin=calculated method=formula-sum]
-Tm          543.20;      // K   [origin=measured]
 liquidThermalConductivity
 {
     chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
@@ -19,18 +18,18 @@ liquidThermalConductivity
         C     -2.3735048;
         D     0.00050159;
         E     0;
-        Tmin  543.2;
-        Tmax  573.2;
+        Tmin  550.0;
+        Tmax  580.0;
     }
 }
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.069650771;
+    A     0.068699622;
     B     0;
     Tc    1153.85;
-    n     1.80507;
-    Tmin  543.2;
-    Tmax  573.2;
+    n     1.78445;
+    Tmin  550.0;
+    Tmax  580.0;
 }
 idealGasHeatCapacity
 {

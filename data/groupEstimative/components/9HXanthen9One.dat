@@ -14,36 +14,36 @@ Pc          35.856;      // bar [origin=predictive method=joback]
 omega       0.6599;      // -   [origin=derived method=lee-kesler]
 Tb          622.35;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      59206.0;      // J/mol [origin=derived method=Clapeyron]
-Tm          448.80;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
     coefficients  (4.1823161  2184.7114  -99.2627);
-    Trange        (448.8  642.3);
+    Trange        (450.0  642.3);
 }
 liquidDensity
 {
     model         polynomial;   // measured-fit
-    coefficients  (1478.9422 -0.92902781 0.00022567538);
-    Trange        (448.8  622.3);
+    // sources: doi:10.1016/j.jct.2015.02.009
+    coefficients  (1478.9162 -0.92892885 0.00022558554);
+    Trange        (450.0  622.3);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  5.3055646  0.00127246  0);
-    Trange        (448.8  622.3);
+    Trange        (450.0  622.3);
 }
 liquidViscosity
 {
     chemsepEq101   // network, screening only
     {
-        A     -12.207834;
-        B     2446.0605;
+        A     -12.20784;
+        B     2446.063;
         C     0;
         D     0;
         E     1;
-        Tmin  448.8;
+        Tmin  450.0;
         Tmax  622.3;
     }
 }
@@ -53,20 +53,20 @@ liquidThermalConductivity
     {
         A     0;
         B     0;
-        C     -2.1421688;
+        C     -2.1421678;
         D     0.00052384;
         E     0;
-        Tmin  448.8;
+        Tmin  450.0;
         Tmax  622.3;
     }
 }
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.053760253;
+    A     0.053712158;
     B     0;
     Tc    957.46;
-    n     0.763912;
-    Tmin  448.8;
+    n     0.762927;
+    Tmin  450.0;
     Tmax  622.3;
 }
 idealGasHeatCapacity

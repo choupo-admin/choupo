@@ -9,7 +9,7 @@ formula     C20H25NO2;
 reviewStatus interim;
 InChIKey    AZFLJNIPTRTECV-FUMNGEBKSA-N;
 MW          311.425;      // g/mol [origin=calculated method=formula-sum]
-Tm          485.01;      // K   [origin=measured]
+Tm          485.01;      // K   [origin=measured doi=10.1021/acs.jced.9b00696]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only

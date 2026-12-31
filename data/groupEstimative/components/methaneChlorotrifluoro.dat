@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         75-72-9;
 InChIKey    AFYPFACVUDMOHA-UHFFFAOYSA-N;
 MW          104.455;      // g/mol [origin=calculated method=formula-sum]
-Tc          301.93;      // K   [origin=measured]
-Pc          38.795;      // bar [origin=measured]
-omega       0.2976;      // -   [origin=derived method=lee-kesler]
+Tc          315.47;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          46.466;      // bar [origin=predictive method=joback]
+omega       0.2016;      // -   [origin=derived method=lee-kesler]
 Tb          198.80;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      17492.9;      // J/mol [origin=derived method=Clapeyron]
 
@@ -37,9 +37,9 @@ liquidViscosity
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
-    coefficients  (9.8190855 0.28251757 -0.00035080629 1.5064652e-07);
-    Trange        (298.15  1000);
+    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
+    coefficients  (8.67 0.2668 -0.000272 9.84e-08);
+    Trange        (200 1000);
 }
 standardThermochemistry
 {

@@ -16,8 +16,8 @@ CAS         6382-12-3;
 InChIKey    KCTGOQZIKPDZNK-UHFFFAOYSA-N;
 jobackIncomplete   true;   // group atoms do not close the formula
 MW          376.653;      // g/mol [origin=calculated method=formula-sum]
-Tc          714.00;      // K   [origin=measured]
-Pc          8.900;      // bar [origin=measured]
+Tc          714.00;      // K   [origin=measured doi=10.1021/je800086s]
+Pc          8.900;      // bar [origin=measured doi=10.1021/je800086s]
 // no Joback value: the groups below do not cover the whole molecule
 
 groups

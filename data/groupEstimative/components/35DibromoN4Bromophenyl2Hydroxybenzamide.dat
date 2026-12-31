@@ -9,7 +9,6 @@ formula     C13H8Br3NO2;
 reviewStatus interim;
 InChIKey    KVSKGMLNBAPGKH-UHFFFAOYSA-N;
 MW          449.924;      // g/mol [origin=calculated method=formula-sum]
-Tm          497.70;      // K   [origin=measured]
 standardThermochemistry
 {
     origin    predictive;

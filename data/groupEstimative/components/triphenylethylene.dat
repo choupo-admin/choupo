@@ -15,25 +15,24 @@ Pc          22.937;      // bar [origin=predictive method=joback]
 omega       0.5964;      // -   [origin=derived method=lee-kesler]
 Tb          703.79;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      56428.1;      // J/mol [origin=derived method=Clapeyron]
-Tm          340.45;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
     coefficients  (3.5311424  2088.6256  -111.341);
-    Trange        (340.4  723.8);
+    Trange        (350.0  723.8);
 }
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1345.637 -0.91061628 0.00023570875);
-    Trange        (340.4  703.8);
+    coefficients  (1345.3859 -0.90970032 0.0002348956);
+    Trange        (350.0  703.8);
 }
 liquidHeatCapacity
 {
-    model         chemsepCp16;   // measured-fit
-    coefficients  (0  0  5.7158732  0.00112922  0);
-    Trange        (340.4  703.8);
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.6689492  0.00112922  0);
+    Trange        (350.0  703.8);
 }
 liquidViscosity
 {
@@ -44,7 +43,7 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  340.4;
+        Tmin  350.0;
         Tmax  703.8;
     }
 }
@@ -57,17 +56,17 @@ liquidThermalConductivity
         C     -2.2423052;
         D     0.00068846;
         E     0;
-        Tmin  340.4;
+        Tmin  350.0;
         Tmax  703.8;
     }
 }
 surfaceTension   // network, screening only
 {
-    A     0.05383436;
+    A     0.053505635;
     B     0;
     Tc    1082.75;
-    n     1.02071;
-    Tmin  340.4;
+    n     1.01321;
+    Tmin  350.0;
     Tmax  703.8;
 }
 standardThermochemistry
@@ -75,7 +74,7 @@ standardThermochemistry
     origin    predictive;
     dHf_298   367451.0;      // J/mol ideal gas [network, indicative only]
     s_298     578.786;      // J/(mol K) absolute [network, screening only]
-    vaporisation { dH_298 91800.0; }
+    vaporisation { dH_298 101855.4; }
 }
 idealGasHeatCapacity
 {

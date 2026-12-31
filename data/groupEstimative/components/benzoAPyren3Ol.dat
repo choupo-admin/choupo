@@ -10,14 +10,13 @@ reviewStatus interim;
 CAS         13345-21-6;
 InChIKey    SPUUWWRWIAEPDB-UHFFFAOYSA-N;
 MW          268.315;      // g/mol [origin=calculated method=formula-sum]
-Tm          469.60;      // K   [origin=measured]
 surfaceTension   // network, screening only
 {
-    A     0.070965437;
+    A     0.070942589;
     B     0;
     Tc    1153.85;
-    n     1.76809;
-    Tmin  469.6;
+    n     1.76756;
+    Tmin  470.0;
     Tmax  550.0;
 }
 idealGasHeatCapacity

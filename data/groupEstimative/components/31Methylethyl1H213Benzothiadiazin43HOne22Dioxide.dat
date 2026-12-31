@@ -11,13 +11,12 @@ InChIKey    ZOMSMJKLGFBRBS-UHFFFAOYSA-N;
 MW          240.277;      // g/mol [origin=calculated method=formula-sum]
 Tb          708.97;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      57859.4;      // J/mol [origin=derived method=Clapeyron]
-Tm          412.50;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
     coefficients  (3.560181  2101.2325  -117.812);
-    Trange        (412.5  729.0);
+    Trange        (420.0  729.0);
 }
 liquidThermalConductivity
 {
@@ -25,19 +24,19 @@ liquidThermalConductivity
     {
         A     0;
         B     0;
-        C     -1.7324008;
-        D     -0.00041971;
+        C     -1.732403;
+        D     -0.0004197;
         E     0;
-        Tmin  412.5;
+        Tmin  420.0;
         Tmax  709.0;
     }
 }
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.069723741;
+    A     0.069091103;
     B     0;
     Tc    1090.72;
-    n     1.72536;
-    Tmin  412.5;
+    n     1.71472;
+    Tmin  420.0;
     Tmax  709.0;
 }

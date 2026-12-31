@@ -9,18 +9,17 @@ formula     C30H61Br;
 reviewStatus interim;
 InChIKey    SFVIZKWTUKBDIY-UHFFFAOYSA-N;
 MW          501.722;      // g/mol [origin=calculated method=formula-sum]
-Tm          339.60;      // K   [origin=measured]
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1150.3236 -0.99752851 0.00032503117);
-    Trange        (339.6  550.0);
+    coefficients  (1150.3105 -0.99747188 0.00032497062);
+    Trange        (340.0  550.0);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  6.6018877  0.00117136  0);
-    Trange        (339.6  550.0);
+    Trange        (340.0  550.0);
 }
 liquidViscosity
 {
@@ -31,7 +30,7 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  339.6;
+        Tmin  340.0;
         Tmax  550.0;
     }
 }
@@ -44,17 +43,17 @@ liquidThermalConductivity
         C     -1.5922108;
         D     -0.00087951;
         E     0;
-        Tmin  339.6;
+        Tmin  340.0;
         Tmax  550.0;
     }
 }
 surfaceTension   // network, screening only
 {
-    A     0.077708981;
+    A     0.077675911;
     B     0;
     Tc    1153.85;
-    n     2.97424;
-    Tmin  339.6;
+    n     2.97347;
+    Tmin  340.0;
     Tmax  550.0;
 }
 idealGasHeatCapacity

@@ -9,4 +9,3 @@ formula     C11H16N4O2;
 reviewStatus interim;
 InChIKey    VPISOLDSBFMXDM-UHFFFAOYSA-N;
 MW          236.275;      // g/mol [origin=calculated method=formula-sum]
-Tm          509.20;      // K   [origin=measured]

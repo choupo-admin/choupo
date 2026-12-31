@@ -9,7 +9,7 @@ formula     C28H28N2O6P2;
 reviewStatus interim;
 InChIKey    GUBDKOZOFLSTLP-UHFFFAOYSA-N;
 MW          550.488;      // g/mol [origin=calculated method=formula-sum]
-Tm          457.82;      // K   [origin=measured]
+Tm          457.82;      // K   [origin=measured doi=10.1016/j.jct.2014.06.021]
 surfaceTension   // network, screening only
 {
     A     0.10064467;

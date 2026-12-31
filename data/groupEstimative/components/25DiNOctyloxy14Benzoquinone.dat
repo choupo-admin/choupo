@@ -9,12 +9,11 @@ formula     C22H36O4;
 reviewStatus interim;
 InChIKey    SMKUUUPLAVCTPZ-UHFFFAOYSA-N;
 MW          364.526;      // g/mol [origin=calculated method=formula-sum]
-Tm          405.80;      // K   [origin=measured]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
     coefficients  (0  0  6.2310296  0.00108295  0);
-    Trange        (405.8  550.0);
+    Trange        (410.0  550.0);
 }
 liquidViscosity
 {
@@ -25,7 +24,7 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  405.8;
+        Tmin  410.0;
         Tmax  550.0;
     }
 }
@@ -38,16 +37,16 @@ liquidThermalConductivity
         C     -1.718246;
         D     -0.00052715;
         E     0;
-        Tmin  405.8;
+        Tmin  410.0;
         Tmax  550.0;
     }
 }
 surfaceTension   // network, screening only
 {
-    A     0.061737829;
+    A     0.061504092;
     B     0;
     Tc    1153.85;
-    n     2.23474;
-    Tmin  405.8;
+    n     2.22817;
+    Tmin  410.0;
     Tmax  550.0;
 }

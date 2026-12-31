@@ -34,8 +34,8 @@ liquidViscosity
 {
     chemsepEq101   // network, screening only
     {
-        A     -12.46743;
-        B     1951.252;
+        A     -12.467427;
+        B     1951.2507;
         C     0;
         D     0;
         E     1;
@@ -49,8 +49,8 @@ liquidThermalConductivity
     {
         A     0;
         B     0;
-        C     -1.4279556;
-        D     -0.00126132;
+        C     -1.4279588;
+        D     -0.00126131;
         E     0;
         Tmin  240.0;
         Tmax  495.4;
@@ -58,7 +58,7 @@ liquidThermalConductivity
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.062510308;
+    A     0.062510176;
     B     0;
     Tc    762.17;
     n     1.13102;
@@ -70,11 +70,4 @@ idealGasHeatCapacity
     model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
     coefficients  (-0.98840708 0.58736603 -0.00035243821 8.0731122e-08);
     Trange        (298.15  1000);
-}
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -103700.0;      // J/mol ideal gas [measured]
-    s_298     406.259;      // J/(mol K) absolute [network, screening only]
-    vaporisation { dH_298 58101.0; }
 }

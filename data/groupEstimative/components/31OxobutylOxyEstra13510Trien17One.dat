@@ -9,20 +9,19 @@ formula     C22H28O3;
 reviewStatus interim;
 InChIKey    MLGJBWKOEOTZIL-IWQHBPENSA-N;
 MW          340.463;      // g/mol [origin=calculated method=formula-sum]
-Tm          381.00;      // K   [origin=measured]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
     coefficients  (0  0  6.1861776  0.00066673  0);
-    Trange        (381.0  550.0);
+    Trange        (390.0  550.0);
 }
 surfaceTension   // network, screening only
 {
-    A     0.063625182;
+    A     0.063178611;
     B     0;
     Tc    1153.85;
-    n     2.02122;
-    Tmin  381.0;
+    n     2.00882;
+    Tmin  390.0;
     Tmax  550.0;
 }
 idealGasHeatCapacity

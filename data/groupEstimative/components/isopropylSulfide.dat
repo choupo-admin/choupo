@@ -15,7 +15,6 @@ Pc          32.246;      // bar [origin=predictive method=joback]
 omega       0.3085;      // -   [origin=derived method=lee-kesler]
 Tb          393.82;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      35324.2;      // J/mol [origin=derived method=Clapeyron]
-Tm          195.10;      // K   [origin=measured]
 
 vaporPressure
 {
@@ -31,16 +30,16 @@ liquidDensity
 }
 liquidHeatCapacity
 {
-    model         chemsepCp16;   // measured-fit
-    coefficients  (0  0  5.0502605  0.00132959  0);
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0257895  0.00132959  0);
     Trange        (200.0  393.8);
 }
 liquidViscosity
 {
     chemsepEq101   // network, expected within the project tolerance
     {
-        A     -10.824282;
-        B     990.04663;
+        A     -10.824281;
+        B     990.04626;
         C     0;
         D     0;
         E     1;
@@ -63,7 +62,7 @@ liquidThermalConductivity
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.063264053;
+    A     0.063263907;
     B     0;
     Tc    605.87;
     n     1.45677;
@@ -72,15 +71,15 @@ surfaceTension   // network, expected within the project tolerance
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
-    coefficients  (-16.476694 0.74742002 -0.00044956204 1.0702422e-07);
-    Trange        (298.15  1000);
+    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
+    coefficients  (13.67 0.58007 -0.0002688 3.16e-08);
+    Trange        (200 1000);
 }
 standardThermochemistry
 {
-    dHf_298   -141250.0;      // J/mol ideal gas [measured]
-    s_298     415.470;      // J/(mol K) absolute [measured-fit]
-    vaporisation { dH_298 39600.0; }
+    origin    predictive;
+    dHf_298   -135860.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     432.06;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=27880.0
 }
 groups
 {

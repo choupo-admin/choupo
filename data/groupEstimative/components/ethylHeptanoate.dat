@@ -10,33 +10,37 @@ reviewStatus interim;
 CAS         106-30-9;
 InChIKey    TVQGDYNRXLTQAP-UHFFFAOYSA-N;
 MW          158.241;      // g/mol [origin=calculated method=formula-sum]
-Tc          635.00;      // K   [origin=measured]
-Pc          23.585;      // bar [origin=measured]
-omega       0.5652;      // -   [origin=derived method=lee-kesler]
-Tb          460.30;      // K   [origin=measured]
-HvapTb      46192.6;      // J/mol [origin=derived method=Clapeyron]
+Tc          635.12;      // K   [origin=measured doi=10.1021/je5002494]
+Pc          23.569;      // bar [origin=measured doi=10.1021/je5002494]
+omega       0.5525;      // -   [origin=derived method=lee-kesler]
+Tb          460.30;      // K   [origin=measured doi=10.1016/j.fluid.2013.07.015]
+HvapTb      45987.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
-    coefficients  (4.3333447  1651.9448  -79.4294);
+    // sources: doi:10.1016/j.fluid.2013.07.015
+    coefficients  (4.3333447  1651.9448  -78.5794);
     Trange        (210.0  480.3);
 }
 liquidDensity
 {
     model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.fluid.2013.07.015 doi:10.1016/j.jct.2019.02.025 doi:10.1021/acs.jced.7b00386
     coefficients  (1357.0413 -2.066534 0.001486486);
     Trange        (210.0  460.3);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1016/j.jct.2015.09.031
     coefficients  (0  0  5.3174955  0.001667186  -6.809e-07);
     Trange        (210.0  460.3);
 }
 liquidViscosity
 {
     chemsepEq101   // measured-fit
+    // sources: doi:10.1021/acs.jced.7b00386
     {
         A     -11.294532;
         B     1341.6448;
@@ -50,6 +54,7 @@ liquidViscosity
 liquidThermalConductivity
 {
     chemsepEq16   // measured-fit
+    // sources: doi:10.1016/j.fluid.2018.06.004
     {
         A     0;
         B     0;
@@ -62,10 +67,11 @@ liquidThermalConductivity
 }
 surfaceTension   // measured-fit
 {
-    A     0.061937901;
+    // sources: doi:10.1016/j.jct.2019.02.025
+    A     0.061947107;
     B     0;
-    Tc    635.00;
-    n     1.34203;
+    Tc    635.12;
+    n     1.34263;
     Tmin  210.0;
     Tmax  460.3;
 }

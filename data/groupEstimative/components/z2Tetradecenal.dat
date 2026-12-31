@@ -79,5 +79,5 @@ standardThermochemistry
     origin    predictive;
     dHf_298   -305628.0;      // J/mol ideal gas [network, indicative only]
     s_298     724.766;      // J/(mol K) absolute [network, screening only]
-    vaporisation { dH_298 82550.0; }
+    vaporisation { dH_298 96385.6; }
 }

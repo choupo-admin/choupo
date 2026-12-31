@@ -13,12 +13,13 @@ MW          128.171;      // g/mol [origin=calculated method=formula-sum]
 Tc          606.66;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          29.926;      // bar [origin=predictive method=joback]
 omega       0.4362;      // -   [origin=derived method=lee-kesler]
-Tb          421.80;      // K   [origin=measured]
+Tb          421.80;      // K   [origin=measured doi=10.1016/j.jct.2015.02.015]
 HvapTb      40937.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.jct.2015.02.015
     coefficients  (4.4804141  1665.973  -49.4904);
     Trange        (230.0  441.8);
 }
@@ -80,7 +81,7 @@ standardThermochemistry
     origin    predictive;
     dHf_298   -405519.0;      // J/mol ideal gas [network, indicative only]
     s_298     469.649;      // J/(mol K) absolute [network, screening only]
-    vaporisation { dH_298 47800.0; }
+    vaporisation { dH_298 45854.0; }
 }
 groups
 {

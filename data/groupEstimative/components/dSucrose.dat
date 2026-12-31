@@ -9,10 +9,10 @@ formula     C12H22O11;
 reviewStatus interim;
 InChIKey    CZMRCDWAGMRECN-UGDNZRGBSA-N;
 MW          342.297;      // g/mol [origin=calculated method=formula-sum]
-Tm          454.15;      // K   [origin=measured]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1016/j.tca.2014.05.029
     coefficients  (0  0  6.0497355  0.00197021  -7.78e-07);
-    Trange        (454.1  550.0);
+    Trange        (460.0  550.0);
 }

@@ -9,7 +9,7 @@ formula     C37H70O3;
 reviewStatus interim;
 InChIKey    RCEORVKQNSLBJN-CLFAGFIQSA-N;
 MW          562.964;      // g/mol [origin=calculated method=formula-sum]
-Tm          269.15;      // K   [origin=measured]
+Tm          269.15;      // K   [origin=measured doi=10.1016/j.tca.2017.10.003]
 liquidDensity
 {
     model         polynomial;   // network, expected within the project tolerance

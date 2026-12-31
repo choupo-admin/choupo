@@ -9,13 +9,12 @@ formula     C19H24F3NO2S;
 reviewStatus interim;
 InChIKey    JAGFFUAYXCNUAJ-UHFFFAOYSA-N;
 MW          387.460;      // g/mol [origin=calculated method=formula-sum]
-Tm          384.70;      // K   [origin=measured]
 surfaceTension   // network, screening only
 {
-    A     0.06271104;
+    A     0.062441602;
     B     0;
     Tc    1153.85;
-    n     2.08486;
-    Tmin  384.7;
+    n     2.07726;
+    Tmin  390.0;
     Tmax  550.0;
 }

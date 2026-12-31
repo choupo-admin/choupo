@@ -9,7 +9,7 @@ formula     C16H21ClN2S;
 reviewStatus interim;
 InChIKey    AZTMALMKRGAHGI-UHFFFAOYSA-N;
 MW          308.868;      // g/mol [origin=calculated method=formula-sum]
-Tm          422.30;      // K   [origin=measured]
+Tm          422.30;      // K   [origin=measured doi=10.1021/je300143a]
 liquidDensity
 {
     model         polynomial;   // network, screening only

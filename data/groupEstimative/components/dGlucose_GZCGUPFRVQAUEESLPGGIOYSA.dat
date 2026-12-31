@@ -9,12 +9,11 @@ formula     C6H12O6;
 reviewStatus interim;
 InChIKey    GZCGUPFRVQAUEE-SLPGGIOYSA-N;
 MW          180.156;      // g/mol [origin=calculated method=formula-sum]
-Tm          433.50;      // K   [origin=measured]
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (2431.3178 -3.4652503 0.0016012031);
-    Trange        (433.5  550.0);
+    coefficients  (2429.0442 -3.456227 0.0015922799);
+    Trange        (440.0  550.0);
 }
 idealGasHeatCapacity
 {

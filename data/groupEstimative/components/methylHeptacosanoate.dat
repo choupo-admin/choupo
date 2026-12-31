@@ -9,18 +9,17 @@ formula     C28H56O2;
 reviewStatus interim;
 InChIKey    SCVPLVIKFSVDDH-UHFFFAOYSA-N;
 MW          424.754;      // g/mol [origin=calculated method=formula-sum]
-Tm          336.20;      // K   [origin=measured]
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1113.7376 -0.92504916 0.00029159467);
-    Trange        (336.2  550.0);
+    coefficients  (1113.6319 -0.92459033 0.00029110336);
+    Trange        (340.0  550.0);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
     coefficients  (0  0  6.4465239  0.00117295  0);
-    Trange        (336.2  550.0);
+    Trange        (340.0  550.0);
 }
 liquidViscosity
 {
@@ -31,7 +30,7 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  336.2;
+        Tmin  340.0;
         Tmax  550.0;
     }
 }
@@ -44,17 +43,17 @@ liquidThermalConductivity
         C     -1.54922;
         D     -0.0009918;
         E     0;
-        Tmin  336.2;
+        Tmin  340.0;
         Tmax  550.0;
     }
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.069293215;
+    A     0.069044318;
     B     0;
     Tc    1153.85;
-    n     2.65762;
-    Tmin  336.2;
+    n     2.65104;
+    Tmin  340.0;
     Tmax  550.0;
 }
 idealGasHeatCapacity
@@ -68,5 +67,5 @@ standardThermochemistry
     origin    predictive;
     dHf_298   -923875.5;      // J/mol ideal gas [network, indicative only]
     s_298     1305.632;      // J/(mol K) absolute [network, screening only]
-    vaporisation { dH_298 152200.0; }
+    vaporisation { dH_298 230649.9; }
 }

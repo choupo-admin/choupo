@@ -15,7 +15,7 @@ Pc          43.397;      // bar [origin=predictive method=joback]
 omega       0.7141;      // -   [origin=derived method=lee-kesler]
 Tb          670.11;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      57620.4;      // J/mol [origin=derived method=Clapeyron]
-Tm          339.80;      // K   [origin=measured]
+Tm          339.80;      // K   [origin=measured doi=10.1021/je060394v]
 
 vaporPressure
 {
@@ -75,7 +75,7 @@ standardThermochemistry
     origin    predictive;
     dHf_298   141073.0;      // J/mol ideal gas [network, indicative only]
     s_298     382.572;      // J/(mol K) absolute [network, screening only]
-    vaporisation { dH_298 79600.0; }
+    vaporisation { dH_298 97696.3; }
 }
 idealGasHeatCapacity
 {

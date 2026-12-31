@@ -15,25 +15,26 @@ Pc          44.150;      // bar [origin=predictive method=joback]
 omega       0.3629;      // -   [origin=derived method=lee-kesler]
 Tb          461.10;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      43624.4;      // J/mol [origin=derived method=Clapeyron]
-Tm          300.88;      // K   [origin=measured]
+Tm          301.30;      // K   [origin=measured doi=10.1021/je500784s]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/je500784s
     coefficients  (4.3047077  1724.4442  -59.9755);
-    Trange        (300.9  481.1);
+    Trange        (301.3  481.1);
 }
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1885.9807 -1.7375233 0.0006136187);
-    Trange        (300.9  461.1);
+    coefficients  (1885.9607 -1.7374217 0.00061349118);
+    Trange        (301.3  461.1);
 }
 liquidHeatCapacity
 {
-    model         chemsepCp16;   // measured-fit
-    coefficients  (0  0  4.778698  0.00138923  0);
-    Trange        (300.9  461.1);
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.8283838  0.00114824  0);
+    Trange        (301.3  461.1);
 }
 liquidViscosity
 {
@@ -44,7 +45,7 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  300.9;
+        Tmin  301.3;
         Tmax  461.1;
     }
 }
@@ -57,17 +58,17 @@ liquidThermalConductivity
         C     -1.906301;
         D     -0.00115365;
         E     0;
-        Tmin  300.9;
+        Tmin  301.3;
         Tmax  461.1;
     }
 }
 surfaceTension   // network, screening only
 {
-    A     0.065897447;
+    A     0.065858316;
     B     0;
     Tc    709.39;
-    n     1.17516;
-    Tmin  300.9;
+    n     1.17449;
+    Tmin  301.3;
     Tmax  461.1;
 }
 idealGasHeatCapacity
@@ -81,7 +82,7 @@ standardThermochemistry
     origin    predictive;
     dHf_298   68648.0;      // J/mol ideal gas [network, indicative only]
     s_298     339.043;      // J/(mol K) absolute [network, expected within the project tolerance]
-    vaporisation { dH_298 47300.0; }
+    vaporisation { dH_298 51734.2; }
 }
 groups
 {

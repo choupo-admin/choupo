@@ -9,19 +9,18 @@ formula     C25H28N6O;
 reviewStatus interim;
 InChIKey    YOSHYTLCDANDAN-UHFFFAOYSA-N;
 MW          428.540;      // g/mol [origin=calculated method=formula-sum]
-Tm          457.70;      // K   [origin=measured]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  6.494874  0.00063964  0);
-    Trange        (457.7  550.0);
+    Trange        (460.0  550.0);
 }
 surfaceTension   // network, screening only
 {
-    A     0.095212197;
+    A     0.094893993;
     B     0;
     Tc    1153.85;
-    n     3.26785;
-    Tmin  457.7;
+    n     3.26228;
+    Tmin  460.0;
     Tmax  550.0;
 }

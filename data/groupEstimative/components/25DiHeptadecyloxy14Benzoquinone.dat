@@ -9,12 +9,11 @@ formula     C40H72O4;
 reviewStatus interim;
 InChIKey    KNGPYPAAKHEHHF-UHFFFAOYSA-N;
 MW          617.012;      // g/mol [origin=calculated method=formula-sum]
-Tm          395.30;      // K   [origin=measured]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  6.957433  0.00071766  0);
-    Trange        (395.3  550.0);
+    Trange        (400.0  550.0);
 }
 liquidViscosity
 {
@@ -25,7 +24,7 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  395.3;
+        Tmin  400.0;
         Tmax  550.0;
     }
 }
@@ -38,16 +37,16 @@ liquidThermalConductivity
         C     -1.5705206;
         D     -0.00065872;
         E     0;
-        Tmin  395.3;
+        Tmin  400.0;
         Tmax  550.0;
     }
 }
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.088431966;
+    A     0.087861418;
     B     0;
     Tc    1153.85;
-    n     3.47346;
-    Tmin  395.3;
+    n     3.46217;
+    Tmin  400.0;
     Tmax  550.0;
 }

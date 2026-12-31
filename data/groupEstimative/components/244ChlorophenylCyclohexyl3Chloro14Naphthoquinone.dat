@@ -9,12 +9,11 @@ formula     C22H18Cl2O2;
 reviewStatus interim;
 InChIKey    QUUMPHYEOKHOOW-UHFFFAOYSA-N;
 MW          385.284;      // g/mol [origin=calculated method=formula-sum]
-Tm          457.20;      // K   [origin=measured]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  6.11254  0.00086312  0);
-    Trange        (457.2  550.0);
+    Trange        (460.0  550.0);
 }
 liquidThermalConductivity
 {
@@ -25,16 +24,16 @@ liquidThermalConductivity
         C     -2.1048812;
         D     0.00030176;
         E     0;
-        Tmin  457.2;
+        Tmin  460.0;
         Tmax  550.0;
     }
 }
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.074157822;
+    A     0.073937622;
     B     0;
     Tc    1153.85;
-    n     2.3861;
-    Tmin  457.2;
+    n     2.38116;
+    Tmin  460.0;
     Tmax  550.0;
 }

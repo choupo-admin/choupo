@@ -14,25 +14,24 @@ Pc          17.376;      // bar [origin=predictive method=joback]
 omega       0.9587;      // -   [origin=derived method=lee-kesler]
 Tb          657.82;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      65822.6;      // J/mol [origin=derived method=Clapeyron]
-Tm          282.40;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
     coefficients  (4.3216521  2344.4575  -114.613);
-    Trange        (282.4  677.8);
+    Trange        (290.0  677.8);
 }
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1580.7256 -1.2653017 0.00038212352);
-    Trange        (282.4  657.8);
+    coefficients  (1580.4083 -1.2640179 0.00038087019);
+    Trange        (290.0  657.8);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
     coefficients  (0  0  5.8732547  0.00114422  0);
-    Trange        (282.4  657.8);
+    Trange        (290.0  657.8);
 }
 liquidViscosity
 {
@@ -43,7 +42,7 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  282.4;
+        Tmin  290.0;
         Tmax  657.8;
     }
 }
@@ -56,17 +55,17 @@ liquidThermalConductivity
         C     -1.9295632;
         D     -0.00041044;
         E     0;
-        Tmin  282.4;
+        Tmin  290.0;
         Tmax  657.8;
     }
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.061847294;
+    A     0.06133926;
     B     0;
     Tc    1012.04;
-    n     1.72507;
-    Tmin  282.4;
+    n     1.71471;
+    Tmin  290.0;
     Tmax  657.8;
 }
 idealGasHeatCapacity
@@ -80,5 +79,5 @@ standardThermochemistry
     origin    predictive;
     dHf_298   -607790.5;      // J/mol ideal gas [network, indicative only]
     s_298     768.002;      // J/(mol K) absolute [network, screening only]
-    vaporisation { dH_298 82800.0; }
+    vaporisation { dH_298 118444.8; }
 }

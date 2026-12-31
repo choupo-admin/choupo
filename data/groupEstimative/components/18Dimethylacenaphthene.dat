@@ -14,36 +14,35 @@ Pc          26.958;      // bar [origin=predictive method=joback]
 omega       0.5357;      // -   [origin=derived method=lee-kesler]
 Tb          599.53;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      56137.7;      // J/mol [origin=derived method=Clapeyron]
-Tm          289.20;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
     coefficients  (4.1536757  2109.0494  -91.076);
-    Trange        (289.2  619.5);
+    Trange        (290.0  619.5);
 }
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1303.2249 -0.89580967 0.0002424328);
-    Trange        (289.2  599.5);
+    coefficients  (1303.2158 -0.89574694 0.00024236371);
+    Trange        (290.0  599.5);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
-    coefficients  (0  0  5.3027955  0.00131392  0);
-    Trange        (289.2  599.5);
+    coefficients  (0  0  5.3027947  0.00131391  0);
+    Trange        (290.0  599.5);
 }
 liquidViscosity
 {
     chemsepEq101   // network, screening only
     {
-        A     -13.131115;
-        B     2580.3342;
+        A     -13.130981;
+        B     2580.2759;
         C     0;
         D     0;
         E     1;
-        Tmin  289.2;
+        Tmin  290.0;
         Tmax  599.5;
     }
 }
@@ -53,20 +52,20 @@ liquidThermalConductivity
     {
         A     0;
         B     0;
-        C     -1.9837086;
-        D     -0.00012732;
+        C     -1.9837024;
+        D     -0.00012733;
         E     0;
-        Tmin  289.2;
+        Tmin  290.0;
         Tmax  599.5;
     }
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.050395324;
+    A     0.050368616;
     B     0;
     Tc    922.35;
-    n     0.917484;
-    Tmin  289.2;
+    n     0.916817;
+    Tmin  290.0;
     Tmax  599.5;
 }
 idealGasHeatCapacity

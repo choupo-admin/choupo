@@ -9,16 +9,16 @@ formula     C4H8;
 reviewStatus interim;
 InChIKey    VQTUBCCKSQIDNK-UHFFFAOYSA-N;
 MW          56.108;      // g/mol [origin=calculated method=formula-sum]
-Tc          418.04;      // K   [origin=measured]
-Pc          40.074;      // bar [origin=measured]
-omega       0.1903;      // -   [origin=derived method=lee-kesler]
+Tc          418.09;      // K   [origin=measured doi=10.1016/j.fluid.2004.09.013]
+Pc          40.098;      // bar [origin=measured doi=10.1016/j.fluid.2004.09.013]
+omega       0.1901;      // -   [origin=derived method=lee-kesler]
 Tb          266.19;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      23709.2;      // J/mol [origin=derived method=Clapeyron]
-Tm          132.40;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.fluid.2004.09.013 doi:10.1016/j.fluid.2008.07.007 doi:10.1021/je800591u
     coefficients  (4.0772095  948.46405  -33.2365);
     Trange        (200.0  286.2);
 }
@@ -62,22 +62,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only
 {
-    A     0.12490117;
+    A     0.12491741;
     B     0;
-    Tc    418.04;
-    n     1.99774;
+    Tc    418.09;
+    n     1.99824;
     Tmin  200.0;
     Tmax  266.2;
-}
-idealGasHeatCapacity
-{
-    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
-    coefficients  (-22.91082 0.46307578 -0.0003211965 9.4969463e-08);
-    Trange        (298.15  1000);
-}
-standardThermochemistry
-{
-    dHf_298   -17870.0;      // J/mol ideal gas [measured]
-    s_298     293.590;      // J/(mol K) absolute [measured-fit]
-    vaporisation { dH_298 20600.0; }
 }

@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         462-18-0;
 InChIKey    ULIAPOFMBCCSPE-UHFFFAOYSA-N;
 MW          198.350;      // g/mol [origin=calculated method=formula-sum]
-Tc          708.00;      // K   [origin=measured]
+Tc          700.05;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          17.318;      // bar [origin=predictive method=joback]
-omega       0.6685;      // -   [origin=derived method=lee-kesler]
+omega       0.7558;      // -   [origin=derived method=lee-kesler]
 Tb          535.64;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      54701.2;      // J/mol [origin=derived method=Clapeyron]
 
@@ -62,10 +62,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.043520729;
+    A     0.048923577;
     B     0;
-    Tc    708.00;
-    n     0.975869;
+    Tc    824.06;
+    n     1.40738;
     Tmin  310.0;
     Tmax  535.6;
 }

@@ -9,7 +9,7 @@ formula     C18H16N2O2S;
 reviewStatus interim;
 InChIKey    IMOHCLSKYHVGQC-UHFFFAOYSA-N;
 MW          324.398;      // g/mol [origin=calculated method=formula-sum]
-Tm          452.60;      // K   [origin=measured]
+Tm          452.60;      // K   [origin=measured doi=10.1021/je500918t]
 surfaceTension   // network, screening only
 {
     A     0.088982862;

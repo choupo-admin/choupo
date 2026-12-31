@@ -10,7 +10,7 @@ reviewStatus interim;
 CAS         84-76-4;
 InChIKey    DROMNWUQASBTFM-UHFFFAOYSA-N;
 MW          418.618;      // g/mol [origin=calculated method=formula-sum]
-Tc          858.00;      // K   [origin=measured]
+Tc          858.00;      // K   [origin=measured doi=10.1021/je060068f]
 liquidDensity
 {
     model         polynomial;   // network, expected within the project tolerance

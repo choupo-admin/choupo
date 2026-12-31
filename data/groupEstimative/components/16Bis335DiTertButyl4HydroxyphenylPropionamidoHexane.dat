@@ -9,13 +9,12 @@ formula     C40H64N2O4;
 reviewStatus interim;
 InChIKey    OKOBUGCCXMIKDM-UHFFFAOYSA-N;
 MW          636.962;      // g/mol [origin=calculated method=formula-sum]
-Tm          430.80;      // K   [origin=measured]
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.13834268;
+    A     0.13577204;
     B     0;
     Tc    1153.85;
-    n     4.79972;
-    Tmin  430.8;
+    n     4.76796;
+    Tmin  440.0;
     Tmax  550.0;
 }

@@ -11,20 +11,19 @@ InChIKey    CUYDUAXYJJPSRK-UHFFFAOYSA-N;
 MW          296.263;      // g/mol [origin=calculated method=formula-sum]
 Tb          653.92;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      72861.9;      // J/mol [origin=derived method=Clapeyron]
-Tm          455.70;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
     coefficients  (4.548333  2318.5456  -143.525);
-    Trange        (455.7  673.9);
+    Trange        (460.0  673.9);
 }
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.062686241;
+    A     0.062380075;
     B     0;
     Tc    1006.04;
-    n     1.27237;
-    Tmin  455.7;
+    n     1.26693;
+    Tmin  460.0;
     Tmax  653.9;
 }

@@ -9,7 +9,6 @@ formula     CH6Si;
 reviewStatus interim;
 InChIKey    UIUXUFNYAYAMOE-UHFFFAOYSA-N;
 MW          46.144;      // g/mol [origin=calculated method=formula-sum]
-Tc          352.40;      // K   [origin=measured]
 Tb          218.08;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      13315.6;      // J/mol [origin=derived method=Clapeyron]
 
@@ -18,10 +17,4 @@ vaporPressure
     model         Antoine;   // network, indicative only: boiling point within 25 K for half of the compounds
     coefficients  (2.868895  560.53289  -22.3029);
     Trange        (200.0  238.1);
-}
-idealGasHeatCapacity
-{
-    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
-    coefficients  (36.634178 0.041219393 0.00023827041 -1.6014492e-07);
-    Trange        (298.15  1000);
 }

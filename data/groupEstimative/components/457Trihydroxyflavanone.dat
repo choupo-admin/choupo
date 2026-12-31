@@ -9,7 +9,7 @@ formula     C15H12O5;
 reviewStatus interim;
 InChIKey    FTVWIRXFELQLPI-UHFFFAOYSA-N;
 MW          272.256;      // g/mol [origin=calculated method=formula-sum]
-Tm          523.15;      // K   [origin=measured]
+Tm          523.15;      // K   [origin=measured doi=10.1021/je7001094]
 surfaceTension   // network, screening only
 {
     A     0.12505419;

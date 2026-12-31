@@ -9,20 +9,20 @@ formula     C25H38O5;
 reviewStatus interim;
 InChIKey    RYMZZMVNJRMUDD-HGQWONQESA-N;
 MW          418.574;      // g/mol [origin=calculated method=formula-sum]
-Tm          412.65;      // K   [origin=measured]
+Tm          413.88;      // K   [origin=measured doi=10.1016/j.fluid.2009.03.006,10.1016/j.fluid.2015.07.055]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  6.8286888  -0.00038537  0);
-    Trange        (412.6  550.0);
+    Trange        (413.9  550.0);
 }
 surfaceTension   // network, screening only
 {
-    A     0.069235701;
+    A     0.069152078;
     B     0;
     Tc    1153.85;
-    n     2.41442;
-    Tmin  412.6;
+    n     2.41234;
+    Tmin  413.9;
     Tmax  550.0;
 }
 idealGasHeatCapacity

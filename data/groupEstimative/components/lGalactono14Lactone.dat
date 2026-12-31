@@ -9,7 +9,7 @@ formula     C6H10O6;
 reviewStatus interim;
 InChIKey    SXZYCXMUPBBULW-NEEWWZBLSA-N;
 MW          178.140;      // g/mol [origin=calculated method=formula-sum]
-Tm          409.82;      // K   [origin=measured]
+Tm          409.82;      // K   [origin=measured doi=10.1016/j.jct.2004.07.007]
 idealGasHeatCapacity
 {
     model         polynomial;   // network, screening only at 298.15 K; group-contribution shape

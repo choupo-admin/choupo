@@ -30,10 +30,10 @@ liquidDensity
 }
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.08893566;
+    A     0.08893585;
     B     0;
     Tc    1011.80;
-    n     1.51488;
+    n     1.51489;
     Tmin  200.0;
     Tmax  657.7;
 }

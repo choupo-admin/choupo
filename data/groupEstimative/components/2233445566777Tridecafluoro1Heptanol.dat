@@ -24,6 +24,7 @@ vaporPressure
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1016/j.jct.2012.03.027
     coefficients  (0  0  5.6395385  0.00176944  0);
     Trange        (300.0  423.7);
 }

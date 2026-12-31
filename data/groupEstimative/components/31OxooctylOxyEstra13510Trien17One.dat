@@ -9,26 +9,25 @@ formula     C26H36O3;
 reviewStatus interim;
 InChIKey    QWDKZLPKJDGSQR-ONJIFJTESA-N;
 MW          396.571;      // g/mol [origin=calculated method=formula-sum]
-Tm          348.00;      // K   [origin=measured]
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1336.7945 -1.0110418 0.00029507646);
-    Trange        (348.0  550.0);
+    coefficients  (1336.7426 -1.0108192 0.00029484023);
+    Trange        (350.0  550.0);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
     coefficients  (0  0  6.4463064  0.00046557  0);
-    Trange        (348.0  550.0);
+    Trange        (350.0  550.0);
 }
 surfaceTension   // network, screening only
 {
-    A     0.067795271;
+    A     0.067678747;
     B     0;
     Tc    1153.85;
-    n     2.36647;
-    Tmin  348.0;
+    n     2.36336;
+    Tmin  350.0;
     Tmax  550.0;
 }
 idealGasHeatCapacity

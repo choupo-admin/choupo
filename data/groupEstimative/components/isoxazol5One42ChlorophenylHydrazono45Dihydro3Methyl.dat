@@ -9,18 +9,17 @@ formula     C10H8ClN3O2;
 reviewStatus interim;
 InChIKey    OOTHTARUZHONSW-UHFFFAOYSA-N;
 MW          237.643;      // g/mol [origin=calculated method=formula-sum]
-Tm          440.40;      // K   [origin=measured]
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1733.6693 -1.6981074 0.00059343835);
-    Trange        (440.4  550.0);
+    coefficients  (1732.8781 -1.6949893 0.00059037492);
+    Trange        (450.0  550.0);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  5.5499729  0.00139862  0);
-    Trange        (440.4  550.0);
+    Trange        (450.0  550.0);
 }
 liquidThermalConductivity
 {
@@ -31,7 +30,7 @@ liquidThermalConductivity
         C     -1.7230728;
         D     -0.00033801;
         E     0;
-        Tmin  440.4;
+        Tmin  450.0;
         Tmax  550.0;
     }
 }

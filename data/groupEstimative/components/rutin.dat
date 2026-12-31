@@ -9,10 +9,10 @@ formula     C27H30O16;
 reviewStatus interim;
 InChIKey    IKGXIBQEEMLURG-NVPNHPEKSA-N;
 MW          610.521;      // g/mol [origin=calculated method=formula-sum]
-Tm          450.25;      // K   [origin=measured]
+Tm          450.25;      // K   [origin=measured doi=10.1016/j.fluid.2013.01.026,10.1021/je7001094]
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (5268.885 -11.9341 0.007628786);
+    coefficients  (5268.8743 -11.933991 0.0076286774);
     Trange        (450.2  550.0);
 }

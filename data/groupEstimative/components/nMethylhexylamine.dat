@@ -10,7 +10,7 @@ reviewStatus interim;
 CAS         35161-70-7;
 InChIKey    XJINZNWPEQMMBV-UHFFFAOYSA-N;
 MW          115.220;      // g/mol [origin=calculated method=formula-sum]
-Tc          592.00;      // K   [origin=measured]
+Tc          592.00;      // K   [origin=measured doi=10.1021/je0341357]
 Pc          28.384;      // bar [origin=predictive method=joback]
 omega       0.4439;      // -   [origin=derived method=lee-kesler]
 Tb          414.12;      // K   [origin=derived method=vapour-pressure law]
@@ -39,7 +39,7 @@ liquidViscosity
     chemsepEq101   // network, expected within the project tolerance
     {
         A     -11.491365;
-        B     1286.1934;
+        B     1286.1948;
         C     0;
         D     0;
         E     1;
@@ -53,7 +53,7 @@ liquidThermalConductivity
     {
         A     0;
         B     0;
-        C     -1.485178;
+        C     -1.485177;
         D     -0.0016835;
         E     0;
         Tmin  260.0;
@@ -62,7 +62,7 @@ liquidThermalConductivity
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.054449088;
+    A     0.054449195;
     B     0;
     Tc    592.00;
     n     1.13775;

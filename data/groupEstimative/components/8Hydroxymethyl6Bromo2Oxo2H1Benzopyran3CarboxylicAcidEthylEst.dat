@@ -9,20 +9,19 @@ formula     C13H11BrO5;
 reviewStatus interim;
 InChIKey    OTNIQQNTZBJFFO-UHFFFAOYSA-N;
 MW          327.130;      // g/mol [origin=calculated method=formula-sum]
-Tm          434.10;      // K   [origin=measured]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  5.9489822  0.00112911  0);
-    Trange        (434.1  550.0);
+    Trange        (440.0  550.0);
 }
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.086386668;
+    A     0.085871928;
     B     0;
     Tc    1153.85;
-    n     2.37446;
-    Tmin  434.1;
+    n     2.36435;
+    Tmin  440.0;
     Tmax  550.0;
 }
 idealGasHeatCapacity

@@ -9,7 +9,7 @@ formula     C32H30N2O6P2;
 reviewStatus interim;
 InChIKey    RPMZQHPKBRXPLV-UHFFFAOYSA-N;
 MW          600.548;      // g/mol [origin=calculated method=formula-sum]
-Tm          383.11;      // K   [origin=measured]
+Tm          383.11;      // K   [origin=measured doi=10.1021/je4010917]
 surfaceTension   // network, screening only
 {
     A     0.16647133;

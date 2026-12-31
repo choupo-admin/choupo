@@ -9,12 +9,11 @@ formula     C2N2;
 reviewStatus interim;
 InChIKey    JMANVNJQNLATNU-UHFFFAOYSA-N;
 MW          52.036;      // g/mol [origin=calculated method=formula-sum]
-Tc          399.85;      // K   [origin=measured]
-Pc          60.200;      // bar [origin=measured]
-omega       0.2399;      // -   [origin=derived method=lee-kesler]
+Tc          371.89;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          46.913;      // bar [origin=predictive method=joback]
+omega       0.4371;      // -   [origin=derived method=lee-kesler]
 Tb          249.12;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      22120.4;      // J/mol [origin=derived method=Clapeyron]
-Tm          245.30;      // K   [origin=measured]
 
 vaporPressure
 {
@@ -56,16 +55,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only
 {
-    A     0.041120562;
+    A     0.040479104;
     B     0;
-    Tc    399.85;
-    n     0.581785;
+    Tc    383.27;
+    n     0.526075;
     Tmin  200.0;
     Tmax  249.1;
-}
-idealGasHeatCapacity
-{
-    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
-    coefficients  (-18.66152 0.33519444 -0.00030497034 1.0010559e-07);
-    Trange        (298.15  1000);
 }

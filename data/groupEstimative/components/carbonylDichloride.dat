@@ -14,7 +14,6 @@ Pc          56.960;      // bar [origin=predictive method=joback]
 omega       0.3016;      // -   [origin=derived method=lee-kesler]
 Tb          279.58;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      24783.2;      // J/mol [origin=derived method=Clapeyron]
-Tm          145.30;      // K   [origin=measured]
 
 vaporPressure
 {
@@ -68,10 +67,4 @@ surfaceTension   // network, screening only
     n     1.04115;
     Tmin  200.0;
     Tmax  279.6;
-}
-idealGasHeatCapacity
-{
-    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
-    coefficients  (47.78929 0.055646155 -8.7695368e-05 4.0573774e-08);
-    Trange        (298.15  1000);
 }

@@ -9,7 +9,7 @@ formula     C16H12O4;
 reviewStatus interim;
 InChIKey    AZELSOYQOIUPBZ-UHFFFAOYSA-N;
 MW          268.268;      // g/mol [origin=calculated method=formula-sum]
-Tm          484.65;      // K   [origin=measured]
+Tm          484.65;      // K   [origin=measured doi=10.1021/acs.jced.5b00098]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only

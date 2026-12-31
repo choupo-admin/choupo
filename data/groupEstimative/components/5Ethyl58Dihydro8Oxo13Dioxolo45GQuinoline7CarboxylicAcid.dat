@@ -9,7 +9,7 @@ formula     C13H11NO5;
 reviewStatus interim;
 InChIKey    KYGZCKSPAKDVKC-UHFFFAOYSA-N;
 MW          261.233;      // g/mol [origin=calculated method=formula-sum]
-Tm          592.20;      // K   [origin=measured]
+Tm          592.20;      // K   [origin=measured doi=10.1016/j.tca.2019.178411]
 idealGasHeatCapacity
 {
     model         polynomial;   // network, screening only at 298.15 K; group-contribution shape

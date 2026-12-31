@@ -9,19 +9,18 @@ formula     C15H13ClN2O3;
 reviewStatus interim;
 InChIKey    NLIJIGUOAIPLPP-UHFFFAOYSA-N;
 MW          304.730;      // g/mol [origin=calculated method=formula-sum]
-Tm          438.00;      // K   [origin=measured]
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1906.872 -2.1050689 0.00080542204);
-    Trange        (438.0  550.0);
+    coefficients  (1906.6161 -2.1040551 0.00080442119);
+    Trange        (440.0  550.0);
 }
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.10563737;
+    A     0.1053885;
     B     0;
     Tc    1153.85;
-    n     2.75037;
-    Tmin  438.0;
+    n     2.74639;
+    Tmin  440.0;
     Tmax  550.0;
 }

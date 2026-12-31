@@ -9,9 +9,9 @@ formula     C5HF11;
 reviewStatus interim;
 InChIKey    WXFBZGUXZMEPIR-UHFFFAOYSA-N;
 MW          270.041;      // g/mol [origin=calculated method=formula-sum]
-Tc          444.00;      // K   [origin=measured]
+Tc          442.51;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          22.483;      // bar [origin=predictive method=joback]
-omega       0.4434;      // -   [origin=derived method=lee-kesler]
+omega       0.4614;      // -   [origin=derived method=lee-kesler]
 Tb          316.92;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      29614.3;      // J/mol [origin=derived method=Clapeyron]
 
@@ -61,10 +61,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.16521349;
+    A     0.19718888;
     B     0;
-    Tc    444.00;
-    n     2.32989;
+    Tc    487.57;
+    n     2.93247;
     Tmin  220.0;
     Tmax  316.9;
 }

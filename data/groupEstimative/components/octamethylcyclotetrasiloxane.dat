@@ -13,59 +13,64 @@ MW          296.616;      // g/mol [origin=calculated method=formula-sum]
 // no Joback value: the groups below do not cover the whole molecule
 Tb          446.75;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      41121.1;      // J/mol [origin=derived method=Clapeyron]
-Tm          290.70;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/je050173+ doi:10.1021/je100835n
     coefficients  (4.3011912  1714.5225  -47.6071);
-    Trange        (290.7  466.8);
+    Trange        (300.0  466.8);
 }
 liquidDensity
 {
     model         polynomial;   // measured-fit
-    coefficients  (1290.3753 -1.1040234 -0.0001190461);
-    Trange        (290.7  446.8);
+    // sources: doi:10.1016/j.jct.2014.09.010 doi:10.1021/acs.jced.5b00820 doi:10.1021/je050173+
+    coefficients  (1292.2949 -1.1140341 -0.00010612583);
+    Trange        (300.0  446.8);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1021/je050173+
     coefficients  (0  0  5.9588089  0.00105592  -3.605e-07);
-    Trange        (290.7  446.8);
+    Trange        (300.0  446.8);
 }
 liquidViscosity
 {
     chemsepEq101   // measured-fit
+    // sources: doi:10.1021/je050173+
     {
         A     -11.822281;
         B     1706.0651;
         C     0;
         D     0;
         E     1;
-        Tmin  290.7;
+        Tmin  300.0;
         Tmax  446.8;
     }
 }
 liquidThermalConductivity
 {
     chemsepEq16   // measured-fit
+    // sources: doi:10.1021/je050173+
     {
         A     0;
         B     0;
         C     -1.567394;
         D     -0.0020427;
         E     0;
-        Tmin  290.7;
+        Tmin  300.0;
         Tmax  446.8;
     }
 }
 surfaceTension   // measured-fit
 {
-    A     0.050033398;
+    // sources: doi:10.1021/je050173+
+    A     0.050889509;
     B     0;
     Tc    687.31;
-    n     1.80397;
-    Tmin  290.7;
+    n     1.82323;
+    Tmin  300.0;
     Tmax  446.8;
 }
 groups

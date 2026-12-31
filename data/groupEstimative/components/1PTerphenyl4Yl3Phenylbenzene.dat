@@ -9,13 +9,12 @@ formula     C30H22;
 reviewStatus interim;
 InChIKey    RQROCZMWFRWFKA-UHFFFAOYSA-N;
 MW          382.506;      // g/mol [origin=calculated method=formula-sum]
-Tm          531.20;      // K   [origin=measured]
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.073418699;
+    A     0.071854606;
     B     0;
     Tc    1153.85;
-    n     2.29186;
-    Tmin  531.2;
-    Tmax  561.2;
+    n     2.25867;
+    Tmin  540.0;
+    Tmax  570.0;
 }

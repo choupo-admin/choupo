@@ -24,6 +24,6 @@ vaporPressure
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
-    coefficients  (0  0  5.4565066  0.00132218  0);
+    coefficients  (0  0  5.4565118  0.00132217  0);
     Trange        (200.0  688.3);
 }

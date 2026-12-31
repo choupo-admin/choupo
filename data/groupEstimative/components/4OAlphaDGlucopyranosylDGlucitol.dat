@@ -9,7 +9,6 @@ formula     C12H24O11;
 reviewStatus interim;
 InChIKey    VQHSOMBJVWLPSR-WUJBLJFYSA-N;
 MW          344.313;      // g/mol [origin=calculated method=formula-sum]
-Tm          420.00;      // K   [origin=measured]
 idealGasHeatCapacity
 {
     model         polynomial;   // network, screening only at 298.15 K; group-contribution shape

@@ -30,8 +30,8 @@ liquidDensity
 }
 liquidHeatCapacity
 {
-    model         chemsepCp16;   // measured-fit
-    coefficients  (0  0  4.744634  0.00126028  0);
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.751576  0.00126028  0);
     Trange        (210.0  399.9);
 }
 liquidViscosity
@@ -78,9 +78,8 @@ idealGasHeatCapacity
 standardThermochemistry
 {
     origin    predictive;
-    dHf_298   -346600.0;      // J/mol ideal gas [measured]
-    s_298     299.771;      // J/(mol K) absolute [network, screening only]
-    vaporisation { dH_298 42809.0; }
+    dHf_298   -342030.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     279.93;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-160960.0
 }
 groups
 {

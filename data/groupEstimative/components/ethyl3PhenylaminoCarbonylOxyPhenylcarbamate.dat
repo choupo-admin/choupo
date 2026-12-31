@@ -9,19 +9,18 @@ formula     C16H16N2O4;
 reviewStatus interim;
 InChIKey    WZJZMXBKUWKXTQ-UHFFFAOYSA-N;
 MW          300.314;      // g/mol [origin=calculated method=formula-sum]
-Tm          394.10;      // K   [origin=measured]
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1846.8633 -2.0328791 0.00078478866);
-    Trange        (394.1  550.0);
+    coefficients  (1846.1837 -2.0300874 0.00078194022);
+    Trange        (400.0  550.0);
 }
 surfaceTension   // network, screening only
 {
-    A     0.10222493;
+    A     0.10160502;
     B     0;
     Tc    1153.85;
-    n     2.60417;
-    Tmin  394.1;
+    n     2.59355;
+    Tmin  400.0;
     Tmax  550.0;
 }

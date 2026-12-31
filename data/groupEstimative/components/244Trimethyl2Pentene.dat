@@ -15,7 +15,6 @@ Pc          27.412;      // bar [origin=predictive method=joback]
 omega       0.2516;      // -   [origin=derived method=lee-kesler]
 Tb          376.32;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      33518.7;      // J/mol [origin=derived method=Clapeyron]
-Tm          166.00;      // K   [origin=measured]
 
 vaporPressure
 {
@@ -39,8 +38,8 @@ liquidViscosity
 {
     chemsepEq101   // network, expected within the project tolerance
     {
-        A     -10.842005;
-        B     935.5824;
+        A     -10.842006;
+        B     935.58252;
         C     0;
         D     0;
         E     1;
@@ -70,18 +69,17 @@ surfaceTension   // network, expected within the project tolerance
     Tmin  200.0;
     Tmax  376.3;
 }
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -104890.0;      // J/mol ideal gas [measured]
-    s_298     421.370;      // J/(mol K) absolute [network, screening only]
-    vaporisation { dH_298 38265.0; }
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
     coefficients  (-42.73 0.9096 -0.0006693 2.051e-07);
     Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   -109770.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     418.01;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=90990.0
 }
 groups
 {

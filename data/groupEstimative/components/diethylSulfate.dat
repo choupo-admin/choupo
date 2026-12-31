@@ -65,10 +65,3 @@ surfaceTension   // network, screening only
     Tmin  250.0;
     Tmax  477.2;
 }
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -756300.0;      // J/mol ideal gas [measured]
-    s_298     426.799;      // J/(mol K) absolute [network, screening only]
-    vaporisation { dH_298 56900.0; }
-}

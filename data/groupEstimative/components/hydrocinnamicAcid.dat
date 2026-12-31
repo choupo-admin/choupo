@@ -10,8 +10,8 @@ reviewStatus interim;
 CAS         501-52-0;
 InChIKey    XMIIGOLPHOKFCH-UHFFFAOYSA-N;
 MW          150.177;      // g/mol [origin=calculated method=formula-sum]
-Tc          776.00;      // K   [origin=measured]
-Pc          34.600;      // bar [origin=measured]
+Tc          776.00;      // K   [origin=measured doi=10.1021/je060078g]
+Pc          34.600;      // bar [origin=measured doi=10.1021/je060078g]
 omega       0.6092;      // -   [origin=derived method=lee-kesler]
 Tb          550.52;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      65219.0;      // J/mol [origin=derived method=Clapeyron]

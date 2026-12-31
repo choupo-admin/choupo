@@ -9,13 +9,12 @@ formula     C16H20ClNO2S;
 reviewStatus interim;
 InChIKey    RGIKVLYWGLARDH-UHFFFAOYSA-N;
 MW          325.851;      // g/mol [origin=calculated method=formula-sum]
-Tm          459.90;      // K   [origin=measured]
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.072809211;
+    A     0.072801879;
     B     0;
     Tc    1153.85;
-    n     2.25445;
-    Tmin  459.9;
+    n     2.25428;
+    Tmin  460.0;
     Tmax  550.0;
 }

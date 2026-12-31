@@ -9,7 +9,7 @@ formula     C19H17NO2;
 reviewStatus interim;
 InChIKey    GLLARDMZNLQQGH-UHFFFAOYSA-N;
 MW          291.350;      // g/mol [origin=calculated method=formula-sum]
-Tm          365.70;      // K   [origin=measured]
+Tm          365.70;      // K   [origin=measured doi=10.1016/j.jct.2016.08.016]
 liquidDensity
 {
     model         polynomial;   // network, screening only

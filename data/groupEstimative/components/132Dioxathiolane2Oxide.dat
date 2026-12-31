@@ -11,7 +11,7 @@ InChIKey    WDXYVJKNSMILOQ-UHFFFAOYSA-N;
 MW          108.111;      // g/mol [origin=calculated method=formula-sum]
 Tb          430.73;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      42014.6;      // J/mol [origin=derived method=Clapeyron]
-Tm          256.14;      // K   [origin=measured]
+Tm          256.14;      // K   [origin=measured doi=10.1016/j.fluid.2018.05.033]
 
 vaporPressure
 {
@@ -22,15 +22,16 @@ vaporPressure
 liquidDensity
 {
     model         polynomial;   // measured-fit
-    coefficients  (1789.3991 -1.3156336 0.0003941768);
+    // sources: doi:10.1016/j.fluid.2018.05.033
+    coefficients  (1789.4047 -1.3156543 0.00039418715);
     Trange        (256.1  430.7);
 }
 liquidViscosity
 {
     chemsepEq101   // network, screening only
     {
-        A     -10.73614;
-        B     1452.3533;
+        A     -10.736156;
+        B     1452.3572;
         C     0;
         D     0;
         E     1;
@@ -40,10 +41,10 @@ liquidViscosity
 }
 surfaceTension   // network, screening only
 {
-    A     0.057797154;
+    A     0.05779771;
     B     0;
     Tc    662.66;
-    n     0.380552;
+    n     0.380574;
     Tmin  256.1;
     Tmax  430.7;
 }

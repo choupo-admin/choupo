@@ -10,11 +10,11 @@ reviewStatus interim;
 CAS         50-81-7;
 InChIKey    CIWBSHSKHKDKBQ-JLAZNSOCSA-N;
 MW          176.124;      // g/mol [origin=calculated method=formula-sum]
-Tm          463.95;      // K   [origin=measured]
+Tm          463.95;      // K   [origin=measured doi=10.1016/j.tca.2012.09.024]
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (2152.7609 -2.4818211 0.00097426263);
+    coefficients  (2152.7665 -2.4818431 0.00097427575);
     Trange        (463.9  550.0);
 }
 idealGasHeatCapacity

@@ -9,13 +9,13 @@ formula     C22H16;
 reviewStatus interim;
 InChIKey    NLTKCRFWOKREQZ-UHFFFAOYSA-N;
 MW          280.370;      // g/mol [origin=calculated method=formula-sum]
-Tm          489.50;      // K   [origin=measured]
+Tm          489.50;      // K   [origin=measured doi=10.1016/j.jct.2008.04.010]
 surfaceTension   // network, screening only
 {
-    A     0.062896988;
+    A     0.06289602;
     B     0;
     Tc    1153.85;
-    n     1.49002;
+    n     1.48997;
     Tmin  489.5;
     Tmax  550.0;
 }

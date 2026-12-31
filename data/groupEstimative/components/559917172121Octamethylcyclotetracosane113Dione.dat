@@ -9,19 +9,18 @@ formula     C32H60O2;
 reviewStatus interim;
 InChIKey    SCSKYBAKJQAUBF-UHFFFAOYSA-N;
 MW          476.830;      // g/mol [origin=calculated method=formula-sum]
-Tm          380.20;      // K   [origin=measured]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  6.8251684  0.00021712  0);
-    Trange        (380.2  550.0);
+    Trange        (390.0  550.0);
 }
 surfaceTension   // network, screening only
 {
-    A     0.060289883;
+    A     0.05973196;
     B     0;
     Tc    1153.85;
-    n     2.45258;
-    Tmin  380.2;
+    n     2.4362;
+    Tmin  390.0;
     Tmax  550.0;
 }

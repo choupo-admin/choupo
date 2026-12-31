@@ -9,12 +9,11 @@ formula     C18H28S8;
 reviewStatus interim;
 InChIKey    AHTOPJKTYAJFTK-UHFFFAOYSA-N;
 MW          500.902;      // g/mol [origin=calculated method=formula-sum]
-Tm          306.60;      // K   [origin=measured]
 liquidDensity
 {
     model         polynomial;   // network, expected within the project tolerance
-    coefficients  (1592.2081 -1.6117942 0.00059708415);
-    Trange        (306.6  550.0);
+    coefficients  (1591.9796 -1.6107713 0.00059596074);
+    Trange        (310.0  550.0);
 }
 liquidThermalConductivity
 {
@@ -25,16 +24,16 @@ liquidThermalConductivity
         C     -1.8186186;
         D     -0.00020727;
         E     0;
-        Tmin  306.6;
+        Tmin  310.0;
         Tmax  550.0;
     }
 }
 surfaceTension   // network, screening only
 {
-    A     0.10770821;
+    A     0.10726647;
     B     0;
     Tc    1153.85;
-    n     3.57269;
-    Tmin  306.6;
+    n     3.56501;
+    Tmin  310.0;
     Tmax  550.0;
 }

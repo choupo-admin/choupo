@@ -79,5 +79,5 @@ standardThermochemistry
     origin    predictive;
     dHf_298   -286332.0;      // J/mol ideal gas [network, expected within the project tolerance]
     s_298     586.829;      // J/(mol K) absolute [network, screening only]
-    vaporisation { dH_298 81550.0; }
+    vaporisation { dH_298 94654.2; }
 }

@@ -9,7 +9,7 @@ formula     C14H10O2S;
 reviewStatus interim;
 InChIKey    FCOPOAMRCSFFOW-UHFFFAOYSA-N;
 MW          242.292;      // g/mol [origin=calculated method=formula-sum]
-Tm          422.00;      // K   [origin=measured]
+Tm          422.00;      // K   [origin=measured doi=10.1021/je020163y]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only

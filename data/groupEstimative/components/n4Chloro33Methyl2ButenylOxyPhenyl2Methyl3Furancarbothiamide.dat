@@ -9,12 +9,11 @@ formula     C17H18ClNO2S;
 reviewStatus interim;
 InChIKey    YZHIXLCGPOTQNB-UHFFFAOYSA-N;
 MW          335.846;      // g/mol [origin=calculated method=formula-sum]
-Tm          400.80;      // K   [origin=measured]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
     coefficients  (0  0  5.944788  0.00103967  0);
-    Trange        (400.8  550.0);
+    Trange        (410.0  550.0);
 }
 liquidViscosity
 {
@@ -25,7 +24,7 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  400.8;
+        Tmin  410.0;
         Tmax  550.0;
     }
 }
@@ -38,16 +37,16 @@ liquidThermalConductivity
         C     -2.0229522;
         D     8.126e-05;
         E     0;
-        Tmin  400.8;
+        Tmin  410.0;
         Tmax  550.0;
     }
 }
 surfaceTension   // network, screening only
 {
-    A     0.065930939;
+    A     0.065462203;
     B     0;
     Tc    1153.85;
-    n     1.93126;
-    Tmin  400.8;
+    n     1.91889;
+    Tmin  410.0;
     Tmax  550.0;
 }

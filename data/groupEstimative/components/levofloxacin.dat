@@ -9,4 +9,4 @@ formula     C18H20FN3O4;
 reviewStatus interim;
 InChIKey    GSDSWSVVBLHKDQ-JTQLQIEISA-N;
 MW          361.373;      // g/mol [origin=calculated method=formula-sum]
-Tm          503.60;      // K   [origin=measured]
+Tm          503.60;      // K   [origin=measured doi=10.1016/j.jct.2016.10.010]

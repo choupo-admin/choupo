@@ -9,12 +9,11 @@ formula     C16H12S2;
 reviewStatus interim;
 InChIKey    LBKAWGIJKHDIRF-UHFFFAOYSA-N;
 MW          268.392;      // g/mol [origin=calculated method=formula-sum]
-Tm          408.25;      // K   [origin=measured]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  5.6265347  0.00126348  0);
-    Trange        (408.2  550.0);
+    Trange        (410.0  550.0);
 }
 liquidViscosity
 {
@@ -25,7 +24,7 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  408.2;
+        Tmin  410.0;
         Tmax  550.0;
     }
 }
@@ -38,17 +37,17 @@ liquidThermalConductivity
         C     -2.171515;
         D     0.00057215;
         E     0;
-        Tmin  408.2;
+        Tmin  410.0;
         Tmax  550.0;
     }
 }
 surfaceTension   // network, screening only
 {
-    A     0.073797401;
+    A     0.073708079;
     B     0;
     Tc    1153.85;
-    n     1.70709;
-    Tmin  408.2;
+    n     1.705;
+    Tmin  410.0;
     Tmax  550.0;
 }
 idealGasHeatCapacity

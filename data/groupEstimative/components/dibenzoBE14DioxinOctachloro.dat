@@ -9,4 +9,3 @@ formula     C12Cl8O2;
 reviewStatus interim;
 InChIKey    FOIBFBMSLDGNHL-UHFFFAOYSA-N;
 MW          459.730;      // g/mol [origin=calculated method=formula-sum]
-Tm          596.70;      // K   [origin=measured]

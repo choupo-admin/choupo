@@ -9,14 +9,14 @@ formula     CH3Cl3Si;
 reviewStatus interim;
 InChIKey    JLUFWMXJHAVVNN-UHFFFAOYSA-N;
 MW          149.470;      // g/mol [origin=calculated method=formula-sum]
-Tb          339.50;      // K   [origin=measured]
-HvapTb      26264.9;      // J/mol [origin=derived method=Clapeyron]
-Tm          197.40;      // K   [origin=measured]
+Tb          339.50;      // K   [origin=measured doi=10.1016/j.fluid.2006.01.014]
+HvapTb      26325.1;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
-    coefficients  (3.6461826  1110.894  -33.9984);
+    // sources: doi:10.1016/j.fluid.2006.01.014
+    coefficients  (3.6461826  1110.894  -34.3484);
     Trange        (200.0  359.5);
 }
 liquidDensity
@@ -27,8 +27,8 @@ liquidDensity
 }
 liquidHeatCapacity
 {
-    model         chemsepCp16;   // measured-fit
-    coefficients  (0  0  4.8756438  0.00072608  0);
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9888434  0.00044755  0);
     Trange        (200.0  339.5);
 }
 liquidViscosity

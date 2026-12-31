@@ -11,7 +11,7 @@ formula     C6Br6;
 CAS         87-82-1;
 InChIKey    CAYGQBVSOZLICD-UHFFFAOYSA-N;
 MW          551.49;      // g/mol [origin=calculated method=formula-sum]
-Tm          598.80;      // K   [origin=measured]
+Tm          598.80;      // K   [origin=measured doi=10.1021/je0342724]
 // Tb, Tc, Pc, omega, vapour pressure: no value: Joback predicts a boiling point above 700 K, where it runs 87 K high or more
 
 idealGasHeatCapacity

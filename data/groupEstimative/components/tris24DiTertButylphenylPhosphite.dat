@@ -9,19 +9,18 @@ formula     C42H63O3P;
 reviewStatus interim;
 InChIKey    JKIJEFPNVSHHEI-UHFFFAOYSA-N;
 MW          646.937;      // g/mol [origin=calculated method=formula-sum]
-Tm          458.50;      // K   [origin=measured]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  7.1948856  -0.0001775  0);
-    Trange        (458.5  550.0);
+    Trange        (460.0  550.0);
 }
 surfaceTension   // network, screening only
 {
-    A     0.058428996;
+    A     0.058323156;
     B     0;
     Tc    1153.85;
-    n     2.71085;
-    Tmin  458.5;
+    n     2.70784;
+    Tmin  460.0;
     Tmax  550.0;
 }

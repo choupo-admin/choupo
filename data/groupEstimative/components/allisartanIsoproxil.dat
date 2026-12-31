@@ -9,7 +9,7 @@ formula     C27H29ClN6O5;
 reviewStatus interim;
 InChIKey    XMHJQQAKXRUCHI-UHFFFAOYSA-N;
 MW          553.016;      // g/mol [origin=calculated method=formula-sum]
-Tm          424.26;      // K   [origin=measured]
+Tm          424.26;      // K   [origin=measured doi=10.1016/j.jct.2016.08.035]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only

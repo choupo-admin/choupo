@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         353-59-3;
 InChIKey    MEXUFEQDCXZEON-UHFFFAOYSA-N;
 MW          165.361;      // g/mol [origin=calculated method=formula-sum]
-Tc          426.87;      // K   [origin=measured]
-Pc          42.520;      // bar [origin=measured]
-omega       0.1803;      // -   [origin=derived method=lee-kesler]
+Tc          426.25;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          54.627;      // bar [origin=predictive method=joback]
+omega       0.2594;      // -   [origin=derived method=lee-kesler]
 Tb          269.42;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      23628.9;      // J/mol [origin=derived method=Clapeyron]
 
@@ -62,18 +62,18 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.32427444;
+    A     0.32349554;
     B     0;
-    Tc    426.87;
-    n     2.8923;
+    Tc    426.25;
+    n     2.88281;
     Tmin  200.0;
     Tmax  269.4;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
-    coefficients  (30.636874 0.22820748 -0.00031291522 1.3957254e-07);
-    Trange        (298.15  1000);
+    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
+    coefficients  (10.77 0.2932 -0.000327 1.269e-07);
+    Trange        (200 1000);
 }
 standardThermochemistry
 {

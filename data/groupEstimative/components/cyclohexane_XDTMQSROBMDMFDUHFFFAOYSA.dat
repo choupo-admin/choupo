@@ -9,75 +9,98 @@ formula     C6H12;
 reviewStatus interim;
 InChIKey    XDTMQSROBMDMFD-UHFFFAOYSA-N;
 MW          84.162;      // g/mol [origin=calculated method=formula-sum]
-Tc          553.61;      // K   [origin=measured]
-Pc          40.803;      // bar [origin=measured]
-omega       0.1910;      // -   [origin=derived method=lee-kesler]
+Tc          553.61;      // K   [origin=measured doi=10.1016/j.fluid.2018.04.021,10.1016/j.jct.2013.03.002,10.1016/j.jct.2016.05.010,10.1021/je0256535,10.1021/je0500882]
+Pc          40.920;      // bar [origin=measured doi=10.1016/j.fluid.2018.04.021,10.1016/j.jct.2013.03.002,10.1021/je0256535,10.1021/je0500882]
+omega       0.1918;      // -   [origin=derived method=lee-kesler]
 Tb          351.98;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      30988.5;      // J/mol [origin=derived method=Clapeyron]
-Tm          279.80;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1007/s10765-015-1922-3 doi:10.1016/j.fluid.2014.12.033 doi:10.1016/j.jct.2005.02.006 doi:10.1016/j.tca.2005.10.008
+    //          doi:10.1021/je034189g doi:10.1021/je100776x doi:10.1021/je800091s doi:10.1021/je900669t
     coefficients  (3.8126551  1109.2689  -60.5992);
-    Trange        (279.8  372.0);
+    Trange        (280.0  372.0);
 }
 liquidDensity
 {
     model         polynomial;   // measured-fit
-    coefficients  (1006.7058 -0.61068154 -0.00056899875);
-    Trange        (279.8  352.0);
+    // sources: doi:10.1007/s10765-005-5572-8 doi:10.1007/s10765-006-0063-0 doi:10.1007/s10765-012-1159-3 doi:10.1007/s10765-015-1922-3
+    //          doi:10.1016/j.fluid.2005.06.011 doi:10.1016/j.fluid.2005.09.010 doi:10.1016/j.fluid.2006.04.016 doi:10.1016/j.fluid.2006.10.013
+    //          doi:10.1016/j.fluid.2008.02.008 doi:10.1016/j.fluid.2008.06.006 doi:10.1016/j.fluid.2009.09.019 doi:10.1016/j.fluid.2011.01.018
+    //          doi:10.1016/j.fluid.2013.10.033 doi:10.1016/j.fluid.2014.01.046 doi:10.1016/j.fluid.2014.10.013 doi:10.1016/j.fluid.2017.02.010
+    //          doi:10.1016/j.fluid.2018.04.009 doi:10.1016/j.fluid.2019.02.006 doi:10.1016/j.jct.2005.02.006 doi:10.1016/j.jct.2005.03.008
+    //          doi:10.1016/j.jct.2005.09.004 doi:10.1016/j.jct.2006.06.005 doi:10.1016/j.jct.2006.06.008 doi:10.1016/j.jct.2007.02.008
+    //          doi:10.1016/j.jct.2007.06.016 doi:10.1016/j.jct.2007.11.002 doi:10.1016/j.jct.2009.06.001 doi:10.1016/j.jct.2010.01.016
+    //          doi:10.1016/j.jct.2010.08.010 doi:10.1016/j.jct.2010.11.009 doi:10.1016/j.jct.2010.12.016 doi:10.1016/j.jct.2011.02.008
+    //          doi:10.1016/j.jct.2012.04.011 doi:10.1016/j.jct.2012.04.015 doi:10.1016/j.jct.2012.07.006 doi:10.1016/j.jct.2012.07.018
+    //          doi:10.1016/j.jct.2012.09.015 doi:10.1016/j.jct.2012.11.005 doi:10.1016/j.jct.2014.01.020 doi:10.1016/j.jct.2014.06.030
+    //          doi:10.1016/j.jct.2015.01.013 doi:10.1016/j.jct.2015.03.004 doi:10.1016/j.jct.2015.05.006 doi:10.1016/j.jct.2017.06.008
+    //          doi:10.1016/j.jct.2017.06.020 doi:10.1016/j.jct.2017.07.035 doi:10.1016/j.tca.2005.06.007 doi:10.1016/j.tca.2005.08.012
+    //          doi:10.1016/j.tca.2005.10.008 doi:10.1016/j.tca.2008.06.004 doi:10.1016/j.tca.2008.11.007 doi:10.1016/j.tca.2012.04.002
+    //          doi:10.1016/j.tca.2012.08.011 doi:10.1016/j.tca.2013.09.017 doi:10.1021/acs.jced.5b00331 doi:10.1021/acs.jced.5b00542
+    //          doi:10.1021/acs.jced.7b01003 doi:10.1021/acs.jced.8b00217 doi:10.1021/acs.jced.8b00765 doi:10.1021/acs.jced.9b00441
+    //          doi:10.1021/je020148t doi:10.1021/je020149l doi:10.1021/je020159m doi:10.1021/je034005y
+    //          doi:10.1021/je0495583 doi:10.1021/je049605r doi:10.1021/je049661s doi:10.1021/je049776w
+    //          doi:10.1021/je050110r doi:10.1021/je050159x doi:10.1021/je100028s doi:10.1021/je100341q
+    //          doi:10.1021/je100353j doi:10.1021/je100526j doi:10.1021/je100652b doi:10.1021/je100704j
+    //          doi:10.1021/je200327s doi:10.1021/je400134d doi:10.1021/je4004993 doi:10.1021/je400529k
+    //          doi:10.1021/je700741x doi:10.1021/je8003707 doi:10.1021/je8006138 doi:10.1021/je8007217
+    //          doi:10.1021/je800883b doi:10.1021/je8009336 doi:10.1021/je800940j doi:10.1021/je900468u
+    //          doi:10.1021/je9006597 doi:10.1021/je900669t doi:10.1021/je901020a
+    coefficients  (1006.7453 -0.61092636 -0.00056862064);
+    Trange        (280.0  352.0);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1016/j.jct.2008.06.008
     coefficients  (0  0  4.523489  0.00232056  0);
-    Trange        (279.8  352.0);
+    Trange        (280.0  352.0);
 }
 liquidViscosity
 {
     chemsepEq101   // measured-fit
+    // sources: doi:10.1007/s10765-005-5572-8 doi:10.1007/s10765-014-1759-1 doi:10.1016/j.fluid.2014.10.013 doi:10.1016/j.jct.2006.06.005
+    //          doi:10.1016/j.jct.2006.06.008 doi:10.1016/j.jct.2007.11.002 doi:10.1016/j.jct.2014.01.020 doi:10.1016/j.tca.2005.10.008
+    //          doi:10.1016/j.tca.2008.11.007 doi:10.1021/acs.jced.5b00270 doi:10.1021/acs.jced.7b01003 doi:10.1021/je020131a
+    //          doi:10.1021/je034005y doi:10.1021/je049661s doi:10.1021/je049776w doi:10.1021/je050110r
+    //          doi:10.1021/je0501944 doi:10.1021/je400529k doi:10.1021/je8003707 doi:10.1021/je8006138
+    //          doi:10.1021/je8007217 doi:10.1021/je800882f doi:10.1021/je800940j doi:10.1021/je9000262
+    //          doi:10.1021/je9006597
     {
         A     -12.132402;
         B     1524.5052;
         C     0;
         D     0;
         E     1;
-        Tmin  279.8;
+        Tmin  280.0;
         Tmax  352.0;
     }
 }
 liquidThermalConductivity
 {
     chemsepEq16   // measured-fit
+    // sources: doi:10.1021/je034162x
     {
         A     0;
         B     0;
         C     -1.4755984;
         D     -0.00241218;
         E     0;
-        Tmin  279.8;
+        Tmin  280.0;
         Tmax  352.0;
     }
 }
 surfaceTension   // measured-fit
 {
-    A     0.060672694;
+    // sources: doi:10.1016/j.fluid.2008.06.006 doi:10.1016/j.jct.2005.09.004 doi:10.1021/je0201323 doi:10.1021/je050159x
+    //          doi:10.1021/je200349t
+    A     0.060647995;
     B     0;
     Tc    553.61;
-    n     1.17272;
-    Tmin  279.8;
+    n     1.17229;
+    Tmin  280.0;
     Tmax  352.0;
-}
-idealGasHeatCapacity
-{
-    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
-    coefficients  (-24.696529 0.53705046 -0.00035778029 1.0003369e-07);
-    Trange        (298.15  1000);
-}
-standardThermochemistry
-{
-    dHf_298   -123200.0;      // J/mol ideal gas [measured]
-    s_298     298.240;      // J/(mol K) absolute [measured-fit]
-    vaporisation { dH_298 33000.0; }
 }

@@ -9,20 +9,19 @@ formula     C15H13ClN2O2;
 reviewStatus interim;
 InChIKey    NNVCKBFUTSFFGE-UHFFFAOYSA-N;
 MW          288.731;      // g/mol [origin=calculated method=formula-sum]
-Tm          474.00;      // K   [origin=measured]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
-    coefficients  (0  0  5.9586548  0.00087347  0);
-    Trange        (474.0  550.0);
+    coefficients  (0  0  5.9586504  0.00087349  0);
+    Trange        (480.0  550.0);
 }
 surfaceTension   // network, screening only
 {
-    A     0.086467881;
+    A     0.08590508;
     B     0;
     Tc    1153.85;
-    n     2.35772;
-    Tmin  474.0;
+    n     2.34704;
+    Tmin  480.0;
     Tmax  550.0;
 }
 idealGasHeatCapacity

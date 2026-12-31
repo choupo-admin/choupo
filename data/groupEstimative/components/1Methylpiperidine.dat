@@ -10,8 +10,8 @@ reviewStatus interim;
 CAS         626-67-5;
 InChIKey    PAMIQIKDUOTOBW-UHFFFAOYSA-N;
 MW          99.177;      // g/mol [origin=calculated method=formula-sum]
-Tc          581.50;      // K   [origin=measured]
-Pc          36.600;      // bar [origin=measured]
+Tc          581.50;      // K   [origin=measured doi=10.1021/acs.jced.8b00298]
+Pc          36.600;      // bar [origin=measured doi=10.1021/acs.jced.8b00298]
 omega       0.2352;      // -   [origin=derived method=lee-kesler]
 Tb          378.46;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      33133.3;      // J/mol [origin=derived method=Clapeyron]
@@ -19,19 +19,22 @@ HvapTb      33133.3;      // J/mol [origin=derived method=Clapeyron]
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/acs.jced.6b00576
     coefficients  (3.7521826  1161.6376  -68.3986);
     Trange        (200.0  398.5);
 }
 liquidDensity
 {
     model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.fluid.2010.05.001 doi:10.1021/je200093f
     coefficients  (1102.0208 -1.1013718 0.00043794291);
     Trange        (200.0  378.5);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit
-    coefficients  (0  0  4.6907059  0.00174815  0);
+    // sources: doi:10.1021/je5008444
+    coefficients  (0  0  4.5832829  0.0020706  0);
     Trange        (200.0  378.5);
 }
 liquidViscosity

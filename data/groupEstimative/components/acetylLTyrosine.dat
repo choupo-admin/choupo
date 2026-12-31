@@ -24,15 +24,15 @@ vaporPressure
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (2042.4385 -2.461188 0.00096193861);
+    coefficients  (2042.4297 -2.4611642 0.00096192563);
     Trange        (430.0  724.7);
 }
 surfaceTension   // network, screening only
 {
-    A     0.081320582;
+    A     0.081320121;
     B     0;
     Tc    1114.89;
-    n     1.95162;
+    n     1.95159;
     Tmin  430.0;
     Tmax  724.7;
 }

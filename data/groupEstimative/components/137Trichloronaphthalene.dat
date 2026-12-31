@@ -32,8 +32,8 @@ liquidViscosity
 {
     chemsepEq101   // network, screening only
     {
-        A     -11.459238;
-        B     1875.9608;
+        A     -11.45924;
+        B     1875.9604;
         C     0;
         D     0;
         E     1;

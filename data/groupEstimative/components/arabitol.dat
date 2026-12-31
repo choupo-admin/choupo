@@ -10,22 +10,25 @@ reviewStatus interim;
 CAS         488-82-4;
 InChIKey    HEBKCHPVOIAQTA-QWWZWVQMSA-N;
 MW          152.146;      // g/mol [origin=calculated method=formula-sum]
-Tm          372.38;      // K   [origin=measured]
+Tm          372.38;      // K   [origin=measured doi=10.1016/j.jct.2017.08.004]
 liquidDensity
 {
     model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.fluid.2016.12.020
     coefficients  (1954.7679 -2.7811687 0.0029459293);
     Trange        (372.4  550.0);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1016/j.jct.2017.08.004
     coefficients  (0  0  5.7232971  0.00093316  0);
     Trange        (372.4  550.0);
 }
 liquidViscosity
 {
     chemsepEq101   // measured-fit
+    // sources: doi:10.1016/j.fluid.2016.12.020
     {
         A     -27.804702;
         B     9962.0226;
@@ -39,6 +42,7 @@ liquidViscosity
 liquidThermalConductivity
 {
     chemsepEq16   // measured-fit
+    // sources: doi:10.1016/j.fluid.2016.12.020
     {
         A     0;
         B     0;

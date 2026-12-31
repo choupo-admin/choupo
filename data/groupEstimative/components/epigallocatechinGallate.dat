@@ -10,7 +10,6 @@ reviewStatus interim;
 CAS         989-51-5;
 InChIKey    WMBWREPUVVBILR-WIYYLYMNSA-N;
 MW          458.375;      // g/mol [origin=calculated method=formula-sum]
-Tm          429.20;      // K   [origin=measured]
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]

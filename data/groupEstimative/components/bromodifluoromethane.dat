@@ -9,9 +9,9 @@ formula     CHBrF2;
 reviewStatus interim;
 InChIKey    GRCDJFHYVYUNHM-UHFFFAOYSA-N;
 MW          130.919;      // g/mol [origin=calculated method=formula-sum]
-Tc          412.00;      // K   [origin=measured]
-Pc          51.300;      // bar [origin=measured]
-omega       0.2228;      // -   [origin=derived method=lee-kesler]
+Tc          410.20;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          56.788;      // bar [origin=predictive method=joback]
+omega       0.2672;      // -   [origin=derived method=lee-kesler]
 Tb          259.00;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      23010.2;      // J/mol [origin=derived method=Clapeyron]
 
@@ -55,16 +55,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only
 {
-    A     0.27396504;
+    A     0.27211842;
     B     0;
-    Tc    412.00;
-    n     2.57793;
+    Tc    410.20;
+    n     2.55218;
     Tmin  200.0;
     Tmax  259.0;
-}
-idealGasHeatCapacity
-{
-    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
-    coefficients  (5.8320014 0.25114748 -0.00028184894 1.1631998e-07);
-    Trange        (298.15  1000);
 }

@@ -9,22 +9,27 @@ formula     C4H10;
 reviewStatus interim;
 InChIKey    IJDNQMDRQITEOD-UHFFFAOYSA-N;
 MW          58.124;      // g/mol [origin=calculated method=formula-sum]
-Tc          425.08;      // K   [origin=measured]
-Pc          37.885;      // bar [origin=measured]
-omega       0.1975;      // -   [origin=derived method=lee-kesler]
+Tc          424.99;      // K   [origin=measured doi=10.1021/je0496589,10.1021/je301209u]
+Pc          37.927;      // bar [origin=measured doi=10.1021/je0496589,10.1021/je301209u]
+omega       0.1985;      // -   [origin=derived method=lee-kesler]
 Tb          272.72;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      24168.7;      // J/mol [origin=derived method=Clapeyron]
-Tm          134.50;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.fluid.2007.07.010 doi:10.1016/j.fluid.2014.05.018 doi:10.1016/j.fluid.2015.07.039 doi:10.1016/j.jct.2004.07.017
+    //          doi:10.1016/j.jct.2006.09.014 doi:10.1016/j.jct.2006.12.013 doi:10.1016/j.jct.2009.06.009 doi:10.1016/j.jct.2015.11.021
+    //          doi:10.1021/acs.jced.7b00485 doi:10.1021/acs.jced.7b01073 doi:10.1021/je049672l doi:10.1021/je049817o
+    //          doi:10.1021/je049874h doi:10.1021/je060336+ doi:10.1021/je101343m doi:10.1021/je300111m
+    //          doi:10.1021/je700041v doi:10.1021/je7004837 doi:10.1021/je800377b
     coefficients  (3.9937081  937.00583  -37.7641);
     Trange        (200.0  292.7);
 }
 liquidDensity
 {
     model         polynomial;   // measured-fit
+    // sources: doi:10.1007/s10765-006-0053-2 doi:10.1016/j.jct.2004.07.017 doi:10.1016/j.jct.2006.09.014 doi:10.1021/je049672l
     coefficients  (766.81813 0.0020796271 -0.0022038988);
     Trange        (200.0  272.7);
 }
@@ -37,6 +42,7 @@ liquidHeatCapacity
 liquidViscosity
 {
     chemsepEq101   // measured-fit
+    // sources: doi:10.1007/s10765-006-0053-2
     {
         A     -11.47705;
         B     816.19891;
@@ -59,16 +65,4 @@ liquidThermalConductivity
         Tmin  200.0;
         Tmax  272.7;
     }
-}
-idealGasHeatCapacity
-{
-    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
-    coefficients  (-19.891972 0.4817062 -0.00030880761 8.3469225e-08);
-    Trange        (298.15  1000);
-}
-standardThermochemistry
-{
-    dHf_298   -125650.0;      // J/mol ideal gas [measured]
-    s_298     309.910;      // J/(mol K) absolute [measured-fit]
-    vaporisation { dH_298 21710.0; }
 }

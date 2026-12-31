@@ -10,30 +10,29 @@ reviewStatus interim;
 CAS         108-47-4;
 InChIKey    JYYNAJVZFGKDEQ-UHFFFAOYSA-N;
 MW          107.156;      // g/mol [origin=calculated method=formula-sum]
-Tc          647.00;      // K   [origin=measured]
-Pc          39.500;      // bar [origin=measured]
-omega       0.3525;      // -   [origin=derived method=lee-kesler]
+Tc          650.71;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          40.415;      // bar [origin=predictive method=joback]
+omega       0.3372;      // -   [origin=derived method=lee-kesler]
 Tb          431.21;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      40576.1;      // J/mol [origin=derived method=Clapeyron]
-Tm          209.40;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
     coefficients  (4.2969551  1615.5366  -54.7339);
-    Trange        (209.4  451.2);
+    Trange        (210.0  451.2);
 }
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1306.7159 -1.440232 0.00060729152);
-    Trange        (209.4  431.2);
+    coefficients  (1306.6911 -1.4400841 0.00060707679);
+    Trange        (210.0  431.2);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
     coefficients  (0  0  4.8565716  0.00145719  0);
-    Trange        (209.4  431.2);
+    Trange        (210.0  431.2);
 }
 liquidViscosity
 {
@@ -44,17 +43,17 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  209.4;
+        Tmin  210.0;
         Tmax  431.2;
     }
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.067565005;
+    A     0.068365095;
     B     0;
-    Tc    647.00;
-    n     1.19838;
-    Tmin  209.4;
+    Tc    663.40;
+    n     1.26186;
+    Tmin  210.0;
     Tmax  431.2;
 }
 idealGasHeatCapacity
@@ -66,9 +65,8 @@ idealGasHeatCapacity
 standardThermochemistry
 {
     origin    predictive;
-    dHf_298   63900.0;      // J/mol ideal gas [measured]
-    s_298     370.020;      // J/(mol K) absolute [network, screening only]
-    vaporisation { dH_298 47500.0; }
+    dHf_298   70040.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     328.77;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=187890.0
 }
 groups
 {

@@ -9,9 +9,9 @@ formula     C2H3F3;
 reviewStatus interim;
 InChIKey    WGZYQOSEVSXDNI-UHFFFAOYSA-N;
 MW          84.040;      // g/mol [origin=calculated method=formula-sum]
-Tc          429.80;      // K   [origin=measured]
+Tc          412.24;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          42.330;      // bar [origin=predictive method=joback]
-omega       0.1221;      // -   [origin=derived method=lee-kesler]
+omega       0.2534;      // -   [origin=derived method=lee-kesler]
 Tb          266.10;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      24474.1;      // J/mol [origin=derived method=Clapeyron]
 
@@ -64,11 +64,4 @@ idealGasHeatCapacity
     model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
     coefficients  (-13.207585 0.39933026 -0.00036478786 1.3358607e-07);
     Trange        (298.15  1000);
-}
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -730700.0;      // J/mol ideal gas [measured]
-    s_298     312.239;      // J/(mol K) absolute [network, screening only]
-    vaporisation { dH_298 30027.0; }
 }

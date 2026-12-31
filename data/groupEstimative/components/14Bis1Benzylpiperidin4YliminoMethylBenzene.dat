@@ -9,19 +9,18 @@ formula     C32H38N4;
 reviewStatus interim;
 InChIKey    YTNQGUXIGBRHIJ-UHFFFAOYSA-N;
 MW          478.684;      // g/mol [origin=calculated method=formula-sum]
-Tm          427.20;      // K   [origin=measured]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  6.6839644  0.00037205  0);
-    Trange        (427.2  550.0);
+    Trange        (430.0  550.0);
 }
 surfaceTension   // network, screening only
 {
-    A     0.098255988;
+    A     0.097860664;
     B     0;
     Tc    1153.85;
-    n     3.42575;
-    Tmin  427.2;
+    n     3.41888;
+    Tmin  430.0;
     Tmax  550.0;
 }

@@ -9,4 +9,4 @@ formula     C37H42F2N8O4;
 reviewStatus interim;
 InChIKey    RAGOYPUPXAKGKH-XAKZXMRKSA-N;
 MW          700.791;      // g/mol [origin=calculated method=formula-sum]
-Tm          444.58;      // K   [origin=measured]
+Tm          444.60;      // K   [origin=measured doi=10.1021/acs.jced.9b00179]

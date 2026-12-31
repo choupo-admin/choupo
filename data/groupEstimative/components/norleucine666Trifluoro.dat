@@ -27,8 +27,8 @@ liquidThermalConductivity
     {
         A     0;
         B     0;
-        C     -1.6379474;
-        D     -0.00102373;
+        C     -1.6379538;
+        D     -0.00102371;
         E     0;
         Tmin  200.0;
         Tmax  526.7;

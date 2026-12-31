@@ -9,16 +9,16 @@ formula     CH3Cl;
 reviewStatus interim;
 InChIKey    NEHMKBQYUWJMIP-UHFFFAOYSA-N;
 MW          50.485;      // g/mol [origin=calculated method=formula-sum]
-Tc          416.23;      // K   [origin=measured]
-Pc          66.850;      // bar [origin=measured]
-omega       0.1459;      // -   [origin=derived method=lee-kesler]
+Tc          409.84;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          54.788;      // bar [origin=predictive method=joback]
+omega       0.1373;      // -   [origin=derived method=lee-kesler]
 Tb          248.83;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      22506.3;      // J/mol [origin=derived method=Clapeyron]
-Tm          174.50;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.jct.2004.05.009 doi:10.1021/je050317k
     coefficients  (4.2429888  945.61537  -25.6612);
     Trange        (200.0  268.8);
 }
@@ -46,16 +46,4 @@ liquidViscosity
         Tmin  200.0;
         Tmax  248.8;
     }
-}
-idealGasHeatCapacity
-{
-    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
-    coefficients  (3.0776764 0.15878198 -0.00012113297 4.1481209e-08);
-    Trange        (298.15  1000);
-}
-standardThermochemistry
-{
-    dHf_298   -81365.0;      // J/mol ideal gas [measured]
-    s_298     234.475;      // J/(mol K) absolute [measured-fit]
-    vaporisation { dH_298 19510.0; }
 }

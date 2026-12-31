@@ -10,7 +10,6 @@ reviewStatus interim;
 CAS         88-82-4;
 InChIKey    ZMZGFLUUZLELNE-UHFFFAOYSA-N;
 MW          499.811;      // g/mol [origin=calculated method=formula-sum]
-Tm          503.80;      // K   [origin=measured]
 standardThermochemistry
 {
     origin    predictive;

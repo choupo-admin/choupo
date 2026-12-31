@@ -9,9 +9,9 @@ formula     C3H2Cl2F4;
 reviewStatus interim;
 InChIKey    IRCLJRMKYIULFK-UHFFFAOYSA-N;
 MW          184.941;      // g/mol [origin=calculated method=formula-sum]
-Tc          515.85;      // K   [origin=measured]
+Tc          499.43;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          33.606;      // bar [origin=predictive method=joback]
-omega       0.2173;      // -   [origin=derived method=lee-kesler]
+omega       0.3417;      // -   [origin=derived method=lee-kesler]
 Tb          336.73;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      30882.0;      // J/mol [origin=derived method=Clapeyron]
 
@@ -30,15 +30,15 @@ liquidDensity
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
-    coefficients  (0  0  4.8852724  0.00139751  0);
+    coefficients  (0  0  4.8852776  0.0013975  0);
     Trange        (230.0  336.7);
 }
 liquidViscosity
 {
     chemsepEq101   // network, expected within the project tolerance
     {
-        A     -11.299886;
-        B     1243.3953;
+        A     -11.299882;
+        B     1243.394;
         C     0;
         D     0;
         E     1;
@@ -52,8 +52,8 @@ liquidThermalConductivity
     {
         A     0;
         B     0;
-        C     -1.738095;
-        D     -0.00259785;
+        C     -1.7380982;
+        D     -0.00259784;
         E     0;
         Tmin  230.0;
         Tmax  336.7;
@@ -61,10 +61,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only
 {
-    A     0.13284549;
+    A     0.13357146;
     B     0;
-    Tc    515.85;
-    n     2.20568;
+    Tc    518.05;
+    n     2.22719;
     Tmin  230.0;
     Tmax  336.7;
 }

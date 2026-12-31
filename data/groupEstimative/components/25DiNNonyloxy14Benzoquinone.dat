@@ -9,18 +9,17 @@ formula     C24H40O4;
 reviewStatus interim;
 InChIKey    MZMKPFCEQKUMBX-UHFFFAOYSA-N;
 MW          392.580;      // g/mol [origin=calculated method=formula-sum]
-Tm          402.70;      // K   [origin=measured]
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1226.9332 -0.94475189 0.00027639002);
-    Trange        (402.7  550.0);
+    coefficients  (1226.7333 -0.94393773 0.00027556547);
+    Trange        (410.0  550.0);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
     coefficients  (0  0  6.3374873  0.00101144  0);
-    Trange        (402.7  550.0);
+    Trange        (410.0  550.0);
 }
 liquidViscosity
 {
@@ -31,7 +30,7 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  402.7;
+        Tmin  410.0;
         Tmax  550.0;
     }
 }
@@ -44,16 +43,16 @@ liquidThermalConductivity
         C     -1.7135672;
         D     -0.00052059;
         E     0;
-        Tmin  402.7;
+        Tmin  410.0;
         Tmax  550.0;
     }
 }
 surfaceTension   // network, screening only
 {
-    A     0.062821298;
+    A     0.062398524;
     B     0;
     Tc    1153.85;
-    n     2.29792;
-    Tmin  402.7;
+    n     2.28622;
+    Tmin  410.0;
     Tmax  550.0;
 }

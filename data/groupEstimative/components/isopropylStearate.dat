@@ -15,36 +15,35 @@ Pc          9.639;      // bar [origin=predictive method=joback]
 omega       0.8619;      // -   [origin=derived method=lee-kesler]
 Tb          644.08;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      65929.4;      // J/mol [origin=derived method=Clapeyron]
-Tm          295.30;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
     coefficients  (4.2212641  2140.7329  -136.264);
-    Trange        (295.3  664.1);
+    Trange        (300.0  664.1);
 }
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1116.1063 -0.96281313 0.00030840553);
-    Trange        (295.3  644.1);
+    coefficients  (1115.9305 -0.96210756 0.00030771849);
+    Trange        (300.0  644.1);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
-    coefficients  (0  0  6.1520033  0.00119492  0);
-    Trange        (295.3  644.1);
+    coefficients  (0  0  6.1520063  0.00119492  0);
+    Trange        (300.0  644.1);
 }
 liquidViscosity
 {
     chemsepEq101   // network, expected within the project tolerance
     {
-        A     -12.565129;
-        B     2321.5935;
+        A     -12.56513;
+        B     2321.595;
         C     0;
         D     0;
         E     1;
-        Tmin  295.3;
+        Tmin  300.0;
         Tmax  644.1;
     }
 }
@@ -54,20 +53,20 @@ liquidThermalConductivity
     {
         A     0;
         B     0;
-        C     -1.5586822;
-        D     -0.00112954;
+        C     -1.5586748;
+        D     -0.00112956;
         E     0;
-        Tmin  295.3;
+        Tmin  300.0;
         Tmax  644.1;
     }
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.051114234;
+    A     0.050837761;
     B     0;
     Tc    990.90;
-    n     1.73775;
-    Tmin  295.3;
+    n     1.73102;
+    Tmin  300.0;
     Tmax  644.1;
 }
 idealGasHeatCapacity

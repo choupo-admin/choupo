@@ -10,27 +10,26 @@ reviewStatus interim;
 CAS         205-82-3;
 InChIKey    KHNYNFUTFKJLDD-UHFFFAOYSA-N;
 MW          252.316;      // g/mol [origin=calculated method=formula-sum]
-Tm          438.30;      // K   [origin=measured]
 liquidThermalConductivity
 {
     chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
     {
         A     0;
         B     0;
-        C     -2.3095504;
-        D     0.00086847;
+        C     -2.3095568;
+        D     0.00086849;
         E     0;
-        Tmin  438.3;
+        Tmin  440.0;
         Tmax  550.0;
     }
 }
 surfaceTension   // network, screening only
 {
-    A     0.064595904;
+    A     0.064524791;
     B     0;
     Tc    1153.85;
-    n     1.50791;
-    Tmin  438.3;
+    n     1.50605;
+    Tmin  440.0;
     Tmax  550.0;
 }
 idealGasHeatCapacity

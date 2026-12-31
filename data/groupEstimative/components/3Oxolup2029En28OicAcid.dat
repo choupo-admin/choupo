@@ -9,7 +9,7 @@ formula     C30H46O3;
 reviewStatus interim;
 InChIKey    SLJTWDNVZKIDAU-KZLQVGROSA-N;
 MW          454.695;      // g/mol [origin=calculated method=formula-sum]
-Tm          530.49;      // K   [origin=measured]
+Tm          530.49;      // K   [origin=measured doi=10.1021/acs.jced.5b00122]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only

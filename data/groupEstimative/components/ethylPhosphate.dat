@@ -15,12 +15,14 @@ HvapTb      50375.9;      // J/mol [origin=derived method=Clapeyron]
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.tca.2010.07.032 doi:10.1021/je500428d
     coefficients  (4.8545128  2068.6752  -54.5333);
     Trange        (220.0  501.2);
 }
 liquidDensity
 {
     model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.fluid.2009.02.011
     coefficients  (1391.0045 -1.208028 0.00041324652);
     Trange        (220.0  481.2);
 }

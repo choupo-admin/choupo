@@ -30,15 +30,15 @@ liquidDensity
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
-    coefficients  (0  0  5.4138268  0.00154727  0);
+    coefficients  (0  0  5.4138236  0.00154728  0);
     Trange        (200.0  454.9);
 }
 liquidViscosity
 {
     chemsepEq101   // network, screening only
     {
-        A     -11.480749;
-        B     1502.9658;
+        A     -11.480743;
+        B     1502.964;
         C     0;
         D     0;
         E     1;
@@ -52,8 +52,8 @@ liquidThermalConductivity
     {
         A     0;
         B     0;
-        C     -1.758154;
-        D     -0.0014107;
+        C     -1.7581518;
+        D     -0.00141071;
         E     0;
         Tmin  200.0;
         Tmax  454.9;
@@ -79,5 +79,5 @@ standardThermochemistry
     origin    predictive;
     dHf_298   -616196.5;      // J/mol ideal gas [network, indicative only]
     s_298     579.194;      // J/(mol K) absolute [network, screening only]
-    vaporisation { dH_298 52300.0; }
+    vaporisation { dH_298 52996.1; }
 }

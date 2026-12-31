@@ -10,7 +10,7 @@ reviewStatus interim;
 CAS         123-82-0;
 InChIKey    VSRBKQFNFZQRBM-UHFFFAOYSA-N;
 MW          115.220;      // g/mol [origin=calculated method=formula-sum]
-Tc          598.00;      // K   [origin=measured]
+Tc          598.00;      // K   [origin=measured doi=10.1021/je0341357]
 Pc          30.024;      // bar [origin=predictive method=joback]
 omega       0.4209;      // -   [origin=derived method=lee-kesler]
 Tb          414.36;      // K   [origin=derived method=vapour-pressure law]

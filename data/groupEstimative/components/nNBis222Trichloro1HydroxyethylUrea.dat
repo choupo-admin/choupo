@@ -23,10 +23,10 @@ vaporPressure
 }
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.075670397;
+    A     0.075670232;
     B     0;
     Tc    1118.00;
-    n     1.97856;
+    n     1.97855;
     Tmin  470.0;
     Tmax  726.7;
 }

@@ -9,4 +9,4 @@ formula     C35H38Cl2N8O4;
 reviewStatus interim;
 InChIKey    VHVPQPYKVGDNFY-UHFFFAOYSA-N;
 MW          705.641;      // g/mol [origin=calculated method=formula-sum]
-Tm          354.50;      // K   [origin=measured]
+Tm          354.50;      // K   [origin=measured doi=10.1016/j.tca.2016.10.004]

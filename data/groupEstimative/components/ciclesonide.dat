@@ -9,10 +9,11 @@ formula     C32H44O7;
 reviewStatus interim;
 InChIKey    LUKZNWIVRBCLON-GXOBDPJESA-N;
 MW          540.697;      // g/mol [origin=calculated method=formula-sum]
-Tm          478.80;      // K   [origin=measured]
+Tm          479.20;      // K   [origin=measured doi=10.1016/j.jct.2016.10.014]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1016/j.jct.2016.10.014
     coefficients  (0  0  4.9279898  0.0035782  0);
-    Trange        (478.8  550.0);
+    Trange        (479.2  550.0);
 }

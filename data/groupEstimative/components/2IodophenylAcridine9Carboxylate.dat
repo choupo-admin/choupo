@@ -9,13 +9,12 @@ formula     C20H12INO2;
 reviewStatus interim;
 InChIKey    SGHAFWMUMAURPT-UHFFFAOYSA-N;
 MW          425.225;      // g/mol [origin=calculated method=formula-sum]
-Tm          438.00;      // K   [origin=measured]
 surfaceTension   // network, screening only
 {
-    A     0.087556865;
+    A     0.087371435;
     B     0;
     Tc    1153.85;
-    n     2.47218;
-    Tmin  438.0;
+    n     2.4686;
+    Tmin  440.0;
     Tmax  550.0;
 }

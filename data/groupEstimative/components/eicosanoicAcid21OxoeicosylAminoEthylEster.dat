@@ -9,12 +9,11 @@ formula     C42H83NO3;
 reviewStatus interim;
 InChIKey    SASOXTJEWYIYHY-UHFFFAOYSA-N;
 MW          650.130;      // g/mol [origin=calculated method=formula-sum]
-Tm          371.90;      // K   [origin=measured]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
     coefficients  (0  0  7.0340153  0.00084804  0);
-    Trange        (371.9  550.0);
+    Trange        (380.0  550.0);
 }
 liquidViscosity
 {
@@ -25,7 +24,7 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  371.9;
+        Tmin  380.0;
         Tmax  550.0;
     }
 }
@@ -38,16 +37,16 @@ liquidThermalConductivity
         C     -1.2644356;
         D     -0.00132532;
         E     0;
-        Tmin  371.9;
+        Tmin  380.0;
         Tmax  550.0;
     }
 }
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.11116471;
+    A     0.10974718;
     B     0;
     Tc    1153.85;
-    n     4.16223;
-    Tmin  371.9;
+    n     4.13946;
+    Tmin  380.0;
     Tmax  550.0;
 }

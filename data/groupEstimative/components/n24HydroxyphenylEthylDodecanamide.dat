@@ -9,7 +9,7 @@ formula     C20H33NO2;
 reviewStatus interim;
 InChIKey    SURPSADWFHLWNS-UHFFFAOYSA-N;
 MW          319.489;      // g/mol [origin=calculated method=formula-sum]
-Tm          364.54;      // K   [origin=measured]
+Tm          364.54;      // K   [origin=measured doi=10.1016/j.tca.2014.03.030]
 liquidDensity
 {
     model         polynomial;   // network, screening only

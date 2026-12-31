@@ -9,18 +9,17 @@ formula     C19H18FNO3;
 reviewStatus interim;
 InChIKey    LIXIQVSNODERNL-UHFFFAOYSA-N;
 MW          327.355;      // g/mol [origin=calculated method=formula-sum]
-Tm          359.70;      // K   [origin=measured]
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1486.1651 -1.2021579 0.00036913495);
-    Trange        (359.7  550.0);
+    coefficients  (1486.1544 -1.2021125 0.00036908717);
+    Trange        (360.0  550.0);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
     coefficients  (0  0  5.9924251  0.00115304  0);
-    Trange        (359.7  550.0);
+    Trange        (360.0  550.0);
 }
 liquidViscosity
 {
@@ -31,7 +30,7 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  359.7;
+        Tmin  360.0;
         Tmax  550.0;
     }
 }
@@ -44,17 +43,17 @@ liquidThermalConductivity
         C     -1.9324386;
         D     7.908e-05;
         E     0;
-        Tmin  359.7;
+        Tmin  360.0;
         Tmax  550.0;
     }
 }
 surfaceTension   // network, screening only
 {
-    A     0.073777513;
+    A     0.073760351;
     B     0;
     Tc    1153.85;
-    n     2.09163;
-    Tmin  359.7;
+    n     2.09121;
+    Tmin  360.0;
     Tmax  550.0;
 }
 idealGasHeatCapacity

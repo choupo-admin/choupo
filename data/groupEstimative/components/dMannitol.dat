@@ -10,10 +10,11 @@ reviewStatus interim;
 CAS         69-65-8;
 InChIKey    FBPFZTCFMRRESA-KVTDHHQDSA-N;
 MW          182.172;      // g/mol [origin=calculated method=formula-sum]
-Tm          439.29;      // K   [origin=measured]
+Tm          439.29;      // K   [origin=measured doi=10.1016/j.jct.2017.08.004,10.1016/j.tca.2015.12.010,10.1016/j.tca.2017.12.026,10.1021/je900285w]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1016/j.jct.2017.08.004
     coefficients  (0  0  6.2507116  -3.073e-05  0);
     Trange        (439.3  550.0);
 }

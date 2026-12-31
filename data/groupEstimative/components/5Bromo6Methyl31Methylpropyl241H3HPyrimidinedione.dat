@@ -9,20 +9,19 @@ formula     C9H13BrN2O2;
 reviewStatus interim;
 InChIKey    CTSLUCNDVMMDHG-UHFFFAOYSA-N;
 MW          261.119;      // g/mol [origin=calculated method=formula-sum]
-Tm          428.30;      // K   [origin=measured]
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1834.5579 -1.8812991 0.0006826924);
-    Trange        (428.3  550.0);
+    coefficients  (1834.3919 -1.8806361 0.00068203283);
+    Trange        (430.0  550.0);
 }
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.084504021;
+    A     0.084350451;
     B     0;
     Tc    1153.85;
-    n     2.54213;
-    Tmin  428.3;
+    n     2.53904;
+    Tmin  430.0;
     Tmax  550.0;
 }
 idealGasHeatCapacity

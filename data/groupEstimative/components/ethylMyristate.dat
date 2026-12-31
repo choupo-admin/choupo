@@ -15,59 +15,64 @@ Pc          13.233;      // bar [origin=predictive method=joback]
 omega       0.8619;      // -   [origin=derived method=lee-kesler]
 Tb          583.75;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      59895.6;      // J/mol [origin=derived method=Clapeyron]
-Tm          287.35;      // K   [origin=measured]
+Tm          287.34;      // K   [origin=measured doi=10.1016/j.fluid.2014.03.001,10.1016/j.fluid.2014.09.007,10.1016/j.fluid.2016.06.039,10.1021/acs.jced.8b01019]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.fluid.2013.03.008 doi:10.1016/j.jct.2011.01.017 doi:10.1021/je200730m doi:10.1021/je301294a
     coefficients  (4.2959615  2004.7809  -116.458);
-    Trange        (287.4  603.7);
+    Trange        (287.3  603.7);
 }
 liquidDensity
 {
     model         polynomial;   // measured-fit
-    coefficients  (1091.9785 -0.80705955 6.6575249e-05);
-    Trange        (287.4  583.7);
+    // sources: doi:10.1016/j.jct.2019.02.025 doi:10.1021/acs.jced.9b00544 doi:10.1021/je100042c doi:10.1021/je400122k
+    coefficients  (1091.9776 -0.80705563 6.6571048e-05);
+    Trange        (287.3  583.7);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
     coefficients  (0  0  5.8931506  0.00120044  0);
-    Trange        (287.4  583.7);
+    Trange        (287.3  583.7);
 }
 liquidViscosity
 {
     chemsepEq101   // measured-fit
+    // sources: doi:10.1021/acs.jced.5b00612 doi:10.1021/acs.jced.9b00544 doi:10.1021/je100042c
     {
         A     -12.223945;
         B     2010.6682;
         C     0;
         D     0;
         E     1;
-        Tmin  287.4;
+        Tmin  287.3;
         Tmax  583.7;
     }
 }
 liquidThermalConductivity
 {
     chemsepEq16   // measured-fit
+    // sources: doi:10.1016/j.fluid.2018.06.004
     {
         A     0;
         B     0;
         C     -1.6754163;
         D     -8.1062e-05;
         E     -2.2162e-06;
-        Tmin  287.4;
+        Tmin  287.3;
         Tmax  583.7;
     }
 }
 surfaceTension   // measured-fit
 {
-    A     0.042171109;
+    // sources: doi:10.1016/j.jct.2019.02.025
+    A     0.042171737;
     B     0;
     Tc    898.07;
-    n     1.30334;
-    Tmin  287.4;
+    n     1.30336;
+    Tmin  287.3;
     Tmax  583.7;
 }
 idealGasHeatCapacity

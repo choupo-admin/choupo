@@ -9,18 +9,17 @@ formula     C34H68O2;
 reviewStatus interim;
 InChIKey    IFLDFHHUUCVKNJ-UHFFFAOYSA-N;
 MW          508.916;      // g/mol [origin=calculated method=formula-sum]
-Tm          327.70;      // K   [origin=measured]
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1101.8546 -0.92247986 0.00029318923);
-    Trange        (327.7  550.0);
+    coefficients  (1101.7908 -0.92220036 0.00029288759);
+    Trange        (330.0  550.0);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  6.6570399  0.00113159  0);
-    Trange        (327.7  550.0);
+    Trange        (330.0  550.0);
 }
 liquidViscosity
 {
@@ -31,7 +30,7 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  327.7;
+        Tmin  330.0;
         Tmax  550.0;
     }
 }
@@ -44,17 +43,17 @@ liquidThermalConductivity
         C     -1.5198728;
         D     -0.00101296;
         E     0;
-        Tmin  327.7;
+        Tmin  330.0;
         Tmax  550.0;
     }
 }
 surfaceTension   // network, screening only
 {
-    A     0.079101383;
+    A     0.078905087;
     B     0;
     Tc    1153.85;
-    n     3.07998;
-    Tmin  327.7;
+    n     3.07541;
+    Tmin  330.0;
     Tmax  550.0;
 }
 idealGasHeatCapacity

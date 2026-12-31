@@ -12,7 +12,7 @@ MW          500.426;      // g/mol [origin=calculated method=formula-sum]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
-    coefficients  (0  0  6.7271395  0.00030905  0);
+    coefficients  (0  0  6.7271385  0.00030905  0);
     Trange        (200.0  550.0);
 }
 liquidViscosity
@@ -30,10 +30,10 @@ liquidViscosity
 }
 surfaceTension   // network, screening only
 {
-    A     0.081467002;
+    A     0.081466795;
     B     0;
     Tc    1153.85;
-    n     2.96323;
+    n     2.96322;
     Tmin  200.0;
     Tmax  550.0;
 }

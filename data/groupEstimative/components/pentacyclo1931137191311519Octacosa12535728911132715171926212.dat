@@ -9,4 +9,4 @@ formula     C28H24O8;
 reviewStatus interim;
 InChIKey    YVGKLVZOQWYWTI-UHFFFAOYSA-N;
 MW          488.492;      // g/mol [origin=calculated method=formula-sum]
-Tm          578.60;      // K   [origin=measured]
+Tm          578.60;      // K   [origin=measured doi=10.1021/je9005097]

@@ -9,4 +9,4 @@ formula     C27H30F6N2O2;
 reviewStatus interim;
 InChIKey    JWJOTENAMICLJG-QWBYCMEYSA-N;
 MW          528.537;      // g/mol [origin=calculated method=formula-sum]
-Tm          518.55;      // K   [origin=measured]
+Tm          515.00;      // K   [origin=measured doi=10.1021/je900520a]

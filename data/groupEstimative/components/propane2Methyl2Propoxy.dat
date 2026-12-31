@@ -15,7 +15,6 @@ Pc          28.054;      // bar [origin=predictive method=joback]
 omega       0.3321;      // -   [origin=derived method=lee-kesler]
 Tb          374.03;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      33048.8;      // J/mol [origin=derived method=Clapeyron]
-Tm          179.60;      // K   [origin=measured]
 
 vaporPressure
 {
@@ -31,8 +30,8 @@ liquidDensity
 }
 liquidHeatCapacity
 {
-    model         chemsepCp16;   // measured-fit
-    coefficients  (0  0  4.9990138  0.00167236  0);
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.9568292  0.00183344  0);
     Trange        (200.0  374.0);
 }
 liquidViscosity
@@ -81,7 +80,7 @@ standardThermochemistry
     origin    predictive;
     dHf_298   -358261.5;      // J/mol ideal gas [network, indicative only]
     s_298     426.382;      // J/(mol K) absolute [network, screening only]
-    vaporisation { dH_298 37200.0; }
+    vaporisation { dH_298 36721.1; }
 }
 groups
 {

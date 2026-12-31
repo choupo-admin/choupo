@@ -10,10 +10,11 @@ reviewStatus interim;
 CAS         6284-40-8;
 InChIKey    MBBZMMPHUWSWHV-BDVNFPICSA-N;
 MW          195.215;      // g/mol [origin=calculated method=formula-sum]
-Tm          402.05;      // K   [origin=measured]
+Tm          402.05;      // K   [origin=measured doi=10.1021/je200950f]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1021/acs.jced.5b00816
     coefficients  (0  0  6.3530902  0.0003802  0);
     Trange        (402.1  550.0);
 }

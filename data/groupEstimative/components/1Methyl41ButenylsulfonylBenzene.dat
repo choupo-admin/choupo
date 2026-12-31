@@ -65,10 +65,3 @@ surfaceTension   // network, expected within the project tolerance
     Tmin  370.0;
     Tmax  640.5;
 }
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -229800.0;      // J/mol ideal gas [measured]
-    s_298     513.016;      // J/(mol K) absolute [network, screening only]
-    vaporisation { dH_298 90691.0; }
-}

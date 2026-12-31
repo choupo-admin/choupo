@@ -9,20 +9,19 @@ formula     C7H3I2NO;
 reviewStatus interim;
 InChIKey    NRXQIUSYPAHGNM-UHFFFAOYSA-N;
 MW          370.915;      // g/mol [origin=calculated method=formula-sum]
-Tm          482.90;      // K   [origin=measured]
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (3072.5668 -2.504349 0.00075284515);
-    Trange        (482.9  550.0);
+    coefficients  (3071.9231 -2.5018949 0.00075050831);
+    Trange        (490.0  550.0);
 }
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.10144461;
+    A     0.10076644;
     B     0;
     Tc    1153.85;
-    n     2.01296;
-    Tmin  482.9;
+    n     2.00205;
+    Tmin  490.0;
     Tmax  550.0;
 }
 standardThermochemistry

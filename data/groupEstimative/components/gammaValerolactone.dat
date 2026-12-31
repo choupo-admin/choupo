@@ -15,29 +15,34 @@ Pc          40.934;      // bar [origin=predictive method=joback]
 omega       0.3635;      // -   [origin=derived method=lee-kesler]
 Tb          477.90;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      47886.9;      // J/mol [origin=derived method=Clapeyron]
-Tm          238.34;      // K   [origin=measured]
+Tm          238.34;      // K   [origin=measured doi=10.1021/acs.jced.7b00578]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.jct.2008.02.002 doi:10.1021/acs.jced.5b00849 doi:10.1021/acs.jced.8b00451
     coefficients  (4.6367654  1958.2374  -55.0502);
     Trange        (238.3  497.9);
 }
 liquidDensity
 {
     model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.fluid.2018.11.012 doi:10.1016/j.jct.2015.09.017 doi:10.1016/j.jct.2016.12.032 doi:10.1021/acs.jced.5b00724
+    //          doi:10.1021/acs.jced.8b01025 doi:10.1021/acs.jced.8b01146 doi:10.1021/je501074b
     coefficients  (1296.1682 -0.74105239 -0.00029728934);
     Trange        (238.3  477.9);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1021/acs.jced.7b00578
     coefficients  (0  0  4.7876382  0.001172794  3.104e-07);
     Trange        (238.3  477.9);
 }
 liquidViscosity
 {
     chemsepEq101   // measured-fit
+    // sources: doi:10.1016/j.jct.2016.12.032
     {
         A     -11.417325;
         B     1522.739;

@@ -27,6 +27,7 @@ liquidDensity
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1021/je060445o
     coefficients  (0  0  4.0079136  0.00389757  0);
     Trange        (200.0  383.5);
 }

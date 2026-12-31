@@ -9,7 +9,6 @@ formula     C12Cl8O;
 reviewStatus interim;
 InChIKey    RHIROFAGUQOFLU-UHFFFAOYSA-N;
 MW          443.731;      // g/mol [origin=calculated method=formula-sum]
-Tm          526.30;      // K   [origin=measured]
 liquidThermalConductivity
 {
     chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
@@ -19,7 +18,7 @@ liquidThermalConductivity
         C     -2.068451;
         D     -0.0005133;
         E     0;
-        Tmin  526.3;
-        Tmax  556.3;
+        Tmin  530.0;
+        Tmax  560.0;
     }
 }

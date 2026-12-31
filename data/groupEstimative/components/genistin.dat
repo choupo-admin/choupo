@@ -9,4 +9,4 @@ formula     C21H20O10;
 reviewStatus interim;
 InChIKey    ZCOLJUOHXJRHDI-CMWLGVBASA-N;
 MW          432.381;      // g/mol [origin=calculated method=formula-sum]
-Tm          547.47;      // K   [origin=measured]
+Tm          547.47;      // K   [origin=measured doi=10.1016/j.jct.2015.05.019]

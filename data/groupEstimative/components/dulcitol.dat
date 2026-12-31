@@ -9,10 +9,11 @@ formula     C6H14O6;
 reviewStatus interim;
 InChIKey    FBPFZTCFMRRESA-GUCUJZIJSA-N;
 MW          182.172;      // g/mol [origin=calculated method=formula-sum]
-Tm          461.55;      // K   [origin=measured]
+Tm          461.55;      // K   [origin=measured doi=10.1016/j.tca.2015.12.010]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1016/j.jct.2017.08.004
     coefficients  (0  0  6.2507116  -3.073e-05  0);
     Trange        (461.5  550.0);
 }

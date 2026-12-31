@@ -9,13 +9,12 @@ formula     C16H20FNO2S;
 reviewStatus interim;
 InChIKey    GOVPZEAQRYNQLF-UHFFFAOYSA-N;
 MW          309.399;      // g/mol [origin=calculated method=formula-sum]
-Tm          419.30;      // K   [origin=measured]
 surfaceTension   // network, screening only
 {
-    A     0.072245648;
+    A     0.072201039;
     B     0;
     Tc    1153.85;
-    n     2.13343;
-    Tmin  419.3;
+    n     2.13237;
+    Tmin  420.0;
     Tmax  550.0;
 }

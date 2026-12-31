@@ -9,4 +9,3 @@ formula     C13H15BrN4O2;
 reviewStatus interim;
 InChIKey    BFCRRLMMHNLSCP-UHFFFAOYSA-N;
 MW          339.193;      // g/mol [origin=calculated method=formula-sum]
-Tm          505.40;      // K   [origin=measured]

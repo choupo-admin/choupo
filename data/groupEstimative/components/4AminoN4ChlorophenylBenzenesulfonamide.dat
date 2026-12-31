@@ -9,7 +9,7 @@ formula     C12H11ClN2O2S;
 reviewStatus interim;
 InChIKey    RBJGYDGKXTYSSL-UHFFFAOYSA-N;
 MW          282.742;      // g/mol [origin=calculated method=formula-sum]
-Tm          467.90;      // K   [origin=measured]
+Tm          467.90;      // K   [origin=measured doi=10.1021/je500918t]
 surfaceTension   // network, screening only
 {
     A     0.12180267;

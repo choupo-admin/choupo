@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         374-07-2;
 InChIKey    BAMUEXIPKSRTBS-UHFFFAOYSA-N;
 MW          170.914;      // g/mol [origin=calculated method=formula-sum]
-Tc          418.70;      // K   [origin=measured]
-Pc          33.000;      // bar [origin=measured]
-omega       0.2379;      // -   [origin=derived method=lee-kesler]
+Tc          421.18;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          37.823;      // bar [origin=predictive method=joback]
+omega       0.2626;      // -   [origin=derived method=lee-kesler]
 Tb          275.38;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      24412.1;      // J/mol [origin=derived method=Clapeyron]
 
@@ -62,10 +62,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only
 {
-    A     0.28074788;
+    A     0.28762247;
     B     0;
-    Tc    418.70;
-    n     2.71013;
+    Tc    423.66;
+    n     2.78997;
     Tmin  220.0;
     Tmax  275.4;
 }

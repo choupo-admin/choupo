@@ -9,12 +9,11 @@ formula     C22H23ClN2O2;
 reviewStatus interim;
 InChIKey    JCCNYMKQOSZNPW-UHFFFAOYSA-N;
 MW          382.888;      // g/mol [origin=calculated method=formula-sum]
-Tm          407.00;      // K   [origin=measured]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  6.2475806  0.00079113  0);
-    Trange        (407.0  550.0);
+    Trange        (410.0  550.0);
 }
 liquidViscosity
 {
@@ -25,16 +24,16 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  407.0;
+        Tmin  410.0;
         Tmax  550.0;
     }
 }
 surfaceTension   // network, screening only
 {
-    A     0.080325328;
+    A     0.080059392;
     B     0;
     Tc    1153.85;
-    n     2.73107;
-    Tmin  407.0;
+    n     2.72534;
+    Tmin  410.0;
     Tmax  550.0;
 }

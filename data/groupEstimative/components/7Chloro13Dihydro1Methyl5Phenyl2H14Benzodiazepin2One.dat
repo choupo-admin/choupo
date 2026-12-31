@@ -9,7 +9,7 @@ formula     C16H13ClN2O;
 reviewStatus interim;
 InChIKey    AAOVKJBEBIDNHE-UHFFFAOYSA-N;
 MW          284.743;      // g/mol [origin=calculated method=formula-sum]
-Tm          404.12;      // K   [origin=measured]
+Tm          404.12;      // K   [origin=measured doi=10.1016/j.fluid.2015.10.024]
 liquidDensity
 {
     model         polynomial;   // network, screening only

@@ -9,10 +9,9 @@ formula     C27H48N2OS;
 reviewStatus interim;
 InChIKey    LCTOICSKKZWYLU-UHFFFAOYSA-N;
 MW          448.754;      // g/mol [origin=calculated method=formula-sum]
-Tm          375.20;      // K   [origin=measured]
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1250.174 -1.0650458 0.00033942445);
-    Trange        (375.2  550.0);
+    coefficients  (1250.0022 -1.0643274 0.00033867995);
+    Trange        (380.0  550.0);
 }

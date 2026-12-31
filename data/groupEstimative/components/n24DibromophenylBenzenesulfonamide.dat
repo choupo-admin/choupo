@@ -9,10 +9,10 @@ formula     C12H9Br2NO2S;
 reviewStatus interim;
 InChIKey    KVYZUAZCQPQRPI-UHFFFAOYSA-N;
 MW          391.077;      // g/mol [origin=calculated method=formula-sum]
-Tm          411.80;      // K   [origin=measured]
+Tm          411.80;      // K   [origin=measured doi=10.1021/je500918t]
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.11209905;
+    A     0.11209894;
     B     0;
     Tc    1153.85;
     n     2.88004;

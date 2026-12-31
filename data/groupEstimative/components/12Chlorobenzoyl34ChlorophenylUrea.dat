@@ -9,19 +9,18 @@ formula     C14H10Cl2N2O2;
 reviewStatus interim;
 InChIKey    YPSCQJTUAKNUNF-UHFFFAOYSA-N;
 MW          309.146;      // g/mol [origin=calculated method=formula-sum]
-Tm          471.00;      // K   [origin=measured]
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1936.1046 -2.0935274 0.0007822846);
-    Trange        (471.0  550.0);
+    coefficients  (1934.9475 -2.089078 0.00077801285);
+    Trange        (480.0  550.0);
 }
 surfaceTension   // network, screening only
 {
-    A     0.098596235;
+    A     0.097517295;
     B     0;
     Tc    1153.85;
-    n     2.66384;
-    Tmin  471.0;
+    n     2.6458;
+    Tmin  480.0;
     Tmax  550.0;
 }

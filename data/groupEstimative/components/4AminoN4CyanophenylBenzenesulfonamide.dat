@@ -9,4 +9,4 @@ formula     C13H11N3O2S;
 reviewStatus interim;
 InChIKey    PLPNDNWDSGFETI-UHFFFAOYSA-N;
 MW          273.310;      // g/mol [origin=calculated method=formula-sum]
-Tm          451.50;      // K   [origin=measured]
+Tm          451.50;      // K   [origin=measured doi=10.1016/j.jct.2010.12.007]

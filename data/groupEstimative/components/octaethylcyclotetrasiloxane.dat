@@ -16,7 +16,6 @@ CAS         1451-99-6;
 InChIKey    XOCOMEGNVMCRMP-UHFFFAOYSA-N;
 jobackIncomplete   true;   // group atoms do not close the formula
 MW          408.832;      // g/mol [origin=calculated method=formula-sum]
-Tm          213.40;      // K   [origin=measured]
 // no Joback value: the groups below do not cover the whole molecule
 
 groups

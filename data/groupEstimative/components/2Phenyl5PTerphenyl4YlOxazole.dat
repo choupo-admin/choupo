@@ -9,13 +9,12 @@ formula     C27H19NO;
 reviewStatus interim;
 InChIKey    PXLLILWYUMSXHX-UHFFFAOYSA-N;
 MW          373.455;      // g/mol [origin=calculated method=formula-sum]
-Tm          504.20;      // K   [origin=measured]
 surfaceTension   // network, screening only
 {
-    A     0.082119203;
+    A     0.081550332;
     B     0;
     Tc    1153.85;
-    n     2.44891;
-    Tmin  504.2;
+    n     2.4378;
+    Tmin  510.0;
     Tmax  550.0;
 }

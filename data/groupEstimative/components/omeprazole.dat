@@ -9,7 +9,7 @@ formula     C17H19N3O3S;
 reviewStatus interim;
 InChIKey    SUBDBMMJDZJVOS-UHFFFAOYSA-N;
 MW          345.417;      // g/mol [origin=calculated method=formula-sum]
-Tm          429.15;      // K   [origin=measured]
+Tm          429.15;      // K   [origin=measured doi=10.1016/j.jct.2015.11.005]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only

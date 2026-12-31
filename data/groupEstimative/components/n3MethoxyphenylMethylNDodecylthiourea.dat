@@ -9,10 +9,9 @@ formula     C21H36N2OS;
 reviewStatus interim;
 InChIKey    ZMMPDKRFTYEVMA-UHFFFAOYSA-N;
 MW          364.592;      // g/mol [origin=calculated method=formula-sum]
-Tm          361.70;      // K   [origin=measured]
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1305.2342 -1.1377038 0.00037027982);
-    Trange        (361.7  550.0);
+    coefficients  (1304.909 -1.1363291 0.00036884135);
+    Trange        (370.0  550.0);
 }

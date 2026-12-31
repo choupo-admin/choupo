@@ -9,7 +9,7 @@ formula     C19H24O5;
 reviewStatus interim;
 InChIKey    RSQSQJNRHICNNH-NFMPGMCNSA-N;
 MW          332.396;      // g/mol [origin=calculated method=formula-sum]
-Tm          476.15;      // K   [origin=measured]
+Tm          476.15;      // K   [origin=measured doi=10.1021/acs.jced.5b00190]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only

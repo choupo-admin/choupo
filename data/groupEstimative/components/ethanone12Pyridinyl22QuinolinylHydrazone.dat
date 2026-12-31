@@ -9,7 +9,7 @@ formula     C16H14N4;
 reviewStatus interim;
 InChIKey    ZHXBMYNQHKXYCJ-XDHOZWIPSA-N;
 MW          262.316;      // g/mol [origin=calculated method=formula-sum]
-Tm          416.60;      // K   [origin=measured]
+Tm          416.60;      // K   [origin=measured doi=10.1021/je400557z]
 liquidDensity
 {
     model         polynomial;   // network, expected within the project tolerance

@@ -24,7 +24,7 @@ vaporPressure
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (3555.616 -8.3799368 0.0068299752);
+    coefficients  (3555.6195 -8.3799452 0.006829982);
     Trange        (200.0  266.5);
 }
 liquidHeatCapacity
@@ -67,10 +67,4 @@ surfaceTension   // network, screening only: the five networks disagree more tha
     n     2.98132;
     Tmin  200.0;
     Tmax  266.5;
-}
-idealGasHeatCapacity
-{
-    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
-    coefficients  (-2.7329013 0.43065067 -0.00051214525 2.1396167e-07);
-    Trange        (298.15  1000);
 }

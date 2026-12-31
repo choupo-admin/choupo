@@ -10,10 +10,11 @@ reviewStatus interim;
 CAS         102-87-4;
 InChIKey    SWZDQOUHBYYPJD-UHFFFAOYSA-N;
 MW          522.003;      // g/mol [origin=calculated method=formula-sum]
-Tm          289.20;      // K   [origin=measured]
+Tm          289.20;      // K   [origin=measured doi=10.1016/j.fluid.2012.03.025]
 liquidDensity
 {
     model         polynomial;   // measured-fit
+    // sources: doi:10.1021/je400606c
     coefficients  (1082.9219 -0.98517417 0.00033735364);
     Trange        (289.2  550.0);
 }

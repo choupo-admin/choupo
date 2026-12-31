@@ -9,7 +9,7 @@ formula     C51H98O6;
 reviewStatus interim;
 InChIKey    PVNIQBQSYATKKL-UHFFFAOYSA-N;
 MW          807.339;      // g/mol [origin=calculated method=formula-sum]
-Tm          339.00;      // K   [origin=measured]
+Tm          339.00;      // K   [origin=measured doi=10.1016/j.fluid.2005.12.017,10.1016/j.fluid.2019.05.020,10.1021/acs.jced.6b00355,10.1021/acs.jced.8b01200,10.1021/je101092j,10.1021/je200033b,10.1021/je900342a]
 liquidDensity
 {
     model         polynomial;   // network, screening only

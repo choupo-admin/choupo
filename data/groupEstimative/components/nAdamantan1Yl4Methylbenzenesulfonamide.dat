@@ -9,14 +9,13 @@ formula     C17H23NO2S;
 reviewStatus interim;
 InChIKey    IECUQDHHXNQRJE-UHFFFAOYSA-N;
 MW          305.436;      // g/mol [origin=calculated method=formula-sum]
-Tm          437.80;      // K   [origin=measured]
 surfaceTension   // network, screening only
 {
-    A     0.068302242;
+    A     0.068166707;
     B     0;
     Tc    1153.85;
-    n     2.1062;
-    Tmin  437.8;
+    n     2.10284;
+    Tmin  440.0;
     Tmax  550.0;
 }
 idealGasHeatCapacity

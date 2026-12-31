@@ -12,12 +12,12 @@ MW          301.386;      // g/mol [origin=calculated method=formula-sum]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
-    coefficients  (0  0  6.2794334  0.00017771  0);
+    coefficients  (0  0  6.2794292  0.00017772  0);
     Trange        (390.0  550.0);
 }
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.070731667;
+    A     0.070731596;
     B     0;
     Tc    1153.85;
     n     2.14244;

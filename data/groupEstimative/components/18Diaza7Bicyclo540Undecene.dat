@@ -24,12 +24,14 @@ vaporPressure
 liquidDensity
 {
     model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.fluid.2014.04.021 doi:10.1016/j.jct.2018.03.017
     coefficients  (1116.5455 0.010973737 -0.001175144);
     Trange        (290.0  535.6);
 }
 liquidViscosity
 {
     chemsepEq101   // measured-fit
+    // sources: doi:10.1016/j.jct.2019.04.017
     {
         A     -13.45386;
         B     2662.0535;
@@ -42,6 +44,7 @@ liquidViscosity
 }
 surfaceTension   // measured-fit
 {
+    // sources: doi:10.1016/j.jct.2018.05.013
     A     0.092469165;
     B     0;
     Tc    823.94;

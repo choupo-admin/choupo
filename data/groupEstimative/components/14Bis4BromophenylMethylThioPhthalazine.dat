@@ -9,7 +9,6 @@ formula     C22H16Br2N2S2;
 reviewStatus interim;
 InChIKey    GEIQAERCPTVFEM-UHFFFAOYSA-N;
 MW          532.312;      // g/mol [origin=calculated method=formula-sum]
-Tm          457.50;      // K   [origin=measured]
 liquidViscosity
 {
     chemsepEq101   // network, screening only
@@ -19,7 +18,7 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  457.5;
+        Tmin  460.0;
         Tmax  550.0;
     }
 }

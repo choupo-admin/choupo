@@ -50,9 +50,3 @@ liquidThermalConductivity
         Tmax  299.4;
     }
 }
-idealGasHeatCapacity
-{
-    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
-    coefficients  (7.4487476 0.15692982 -0.00011444143 2.9645714e-08);
-    Trange        (298.15  1000);
-}

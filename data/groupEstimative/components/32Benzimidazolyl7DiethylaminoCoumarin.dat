@@ -9,7 +9,7 @@ formula     C20H19N3O2;
 reviewStatus interim;
 InChIKey    GOLORTLGFDVFDW-UHFFFAOYSA-N;
 MW          333.391;      // g/mol [origin=calculated method=formula-sum]
-Tm          509.55;      // K   [origin=measured]
+Tm          509.55;      // K   [origin=measured doi=10.1016/j.fluid.2018.11.006]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only

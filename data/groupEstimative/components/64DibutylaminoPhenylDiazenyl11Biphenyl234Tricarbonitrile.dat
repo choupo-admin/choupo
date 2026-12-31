@@ -9,13 +9,12 @@ formula     C29H28N6;
 reviewStatus interim;
 InChIKey    HAMSLYWLCPCWNZ-UHFFFAOYSA-N;
 MW          460.585;      // g/mol [origin=calculated method=formula-sum]
-Tm          469.05;      // K   [origin=measured]
 surfaceTension   // network, screening only
 {
-    A     0.092774009;
+    A     0.092648668;
     B     0;
     Tc    1153.85;
-    n     3.12782;
-    Tmin  469.1;
+    n     3.1256;
+    Tmin  470.0;
     Tmax  550.0;
 }

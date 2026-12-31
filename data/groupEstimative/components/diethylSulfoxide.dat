@@ -21,6 +21,7 @@ vaporPressure
 liquidDensity
 {
     model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.jct.2004.11.017 doi:10.1016/j.jct.2009.06.021
     coefficients  (1302.9715 -1.0893711 0.00035484255);
     Trange        (290.0  483.6);
 }
@@ -58,6 +59,7 @@ liquidThermalConductivity
 }
 surfaceTension   // measured-fit
 {
+    // sources: doi:10.1016/j.jct.2009.06.021 doi:10.1021/je7001013
     A     0.054609932;
     B     0;
     Tc    744.05;
@@ -70,11 +72,4 @@ idealGasHeatCapacity
     model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
     coefficients  (5.6386717 0.49572841 -0.00027199989 5.2819442e-08);
     Trange        (298.15  1000);
-}
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -205600.0;      // J/mol ideal gas [measured]
-    s_298     376.121;      // J/(mol K) absolute [network, screening only]
-    vaporisation { dH_298 55051.0; }
 }

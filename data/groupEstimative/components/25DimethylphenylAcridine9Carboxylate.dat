@@ -9,12 +9,11 @@ formula     C22H17NO2;
 reviewStatus interim;
 InChIKey    XSOWTYRQEZMPRO-UHFFFAOYSA-N;
 MW          327.383;      // g/mol [origin=calculated method=formula-sum]
-Tm          457.00;      // K   [origin=measured]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  6.0506241  0.00079767  0);
-    Trange        (457.0  550.0);
+    Trange        (460.0  550.0);
 }
 liquidViscosity
 {
@@ -25,17 +24,17 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  457.0;
+        Tmin  460.0;
         Tmax  550.0;
     }
 }
 surfaceTension   // network, screening only
 {
-    A     0.068136207;
+    A     0.067947793;
     B     0;
     Tc    1153.85;
-    n     2.0743;
-    Tmin  457.0;
+    n     2.06969;
+    Tmin  460.0;
     Tmax  550.0;
 }
 idealGasHeatCapacity

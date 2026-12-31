@@ -9,13 +9,12 @@ formula     C16H21NO2S;
 reviewStatus interim;
 InChIKey    JERBYSUMEPBCKC-UHFFFAOYSA-N;
 MW          291.409;      // g/mol [origin=calculated method=formula-sum]
-Tm          397.40;      // K   [origin=measured]
 surfaceTension   // network, screening only
 {
-    A     0.07102503;
+    A     0.070874423;
     B     0;
     Tc    1153.85;
-    n     2.05371;
-    Tmin  397.4;
+    n     2.05001;
+    Tmin  400.0;
     Tmax  550.0;
 }

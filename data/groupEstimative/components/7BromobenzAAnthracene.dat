@@ -10,7 +10,6 @@ reviewStatus interim;
 CAS         32795-84-9;
 InChIKey    LGRNWCDRODWMOH-UHFFFAOYSA-N;
 MW          307.190;      // g/mol [origin=calculated method=formula-sum]
-Tm          425.70;      // K   [origin=measured]
 liquidViscosity
 {
     chemsepEq101   // network, screening only
@@ -20,7 +19,7 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  425.7;
+        Tmin  430.0;
         Tmax  550.0;
     }
 }
@@ -33,17 +32,17 @@ liquidThermalConductivity
         C     -2.3558244;
         D     0.00072482;
         E     0;
-        Tmin  425.7;
+        Tmin  430.0;
         Tmax  550.0;
     }
 }
 surfaceTension   // network, screening only
 {
-    A     0.06923163;
+    A     0.069029294;
     B     0;
     Tc    1153.85;
-    n     1.62265;
-    Tmin  425.7;
+    n     1.61767;
+    Tmin  430.0;
     Tmax  550.0;
 }
 idealGasHeatCapacity

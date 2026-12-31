@@ -9,12 +9,13 @@ formula     C12H27O4P;
 reviewStatus interim;
 InChIKey    ZUOKGVSVSVEDQU-UHFFFAOYSA-N;
 MW          266.318;      // g/mol [origin=calculated method=formula-sum]
-Tb          534.08;      // K   [origin=measured]
+Tb          534.08;      // K   [origin=measured doi=10.1016/j.tca.2010.07.032]
 HvapTb      53177.4;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.tca.2010.07.032
     coefficients  (4.5646143  2134.2991  -65.9188);
     Trange        (200.0  554.1);
 }

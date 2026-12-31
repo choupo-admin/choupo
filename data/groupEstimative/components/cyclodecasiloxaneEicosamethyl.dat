@@ -13,25 +13,24 @@ MW          741.540;      // g/mol [origin=calculated method=formula-sum]
 // no Joback value: the groups below do not cover the whole molecule
 Tb          642.66;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      68082.3;      // J/mol [origin=derived method=Clapeyron]
-Tm          265.80;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network, indicative only: boiling point within 25 K for half of the compounds
     coefficients  (4.9121741  2795.8861  -72.8257);
-    Trange        (265.8  662.7);
+    Trange        (270.0  662.7);
 }
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1357.9155 -1.3902735 0.00051163155);
-    Trange        (265.8  642.7);
+    coefficients  (1357.6255 -1.3890579 0.0005104055);
+    Trange        (270.0  642.7);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  6.8313614  0.00102557  0);
-    Trange        (265.8  642.7);
+    Trange        (270.0  642.7);
 }
 liquidViscosity
 {
@@ -42,7 +41,7 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  265.8;
+        Tmin  270.0;
         Tmax  642.7;
     }
 }

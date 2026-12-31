@@ -10,8 +10,8 @@ reviewStatus interim;
 CAS         108-49-6;
 InChIKey    IFNWESYYDINUHV-UHFFFAOYSA-N;
 MW          114.192;      // g/mol [origin=calculated method=formula-sum]
-Tc          646.00;      // K   [origin=measured]
-Pc          38.000;      // bar [origin=measured]
+Tc          646.00;      // K   [origin=measured doi=10.1016/j.fluid.2018.05.029]
+Pc          38.000;      // bar [origin=measured doi=10.1016/j.fluid.2018.05.029]
 omega       0.3299;      // -   [origin=derived method=lee-kesler]
 Tb          429.63;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      44426.0;      // J/mol [origin=derived method=Clapeyron]

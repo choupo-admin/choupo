@@ -46,15 +46,3 @@ liquidViscosity
         Tmax  230.0;
     }
 }
-idealGasHeatCapacity
-{
-    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
-    coefficients  (-18.801527 0.40813573 -0.00042984694 1.707854e-07);
-    Trange        (298.15  1000);
-}
-standardThermochemistry
-{
-    dHf_298   -490400.0;      // J/mol ideal gas [measured]
-    s_298     292.620;      // J/(mol K) absolute [measured-fit]
-    vaporisation { dH_298 13569.0; }
-}

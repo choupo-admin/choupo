@@ -10,14 +10,13 @@ reviewStatus interim;
 CAS         192-97-2;
 InChIKey    TXVHTIQJNYSSKO-UHFFFAOYSA-N;
 MW          252.316;      // g/mol [origin=calculated method=formula-sum]
-Tm          452.85;      // K   [origin=measured]
 surfaceTension   // network, screening only
 {
-    A     0.063427737;
+    A     0.063130899;
     B     0;
     Tc    1153.85;
-    n     1.48257;
-    Tmin  452.9;
+    n     1.47476;
+    Tmin  460.0;
     Tmax  550.0;
 }
 standardThermochemistry
@@ -25,7 +24,7 @@ standardThermochemistry
     origin    predictive;
     dHf_298   294529.5;      // J/mol ideal gas [network, indicative only]
     s_298     469.762;      // J/(mol K) absolute [network, screening only]
-    vaporisation { dH_298 111600.0; }
+    vaporisation { dH_298 125003.2; }
 }
 idealGasHeatCapacity
 {

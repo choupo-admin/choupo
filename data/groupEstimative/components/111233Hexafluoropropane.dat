@@ -9,21 +9,23 @@ formula     C3H2F6;
 reviewStatus interim;
 InChIKey    FYIRUPZTYPILDH-UHFFFAOYSA-N;
 MW          152.037;      // g/mol [origin=calculated method=formula-sum]
-Tc          412.41;      // K   [origin=measured]
-Pc          34.200;      // bar [origin=measured]
-omega       0.3621;      // -   [origin=derived method=lee-kesler]
+Tc          412.41;      // K   [origin=measured doi=10.1021/je0499420]
+Pc          34.160;      // bar [origin=measured doi=10.1021/je0499420]
+omega       0.3617;      // -   [origin=derived method=lee-kesler]
 Tb          278.95;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      25627.2;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1007/s10765-007-0369-6
     coefficients  (4.1624263  1004.4173  -37.3165);
     Trange        (250.0  299.0);
 }
 liquidDensity
 {
     model         polynomial;   // measured-fit
+    // sources: doi:10.1007/s10765-007-0369-6
     coefficients  (-4400.9417 33.739792 -0.048416276);
     Trange        (250.0  280.0);
 }

@@ -9,19 +9,18 @@ formula     C30H30O4;
 reviewStatus interim;
 InChIKey    NZHLGJUQMFMENQ-UHFFFAOYSA-N;
 MW          454.566;      // g/mol [origin=calculated method=formula-sum]
-Tm          412.80;      // K   [origin=measured]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
     coefficients  (0  0  6.6102214  0.00024857  0);
-    Trange        (412.8  550.0);
+    Trange        (420.0  550.0);
 }
 surfaceTension   // network, screening only
 {
-    A     0.069281074;
+    A     0.068792672;
     B     0;
     Tc    1153.85;
-    n     2.39568;
-    Tmin  412.8;
+    n     2.38352;
+    Tmin  420.0;
     Tmax  550.0;
 }

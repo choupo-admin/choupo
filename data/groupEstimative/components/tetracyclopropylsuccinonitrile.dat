@@ -9,7 +9,6 @@ formula     C16H20N2;
 reviewStatus interim;
 InChIKey    YJJFFDGLUZTUKN-UHFFFAOYSA-N;
 MW          240.350;      // g/mol [origin=calculated method=formula-sum]
-Tm          390.00;      // K   [origin=measured]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only

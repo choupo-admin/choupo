@@ -9,7 +9,7 @@ formula     C6H10N2O3;
 reviewStatus interim;
 InChIKey    IHLAQQPQKRMGSS-UHFFFAOYSA-N;
 MW          158.157;      // g/mol [origin=calculated method=formula-sum]
-Tm          445.28;      // K   [origin=measured]
+Tm          445.28;      // K   [origin=measured doi=10.1016/j.jct.2015.11.007]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only

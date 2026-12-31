@@ -9,7 +9,6 @@ formula     C16H20BrNO2S;
 reviewStatus interim;
 InChIKey    WWEXAMUHKMCDHP-UHFFFAOYSA-N;
 MW          370.305;      // g/mol [origin=calculated method=formula-sum]
-Tm          490.90;      // K   [origin=measured]
 liquidThermalConductivity
 {
     chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
@@ -19,17 +18,17 @@ liquidThermalConductivity
         C     -1.9712346;
         D     -0.00010692;
         E     0;
-        Tmin  490.9;
+        Tmin  500.0;
         Tmax  550.0;
     }
 }
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.075440256;
+    A     0.074684542;
     B     0;
     Tc    1153.85;
-    n     2.3172;
-    Tmin  490.9;
+    n     2.30095;
+    Tmin  500.0;
     Tmax  550.0;
 }
 idealGasHeatCapacity

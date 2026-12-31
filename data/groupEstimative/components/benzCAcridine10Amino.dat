@@ -12,7 +12,7 @@ MW          244.297;      // g/mol [origin=calculated method=formula-sum]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
-    coefficients  (0  0  5.6457624  0.00109755  0);
+    coefficients  (0  0  5.6457742  0.00109751  0);
     Trange        (200.0  550.0);
 }
 liquidThermalConductivity
@@ -21,8 +21,8 @@ liquidThermalConductivity
     {
         A     0;
         B     0;
-        C     -2.0372518;
-        D     0.00040204;
+        C     -2.0372444;
+        D     0.00040202;
         E     0;
         Tmin  200.0;
         Tmax  550.0;
@@ -30,10 +30,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.095979769;
+    A     0.095979333;
     B     0;
     Tc    1153.85;
-    n     2.34352;
+    n     2.34351;
     Tmin  200.0;
     Tmax  550.0;
 }

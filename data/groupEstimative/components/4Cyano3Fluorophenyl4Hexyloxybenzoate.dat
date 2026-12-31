@@ -9,18 +9,17 @@ formula     C20H20FNO3;
 reviewStatus interim;
 InChIKey    VVXCQCWZPDIQSE-UHFFFAOYSA-N;
 MW          341.382;      // g/mol [origin=calculated method=formula-sum]
-Tm          332.70;      // K   [origin=measured]
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1464.1456 -1.1853279 0.00036643629);
-    Trange        (332.7  550.0);
+    coefficients  (1463.8987 -1.1842539 0.00036528459);
+    Trange        (340.0  550.0);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
     coefficients  (0  0  6.062042  0.00111079  0);
-    Trange        (332.7  550.0);
+    Trange        (340.0  550.0);
 }
 liquidThermalConductivity
 {
@@ -31,17 +30,17 @@ liquidThermalConductivity
         C     -1.9164464;
         D     4.212e-05;
         E     0;
-        Tmin  332.7;
+        Tmin  340.0;
         Tmax  550.0;
     }
 }
 surfaceTension   // network, screening only
 {
-    A     0.074746257;
+    A     0.074326675;
     B     0;
     Tc    1153.85;
-    n     2.17331;
-    Tmin  332.7;
+    n     2.16301;
+    Tmin  340.0;
     Tmax  550.0;
 }
 idealGasHeatCapacity

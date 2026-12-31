@@ -9,13 +9,12 @@ formula     C22H34N4O4;
 reviewStatus interim;
 InChIKey    MOVFZNFXHHEAJB-UHFFFAOYSA-N;
 MW          418.538;      // g/mol [origin=calculated method=formula-sum]
-Tm          462.00;      // K   [origin=measured]
 surfaceTension   // network, screening only
 {
-    A     0.15044614;
+    A     0.14806627;
     B     0;
     Tc    1153.85;
-    n     4.42256;
-    Tmin  462.0;
+    n     4.39621;
+    Tmin  470.0;
     Tmax  550.0;
 }

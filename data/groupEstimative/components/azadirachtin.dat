@@ -9,4 +9,4 @@ formula     C35H44O16;
 reviewStatus interim;
 InChIKey    FTNJWQUOZFUQQJ-NDAWSKJSSA-N;
 MW          720.721;      // g/mol [origin=calculated method=formula-sum]
-Tm          447.15;      // K   [origin=measured]
+Tm          447.15;      // K   [origin=measured doi=10.1021/je200239p]

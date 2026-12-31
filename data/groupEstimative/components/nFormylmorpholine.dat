@@ -9,33 +9,37 @@ formula     C5H9NO2;
 reviewStatus interim;
 InChIKey    LCEDQNDDFOCWGG-UHFFFAOYSA-N;
 MW          115.132;      // g/mol [origin=calculated method=formula-sum]
-Tc          779.30;      // K   [origin=measured]
-Pc          50.800;      // bar [origin=measured]
-omega       0.3806;      // -   [origin=derived method=lee-kesler]
-Tb          511.92;      // K   [origin=derived method=vapour-pressure law]
-HvapTb      51160.4;      // J/mol [origin=derived method=Clapeyron]
+Tc          779.30;      // K   [origin=measured doi=10.1021/je060269j]
+Pc          50.800;      // bar [origin=measured doi=10.1021/je060269j]
+omega       0.3845;      // -   [origin=derived method=lee-kesler]
+Tb          513.10;      // K   [origin=measured doi=10.1016/j.jct.2012.04.016]
+HvapTb      51236.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
-    coefficients  (4.5456969  2021.2706  -66.7021);
-    Trange        (300.0  531.9);
+    // sources: doi:10.1016/j.jct.2012.04.016 doi:10.1021/je060269j doi:10.1021/je100081v doi:10.1021/je4004417
+    coefficients  (4.5456969  2021.2706  -67.1896);
+    Trange        (300.0  533.1);
 }
 liquidDensity
 {
     model         polynomial;   // measured-fit
-    coefficients  (1437.5725 -1.0707433 0.000314734);
-    Trange        (300.0  511.9);
+    // sources: doi:10.1021/je0498208 doi:10.1021/je060475r doi:10.1021/je7002513
+    coefficients  (1437.5521 -1.0706346 0.00031459216);
+    Trange        (300.0  513.1);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1021/je800999s
     coefficients  (0  0  4.6441884  0.00188918  0);
-    Trange        (300.0  511.9);
+    Trange        (300.0  513.1);
 }
 liquidViscosity
 {
     chemsepEq101   // measured-fit
+    // sources: doi:10.1021/je0498208 doi:10.1021/je060475r doi:10.1021/je7002513
     {
         A     -12.774964;
         B     2355.4962;
@@ -43,7 +47,7 @@ liquidViscosity
         D     0;
         E     1;
         Tmin  300.0;
-        Tmax  511.9;
+        Tmax  513.1;
     }
 }
 liquidThermalConductivity
@@ -56,17 +60,17 @@ liquidThermalConductivity
         D     -0.00102481;
         E     0;
         Tmin  300.0;
-        Tmax  511.9;
+        Tmax  513.1;
     }
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.062262561;
+    A     0.062207284;
     B     0;
     Tc    779.30;
-    n     0.695694;
+    n     0.694344;
     Tmin  300.0;
-    Tmax  511.9;
+    Tmax  513.1;
 }
 idealGasHeatCapacity
 {

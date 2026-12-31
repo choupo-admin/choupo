@@ -10,16 +10,16 @@ reviewStatus interim;
 CAS         142-29-0;
 InChIKey    LPIQUOYDBNQMRZ-UHFFFAOYSA-N;
 MW          68.119;      // g/mol [origin=calculated method=formula-sum]
-Tc          506.37;      // K   [origin=measured]
-Pc          48.020;      // bar [origin=measured]
-omega       0.1959;      // -   [origin=derived method=lee-kesler]
+Tc          506.78;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          47.628;      // bar [origin=predictive method=joback]
+omega       0.1910;      // -   [origin=derived method=lee-kesler]
 Tb          317.56;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      28198.0;      // J/mol [origin=derived method=Clapeyron]
-Tm          138.10;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/acs.jced.6b00180
     coefficients  (3.9876545  1085.6133  -44.9267);
     Trange        (200.0  337.6);
 }
@@ -31,8 +31,8 @@ liquidDensity
 }
 liquidHeatCapacity
 {
-    model         chemsepCp16;   // measured-fit
-    coefficients  (0  0  4.2097997  0.00200346  0);
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  4.2251117  0.00200346  0);
     Trange        (200.0  317.6);
 }
 liquidViscosity
@@ -51,6 +51,7 @@ liquidViscosity
 liquidThermalConductivity
 {
     chemsepEq16   // measured-fit
+    // sources: doi:10.1021/je034162x
     {
         A     0;
         B     0;
@@ -63,24 +64,24 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only
 {
-    A     0.098389088;
+    A     0.098447249;
     B     0;
-    Tc    506.37;
-    n     1.62897;
+    Tc    506.78;
+    n     1.63177;
     Tmin  200.0;
     Tmax  317.6;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
-    coefficients  (-22.480004 0.40749709 -0.00029622645 9.1207691e-08);
-    Trange        (298.15  1000);
+    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
+    coefficients  (-60.3 0.581 -0.00041828 1.202e-07);
+    Trange        (200 1000);
 }
 standardThermochemistry
 {
-    dHf_298   34165.0;      // J/mol ideal gas [measured]
-    s_298     289.660;      // J/(mol K) absolute [measured-fit]
-    vaporisation { dH_298 26600.0; }
+    origin    predictive;
+    dHf_298   -7930.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     305.34;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=65440.0
 }
 groups
 {

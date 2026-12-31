@@ -15,36 +15,38 @@ Pc          47.042;      // bar [origin=predictive method=joback]
 omega       0.4227;      // -   [origin=derived method=lee-kesler]
 Tb          501.16;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      50429.7;      // J/mol [origin=derived method=Clapeyron]
-Tm          262.90;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
     coefficients  (4.615177  2025.9036  -61.6513);
-    Trange        (262.9  521.2);
+    Trange        (270.0  521.2);
 }
 liquidDensity
 {
     model         polynomial;   // measured-fit
-    coefficients  (1519.1232 -1.1375084 0.00033952834);
-    Trange        (262.9  501.2);
+    // sources: doi:10.1016/j.fluid.2018.01.025 doi:10.1016/j.jct.2015.11.012 doi:10.1016/j.tca.2011.07.005
+    coefficients  (1518.9686 -1.1367359 0.00033858426);
+    Trange        (270.0  501.2);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1021/je700080k
     coefficients  (0  0  5.0488916  0.00090642  -3.8e-08);
-    Trange        (262.9  501.2);
+    Trange        (270.0  501.2);
 }
 liquidViscosity
 {
     chemsepEq101   // measured-fit
+    // sources: doi:10.1016/j.jct.2015.11.012
     {
         A     -12.696442;
         B     2196.1742;
         C     0;
         D     0;
         E     1;
-        Tmin  262.9;
+        Tmin  270.0;
         Tmax  501.2;
     }
 }
@@ -54,20 +56,20 @@ liquidThermalConductivity
     {
         A     0;
         B     0;
-        C     -1.7331828;
+        C     -1.7331818;
         D     -0.00045676;
         E     0;
-        Tmin  262.9;
+        Tmin  270.0;
         Tmax  501.2;
     }
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.064497498;
+    A     0.064164674;
     B     0;
     Tc    771.02;
-    n     0.784429;
-    Tmin  262.9;
+    n     0.778209;
+    Tmin  270.0;
     Tmax  501.2;
 }
 idealGasHeatCapacity
@@ -81,7 +83,7 @@ standardThermochemistry
     origin    predictive;
     dHf_298   46051.0;      // J/mol ideal gas [network, indicative only]
     s_298     336.994;      // J/(mol K) absolute [network, screening only]
-    vaporisation { dH_298 60650.0; }
+    vaporisation { dH_298 61642.6; }
 }
 groups
 {

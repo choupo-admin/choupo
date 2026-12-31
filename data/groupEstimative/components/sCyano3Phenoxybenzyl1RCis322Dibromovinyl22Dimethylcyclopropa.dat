@@ -9,20 +9,19 @@ formula     C22H19Br2NO3;
 reviewStatus interim;
 InChIKey    OWZREIFADZCYQD-NSHGMRRFSA-N;
 MW          505.206;      // g/mol [origin=calculated method=formula-sum]
-Tm          372.55;      // K   [origin=measured]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  6.4023826  0.00092122  0);
-    Trange        (372.5  550.0);
+    Trange        (380.0  550.0);
 }
 surfaceTension   // network, screening only
 {
-    A     0.083995645;
+    A     0.0834206;
     B     0;
     Tc    1153.85;
-    n     2.42041;
-    Tmin  372.5;
+    n     2.40823;
+    Tmin  380.0;
     Tmax  550.0;
 }
 standardThermochemistry

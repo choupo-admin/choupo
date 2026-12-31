@@ -15,25 +15,24 @@ Pc          37.271;      // bar [origin=predictive method=joback]
 omega       0.3461;      // -   [origin=derived method=lee-kesler]
 Tb          480.50;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      46142.6;      // J/mol [origin=derived method=Clapeyron]
-Tm          298.10;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
     coefficients  (4.3955447  1845.9611  -59.9872);
-    Trange        (298.1  500.5);
+    Trange        (300.0  500.5);
 }
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1323.9391 -1.2116508 0.00042371834);
-    Trange        (298.1  480.5);
+    coefficients  (1323.8742 -1.2113298 0.00042332637);
+    Trange        (300.0  480.5);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
     coefficients  (0  0  4.8804166  0.0015531  0);
-    Trange        (298.1  480.5);
+    Trange        (300.0  480.5);
 }
 liquidViscosity
 {
@@ -44,7 +43,7 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  298.1;
+        Tmin  300.0;
         Tmax  480.5;
     }
 }
@@ -57,17 +56,17 @@ liquidThermalConductivity
         C     -1.7493528;
         D     -0.00086751;
         E     0;
-        Tmin  298.1;
+        Tmin  300.0;
         Tmax  480.5;
     }
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.05983863;
+    A     0.059715026;
     B     0;
     Tc    739.22;
-    n     0.995248;
-    Tmin  298.1;
+    n     0.992862;
+    Tmin  300.0;
     Tmax  480.5;
 }
 idealGasHeatCapacity
@@ -81,7 +80,7 @@ standardThermochemistry
     origin    predictive;
     dHf_298   123740.5;      // J/mol ideal gas [network, indicative only]
     s_298     352.523;      // J/(mol K) absolute [network, screening only]
-    vaporisation { dH_298 53700.0; }
+    vaporisation { dH_298 55385.3; }
 }
 groups
 {

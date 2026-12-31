@@ -9,7 +9,7 @@ formula     C21H17N5O;
 reviewStatus interim;
 InChIKey    SQZBJSNYWIOOAD-ZMOGYAJESA-N;
 MW          355.401;      // g/mol [origin=calculated method=formula-sum]
-Tm          433.20;      // K   [origin=measured]
+Tm          433.20;      // K   [origin=measured doi=10.1021/je400557z]
 liquidDensity
 {
     model         polynomial;   // network, screening only

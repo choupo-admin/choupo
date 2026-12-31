@@ -10,9 +10,9 @@ reviewStatus interim;
 CAS         74-96-4;
 InChIKey    RDHPKYGYEGBMSE-UHFFFAOYSA-N;
 MW          108.966;      // g/mol [origin=calculated method=formula-sum]
-Tc          506.60;      // K   [origin=measured]
+Tc          496.14;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          55.609;      // bar [origin=predictive method=joback]
-omega       0.1711;      // -   [origin=derived method=lee-kesler]
+omega       0.2353;      // -   [origin=derived method=lee-kesler]
 Tb          310.85;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      28155.7;      // J/mol [origin=derived method=Clapeyron]
 
@@ -31,7 +31,8 @@ liquidDensity
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit
-    coefficients  (0  0  5.0140446  -0.0012959  0);
+    // sources: doi:10.1021/je049652j
+    coefficients  (0  0  4.3679232  0.00102912  0);
     Trange        (200.0  310.9);
 }
 liquidViscosity
@@ -62,24 +63,24 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only
 {
-    A     0.09609919;
+    A     0.094761733;
     B     0;
-    Tc    506.60;
-    n     1.56506;
+    Tc    496.14;
+    n     1.49796;
     Tmin  200.0;
     Tmax  310.9;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
-    coefficients  (-2.3442157 0.27919968 -0.00020250304 6.3463833e-08);
-    Trange        (298.15  1000);
+    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
+    coefficients  (9.261 0.23202 -0.0001564 4.67e-08);
+    Trange        (200 1000);
 }
 standardThermochemistry
 {
-    dHf_298   -64270.0;      // J/mol ideal gas [measured]
-    s_298     287.095;      // J/(mol K) absolute [measured-fit]
-    vaporisation { dH_298 27626.0; }
+    origin    predictive;
+    dHf_298   -58280.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     284.95;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-19720.0
 }
 groups
 {

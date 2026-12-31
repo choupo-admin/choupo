@@ -9,7 +9,7 @@ formula     C18H22NO3P;
 reviewStatus interim;
 InChIKey    IGFZDWKOBNUVGY-UHFFFAOYSA-N;
 MW          331.352;      // g/mol [origin=calculated method=formula-sum]
-Tm          448.00;      // K   [origin=measured]
+Tm          448.00;      // K   [origin=measured doi=10.1021/acs.jced.7b00585]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only

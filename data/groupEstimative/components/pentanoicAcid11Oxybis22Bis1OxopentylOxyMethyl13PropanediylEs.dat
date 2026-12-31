@@ -12,6 +12,7 @@ MW          758.987;      // g/mol [origin=calculated method=formula-sum]
 liquidDensity
 {
     model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.fluid.2010.01.019
     coefficients  (1254.1595 -0.72192959 -5.8534345e-05);
     Trange        (200.0  550.0);
 }
@@ -24,6 +25,7 @@ liquidHeatCapacity
 liquidViscosity
 {
     chemsepEq101   // measured-fit
+    // sources: doi:10.1021/je100057b
     {
         A     -15.39193;
         B     3919.1149;

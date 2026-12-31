@@ -9,12 +9,13 @@ formula     C6H12O6;
 reviewStatus interim;
 InChIKey    CDAISMWEOUEBRE-GPIVLXJGSA-N;
 MW          180.156;      // g/mol [origin=calculated method=formula-sum]
-Tm          498.85;      // K   [origin=measured]
+Tm          497.73;      // K   [origin=measured doi=10.1016/j.jct.2017.08.004]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1016/j.jct.2017.08.004
     coefficients  (0  0  6.1808717  9.246e-05  0);
-    Trange        (498.9  550.0);
+    Trange        (497.7  550.0);
 }
 idealGasHeatCapacity
 {

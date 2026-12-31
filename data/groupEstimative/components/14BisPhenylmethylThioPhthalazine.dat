@@ -9,7 +9,6 @@ formula     C22H18N2S2;
 reviewStatus interim;
 InChIKey    WEQVXPGRKQWLRQ-UHFFFAOYSA-N;
 MW          374.520;      // g/mol [origin=calculated method=formula-sum]
-Tm          500.00;      // K   [origin=measured]
 liquidViscosity
 {
     chemsepEq101   // network, screening only

@@ -68,9 +68,3 @@ surfaceTension   // network, expected within the project tolerance
     Tmin  200.0;
     Tmax  365.7;
 }
-idealGasHeatCapacity
-{
-    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
-    coefficients  (15.48032 0.26259368 -0.00015478588 3.2705845e-08);
-    Trange        (298.15  1000);
-}

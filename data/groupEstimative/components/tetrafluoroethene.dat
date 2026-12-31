@@ -9,12 +9,11 @@ formula     C2F4;
 reviewStatus interim;
 InChIKey    BFKJFAAPBSQJPD-UHFFFAOYSA-N;
 MW          100.014;      // g/mol [origin=calculated method=formula-sum]
-Tc          307.20;      // K   [origin=measured]
-Pc          39.400;      // bar [origin=measured]
-omega       0.2380;      // -   [origin=derived method=lee-kesler]
+Tc          308.19;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          42.831;      // bar [origin=predictive method=joback]
+omega       0.2535;      // -   [origin=derived method=lee-kesler]
 Tb          198.73;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      17585.6;      // J/mol [origin=derived method=Clapeyron]
-Tm          142.00;      // K   [origin=measured]
 
 vaporPressure
 {
@@ -40,16 +39,4 @@ liquidViscosity
         Tmin  200.0;
         Tmax  230.0;
     }
-}
-idealGasHeatCapacity
-{
-    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
-    coefficients  (-20.276597 0.48213941 -0.00055089437 2.2629465e-07);
-    Trange        (298.15  1000);
-}
-standardThermochemistry
-{
-    dHf_298   -659650.0;      // J/mol ideal gas [measured]
-    s_298     299.950;      // J/(mol K) absolute [measured-fit]
-    vaporisation { dH_298 3913.0; }
 }

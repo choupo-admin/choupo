@@ -9,13 +9,13 @@ formula     C19H14N2O4;
 reviewStatus interim;
 InChIKey    IKNRHCPEHLOGCF-UHFFFAOYSA-N;
 MW          334.331;      // g/mol [origin=calculated method=formula-sum]
-Tm          507.64;      // K   [origin=measured]
+Tm          507.64;      // K   [origin=measured doi=10.1021/acs.jced.5b00627]
 surfaceTension   // network, screening only
 {
-    A     0.1207618;
+    A     0.1207621;
     B     0;
     Tc    1153.85;
-    n     3.10758;
+    n     3.10756;
     Tmin  507.6;
     Tmax  550.0;
 }

@@ -15,25 +15,24 @@ Pc          82.795;      // bar [origin=predictive method=joback]
 omega       0.4020;      // -   [origin=derived method=lee-kesler]
 Tb          423.24;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      38196.9;      // J/mol [origin=derived method=Clapeyron]
-Tm          281.50;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
     coefficients  (4.2042254  1582.6623  -46.2835);
-    Trange        (281.5  443.2);
+    Trange        (290.0  443.2);
 }
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (3509.3419 -2.5134908 0.00073376569);
-    Trange        (281.5  423.2);
+    coefficients  (3509.0301 -2.5117867 0.00073145889);
+    Trange        (290.0  423.2);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  4.5234266  0.00107154  0);
-    Trange        (281.5  423.2);
+    Trange        (290.0  423.2);
 }
 liquidViscosity
 {
@@ -44,7 +43,7 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  281.5;
+        Tmin  290.0;
         Tmax  423.2;
     }
 }
@@ -57,24 +56,24 @@ liquidThermalConductivity
         C     -1.7647936;
         D     -0.00197487;
         E     0;
-        Tmin  281.5;
+        Tmin  290.0;
         Tmax  423.2;
     }
 }
 surfaceTension   // network, screening only
 {
-    A     0.097407803;
+    A     0.096149697;
     B     0;
     Tc    666.35;
-    n     1.25056;
-    Tmin  281.5;
+    n     1.23537;
+    Tmin  290.0;
     Tmax  423.2;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
-    coefficients  (44.674933 0.13857497 -0.00019213437 8.6721175e-08);
-    Trange        (298.15  1000);
+    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
+    coefficients  (24.87 0.2193 -0.000248 1.025e-07);
+    Trange        (200 1000);
 }
 standardThermochemistry
 {

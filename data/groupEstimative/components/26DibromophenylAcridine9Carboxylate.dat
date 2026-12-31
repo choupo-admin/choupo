@@ -9,7 +9,6 @@ formula     C20H11Br2NO2;
 reviewStatus interim;
 InChIKey    YSPXLPWBYLHYLC-UHFFFAOYSA-N;
 MW          457.121;      // g/mol [origin=calculated method=formula-sum]
-Tm          432.00;      // K   [origin=measured]
 liquidViscosity
 {
     chemsepEq101   // network, screening only
@@ -19,16 +18,16 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  432.0;
+        Tmin  440.0;
         Tmax  550.0;
     }
 }
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.093844089;
+    A     0.092969824;
     B     0;
     Tc    1153.85;
-    n     2.7501;
-    Tmin  432.0;
+    n     2.73426;
+    Tmin  440.0;
     Tmax  550.0;
 }

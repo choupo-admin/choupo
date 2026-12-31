@@ -10,7 +10,7 @@ reviewStatus interim;
 CAS         1166-18-3;
 InChIKey    OWPJBAYCIXEHFA-UHFFFAOYSA-N;
 MW          306.408;      // g/mol [origin=calculated method=formula-sum]
-Tm          360.00;      // K   [origin=measured]
+Tm          360.00;      // K   [origin=measured doi=10.1016/j.jct.2013.03.026]
 liquidDensity
 {
     model         polynomial;   // network, screening only

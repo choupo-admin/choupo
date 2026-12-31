@@ -9,4 +9,3 @@ formula     C22H18Br2N4;
 reviewStatus interim;
 InChIKey    NFZGXOGECZEOPI-UHFFFAOYSA-N;
 MW          498.222;      // g/mol [origin=calculated method=formula-sum]
-Tm          555.20;      // K   [origin=measured]

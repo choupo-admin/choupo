@@ -10,8 +10,8 @@ reviewStatus interim;
 CAS         131-18-0;
 InChIKey    IPKKHRVROFYTEK-UHFFFAOYSA-N;
 MW          306.402;      // g/mol [origin=calculated method=formula-sum]
-Tc          811.00;      // K   [origin=measured]
-Pc          14.300;      // bar [origin=measured]
+Tc          811.00;      // K   [origin=measured doi=10.1021/je060068f]
+Pc          14.300;      // bar [origin=measured doi=10.1021/je060068f]
 omega       1.0560;      // -   [origin=derived method=lee-kesler]
 Tb          649.78;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      64874.9;      // J/mol [origin=derived method=Clapeyron]

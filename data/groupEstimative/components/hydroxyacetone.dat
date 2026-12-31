@@ -25,6 +25,7 @@ vaporPressure
 liquidDensity
 {
     model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.fluid.2018.01.026
     coefficients  (1455.3226 -1.4400127 0.00055167772);
     Trange        (260.0  415.0);
 }

@@ -9,12 +9,11 @@ formula     C20H22O6;
 reviewStatus interim;
 InChIKey    NVEGGHPETXMRSV-UHFFFAOYSA-N;
 MW          358.390;      // g/mol [origin=calculated method=formula-sum]
-Tm          466.30;      // K   [origin=measured]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  6.5744749  -3.252e-05  0);
-    Trange        (466.3  550.0);
+    Trange        (470.0  550.0);
 }
 idealGasHeatCapacity
 {

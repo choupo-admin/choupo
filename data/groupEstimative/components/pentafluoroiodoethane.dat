@@ -56,9 +56,9 @@ liquidThermalConductivity
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
-    coefficients  (4.3306571 0.51807957 -0.00062019544 2.5789786e-07);
-    Trange        (298.15  1000);
+    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
+    coefficients  (-5.73 0.5434 -0.000592 2.243e-07);
+    Trange        (200 1000);
 }
 standardThermochemistry
 {

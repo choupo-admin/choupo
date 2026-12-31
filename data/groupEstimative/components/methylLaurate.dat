@@ -10,64 +10,71 @@ reviewStatus interim;
 CAS         111-82-0;
 InChIKey    UQDUPQYQJKYHQI-UHFFFAOYSA-N;
 MW          214.349;      // g/mol [origin=calculated method=formula-sum]
-Tc          712.00;      // K   [origin=measured]
-Pc          15.200;      // bar [origin=measured]
-omega       0.6023;      // -   [origin=derived method=lee-kesler]
+Tc          701.20;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          16.511;      // bar [origin=predictive method=joback]
+omega       0.7727;      // -   [origin=derived method=lee-kesler]
 Tb          539.67;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      55590.5;      // J/mol [origin=derived method=Clapeyron]
-Tm          278.25;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.jct.2017.09.020 doi:10.1021/acs.jced.7b00099
     coefficients  (4.406667  1942.6459  -98.2518);
-    Trange        (278.2  559.7);
+    Trange        (280.0  559.7);
 }
 liquidDensity
 {
     model         polynomial;   // measured-fit
-    coefficients  (1100.1949 -0.78276167 -1.5212238e-05);
-    Trange        (278.2  539.7);
+    // sources: doi:10.1016/j.jct.2016.08.027 doi:10.1016/j.jct.2017.12.020 doi:10.1016/j.jct.2019.02.025 doi:10.1016/j.jct.2019.05.021
+    //          doi:10.1016/j.tca.2018.03.007 doi:10.1021/acs.jced.9b00397 doi:10.1021/je100042c
+    coefficients  (1100.3419 -0.78344952 -1.4426178e-05);
+    Trange        (280.0  539.7);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1016/j.jct.2017.12.020 doi:10.1016/j.jct.2018.09.024 doi:10.1016/j.tca.2017.02.015 doi:10.1021/je0499364
     coefficients  (0  0  5.7310495  0.001111366  2.036e-07);
-    Trange        (278.2  539.7);
+    Trange        (280.0  539.7);
 }
 liquidViscosity
 {
     chemsepEq101   // measured-fit
+    // sources: doi:10.1016/j.jct.2017.12.020 doi:10.1016/j.jct.2019.02.026 doi:10.1016/j.jct.2019.05.021 doi:10.1016/j.tca.2018.03.007
+    //          doi:10.1021/acs.jced.9b00397 doi:10.1021/je100042c doi:10.1021/je600552b
     {
         A     -11.939901;
         B     1804.763;
         C     0;
         D     0;
         E     1;
-        Tmin  278.2;
+        Tmin  280.0;
         Tmax  539.7;
     }
 }
 liquidThermalConductivity
 {
     chemsepEq16   // measured-fit
+    // sources: doi:10.1016/j.jct.2018.06.005
     {
         A     0;
         B     0;
         C     -1.6818312;
         D     -0.00016553;
         E     -2.1905e-06;
-        Tmin  278.2;
+        Tmin  280.0;
         Tmax  539.7;
     }
 }
 surfaceTension   // measured-fit
 {
-    A     0.03381232;
+    // sources: doi:10.1016/j.jct.2019.02.025
+    A     0.036421082;
     B     0;
-    Tc    712.00;
-    n     0.709821;
-    Tmin  278.2;
+    Tc    830.26;
+    n     1.01434;
+    Tmin  280.0;
     Tmax  539.7;
 }
 idealGasHeatCapacity
@@ -79,9 +86,8 @@ idealGasHeatCapacity
 standardThermochemistry
 {
     origin    predictive;
-    dHf_298   -615900.0;      // J/mol ideal gas [measured]
-    s_298     722.945;      // J/(mol K) absolute [network, expected within the project tolerance]
-    vaporisation { dH_298 76985.0; }
+    dHf_298   -628930.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     713.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-251790.0
 }
 groups
 {

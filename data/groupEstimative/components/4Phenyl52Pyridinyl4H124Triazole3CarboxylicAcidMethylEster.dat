@@ -9,32 +9,31 @@ formula     C15H12N4O2;
 reviewStatus interim;
 InChIKey    UGQGONWPXCLYCB-UHFFFAOYSA-N;
 MW          280.287;      // g/mol [origin=calculated method=formula-sum]
-Tm          465.20;      // K   [origin=measured]
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1629.8365 -1.5752067 0.00054173992);
-    Trange        (465.2  550.0);
+    coefficients  (1629.4632 -1.5737855 0.00054036484);
+    Trange        (470.0  550.0);
 }
 liquidViscosity
 {
     chemsepEq101   // network, screening only
     {
-        A     -15.720575;
-        B     3936.2158;
+        A     -15.720573;
+        B     3936.2148;
         C     0;
         D     0;
         E     1;
-        Tmin  465.2;
+        Tmin  470.0;
         Tmax  550.0;
     }
 }
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.081748414;
+    A     0.081316885;
     B     0;
     Tc    1153.85;
-    n     2.43173;
-    Tmin  465.2;
+    n     2.42299;
+    Tmin  470.0;
     Tmax  550.0;
 }

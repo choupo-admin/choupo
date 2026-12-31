@@ -11,10 +11,10 @@ InChIKey    POHRRIXAXBVBFW-UHFFFAOYSA-N;
 MW          208.294;      // g/mol [origin=calculated method=formula-sum]
 surfaceTension   // network, screening only
 {
-    A     0.20873985;
+    A     0.2087389;
     B     0;
     Tc    1153.85;
-    n     3.89683;
+    n     3.89682;
     Tmin  200.0;
     Tmax  550.0;
 }

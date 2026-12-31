@@ -9,36 +9,37 @@ formula     C4H8O;
 reviewStatus interim;
 InChIKey    GELKGHVAFRCJNA-UHFFFAOYSA-N;
 MW          72.107;      // g/mol [origin=calculated method=formula-sum]
-Tc          499.95;      // K   [origin=measured]
-Pc          43.500;      // bar [origin=measured]
-omega       0.2822;      // -   [origin=derived method=lee-kesler]
+Tc          499.90;      // K   [origin=measured doi=10.1021/je060269j]
+Pc          43.500;      // bar [origin=measured doi=10.1021/je060269j]
+omega       0.2826;      // -   [origin=derived method=lee-kesler]
 Tb          324.51;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      31498.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/je060269j
     coefficients  (4.0834881  1064.3168  -63.5099);
     Trange        (300.0  344.5);
 }
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1312.4785 -2.0093897 0.0010993227);
+    coefficients  (1312.4772 -2.0093877 0.0010993216);
     Trange        (300.0  330.0);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
-    coefficients  (0  0  4.3898514  0.00171882  0);
+    coefficients  (0  0  4.3898482  0.00171883  0);
     Trange        (300.0  330.0);
 }
 liquidViscosity
 {
     chemsepEq101   // network, expected within the project tolerance
     {
-        A     -10.932327;
-        B     870.66205;
+        A     -10.932323;
+        B     870.66168;
         C     0;
         D     0;
         E     1;
@@ -52,8 +53,8 @@ liquidThermalConductivity
     {
         A     0;
         B     0;
-        C     -1.234998;
-        D     -0.00297545;
+        C     -1.2350022;
+        D     -0.00297544;
         E     0;
         Tmin  300.0;
         Tmax  330.0;
@@ -61,10 +62,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only
 {
-    A     0.078128666;
+    A     0.078116395;
     B     0;
-    Tc    499.95;
-    n     1.52597;
+    Tc    499.90;
+    n     1.52555;
     Tmin  300.0;
     Tmax  330.0;
 }
@@ -79,5 +80,5 @@ standardThermochemistry
     origin    predictive;
     dHf_298   -134403.5;      // J/mol ideal gas [network, indicative only]
     s_298     290.078;      // J/(mol K) absolute [network, screening only]
-    vaporisation { dH_298 30900.0; }
+    vaporisation { dH_298 32899.3; }
 }

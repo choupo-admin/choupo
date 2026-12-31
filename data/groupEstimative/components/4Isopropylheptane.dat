@@ -71,16 +71,15 @@ surfaceTension   // network, expected within the project tolerance
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
-    coefficients  (-44.191762 1.1138889 -0.00069262162 1.7564728e-07);
-    Trange        (298.15  1000);
+    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
+    coefficients  (-9.566 0.96568 -0.0005266 1.068e-07);
+    Trange        (200 1000);
 }
 standardThermochemistry
 {
     origin    predictive;
-    dHf_298   -258909.5;      // J/mol ideal gas [network, indicative only]
-    s_298     521.450;      // J/(mol K) absolute [measured-fit]
-    vaporisation { dH_298 47300.0; }
+    dHf_298   -260290.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     526.47;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=28440.0
 }
 groups
 {

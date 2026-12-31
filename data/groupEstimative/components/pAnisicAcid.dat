@@ -15,25 +15,25 @@ Pc          39.160;      // bar [origin=predictive method=joback]
 omega       0.7618;      // -   [origin=derived method=lee-kesler]
 Tb          583.78;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      68458.3;      // J/mol [origin=derived method=Clapeyron]
-Tm          455.90;      // K   [origin=measured]
+Tm          455.30;      // K   [origin=measured doi=10.1021/je900776y]
 
 vaporPressure
 {
     model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
     coefficients  (4.8886431  2272.3572  -118.408);
-    Trange        (455.9  603.8);
+    Trange        (455.3  603.8);
 }
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1617.643 -1.4149662 0.00044839813);
-    Trange        (455.9  583.8);
+    coefficients  (1617.6794 -1.4151032 0.0004485265);
+    Trange        (455.3  583.8);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
     coefficients  (0  0  4.983273  0.0018291  0);
-    Trange        (455.9  583.8);
+    Trange        (455.3  583.8);
 }
 liquidViscosity
 {
@@ -44,7 +44,7 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  455.9;
+        Tmin  455.3;
         Tmax  583.8;
     }
 }
@@ -57,17 +57,17 @@ liquidThermalConductivity
         C     -1.6564386;
         D     -0.00053222;
         E     0;
-        Tmin  455.9;
+        Tmin  455.3;
         Tmax  583.8;
     }
 }
 surfaceTension   // network, screening only
 {
-    A     0.056917431;
+    A     0.056948511;
     B     0;
     Tc    898.12;
-    n     0.802777;
-    Tmin  455.9;
+    n     0.803361;
+    Tmin  455.3;
     Tmax  583.8;
 }
 idealGasHeatCapacity
@@ -79,9 +79,8 @@ idealGasHeatCapacity
 standardThermochemistry
 {
     origin    predictive;
-    dHf_298   -451900.0;      // J/mol ideal gas [measured]
-    s_298     437.733;      // J/(mol K) absolute [network, screening only]
-    vaporisation { dH_298 92000.0; }
+    dHf_298   -465880.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     419.43;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-329650.0
 }
 groups
 {

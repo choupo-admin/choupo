@@ -16,17 +16,19 @@ Pc          56.026;      // bar [origin=predictive method=joback]
 omega       0.6385;      // -   [origin=derived method=lee-kesler]
 Tb          468.32;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      45368.8;      // J/mol [origin=derived method=Clapeyron]
-Tm          272.30;      // K   [origin=measured]
+Tm          272.30;      // K   [origin=measured doi=10.1021/acs.jced.7b00227]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/acs.jced.7b00227
     coefficients  (4.3974239  1785.0186  -61.8671);
     Trange        (272.3  488.3);
 }
 liquidDensity
 {
     model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.jct.2019.04.002
     coefficients  (1489.1793 -1.2117493 0.00038936554);
     Trange        (272.3  468.3);
 }

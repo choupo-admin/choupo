@@ -11,12 +11,11 @@ CAS         3029-19-4;
 InChIKey    RCYFOPUXRMOLQM-UHFFFAOYSA-N;
 MW          230.266;      // g/mol [origin=calculated method=formula-sum]
 // no Joback value: the groups below do not cover the whole molecule
-Tm          399.90;      // K   [origin=measured]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  5.4704465  0.00123047  0);
-    Trange        (399.9  550.0);
+    Trange        (400.0  550.0);
 }
 liquidViscosity
 {
@@ -27,7 +26,7 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  399.9;
+        Tmin  400.0;
         Tmax  550.0;
     }
 }
@@ -40,17 +39,17 @@ liquidThermalConductivity
         C     -2.161556;
         D     0.00061505;
         E     0;
-        Tmin  399.9;
+        Tmin  400.0;
         Tmax  550.0;
     }
 }
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.072720139;
+    A     0.072715606;
     B     0;
     Tc    1153.85;
-    n     1.56291;
-    Tmin  399.9;
+    n     1.56281;
+    Tmin  400.0;
     Tmax  550.0;
 }
 groups

@@ -9,20 +9,19 @@ formula     C5H10O5;
 reviewStatus interim;
 InChIKey    PYMYPHUHKUWMLA-VAYJURFESA-N;
 MW          150.130;      // g/mol [origin=calculated method=formula-sum]
-Tm          433.10;      // K   [origin=measured]
 liquidDensity
 {
     model         polynomial;   // network, expected within the project tolerance
-    coefficients  (2194.3984 -2.8175545 0.0012068767);
-    Trange        (433.1  550.0);
+    coefficients  (2192.8123 -2.8112589 0.00120065);
+    Trange        (440.0  550.0);
 }
 surfaceTension   // network, screening only
 {
-    A     0.14546379;
+    A     0.14438329;
     B     0;
     Tc    1153.85;
-    n     2.53456;
-    Tmin  433.1;
+    n     2.52194;
+    Tmin  440.0;
     Tmax  550.0;
 }
 idealGasHeatCapacity

@@ -15,25 +15,25 @@ Pc          38.198;      // bar [origin=predictive method=joback]
 omega       0.2632;      // -   [origin=derived method=lee-kesler]
 Tb          319.16;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      28696.0;      // J/mol [origin=derived method=Clapeyron]
-Tm          287.50;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/je400544h
     coefficients  (4.0504756  1111.7911  -44.2853);
-    Trange        (287.5  339.2);
+    Trange        (290.0  339.2);
 }
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (2650.4445 -4.2749322 0.0024553935);
-    Trange        (287.5  319.2);
+    coefficients  (2649.7677 -4.2705039 0.0024481536);
+    Trange        (290.0  320.0);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
     coefficients  (0  0  4.7237116  0.00140765  0);
-    Trange        (287.5  319.2);
+    Trange        (290.0  320.0);
 }
 liquidViscosity
 {
@@ -44,8 +44,8 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  287.5;
-        Tmax  319.2;
+        Tmin  290.0;
+        Tmax  320.0;
     }
 }
 liquidThermalConductivity
@@ -57,24 +57,24 @@ liquidThermalConductivity
         C     -1.709335;
         D     -0.00295815;
         E     0;
-        Tmin  287.5;
-        Tmax  319.2;
+        Tmin  290.0;
+        Tmax  320.0;
     }
 }
 surfaceTension   // network, screening only
 {
-    A     0.11984946;
+    A     0.11771548;
     B     0;
     Tc    491.01;
-    n     2.09557;
-    Tmin  287.5;
-    Tmax  319.2;
+    n     2.07728;
+    Tmin  290.0;
+    Tmax  320.0;
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
-    coefficients  (49.727885 0.3507205 -0.00043523788 1.8467631e-07);
-    Trange        (298.15  1000);
+    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
+    coefficients  (9.07 0.5012 -0.000539 2.002e-07);
+    Trange        (200 1000);
 }
 standardThermochemistry
 {

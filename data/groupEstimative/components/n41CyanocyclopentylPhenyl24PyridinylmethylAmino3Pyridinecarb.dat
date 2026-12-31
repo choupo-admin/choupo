@@ -9,13 +9,12 @@ formula     C24H23N5O;
 reviewStatus interim;
 InChIKey    WPEWQEMJFLWMLV-UHFFFAOYSA-N;
 MW          397.482;      // g/mol [origin=calculated method=formula-sum]
-Tm          433.50;      // K   [origin=measured]
 surfaceTension   // network, screening only
 {
-    A     0.16949365;
+    A     0.16746711;
     B     0;
     Tc    1153.85;
-    n     4.34128;
-    Tmin  433.5;
+    n     4.32094;
+    Tmin  440.0;
     Tmax  550.0;
 }

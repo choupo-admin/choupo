@@ -15,25 +15,24 @@ Pc          37.916;      // bar [origin=predictive method=joback]
 omega       0.7929;      // -   [origin=derived method=lee-kesler]
 Tb          631.88;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      67886.3;      // J/mol [origin=derived method=Clapeyron]
-Tm          434.50;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
     coefficients  (4.4619258  2235.9533  -130.115);
-    Trange        (434.5  651.9);
+    Trange        (440.0  651.9);
 }
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1566.5982 -1.2352111 0.00035915673);
-    Trange        (434.5  631.9);
+    coefficients  (1566.3403 -1.2342753 0.00035831453);
+    Trange        (440.0  631.9);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  5.1382564  0.00154821  0);
-    Trange        (434.5  631.9);
+    Trange        (440.0  631.9);
 }
 liquidThermalConductivity
 {
@@ -44,17 +43,17 @@ liquidThermalConductivity
         C     -1.887528;
         D     -5.835e-05;
         E     0;
-        Tmin  434.5;
+        Tmin  440.0;
         Tmax  631.9;
     }
 }
 surfaceTension   // network, screening only
 {
-    A     0.055101096;
+    A     0.054867081;
     B     0;
     Tc    972.12;
-    n     0.846021;
-    Tmin  434.5;
+    n     0.84127;
+    Tmin  440.0;
     Tmax  631.9;
 }
 idealGasHeatCapacity
@@ -66,9 +65,8 @@ idealGasHeatCapacity
 standardThermochemistry
 {
     origin    predictive;
-    dHf_298   -223100.0;      // J/mol ideal gas [measured]
-    s_298     410.757;      // J/(mol K) absolute [network, screening only]
-    vaporisation { dH_298 99500.0; }
+    dHf_298   -204510.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     416.12;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-92740.0
 }
 groups
 {

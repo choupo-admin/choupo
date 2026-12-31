@@ -10,15 +10,14 @@ reviewStatus interim;
 CAS         60-82-2;
 InChIKey    VGEREEWJJVICBM-UHFFFAOYSA-N;
 MW          274.272;      // g/mol [origin=calculated method=formula-sum]
-Tm          535.56;      // K   [origin=measured]
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.11655101;
+    A     0.11510128;
     B     0;
     Tc    1153.85;
-    n     2.60374;
-    Tmin  535.6;
-    Tmax  565.6;
+    n     2.58455;
+    Tmin  540.0;
+    Tmax  570.0;
 }
 idealGasHeatCapacity
 {

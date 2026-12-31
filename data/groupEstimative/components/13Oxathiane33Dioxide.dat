@@ -11,7 +11,7 @@ InChIKey    CFROQNJYXPQWPB-UHFFFAOYSA-N;
 MW          136.165;      // g/mol [origin=calculated method=formula-sum]
 Tb          566.38;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      55669.2;      // J/mol [origin=derived method=Clapeyron]
-Tm          352.90;      // K   [origin=measured]
+Tm          352.90;      // K   [origin=measured doi=10.1016/j.tca.2005.11.024]
 
 vaporPressure
 {
@@ -35,8 +35,8 @@ liquidViscosity
 {
     chemsepEq101   // network, screening only
     {
-        A     -12.123697;
-        B     2336.6672;
+        A     -12.123689;
+        B     2336.6653;
         C     0;
         D     0;
         E     1;

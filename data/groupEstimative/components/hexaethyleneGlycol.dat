@@ -10,17 +10,19 @@ reviewStatus interim;
 CAS         2615-15-8;
 InChIKey    IIRDTKBZINWQAW-UHFFFAOYSA-N;
 MW          282.333;      // g/mol [origin=calculated method=formula-sum]
-Tc          868.00;      // K   [origin=measured]
-Tm          280.80;      // K   [origin=measured]
+Tc          868.00;      // K   [origin=measured doi=10.1016/j.fluid.2018.05.011]
+Tm          280.80;      // K   [origin=measured doi=10.1021/acs.jced.9b00140]
 liquidDensity
 {
     model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.fluid.2017.01.003
     coefficients  (1389.5611 -0.9629665 0.00021862774);
     Trange        (280.8  550.0);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1021/acs.jced.9b00140
     coefficients  (0  0  6.8053038  -0.002866728  5.3292e-06);
     Trange        (280.8  550.0);
 }

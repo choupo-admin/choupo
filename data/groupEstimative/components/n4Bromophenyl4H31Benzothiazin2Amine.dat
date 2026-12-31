@@ -9,7 +9,6 @@ formula     C14H11BrN2S;
 reviewStatus interim;
 InChIKey    APFBSZMTLHRDRS-UHFFFAOYSA-N;
 MW          319.220;      // g/mol [origin=calculated method=formula-sum]
-Tm          478.30;      // K   [origin=measured]
 liquidViscosity
 {
     chemsepEq101   // network, screening only
@@ -19,7 +18,7 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  478.3;
+        Tmin  480.0;
         Tmax  550.0;
     }
 }
@@ -32,16 +31,16 @@ liquidThermalConductivity
         C     -2.011222;
         D     7.365e-05;
         E     0;
-        Tmin  478.3;
+        Tmin  480.0;
         Tmax  550.0;
     }
 }
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.087326871;
+    A     0.087165361;
     B     0;
     Tc    1153.85;
-    n     2.34918;
-    Tmin  478.3;
+    n     2.34615;
+    Tmin  480.0;
     Tmax  550.0;
 }

@@ -9,12 +9,12 @@ formula     C8H7N;
 reviewStatus interim;
 InChIKey    VCZNNAKNUVJVGX-UHFFFAOYSA-N;
 MW          117.151;      // g/mol [origin=calculated method=formula-sum]
-Tc          723.00;      // K   [origin=measured]
+Tc          706.83;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          34.807;      // bar [origin=predictive method=joback]
-omega       0.3513;      // -   [origin=derived method=lee-kesler]
+omega       0.4548;      // -   [origin=derived method=lee-kesler]
 Tb          487.06;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      47372.3;      // J/mol [origin=derived method=Clapeyron]
-Tm          299.30;      // K   [origin=measured]
+Tm          299.30;      // K   [origin=measured doi=10.1016/j.jct.2015.07.025]
 
 vaporPressure
 {
@@ -25,7 +25,7 @@ vaporPressure
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1353.9101 -1.3068589 0.00047563224);
+    coefficients  (1353.9088 -1.3068576 0.00047563177);
     Trange        (299.3  487.1);
 }
 liquidHeatCapacity
@@ -38,8 +38,8 @@ liquidViscosity
 {
     chemsepEq101   // network, expected within the project tolerance
     {
-        A     -11.100025;
-        B     1349.7737;
+        A     -11.100021;
+        B     1349.7732;
         C     0;
         D     0;
         E     1;
@@ -62,10 +62,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only
 {
-    A     0.062435318;
+    A     0.063756924;
     B     0;
-    Tc    723.00;
-    n     1.0436;
+    Tc    749.32;
+    n     1.13087;
     Tmin  299.3;
     Tmax  487.1;
 }

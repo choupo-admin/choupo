@@ -9,13 +9,12 @@ formula     C18H24ClNO2S;
 reviewStatus interim;
 InChIKey    CEPNXBKLSXTQQH-UHFFFAOYSA-N;
 MW          353.905;      // g/mol [origin=calculated method=formula-sum]
-Tm          434.90;      // K   [origin=measured]
 surfaceTension   // network, screening only
 {
-    A     0.067167825;
+    A     0.066840503;
     B     0;
     Tc    1153.85;
-    n     2.24299;
-    Tmin  434.9;
+    n     2.23474;
+    Tmin  440.0;
     Tmax  550.0;
 }

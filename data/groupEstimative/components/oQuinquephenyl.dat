@@ -9,7 +9,7 @@ formula     C30H22;
 reviewStatus interim;
 InChIKey    KXUNJFGMPLAPPY-UHFFFAOYSA-N;
 MW          382.506;      // g/mol [origin=calculated method=formula-sum]
-Tm          428.80;      // K   [origin=measured]
+Tm          428.80;      // K   [origin=measured doi=10.1016/j.jct.2013.03.026]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only

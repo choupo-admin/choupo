@@ -39,7 +39,7 @@ liquidViscosity
     chemsepEq101   // network, expected within the project tolerance
     {
         A     -11.716413;
-        B     1619.447;
+        B     1619.4468;
         C     0;
         D     0;
         E     1;
@@ -62,7 +62,7 @@ liquidThermalConductivity
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.051328079;
+    A     0.051328182;
     B     0;
     Tc    750.56;
     n     1.16151;
@@ -71,15 +71,15 @@ surfaceTension   // network, expected within the project tolerance
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
-    coefficients  (-62.725298 1.2047014 -0.00084180873 2.4467804e-07);
-    Trange        (298.15  1000);
+    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
+    coefficients  (-13.327 0.94596 -0.00052612 1.073e-07);
+    Trange        (200 1000);
 }
 standardThermochemistry
 {
-    dHf_298   -67990.0;      // J/mol ideal gas [measured]
-    s_298     507.230;      // J/(mol K) absolute [measured-fit]
-    vaporisation { dH_298 60186.0; }
+    origin    predictive;
+    dHf_298   -77420.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     504.67;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=143310.0
 }
 groups
 {

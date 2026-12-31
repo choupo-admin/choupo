@@ -9,7 +9,7 @@ formula     C24H47NO10;
 reviewStatus interim;
 InChIKey    OCWUFGSMJWMRQY-UVNVCAEZSA-N;
 MW          509.637;      // g/mol [origin=calculated method=formula-sum]
-Tm          398.65;      // K   [origin=measured]
+Tm          398.65;      // K   [origin=measured doi=10.1021/acs.jced.5b01057]
 idealGasHeatCapacity
 {
     model         polynomial;   // network, screening only at 298.15 K; group-contribution shape

@@ -9,4 +9,4 @@ formula     C12H26N2O6P2;
 reviewStatus interim;
 InChIKey    OHFMYIFFLOZSMF-UHFFFAOYSA-N;
 MW          356.296;      // g/mol [origin=calculated method=formula-sum]
-Tm          564.70;      // K   [origin=measured]
+Tm          564.69;      // K   [origin=measured doi=10.1016/j.fluid.2013.09.058]

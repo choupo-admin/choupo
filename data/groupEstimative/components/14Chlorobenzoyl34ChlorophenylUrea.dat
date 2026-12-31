@@ -9,13 +9,12 @@ formula     C14H10Cl2N2O2;
 reviewStatus interim;
 InChIKey    JYMWRAQOZIPOQD-UHFFFAOYSA-N;
 MW          309.146;      // g/mol [origin=calculated method=formula-sum]
-Tm          518.00;      // K   [origin=measured]
 surfaceTension   // network, screening only
 {
-    A     0.10291638;
+    A     0.1026257;
     B     0;
     Tc    1153.85;
-    n     2.81615;
-    Tmin  518.0;
+    n     2.81167;
+    Tmin  520.0;
     Tmax  550.0;
 }

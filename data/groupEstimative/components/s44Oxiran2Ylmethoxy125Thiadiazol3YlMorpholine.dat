@@ -9,18 +9,17 @@ formula     C9H13N3O3S;
 reviewStatus interim;
 InChIKey    ZGZYFNICRHUUGD-ZETCQYMHSA-N;
 MW          243.281;      // g/mol [origin=calculated method=formula-sum]
-Tm          380.85;      // K   [origin=measured]
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1668.9111 -1.6085938 0.00056332812);
-    Trange        (380.9  550.0);
+    coefficients  (1668.2778 -1.6059649 0.00056062064);
+    Trange        (390.0  550.0);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  5.7384695  0.00126722  0);
-    Trange        (380.9  550.0);
+    Trange        (390.0  550.0);
 }
 liquidThermalConductivity
 {
@@ -31,17 +30,17 @@ liquidThermalConductivity
         C     -1.6459302;
         D     -0.00034829;
         E     0;
-        Tmin  380.9;
+        Tmin  390.0;
         Tmax  550.0;
     }
 }
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.093712433;
+    A     0.092901368;
     B     0;
     Tc    1153.85;
-    n     2.45399;
-    Tmin  380.9;
+    n     2.43868;
+    Tmin  390.0;
     Tmax  550.0;
 }
 idealGasHeatCapacity

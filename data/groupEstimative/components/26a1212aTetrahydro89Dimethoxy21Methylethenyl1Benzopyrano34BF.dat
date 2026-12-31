@@ -9,10 +9,10 @@ formula     C23H22O6;
 reviewStatus interim;
 InChIKey    JUVIOZPCNVVQFO-UHFFFAOYSA-N;
 MW          394.423;      // g/mol [origin=calculated method=formula-sum]
-Tm          436.89;      // K   [origin=measured]
+Tm          435.89;      // K   [origin=measured doi=10.1021/acs.jced.8b01165]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
-    coefficients  (0  0  6.4904173  0.00025782  0);
-    Trange        (436.9  550.0);
+    coefficients  (0  0  6.4904307  0.00025775  0);
+    Trange        (435.9  550.0);
 }

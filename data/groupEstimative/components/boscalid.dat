@@ -9,17 +9,17 @@ formula     C18H12Cl2N2O;
 reviewStatus interim;
 InChIKey    WYEMLYFITZORAB-UHFFFAOYSA-N;
 MW          343.207;      // g/mol [origin=calculated method=formula-sum]
-Tm          419.89;      // K   [origin=measured]
+Tm          419.88;      // K   [origin=measured doi=10.1016/j.jct.2017.04.017]
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1727.7914 -1.6281786 0.00055518558);
+    coefficients  (1727.797 -1.6282 0.00055519842);
     Trange        (419.9  550.0);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
-    coefficients  (0  0  6.0280479  0.00092763  0);
+    coefficients  (0  0  6.0280447  0.00092764  0);
     Trange        (419.9  550.0);
 }
 liquidThermalConductivity
@@ -28,8 +28,8 @@ liquidThermalConductivity
     {
         A     0;
         B     0;
-        C     -1.935215;
-        D     5.58e-05;
+        C     -1.9352172;
+        D     5.581e-05;
         E     0;
         Tmin  419.9;
         Tmax  550.0;
@@ -37,7 +37,7 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only
 {
-    A     0.09172713;
+    A     0.091727511;
     B     0;
     Tc    1153.85;
     n     2.69324;

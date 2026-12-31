@@ -9,7 +9,7 @@ formula     C18H16O8;
 reviewStatus interim;
 InChIKey    DOUMFZQKYFQNTF-WUTVXBCWSA-N;
 MW          360.318;      // g/mol [origin=calculated method=formula-sum]
-Tm          434.11;      // K   [origin=measured]
+Tm          434.11;      // K   [origin=measured doi=10.1021/acs.jced.6b00008]
 liquidDensity
 {
     model         polynomial;   // network, screening only

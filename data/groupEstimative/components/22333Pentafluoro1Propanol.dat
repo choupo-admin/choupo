@@ -19,12 +19,14 @@ HvapTb      39392.8;      // J/mol [origin=derived method=Clapeyron]
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.fluid.2016.06.011
     coefficients  (4.5494088  1274.0922  -75.9394);
     Trange        (230.0  376.3);
 }
 liquidDensity
 {
     model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.fluid.2016.06.011
     coefficients  (1649.2049 0.93512798 -0.0047477575);
     Trange        (230.0  356.3);
 }
@@ -78,9 +80,8 @@ idealGasHeatCapacity
 standardThermochemistry
 {
     origin    predictive;
-    dHf_298   -1310300.0;      // J/mol ideal gas [measured]
-    s_298     405.146;      // J/(mol K) absolute [network, screening only]
-    vaporisation { dH_298 42850.0; }
+    dHf_298   -1255530.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     404.5;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-1130810.0
 }
 groups
 {

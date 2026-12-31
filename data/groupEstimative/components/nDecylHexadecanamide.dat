@@ -9,18 +9,17 @@ formula     C26H53NO;
 reviewStatus interim;
 InChIKey    KCXFXKVAPOUEPY-UHFFFAOYSA-N;
 MW          395.716;      // g/mol [origin=calculated method=formula-sum]
-Tm          347.00;      // K   [origin=measured]
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1141.6126 -1.0017944 0.00032889498);
-    Trange        (347.0  550.0);
+    coefficients  (1141.5105 -1.0013559 0.0003284294);
+    Trange        (350.0  550.0);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
     coefficients  (0  0  6.4214483  0.00115336  0);
-    Trange        (347.0  550.0);
+    Trange        (350.0  550.0);
 }
 liquidViscosity
 {
@@ -31,7 +30,7 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  347.0;
+        Tmin  350.0;
         Tmax  550.0;
     }
 }
@@ -44,17 +43,17 @@ liquidThermalConductivity
         C     -1.3401614;
         D     -0.00136858;
         E     0;
-        Tmin  347.0;
+        Tmin  350.0;
         Tmax  550.0;
     }
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.074170661;
+    A     0.07393961;
     B     0;
     Tc    1153.85;
-    n     2.86487;
-    Tmin  347.0;
+    n     2.85921;
+    Tmin  350.0;
     Tmax  550.0;
 }
 standardThermochemistry

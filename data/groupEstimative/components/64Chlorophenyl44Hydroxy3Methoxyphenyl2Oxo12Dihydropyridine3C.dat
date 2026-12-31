@@ -9,7 +9,7 @@ formula     C19H13ClN2O3;
 reviewStatus interim;
 InChIKey    IBKMRGAZRIFOIV-UHFFFAOYSA-N;
 MW          352.774;      // g/mol [origin=calculated method=formula-sum]
-Tm          601.49;      // K   [origin=measured]
+Tm          601.49;      // K   [origin=measured doi=10.1021/acs.jced.5b00627]
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
     A     0.077606088;

@@ -10,20 +10,19 @@ reviewStatus interim;
 CAS         7235-40-7;
 InChIKey    OENHQHLEOONYIE-JLTXGRSLSA-N;
 MW          536.888;      // g/mol [origin=calculated method=formula-sum]
-Tm          456.00;      // K   [origin=measured]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
-    coefficients  (0  0  6.8567506  0.00013683  0);
-    Trange        (456.0  550.0);
+    coefficients  (0  0  6.856757  0.00013681  0);
+    Trange        (460.0  550.0);
 }
 surfaceTension   // network, screening only
 {
-    A     0.065195749;
+    A     0.064881993;
     B     0;
     Tc    1153.85;
-    n     2.71186;
-    Tmin  456.0;
+    n     2.70382;
+    Tmin  460.0;
     Tmax  550.0;
 }
 idealGasHeatCapacity

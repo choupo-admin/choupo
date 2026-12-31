@@ -9,20 +9,19 @@ formula     C23H30O3;
 reviewStatus interim;
 InChIKey    FQLHSYGNONSVOX-UGTOYMOASA-N;
 MW          354.490;      // g/mol [origin=calculated method=formula-sum]
-Tm          398.00;      // K   [origin=measured]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
     coefficients  (0  0  6.2565241  0.00060909  0);
-    Trange        (398.0  550.0);
+    Trange        (400.0  550.0);
 }
 surfaceTension   // network, screening only
 {
-    A     0.062989128;
+    A     0.062885624;
     B     0;
     Tc    1153.85;
-    n     2.06684;
-    Tmin  398.0;
+    n     2.06397;
+    Tmin  400.0;
     Tmax  550.0;
 }
 idealGasHeatCapacity

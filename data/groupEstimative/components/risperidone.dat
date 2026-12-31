@@ -9,10 +9,11 @@ formula     C23H27FN4O2;
 reviewStatus interim;
 InChIKey    RAPZEAPATHNIPO-UHFFFAOYSA-N;
 MW          410.493;      // g/mol [origin=calculated method=formula-sum]
-Tm          443.02;      // K   [origin=measured]
+Tm          443.02;      // K   [origin=measured doi=10.1016/j.fluid.2014.04.028,10.1016/j.tca.2013.06.032]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1016/j.fluid.2014.04.028
     coefficients  (0  0  6.3432642  0.00090282  0);
     Trange        (443.0  550.0);
 }

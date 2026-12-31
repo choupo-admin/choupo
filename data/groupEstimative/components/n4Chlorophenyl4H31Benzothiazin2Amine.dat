@@ -9,12 +9,11 @@ formula     C14H11ClN2S;
 reviewStatus interim;
 InChIKey    SWFHRQOZHZAPMQ-UHFFFAOYSA-N;
 MW          274.766;      // g/mol [origin=calculated method=formula-sum]
-Tm          476.40;      // K   [origin=measured]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  5.6877747  0.00124774  0);
-    Trange        (476.4  550.0);
+    Trange        (480.0  550.0);
 }
 liquidViscosity
 {
@@ -25,7 +24,7 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  476.4;
+        Tmin  480.0;
         Tmax  550.0;
     }
 }
@@ -38,16 +37,16 @@ liquidThermalConductivity
         C     -1.947859;
         D     3.915e-05;
         E     0;
-        Tmin  476.4;
+        Tmin  480.0;
         Tmax  550.0;
     }
 }
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.08134005;
+    A     0.081038773;
     B     0;
     Tc    1153.85;
-    n     2.22948;
-    Tmin  476.4;
+    n     2.22341;
+    Tmin  480.0;
     Tmax  550.0;
 }

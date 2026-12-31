@@ -10,41 +10,40 @@ reviewStatus interim;
 CAS         111-16-0;
 InChIKey    WLJVNTCWHIRURA-UHFFFAOYSA-N;
 MW          160.169;      // g/mol [origin=calculated method=formula-sum]
-Tc          842.00;      // K   [origin=measured]
-Pc          32.800;      // bar [origin=measured]
+Tc          842.00;      // K   [origin=measured doi=10.1021/je0498356]
+Pc          32.800;      // bar [origin=measured doi=10.1021/je0498356]
 omega       0.6197;      // -   [origin=derived method=lee-kesler]
 Tb          600.88;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      80834.3;      // J/mol [origin=derived method=Clapeyron]
-Tm          377.50;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network, screening only: boiling point within 4 K for half of the compounds, 24 K for 95 %
     coefficients  (5.2370277  2340.1776  -153.538);
-    Trange        (377.5  620.9);
+    Trange        (380.0  620.9);
 }
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1563.1725 -1.4330032 0.00047719263);
-    Trange        (377.5  600.9);
+    coefficients  (1563.0284 -1.4324241 0.00047661222);
+    Trange        (380.0  600.9);
 }
 liquidHeatCapacity
 {
-    model         chemsepCp16;   // measured-fit
-    coefficients  (0  0  5.492533  0.00116726  0);
-    Trange        (377.5  600.9);
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.1682114  0.00173939  0);
+    Trange        (380.0  600.9);
 }
 liquidViscosity
 {
     chemsepEq101   // network, screening only
     {
-        A     -12.799173;
-        B     3411.8923;
+        A     -12.799206;
+        B     3411.9067;
         C     0;
         D     0;
         E     1;
-        Tmin  377.5;
+        Tmin  380.0;
         Tmax  600.9;
     }
 }
@@ -54,20 +53,20 @@ liquidThermalConductivity
     {
         A     0;
         B     0;
-        C     -1.1753938;
-        D     -0.00167411;
+        C     -1.17538;
+        D     -0.00167415;
         E     0;
-        Tmin  377.5;
+        Tmin  380.0;
         Tmax  600.9;
     }
 }
 surfaceTension   // network, screening only
 {
-    A     0.052899298;
+    A     0.052768039;
     B     0;
     Tc    842.00;
-    n     0.794735;
-    Tmin  377.5;
+    n     0.792293;
+    Tmin  380.0;
     Tmax  600.9;
 }
 idealGasHeatCapacity

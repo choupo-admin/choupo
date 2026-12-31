@@ -19,6 +19,7 @@ HvapTb      35979.3;      // J/mol [origin=derived method=Clapeyron]
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/acs.jced.5b01003
     coefficients  (4.1469025  1388.5713  -54.7788);
     Trange        (240.0  410.1);
 }
@@ -31,6 +32,7 @@ liquidDensity
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1016/j.jct.2016.08.006
     coefficients  (0  0  4.8931083  0.00217216  0);
     Trange        (240.0  390.1);
 }

@@ -9,13 +9,12 @@ formula     C26H20O4P2;
 reviewStatus interim;
 InChIKey    CJBHHDMIIHPTRN-UHFFFAOYSA-N;
 MW          458.390;      // g/mol [origin=calculated method=formula-sum]
-Tm          554.15;      // K   [origin=measured]
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.099474475;
+    A     0.097231522;
     B     0;
     Tc    1153.85;
-    n     3.32707;
-    Tmin  554.1;
-    Tmax  584.1;
+    n     3.29377;
+    Tmin  560.0;
+    Tmax  590.0;
 }

@@ -9,9 +9,9 @@ formula     C6HF11;
 reviewStatus interim;
 InChIKey    AWQSRASHARXGAH-UHFFFAOYSA-N;
 MW          282.052;      // g/mol [origin=calculated method=formula-sum]
-Tc          477.85;      // K   [origin=measured]
+Tc          484.27;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          24.411;      // bar [origin=predictive method=joback]
-omega       0.5252;      // -   [origin=derived method=lee-kesler]
+omega       0.4515;      // -   [origin=derived method=lee-kesler]
 Tb          343.71;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      31926.3;      // J/mol [origin=derived method=Clapeyron]
 
@@ -61,10 +61,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only
 {
-    A     0.11463267;
+    A     0.13966857;
     B     0;
-    Tc    477.85;
-    n     2.03733;
+    Tc    528.78;
+    n     2.64471;
     Tmin  260.0;
     Tmax  343.7;
 }

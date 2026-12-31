@@ -15,29 +15,33 @@ Pc          42.552;      // bar [origin=predictive method=joback]
 omega       0.3273;      // -   [origin=derived method=lee-kesler]
 Tb          373.45;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      34161.7;      // J/mol [origin=derived method=Clapeyron]
-Tm          160.63;      // K   [origin=measured]
+Tm          160.86;      // K   [origin=measured doi=10.1021/je200814m]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/je020110g
     coefficients  (4.04115  1272.8159  -58.0441);
     Trange        (200.0  393.5);
 }
 liquidDensity
 {
     model         polynomial;   // measured-fit
+    // sources: doi:10.1021/je0501235 doi:10.1021/je200350a doi:10.1021/je700015t doi:10.1021/je900227j
     coefficients  (1416.0002 0.40715081 -0.0030282827);
     Trange        (200.0  373.5);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit
-    coefficients  (0  0  4.4997697  0.001314136  1.7456e-06);
+    // sources: doi:10.1021/je049652j
+    coefficients  (0  0  4.8614809  0.000217042  1.8422e-06);
     Trange        (200.0  373.5);
 }
 liquidViscosity
 {
     chemsepEq101   // measured-fit
+    // sources: doi:10.1021/je0501235 doi:10.1021/je200350a
     {
         A     -10.680533;
         B     977.06214;
@@ -72,15 +76,15 @@ surfaceTension   // network, screening only
 }
 idealGasHeatCapacity
 {
-    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
-    coefficients  (-10.842974 0.49352529 -0.00033139568 9.3847926e-08);
-    Trange        (298.15  1000);
+    model         polynomial;   // J/(mol K), T in K [est: joback_gc]
+    coefficients  (7.443 0.42202 -0.0002652 7.05e-08);
+    Trange        (200 1000);
 }
 standardThermochemistry
 {
-    dHf_298   -107100.0;      // J/mol ideal gas [measured]
-    s_298     369.820;      // J/(mol K) absolute [measured-fit]
-    vaporisation { dH_298 36600.0; }
+    origin    predictive;
+    dHf_298   -99560.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     362.85;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=-2880.0
 }
 groups
 {

@@ -9,4 +9,4 @@ formula     C22H28O10P2S;
 reviewStatus interim;
 InChIKey    UUYUGFLXWMELFR-UHFFFAOYSA-N;
 MW          546.464;      // g/mol [origin=calculated method=formula-sum]
-Tm          551.79;      // K   [origin=measured]
+Tm          551.79;      // K   [origin=measured doi=10.1016/j.fluid.2014.04.006]

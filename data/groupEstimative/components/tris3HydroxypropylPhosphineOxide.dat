@@ -9,7 +9,7 @@ formula     C9H21O4P;
 reviewStatus interim;
 InChIKey    SZTDSGCADFWGKM-UHFFFAOYSA-N;
 MW          224.237;      // g/mol [origin=calculated method=formula-sum]
-Tm          387.76;      // K   [origin=measured]
+Tm          387.76;      // K   [origin=measured doi=10.1021/je301029j]
 liquidViscosity
 {
     chemsepEq101   // network, screening only

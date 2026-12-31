@@ -11,19 +11,18 @@ InChIKey    OIBKQMUTVYRDQG-UHFFFAOYSA-N;
 MW          286.408;      // g/mol [origin=calculated method=formula-sum]
 Tb          711.04;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      72639.4;      // J/mol [origin=derived method=Clapeyron]
-Tm          392.20;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
     coefficients  (4.2399996  2389.0446  -146.824);
-    Trange        (392.2  731.0);
+    Trange        (400.0  731.0);
 }
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1648.6139 -1.5633428 0.00051848937);
-    Trange        (392.2  711.0);
+    coefficients  (1647.8802 -1.5607972 0.00051632313);
+    Trange        (400.0  711.0);
 }
 standardThermochemistry
 {

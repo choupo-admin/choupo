@@ -29,10 +29,10 @@ liquidHeatCapacity
 }
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.079943335;
+    A     0.079943589;
     B     0;
     Tc    932.42;
-    n     0.95458;
+    n     0.954585;
     Tmin  200.0;
     Tmax  606.1;
 }

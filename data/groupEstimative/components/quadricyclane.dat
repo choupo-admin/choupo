@@ -50,18 +50,17 @@ surfaceTension   // network, screening only
     Tmin  230.0;
     Tmax  376.6;
 }
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   339100.0;      // J/mol ideal gas [measured]
-    s_298     239.743;      // J/(mol K) absolute [network, screening only]
-    vaporisation { dH_298 31273.0; }
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // J/(mol K), T in K [est: joback_gc]
     coefficients  (-166.96 1.2674 -0.001359 5.624e-07);
     Trange        (200 1000);
+}
+standardThermochemistry
+{
+    origin    predictive;
+    dHf_298   93510.0;      // J/mol ideal-gas [origin=predictive method=joback]
+    s_298     -116.72;      // J/(mol K) absolute [origin=derived method=joback+element-entropies] reproduces Joback dGf=296140.0
 }
 groups
 {

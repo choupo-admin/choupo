@@ -9,4 +9,4 @@ formula     C12H20N4O2S;
 reviewStatus interim;
 InChIKey    TVPABXKRTWILIR-UHFFFAOYSA-N;
 MW          284.378;      // g/mol [origin=calculated method=formula-sum]
-Tm          478.35;      // K   [origin=measured]
+Tm          478.35;      // K   [origin=measured doi=10.1016/j.jct.2019.03.015]

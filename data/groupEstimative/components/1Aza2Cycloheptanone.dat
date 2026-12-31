@@ -9,12 +9,12 @@ formula     C6H11NO;
 reviewStatus interim;
 InChIKey    JBKVHLHDHHXQEQ-UHFFFAOYSA-N;
 MW          113.160;      // g/mol [origin=calculated method=formula-sum]
-Tc          801.00;      // K   [origin=measured]
-Pc          46.600;      // bar [origin=measured]
+Tc          801.00;      // K   [origin=measured doi=10.1016/j.fluid.2018.05.029]
+Pc          46.600;      // bar [origin=measured doi=10.1016/j.fluid.2018.05.029]
 omega       0.4509;      // -   [origin=derived method=lee-kesler]
 Tb          538.49;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      58994.6;      // J/mol [origin=derived method=Clapeyron]
-Tm          342.22;      // K   [origin=measured]
+Tm          342.22;      // K   [origin=measured doi=10.1021/je7000683,10.1021/je900785z]
 
 vaporPressure
 {
@@ -25,12 +25,13 @@ vaporPressure
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1316.2473 -0.89483073 0.00024056007);
+    coefficients  (1316.2474 -0.89483112 0.0002405605);
     Trange        (342.2  538.5);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1021/je7000683
     coefficients  (0  0  4.7913699  0.00203493  0);
     Trange        (342.2  538.5);
 }
@@ -62,10 +63,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.053951376;
+    A     0.053951542;
     B     0;
     Tc    801.00;
-    n     0.547896;
+    n     0.547899;
     Tmin  342.2;
     Tmax  538.5;
 }

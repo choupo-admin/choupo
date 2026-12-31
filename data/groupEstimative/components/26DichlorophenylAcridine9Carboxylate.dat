@@ -9,12 +9,11 @@ formula     C20H11Cl2NO2;
 reviewStatus interim;
 InChIKey    NPIKAKDUARXLTJ-UHFFFAOYSA-N;
 MW          368.213;      // g/mol [origin=calculated method=formula-sum]
-Tm          418.00;      // K   [origin=measured]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  6.0040937  0.00092568  0);
-    Trange        (418.0  550.0);
+    Trange        (420.0  550.0);
 }
 liquidViscosity
 {
@@ -25,17 +24,17 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  418.0;
+        Tmin  420.0;
         Tmax  550.0;
     }
 }
 surfaceTension   // network, screening only
 {
-    A     0.079886932;
+    A     0.079727536;
     B     0;
     Tc    1153.85;
-    n     2.41859;
-    Tmin  418.0;
+    n     2.41517;
+    Tmin  420.0;
     Tmax  550.0;
 }
 standardThermochemistry

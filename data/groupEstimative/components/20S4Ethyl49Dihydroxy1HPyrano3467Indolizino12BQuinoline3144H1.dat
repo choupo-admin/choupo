@@ -9,7 +9,7 @@ formula     C20H16N2O5;
 reviewStatus interim;
 InChIKey    HAWSQZCWOQZXHI-FQEVSTJZSA-N;
 MW          364.357;      // g/mol [origin=calculated method=formula-sum]
-Tm          467.15;      // K   [origin=measured]
+Tm          467.15;      // K   [origin=measured doi=10.1021/je900283v]
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
     A     0.15506435;

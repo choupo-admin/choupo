@@ -9,18 +9,20 @@ formula     C15H33O4P;
 reviewStatus interim;
 InChIKey    YQLIHRFKJJQBAF-UHFFFAOYSA-N;
 MW          308.399;      // g/mol [origin=calculated method=formula-sum]
-Tb          575.48;      // K   [origin=measured]
+Tb          575.48;      // K   [origin=measured doi=10.1016/j.tca.2010.07.032]
 HvapTb      57192.7;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.tca.2010.07.032
     coefficients  (4.4179852  2158.2112  -86.3413);
     Trange        (200.0  595.5);
 }
 liquidDensity
 {
     model         polynomial;   // measured-fit
+    // sources: doi:10.1021/je400493x
     coefficients  (1243.9601 -1.1087241 0.00037927322);
     Trange        (200.0  575.5);
 }
@@ -33,6 +35,7 @@ liquidHeatCapacity
 liquidViscosity
 {
     chemsepEq101   // measured-fit
+    // sources: doi:10.1021/je400493x
     {
         A     -12.680265;
         B     2153.6628;

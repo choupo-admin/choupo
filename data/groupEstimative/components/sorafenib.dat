@@ -9,4 +9,4 @@ formula     C21H16ClF3N4O3;
 reviewStatus interim;
 InChIKey    MLDQJTXFUGDVEO-UHFFFAOYSA-N;
 MW          464.828;      // g/mol [origin=calculated method=formula-sum]
-Tm          479.97;      // K   [origin=measured]
+Tm          479.97;      // K   [origin=measured doi=10.1021/acs.jced.6b00630]

@@ -9,21 +9,23 @@ formula     C3F8;
 reviewStatus interim;
 InChIKey    QYSGYZVSCZSLHT-UHFFFAOYSA-N;
 MW          188.017;      // g/mol [origin=calculated method=formula-sum]
-Tc          345.02;      // K   [origin=measured]
-Pc          26.648;      // bar [origin=measured]
-omega       0.3361;      // -   [origin=derived method=lee-kesler]
+Tc          350.29;      // K   [origin=predictive method=joback, from the Tb below]
+Pc          30.558;      // bar [origin=predictive method=joback]
+omega       0.3245;      // -   [origin=derived method=lee-kesler]
 Tb          237.22;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      21066.9;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.fluid.2017.07.002 doi:10.1021/je4000857 doi:10.1021/je401123k
     coefficients  (4.1036229  858.79974  -27.6541);
     Trange        (200.0  257.2);
 }
 liquidDensity
 {
     model         polynomial;   // measured-fit
+    // sources: doi:10.1021/je300148f
     coefficients  (3505.1905 -10.443508 0.010294632);
     Trange        (200.0  237.2);
 }
@@ -61,10 +63,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only
 {
-    A     0.63897053;
+    A     0.74965071;
     B     0;
-    Tc    345.02;
-    n     2.90256;
+    Tc    364.96;
+    n     3.36593;
     Tmin  200.0;
     Tmax  237.2;
 }
@@ -73,11 +75,4 @@ idealGasHeatCapacity
     model         polynomial;   // network, screening only at 298.15 K; group-contribution shape
     coefficients  (-17.433792 0.76903716 -0.00086084332 3.4484671e-07);
     Trange        (298.15  1000);
-}
-standardThermochemistry
-{
-    origin    predictive;
-    dHf_298   -1760120.0;      // J/mol ideal gas [measured]
-    s_298     403.162;      // J/(mol K) absolute [network, screening only]
-    vaporisation { dH_298 18416.0; }
 }

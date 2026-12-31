@@ -9,7 +9,7 @@ formula     C20H17FO3S;
 reviewStatus interim;
 InChIKey    MLKXDPUZXIRXEP-MFOYZWKCSA-N;
 MW          356.411;      // g/mol [origin=calculated method=formula-sum]
-Tm          460.65;      // K   [origin=measured]
+Tm          460.65;      // K   [origin=measured doi=10.1016/j.tca.2016.01.006]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only

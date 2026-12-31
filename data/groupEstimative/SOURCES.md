@@ -56,15 +56,28 @@ method per value; do not treat this tier as reference data.
 ## Network-predicted records (2026-12-30)
 
 20361 records headed `PREDICTED TIER` carry property laws from networks
-trained by this project and from GRAPPA (vapour pressure), as coefficients of
+trained by this project and from GRAPPA (vapour pressure; Hoffmann, Hasse and
+Jirasek, MIT licence, doi:10.1016/j.ceja.2025.100750), as coefficients of
 laws the engine already reads. The training and the fits use measurements
 published in the scientific literature, from the NIST archive and from
 articles. Each block says which it is: `measured-fit`, `network, expected
 within the project tolerance` or `network, screening only`. A property the
 prediction is not trusted for has no block. The shape of the
 ideal-gas heat capacity follows from the composition (median 3.7 % against
-Joback on 5571 records held out). Formation data carry `origin predictive;`
-unless both the enthalpy and the entropy are measured.
+Joback on 5571 records held out). Formation data are
+predictions and carry `origin predictive;`.
+
+Every measured value names its source: `[origin=measured doi=...]` on a
+constant, a `// sources: doi:...` line in a fitted or anchored law. Values found
+only in handbooks, or only in large review compilations, are not here: those
+properties are predicted or absent. Many of the measurements were read through
+the NIST ThermoML Archive, whose authors ask for these two citations:
+
+- NIST ThermoML Data Archive, doi:10.18434/mds2-2422
+- the article that describes the archive, doi:10.1002/jcc.26842
+
+The measurements belong to the articles cited. This folder distributes the
+constants and the fitted coefficients, not the data sets.
 
 Expected error where a compound has no measurement in its record, against
 measurements kept out of it (median; 95 % within). Compounds never used in
@@ -84,8 +97,8 @@ The records with Joback values only run higher still: 43 K (median) at
 indicative; from 700 K they have no vapour pressure, Tb, Tc, Pc or omega.
 
 Critical properties of the network records. Measured where a scientific article
-gives the value: Pc in 437 records, Tc wherever one was found. Two sources that
-disagree by more than 10 % (Pc) or 2 % (Tc) are not used. Otherwise: Joback's Tb/Tc ratio with the
+gives the value (Pc in 191 network records), with its DOI. Two sources that disagree by
+more than 10 % (Pc) or 2 % (Tc) are not used. Otherwise: Joback's Tb/Tc ratio with the
 network's Tb, Joback's Pc, Lee-Kesler omega; median error 1-2 % (Tc) and 3-7 %
 (Pc) against measured values. A record whose Joback groups do not cover the
 whole molecule (`jobackIncomplete true;`) holds no Joback value.

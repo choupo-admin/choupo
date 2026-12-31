@@ -9,14 +9,14 @@ formula     CS2;
 reviewStatus interim;
 InChIKey    QGJOPFRUJISHPQ-UHFFFAOYSA-N;
 MW          76.131;      // g/mol [origin=calculated method=formula-sum]
-Tc          552.50;      // K   [origin=measured]
+Tc          552.50;      // K   [origin=measured doi=10.1021/acs.jced.8b00298]
 Tb          319.28;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      27527.0;      // J/mol [origin=derived method=Clapeyron]
-Tm          161.10;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1016/j.fluid.2007.07.013 doi:10.1021/je400885z
     coefficients  (4.1635694  1225.6329  -24.5004);
     Trange        (200.0  339.3);
 }
@@ -66,10 +66,4 @@ surfaceTension   // network, screening only
     n     1.16133;
     Tmin  200.0;
     Tmax  319.3;
-}
-idealGasHeatCapacity
-{
-    model         polynomial;   // measured-fit at 298.15 K; group-contribution shape
-    coefficients  (31.282313 0.070161626 -8.5511572e-05 3.0200248e-08);
-    Trange        (298.15  1000);
 }

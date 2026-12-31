@@ -10,7 +10,7 @@ reviewStatus interim;
 CAS         83-46-5;
 InChIKey    KZJWDPNRJALLNS-VJSFXXLFSA-N;
 MW          414.718;      // g/mol [origin=calculated method=formula-sum]
-Tm          411.00;      // K   [origin=measured]
+Tm          411.00;      // K   [origin=measured doi=10.1021/je800395m]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance

@@ -11,13 +11,12 @@ InChIKey    ODKSFYDXXFIFQN-BYPYZUCNSA-N;
 MW          174.204;      // g/mol [origin=calculated method=formula-sum]
 Tb          696.10;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      86407.0;      // J/mol [origin=derived method=Clapeyron]
-Tm          533.15;      // K   [origin=measured]
 
 vaporPressure
 {
     model         Antoine;   // network, indicative only: predicted above 650 K, where it runs 24 K high or more
     coefficients  (4.7586836  2425.3496  -185.819);
-    Trange        (533.1  716.1);
+    Trange        (540.0  716.1);
 }
 idealGasHeatCapacity
 {

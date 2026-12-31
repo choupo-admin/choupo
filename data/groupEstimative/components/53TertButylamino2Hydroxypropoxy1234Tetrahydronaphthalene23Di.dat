@@ -9,7 +9,7 @@ formula     C17H27NO4;
 reviewStatus interim;
 InChIKey    VWPOSFSPZNDTMJ-UHFFFAOYSA-N;
 MW          309.406;      // g/mol [origin=calculated method=formula-sum]
-Tm          403.40;      // K   [origin=measured]
+Tm          403.40;      // K   [origin=measured doi=10.1016/j.jct.2010.07.001]
 liquidDensity
 {
     model         polynomial;   // network, screening only

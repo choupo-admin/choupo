@@ -9,22 +9,25 @@ formula     C5H12O5;
 reviewStatus interim;
 InChIKey    HEBKCHPVOIAQTA-ZXFHETKHSA-N;
 MW          152.146;      // g/mol [origin=calculated method=formula-sum]
-Tm          372.65;      // K   [origin=measured]
+Tm          372.65;      // K   [origin=measured doi=10.1016/j.tca.2009.11.011,10.1016/j.tca.2015.12.010]
 liquidDensity
 {
     model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.fluid.2016.12.020
     coefficients  (1954.7382 -2.7810437 0.0029457991);
     Trange        (372.6  550.0);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1016/j.jct.2017.08.004
     coefficients  (0  0  5.7232971  0.00093316  0);
     Trange        (372.6  550.0);
 }
 liquidViscosity
 {
     chemsepEq101   // measured-fit
+    // sources: doi:10.1016/j.fluid.2016.12.020
     {
         A     -27.804702;
         B     9962.0226;
@@ -38,6 +41,7 @@ liquidViscosity
 liquidThermalConductivity
 {
     chemsepEq16   // measured-fit
+    // sources: doi:10.1016/j.fluid.2016.12.020
     {
         A     0;
         B     0;

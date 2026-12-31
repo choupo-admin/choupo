@@ -9,7 +9,6 @@ formula     C24H32O3;
 reviewStatus interim;
 InChIKey    KAUHLUBURUDAPE-YOEKFXIASA-N;
 MW          368.517;      // g/mol [origin=calculated method=formula-sum]
-Tm          370.00;      // K   [origin=measured]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance

@@ -10,7 +10,7 @@ reviewStatus interim;
 CAS         1128-23-0;
 InChIKey    SXZYCXMUPBBULW-SKNVOMKLSA-N;
 MW          178.140;      // g/mol [origin=calculated method=formula-sum]
-Tm          458.96;      // K   [origin=measured]
+Tm          458.96;      // K   [origin=measured doi=10.1016/j.jct.2004.07.007]
 idealGasHeatCapacity
 {
     model         polynomial;   // network, screening only at 298.15 K; group-contribution shape

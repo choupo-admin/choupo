@@ -11,7 +11,6 @@ InChIKey    RXJKFRMDXUJTEX-UHFFFAOYSA-N;
 MW          118.160;      // g/mol [origin=calculated method=formula-sum]
 Tb          390.23;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      35270.9;      // J/mol [origin=derived method=Clapeyron]
-Tm          188.20;      // K   [origin=measured]
 
 vaporPressure
 {
@@ -27,8 +26,8 @@ liquidDensity
 }
 liquidHeatCapacity
 {
-    model         chemsepCp16;   // measured-fit
-    coefficients  (0  0  5.0950842  0.00122981  0);
+    model         chemsepCp16;   // network, screening only
+    coefficients  (0  0  5.0919932  0.00141471  0);
     Trange        (200.0  390.2);
 }
 liquidViscosity

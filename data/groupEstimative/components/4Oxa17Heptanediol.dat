@@ -9,33 +9,37 @@ formula     C6H14O3;
 reviewStatus interim;
 InChIKey    SZXQTJUDPRGNJN-UHFFFAOYSA-N;
 MW          134.175;      // g/mol [origin=calculated method=formula-sum]
-Tc          705.10;      // K   [origin=measured]
-Pc          33.900;      // bar [origin=measured]
-omega       0.6606;      // -   [origin=derived method=lee-kesler]
+Tc          705.20;      // K   [origin=measured doi=10.1021/je060269j]
+Pc          33.800;      // bar [origin=measured doi=10.1021/je060269j]
+omega       0.6583;      // -   [origin=derived method=lee-kesler]
 Tb          505.25;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      53065.5;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
+    // sources: doi:10.1021/je060269j doi:10.1021/je4009014
     coefficients  (4.6873989  2018.5969  -74.0782);
     Trange        (200.0  525.2);
 }
 liquidDensity
 {
     model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.jct.2008.12.003 doi:10.1021/je049960h
     coefficients  (1158.1091 -0.2253707 -0.00082453221);
     Trange        (200.0  505.2);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit
+    // sources: doi:10.1016/j.jct.2012.02.022 doi:10.1016/j.tca.2009.01.008 doi:10.1016/j.tca.2012.02.017
     coefficients  (0  0  5.2019456  0.00195825  0);
     Trange        (200.0  505.2);
 }
 liquidViscosity
 {
     chemsepEq101   // measured-fit
+    // sources: doi:10.1021/je049960h
     {
         A     -16.947148;
         B     4207.6157;
@@ -49,6 +53,7 @@ liquidViscosity
 liquidThermalConductivity
 {
     chemsepEq16   // measured-fit
+    // sources: doi:10.1021/je049960h
     {
         A     0;
         B     0;
@@ -61,10 +66,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.064998577;
+    A     0.065002243;
     B     0;
-    Tc    705.10;
-    n     0.810186;
+    Tc    705.20;
+    n     0.810446;
     Tmin  200.0;
     Tmax  505.2;
 }

@@ -9,4 +9,3 @@ formula     C9H12N4O2;
 reviewStatus interim;
 InChIKey    KTJSVELYMZTQJB-UHFFFAOYSA-N;
 MW          208.221;      // g/mol [origin=calculated method=formula-sum]
-Tm          545.30;      // K   [origin=measured]

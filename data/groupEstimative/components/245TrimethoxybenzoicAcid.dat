@@ -15,7 +15,7 @@ Pc          29.092;      // bar [origin=predictive method=joback]
 omega       1.0324;      // -   [origin=derived method=lee-kesler]
 Tb          639.49;      // K   [origin=derived method=vapour-pressure law]
 HvapTb      73131.9;      // J/mol [origin=derived method=Clapeyron]
-Tm          417.90;      // K   [origin=measured]
+Tm          417.90;      // K   [origin=measured doi=10.1021/je049878m]
 
 vaporPressure
 {

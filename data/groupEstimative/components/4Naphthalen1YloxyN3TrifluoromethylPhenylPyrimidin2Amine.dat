@@ -9,7 +9,7 @@ formula     C21H14F3N3O;
 reviewStatus interim;
 InChIKey    NOINHEOWUMFZKJ-UHFFFAOYSA-N;
 MW          381.357;      // g/mol [origin=calculated method=formula-sum]
-Tm          522.39;      // K   [origin=measured]
+Tm          522.39;      // K   [origin=measured doi=10.1021/je5003626]
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
     A     0.075330427;

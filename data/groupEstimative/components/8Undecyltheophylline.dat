@@ -9,12 +9,11 @@ formula     C18H30N4O2;
 reviewStatus interim;
 InChIKey    GWHSJGVPKWCBKU-UHFFFAOYSA-N;
 MW          334.464;      // g/mol [origin=calculated method=formula-sum]
-Tm          433.50;      // K   [origin=measured]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  6.3164326  0.00071117  0);
-    Trange        (433.5  550.0);
+    Trange        (440.0  550.0);
 }
 liquidViscosity
 {
@@ -25,16 +24,16 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  433.5;
+        Tmin  440.0;
         Tmax  550.0;
     }
 }
 surfaceTension   // network, screening only
 {
-    A     0.076612039;
+    A     0.076025809;
     B     0;
     Tc    1153.85;
-    n     2.77233;
-    Tmin  433.5;
+    n     2.75934;
+    Tmin  440.0;
     Tmax  550.0;
 }

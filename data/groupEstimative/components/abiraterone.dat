@@ -9,7 +9,7 @@ formula     C24H31NO;
 reviewStatus interim;
 InChIKey    GZOSMCIZMLWJML-VJLLXTKPSA-N;
 MW          349.518;      // g/mol [origin=calculated method=formula-sum]
-Tm          501.40;      // K   [origin=measured]
+Tm          501.40;      // K   [origin=measured doi=10.1021/acs.jced.8b00566]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only

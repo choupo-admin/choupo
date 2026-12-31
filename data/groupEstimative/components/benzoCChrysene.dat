@@ -10,12 +10,11 @@ reviewStatus interim;
 CAS         194-69-4;
 InChIKey    YZWGEMSQAMDWEM-UHFFFAOYSA-N;
 MW          278.354;      // g/mol [origin=calculated method=formula-sum]
-Tm          398.50;      // K   [origin=measured]
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
     coefficients  (0  0  5.8025224  0.0008269  0);
-    Trange        (398.5  550.0);
+    Trange        (400.0  550.0);
 }
 liquidViscosity
 {
@@ -26,17 +25,17 @@ liquidViscosity
         C     0;
         D     0;
         E     1;
-        Tmin  398.5;
+        Tmin  400.0;
         Tmax  550.0;
     }
 }
 surfaceTension   // network, screening only
 {
-    A     0.06985563;
+    A     0.069782322;
     B     0;
     Tc    1153.85;
-    n     1.75833;
-    Tmin  398.5;
+    n     1.7565;
+    Tmin  400.0;
     Tmax  550.0;
 }
 idealGasHeatCapacity

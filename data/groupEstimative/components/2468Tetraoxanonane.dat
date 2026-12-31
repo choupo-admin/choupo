@@ -24,6 +24,7 @@ vaporPressure
 liquidDensity
 {
     model         polynomial;   // measured-fit
+    // sources: doi:10.1016/j.fluid.2014.06.019 doi:10.1016/j.jct.2017.06.002
     coefficients  (1476.8913 -1.7548555 0.00078433977);
     Trange        (220.0  424.3);
 }
@@ -36,6 +37,7 @@ liquidHeatCapacity
 liquidViscosity
 {
     chemsepEq101   // measured-fit
+    // sources: doi:10.1016/j.jct.2017.06.002
     {
         A     -10.17099;
         B     1002.0613;
