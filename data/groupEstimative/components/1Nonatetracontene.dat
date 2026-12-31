@@ -9,12 +9,6 @@ formula     C49H98;
 reviewStatus interim;
 InChIKey    GUANGORMUDKPJY-UHFFFAOYSA-N;
 MW          687.323;      // g/mol [origin=calculated method=formula-sum]
-liquidDensity
-{
-    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
-    coefficients  (1089.4788 -1.1192112 0.00043128474);
-    Trange        (200.0  550.0);
-}
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only

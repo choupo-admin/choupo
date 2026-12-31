@@ -9,9 +9,3 @@ formula     C37H67NO13;
 reviewStatus interim;
 InChIKey    ULGZDMOVFRHVEP-RWJQBGPGSA-N;
 MW          733.937;      // g/mol [origin=calculated method=formula-sum]
-liquidDensity
-{
-    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
-    coefficients  (2733.7148 -5.1265864 0.0030937949);
-    Trange        (200.0  550.0);
-}

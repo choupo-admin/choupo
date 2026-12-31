@@ -12,7 +12,7 @@ InChIKey    JPOPEORRMSDUIP-UHFFFAOYSA-N;
 MW          429.748;      // g/mol [origin=calculated method=formula-sum]
 liquidThermalConductivity
 {
-    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
     {
         A     0;
         B     0;

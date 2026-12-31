@@ -13,18 +13,18 @@ Tm          373.47;      // K   [origin=measured]
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1483.809 -1.4090642 0.00048871972);
+    coefficients  (1483.8075 -1.4090628 0.00048871924);
     Trange        (373.5  550.0);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
-    coefficients  (0  0  6.2637176  0.00060454  0);
+    coefficients  (0  0  6.2637144  0.00060455  0);
     Trange        (373.5  550.0);
 }
 surfaceTension   // network, screening only
 {
-    A     0.074563309;
+    A     0.074563225;
     B     0;
     Tc    1153.85;
     n     2.43921;

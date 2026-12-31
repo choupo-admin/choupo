@@ -12,10 +12,10 @@ MW          280.370;      // g/mol [origin=calculated method=formula-sum]
 Tm          489.50;      // K   [origin=measured]
 surfaceTension   // network, screening only
 {
-    A     0.06289602;
+    A     0.062896988;
     B     0;
     Tc    1153.85;
-    n     1.48997;
+    n     1.49002;
     Tmin  489.5;
     Tmax  550.0;
 }

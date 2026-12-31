@@ -9,12 +9,6 @@ formula     C17H35NO6;
 reviewStatus interim;
 InChIKey    UMWKZHPREXJQGR-UHFFFAOYSA-N;
 MW          349.468;      // g/mol [origin=calculated method=formula-sum]
-liquidDensity
-{
-    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
-    coefficients  (1918.6388 -2.7331013 0.0013507226);
-    Trange        (200.0  550.0);
-}
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
     A     0.1887001;

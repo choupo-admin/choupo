@@ -35,12 +35,12 @@ liquidHeatCapacity
 }
 liquidThermalConductivity
 {
-    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
     {
         A     0;
         B     0;
-        C     -1.478645;
-        D     -0.0008056;
+        C     -1.4786418;
+        D     -0.00080561;
         E     0;
         Tmin  200.0;
         Tmax  707.2;

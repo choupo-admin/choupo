@@ -9,12 +9,6 @@ formula     C20H28N2O;
 reviewStatus interim;
 InChIKey    NGBPTTMEDUDCAG-UHFFFAOYSA-N;
 MW          312.457;      // g/mol [origin=calculated method=formula-sum]
-liquidDensity
-{
-    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
-    coefficients  (1363.8932 -1.0305059 0.00031063681);
-    Trange        (200.0  550.0);
-}
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only

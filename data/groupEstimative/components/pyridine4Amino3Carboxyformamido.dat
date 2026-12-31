@@ -12,7 +12,7 @@ MW          181.151;      // g/mol [origin=calculated method=formula-sum]
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (2450.7829 -3.596375 0.0018168534);
+    coefficients  (2450.7924 -3.5964074 0.0018168766);
     Trange        (200.0  550.0);
 }
 idealGasHeatCapacity

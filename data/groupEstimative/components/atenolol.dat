@@ -14,7 +14,7 @@ Tm          425.90;      // K   [origin=measured]
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1722.4731 -1.9569554 0.00076731677);
+    coefficients  (1722.4702 -1.9569394 0.00076730674);
     Trange        (425.9  550.0);
 }
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training

@@ -9,12 +9,6 @@ formula     C17H14O5;
 reviewStatus interim;
 InChIKey    AYSAMAKZBYOYSN-UHFFFAOYSA-N;
 MW          298.294;      // g/mol [origin=calculated method=formula-sum]
-liquidDensity
-{
-    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
-    coefficients  (1573.9161 -1.2067675 0.00035281915);
-    Trange        (390.0  550.0);
-}
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance

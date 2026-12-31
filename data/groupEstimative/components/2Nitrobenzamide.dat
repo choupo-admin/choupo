@@ -19,21 +19,21 @@ Tm          446.90;      // K   [origin=measured]
 vaporPressure
 {
     model         Antoine;   // network, indicative only: boiling point within 25 K for half of the compounds
-    coefficients  (3.9146982  2230.8685  -48.1193);
+    coefficients  (3.9146974  2230.8666  -48.1193);
     Trange        (446.9  638.8);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
-    coefficients  (0  0  4.8398447  0.00194289  0);
+    coefficients  (0  0  4.8398521  0.00194287  0);
     Trange        (446.9  618.8);
 }
 liquidViscosity
 {
     chemsepEq101   // network, screening only
     {
-        A     -10.049974;
-        B     1424.0974;
+        A     -10.049973;
+        B     1424.097;
         C     0;
         D     0;
         E     1;
@@ -43,11 +43,11 @@ liquidViscosity
 }
 liquidThermalConductivity
 {
-    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
     {
         A     0;
         B     0;
-        C     -1.6609834;
+        C     -1.6609844;
         D     -0.00066018;
         E     0;
         Tmin  446.9;

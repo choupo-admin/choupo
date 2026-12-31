@@ -24,12 +24,12 @@ vaporPressure
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
-    coefficients  (0  0  6.4941802  -6.006e-05  0);
+    coefficients  (0  0  6.49418  -6.005e-05  0);
     Trange        (520.0  701.2);
 }
 surfaceTension   // network, screening only
 {
-    A     0.040978496;
+    A     0.040978783;
     B     0;
     Tc    1078.71;
     n     1.37459;

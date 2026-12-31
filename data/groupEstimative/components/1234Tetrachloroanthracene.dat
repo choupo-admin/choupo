@@ -23,12 +23,12 @@ vaporPressure
 }
 liquidThermalConductivity
 {
-    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
     {
         A     0;
         B     0;
-        C     -2.2056552;
-        D     5.871e-05;
+        C     -2.205652;
+        D     5.87e-05;
         E     0;
         Tmin  430.0;
         Tmax  729.2;
@@ -36,7 +36,7 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only
 {
-    A     0.06108927;
+    A     0.061089351;
     B     0;
     Tc    1121.83;
     n     1.64103;

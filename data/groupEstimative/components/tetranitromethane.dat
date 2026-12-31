@@ -9,7 +9,7 @@ formula     CN4O8;
 reviewStatus interim;
 InChIKey    NYTOUQBROMCLBJ-UHFFFAOYSA-N;
 MW          196.031;      // g/mol [origin=calculated method=formula-sum]
-Tc          747.99;      // K   [origin=predictive method=joback, from the Tb below]
+Tc          747.98;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          64.308;      // bar [origin=predictive method=joback]
 omega       1.0726;      // -   [origin=derived method=lee-kesler]
 Tb          543.19;      // K   [origin=derived method=vapour-pressure law]
@@ -18,21 +18,21 @@ HvapTb      24122.3;      // J/mol [origin=derived method=Clapeyron]
 vaporPressure
 {
     model         Antoine;   // network, indicative only: boiling point within 25 K for half of the compounds
-    coefficients  (2.2096546  1137.4638  -27.0873);
+    coefficients  (2.2096642  1137.4632  -27.0872);
     Trange        (290.0  563.2);
 }
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (2413.5886 -2.309559 0.00082407339);
+    coefficients  (2413.5985 -2.3095691 0.00082407774);
     Trange        (290.0  543.2);
 }
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.048251928;
+    A     0.048250192;
     B     0;
     Tc    835.68;
-    n     0.201067;
+    n     0.200968;
     Tmin  290.0;
     Tmax  543.2;
 }

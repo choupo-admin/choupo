@@ -9,9 +9,3 @@ formula     C12H12N4O3S;
 reviewStatus interim;
 InChIKey    NJIZUWGMNCUKGU-UHFFFAOYSA-N;
 MW          292.313;      // g/mol [origin=calculated method=formula-sum]
-liquidDensity
-{
-    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
-    coefficients  (2397.5182 -3.6593405 0.0019029634);
-    Trange        (200.0  550.0);
-}

@@ -9,12 +9,6 @@ formula     C50H100;
 reviewStatus interim;
 InChIKey    RZQSSURCROHARM-UHFFFAOYSA-N;
 MW          701.350;      // g/mol [origin=calculated method=formula-sum]
-liquidDensity
-{
-    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
-    coefficients  (1090.9553 -1.1347313 0.0004415216);
-    Trange        (200.0  550.0);
-}
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only

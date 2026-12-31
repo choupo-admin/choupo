@@ -9,15 +9,9 @@ formula     C9H11FN2O5;
 reviewStatus interim;
 InChIKey    ODKNJVUHOIMIIZ-RRKCRQDMSA-N;
 MW          246.194;      // g/mol [origin=calculated method=formula-sum]
-liquidDensity
-{
-    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
-    coefficients  (2143.235 -2.6410706 0.0010985711);
-    Trange        (430.0  550.0);
-}
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.1403868;
+    A     0.14038666;
     B     0;
     Tc    1153.85;
     n     3.24494;

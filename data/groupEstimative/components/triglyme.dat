@@ -63,10 +63,10 @@ liquidThermalConductivity
 }
 surfaceTension   // measured-fit
 {
-    A     0.050294092;
+    A     0.050294486;
     B     0;
     Tc    681.20;
-    n     0.928154;
+    n     0.928166;
     Tmin  229.3;
     Tmax  498.9;
 }

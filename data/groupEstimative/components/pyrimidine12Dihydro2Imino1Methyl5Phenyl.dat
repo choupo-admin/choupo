@@ -9,12 +9,6 @@ formula     C11H11N3;
 reviewStatus interim;
 InChIKey    PFEXPYNWRBAXLA-UHFFFAOYSA-N;
 MW          185.230;      // g/mol [origin=calculated method=formula-sum]
-liquidDensity
-{
-    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
-    coefficients  (1681.2832 -1.8380217 0.00074335556);
-    Trange        (200.0  550.0);
-}
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only

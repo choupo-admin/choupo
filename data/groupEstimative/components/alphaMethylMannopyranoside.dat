@@ -9,12 +9,6 @@ formula     C7H14O6;
 reviewStatus interim;
 InChIKey    HOVAGTYPODGVJG-VEIUFWFVSA-N;
 MW          194.183;      // g/mol [origin=calculated method=formula-sum]
-liquidDensity
-{
-    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
-    coefficients  (1973.9051 -2.1712747 0.00082811819);
-    Trange        (440.0  550.0);
-}
 liquidHeatCapacity
 {
     model         chemsepCp16;   // measured-fit

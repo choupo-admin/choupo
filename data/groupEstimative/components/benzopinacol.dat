@@ -10,15 +10,9 @@ reviewStatus interim;
 CAS         464-72-2;
 InChIKey    MFEWNFVBWPABCX-UHFFFAOYSA-N;
 MW          366.460;      // g/mol [origin=calculated method=formula-sum]
-liquidDensity
-{
-    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
-    coefficients  (1501.467 -1.3046128 0.00041413242);
-    Trange        (460.0  550.0);
-}
 liquidThermalConductivity
 {
-    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
     {
         A     0;
         B     0;

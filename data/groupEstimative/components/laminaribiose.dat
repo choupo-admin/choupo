@@ -9,12 +9,6 @@ formula     C12H22O11;
 reviewStatus interim;
 InChIKey    YGEHCIVVZVBCLE-CRLSIFLLSA-N;
 MW          342.297;      // g/mol [origin=calculated method=formula-sum]
-liquidDensity
-{
-    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
-    coefficients  (3456.6297 -6.3970808 0.0035157798);
-    Trange        (480.0  550.0);
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // network, screening only at 298.15 K; group-contribution shape

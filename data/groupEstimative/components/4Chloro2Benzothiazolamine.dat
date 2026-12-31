@@ -9,12 +9,6 @@ formula     C7H5ClN2S;
 reviewStatus interim;
 InChIKey    OEQQFQXMCPMEIH-UHFFFAOYSA-N;
 MW          184.641;      // g/mol [origin=calculated method=formula-sum]
-liquidDensity
-{
-    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
-    coefficients  (1933.0311 -2.1295904 0.00080510142);
-    Trange        (480.0  550.0);
-}
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only

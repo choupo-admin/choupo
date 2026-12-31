@@ -9,9 +9,3 @@ formula     C7H7ClN4O4;
 reviewStatus interim;
 InChIKey    JQKGOBFCWSAZAN-UHFFFAOYSA-N;
 MW          246.607;      // g/mol [origin=calculated method=formula-sum]
-liquidDensity
-{
-    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
-    coefficients  (2891.1696 -5.1175801 0.002963423);
-    Trange        (200.0  550.0);
-}

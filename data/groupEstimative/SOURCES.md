@@ -92,15 +92,16 @@ whole molecule (`jobackIncomplete true;`) holds no Joback value.
 
 Wider screening (2026-12-31). A block is normally withheld when the five
 networks disagree more than they do for 95 % of the calibration compounds. For
-three properties the limit was widened after a check on molecules kept out of
-the training, and the block says on how many:
+thermal conductivity the limit is twice that, and for surface tension 1.5 times,
+after a check on compounds kept out of the training: 26 of 26 and 10 of 10 were
+within twice the tolerance (30 %). The samples are small: the values serve
+screening, not design. Density failed the same check (21 of 25 within twice
+3 %) and keeps the usual limit, as do viscosity and liquid heat capacity.
 
-| property | limit | molecules | median error | largest | within the tolerance | within twice |
-|---|---|---|---|---|---|---|
-| thermal conductivity | 2 x | 24 | 9.4 % | 45 % | 23 | 24 |
-| density | 1.5 x | 11 | 2.2 % | 4.9 % | 6 | 11 |
-| surface tension | 1.5 x | 10 | 19 % | 47 % | 7 | 10 |
+## validation.csv: how far each prediction method was from measurements
 
-Tolerances: 30 %, 3 % and 30 %. These samples are small: the values serve
-screening, not design. Viscosity (10 of 15 within twice) and liquid heat
-capacity (3 molecules only) keep the usual limit.
+One line per property, method and class or range: number of compounds, median
+error and 90th percentile. These describe the method on a set of compounds; the
+error of one predicted value stays unknown until that compound is measured.
+Groups of fewer than 10 compounds are not reported. `no validation yet` means
+exactly that. The measurements themselves are not distributed.

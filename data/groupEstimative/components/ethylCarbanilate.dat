@@ -37,8 +37,8 @@ liquidViscosity
 {
     chemsepEq101   // network, screening only
     {
-        A     -13.597736;
-        B     2786.3962;
+        A     -13.597727;
+        B     2786.3931;
         C     0;
         D     0;
         E     1;
@@ -61,10 +61,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.057396222;
+    A     0.05739612;
     B     0;
     Tc    845.67;
-    n     0.953208;
+    n     0.953204;
     Tmin  330.0;
     Tmax  549.7;
 }

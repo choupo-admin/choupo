@@ -12,10 +12,10 @@ MW          504.636;      // g/mol [origin=calculated method=formula-sum]
 Tm          438.20;      // K   [origin=measured]
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.39248896;
+    A     0.39248892;
     B     0;
     Tc    1153.85;
-    n     6.49362;
+    n     6.49363;
     Tmin  438.2;
     Tmax  550.0;
 }

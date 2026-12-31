@@ -26,21 +26,21 @@ vaporPressure
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1154.3897 -0.90275755 0.00026375885);
+    coefficients  (1154.3885 -0.90275665 0.00026375859);
     Trange        (390.8  622.1);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
-    coefficients  (0  0  5.9665196  0.0014374  0);
+    coefficients  (0  0  5.9665174  0.00143741  0);
     Trange        (390.8  622.1);
 }
 liquidViscosity
 {
     chemsepEq101   // network, screening only
     {
-        A     -13.489929;
-        B     2764.1882;
+        A     -13.489933;
+        B     2764.1919;
         C     0;
         D     0;
         E     1;
@@ -54,7 +54,7 @@ liquidThermalConductivity
     {
         A     0;
         B     0;
-        C     -1.5567398;
+        C     -1.5567408;
         D     -0.00085306;
         E     0;
         Tmin  390.8;

@@ -25,15 +25,15 @@ vaporPressure
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
-    coefficients  (0  0  6.4081855  0.00035793  0);
+    coefficients  (0  0  6.4081925  0.00035793  0);
     Trange        (450.0  747.8);
 }
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.050389727;
+    A     0.05039003;
     B     0;
     Tc    1150.48;
-    n     1.63063;
+    n     1.63067;
     Tmin  450.0;
     Tmax  747.8;
 }

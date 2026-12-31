@@ -11,12 +11,6 @@ CAS         16716-13-5;
 InChIKey    XQCZQOSQCGDDPQ-UHFFFAOYSA-N;
 MW          382.506;      // g/mol [origin=calculated method=formula-sum]
 Tm          387.10;      // K   [origin=measured]
-liquidDensity
-{
-    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
-    coefficients  (1469.2 -1.1591351 0.00034685847);
-    Trange        (387.1  550.0);
-}
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only

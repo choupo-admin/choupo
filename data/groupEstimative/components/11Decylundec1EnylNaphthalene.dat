@@ -12,21 +12,21 @@ MW          420.725;      // g/mol [origin=calculated method=formula-sum]
 liquidDensity
 {
     model         polynomial;   // network, expected within the project tolerance
-    coefficients  (1185.0076 -1.0016216 0.00033068213);
+    coefficients  (1185.0125 -1.0016471 0.00033069619);
     Trange        (200.0  550.0);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
-    coefficients  (0  0  6.4845419  0.00077491  0);
+    coefficients  (0  0  6.4845453  0.00077489  0);
     Trange        (200.0  550.0);
 }
 liquidViscosity
 {
     chemsepEq101   // network, expected within the project tolerance
     {
-        A     -15.519261;
-        B     3752.2092;
+        A     -15.519258;
+        B     3752.2068;
         C     0;
         D     0;
         E     1;
@@ -36,12 +36,12 @@ liquidViscosity
 }
 liquidThermalConductivity
 {
-    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
     {
         A     0;
         B     0;
-        C     -1.729859;
-        D     -0.0005023;
+        C     -1.7298664;
+        D     -0.00050228;
         E     0;
         Tmin  200.0;
         Tmax  550.0;
@@ -49,10 +49,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only
 {
-    A     0.077372754;
+    A     0.077373819;
     B     0;
     Tc    1153.85;
-    n     2.9093;
+    n     2.90935;
     Tmin  200.0;
     Tmax  550.0;
 }

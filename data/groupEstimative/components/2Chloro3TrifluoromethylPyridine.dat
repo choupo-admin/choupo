@@ -38,8 +38,8 @@ liquidViscosity
 {
     chemsepEq101   // network, expected within the project tolerance
     {
-        A     -11.509138;
-        B     1516.6257;
+        A     -11.509136;
+        B     1516.6252;
         C     0;
         D     0;
         E     1;
@@ -49,7 +49,7 @@ liquidViscosity
 }
 surfaceTension   // network, expected within the project tolerance
 {
-    A     0.06938816;
+    A     0.069388091;
     B     0;
     Tc    668.53;
     n     1.45223;

@@ -9,9 +9,3 @@ formula     C17H15N3O7S2;
 reviewStatus interim;
 InChIKey    KSSSUGBVMUHPNU-UHFFFAOYSA-N;
 MW          437.441;      // g/mol [origin=calculated method=formula-sum]
-liquidDensity
-{
-    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
-    coefficients  (3132.6683 -5.5416754 0.0032076005);
-    Trange        (200.0  550.0);
-}

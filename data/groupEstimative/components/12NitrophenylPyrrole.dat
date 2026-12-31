@@ -9,7 +9,7 @@ formula     C10H8N2O2;
 reviewStatus interim;
 InChIKey    UQNRTIQURQZGKL-UHFFFAOYSA-N;
 MW          188.186;      // g/mol [origin=calculated method=formula-sum]
-Tc          847.02;      // K   [origin=predictive method=joback, from the Tb below]
+Tc          847.03;      // K   [origin=predictive method=joback, from the Tb below]
 Pc          39.456;      // bar [origin=predictive method=joback]
 omega       0.6693;      // -   [origin=derived method=lee-kesler]
 Tb          600.90;      // K   [origin=derived method=vapour-pressure law]
@@ -18,27 +18,27 @@ HvapTb      52981.0;      // J/mol [origin=derived method=Clapeyron]
 vaporPressure
 {
     model         Antoine;   // network, indicative only: boiling point within 25 K for half of the compounds
-    coefficients  (4.2210808  2318.4516  -50.8951);
+    coefficients  (4.2210791  2318.452  -50.8951);
     Trange        (200.0  620.9);
 }
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1510.7875 -1.0038266 0.00026905102);
+    coefficients  (1510.7828 -1.0038095 0.00026904332);
     Trange        (200.0  600.9);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
-    coefficients  (0  0  5.069805  0.00168743  0);
+    coefficients  (0  0  5.0698082  0.00168742  0);
     Trange        (200.0  600.9);
 }
 liquidViscosity
 {
     chemsepEq101   // network, screening only
     {
-        A     -10.979915;
-        B     1704.4055;
+        A     -10.979918;
+        B     1704.4073;
         C     0;
         D     0;
         E     1;
@@ -52,8 +52,8 @@ liquidThermalConductivity
     {
         A     0;
         B     0;
-        C     -1.867052;
-        D     -0.00033235;
+        C     -1.8670552;
+        D     -0.00033234;
         E     0;
         Tmin  200.0;
         Tmax  600.9;
@@ -61,10 +61,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only
 {
-    A     0.067350453;
+    A     0.067350665;
     B     0;
     Tc    924.45;
-    n     0.97921;
+    n     0.979215;
     Tmin  200.0;
     Tmax  600.9;
 }

@@ -10,32 +10,32 @@ reviewStatus interim;
 InChIKey    HGPDWMTUQRNTQT-UHFFFAOYSA-N;
 MW          300.635;      // g/mol [origin=calculated method=formula-sum]
 Tb          442.62;      // K   [origin=derived method=vapour-pressure law]
-HvapTb      40717.5;      // J/mol [origin=derived method=Clapeyron]
+HvapTb      40717.6;      // J/mol [origin=derived method=Clapeyron]
 
 vaporPressure
 {
     model         Antoine;   // network anchored to measurements
-    coefficients  (4.2779335  1681.2784  -49.0836);
+    coefficients  (4.2779391  1681.2813  -49.0834);
     Trange        (200.0  462.6);
 }
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (1510.9351 -2.0015032 0.00097350373);
+    coefficients  (1510.9351 -2.0015032 0.00097350374);
     Trange        (200.0  442.6);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
-    coefficients  (0  0  5.8029072  0.00154167  0);
+    coefficients  (0  0  5.8029114  0.00154166  0);
     Trange        (200.0  442.6);
 }
 liquidViscosity
 {
     chemsepEq101   // network, screening only
     {
-        A     -12.371922;
-        B     1878.5391;
+        A     -12.371905;
+        B     1878.5327;
         C     0;
         D     0;
         E     1;
@@ -49,7 +49,7 @@ liquidThermalConductivity
     {
         A     0;
         B     0;
-        C     -1.4775574;
+        C     -1.4775594;
         D     -0.00200383;
         E     0;
         Tmin  200.0;
@@ -58,10 +58,10 @@ liquidThermalConductivity
 }
 surfaceTension   // network, screening only
 {
-    A     0.097576503;
+    A     0.097575739;
     B     0;
     Tc    680.96;
-    n     2.38924;
+    n     2.38923;
     Tmin  200.0;
     Tmax  442.6;
 }

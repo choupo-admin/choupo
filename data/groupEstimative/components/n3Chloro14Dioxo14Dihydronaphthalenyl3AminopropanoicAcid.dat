@@ -31,12 +31,12 @@ liquidDensity
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
-    coefficients  (0  0  5.8610115  0.00096765  0);
+    coefficients  (0  0  5.8610125  0.00096765  0);
     Trange        (421.1  615.9);
 }
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.074716746;
+    A     0.074716671;
     B     0;
     Tc    947.53;
     n     1.59211;

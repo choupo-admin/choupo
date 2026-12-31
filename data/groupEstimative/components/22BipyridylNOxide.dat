@@ -15,14 +15,8 @@ HvapTb      53974.7;      // J/mol [origin=derived method=Clapeyron]
 vaporPressure
 {
     model         Antoine;   // network, indicative only: boiling point within 25 K for half of the compounds
-    coefficients  (4.4513077  2304.7279  -54.9604);
+    coefficients  (4.4513073  2304.7277  -54.9604);
     Trange        (200.0  593.4);
-}
-liquidDensity
-{
-    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
-    coefficients  (1656.122 -1.284088 0.00039301796);
-    Trange        (200.0  573.4);
 }
 liquidViscosity
 {

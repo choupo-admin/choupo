@@ -11,12 +11,6 @@ CAS         7235-40-7;
 InChIKey    OENHQHLEOONYIE-JLTXGRSLSA-N;
 MW          536.888;      // g/mol [origin=calculated method=formula-sum]
 Tm          456.00;      // K   [origin=measured]
-liquidDensity
-{
-    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
-    coefficients  (1314.4713 -1.1887508 0.00038948255);
-    Trange        (456.0  550.0);
-}
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only

@@ -31,7 +31,7 @@ liquidDensity
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance
-    coefficients  (0  0  5.5359945  0.00133864  0);
+    coefficients  (0  0  5.5359953  0.00133865  0);
     Trange        (260.0  518.4);
 }
 liquidViscosity
@@ -53,8 +53,8 @@ liquidThermalConductivity
     {
         A     0;
         B     0;
-        C     -1.524902;
-        D     -0.0013366;
+        C     -1.5248998;
+        D     -0.00133661;
         E     0;
         Tmin  260.0;
         Tmax  518.4;

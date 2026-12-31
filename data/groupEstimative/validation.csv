@@ -1,0 +1,36 @@
+property,method,class,compounds,median_error,p90_error,unit,sample
+liquidDensity,network,project tolerance,659,0.933,2.49,%,compounds kept out of the training
+liquidDensity,network,screening,160,1.69,5.3,%,compounds kept out of the training
+liquidViscosity,network,project tolerance,437,6.67,32.6,%,compounds kept out of the training
+liquidViscosity,network,screening,192,14.4,73,%,compounds kept out of the training
+surfaceTension,network,project tolerance,282,2.47,8.51,%,compounds kept out of the training
+surfaceTension,network,screening,93,4.89,15.9,%,compounds kept out of the training
+surfaceTension,network,wider screening,10,18.8,40.9,%,compounds kept out of the training
+liquidThermalConductivity,network,project tolerance,158,2.37,7.7,%,compounds kept out of the training
+liquidThermalConductivity,network,screening,38,3.48,10.7,%,compounds kept out of the training
+liquidThermalConductivity,network,wider screening,26,8.74,19.9,%,compounds kept out of the training
+liquidHeatCapacity,network,project tolerance,303,2.26,6.44,%,compounds kept out of the training
+liquidHeatCapacity,network,screening,80,3.28,10.9,%,compounds kept out of the training
+Tb,GRAPPA network,predicted Tb below 400 K,1123,2.19,9.71,K,measured compounds; those the network was trained on are not known
+Tb,GRAPPA network,predicted Tb 400-500 K,1978,3.26,13.2,K,measured compounds; those the network was trained on are not known
+Tb,GRAPPA network,predicted Tb 500-600 K,1269,6.4,23.9,K,measured compounds; those the network was trained on are not known
+Tb,GRAPPA network,predicted Tb 600-650 K,176,11,60.8,K,measured compounds; those the network was trained on are not known
+Tb,GRAPPA network,predicted Tb 650-700 K,66,23.8,93.5,K,measured compounds; those the network was trained on are not known
+Tb,GRAPPA network,predicted Tb 700-750 K,20,34,70.5,K,measured compounds; those the network was trained on are not known
+Tb,joback,predicted Tb below 400 K,1185,11.7,39.7,K,measured compounds; some may be in the published fit
+Tb,joback,predicted Tb 400-500 K,1794,12.1,40.8,K,measured compounds; some may be in the published fit
+Tb,joback,predicted Tb 500-600 K,1208,21.8,55.3,K,measured compounds; some may be in the published fit
+Tb,joback,predicted Tb 600-650 K,201,43.9,86.4,K,measured compounds; some may be in the published fit
+Tb,joback,predicted Tb 650-700 K,114,62.4,111,K,measured compounds; some may be in the published fit
+Tc,"joback, Tb of the record",Tb below 400 K,521,0.851,2.85,%,measured compounds; some may be in the published fit
+Pc,"joback, network record",Tb below 400 K,498,4.77,16,%,measured compounds; some may be in the published fit
+Tc,"joback, Tb of the record",Tb 400-500 K,395,1.16,4.58,%,measured compounds; some may be in the published fit
+Pc,"joback, network record",Tb 400-500 K,372,3.43,16.2,%,measured compounds; some may be in the published fit
+Tc,"joback, Tb of the record",Tb 500-600 K,161,1.67,7.13,%,measured compounds; some may be in the published fit
+Pc,"joback, network record",Tb 500-600 K,149,4.63,14.6,%,measured compounds; some may be in the published fit
+Tc,"joback, Tb of the record",Tb 600-750 K,50,2.16,6.62,%,measured compounds; some may be in the published fit
+Pc,"joback, network record",Tb 600-750 K,51,6.84,14.2,%,measured compounds; some may be in the published fit
+omega,any prediction,all,0,,,,no validation yet
+idealGasHeatCapacity,any prediction,all,0,,,,no validation yet
+standardThermochemistry,any prediction,all,0,,,,no validation yet
+HvapTb,any prediction,all,0,,,,no validation yet

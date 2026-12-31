@@ -9,12 +9,6 @@ formula     C7H14O6;
 reviewStatus interim;
 InChIKey    DSCFFEYYQKSRSV-QQABCQGCSA-N;
 MW          194.183;      // g/mol [origin=calculated method=formula-sum]
-liquidDensity
-{
-    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
-    coefficients  (2203.7258 -2.8723375 0.0013283927);
-    Trange        (200.0  550.0);
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // network, screening only at 298.15 K; group-contribution shape

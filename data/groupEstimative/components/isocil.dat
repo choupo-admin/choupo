@@ -9,12 +9,6 @@ formula     C8H11BrN2O2;
 reviewStatus interim;
 InChIKey    PSYBGEADHLUXCS-UHFFFAOYSA-N;
 MW          247.092;      // g/mol [origin=calculated method=formula-sum]
-liquidDensity
-{
-    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
-    coefficients  (1929.364 -2.0604458 0.00081834009);
-    Trange        (200.0  550.0);
-}
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
     A     0.10819155;

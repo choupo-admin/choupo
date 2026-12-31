@@ -14,7 +14,7 @@ Tm          463.95;      // K   [origin=measured]
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (2152.7665 -2.4818431 0.00097427575);
+    coefficients  (2152.7609 -2.4818211 0.00097426263);
     Trange        (463.9  550.0);
 }
 idealGasHeatCapacity

@@ -9,12 +9,6 @@ formula     C24H26O6;
 reviewStatus interim;
 InChIKey    GEPSNGQKRLULHW-UHFFFAOYSA-N;
 MW          410.466;      // g/mol [origin=calculated method=formula-sum]
-liquidDensity
-{
-    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
-    coefficients  (1622.6426 -1.5164005 0.00054241969);
-    Trange        (200.0  550.0);
-}
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only

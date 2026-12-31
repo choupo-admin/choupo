@@ -10,12 +10,6 @@ reviewStatus interim;
 CAS         119-90-4;
 InChIKey    JRBJSXQPQWSCCF-UHFFFAOYSA-N;
 MW          244.294;      // g/mol [origin=calculated method=formula-sum]
-liquidDensity
-{
-    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
-    coefficients  (1769.846 -1.8718471 0.0006966842);
-    Trange        (420.0  550.0);
-}
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only

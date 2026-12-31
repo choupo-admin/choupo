@@ -9,26 +9,20 @@ formula     C60H120;
 reviewStatus interim;
 InChIKey    BIKNBCLBACEKIM-UHFFFAOYSA-N;
 MW          841.620;      // g/mol [origin=calculated method=formula-sum]
-liquidDensity
-{
-    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
-    coefficients  (1110.7704 -1.3207362 0.000569755);
-    Trange        (200.0  550.0);
-}
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
-    coefficients  (0  0  7.3227501  0.00097681  0);
+    coefficients  (0  0  7.3227475  0.00097679  0);
     Trange        (200.0  550.0);
 }
 liquidThermalConductivity
 {
-    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 24 molecules kept out of the training
+    chemsepEq16   // network, screening only: the five networks disagree more than usual here; checked on 26 molecules kept out of the training
     {
         A     0;
         B     0;
-        C     -1.048719;
-        D     -0.001845;
+        C     -1.048755;
+        D     -0.0018449;
         E     0;
         Tmin  200.0;
         Tmax  550.0;

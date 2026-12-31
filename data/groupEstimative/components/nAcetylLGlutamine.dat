@@ -25,6 +25,6 @@ vaporPressure
 liquidDensity
 {
     model         polynomial;   // network, screening only
-    coefficients  (2119.9075 -2.7081519 0.0011067817);
+    coefficients  (2119.9153 -2.7082008 0.0011068131);
     Trange        (472.2  676.2);
 }

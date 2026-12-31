@@ -4627,21 +4627,16 @@ Above 650\,K the error is systematic, towards high values.  A record between
 no vapour pressure, $T_b$, $P_c$ or $\omega$.
 
 A liquid property is withheld when the five networks disagree more than they do
-for 95\,\% of the calibration compounds.  For three properties the limit is
-wider, after a check on molecules kept out of the training; the record then says
-so, with the number of molecules:
-\begin{center}
-\begin{tabular}{lrrrr}
-\hline
-property & limit & molecules & median error & largest error \\
-\hline
-thermal conductivity & $2\times$   & 24 & 9.4\,\% & 45\,\% \\
-density              & $1.5\times$ & 11 & 2.2\,\% & 4.9\,\% \\
-surface tension      & $1.5\times$ & 10 & 19\,\%  & 47\,\% \\
-\hline
-\end{tabular}
-\end{center}
-These samples are small: the values serve screening, not design.
+for 95\,\% of the calibration compounds.  The limit is twice that for thermal
+conductivity and 1.5 times that for surface tension, after a check on compounds
+kept out of the training: 26 of 26 and 10 of 10 were within twice the tolerance
+of 30\,\%.  These samples are small: the values serve screening, not design.
+Density failed the same check (21 of 25) and keeps the usual limit.
+
+The file \code{data/groupEstimative/validation.csv} gives, by property, method and
+class or range, the number of compounds, the median error and the 90th
+percentile.  They describe the method on a set of compounds: the error of one
+predicted value stays unknown until that compound is measured.
 
 The records that rest on the Joback groups alone are worse for heavy compounds:
 median error 11 to 19\,K up to 600\,K, 43\,K at 600--650\,K, 60\,K at

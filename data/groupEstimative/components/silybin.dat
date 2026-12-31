@@ -9,9 +9,3 @@ formula     C25H22O10;
 reviewStatus interim;
 InChIKey    SEBFKMXJBCUCAI-HKTJVKLFSA-N;
 MW          482.441;      // g/mol [origin=calculated method=formula-sum]
-liquidDensity
-{
-    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
-    coefficients  (3370.0332 -6.3645615 0.0038601946);
-    Trange        (200.0  550.0);
-}

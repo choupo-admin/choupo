@@ -9,9 +9,3 @@ formula     C21H26N6O5;
 reviewStatus interim;
 InChIKey    ZPTWIIJWPCVZNH-IRXDYDNUSA-N;
 MW          442.476;      // g/mol [origin=calculated method=formula-sum]
-liquidDensity
-{
-    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
-    coefficients  (3167.7552 -6.3839658 0.0040542514);
-    Trange        (200.0  550.0);
-}

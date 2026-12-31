@@ -9,12 +9,6 @@ formula     C23H32O4;
 reviewStatus interim;
 InChIKey    VPGRYOFKCNULNK-ACXQXYJUSA-N;
 MW          372.505;      // g/mol [origin=calculated method=formula-sum]
-liquidDensity
-{
-    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
-    coefficients  (1397.0664 -0.98657692 0.00028133157);
-    Trange        (200.0  550.0);
-}
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance

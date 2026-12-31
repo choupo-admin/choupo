@@ -16,18 +16,12 @@ Tm          438.90;      // K   [origin=measured]
 vaporPressure
 {
     model         Antoine;   // network, indicative only: boiling point within 25 K for half of the compounds
-    coefficients  (4.1360204  2670.7317  -55.7977);
+    coefficients  (4.136023  2670.7321  -55.7976);
     Trange        (438.9  722.4);
-}
-liquidDensity
-{
-    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
-    coefficients  (1961.3952 -1.5639458 0.00045143697);
-    Trange        (438.9  702.4);
 }
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
-    coefficients  (0  0  5.1665755  0.0023043  0);
+    coefficients  (0  0  5.1665809  0.00230428  0);
     Trange        (438.9  702.4);
 }

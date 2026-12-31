@@ -21,12 +21,6 @@ vaporPressure
     coefficients  (4.6610607  2018.7178  -77.9342);
     Trange        (200.0  531.6);
 }
-liquidDensity
-{
-    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
-    coefficients  (1480.0492 -1.4104446 0.00051812024);
-    Trange        (200.0  511.6);
-}
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, screening only
@@ -38,7 +32,7 @@ liquidViscosity
     chemsepEq101   // network, screening only
     {
         A     -13.654413;
-        B     2539.1345;
+        B     2539.1343;
         C     0;
         D     0;
         E     1;
@@ -48,10 +42,10 @@ liquidViscosity
 }
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
-    A     0.068035538;
+    A     0.068036063;
     B     0;
     Tc    787.03;
-    n     1.22472;
+    n     1.22473;
     Tmin  200.0;
     Tmax  511.6;
 }

@@ -10,12 +10,6 @@ reviewStatus interim;
 InChIKey    HAWSQZCWOQZXHI-FQEVSTJZSA-N;
 MW          364.357;      // g/mol [origin=calculated method=formula-sum]
 Tm          467.15;      // K   [origin=measured]
-liquidDensity
-{
-    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
-    coefficients  (2059.5659 -2.4890986 0.0010108746);
-    Trange        (467.1  550.0);
-}
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
     A     0.15506435;

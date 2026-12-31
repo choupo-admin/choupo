@@ -9,12 +9,6 @@ formula     C27H23ClN4O3S;
 reviewStatus interim;
 InChIKey    PRMLATCVQIBYFL-UHFFFAOYSA-N;
 MW          519.016;      // g/mol [origin=calculated method=formula-sum]
-liquidDensity
-{
-    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
-    coefficients  (1754.2712 -1.9292724 0.00073755404);
-    Trange        (430.0  550.0);
-}
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
     A     0.12035268;

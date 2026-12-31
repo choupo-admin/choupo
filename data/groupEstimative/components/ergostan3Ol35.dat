@@ -9,12 +9,6 @@ formula     C28H50O;
 reviewStatus interim;
 InChIKey    PNSWSBWRTBNWNG-RKVDDWOGSA-N;
 MW          402.707;      // g/mol [origin=calculated method=formula-sum]
-liquidDensity
-{
-    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
-    coefficients  (1224.0578 -0.83445164 0.00022075643);
-    Trange        (420.0  550.0);
-}
 liquidHeatCapacity
 {
     model         chemsepCp16;   // network, expected within the project tolerance

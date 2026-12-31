@@ -38,8 +38,8 @@ liquidViscosity
 {
     chemsepEq101   // measured-fit
     {
-        A     -11.481401;
-        B     1513.4802;
+        A     -11.481403;
+        B     1513.4807;
         C     0;
         D     0;
         E     1;

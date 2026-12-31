@@ -11,12 +11,6 @@ CAS         1128-23-0;
 InChIKey    SXZYCXMUPBBULW-SKNVOMKLSA-N;
 MW          178.140;      // g/mol [origin=calculated method=formula-sum]
 Tm          458.96;      // K   [origin=measured]
-liquidDensity
-{
-    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
-    coefficients  (2175.2089 -2.5947465 0.001045897);
-    Trange        (459.0  550.0);
-}
 idealGasHeatCapacity
 {
     model         polynomial;   // network, screening only at 298.15 K; group-contribution shape

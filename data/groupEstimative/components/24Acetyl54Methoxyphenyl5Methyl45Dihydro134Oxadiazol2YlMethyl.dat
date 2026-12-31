@@ -9,12 +9,6 @@ formula     C28H26N4O4S;
 reviewStatus interim;
 InChIKey    CACMNGAVFRIFEO-UHFFFAOYSA-N;
 MW          514.600;      // g/mol [origin=calculated method=formula-sum]
-liquidDensity
-{
-    model         polynomial;   // network, screening only: the five networks disagree more than usual here; checked on 11 molecules kept out of the training
-    coefficients  (1772.3806 -2.0617851 0.00087467957);
-    Trange        (200.0  550.0);
-}
 surfaceTension   // network, screening only: the five networks disagree more than usual here; checked on 10 molecules kept out of the training
 {
     A     0.17250262;
