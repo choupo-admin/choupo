@@ -280,7 +280,7 @@ void Component::readDissociation(const DictPtr& d)
         for (const auto& m : aqueousMapping_)
         {
             const std::string& k = m.species.key;
-            if (k == "H2O" || k == "water") continue;
+            if (k == "H2O") continue;
             nu_ += m.nu;
         }
         hasNu_ = nu_ > 0.0;
