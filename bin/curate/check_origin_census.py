@@ -159,13 +159,13 @@ def derived_failures(rel, body):
     for name, blk in sub_blocks(body):
         if not re.search(r"^\s*origin\s+derived\s*;", split_levels(blk), re.M):
             continue
-        if not re.search(r'^\s*method\s+"[^"]+"\s*;', blk, re.M):
+        if not re.search(r'(?:^|;)\s*method\s+"[^"]+"\s*;', blk, re.M):
             out.append("%s: `%s` is `origin derived;` with no `method \"...\";` -- "
                        "the stated method is what makes a value derived" % (rel, name))
         #  A value computed from the record's own predicted properties (Tb from the
         #  vapour-pressure law, omega from Tc and Pc) has no measured input to name:
         #  it states its confidence, and check_predicted_catalogue holds it.
-        if re.search(r"^\s*confidence\s+\w+\s*;", blk, re.M) and not re.search(r"inputs\s*\(", blk):
+        if re.search(r"(?:^|;)\s*confidence\s+\w+\s*;", blk, re.M) and not re.search(r"inputs\s*\(", blk):
             continue
         im = re.search(r"inputs\s*\(", blk)
         ins = []
