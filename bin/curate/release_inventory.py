@@ -205,17 +205,22 @@ def parse_cff(text: str) -> dict:
 
 #  What a first distillation run reads of a pure compound; the groups give the activity coefficients.
 DISTILLATION = {"Tb", "vaporPressure", "HvapTb", "idealGasHeatCapacity", "Tc", "Pc", "omega", "unifac"}
+PROPERTIES = {"Tb", "Tm", "Tc", "Pc", "omega", "HvapTb", "vaporPressure", "liquidDensity", "liquidHeatCapacity",
+              "liquidViscosity", "liquidThermalConductivity", "surfaceTension", "idealGasHeatCapacity",
+              "standardThermochemistry"}
 
 
 def predicted_keys() -> list:
-    """The top-level keys of each predicted record, plus `unifac` when its groups block has that list."""
+    """The top-level keys of each predicted record that holds a property, plus `unifac` when its groups block has that list."""
     out = []
     for path in sorted((ROOT / "data/groupEstimative/components").glob("*.dat")):
         text = path.read_text(encoding="utf-8")
         keys = set(re.findall(r"^(\w+)", text, re.M))
         if re.search(r"^\s+unifac\s*\(", text, re.M):
             keys.add("unifac")
-        out.append(keys)
+        #  a record with an identity and no property is not counted: nothing can be computed from it
+        if keys & PROPERTIES:
+            out.append(keys)
     return out
 
 
