@@ -17,6 +17,8 @@ aliases
     chlorine               Cl2;
     ethene                 ethylene;
     ethyne                 acetylene;
+    hmimNTf2               C6mimNTf2;
+    hmimTf2N               C6mimNTf2;
     hydrogen               H2;
     hydrogenPeroxide       H2O2;
     methane                CH4;

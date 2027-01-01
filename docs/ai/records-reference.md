@@ -208,73 +208,67 @@ liquidHeatCapacity
 }
 ```
 
-Complete record (`data/standards/components/CO2.dat`, comments removed):
+Complete record (`data/standards/components/Cl2.dat`, comments removed):
 
 ```
-name        CO2;
-formula     CO2;
-noncondensable true;
-CAS         124-38-9;
+name        Cl2;
+formula     Cl2;
+CAS         7782-50-5;
 role        solute;
-MW          44.010;
-Tc          304.13;
-Pc          73.83;
-omega       0.225;
-Tb          194.65;
-HvapTb      25230;
-Vliq        4.70e-5;
-VliqT       273.15;
-solubilityParameter 14560;
-diffusionVolume  26.9;
+MW          70.906;
+Tc          416.90;
+Pc          79.91;
+omega       0.090;
+Tb          239.18;
+HvapTb      20410;
+Vliq        4.50e-5;
+VliqT       239.18;
+solubilityParameter 17360;
 standardThermochemistry
 {
-    dHf_298   -393520.0;
-    s_298     213.790;
+    dHf_298    0.0;
+    s_298      223.08;
 }
 vaporPressure
 {
     model         Antoine;
-    coefficients  (6.81228   1301.679   -3.494);
-    Trange        (154  204);
+    coefficients  (4.06280   861.340   -26.82);
+    Trange        (176.31  255.79);
 }
 idealGasHeatCapacity
 {
     model         polynomial;
-    coefficients  (19.80   7.344e-2   -5.602e-5   1.715e-8);
+    coefficients  (33.49   1.86e-2   -1.69e-5   5.9e-9);
     Trange        (250  1500);
 }
-liquidHeatCapacity
-{
-    model         polynomial;
-    coefficients  (90.0);
-}
-aliases ( carbonDioxide );
-aqueousSpeciation  carbonate;
-aqueousMapping ( { species HCO3; nu 1; } { species H; nu 1; } );
+aliases ( chlorine );
 cosmo
 {
-    LVPP-HFTZVP-2018
+    VT2005
     {
         model       COSMOSAC;
-        variant     "LVPP-HFTZVP-2018";
-        protocol    "LVPP-18.07 GAMESS HF/TZVP; r_av 1.4 A; f_decay 3.57; d in A; sigma = q/a";
-        source      "LVPP sigma-profile database release 18.07 (github.com/lvpp/sigma, asset HF_TZVP.zip, sha256 bd17aaeebb430641...), file CARBON_DIOXIDE.gout; MIT License, Copyright (c) 2017 LVPP; cite Ferrarini, Flores, Muniz & Soares, AIChE J. 64 (2018) 3443, doi:10.1002/aic.16194, and doi:10.5281/zenodo.3613786; identity: InChIKey CURLTUGMZLYLDI-UHFFFAOYSA-N (full match); formula CO2; resolved by thirdParty/thermoml/identity.json (PubChem and CACTUS agree)";
-        derivation  "segment areas, charges and the cavity volume are LVPP's (GAMESS HF/TZVP COSMO output); `area` is the sum of LVPP's segment areas as binned (GAMESS's printed cavity area agrees within its 2-decimal rounding); the 51-point profile is COMPUTED BY CHOUPO from LVPP's surface segments by bin/curate/lvpp_sigma_profile.py under the protocol above (Bell et al. 2020 Eq. 4 averaging, sigma = q/a, area split linearly between grid nodes)";
-        licence     MIT;
-        installed   true;
-        area        65.051554;
-        volume      46.77;
-        sigmaProfile  (
-               0.000000     0.000000     0.000000     0.000000     0.000000     0.000000
-               0.000000     0.000000     0.000000     0.000000     0.000000     0.000000
-               0.000000     0.000000     0.020733     8.028723     3.887955     5.212609
-               3.104851     0.000000     2.188619     3.095591     0.000000     0.000000
-               4.913383     0.446335     0.000000     2.058378     7.299824     0.743315
-               0.124291     6.008387    10.392759     7.525801     0.000000     0.000000
-               0.000000     0.000000     0.000000     0.000000     0.000000     0.000000
-               0.000000     0.000000     0.000000     0.000000     0.000000     0.000000
-               0.000000     0.000000     0.000000
-        );
+        variant     "2002";
+        source      "VT-2005 sigma-profile database (Mullins et al., Ind. Eng. Chem. Res. 45 (2006) 4389; DFT-COSMO), file VT2005-0396-PROF.txt bundled in usnistgov/COSMOSAC; CAS 7782-50-5";
+        licence     externalRestricted;
+        installed   false;
+    }
+}
+uniquac
+{
+    r   1.6982;
+    q   1.5559;
+}
+provenance
+{
+    uniquac
+    {
+        origin        predicted;
+        method        "Bondi van der Waals volume Vw and area Aw of one MMFF-optimised 3D conformer of the SMILES ClCl (RDKit DoubleCubicLatticeVolume, probe radius 0, Bondi radii); r = 1.003 Vw / 15.17 cm3/mol, q = 1.023 Aw / 2.5e9 cm2/mol, the factors the median ratio to the group-sum r and q of 440 catalogue records";
+        methodVersion "RDKit 2026.09.3; calibration 2026-12-25";
+        from          ( SMILES );
+        citation      "Bondi, J. Phys. Chem. 68 (1964) 441, doi:10.1021/j100785a001 (radii, volumes and areas); Abrams & Prausnitz, AIChE J. 21 (1975) 116, doi:10.1002/aic.690210115 (the normalisation of r and q)";
+        uncertainty   "against the 440 group-sum records: r median 1.3 %, 90th percentile 8 %; q median 2.7 %, 90th percentile 13 %";
+        reviewStatus  unreviewed;
     }
 }
 ```

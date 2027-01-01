@@ -33,7 +33,9 @@ def main():
     stems = {f[:-4] for f in [p.name for p in catalogue.paths()] if f.endswith(".dat")}
     amap = {}            # alias -> canonical stem
     errors = []
-    for stem in sorted(stems):
+    #  The reviewed records only: a predicted record's other names are free text, for
+    #  the browser's search, and not words a case can write.
+    for stem in sorted(p.stem for p in catalogue.reviewed()):
         text = open(os.path.join(COMP, stem + ".dat"), encoding="utf-8", errors="replace").read()
         m = ALIAS_RE.search(text)
         if not m:

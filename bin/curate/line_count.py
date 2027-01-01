@@ -81,8 +81,7 @@ def main():
     for k, v in sorted(c["buckets"].items(), key=lambda kv: -kv[1]["lines"]):
         print(f"{v['label']:42s} {v['files']:7,d} files {v['lines']:11,d} lines")
     print(f"{'TOTAL':42s} {c['totalFiles']:7,d} files {c['totalLines']:11,d} lines")
-    print(f"line_count: OK -- {c['definition']}; {c['groupEstimateCompounds']:,d} "
-          "group-contribution estimate compounds among the data.")
+    print(f"line_count: OK -- {c['definition']}.")
     return 0
 
 
