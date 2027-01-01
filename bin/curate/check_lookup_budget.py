@@ -38,10 +38,9 @@ catalogue_ladder) and holds, from the result JSON they print:
       archiveSha256, extractionFilter, fitAAD) are listed under
       `announcedAbsent` on a record card and are never filled (no line
       starts with one of them).
-  (g) COMPONENTS: the same record by name and by CAS; a lake-only compound
-      is tier estimateLake, says "not reviewed" and prints none of its
-      estimated values (Tc, Pc, Tb read from the lake row); an unknown is
-      tier none with no digits.
+  (g) COMPONENTS: the same record by name and by CAS; the card of a compound
+      of predicted values says how sure each one is and prints none of them
+      (Tc, Pc, Tb read from its record); an unknown is tier none with no digits.
   (h) THE GRAMMAR REFUSES: a pair of the same component twice exits non-zero.
   (i) SOURCE: the card is parsed back by the engine's own dictionary reader
       before it is published, and fit to the budget by the one function
@@ -68,6 +67,7 @@ import sys
 import tempfile
 import shutil
 import case_records  # noqa: E402
+import catalogue  # noqa: E402
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -78,7 +78,6 @@ PROV_STALE = ROOT / "tutorials/props/molecular/pairLookup03_provenance_stale_sea
 HDR = ROOT / "src/propertyOps/CatalogueLookup.H"
 SRC = ROOT / "src/propertyOps/CatalogueLookup.cpp"
 NOTE = ROOT / "docs/design/the-evidence-card.md"
-LAKE = ROOT / "data/groupEstimative/compounds.csv"
 
 fails = []
 
@@ -185,7 +184,7 @@ def main():
     for need in ("p_curated", "p_regressed", "p_estimate", "p_none"):
         if need not in pairs:
             fail(f"the witness published no card for {need}")
-    for need in ("c_name", "c_cas", "c_lake", "c_none"):
+    for need in ("c_name", "c_cas", "c_pred", "c_none"):
         if need not in comps:
             fail(f"the witness published no card for {need}")
     if fails:
@@ -230,7 +229,7 @@ def main():
 
     # ---- (d) unknown pair -----------------------------------------------------
     non = pairs["p_none"]
-    body = no_identity(non["card"]).replace("1Pentadecanol", "").replace("archiveSha256", "")
+    body = no_identity(non["card"]).replace("archiveSha256", "")
     if non["tier"] != "none":
         fail("(d) the unknown pair is not tier none")
     if re.search(r"\d", body):
@@ -271,22 +270,18 @@ def main():
         fail("(g) ethanol by name/CAS is not tier catalogue")
     elif rec_of(comps["c_name"]["card"]) != rec_of(comps["c_cas"]["card"]):
         fail("(g) the name and the CAS resolved to different records")
-    lake = comps["c_lake"]
-    if lake["tier"] != "estimateLake":
-        fail("(g) 1Pentadecanol is not tier estimateLake")
-    if "not reviewed" not in lake["card"].lower():
-        fail("(g) the lake card does not say `not reviewed`")
-    row = None
-    for ln in LAKE.read_text().splitlines():
-        if "629-76-5" in ln:
-            row = ln
-            break
-    if row is None:
-        fail("(g) the lake row of 1-pentadecanol is missing; the witness cannot be checked")
-    else:
-        for v in ("793.74", "634.98", "1.0876", "15.188"):
-            if v in row and v in lake["card"]:
-                fail(f"(g) the lake card prints the estimated value {v}")
+    made = comps["c_pred"]
+    text = catalogue.path("1Pentadecanol").read_text(encoding="utf-8")
+    if not catalogue.predicted(text):
+        fail("(g) 1Pentadecanol is no longer a record of predicted values: choose another witness")
+    if made["tier"] != "catalogue":
+        fail("(g) 1Pentadecanol is not tier catalogue")
+    if "confidence" not in made["card"]:
+        fail("(g) the card of a predicted compound does not say how sure its values are")
+    for k in ("Tc", "Pc", "Tb"):
+        v = re.search(r"^%s\s+([\d.eE+-]+);" % k, text, re.M)
+        if v and has_token(made["card"], v.group(1)):
+            fail(f"(g) the card prints the predicted value of {k}, {v.group(1)}")
     cn = comps["c_none"]
     if cn["tier"] != "none" or re.search(r"\d", no_identity(cn["card"])):
         fail("(g) the unknown compound is not a number-free tier none")
@@ -354,7 +349,7 @@ def main():
     print(f"check_lookup_budget: OK  {len(sizes)} cards from the two witnesses, largest {mx} of"
           f" {budget} bytes; curated pair returns its source line and no coefficient, the"
           f" unknown pair and unknown compound return no number, UNIFAC says ESTIMATE, the"
-          f" lake compound prints no estimated value; NOT checked: the GUI reading, the"
+          f" predicted compound states its confidences and no value; NOT checked: the GUI reading, the"
           f" archive rung (slice b), the truth of a record's provenance")
     return 0
 

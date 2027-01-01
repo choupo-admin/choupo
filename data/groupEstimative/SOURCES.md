@@ -1,8 +1,8 @@
 # data/groupEstimative/ — provenance & licence manifest
 
-Most values here are MACHINE-ESTIMATED. A value marked `[origin=measured]` or a
-block marked `measured-fit` rests on published measurements. Cite the PRIMARY
-method per value; do not treat this tier as reference data.
+The component records are in `data/standards/components/`; the sources below apply
+to the values they hold that were predicted, and to the tables of this folder.
+Cite the PRIMARY method per value.
 
 ## compounds.csv (42078 rows)
 

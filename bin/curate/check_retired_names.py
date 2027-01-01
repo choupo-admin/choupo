@@ -77,7 +77,7 @@ COMP_PATTERNS = [
 
 comp_files = []
 comp_files += catalogue.paths()
-comp_files += (ROOT / "data" / "groupEstimative").rglob("*.dat")
+comp_files += (ROOT / "data" / "groupEstimative" / "salts").glob("*.dat")
 for f in (ROOT / "tutorials").rglob("*.dat"):
     parts = f.parts
     if "components" in parts and "constant" in parts:

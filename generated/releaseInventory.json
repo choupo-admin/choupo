@@ -3,9 +3,9 @@
   "latestRelease": "Choupo-2612",
   "latestReleasedAt": "2026-12-02",
   "catalogue": {
-    "components": 691,
-    "predictedComponents": 39565,
-    "predictedForDistillation": 21011,
+    "components": 41061,
+    "componentsWithProperties": 39642,
+    "componentsForDistillation": 20986,
     "aqueousSpecies": 251,
     "nrtlPairs": 794,
     "wilsonPairs": 790,

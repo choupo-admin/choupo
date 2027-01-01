@@ -53,25 +53,20 @@ so it is not a tutorial).
 | `curated` | `parameters/<model>/<a>-<b>.dat` exists (either order, any model directory except UNIFAC) | the paste-ready `source` entry, the model, the validity span, `origin`, `reviewStatus`, the record's citation |
 | `regressed` | the record names `fittedInCase` (Choupo's own regression) | the same, plus the case, the held-out verdict and AAD, the fit statistics, the studies by DOI |
 | `estimate` | no record, both components are in the catalogue with `groups.unifac` and every group is in the UNIFAC table | the line that selects UNIFAC, **said to be an ESTIMATE**, with the measured warning (weak for azeotropes and partial miscibility; DEV.md C219: it misses Perry Table 15-8 by 3-6 percentage points) |
-| `none` | nothing above | "I do not have this pair", why (which component is unknown or lake-only), and what the student can bring (measured data from a paper they read, for a `fitParameters` case: `docs/ai/validating-against-data.md`) |
+| `none` | nothing above | "I do not have this pair", why (which component is unknown), and what the student can bring (measured data from a paper they read, for a `fitParameters` case: `docs/ai/validating-against-data.md`) |
 
 The rung *"servable from the measurement archive but not yet fitted"* sits
 between `estimate` and `none` and is **slice (b)**: the card says, on the
-`none` tier, that it does not exist in this release.  A component that is only
-in the group-estimate lake is not a catalogue component: the pair is `none`
-and the card names it.
+`none` tier, that it does not exist in this release.  
 
 ### `componentLookup`
 
 A query resolves BY RECORD: a catalogue file name, then a declared alias
-(`components/ALIASES`), then a CAS read from a record's `CAS` line; then an
-exact match on a name, CAS or alias column of the group-estimate lake
-(`data/groupEstimative/compounds.csv`).  Never by similarity.
+(`components/ALIASES`), then a CAS.  Never by similarity.
 
 | tier | the card |
 |---|---|
-| `catalogue` | identity (name, CAS, formula, MW), the record path, `reviewStatus`, which properties the record **has** and which it **lacks**, the vapour-pressure model and its `Trange`, the UNIFAC groups. Never the property values: they are in the record and a case uses the name. |
-| `estimateLake` | identity and UNIFAC groups (facts) and which estimated columns exist; **"not reviewed"** and no estimated value |
+| `catalogue` | identity (name, CAS, formula, MW), the record path, `reviewStatus`, which properties the record **has** and which it **lacks**, the confidence of each value whose record states one, the vapour-pressure model and its `Trange`, the UNIFAC groups. Never the property values: they are in the record and a case uses the name. |
 | `none` | "I do not have this compound" and what to bring |
 
 ## 3. The card — format

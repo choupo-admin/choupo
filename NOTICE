@@ -53,9 +53,8 @@ method, licence).  The third-party datasets bundled here, and their licences, ar
   the *values* (as distinct from the ChemSep simulator code) was not
   established, the bulk import is NOT redistributed.  It was moved to the
   private `data/local/` tier; where broad coverage is useful the release
-  instead provides Choupo's OWN group-contribution ESTIMATES under
-  `data/groupEstimative/` (self-generated Joback / Lee-Kesler values, clearly
-  flagged as estimates).  A case that needs such a pair supplies it locally
+  instead provides Choupo's OWN predicted values, each marked with its origin
+  and its confidence in the compound's record (`data/standards/components/`).  A case that needs such a pair supplies it locally
   or regresses it from its own data.  This retires the earlier "compiled
   under Artistic 2.0" attribution, which overstated the licence coverage of
   the values.  The three UNIQUAC pairs that DO ship are not part of that
@@ -214,8 +213,8 @@ redistributed via the MIT-licensed `thermo` package and stated as such in
 third-party numeric values" held for its estimated PROPERTIES and not for those
 three columns.  See `docs/legal/data-licensing-review-2026-08-11.md`.
 
-* Measured values in the predicted catalogue (data/groupEstimative/components/).
-  Constants marked `origin=measured` and laws marked `measured-fit` or `anchored`
+* Measured values beside predicted ones (data/standards/components/).
+  Values whose provenance says `origin measured` and laws that say `origin fitted`
   rest on measurements published in scientific articles; each names the DOI.
   Many were read through the NIST ThermoML Archive, acknowledged here with the
   two citations it asks for: NIST ThermoML Data Archive, doi:10.18434/mds2-2422;

@@ -93,18 +93,22 @@ it back and, when `./choupoBatch` is built, runs both and compares the results.
 Tc, Pc, vapour pressure are not in a mechanism and are not written; a gas
 species is written `role gasOnly;` (a radical or atom) or `role gasData;` (a closed-shell molecule), both below, a solid `role nonvolatile;`.
 
-**A compound absent from `data/standards/`: the predicted catalogue.**  About 41 000
-more compounds have a record in `data/groupEstimative/components/`, with constants
-estimated from the structure.  A case reads them only when it says so:
+**Predicted values.**  Every compound (about 41 000) has one record in
+`data/standards/components/`; no case has to ask for it.  In each record the
+`provenance` entry of a property states its `origin` (`measured`, `fitted`,
+`literature`, `derived`, `predictive`) and, independently, its `confidence`
+(`project`, `screening`, `indicative`; absent = not assessed).  A case may refuse the
+less certain values, at the top of `constant/thermoPhysPropDict`:
 
 ```
-components    ( ethanol 2Methoxypyridine );
-speciesTables ( predicted );
+acceptedConfidence project;    // or screening; default: indicative (all are used)
 ```
 
-The case, `data/standards/` and `data/local/` come first.  The run prints
-`[predicted]`; tell the user, and use the result for screening only.  A property
-absent from the record is one the prediction is not trusted for: do not invent it.
+The run prints `[predicted]` with the component, its predicted properties and their
+confidence: tell the user, and use `screening` or `indicative` values for a first look
+only.  A property absent from the record is one the prediction is not trusted for: do
+not invent it.  To find a compound, search `data/standards/componentIndex.tsv` (name,
+formula, CAS, InChIKey, aliases); never list the folder.
 
 **A radical is NOT a component (DEV.md 4c C458, 2026-11-21).**  This list holds
 substances a process handles as a pure phase (a liquid, a solid, a stable gas:

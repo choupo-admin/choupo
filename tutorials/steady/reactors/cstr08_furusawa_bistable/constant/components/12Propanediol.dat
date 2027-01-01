@@ -27,7 +27,7 @@
                       doi:10.1021/je060086x: density 1032.61 kg/m3 at
                       298.15 K (read from its ThermoML file), V = MW / rho.
 
-  ESTIMATED (the catalogue's own group-estimate record, Joback / Lee-Kesler):
+  ESTIMATED (from the molecule's groups, Joback / Lee-Kesler):
     Tc, Pc, omega, s_298 and the ideal-gas Cp.  On the liquid reference none
     of them reaches a number this case prints: the gas datum is no longer
     carried to the liquid with Watson's latent heat (which read Tc and, from

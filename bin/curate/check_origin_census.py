@@ -63,7 +63,8 @@ WHAT THIS GATE DOES **NOT** DO, stated so its OK line cannot imply it:
     `core/Origin.H` enum genuinely disagree, and no gate may settle that.
   * It does not judge whether any individual mark is RIGHT for its value.
   * It reads `data/standards/` only.  `data/local/` is private and gitignored;
-    `data/groupEstimative/` is the lake, whose own reform is a separate matter.
+    the records made by the prediction methods state origin AND confidence, held by
+    check_predicted_catalogue.
 
 SABOTAGE-VERIFIED 2026-09-03, three times.
 
@@ -268,7 +269,7 @@ def main():
           "whether `predictive` and `estimated` may collapse into one word is a "
           "scientific classification the contract and `core/Origin.H` disagree "
           "about, and is reserved; nor is any individual mark judged RIGHT for "
-          "its value; nor is data/local/ or the groupEstimative lake read.")
+          "its value; nor is data/local/ read.")
     return 0
 
 

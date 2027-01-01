@@ -4589,18 +4589,30 @@ there the two together are refused.  A steady isothermal reactor takes its duty
 from the enthalpies of its streams: it warns that a declared heat is not used.
 Gate \code{check\_predicted\_formation}.
 
-\subsubsection{The predicted catalogue}\label{sec:predicted-catalogue}
-A compound absent from \code{data/standards/components/} may have a record in
-\code{data/groupEstimative/components/}, whose constants are estimated from the
-structure of the molecule.  A case reads that catalogue only after declaring it:
+\subsubsection{Predicted values in the catalogue}\label{sec:predicted-catalogue}
+Every compound has one record, in \code{data/standards/components/}.  A record may
+hold measured values, laws fitted to measurements, and values predicted from the
+structure of the molecule; the entry of each property in \code{provenance} says
+which.  Two fields are independent:
+\begin{itemize}
+  \item \code{origin} --- how the number was produced: \code{measured},
+    \code{fitted}, \code{literature}, \code{derived}, \code{predictive};
+  \item \code{confidence} --- how far it may be trusted: \code{project} (errors
+    within the tolerance of a project calculation), \code{screening} (up to twice
+    that), \code{indicative} (an order of magnitude).  A measured value may have a
+    low confidence; a value with no \code{confidence} has not been assessed.
+\end{itemize}
+Where both exist, the record keeps the measured value and not the predicted one.
+Every compound is available to every case.  A case chooses the least confidence it
+accepts, at the top of \code{constant/thermoPhysPropDict}:
 \begin{verbatim}
-speciesTables ( predicted );
+acceptedConfidence project;     // or screening, or indicative (the default)
 \end{verbatim}
-A name is looked for in this order, and the first record found is the one used:
-the case, \code{data/standards/}, \code{data/local/}, the predicted catalogue.
-A prediction therefore never replaces a curated record or the user's own
-measurements.  The run prints \code{[predicted]} and the name of each component
-read from there; without the declaration the name is refused.
+A value below that level is absent from the case, and a calculation that needs it
+is refused, naming the component and the property.  The run prints
+\code{[predicted]} with each component whose predicted values it used and their
+confidence.  A name is looked for in the case, then in \code{data/standards/}, then
+in \code{data/local/}.
 
 A property the prediction is not trusted for is absent from the record, and a
 calculation that needs it is refused by name.  This is the case of the vapour
@@ -4646,7 +4658,7 @@ value from 700\,K.  These limits state where the prediction stops being
 reliable; a compound may well boil above them.
 
 Where a scientific article gives a measured critical temperature or pressure, the
-record carries it, marked \code{origin=measured} with the DOI of the article; a law
+record carries it, marked \code{origin measured} with the DOI of the article; a law
 fitted to measurements lists the DOI of each source.  Otherwise the critical
 temperature is Joback's ratio $T_b/T_c$ applied to the boiling
 point of the record, and the critical pressure is Joback's group sum, which

@@ -27,7 +27,7 @@ WHAT IT DOES NOT CHECK: how good the predictions are.
 
     reads: tutorials/props/compare/unifacDortmund01_ethanol_water_reduced_pressure
     reads: data/standards/parameters/UNIFAC2 data/standards/parameters/UNIFACDortmund2
-    reads: data/groupEstimative/components data/standards/components
+    reads: data/standards/components
     reads: test/excess_enthalpy_check.cpp
     reads: src/thermo/activityCoefficient/UNIFAC.cpp src/thermo/activityCoefficient/UNIFACDortmund.cpp
     reads: src/thermo/activityCoefficient/ActivityModel.H
@@ -46,7 +46,7 @@ import gatekit  # noqa: E402
 
 #  Read by name, and through the engine; the one walk is of gatekit's private copy (its g.csv).
 SCAN_ROOTS = ("src", "data/standards/parameters/UNIFAC2", "data/standards/parameters/UNIFACDortmund2",
-              "data/standards/components", "data/groupEstimative/components", "test/excess_enthalpy_check.cpp",
+              "data/standards/components", "test/excess_enthalpy_check.cpp",
               "tutorials/props/compare/unifacDortmund01_ethanol_water_reduced_pressure")
 
 NAME = "check_unifac_completed"
@@ -108,12 +108,9 @@ def gamma(model, T, a, b, x):
 
 
 def record_groups(component, key):
-    for home in ("standards", "groupEstimative"):
-        f = gatekit.repo / f"data/{home}/components/{component}.dat"
-        if f.exists():
-            u = re.search(rf"\b{key}\s*\((.*?)\)\s*;", re.sub(r"//[^\n]*", "", f.read_text()), re.S)
-            return {g: int(n) for g, n in re.findall(r"group\s+(\S+?);\s*count\s+(\d+)", u[1])} if u else {}
-    return {}
+    f = gatekit.repo / f"data/standards/components/{component}.dat"
+    u = re.search(rf"\b{key}\s*\((.*?)\)\s*;", re.sub(r"//[^\n]*", "", f.read_text()), re.S) if f.exists() else None
+    return {g: int(n) for g, n in re.findall(r"group\s+(\S+?);\s*count\s+(\d+)", u[1])} if u else {}
 
 
 def gibbs_helmholtz():

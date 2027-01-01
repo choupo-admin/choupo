@@ -24,7 +24,7 @@
       p_estimate   acetone + cyclo-      no pair record, both carry UNIFAC
                    hexane                groups: SAID to be an estimate, with
                                          the measured warning (DEV.md C219)
-      p_none       propylpyrrole +       no pair record, and one of the two has no
+      p_none       acetoneOxime +        no pair record, and one of the two has no
                    water                 UNIFAC groups: "I do not have this
                                          pair"
 
@@ -43,5 +43,5 @@ operations
     { name p_curated;   type pairLookup;  components ( ethanol water ); }
     { name p_regressed; type pairLookup;  components ( acetone ethanol ); }
     { name p_estimate;  type pairLookup;  components ( acetone cyclohexane ); }
-    { name p_none;      type pairLookup;  components ( 1Pentadecanol water ); }
+    { name p_none;      type pairLookup;  components ( acetoneOxime water ); }
 );

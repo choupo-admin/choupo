@@ -2878,7 +2878,9 @@ static ThermoPackage buildV2Dispatch(const DictPtr& v2, const Database& db,
                 //  so the installation home need not exist beside it.
                 if (!fs::is_directory(home) && !Choupo::records::sealed())
                     throw std::runtime_error("thermophysicalPropertySystem: speciesTables names '"
-                        + t + "', which is not a home under data/standards/thermoTables/.");
+                        + t + "', which is not a home under data/standards/thermoTables/."
+                        + (t == "predicted" ? "  Every compound is now in data/standards/components/:"
+                                              " delete `predicted` from the list." : ""));
                 tables.push_back(t);
             }
         Database::setSpeciesTables(tables);
