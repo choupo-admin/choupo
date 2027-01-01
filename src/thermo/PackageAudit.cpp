@@ -50,7 +50,7 @@ bool hasProp(const Component& c, const std::string& key)
     if (key == "Tc")             return c.Tc() > 0.0;
     if (key == "Pc")             return c.Pc() > 0.0;
     if (key == "omega")          return c.hasOmega();
-    if (key == "vaporPressure")  return c.hasVaporPressure();
+    if (key == "vaporPressure")  return c.recordsVaporPressure();
     if (key == "standardThermochemistry") return c.hasGibbsData();
     if (key == "cpIdealGas")     return c.hasCpIdealGas();
     return true;   // unknown key: don't false-alarm

@@ -69,7 +69,23 @@ Component::~Component() = default;
 Component::Component(Component&&) noexcept            = default;
 Component& Component::operator=(Component&&) noexcept = default;
 
-const VaporPressureModel& Component::vp() const       { return *vp_; }
+const VaporPressureModel& Component::vp() const
+{
+    if (!vp_) refuseMissingVaporPressure_();
+    if (!vp_) throw std::runtime_error("Component '" + name_ + "': it has no vapour pressure (role " + role_ + ").");
+    return *vp_;
+}
+
+void Component::refuseMissingVaporPressure_() const
+{
+    if (role_ != "volatile" && role_ != "solute") return;
+    throw std::runtime_error("Component '" + name_ +
+        "': no 'vaporPressure' block.  If this is a Joback estimate, Psat is a"
+        " declared GAP (group contribution gives no Antoine) -- this case needs"
+        " VLE/flash, so fit it (choupoProps vaporPressureFit) or supply a"
+        " corresponding-states model before using the component.");
+}
+
 const HeatCapacityModel&  Component::cpLiquid() const { return *cpLiq_; }
 const HeatCapacityModel&  Component::cpIdealGas() const { return *cpGas_; }
 const HeatCapacityModel&  Component::cpSolid() const  { return *cpSolid_; }
@@ -600,22 +616,13 @@ void Component::readFromDict(const DictPtr& d)
     if (d->found("noncondensable"))
         noncondensable_ = (d->lookupWord("noncondensable") == "true");
 
-    const bool needsVP = (role_ == "volatile" || role_ == "solute");
-    if (needsVP && !d->found("vaporPressure"))
-        // A Joback ESTIMATE leaves vaporPressure as a declared GAP (commented
-        // out -- Joback gives no Antoine).  Fail with a component-aware,
-        // remedy-bearing message instead of the bare parser exception.
-        throw std::runtime_error("Component '" + name_ +
-            "': no 'vaporPressure' block.  If this is a Joback estimate, Psat is a"
-            " declared GAP (group contribution gives no Antoine) -- this case needs"
-            " VLE/flash, so fit it (choupoProps vaporPressureFit) or supply a"
-            " corresponding-states model before using the component.");
     //  THE VAPOUR-PRESSURE LAW (C398 slice (b)): the block holds one law
     //  (today's `model` shape) or several named laws with one `preferred`
     //  (RecordLaws.H).  The preferred law is built here; a case pin may
     //  replace it ONCE at package assembly (pinLaw).  A block of several laws
     //  has no legacy reading, so it must say which one is the record's.
-    //  (needsVP without the block was refused above; a block on a
+    //  (a volatile component without the block is refused where its vapour
+    //  pressure is asked for, refuseMissingVaporPressure_; a block on a
     //  non-volatile is permitted -- the unit tests use one; the runtime
     //  ignores it.)
     if (d->found("vaporPressure"))
