@@ -81,7 +81,7 @@ COMP = ROOT / "data" / "standards" / "components"
 CASES = [
     ("ethylbenzene", ["IT IS HERE", "ethylBenzene", "DO NOT estimate"], []),
     ("nButan",       ["NOT FOUND, but", "nButane"], ["IT IS HERE"]),
-    ("methylglyoxalate", [], ["IT IS HERE", "NOT FOUND, but"]),
+    ("plutonylOxalate", [], ["IT IS HERE", "NOT FOUND, but"]),   # methylglyoxalate is now one letter group from methylglyoxal
 ]
 
 

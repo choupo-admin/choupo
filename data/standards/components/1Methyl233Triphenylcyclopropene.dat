@@ -53,7 +53,6 @@ standardThermochemistry
     origin    predictive;
     dHf_298   480853.5;      // J/mol ideal gas
     s_298     628.544;      // J/(mol K) absolute
-    vaporisation { dH_298 100897.0; }
 }
 provenance
 {
@@ -64,5 +63,4 @@ provenance
     surfaceTension { origin predictive; method "Choupo property networks"; confidence screening; }
     dHf_298 { origin predictive; method "Choupo property networks"; confidence indicative; }
     s_298 { origin predictive; method "Choupo property networks"; confidence screening; }
-    dH_298 { origin predictive; method "Choupo property networks"; confidence screening; }
 }

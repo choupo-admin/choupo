@@ -1195,7 +1195,7 @@ def check_vapour_pressures(tmp, fails, not_run, fetched):
     """Arm (i).  Returns the list of records reproduced."""
     done = []
     recs = []
-    for p in catalogue.paths():
+    for p in (catalogue.paths("vaporPressure") if STD_COMP == catalogue.folder() else sorted(STD_COMP.glob("*.dat"))):
         ent = vp_entry(p.read_text())
         if ent is None:
             continue
