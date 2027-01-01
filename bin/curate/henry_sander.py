@@ -25,7 +25,7 @@ E (estimate) and the unreliable types (V, T, X, C, ?, W, R) are excluded.
 import re
 import sys
 sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
-import catalogue  # noqa: E402
+import catalogue as records  # noqa: E402
 import statistics
 import sys
 from pathlib import Path
@@ -111,7 +111,7 @@ def load(tsv):
 
 def catalogue():
     m = {}
-    for p in catalogue.paths():
+    for p in records.reviewed():
         t = p.read_text(errors="replace")
         c = re.search(r"^CAS\s+([\d-]+);", t, re.M)
         if c:

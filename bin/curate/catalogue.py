@@ -12,6 +12,8 @@ extension or a walk of its own.  One compound is one record (about 42 000), so:
   names()            every name, sorted.
   paths(having=...)  every record, sorted by name; with `having`, only those whose text holds that string (a key
                      such as "solidPhases", "fittedInCase"), for a gate about one kind of data.
+  reviewed()         only the records that were reviewed, not made by the prediction methods.
+  predicted(text)    True for a record made by the prediction methods.
   entries(text)      property -> {origin, method, source, confidence, ...} of the record's provenance{}.
   is_prediction(e)   True when an entry says the number was predicted, not measured or fitted to measurements.
 
@@ -31,6 +33,17 @@ PREDICTIONS = {"predictive", "predicted", "estimated", "estimate"}
 
 def folder(root=ROOT):
     return Path(root) / "data/standards/components"
+
+
+def predicted(text):
+    """True for a record made by the prediction methods: its molar mass is the sum of its formula."""
+    return "formula-sum" in text
+
+
+def reviewed(root=ROOT):
+    """The records of the reviewed compounds, sorted by name."""
+    made = set(paths("formula-sum", root))
+    return [p for p in paths(None, root) if p not in made]
 
 
 def index(root=ROOT):

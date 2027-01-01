@@ -98,7 +98,7 @@ def stated(record):
 
 def predicted(record):
     """True for a record made by the prediction methods (its molar mass is the sum of its formula)."""
-    return "formula-sum" in catalogue.path(record).read_text(encoding="utf-8", errors="replace")
+    return catalogue.predicted(catalogue.path(record).read_text(encoding="utf-8", errors="replace"))
 
 
 _STATED = {}
