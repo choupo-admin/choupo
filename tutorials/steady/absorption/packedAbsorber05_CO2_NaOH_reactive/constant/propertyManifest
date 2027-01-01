@@ -254,7 +254,7 @@ propertyManifest
         "chemistry/aceticAcid-dissolution.dat"  "d4ba48829ce261df83d2cfc7f7661e1cd42d3020e0c1b87a1de5a611c4e29f72";
         "chemistry/water-dissociation.dat"  "5db4aeeb4d77a2f3e6d159e5af8c229c0702aa81ed65c30507ed0c3536fbeedd";
         "chemistry/water-vapour-equilibrium.dat"  "41abc0f8e6b8c852f109f077759c3a3dab39ef5077b014e266b9e90c60c81248";
-        "components/CO2.dat"  "0e66cbc7e338f260878d14ed095a4fde8b63a7e45d7954a88a566186561d2cf4";
+        "components/CO2.dat"  "78870d9dda73b18cd40810199fe6d762613ec3d401f03859588834625a06745e";
         "components/CaCO3.dat"  "7a5ce73e10a7d4490cf2f262dceb64f725ef54bc6e163a2797cae1699442cc05";
         "components/CaSO4.dat"  "c24425f667d8d4f40611317352c5da663a4197ece44affa528084040484b0c9a";
         "components/K2SO4.dat"  "1e7c42d63bf548eceb468493614da3f0540414f1e224593d95abf3e1ae043cc1";
@@ -323,7 +323,7 @@ propertyManifest
         "components/talc.dat"  "28a51d11a1bced61db2c1d07d691872e4e244717bbf0eeb54ea2367394650cc9";
         "components/trona.dat"  "143606c2cf6146e170b259155010ebc30f289c277d3447e3eccefc37125c2a36";
         "components/vivianite.dat"  "2cabba5f6d72a9db682e6911ea9dec17d4ca971cb383797d7891d6026a4a1555";
-        "components/water.dat"  "75def1b1aace9aab97e08dd8d8257dd6908b9844659e21f9042a8d98dcd41360";
+        "components/water.dat"  "24c41a47d1ddeea12dbd4d371a871f8005bd3b8b4a1605620d3ee683f9557004";
         "components/witherite.dat"  "2ece3b5ce031bec48ed6ba958fd563c5fe9a7acb77dc971b79ca9b34f5430fe3";
         "components/zabuyelite.dat"  "41361cd08329361646bc5eff6fbb3d0e37bf05c1f47ce8a692f0262a3c2cb172";
         "parameters/Helmholtz/IAPWS95.dat"  "90905732d2876811da5bbd679749aca5880bd07fc05af9d08178149330efdfe1";

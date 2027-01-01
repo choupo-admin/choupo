@@ -21,8 +21,8 @@ propertyManifest
     pins
     {
         "components/acetone.dat"  "3390572aa9c9d23f62e9caf46ab9076d4ebe734551a1805af0925523727e96b8";
-        "components/nHexane.dat"  "4ad8dba6b9db67101624d9832cd7229b8a68d77601676962381b7c028bbcd4af";
-        "components/nitromethane.dat"  "e113b5acbc8034759fac5abd27d7158d6fe9a7a059695c6ad9b8c69311b4738f";
+        "components/nHexane.dat"  "2c3a5f9f081352f631dc88a0ddfba06476cc6e418f5648100dbfc85576a21145";
+        "components/nitromethane.dat"  "5a29ce488f10661180f82e719f07a222fa85e359219acf72aecc0ca776053c60";
         "components/polystyrene.dat"  "49f1bbe9e778db69831acec0a53010e28f438de74a194cd1d8c6d744bfcbac67";
         "parameters/Henry/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
         "parameters/UNIFAC/groups.dat"  "0eba26d4d340d6207cb1cdef2c1c0e9ea7350d4e3052244185a991ad2bf0df76";

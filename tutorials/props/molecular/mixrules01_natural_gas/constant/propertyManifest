@@ -21,7 +21,7 @@ propertyManifest
     pins
     {
         "components/CH4.dat"  "f1dc94ad652b6184848d5d376f7c9cb621ffa48bf9d10b667e29e4f66448e83c";
-        "components/CO2.dat"  "0e66cbc7e338f260878d14ed095a4fde8b63a7e45d7954a88a566186561d2cf4";
+        "components/CO2.dat"  "78870d9dda73b18cd40810199fe6d762613ec3d401f03859588834625a06745e";
         "components/N2.dat"  "89834e7bdadc120e039062b0c02040531c9f6c65176c2091faa380e13db810ab";
         "parameters/Henry/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
         "parameters/SRK/N2-CH4.dat"  "995597d52da412512edc98b0c4a8a64b89b0f90db23cda9d685e9615f2dff361";
