@@ -168,9 +168,9 @@ def scal(t, k):
 def records():
     out = []
     for f in catalogue.paths("AmbroseWalton"):
-        #  A law whose provenance says `predictive` is announced by the [predicted]
-        #  line, with its confidence; this arm holds the records that say nothing.
-        if catalogue.is_prediction(catalogue.entries(f.read_text()).get("vaporPressure", {})):
+        #  A law whose provenance states a `confidence` is announced by the
+        #  [predicted] line; this arm holds the records that state none.
+        if "confidence" in catalogue.entries(f.read_text()).get("vaporPressure", {}):
             continue
         t = strip(f.read_text())
         if not re.search(r"^\s*model\s+AmbroseWalton", t, re.M):
