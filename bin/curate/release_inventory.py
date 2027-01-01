@@ -203,7 +203,24 @@ def parse_cff(text: str) -> dict:
             "dateReleased": date, "url": url, "rendered": rendered}
 
 
+#  What a first distillation run reads of a pure compound; the groups give the activity coefficients.
+DISTILLATION = {"Tb", "vaporPressure", "HvapTb", "idealGasHeatCapacity", "Tc", "Pc", "omega", "unifac"}
+
+
+def predicted_keys() -> list:
+    """The top-level keys of each predicted record, plus `unifac` when its groups block has that list."""
+    out = []
+    for path in sorted((ROOT / "data/groupEstimative/components").glob("*.dat")):
+        text = path.read_text(encoding="utf-8")
+        keys = set(re.findall(r"^(\w+)", text, re.M))
+        if re.search(r"^\s+unifac\s*\(", text, re.M):
+            keys.add("unifac")
+        out.append(keys)
+    return out
+
+
 def build() -> dict:
+    PREDICTED = predicted_keys()
     tutorials = count_runnable_cases()
     regression = len(list((ROOT / "tutorials").rglob("expected")))
     #  THE IDENTITY IS THE TREE'S OWN, never borrowed.  The dev artefact names
@@ -222,6 +239,9 @@ def build() -> dict:
         "latestReleasedAt": released_at(),
         "catalogue": {
             "components":        count_dat("components"),
+            #  the predicted catalogue (data/groupEstimative), a tier of its own
+            "predictedComponents":      len(PREDICTED),
+            "predictedForDistillation": sum(1 for keys in PREDICTED if DISTILLATION <= keys),
             "aqueousSpecies":    count_model_species(),
             "nrtlPairs":         count_dat("parameters/NRTL"),
             "wilsonPairs":       count_dat("parameters/Wilson"),

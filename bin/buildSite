@@ -258,6 +258,8 @@ try:
         "runnableCases": "{:,}".format(inv["tutorials"]["runnableCases"]),
         "unitOperations": "{:,}".format(inv["engine"]["unitOperations"]),
         "components": "{:,}".format(inv["catalogue"]["components"]),
+        "predictedComponents": "{:,}".format(inv["catalogue"]["predictedComponents"]),
+        "predictedForDistillation": "{:,}".format(inv["catalogue"]["predictedForDistillation"]),
         "aqueousSpecies": "{:,}".format(inv["catalogue"]["aqueousSpecies"]),
         "mixtureParameterRecords": "{:,}".format(inv["totals"]["mixtureParameterRecords"]),
     }
