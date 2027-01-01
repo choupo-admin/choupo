@@ -22,13 +22,13 @@ propertyManifest
     {
         "chemistry/aceticAcid-dissolution.dat"  "d4ba48829ce261df83d2cfc7f7661e1cd42d3020e0c1b87a1de5a611c4e29f72";
         "components/13Butadiene.dat"  "2bd1aab781ce9c3ebd8d28cdb209733ffd75b2aa04586d82c69366f390e21e69";
-        "components/CH4.dat"  "f1dc94ad652b6184848d5d376f7c9cb621ffa48bf9d10b667e29e4f66448e83c";
+        "components/CH4.dat"  "0b9348251f0dec4f8be1e1448ba4f84de4860a61a0b5d0d4aa3405dfa4f48e0f";
         "components/H2.dat"  "879162454da7c142677b0029de8484c451f251e8a5e9f1cdb1794522535ae9be";
         "components/acetylene.dat"  "7783fb1a61e3f26d80e7dec27e7e03f15b3c98e14d4f240e1b30c8a5bf072411";
-        "components/ethane.dat"  "4a214567f42fae012e795d7072889ccef10881496442dac874e99e1f1e8ee91b";
+        "components/ethane.dat"  "1992b1e75c1ef23780949475409ed27b381832884d7d8810ec7da17d18ec2d43";
         "components/ethylene.dat"  "ed1eebc89835769f86fba48964a5546278751765858990373851fef06f860d67";
         "components/propane.dat"  "c64c2143b63e951bbf78dac0a0640e28c1822beb05364acd3cc711f1918b0de5";
-        "components/propylene.dat"  "fa838702b6b24a767265c27958b38b71680ee87fd08c0c0fde00c253fe2425b4";
+        "components/propylene.dat"  "2b15a4ecc725abb5a8a5fc62201a77f0c2906af27393695f04bfb50b58e6ef93";
         "components/water.dat"  "24c41a47d1ddeea12dbd4d371a871f8005bd3b8b4a1605620d3ee683f9557004";
         "parameters/Henry/"  "relevant:f5716a43b143309b6f17423a49d8ad3468503a46f9195b20f3ac9e769ef0997b";
         "parameters/Henry/CH4-water.dat"  "6bc2d4d3828fd1d518cd72bf204a7bd3c4eb1b544bb05dd5aa8ed83202b6ea27";

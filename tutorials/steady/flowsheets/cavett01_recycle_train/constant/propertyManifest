@@ -21,11 +21,11 @@ propertyManifest
     pins
     {
         "chemistry/aceticAcid-dissolution.dat"  "d4ba48829ce261df83d2cfc7f7661e1cd42d3020e0c1b87a1de5a611c4e29f72";
-        "components/CH4.dat"  "f1dc94ad652b6184848d5d376f7c9cb621ffa48bf9d10b667e29e4f66448e83c";
-        "components/CO2.dat"  "78870d9dda73b18cd40810199fe6d762613ec3d401f03859588834625a06745e";
+        "components/CH4.dat"  "0b9348251f0dec4f8be1e1448ba4f84de4860a61a0b5d0d4aa3405dfa4f48e0f";
+        "components/CO2.dat"  "2267bdeec54d7d6cecdadc38599d952d7a3b13798c6299a683feebec79a26f91";
         "components/H2S.dat"  "8ed50c37859ccc28f8a367072600651a3248510668288735d8aa76bb11c198b4";
         "components/N2.dat"  "89834e7bdadc120e039062b0c02040531c9f6c65176c2091faa380e13db810ab";
-        "components/ethane.dat"  "4a214567f42fae012e795d7072889ccef10881496442dac874e99e1f1e8ee91b";
+        "components/ethane.dat"  "1992b1e75c1ef23780949475409ed27b381832884d7d8810ec7da17d18ec2d43";
         "components/isoButane.dat"  "32e5539ff2f612ca4e6dbca0a7fb0c62892fa64d76812af3fcff8ac62214560b";
         "components/isopentane.dat"  "39fb601c4e108c631d65872925d12552bf5b9ea5d5a20553b01319bd743f536e";
         "components/nButane.dat"  "9d56077842cbd8c65871721cbf05d08017cce38efa22cad02eaa6d87c8c786de";

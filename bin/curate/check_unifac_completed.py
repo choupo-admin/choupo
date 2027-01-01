@@ -9,7 +9,7 @@ WHAT IT CHECKS:
   (a) the four files are the ones written from the authors' CSVs (sha-256);
   (b) every pair of distinct main groups has its interaction, both ways;
   (c) from the component record to the engine's result, for ethanol + water and
-      for pyridines, amides and isocyanates: the record (reviewed or predicted)
+      for pyridines, amides and isocyanates: the record (measured or predicted)
       holds the decomposition written here by hand, and the gammas of a
       choupoProps run equal within 2e-4 those of an independent implementation
       (python package thermo 0.6.1, its own copy of the tables);
@@ -85,8 +85,6 @@ def gamma(model, T, a, b, x):
         (case / "constant/propertyManifest").unlink(missing_ok=True)
         d = case / "constant/thermoPhysPropDict"
         t = re.sub(r"components\s*\([^)]*\);", f"components ( {a} {b} );", d.read_text())
-        if not all((gatekit.repo / f"data/standards/components/{c}.dat").exists() for c in (a, b)):
-            t = t.replace("components ( ", "speciesTables ( predicted );\ncomponents ( ", 1)
         d.write_text(re.sub(r"model UNIFACDortmund;", f"model {model};", t))
         p = case / "system/propsDict"
         head = p.read_text()[:p.read_text().index("operations\n(")]

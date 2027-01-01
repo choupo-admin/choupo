@@ -23,7 +23,7 @@ propertyManifest
         "assets/SS304.dat"  "fb39ed984805c9e3315dbe002f67394d7864ce918c99fcaf3a7ffeb28b6a7280";
         "assets/SS316.dat"  "343dbf4db1c3d53822af46cb83ed92c204a187b58cedffc591458ca54dde59c6";
         "chemistry/aceticAcid-dissolution.dat"  "d4ba48829ce261df83d2cfc7f7661e1cd42d3020e0c1b87a1de5a611c4e29f72";
-        "components/CO2.dat"  "78870d9dda73b18cd40810199fe6d762613ec3d401f03859588834625a06745e";
+        "components/CO2.dat"  "2267bdeec54d7d6cecdadc38599d952d7a3b13798c6299a683feebec79a26f91";
         "components/N2.dat"  "89834e7bdadc120e039062b0c02040531c9f6c65176c2091faa380e13db810ab";
         "components/ethanol.dat"  "aa4b5a997d812c522da6afe24a3467246ae4c632b98ac8d58a7c8c32e98a9dd9";
         "components/water.dat"  "24c41a47d1ddeea12dbd4d371a871f8005bd3b8b4a1605620d3ee683f9557004";

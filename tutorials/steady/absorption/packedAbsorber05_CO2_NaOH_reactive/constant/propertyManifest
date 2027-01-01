@@ -254,7 +254,7 @@ propertyManifest
         "chemistry/aceticAcid-dissolution.dat"  "d4ba48829ce261df83d2cfc7f7661e1cd42d3020e0c1b87a1de5a611c4e29f72";
         "chemistry/water-dissociation.dat"  "5db4aeeb4d77a2f3e6d159e5af8c229c0702aa81ed65c30507ed0c3536fbeedd";
         "chemistry/water-vapour-equilibrium.dat"  "41abc0f8e6b8c852f109f077759c3a3dab39ef5077b014e266b9e90c60c81248";
-        "components/CO2.dat"  "78870d9dda73b18cd40810199fe6d762613ec3d401f03859588834625a06745e";
+        "components/CO2.dat"  "2267bdeec54d7d6cecdadc38599d952d7a3b13798c6299a683feebec79a26f91";
         "components/CaCO3.dat"  "7a5ce73e10a7d4490cf2f262dceb64f725ef54bc6e163a2797cae1699442cc05";
         "components/CaSO4.dat"  "c24425f667d8d4f40611317352c5da663a4197ece44affa528084040484b0c9a";
         "components/K2SO4.dat"  "1e7c42d63bf548eceb468493614da3f0540414f1e224593d95abf3e1ae043cc1";

@@ -326,7 +326,7 @@ def write_case(d, components, tag):
 
 def assigned_components():
     out = {}
-    for f in catalogue.paths():
+    for f in catalogue.paths("vaporPressure"):
         t = f.read_text()
         m = re.search(r"unifacDortmund \((.*?)\);", t, re.S)
         if m:
@@ -341,7 +341,7 @@ def check_refusals(subs, rows):
         return ["(e) only %d components carry a unifacDortmund block" % len(asg)]
     # (e1) a component with no Dortmund block, though it HAS the original unifac block
     orig_only = None
-    for f in catalogue.paths():
+    for f in catalogue.paths("vaporPressure"):
         t = f.read_text()
         if re.search(r"\bunifac \(", t) and "unifacDortmund" not in t:
             orig_only = f.stem

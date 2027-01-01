@@ -45,7 +45,6 @@ idealGasHeatCapacity
     high     ( 3.691643259e+06 -1.517513358e+04 3.033036059e+01 -2.602070272e-03 4.702602617e-07 -4.572220173e-11 1.848373812e-15 );
 }
 
-InChIKey    WFYPICNXBKQZGB-UHFFFAOYSA-N;
 provenance
 {
     dHf_298
@@ -173,3 +172,5 @@ groups
 {
     unifacDortmund ( { group CH2=CH; count 1; } { group CHtripleC; count 1; } );   // from column modfac of data/groupEstimative/compounds.csv; the atoms add up to the formula
 }
+
+InChIKey    WFYPICNXBKQZGB-UHFFFAOYSA-N;
